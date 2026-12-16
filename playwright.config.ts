@@ -15,7 +15,10 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { browserName: 'chromium' } }],
   webServer: {
-    command: `npx vite --port ${PORT} --strictPort`,
+    // E2E_PREVIEW=1 prova l'app compilata (come in produzione) invece del server di sviluppo.
+    command: process.env.E2E_PREVIEW
+      ? `npx vite build && npx vite preview --port ${PORT} --strictPort`
+      : `npx vite --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
