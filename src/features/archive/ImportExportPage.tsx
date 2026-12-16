@@ -1,0 +1,205 @@
+// Import ed export dell'archivio: CSV (Excel) e JSON completo; import CSV con anteprima, deduplica e report.
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Download, Upload } from 'lucide-react';
+import { useData } from '../../app/DataContext';
+import { downloadText, fileStamp } from '../../app/download';
+import { importReportCsv } from '../../core/archiveCsv';
+import type { ImportPlan } from '../../core/archiveCsv';
+
+const PREVIEW_ROWS = 200;
+
+export function ImportExportPage() {
+  const { t } = useTranslation();
+  const { repo } = useData();
+  const [exported, setExported] = useState('');
+  const [plan, setPlan] = useState<ImportPlan | null>(null);
+  const [fileName, setFileName] = useState('');
+  const [done, setDone] = useState<ImportPlan | null>(null);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  const exportCsv = async () => {
+    const csv = await repo.exportCsv();
+    downloadText(`hanzi-studio_${fileStamp()}.csv`, csv, 'text/csv');
+    setExported(t('io.exportedCsv'));
+  };
+  const exportJson = async () => {
+    const snapshot = await repo.exportJson();
+    downloadText(
+      `hanzi-studio_${fileStamp()}.json`,
+      JSON.stringify(snapshot, null, 2),
+      'application/json',
+    );
+    setExported(t('io.exportedJson'));
+  };
+
+  const onFile = async (file: File | undefined) => {
+    setPlan(null);
+    setDone(null);
+    setError('');
+    if (!file) return;
+    setFileName(file.name);
+    try {
+      const p = await repo.previewCsvImport(await file.text());
+      if (p.missingColumns.length)
+        setError(t('io.missingColumns', { columns: p.missingColumns.join(', ') }));
+      else setPlan(p);
+    } catch {
+      setError(t('io.readError'));
+    }
+  };
+
+  const confirm = async () => {
+    if (!plan) return;
+    setBusy(true);
+    try {
+      setDone(await repo.applyCsvImport(plan));
+      setPlan(null);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const summary = (p: ImportPlan) => (
+    <ul className="counts">
+      <li>
+        <strong>{p.counts.new}</strong> {t('io.outcome.new')}
+      </li>
+      <li>
+        <strong>{p.counts.update}</strong> {t('io.outcome.update')}
+      </li>
+      <li>
+        <strong>{p.counts.skip}</strong> {t('io.outcome.skip')}
+      </li>
+    </ul>
+  );
+
+  return (
+    <section>
+      <p>
+        <Link to="/archivio">← {t('lemma.backToArchive')}</Link>
+      </p>
+      <h1>{t('io.title')}</h1>
+
+      <section className="card" aria-labelledby="export-title">
+        <h2 id="export-title">{t('io.export')}</h2>
+        <p>{t('io.exportHint')}</p>
+        <div className="toolbar">
+          <button type="button" className="button" onClick={() => void exportCsv()}>
+            <Download aria-hidden="true" size={18} /> {t('io.exportCsv')}
+          </button>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => void exportJson()}
+          >
+            <Download aria-hidden="true" size={18} /> {t('io.exportJson')}
+          </button>
+        </div>
+        <p role="status" aria-live="polite" className="status--ok">
+          {exported}
+        </p>
+      </section>
+
+      <section className="card" aria-labelledby="import-title">
+        <h2 id="import-title">{t('io.import')}</h2>
+        <p>{t('io.importHint')}</p>
+        <div className="field">
+          <label className="field__label" htmlFor="import-file">
+            <Upload aria-hidden="true" size={18} /> {t('io.chooseFile')}
+          </label>
+          <input
+            id="import-file"
+            type="file"
+            accept=".csv,text/csv"
+            onChange={(e) => void onFile(e.target.files?.[0])}
+          />
+        </div>
+        {error && (
+          <p className="field__error" role="alert">
+            {error}
+          </p>
+        )}
+
+        {plan && (
+          <div aria-labelledby="preview-title">
+            <h3 id="preview-title">{t('io.preview', { file: fileName })}</h3>
+            {summary(plan)}
+            <div className="table-wrap">
+              <table className="table">
+                <caption className="sr-only">
+                  {t('io.preview', { file: fileName })}
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col">{t('io.col.line')}</th>
+                    <th scope="col">{t('io.col.outcome')}</th>
+                    <th scope="col">{t('io.col.lemma')}</th>
+                    <th scope="col">{t('io.col.reason')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {plan.rows.slice(0, PREVIEW_ROWS).map((r) => (
+                    <tr key={r.line} className={`row--${r.outcome}`}>
+                      <td>{r.line}</td>
+                      <td>{t(`io.outcomeOne.${r.outcome}`)}</td>
+                      <td>
+                        <span className="hanzi" lang="zh-CN">
+                          {r.simplified}
+                        </span>{' '}
+                        {r.pinyin}
+                      </td>
+                      <td>{t(`io.reason.${r.reason}`)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {plan.rows.length > PREVIEW_ROWS && (
+              <p className="muted">{t('io.previewTruncated', { count: PREVIEW_ROWS })}</p>
+            )}
+            <div className="toolbar">
+              <button
+                type="button"
+                className="button"
+                disabled={busy || plan.counts.new + plan.counts.update === 0}
+                onClick={() => void confirm()}
+              >
+                {t('io.confirm')}
+              </button>
+              <button
+                type="button"
+                className="button button--secondary"
+                onClick={() => setPlan(null)}
+              >
+                {t('common.cancel')}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {done && (
+          <div role="status">
+            <h3>{t('io.done')}</h3>
+            {summary(done)}
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={() =>
+                downloadText(
+                  `hanzi-studio_import-report_${fileStamp()}.csv`,
+                  importReportCsv(done),
+                  'text/csv',
+                )
+              }
+            >
+              <Download aria-hidden="true" size={18} /> {t('io.downloadReport')}
+            </button>
+          </div>
+        )}
+      </section>
+    </section>
+  );
+}

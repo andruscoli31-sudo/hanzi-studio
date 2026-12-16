@@ -1,7 +1,7 @@
 {
   "name": "hanzi-studio",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "App per lo studio del cinese mandarino (PWA, offline-first)",
   "scripts": {
@@ -12,9 +12,12 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "dexie": "^4.4.7",
     "i18next": "^27.2.13",
     "lucide-react": "^1.93.0",
     "react": "^19.3.1",
@@ -24,6 +27,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.63.0",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

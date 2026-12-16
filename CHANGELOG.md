@@ -2,6 +2,24 @@
 
 # Changelog
 
+## 0.2.0 — Fase 1: scheda lemma e archivio
+
+- Archivio locale su IndexedDB con Dexie (schema versione 1, migrazione d'esempio testata) dietro un'interfaccia unica `ArchiveRepository`.
+- Lemma con identificativo stabile (UUID), cancellazione logica (archiviazione) ed eliminazione definitiva solo da Impostazioni con doppia conferma.
+- Log immutabile degli eventi per ogni creazione, modifica, archiviazione, import, export e ripristino; cronologia visibile nella scheda.
+- Pinyin con diacritici o numeri (ü come v o u:, tono neutro, erhua), salvato in forma normalizzata, numerica e senza toni.
+- Form di creazione e modifica con validazione accanto ai campi, controllo dei caratteri CJK, avviso di duplicato.
+- Ricerca unica (caratteri, pinyin con o senza toni, significati, note), filtri (categoria, tag, HSK, archiviati), ordinamenti, lista virtualizzata oltre 200 voci; meno di 2 ms per ricerca su 5.000 lemmi.
+- Scheda lemma con frasi d'esempio (collegabili a più lemmi), audio personale (mp3, m4a, ogg, max 2 MB), sintesi vocale zh-CN con messaggio se manca la voce.
+- Gestione di categorie (un livello padre-figlio) e tag.
+- Export CSV (UTF-8 con BOM, per Excel) e JSON completo; import CSV con anteprima, deduplica e report scaricabile.
+- Backup remoto facoltativo su Supabase: link magico, backup manuale e automatico (30 s), coda offline persistente, ultimi 30 backup, ripristino con copia di sicurezza; "Backup remoto non attivo" se non configurato. SQL in `supabase/migrations/0001_backups.sql`.
+- Memoria persistente richiesta al primo avvio, con stato e spazio usato in Impostazioni.
+- Promemoria di export ogni 7 giorni.
+- Pinyin nascondibile in tutta l'app, dimensione del testo regolabile.
+- Test: unitari (pinyin, CSV, ricerca, import, repository, migrazioni, backup, prestazioni) ed end-to-end con Playwright; job end-to-end in CI.
+- Documentazione: README, CLAUDE.md, `docs/test-plan.md`.
+
 ## 0.1.0 — Fase 0: fondamenta
 
 - Progetto Vite + React + TypeScript con React Router, react-i18next (italiano e inglese), lucide-react.

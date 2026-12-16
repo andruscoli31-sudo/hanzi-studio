@@ -1,4 +1,4 @@
-// Schermata Impostazioni: lingua, tema, informazioni sull'app e diagnostica di archiviazione.
+// Schermata Impostazioni: lingua, tema, visualizzazione, memoria, backup, informazioni, diagnostica ed eliminazione.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useTheme } from '../../app/ThemeProvider';
@@ -8,6 +8,11 @@ import { useOnlineStatus } from '../../app/useOnlineStatus';
 import { LANGUAGES, setLanguage } from '../../i18n';
 import type { Language } from '../../i18n';
 import { eseguiDiagnosticaStorage } from '../../data';
+import { usePreferences } from '../../app/PreferencesProvider';
+import { FONT_SIZES } from '../../app/preferences';
+import { StorageSection } from './StorageSection';
+import { BackupSection } from './BackupSection';
+import { DangerZone } from './DangerZone';
 
 const THEMES: ThemePreference[] = ['system', 'light', 'dark'];
 
@@ -16,6 +21,7 @@ type StorageState = 'idle' | 'running' | 'ok' | 'error';
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
   const { preference, setPreference } = useTheme();
+  const { showPinyin, setShowPinyin, fontSize, setFontSize } = usePreferences();
   const online = useOnlineStatus();
   const info = getAppInfo();
   const [storage, setStorage] = useState<StorageState>('idle');
@@ -67,6 +73,52 @@ export function SettingsPage() {
         </div>
       </fieldset>
 
+      <fieldset className="card">
+        <legend className="field__label">{t('settings.fontSize.title')}</legend>
+        <div className="segmented">
+          {FONT_SIZES.map((size) => (
+            <label key={size}>
+              <input
+                type="radio"
+                name="dimensione"
+                value={size}
+                checked={fontSize === size}
+                onChange={() => setFontSize(size)}
+              />
+              {t(`settings.fontSize.${size}`)}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="card">
+        <legend className="field__label">{t('pinyin.label')}</legend>
+        <div className="segmented">
+          <label>
+            <input
+              type="radio"
+              name="pinyin"
+              checked={showPinyin}
+              onChange={() => setShowPinyin(true)}
+            />
+            {t('settings.pinyin.visible')}
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="pinyin"
+              checked={!showPinyin}
+              onChange={() => setShowPinyin(false)}
+            />
+            {t('settings.pinyin.hidden')}
+          </label>
+        </div>
+        <p className="field__hint">{t('settings.pinyin.hint')}</p>
+      </fieldset>
+
+      <StorageSection />
+      <BackupSection />
+
       <div className="card">
         <h2>{t('settings.about.title')}</h2>
         <dl className="info-list">
@@ -103,6 +155,8 @@ export function SettingsPage() {
           )}
         </span>
       </div>
+
+      <DangerZone />
     </section>
   );
 }

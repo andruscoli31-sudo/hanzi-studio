@@ -1,0 +1,105 @@
+// Interfaccia unica di accesso all'archivio: i componenti React usano solo questa, mai Dexie o Supabase.
+import type { ImportPlan } from '../core/archiveCsv';
+import type {
+  ArchiveEvent,
+  ArchiveSnapshot,
+  Category,
+  Example,
+  Lemma,
+  LemmaInput,
+  MediaAsset,
+  Tag,
+} from '../core/model';
+import type { SearchParams } from '../core/search';
+
+export interface LemmaListItem {
+  lemma: Lemma;
+  tags: Tag[];
+}
+
+export interface LemmaDetails {
+  lemma: Lemma;
+  tags: Tag[];
+  category: Category | null;
+}
+
+export interface TagWithCount {
+  tag: Tag;
+  count: number;
+}
+
+export interface CategoryWithCount {
+  category: Category;
+  count: number;
+}
+
+export type NewExample = Pick<
+  Example,
+  'lemmaIds' | 'chinese' | 'pinyin' | 'translationIt'
+>;
+
+export interface AudioFile {
+  name: string;
+  type: string;
+  size: number;
+  blob: Blob;
+}
+
+export interface ArchiveRepository {
+  /** Avvisa quando i dati dell'archivio cambiano (non le impostazioni). Restituisce la disiscrizione. */
+  subscribe(listener: () => void): () => void;
+  /** Prepara identificativo del dispositivo e data di primo uso. */
+  init(): Promise<void>;
+
+  // Lemmi
+  search(params: SearchParams): Promise<LemmaListItem[]>;
+  getLemma(id: string): Promise<LemmaDetails | null>;
+  findDuplicates(
+    simplified: string,
+    pinyin: string,
+    excludeId?: string,
+  ): Promise<Lemma[]>;
+  findLemmasInText(text: string): Promise<Lemma[]>;
+  createLemma(input: LemmaInput): Promise<Lemma>;
+  updateLemma(id: string, input: LemmaInput): Promise<Lemma>;
+  setArchived(id: string, archived: boolean): Promise<void>;
+  countLemmas(): Promise<{ total: number; archived: number }>;
+  /** Elimina definitivamente i lemmi archiviati (solo da Impostazioni). Restituisce quanti. */
+  purgeArchived(): Promise<number>;
+
+  // Frasi d'esempio
+  listExamples(lemmaId: string): Promise<Example[]>;
+  addExample(example: NewExample): Promise<Example>;
+  deleteExample(id: string): Promise<void>;
+
+  // Categorie e tag
+  listCategories(): Promise<CategoryWithCount[]>;
+  createCategory(name: string, parentId: string | null): Promise<Category>;
+  renameCategory(id: string, name: string): Promise<void>;
+  deleteCategory(id: string): Promise<void>;
+  listTags(): Promise<TagWithCount[]>;
+  createTag(name: string): Promise<Tag>;
+  renameTag(id: string, name: string): Promise<void>;
+  deleteTag(id: string): Promise<void>;
+
+  // Audio personale
+  listAudio(lemmaId: string): Promise<MediaAsset[]>;
+  addAudio(lemmaId: string, file: AudioFile): Promise<MediaAsset>;
+  deleteAudio(id: string): Promise<void>;
+
+  // Cronologia
+  listEvents(entityId: string): Promise<ArchiveEvent[]>;
+
+  // Import, export, backup
+  exportCsv(): Promise<string>;
+  exportJson(): Promise<ArchiveSnapshot>;
+  /** Istantanea per il backup remoto (audio solo come metadati). */
+  snapshot(options: { includeMedia: boolean }): Promise<ArchiveSnapshot>;
+  previewCsvImport(text: string): Promise<ImportPlan>;
+  applyCsvImport(plan: ImportPlan): Promise<ImportPlan>;
+  restoreSnapshot(snapshot: ArchiveSnapshot, source: string): Promise<void>;
+
+  // Impostazioni locali
+  getSetting<T>(key: string): Promise<T | undefined>;
+  setSetting(key: string, value: unknown): Promise<void>;
+}

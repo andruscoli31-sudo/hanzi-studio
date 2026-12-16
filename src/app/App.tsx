@@ -1,30 +1,57 @@
-// Radice dell'app: provider globali e definizione delle route delle cinque aree più impostazioni.
+// Radice dell'app: servizi dati, provider globali e route delle cinque aree, dell'archivio e delle impostazioni.
+import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './ThemeProvider';
+import { PreferencesProvider } from './PreferencesProvider';
+import { DataProvider } from './DataContext';
 import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
 import { TrainPage } from '../features/train';
 import { ImmersionPage } from '../features/immersion';
-import { ArchivePage } from '../features/archive';
+import { ArchiveRoutes } from '../features/archive';
 import { StatsPage } from '../features/stats';
 import { SettingsPage } from '../features/settings';
+import { createDataServices } from '../data';
+import { requestPersistentStorage } from '../data/storage';
+
+const services = createDataServices();
+const SETTING_PERSIST_REQUESTED = 'storage.persistRequested';
+
+/** Al primo avvio: identificativo del dispositivo, memoria persistente, avvio del backup. */
+async function startServices(): Promise<void> {
+  await services.repo.init();
+  if (!(await services.repo.getSetting(SETTING_PERSIST_REQUESTED))) {
+    await services.repo.setSetting(SETTING_PERSIST_REQUESTED, new Date().toISOString());
+    await requestPersistentStorage();
+  }
+  await services.backup.start();
+}
 
 export function App() {
+  useEffect(() => {
+    void startServices();
+    return () => services.backup.stop();
+  }, []);
+
   return (
     <ThemeProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<TodayPage />} />
-            <Route path="allenamento" element={<TrainPage />} />
-            <Route path="immersione" element={<ImmersionPage />} />
-            <Route path="archivio" element={<ArchivePage />} />
-            <Route path="statistiche" element={<StatsPage />} />
-            <Route path="impostazioni" element={<SettingsPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <PreferencesProvider>
+        <DataProvider services={services}>
+          <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+            <Routes>
+              <Route element={<Layout />}>
+                <Route index element={<TodayPage />} />
+                <Route path="allenamento" element={<TrainPage />} />
+                <Route path="immersione" element={<ImmersionPage />} />
+                <Route path="archivio/*" element={<ArchiveRoutes />} />
+                <Route path="statistiche" element={<StatsPage />} />
+                <Route path="impostazioni" element={<SettingsPage />} />
+                <Route path="*" element={<Navigate to="/" replace />} />
+              </Route>
+            </Routes>
+          </BrowserRouter>
+        </DataProvider>
+      </PreferencesProvider>
     </ThemeProvider>
   );
 }
