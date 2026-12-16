@@ -73,7 +73,10 @@ export function BackupSection() {
     setMessage('');
     try {
       await backup.backupNow();
-      if (backup.getStatus().state === 'idle') setMessage(t('backup.done'));
+      const after = backup.getStatus();
+      if (after.state === 'idle') setMessage(t('backup.done'));
+      else if (after.offline) setMessage(t('backup.queuedOffline'));
+      else if (after.state === 'pending') setMessage(t('backup.queuedChanges'));
     } catch {
       setMessage(t('backup.error'));
     }

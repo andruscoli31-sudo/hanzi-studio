@@ -2,6 +2,15 @@
 
 # Changelog
 
+## 0.2.1 — Correzioni del backup remoto
+
+- Le modifiche fatte mentre un backup è in invio restano in coda e partono subito dopo (prima venivano perse fino alla modifica successiva).
+- Dopo un errore di invio il backup riprova da solo (dopo 1 minuto, poi con attesa crescente fino a 15 minuti), come indicato nell'interfaccia.
+- Un errore nella cancellazione dei backup più vecchi non fa più ripetere l'invio.
+- Al primo accesso il backup salva subito l'archivio già esistente, senza aspettare una modifica.
+- "Esegui backup ora" senza rete spiega che il backup è in coda.
+- Test: client Supabase reale contro un server finto che controlla token e colonne della migrazione SQL.
+
 ## 0.2.0 — Fase 1: scheda lemma e archivio
 
 - Archivio locale su IndexedDB con Dexie (schema versione 1, migrazione d'esempio testata) dietro un'interfaccia unica `ArchiveRepository`.
