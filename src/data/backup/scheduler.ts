@@ -1,4 +1,5 @@
 // Pianificazione del backup remoto: ritardo di 30 s dopo le modifiche, coda persistente offline, retention.
+import { errorMessage } from '../../core/errorMessage';
 import type { ArchiveRepository } from '../repository';
 import type { RemoteBackupInfo, RemoteBackupService } from './remote';
 
@@ -202,7 +203,7 @@ export class BackupScheduler {
       // La coda resta salvata; nuovo tentativo con attesa crescente (1, 2, 4… fino a 15 minuti).
       const wait = Math.min(this.opts.retryMs * 2 ** this.failures, RETRY_MAX_MS);
       this.failures++;
-      this.set({ state: 'error', error: e instanceof Error ? e.message : String(e) });
+      this.set({ state: 'error', error: errorMessage(e) });
       this.schedule(wait);
       return;
     }

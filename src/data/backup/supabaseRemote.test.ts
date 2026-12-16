@@ -7,6 +7,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ArchiveSnapshot } from '../../core/model';
 import { SupabaseBackupService } from './supabaseRemote';
+import { errorMessage } from '../../core/errorMessage';
 
 // Colonne della tabella "backups" lette dalla migrazione SQL versionata.
 const sql = readFileSync('supabase/migrations/0001_backups.sql', 'utf-8');
@@ -40,6 +41,7 @@ let base = '';
 let rows: Row[] = [];
 const requests: { method: string; path: string; auth: string; apikey: string }[] = [];
 let n = 0;
+let failNext: { status: number; body: unknown } | null = null;
 
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve) => {
@@ -82,6 +84,11 @@ beforeAll(async () => {
     // Come la RLS: senza il token dell'utente non si vede né si scrive nulla.
     if (req.headers.authorization !== `Bearer ${TOKEN}`)
       return send(401, { message: 'jwt mancante' });
+    if (failNext) {
+      const f = failNext;
+      failNext = null;
+      return send(f.status, f.body);
+    }
     const single = String(req.headers.accept ?? '').includes('vnd.pgrst.object');
     const select = url.searchParams.get('select');
     try {
@@ -242,5 +249,57 @@ describe('migrazione 0001_backups.sql', () => {
     const policies = [...sql.matchAll(/create policy "([a-z_]+)"/g)].map((m) => m[1]);
     expect(policies.length).toBe(3);
     for (const p of policies) expect(sql).toContain(`drop policy if exists "${p}"`);
+  });
+});
+
+// Gli errori devono arrivare all'interfaccia leggibili: prima comparivano come "[object Object]".
+describe('messaggi di errore del backup', () => {
+  const cfg = () => ({ url: base, anonKey: 'chiave-anon-di-prova' });
+  const login = async (svc: SupabaseBackupService) => {
+    const client = await (
+      svc as unknown as { client(): Promise<SupabaseClient> }
+    ).client();
+    await client.auth.setSession({ access_token: TOKEN, refresh_token: 'r' });
+  };
+
+  it('errorMessage non produce mai "[object Object]"', () => {
+    expect(errorMessage(new Error('rete'))).toBe('rete');
+    expect(
+      errorMessage({ message: 'permission denied for table backups', code: '42501' }),
+    ).toBe('permission denied for table backups — 42501');
+    expect(errorMessage({ foo: 1 })).toBe('{"foo":1}');
+    expect(errorMessage({})).toBe('errore sconosciuto');
+    expect(errorMessage(undefined)).toBe('errore sconosciuto');
+  });
+
+  it('senza sessione non invia nulla e lo dice chiaramente', async () => {
+    const svc = new SupabaseBackupService(cfg());
+    const before = requests.length;
+    await expect(svc.upload(snapshot(1))).rejects.toThrow(/sessione.*assente o scaduta/i);
+    expect(
+      requests.slice(before).filter((r) => r.path.startsWith('/rest/')),
+    ).toHaveLength(0);
+  });
+
+  it('un errore del database (permission denied) arriva con messaggio e codice', async () => {
+    const svc = new SupabaseBackupService(cfg());
+    await login(svc);
+    rows = [];
+    failNext = {
+      status: 403,
+      body: { message: 'permission denied for table backups', code: '42501' },
+    };
+    const err = await svc.upload(snapshot(1)).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect((err as Error).message).toBe('permission denied for table backups — 42501');
+  });
+
+  it('se il server non è raggiungibile il messaggio dice perché', async () => {
+    const svc = new SupabaseBackupService({ url: 'http://127.0.0.1:1', anonKey: 'k' });
+    await login(svc);
+    const err = await svc.upload(snapshot(1)).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(Error);
+    expect((err as Error).message).not.toContain('[object Object]');
+    expect((err as Error).message.length).toBeGreaterThan(5);
   });
 });

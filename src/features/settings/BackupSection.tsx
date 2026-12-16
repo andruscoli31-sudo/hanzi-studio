@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
+import { errorMessage } from '../../core/errorMessage';
 import { downloadText, fileStamp } from '../../app/download';
 import type { BackupStatus } from '../../data/backup/scheduler';
 import type { RemoteBackupInfo, RemoteUser } from '../../data/backup/remote';
@@ -62,8 +63,8 @@ export function BackupSection() {
       const redirect = `${window.location.origin}${import.meta.env.BASE_URL}impostazioni`;
       await remote.signIn(email.trim(), redirect);
       setMessage(t('backup.linkSent', { email: email.trim() }));
-    } catch {
-      setMessage(t('backup.signInError'));
+    } catch (e) {
+      setMessage(`${t('backup.signInError')} ${errorMessage(e)}`);
     } finally {
       setBusy(false);
     }
@@ -77,8 +78,8 @@ export function BackupSection() {
       if (after.state === 'idle') setMessage(t('backup.done'));
       else if (after.offline) setMessage(t('backup.queuedOffline'));
       else if (after.state === 'pending') setMessage(t('backup.queuedChanges'));
-    } catch {
-      setMessage(t('backup.error'));
+    } catch (e) {
+      setMessage(`${t('backup.error')} ${errorMessage(e)}`);
     }
   };
 
