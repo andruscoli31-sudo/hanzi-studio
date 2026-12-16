@@ -64,7 +64,9 @@ export class BackupScheduler {
       delayMs: BACKUP_DELAY_MS,
       retryMs: RETRY_MS,
       keep: BACKUP_KEEP,
-      isOnline: () => (typeof navigator === 'undefined' ? true : navigator.onLine),
+      // Solo "onLine === false" vale come offline: dove la proprietà manca (per esempio Node) si presume la rete.
+      isOnline: () =>
+        typeof navigator === 'undefined' ? true : navigator.onLine !== false,
       now: () => new Date(),
       setTimer: (fn, ms) => setTimeout(fn, ms),
       clearTimer: (h) => clearTimeout(h as ReturnType<typeof setTimeout>),

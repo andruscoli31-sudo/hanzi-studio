@@ -4,7 +4,7 @@
 
 - `repository.ts` — interfaccia unica `ArchiveRepository`. I componenti React usano solo questa.
 - `dexieRepository.ts` — implementazione su IndexedDB con Dexie (copia locale, fonte usata dall'interfaccia).
-- `db.ts` — tabelle e indici, schema versione 1. `migrations.ts` — dove aggiungere le versioni future (contiene una migrazione d'esempio testata, non applicata).
+- `db.ts` — tabelle e indici, schema versione 3 (1 = fase 1, 2 = vuota, 3 = ripasso SRS: `srsStates`, `reviews`, `sessions`). `migrations.ts` — dove aggiungere le versioni future (contiene una migrazione d'esempio verso la 4, testata, non applicata).
 - `backup/` — backup remoto unidirezionale su Supabase (`supabaseRemote.ts`) e pianificazione con coda offline (`scheduler.ts`).
 - `storage.ts` — memoria persistente del browser. `diagnostica.ts` — test di scrittura in IndexedDB.
 
