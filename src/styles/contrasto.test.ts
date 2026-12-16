@@ -1,0 +1,48 @@
+// Test: le coppie testo/sfondo dei token rispettano il contrasto WCAG AA (4,5:1) in entrambi i temi.
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const css = readFileSync('src/styles/tokens.css', 'utf-8');
+
+function variabili(blocco: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const m of blocco.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)) out[m[1]] = m[2];
+  return out;
+}
+
+const chiaro = variabili(css.slice(0, css.indexOf('@media')));
+const scuro = variabili(css.slice(css.indexOf(":root[data-theme='dark']")));
+
+function luminanza(hex: string): number {
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrasto(a: string, b: string): number {
+  const [x, y] = [luminanza(a), luminanza(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+}
+
+const coppie: [string, string][] = [
+  ['color-text', 'color-bg'],
+  ['color-text', 'color-surface'],
+  ['color-text-muted', 'color-bg'],
+  ['color-text-muted', 'color-surface'],
+  ['color-accent-contrast', 'color-accent'],
+  ['color-accent', 'color-bg'],
+  ['color-accent', 'color-surface'],
+  ['color-accent-soft-text', 'color-accent-soft'],
+  ['color-ok', 'color-surface'],
+  ['color-error', 'color-surface'],
+];
+
+describe.each([
+  ['chiaro', chiaro],
+  ['scuro', scuro],
+])('contrasto tema %s', (_nome, v) => {
+  it.each(coppie)('%s su %s ≥ 4,5:1', (fg, bg) => {
+    expect(contrasto(v[fg], v[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+});
