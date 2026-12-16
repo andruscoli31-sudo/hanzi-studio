@@ -359,7 +359,9 @@
     "listEmpty": "No backups yet.",
     "lemmaCount_one": "{{count}} lemma",
     "lemmaCount_other": "{{count}} lemmas",
-    "restore": "Restore from this backup"
+    "restore": "Restore from this backup",
+    "queuedOffline": "Offline: the backup is queued and will be sent when the connection returns.",
+    "queuedChanges": "Backup sent; there are newer changes, which will be sent shortly."
   },
   "danger": {
     "title": "Permanent deletion",
