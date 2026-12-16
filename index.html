@@ -17,6 +17,8 @@
         if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
         var l = localStorage.getItem('hanzi.lang');
         if (l === 'it' || l === 'en') document.documentElement.lang = l;
+        var f = localStorage.getItem('hanzi.fontSize');
+        if (f === 'small' || f === 'large') document.documentElement.dataset.fontSize = f;
       } catch (e) {}
     </script>
   </head>
