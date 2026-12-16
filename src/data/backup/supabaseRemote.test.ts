@@ -213,3 +213,34 @@ describe('SupabaseBackupService (client vero, server finto)', () => {
     ).toBe(true);
   });
 });
+
+// La migrazione deve funzionare anche su una tabella già esistente e dare i permessi all'app.
+describe('migrazione 0001_backups.sql', () => {
+  const USED_COLUMNS = [
+    'app_version',
+    'schema_version',
+    'lemma_count',
+    'payload',
+    'created_at',
+    'id',
+  ];
+
+  it('crea o aggiunge ogni colonna usata dal codice di invio', () => {
+    for (const col of USED_COLUMNS) expect(COLUMNS).toContain(col);
+    for (const col of COLUMNS.filter((c) => c !== 'id')) {
+      expect(sql).toMatch(new RegExp(`add column if not exists ${col}\\b`));
+    }
+  });
+
+  it('dà select, insert e delete al ruolo authenticated (altrimenti "permission denied")', () => {
+    expect(sql).toMatch(
+      /grant\s+select,\s*insert,\s*delete\s+on\s+public\.backups\s+to\s+authenticated/i,
+    );
+  });
+
+  it('si può rieseguire: ogni policy viene prima rimossa se esiste', () => {
+    const policies = [...sql.matchAll(/create policy "([a-z_]+)"/g)].map((m) => m[1]);
+    expect(policies.length).toBe(3);
+    for (const p of policies) expect(sql).toContain(`drop policy if exists "${p}"`);
+  });
+});
