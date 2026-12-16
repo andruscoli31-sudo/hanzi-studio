@@ -143,24 +143,45 @@ function segment(units: Unit[], start: number): Syllable[] | null {
   return null;
 }
 
+/** Divide il testo in parole (lettere, cifre, segni combinanti) e separatori, come [parola, separatore]. */
+function splitWords(text: string): [string | undefined, string | undefined][] {
+  const isWordChar = (c: string) => {
+    const code = c.charCodeAt(0);
+    return /[a-zA-Z0-9]/.test(c) || (code >= 0x300 && code <= 0x36f);
+  };
+  const parts: [string | undefined, string | undefined][] = [];
+  let current = '';
+  let currentIsWord: boolean | null = null;
+  for (const c of text) {
+    const w = isWordChar(c);
+    if (currentIsWord !== null && w !== currentIsWord) {
+      parts.push(currentIsWord ? [current, undefined] : [undefined, current]);
+      current = '';
+    }
+    current += c;
+    currentIsWord = w;
+  }
+  if (current) parts.push(currentIsWord ? [current, undefined] : [undefined, current]);
+  return parts;
+}
+
 /** Analizza una stringa di pinyin (con diacritici, numeri o senza toni). */
 export function parsePinyin(input: string): ParsedPinyin {
   const text = prepare(input.trim());
   const tokens: PinyinToken[] = [];
   let valid = text.length > 0;
   // Le parole sono sequenze di lettere, cifre e segni combinanti; il resto è separatore.
-  const re = /([a-zA-Z0-9\u0300-\u036f]+)|([^a-zA-Z0-9\u0300-\u036f]+)/g;
-  for (const m of text.matchAll(re)) {
-    if (m[2] !== undefined) {
-      const sep = m[2].replace(/\s+/g, ' ');
+  for (const m of splitWords(text)) {
+    if (m[1] !== undefined) {
+      const sep = m[1].replace(/\s+/g, ' ');
       tokens.push({ kind: 'separator', text: sep });
       continue;
     }
-    const units = toUnits(m[1]);
+    const units = toUnits(m[0]!);
     const syllables = units ? segment(units, 0) : null;
     if (!syllables) {
       valid = false;
-      tokens.push({ kind: 'separator', text: m[1].normalize('NFC') });
+      tokens.push({ kind: 'separator', text: m[0]!.normalize('NFC') });
       continue;
     }
     tokens.push(...syllables);
