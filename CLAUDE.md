@@ -20,6 +20,7 @@ Il riferimento del progetto è `docs/specifica.md`: non va reinterpretato né mo
 Vite + React + TypeScript, React Router, react-i18next (it predefinito, en), vite-plugin-pwa, lucide-react, Vitest, ESLint + Prettier, CSS semplice con variabili (niente Tailwind né librerie di componenti), font locali in `public/fonts`.
 
 Aggiunte in fase 1: Dexie (IndexedDB), @supabase/supabase-js (backup e login), Playwright (test end-to-end).
+Aggiunta in fase 2: ts-fsrs (MIT) per la programmazione dei ripassi.
 
 **Non cambiarlo senza chiedere conferma.** Motivo: lo stack è stato scelto per restare leggero, offline-first, senza server e compatibile con Capacitor (app mobile in una fase successiva). Un cambio di libreria può rompere queste garanzie.
 
@@ -35,6 +36,19 @@ Aggiunte in fase 1: Dexie (IndexedDB), @supabase/supabase-js (backup e login), P
 - **Pinyin**: si salva in tre forme (diacritici, numerica con `v` per ü e `5` per il neutro, senza toni per la ricerca) con le funzioni pure di `src/core/pinyin.ts`.
 - **Preferenze di visualizzazione** (tema, lingua, pinyin visibile, dimensione del testo) in localStorage per applicarle prima del disegno; le impostazioni dell'archivio (dispositivo, backup, promemoria) nella tabella `settings`.
 - Non importare dati dal vecchio progetto Hanzi: la migrazione è pianificata per una fase successiva.
+
+## Decisioni della fase 2 (da rispettare)
+
+- **SRS per competenza**: uno stato per ogni coppia lemma-competenza (`srsStates`, indice univoco `[lemmaId+competency]`), che esiste solo dopo la prima risposta. Cinque competenze: riconoscimento, recupero, ascolto, pinyin, frase con lacuna. Nessuna aggregazione in un solo "stato del lemma".
+- **Parametri**: `ts-fsrs` con i pesi di default e senza casualità sugli intervalli (`enable_fuzz: false`), uguali per tutte le competenze finché non ci sono dati per differenziarli. La versione è in `SRS_PARAMS_VERSION` (`src/core/srs.ts`) e va salvata in ogni stato; se cambia qualcosa, cambiarla. Il calcolo accetta l'orologio (`now`) per i test.
+- **Scrittura atomica**: ogni risposta scrive stato, riga in `reviews` (con `previousState`), contatore della sessione ed evento `review.answered` nella stessa transazione (`recordReview`). L'annullamento (`undoReview`) ripristina `previousState`, cancella la riga e scrive `review.undone`: il log degli eventi non perde mai nulla. Si annulla solo l'ultima risposta della coppia.
+- **Schema Dexie v3**: la v2 è vuota (identica alla v1) solo per allineare il numero a quello della specifica della fase; le migrazioni v1→v3 e v2→v3 sono testate. Lo schema vive in `src/data/db.ts` (`SCHEMA_V3`).
+- **Coda** (`src/core/studyQueue.ts`): ordine lessicografico trasparente, senza pesi numerici: 1) scaduti, 2) errori recenti non corretti (ultima risposta della coppia nelle ultime 24 ore = Again), 3) stati fragili (stabilità < 2 giorni e scadenza entro 24 ore) e modalità mai provate di lemmi introdotti prima di oggi, 4) nuovi lemmi nel limite giornaliero (si parte dalla categoria scelta, poi dal livello HSK più basso). La priorità decide **quali** elementi entrano; l'ordine nella sessione alterna le modalità, non ripete il lemma e tiene ogni modalità sotto il 40% (la quota sale solo se le modalità disponibili non bastano). La coda si costruisce a inizio sessione, non a ogni tocco.
+- **Nuovi lemmi**: il limite è sui lemmi (la prima risposta di un lemma è di oggi), non sulle carte. Un lemma nuovo parte dal riconoscimento; le altre modalità arrivano dal giorno dopo.
+- **Valutazione**: Again=1, Hard=2, Good=3, Easy=4. Una scelta sbagliata nelle modalità a scelta vale Again e si registra subito; da corretta si sceglie il voto.
+- **Pinyin negli esercizi**: nascosto nella domanda, visibile dopo la risposta e solo se il pulsante globale lo permette (la sola eccezione sono le opzioni della modalità Pinyin, che sono la risposta). Lo stato del pulsante è la preferenza di visualizzazione in localStorage (non c'è una seconda impostazione «pinyin di default» nella tabella `settings`).
+- **Impostazioni del ripasso** nella tabella `settings`: `srs.newCardsPerDay`, `srs.sessionMinutes`, `srs.enableSwipe`, `srs.competencies`.
+- **Nessun contenuto generato dall'AI** tocca gli stati SRS: solo risposte osservate dello studente.
 
 ## Regole di lavoro
 

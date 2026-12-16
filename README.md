@@ -6,7 +6,7 @@ App per studiare il cinese mandarino. Funziona nel browser, si può installare c
 
 La specifica completa del progetto è in [docs/specifica.md](docs/specifica.md).
 
-## Cosa fa l'app in questa fase (fase 1)
+## Cosa fa l'app (fasi 1 e 2)
 
 L'area **Archivio** è il tuo archivio personale di parole cinesi (lemmi), utilizzabile ogni giorno:
 
@@ -14,9 +14,10 @@ L'area **Archivio** è il tuo archivio personale di parole cinesi (lemmi), utili
 - cerchi per caratteri, pinyin (con o senza toni) o significato, con filtri e ordinamenti;
 - ogni lemma ha una scheda con frasi d'esempio, audio (sintesi vocale o registrazione tua) e la cronologia delle modifiche;
 - esporti e importi l'archivio in CSV (anche con Excel) e in JSON;
-- se lo configuri, fai il backup su Supabase.
+- se lo configuri, fai il backup su Supabase;
+- **ripassi** i lemmi ogni giorno, in cinque modalità, con un piano nella schermata **Oggi** (vedi «Come funziona il ripasso»).
 
-Oggi, Allenamento, Immersione e Statistiche sono ancora segnaposto. I dati restano **sul dispositivo** (nel browser): nessun server è necessario per studiare.
+Immersione e Statistiche sono ancora segnaposto. I dati restano **sul dispositivo** (nel browser): nessun server è necessario per studiare.
 
 ## Cosa serve prima di iniziare
 
@@ -65,6 +66,42 @@ Il pulsante **Pinyin** in alto mostra o nasconde il pinyin in tutta l'app. La di
 
 **Archiviare non cancella**: il lemma sparisce dalla lista ma resta (filtro "Archiviati"). L'eliminazione definitiva dei lemmi archiviati si fa solo da **Impostazioni**, con doppia conferma.
 
+## Come funziona il ripasso
+
+**Oggi** è la schermata iniziale. Mostra il piano del giorno: quanti ripassi sono in scadenza (per modalità), quanti lemmi nuovi puoi introdurre, il tempo stimato e, in una riga, perché la sessione contiene quello che contiene. Il pulsante **Inizia ripasso** apre la sessione. Se l'archivio è vuoto, ti invita a inserire il primo lemma.
+
+**Le cinque modalità.** Ogni lemma ha uno stato di memoria _separato_ per ogni modalità: puoi essere solido nel riconoscimento e fragile nell'ascolto.
+
+| Modalità         | Che cosa fai                                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Riconoscimento   | Vedi i caratteri, pensi al significato, rivela e valuta.                                                          |
+| Recupero         | Vedi il significato e scegli i caratteri tra 4 opzioni (oppure rivela e valuta).                                  |
+| Ascolto          | Senti la parola (audio tuo se c'è, altrimenti voce del dispositivo) e scegli tra 4 opzioni.                       |
+| Pinyin           | Vedi i caratteri e scegli il pinyin con i toni tra 4 opzioni.                                                     |
+| Frase con lacuna | Una frase d'esempio con la parola tolta: scegli la parola. Solo per i lemmi con una frase che contiene la parola. |
+
+Le opzioni sbagliate sono altri lemmi dell'archivio dello stesso livello HSK o della stessa categoria, non parole a caso. Il **pinyin resta nascosto** durante la domanda e compare dopo la risposta; il pulsante **Pinyin** in alto lo nasconde sempre.
+
+**I quattro voti.** Dopo ogni risposta dici com'è andata, e il programma decide quando ripresentarti la parola (algoritmo FSRS):
+
+- **Di nuovo** (1): non la ricordavi. Tornerà presto.
+- **Difficile** (2): l'hai ricordata con fatica.
+- **Bene** (3): l'hai ricordata come previsto.
+- **Facile** (4): nessuno sforzo; il prossimo ripasso sarà molto più lontano.
+
+Nelle modalità a scelta, una scelta sbagliata vale **Di nuovo** e viene registrata subito: l'app ti mostra la risposta giusta e che cosa avevi scelto.
+
+**Annullare.** Se tocchi per sbaglio, **Annulla ultima risposta** (o Ctrl+Z / Cmd+Z) rimette lo stato com'era e cancella quella risposta. Si può ripetere per tornare indietro di più risposte. Funziona anche subito dopo l'ultima carta.
+
+**Scorciatoie da tastiera.** Spazio mostra la risposta (e prosegue dopo un errore), i tasti 1–4 scelgono un'opzione o danno il voto, Ctrl+Z / Cmd+Z annulla.
+**Swipe sul telefono** (spento di default, si attiva in Impostazioni): destra = Bene, sinistra = Di nuovo, tocco = mostra la risposta.
+
+**Cosa contiene la sessione.** In quest'ordine: ripassi scaduti, errori recenti non ancora corretti (ultime 24 ore), stati fragili e modalità poco esercitate, nuovi lemmi (fino al limite giornaliero; si parte dalla categoria scelta o dai livelli HSK più bassi). Mai lo stesso lemma due volte di seguito, modalità alternate, nessuna modalità oltre il 40%. Le altre modalità di un lemma appena introdotto compaiono dal giorno dopo. La durata massima e il tempo di risposta medio limitano il numero di carte. Puoi **Saltare** una carta (torna in fondo) o **Terminare** quando vuoi; a fine sessione vedi solo conteggi, mai un punteggio.
+
+**Allenamento** apre la stessa sessione scegliendo le modalità da esercitare (anche una sola); le risposte contano per lo stato di quella modalità.
+
+**Impostazioni → Ripasso**: nuovi lemmi al giorno (1–50), durata della sessione (5–60 minuti; predefinita 15 sul telefono e 30 altrove), modalità attive, swipe, e **Reimposta lo stato di ripasso** (doppia conferma: azzera stati e storico delle risposte, non l'archivio).
+
 ## Come esportare (e importare)
 
 1. Apri **Archivio** → **Importa / esporta**.
@@ -110,8 +147,8 @@ In **Impostazioni → Memoria del dispositivo** vedi se il browser garantisce di
 
 ## Test
 
-- `npm run test` — test unitari (pinyin, CSV, ricerca, repository, migrazioni, backup, prestazioni).
-- `npm run test:e2e` — test end-to-end nel browser (creazione e ricerca, export, import). La prima volta può servire `npx playwright install chromium`.
+- `npm run test` — test unitari (pinyin, CSV, ricerca, repository, migrazioni, backup, SRS, coda di ripasso, esercizi, prestazioni).
+- `npm run test:e2e` — test end-to-end nel browser (archivio, ripasso, prestazioni con 5.000 lemmi). Con `E2E_PREVIEW=1` provano la build di produzione. La prima volta può servire `npx playwright install chromium`.
 - Le prove manuali da fare sul telefono sono in [docs/test-plan.md](docs/test-plan.md).
 
 ## Come verificare il deploy
@@ -141,7 +178,7 @@ Quando esce una nuova versione compare un avviso "Nuova versione disponibile, ri
 - `docs/` — la specifica del progetto
 - `src/app/` — shell, router, tema, lingua
 - `src/features/` — le schermate (una cartella per area)
-- `src/core/` — logica pura: pinyin, CSV, ricerca, validazione
+- `src/core/` — logica pura: pinyin, CSV, ricerca, validazione, SRS, coda di ripasso, esercizi
 - `src/data/` — accesso ai dati: IndexedDB con Dexie e backup su Supabase
 - `supabase/migrations/` — SQL della tabella dei backup
 - `e2e/` — test end-to-end

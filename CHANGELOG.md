@@ -2,6 +2,17 @@
 
 # Changelog
 
+## 0.3.0 — Fase 2: ripasso SRS multimodale e Oggi
+
+- Cinque modalità di ripasso con stato di memoria separato per lemma e modalità: riconoscimento, recupero, ascolto, pinyin, frase con lacuna. Programmazione FSRS con `ts-fsrs` (licenza MIT), parametri di default, versione dei parametri salvata in ogni stato.
+- Valutazione con Di nuovo, Difficile, Bene, Facile; una scelta sbagliata vale Di nuovo. Annullamento dell'ultima risposta (pulsante e Ctrl/Cmd+Z), scorciatoie da tastiera, swipe facoltativo sul telefono.
+- Coda con ordine lessicografico (scaduti, errori recenti, debolezze, nuovi), limite di nuovi lemmi al giorno, durata massima, varietà (mai lo stesso lemma di seguito, modalità alternate, al massimo il 40% per modalità). Costruzione misurata: circa 30 ms su 5.000 lemmi e 15.000 stati.
+- Opzioni sbagliate scelte tra lemmi reali dello stesso livello HSK o categoria.
+- Oggi: piano del giorno, motivo della selezione, conteggi di oggi. Allenamento: scelta delle modalità. Sessione a schermo intero (navigazione nascosta).
+- Impostazioni → Ripasso: nuovi lemmi al giorno, durata, modalità attive, swipe, reset dello stato di ripasso con doppia conferma.
+- Dati: schema Dexie versione 3 (nuove tabelle `srsStates`, `reviews`, `sessions`) con migrazione testata da v1 e v2; ogni risposta scrive stato, storico ed evento `review.answered` nella stessa transazione. Le nuove tabelle sono nel backup remoto e nell'export JSON; i backup vecchi si ripristinano senza toccare il ripasso locale.
+- Correzione: il rilevamento «offline» del backup non considera più offline gli ambienti senza `navigator.onLine`.
+
 ## 0.2.3 — Errori di backup leggibili e controllo della sessione
 
 - Gli errori di Supabase non compaiono più come "[object Object]": Impostazioni mostra il messaggio reale (testo, codice, dettagli), anche per "Backup ora" e per l'accesso con link magico.

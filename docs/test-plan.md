@@ -1,4 +1,4 @@
-<!-- Elenco delle prove manuali da fare sul telefono a ogni rilascio dell'archivio (fase 1). -->
+<!-- Elenco delle prove manuali da fare sul telefono a ogni rilascio (fasi 1 e 2). -->
 
 # Piano di prove manuali sul telefono
 
@@ -69,3 +69,21 @@ Da fare su un telefono reale (Android con Chrome e, se possibile, iPhone con Saf
 ## 10. Promemoria
 
 1. Dopo 7 giorni senza export compare "Scarica un backup del tuo archivio"; "Chiudi" lo nasconde per altri 7 giorni.
+
+## 11. Ripasso (fase 2)
+
+Prima: servono almeno 20 lemmi con pinyin e significato e almeno 5 frasi d'esempio che contengano la parola.
+
+1. **Oggi**: compare il saluto, il piano (ripassi in scadenza per modalità, nuovi lemmi, minuti stimati), il motivo in una riga e **Inizia ripasso**. Con l'archivio vuoto c'è l'invito a inserire il primo lemma.
+2. **Sessione intera**: premi **Inizia ripasso** e arriva in fondo (o fino a **Termina**). La barra di navigazione in basso scompare durante gli esercizi. Alla fine vedi solo carte viste, risposte corrette e tempo (nessun punteggio). Torna a **Oggi**: le carte viste e le sessioni completate sono aumentate.
+3. **Modalità**: nella sessione compaiono modalità diverse e mai lo stesso lemma due volte di seguito. Ascolto: si sente la voce (se manca una voce cinese compare l'avviso e «Mostra la risposta» resta usabile). Frase con lacuna: la parola non compare finché non rispondi.
+4. **Opzioni**: quelle sbagliate sono parole dell'archivio plausibili (stesso livello o categoria). Dopo una scelta sbagliata vedi che cosa hai scelto e la risposta giusta, e puoi andare avanti con **Avanti**.
+5. **Pinyin**: nascosto nella domanda di riconoscimento, recupero, ascolto e frase; compare dopo la risposta. Con il pulsante **Pinyin** spento non compare mai (tranne nelle opzioni della modalità Pinyin, che sono la risposta).
+6. **Annullamento**: dai una risposta, premi **Annulla ultima risposta**: la stessa carta torna e il contatore scende. Prova anche subito dopo l'ultima carta della sessione.
+7. **Swipe**: in Impostazioni → Ripasso attiva lo swipe; nella sessione scorri a destra (Bene), a sinistra (Di nuovo) e tocca la carta (mostra la risposta). Con lo swipe spento i gesti non fanno nulla.
+8. **Fine sessione**: la schermata «Sessione terminata» viene annunciata dal lettore di schermo (TalkBack o VoiceOver) e mostra i conteggi.
+9. **Nuovi lemmi**: in Impostazioni cambia «Nuovi lemmi al giorno» a 3: Oggi mostra «3 da introdurre» e, dopo averli fatti, «0 da introdurre».
+10. **Allenamento**: scegli una sola modalità e avvia: compaiono solo esercizi di quella modalità.
+11. **Reimposta**: Impostazioni → Reimposta il ripasso chiede due conferme; dopo, Oggi non ha più scadenze e l'archivio è intatto.
+12. **Backup**: dopo una sessione, in Impostazioni → Backup compare un nuovo backup entro un minuto; ripristinarlo su un altro dispositivo riporta anche il ripasso.
+13. **Offline**: con la modalità aereo la sessione funziona e le risposte restano salvate.
