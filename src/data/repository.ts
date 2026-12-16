@@ -8,9 +8,16 @@ import type {
   Lemma,
   LemmaInput,
   MediaAsset,
+  Competency,
+  Rating,
+  ReviewRecord,
+  SessionMode,
+  SrsState,
+  StudySession,
   Tag,
 } from '../core/model';
 import type { SearchParams } from '../core/search';
+import type { StudyData } from '../core/studyQueue';
 
 export interface LemmaListItem {
   lemma: Lemma;
@@ -43,6 +50,26 @@ export interface AudioFile {
   type: string;
   size: number;
   blob: Blob;
+}
+
+/** Una risposta dello studente da registrare. */
+export interface ReviewInput {
+  lemmaId: string;
+  competency: Competency;
+  rating: Rating;
+  responseMs: number;
+  sessionId: string | null;
+}
+
+export interface ReviewResult {
+  review: ReviewRecord;
+  state: SrsState;
+}
+
+/** Conteggi di oggi per la schermata Oggi (solo numeri, nessun grafico). */
+export interface TodayStats {
+  cardsSeen: number;
+  sessionsCompleted: number;
 }
 
 export interface ArchiveRepository {
@@ -98,6 +125,19 @@ export interface ArchiveRepository {
   previewCsvImport(text: string): Promise<ImportPlan>;
   applyCsvImport(plan: ImportPlan): Promise<ImportPlan>;
   restoreSnapshot(snapshot: ArchiveSnapshot, source: string): Promise<void>;
+
+  // Ripasso SRS (fase 2)
+  /** Legge i dati per costruire la coda del giorno. */
+  loadStudyData(now?: Date): Promise<StudyData>;
+  /** Registra una risposta: aggiorna lo stato, scrive lo storico e l'evento nella stessa transazione. */
+  recordReview(input: ReviewInput): Promise<ReviewResult>;
+  /** Annulla una risposta (solo l'ultima della coppia): ripristina lo stato precedente e cancella la riga. */
+  undoReview(reviewId: string): Promise<void>;
+  startSession(mode: SessionMode, plannedCount: number): Promise<StudySession>;
+  finishSession(id: string): Promise<StudySession | null>;
+  getTodayStats(now?: Date): Promise<TodayStats>;
+  /** Azzera stati e storico del ripasso (non l'archivio); lascia un evento "srs.reset". */
+  resetSrs(): Promise<{ states: number; reviews: number }>;
 
   // Impostazioni locali
   getSetting<T>(key: string): Promise<T | undefined>;

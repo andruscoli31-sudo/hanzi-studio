@@ -1,4 +1,4 @@
-// Tipi del modello dati: lemma, frase d'esempio, categoria, tag, audio, evento, istantanea dell'archivio.
+// Tipi del modello dati: lemma, frase d'esempio, categoria, tag, audio, ripasso SRS, evento, istantanea dell'archivio.
 
 export const PARTS_OF_SPEECH = [
   'noun',
@@ -103,9 +103,13 @@ export type EventType =
   | 'import'
   | 'export'
   | 'restore'
-  | 'backup';
+  | 'backup'
+  | 'review.answered'
+  | 'review.undone'
+  | 'srs.reset';
 
-export type EntityType = 'lemma' | 'example' | 'category' | 'tag' | 'media' | 'archive';
+export type EntityType =
+  'lemma' | 'example' | 'category' | 'tag' | 'media' | 'archive' | 'review';
 
 export interface ArchiveEvent {
   id: string;
@@ -115,6 +119,69 @@ export interface ArchiveEvent {
   payload: unknown;
   createdAt: string;
   deviceId: string;
+}
+
+/** Le cinque competenze della fase 2: ognuna ha uno stato di memoria separato per ogni lemma. */
+export const COMPETENCIES = [
+  'recognition', // carattere → significato
+  'recall', // significato → carattere
+  'listening', // audio → parola
+  'pinyin', // parola → pinyin con toni
+  'cloze', // frase con lacuna
+] as const;
+export type Competency = (typeof COMPETENCIES)[number];
+
+/** Valutazione dopo ogni risposta: Again = 1, Hard = 2, Good = 3, Easy = 4. */
+export type Rating = 1 | 2 | 3 | 4;
+
+/** Stato della carta secondo FSRS: 0 nuova, 1 in apprendimento, 2 in ripasso, 3 in riapprendimento. */
+export type MemoryPhase = 0 | 1 | 2 | 3;
+
+/** Stato di memoria di un lemma in una competenza (uno per coppia). Esiste solo dopo la prima risposta. */
+export interface SrsState {
+  id: string;
+  lemmaId: string;
+  competency: Competency;
+  /** Prossimo ripasso (ISO). */
+  due: string;
+  stability: number;
+  difficulty: number;
+  reps: number;
+  lapses: number;
+  state: MemoryPhase;
+  lastReview: string | null;
+  /** Versione dei parametri dell'algoritmo, per poter ricalcolare la storia. */
+  paramsVersion: string;
+  /** Campi interni di FSRS necessari per il calcolo successivo. */
+  learningSteps: number;
+  scheduledDays: number;
+  elapsedDays: number;
+  /** Data della prima risposta: serve a contare i lemmi introdotti oggi. */
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Una risposta dello studente. `previousState` serve per l'annullamento (null = prima risposta). */
+export interface ReviewRecord {
+  id: string;
+  lemmaId: string;
+  competency: Competency;
+  rating: Rating;
+  answeredAt: string;
+  responseMs: number;
+  sessionId: string | null;
+  previousState: SrsState | null;
+}
+
+export type SessionMode = 'today' | 'train';
+
+export interface StudySession {
+  id: string;
+  startedAt: string;
+  endedAt: string | null;
+  plannedCount: number;
+  completedCount: number;
+  mode: SessionMode;
 }
 
 export interface SettingEntry {
@@ -139,6 +206,10 @@ export interface ArchiveSnapshot {
     /** Audio: nei backup remoti solo i metadati; nell'export JSON locale anche i dati in base64. */
     mediaAssets: (Omit<MediaAsset, 'blob'> & { dataBase64?: string })[];
     events: ArchiveEvent[];
+    /** Ripasso (fase 2): assenti nei backup fatti con le versioni precedenti. */
+    srsStates?: SrsState[];
+    reviews?: ReviewRecord[];
+    sessions?: StudySession[];
   };
 }
 

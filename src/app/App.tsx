@@ -7,6 +7,7 @@ import { DataProvider } from './DataContext';
 import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
 import { TrainPage } from '../features/train';
+import { StudySessionPage } from '../features/study/StudySessionPage';
 import { ImmersionPage } from '../features/immersion';
 import { ArchiveRoutes } from '../features/archive';
 import { StatsPage } from '../features/stats';
@@ -42,6 +43,7 @@ export function App() {
               <Route element={<Layout />}>
                 <Route index element={<TodayPage />} />
                 <Route path="allenamento" element={<TrainPage />} />
+                <Route path="allenamento/sessione" element={<StudySessionPage />} />
                 <Route path="immersione" element={<ImmersionPage />} />
                 <Route path="archivio/*" element={<ArchiveRoutes />} />
                 <Route path="statistiche" element={<StatsPage />} />

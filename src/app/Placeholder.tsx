@@ -2,7 +2,7 @@
 import { useTranslation } from 'react-i18next';
 
 interface PlaceholderProps {
-  area: 'today' | 'train' | 'immersion' | 'archive' | 'stats';
+  area: 'immersion' | 'archive' | 'stats';
   phase: number;
 }
 

@@ -13,6 +13,7 @@ import { FONT_SIZES } from '../../app/preferences';
 import { StorageSection } from './StorageSection';
 import { BackupSection } from './BackupSection';
 import { DangerZone } from './DangerZone';
+import { StudySettingsSection } from './StudySettingsSection';
 
 const THEMES: ThemePreference[] = ['system', 'light', 'dark'];
 
@@ -116,6 +117,7 @@ export function SettingsPage() {
         <p className="field__hint">{t('settings.pinyin.hint')}</p>
       </fieldset>
 
+      <StudySettingsSection />
       <StorageSection />
       <BackupSection />
 

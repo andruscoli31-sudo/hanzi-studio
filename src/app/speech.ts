@@ -13,7 +13,10 @@ function isChinese(v: SpeechSynthesisVoice): boolean {
 }
 
 /** Le voci a volte arrivano in ritardo: aspetta l'evento voiceschanged per al massimo 1,5 secondi. */
-async function loadVoices(synth: SpeechSynthesis): Promise<SpeechSynthesisVoice[]> {
+async function loadVoices(
+  synth: SpeechSynthesis,
+  timeoutMs = 1500,
+): Promise<SpeechSynthesisVoice[]> {
   const voices = synth.getVoices();
   if (voices.length) return voices;
   return new Promise((resolve) => {
@@ -22,16 +25,16 @@ async function loadVoices(synth: SpeechSynthesis): Promise<SpeechSynthesisVoice[
       resolve(synth.getVoices());
     };
     synth.addEventListener?.('voiceschanged', done);
-    setTimeout(done, 1500);
+    setTimeout(done, timeoutMs);
   });
 }
 
-export async function findChineseVoice(): Promise<
-  SpeechSynthesisVoice | null | 'unsupported'
-> {
+export async function findChineseVoice(
+  timeoutMs = 1500,
+): Promise<SpeechSynthesisVoice | null | 'unsupported'> {
   if (typeof window === 'undefined' || !('speechSynthesis' in window))
     return 'unsupported';
-  const voices = await loadVoices(window.speechSynthesis);
+  const voices = await loadVoices(window.speechSynthesis, timeoutMs);
   return (
     voices.find((v) => v.lang.toLowerCase().replace('_', '-') === 'zh-cn') ??
     voices.find(isChinese) ??
@@ -51,4 +54,12 @@ export async function speakChinese(text: string): Promise<SpeakResult> {
   u.rate = 0.9;
   synth.speak(u);
   return 'ok';
+}
+
+let voiceCheck: Promise<boolean> | null = null;
+
+/** Il dispositivo ha una voce cinese? Controllo breve, fatto una sola volta (serve a decidere se proporre l'ascolto). */
+export function isChineseVoiceAvailable(): Promise<boolean> {
+  voiceCheck ??= findChineseVoice(800).then((v) => v !== null && v !== 'unsupported');
+  return voiceCheck;
 }

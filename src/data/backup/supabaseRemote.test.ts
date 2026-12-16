@@ -8,6 +8,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ArchiveSnapshot } from '../../core/model';
 import { SupabaseBackupService } from './supabaseRemote';
 import { errorMessage } from '../../core/errorMessage';
+import { HanziDb } from '../db';
+import { DexieArchiveRepository } from '../dexieRepository';
+import { BackupScheduler } from './scheduler';
 
 // Colonne della tabella "backups" lette dalla migrazione SQL versionata.
 const sql = readFileSync('supabase/migrations/0001_backups.sql', 'utf-8');
@@ -301,5 +304,69 @@ describe('messaggi di errore del backup', () => {
     expect(err).toBeInstanceOf(Error);
     expect((err as Error).message).not.toContain('[object Object]');
     expect((err as Error).message.length).toBeGreaterThan(5);
+  });
+});
+
+// Il ripasso (stati SRS, storico, sessioni) deve arrivare nel backup remoto, non solo nell'esportazione locale.
+describe('backup remoto con il ripasso', () => {
+  it('una risposta di ripasso fa partire il backup e il JSON salvato contiene stati e storico', async () => {
+    rows = [];
+    const svc = new SupabaseBackupService({ url: base, anonKey: 'chiave-anon-di-prova' });
+    const client = await (
+      svc as unknown as { client(): Promise<SupabaseClient> }
+    ).client();
+    await client.auth.setSession({ access_token: TOKEN, refresh_token: 'r' });
+
+    const repo = new DexieArchiveRepository(new HanziDb('test-backup-srs'), '0.3.0');
+    await repo.init();
+    await repo.setSetting('backup.lastAt', '2026-01-01T00:00:00.000Z'); // non è il primo accesso
+    const scheduler = new BackupScheduler(repo, svc, { delayMs: 20, retryMs: 20 });
+    await scheduler.start();
+
+    const lemma = await repo.createLemma({
+      simplified: '书',
+      pinyin: 'shu1',
+      meaningsIt: ['libro'],
+      meaningsEn: [],
+      partOfSpeech: null,
+      hskLevel: 1,
+      notes: '',
+      categoryId: null,
+      tags: [],
+    });
+    await expect.poll(() => rows.length, { timeout: 3000 }).toBeGreaterThan(0);
+    const before = rows.length;
+    const session = await repo.startSession('today', 1);
+    await repo.recordReview({
+      lemmaId: lemma.id,
+      competency: 'recognition',
+      rating: 3,
+      responseMs: 4000,
+      sessionId: session.id,
+    });
+    await expect.poll(() => rows.length, { timeout: 3000 }).toBeGreaterThan(before);
+    scheduler.stop();
+
+    const last = rows[rows.length - 1];
+    const payload = last.payload as ArchiveSnapshot;
+    expect(payload.schemaVersion).toBe(3);
+    expect(payload.data.srsStates).toHaveLength(1);
+    expect(payload.data.srsStates![0]).toMatchObject({
+      lemmaId: lemma.id,
+      competency: 'recognition',
+    });
+    expect(payload.data.reviews).toHaveLength(1);
+    expect(payload.data.sessions).toHaveLength(1);
+    expect(payload.data.events.map((e) => e.type)).toContain('review.answered');
+
+    // E si può ripristinare da quel backup su un archivio vuoto.
+    const other = new DexieArchiveRepository(
+      new HanziDb('test-backup-srs-restore'),
+      '0.3.0',
+    );
+    await other.init();
+    await other.restoreSnapshot(await svc.fetch(last.id), 'backup di prova');
+    expect(await other.db.srsStates.count()).toBe(1);
+    expect(await other.db.reviews.count()).toBe(1);
   });
 });

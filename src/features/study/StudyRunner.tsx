@@ -1,0 +1,429 @@
+// Sessione di ripasso: coda, esercizio corrente, valutazione, annullamento, scorciatoie da tastiera e swipe.
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SkipForward, Square, Undo2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { buildExercise, hashString, seededRandom } from '../../core/exercises';
+import type { Exercise, ExerciseOption } from '../../core/exercises';
+import { classifyGesture } from '../../core/gesture';
+import type { Rating, ReviewRecord, StudySession } from '../../core/model';
+import type { QueueItem, StudyData } from '../../core/studyQueue';
+import type { StudySettings } from '../../core/studySettings';
+import { errorMessage } from '../../core/errorMessage';
+import type { ArchiveRepository } from '../../data/repository';
+import { ExerciseCard } from './ExerciseCard';
+import type { Phase } from './ExerciseCard';
+import { RatingBar } from './RatingBar';
+import { SessionSummary } from './SessionSummary';
+import { useLemmaAudio } from './useLemmaAudio';
+
+interface Props {
+  repo: ArchiveRepository;
+  data: StudyData;
+  settings: StudySettings;
+  session: StudySession;
+  initialQueue: QueueItem[];
+  onRestart: () => void;
+}
+
+interface HistoryEntry {
+  review: ReviewRecord;
+  item: QueueItem;
+}
+
+/** Tempo minimo tra due risposte da tastiera: evita che un tasto premuto due volte valuti subito la risposta. */
+const KEY_LOCK_MS = 300;
+
+const isTextTarget = (el: EventTarget | null) =>
+  el instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName);
+const isButtonTarget = (el: EventTarget | null) =>
+  el instanceof HTMLElement && el.closest('button, a, summary') !== null;
+
+export function StudyRunner({
+  repo,
+  data,
+  settings,
+  session,
+  initialQueue,
+  onRestart,
+}: Props) {
+  const { t } = useTranslation();
+  const [queue, setQueue] = useState<QueueItem[]>(initialQueue);
+  const [done, setDone] = useState(false);
+  const [stats, setStats] = useState({ seen: 0, correct: 0, ms: 0 });
+  const [historyCount, setHistoryCount] = useState(0);
+  /** Cambia a ogni modifica della coda, così la scheda e la fase si azzerano da sole. */
+  const [presentation, setPresentation] = useState(0);
+  const [loaded, setLoaded] = useState<{ key: string; exercise: Exercise } | null>(null);
+  const [phaseState, setPhaseState] = useState<{ key: string; phase: Phase } | null>(
+    null,
+  );
+  const [audioProblem, setAudioProblem] = useState<string | null>(null);
+  const [message, setMessage] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [startedAt] = useState(() => Date.now());
+  const [elapsedMs, setElapsedMs] = useState(0);
+
+  const history = useRef<HistoryEntry[]>([]);
+  const shownAt = useRef(0);
+  const answerMs = useRef(0);
+  const lockUntil = useRef(0);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const head = queue[0];
+  const key = head ? `${head.lemmaId}|${head.competency}|${presentation}` : '';
+  const exercise = loaded && loaded.key === key ? loaded.exercise : null;
+  const phase = useMemo<Phase>(
+    () =>
+      phaseState && phaseState.key === key ? phaseState.phase : { kind: 'question' },
+    [phaseState, key],
+  );
+  const lemmaById = useMemo(
+    () => new Map(data.lemmas.map((l) => [l.id, l])),
+    [data.lemmas],
+  );
+  const lemma = head ? lemmaById.get(head.lemmaId) : undefined;
+  const play = useLemmaAudio(repo, head?.lemmaId ?? '', lemma?.simplified ?? '');
+
+  // Costruisce l'esercizio della testa della coda (le frasi d'esempio si leggono solo per la lacuna).
+  useEffect(() => {
+    if (!head || done) return;
+    let alive = true;
+    void (async () => {
+      const target = lemmaById.get(head.lemmaId);
+      if (!target) return;
+      const examples =
+        head.competency === 'cloze' ? await repo.listExamples(target.id) : [];
+      const reps =
+        data.states.find(
+          (s) => s.lemmaId === target.id && s.competency === head.competency,
+        )?.reps ?? 0;
+      const built = buildExercise({
+        competency: head.competency,
+        lemma: target,
+        pool: data.lemmas,
+        examples,
+        rng: seededRandom(hashString(`${session.id}|${key}`)),
+        rotation: reps,
+      });
+      if (!alive) return;
+      shownAt.current = performance.now();
+      setLoaded({ key, exercise: built });
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [head, key, done, data, lemmaById, repo, session.id]);
+
+  // Ascolto: si prova a riprodurre da soli; se il browser lo impedisce resta il pulsante.
+  useEffect(() => {
+    if (!exercise || exercise.competency !== 'listening') return;
+    let alive = true;
+    void play().then((result) => {
+      if (alive && (result === 'noVoice' || result === 'unsupported'))
+        setAudioProblem(key);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [exercise, key, play]);
+
+  const setPhase = useCallback((p: Phase) => setPhaseState({ key, phase: p }), [key]);
+
+  const finish = useCallback(async () => {
+    setElapsedMs(Date.now() - startedAt);
+    setDone(true);
+    try {
+      await repo.finishSession(session.id);
+    } catch (e) {
+      setMessage(t('study.errorSave', { message: errorMessage(e) }));
+    }
+  }, [repo, session.id, startedAt, t]);
+
+  /** Registra la risposta nello stato SRS; restituisce false se la scrittura è fallita. */
+  const commit = useCallback(
+    async (item: QueueItem, rating: Rating, responseMs: number): Promise<boolean> => {
+      try {
+        const { review } = await repo.recordReview({
+          lemmaId: item.lemmaId,
+          competency: item.competency,
+          rating,
+          responseMs,
+          sessionId: session.id,
+        });
+        history.current.push({ review, item });
+        setHistoryCount(history.current.length);
+        setStats((s) => ({
+          seen: s.seen + 1,
+          correct: s.correct + (rating >= 2 ? 1 : 0),
+          ms: s.ms + responseMs,
+        }));
+        return true;
+      } catch (e) {
+        setMessage(t('study.errorSave', { message: errorMessage(e) }));
+        return false;
+      }
+    },
+    [repo, session.id, t],
+  );
+
+  /** Passa all'elemento successivo, o chiude la sessione se la coda è finita o il tempo è scaduto. */
+  const advance = useCallback(() => {
+    const timeUp = Date.now() - startedAt >= settings.sessionMinutes * 60_000;
+    setMessage('');
+    if (queue.length <= 1 || timeUp) {
+      setQueue([]);
+      void finish();
+      return;
+    }
+    setQueue(queue.slice(1));
+    setPresentation((p) => p + 1);
+  }, [queue, settings.sessionMinutes, startedAt, finish]);
+
+  const reveal = useCallback(() => {
+    if (!exercise || phase.kind !== 'question') return;
+    answerMs.current = performance.now() - shownAt.current;
+    setPhase({ kind: 'revealed' });
+  }, [exercise, phase.kind, setPhase]);
+
+  const rate = useCallback(
+    async (rating: Rating) => {
+      if (!head || busy) return;
+      const canRate =
+        phase.kind === 'revealed' || (phase.kind === 'chosen' && phase.correct);
+      if (!canRate) return;
+      setBusy(true);
+      lockUntil.current = Date.now() + KEY_LOCK_MS;
+      const ok = await commit(head, rating, answerMs.current);
+      setBusy(false);
+      if (ok) advance();
+    },
+    [head, busy, phase, commit, advance],
+  );
+
+  const choose = useCallback(
+    async (option: ExerciseOption) => {
+      if (!head || !exercise || busy || phase.kind !== 'question') return;
+      answerMs.current = performance.now() - shownAt.current;
+      setPhase({ kind: 'chosen', optionId: option.lemmaId, correct: option.correct });
+      lockUntil.current = Date.now() + KEY_LOCK_MS;
+      if (!option.correct) {
+        // Una scelta sbagliata è un "Again": si registra subito, senza chiedere il voto.
+        setBusy(true);
+        await commit(head, 1, answerMs.current);
+        setBusy(false);
+      }
+    },
+    [head, exercise, busy, phase.kind, commit, setPhase],
+  );
+
+  const next = useCallback(() => {
+    if (busy || phase.kind !== 'chosen' || phase.correct) return;
+    advance();
+  }, [busy, phase, advance]);
+
+  const skip = useCallback(() => {
+    if (busy || queue.length < 2) return;
+    setQueue([...queue.slice(1), queue[0]]);
+    setPresentation((p) => p + 1);
+    setMessage('');
+  }, [busy, queue]);
+
+  const undo = useCallback(async () => {
+    const last = history.current[history.current.length - 1];
+    if (!last || busy) return;
+    setBusy(true);
+    try {
+      await repo.undoReview(last.review.id);
+      history.current.pop();
+      setHistoryCount(history.current.length);
+      setStats((s) => ({
+        seen: Math.max(0, s.seen - 1),
+        correct: Math.max(0, s.correct - (last.review.rating >= 2 ? 1 : 0)),
+        ms: Math.max(0, s.ms - last.review.responseMs),
+      }));
+      // L'elemento annullato torna in testa e si riprova subito (da fine sessione si riapre).
+      setQueue((q) => [last.item, ...q]);
+      setPresentation((p) => p + 1);
+      setDone(false);
+      setMessage(t('study.undone'));
+    } catch (e) {
+      setMessage(t('study.errorSave', { message: errorMessage(e) }));
+    } finally {
+      setBusy(false);
+    }
+  }, [repo, busy, t]);
+
+  // Scorciatoie: Spazio rivela o prosegue, 1-4 scelgono o valutano, Ctrl/Cmd+Z annulla.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (isTextTarget(e.target) || e.altKey) return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+        e.preventDefault();
+        void undo();
+        return;
+      }
+      if (e.ctrlKey || e.metaKey || done || !exercise) return;
+      // Il blocco anti doppio tasto vale per i voti e per «Avanti», non per rivelare la risposta.
+      const locked = Date.now() < lockUntil.current;
+      if (e.key === ' ' && !isButtonTarget(e.target)) {
+        e.preventDefault();
+        if (phase.kind === 'question') reveal();
+        else if (!locked) next();
+      } else if (e.key >= '1' && e.key <= '4' && !locked) {
+        const n = Number(e.key);
+        if (phase.kind === 'question' && exercise.kind === 'choice') {
+          const option = exercise.options[n - 1];
+          if (option) void choose(option);
+        } else {
+          void rate(n as Rating);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [undo, done, exercise, phase.kind, reveal, next, choose, rate]);
+
+  // Swipe (solo se attivo in Impostazioni): destra = Good, sinistra = Again, tocco = rivela.
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!settings.enableSwipe || !el) return;
+    let start: { x: number; y: number; t: number } | null = null;
+    const onStart = (e: TouchEvent) => {
+      const p = e.changedTouches[0];
+      start = { x: p.clientX, y: p.clientY, t: Date.now() };
+    };
+    const onEnd = (e: TouchEvent) => {
+      if (!start || isButtonTarget(e.target)) return;
+      const p = e.changedTouches[0];
+      const gesture = classifyGesture(
+        p.clientX - start.x,
+        p.clientY - start.y,
+        Date.now() - start.t,
+      );
+      start = null;
+      if (gesture === 'tap' && phase.kind === 'question') reveal();
+      else if (gesture === 'right') void rate(3);
+      else if (gesture === 'left') void rate(1);
+    };
+    el.addEventListener('touchstart', onStart, { passive: true });
+    el.addEventListener('touchend', onEnd, { passive: true });
+    return () => {
+      el.removeEventListener('touchstart', onStart);
+      el.removeEventListener('touchend', onEnd);
+    };
+  }, [settings.enableSwipe, phase.kind, reveal, rate, exercise]);
+
+  if (done) {
+    return (
+      <SessionSummary
+        stats={{
+          seen: stats.seen,
+          correct: stats.correct,
+          elapsedMs,
+        }}
+        canUndo={historyCount > 0}
+        onUndo={() => void undo()}
+        onAgain={onRestart}
+        message={message}
+      />
+    );
+  }
+
+  const canRate = phase.kind === 'revealed' || (phase.kind === 'chosen' && phase.correct);
+  const wrong = phase.kind === 'chosen' && !phase.correct;
+  const chosen =
+    exercise && phase.kind === 'chosen'
+      ? exercise.options.find((o) => o.lemmaId === phase.optionId)
+      : undefined;
+  const total = stats.seen + queue.length;
+
+  return (
+    <section className="session" aria-labelledby="session-title">
+      <h1 id="session-title" className="sr-only">
+        {t('study.title')}
+      </h1>
+      <div className="session__bar">
+        <p className="session__progress" aria-live="off">
+          {t('study.progress', { done: stats.seen, total })}
+        </p>
+        <progress
+          value={stats.seen}
+          max={Math.max(1, total)}
+          aria-label={t('study.progressLabel')}
+        />
+        <div className="toolbar">
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => void undo()}
+            disabled={historyCount === 0 || busy}
+            aria-keyshortcuts="Control+Z Meta+Z"
+          >
+            <Undo2 aria-hidden="true" /> {t('study.undo')}
+          </button>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={skip}
+            disabled={queue.length < 2 || busy}
+          >
+            <SkipForward aria-hidden="true" /> {t('study.skip')}
+          </button>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => void finish()}
+          >
+            <Square aria-hidden="true" /> {t('study.end')}
+          </button>
+        </div>
+      </div>
+
+      <div ref={cardRef} className="card session__card" tabIndex={-1}>
+        {exercise ? (
+          <ExerciseCard
+            exercise={exercise}
+            phase={phase}
+            onReveal={reveal}
+            onChoose={(o) => void choose(o)}
+            onPlay={() => void play()}
+            audioProblem={audioProblem === key}
+          />
+        ) : (
+          <p>{t('common.loading')}</p>
+        )}
+      </div>
+
+      <div role="status" aria-live="polite" className="session__feedback">
+        {phase.kind === 'chosen' && phase.correct && <p>{t('study.feedback.correct')}</p>}
+        {wrong && exercise && (
+          <p>
+            {t('study.feedback.wrong', {
+              chosen: chosen?.lemma.simplified ?? '',
+              pinyin: chosen?.lemma.pinyin ?? '',
+              meaning: chosen?.lemma.meaningsIt.join('; ') ?? '',
+              word: exercise.lemma.simplified,
+              answerPinyin: exercise.lemma.pinyin,
+              answerMeaning: exercise.lemma.meaningsIt.join('; '),
+            })}
+          </p>
+        )}
+        {message && <p>{message}</p>}
+      </div>
+
+      {canRate && <RatingBar onRate={(r) => void rate(r)} disabled={busy} />}
+      {wrong && (
+        <button
+          type="button"
+          className="button"
+          onClick={next}
+          disabled={busy}
+          aria-keyshortcuts="Space"
+        >
+          {t('study.next')}
+        </button>
+      )}
+      <p className="muted small">{t('study.shortcuts')}</p>
+    </section>
+  );
+}

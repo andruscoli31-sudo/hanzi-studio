@@ -6,6 +6,7 @@ import { cleanHanzi } from '../core/hanzi';
 import { newId } from '../core/id';
 import { cleanLemmaInput } from '../core/lemmaValidation';
 import { normalizeTagName } from '../core/model';
+import { COMPETENCIES } from '../core/model';
 import type {
   ArchiveEvent,
   ArchiveSnapshot,
@@ -16,8 +17,15 @@ import type {
   Lemma,
   LemmaInput,
   MediaAsset,
+  ReviewRecord,
+  SessionMode,
   Tag,
+  StudySession,
 } from '../core/model';
+import { scheduleReview } from '../core/srs';
+import { ERROR_WINDOW_MS, startOfLocalDay } from '../core/studyQueue';
+import type { StudyData } from '../core/studyQueue';
+import { clozeSegments } from '../core/exercises';
 import { pinyinNormalize, pinyinPlain, pinyinToNumeric } from '../core/pinyin';
 import { indexLemma, searchLemmas } from '../core/search';
 import type { IndexedLemma, SearchParams } from '../core/search';
@@ -29,7 +37,10 @@ import type {
   LemmaDetails,
   LemmaListItem,
   NewExample,
+  ReviewInput,
+  ReviewResult,
   TagWithCount,
+  TodayStats,
 } from './repository';
 
 export const SETTING_DEVICE_ID = 'deviceId';
@@ -80,6 +91,11 @@ export class DexieArchiveRepository implements ArchiveRepository {
 
   private changed(): void {
     this.cache = null;
+    this.listeners.forEach((l) => l());
+  }
+
+  /** Avvisa chi ascolta (per esempio il backup) senza svuotare la cache dei lemmi: i lemmi non sono cambiati. */
+  private notify(): void {
     this.listeners.forEach((l) => l());
   }
 
@@ -349,11 +365,15 @@ export class DexieArchiveRepository implements ArchiveRepository {
         this.db.lemmaTags,
         this.db.examples,
         this.db.mediaAssets,
+        this.db.srsStates,
+        this.db.reviews,
         this.db.events,
       ],
       async () => {
         const archived = await this.db.lemmas.filter((l) => l.archived).toArray();
         for (const l of archived) {
+          await this.db.srsStates.where('lemmaId').equals(l.id).delete();
+          await this.db.reviews.where('lemmaId').equals(l.id).delete();
           await this.db.lemmaTags.where('lemmaId').equals(l.id).delete();
           await this.db.mediaAssets.where('lemmaId').equals(l.id).delete();
           const examples = await this.db.examples
@@ -674,6 +694,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.lemmaTags,
         db.mediaAssets,
         db.events,
+        db.srsStates,
+        db.reviews,
+        db.sessions,
       ],
       async () => {
         const media = await db.mediaAssets.toArray();
@@ -697,6 +720,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
             lemmaTags: await db.lemmaTags.toArray(),
             mediaAssets,
             events: await db.events.orderBy('createdAt').toArray(),
+            srsStates: await db.srsStates.toArray(),
+            reviews: await db.reviews.orderBy('answeredAt').toArray(),
+            sessions: await db.sessions.toArray(),
           },
         };
       },
@@ -773,6 +799,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.lemmaTags,
         db.mediaAssets,
         db.events,
+        db.srsStates,
+        db.reviews,
+        db.sessions,
       ],
       async () => {
         // Gli audio senza dati nel backup restano quelli locali, se il lemma esiste ancora.
@@ -803,6 +832,17 @@ export class DexieArchiveRepository implements ArchiveRepository {
         await db.tags.bulkAdd(d.tags);
         await db.lemmaTags.bulkAdd(d.lemmaTags);
         await db.mediaAssets.bulkAdd(restoredMedia);
+        // Ripasso: i backup delle versioni precedenti non lo contengono e lasciano quello locale com'è.
+        if (d.srsStates) {
+          await Promise.all([
+            db.srsStates.clear(),
+            db.reviews.clear(),
+            db.sessions.clear(),
+          ]);
+          await db.srsStates.bulkAdd(d.srsStates);
+          await db.reviews.bulkAdd(d.reviews ?? []);
+          await db.sessions.bulkAdd(d.sessions ?? []);
+        }
         // Il log è immutabile: si aggiungono gli eventi del backup che mancano, senza cancellarne.
         await db.events.bulkPut(d.events);
         await this.log('restore', 'archive', 'archive', {
@@ -814,6 +854,195 @@ export class DexieArchiveRepository implements ArchiveRepository {
       },
     );
     this.changed();
+  }
+
+  // ---------- ripasso SRS ----------
+
+  async loadStudyData(now: Date = this.now()): Promise<StudyData> {
+    const cache = await this.load();
+    const lemmas = cache.indexed.filter((i) => !i.lemma.archived).map((i) => i.lemma);
+    const cutoff = new Date(now.getTime() - ERROR_WINDOW_MS).toISOString();
+    const [states, recent, last, examples, audioIds] = await Promise.all([
+      this.db.srsStates.toArray(),
+      this.db.reviews.where('answeredAt').aboveOrEqual(cutoff).toArray(),
+      this.db.reviews.orderBy('answeredAt').reverse().limit(200).toArray(),
+      this.db.examples.toArray(),
+      // Solo le chiavi dell'indice: non si caricano i file audio.
+      this.db.mediaAssets.orderBy('lemmaId').uniqueKeys(),
+    ]);
+    const reviews = [...new Map([...recent, ...last].map((r) => [r.id, r])).values()];
+    const clozeLemmaIds = new Set<string>();
+    for (const ex of examples) {
+      for (const id of ex.lemmaIds) {
+        const lemma = cache.byId.get(id);
+        if (lemma && clozeSegments(ex.chinese, lemma.simplified)) clozeLemmaIds.add(id);
+      }
+    }
+    return {
+      lemmas,
+      states,
+      reviews,
+      clozeLemmaIds,
+      audioLemmaIds: new Set(audioIds.map(String)),
+    };
+  }
+
+  async recordReview(input: ReviewInput): Promise<ReviewResult> {
+    if (![1, 2, 3, 4].includes(input.rating)) throw new Error('Valutazione non valida');
+    if (!COMPETENCIES.includes(input.competency)) throw new Error('Modalità non valida');
+    await this.getDeviceId();
+    const now = this.now();
+    const db = this.db;
+    const result = await db.transaction(
+      'rw',
+      [db.lemmas, db.srsStates, db.reviews, db.sessions, db.events],
+      async () => {
+        if (!(await db.lemmas.get(input.lemmaId))) throw new Error('Lemma non trovato');
+        const previous =
+          (await db.srsStates
+            .where('[lemmaId+competency]')
+            .equals([input.lemmaId, input.competency])
+            .first()) ?? null;
+        const state = scheduleReview(
+          previous,
+          { lemmaId: input.lemmaId, competency: input.competency, newId },
+          input.rating,
+          now,
+        );
+        const review: ReviewRecord = {
+          id: newId(),
+          lemmaId: input.lemmaId,
+          competency: input.competency,
+          rating: input.rating,
+          answeredAt: now.toISOString(),
+          responseMs: Math.max(0, Math.round(input.responseMs)),
+          sessionId: input.sessionId,
+          previousState: previous,
+        };
+        await db.srsStates.put(state);
+        await db.reviews.add(review);
+        if (input.sessionId) {
+          const session = await db.sessions.get(input.sessionId);
+          if (session) {
+            await db.sessions.update(session.id, {
+              completedCount: session.completedCount + 1,
+            });
+          }
+        }
+        await this.log('review.answered', 'review', input.lemmaId, {
+          reviewId: review.id,
+          competency: input.competency,
+          rating: input.rating,
+          responseMs: review.responseMs,
+          sessionId: input.sessionId,
+          due: state.due,
+          first: previous === null,
+        });
+        return { review, state };
+      },
+    );
+    this.notify();
+    return result;
+  }
+
+  async undoReview(reviewId: string): Promise<void> {
+    await this.getDeviceId();
+    const db = this.db;
+    await db.transaction(
+      'rw',
+      [db.srsStates, db.reviews, db.sessions, db.events],
+      async () => {
+        const review = await db.reviews.get(reviewId);
+        if (!review) throw new Error('Risposta non trovata');
+        // Si annulla solo l'ultima risposta della coppia: le successive partono dallo stato che questa ha prodotto.
+        const myReps = review.previousState?.reps ?? 0;
+        const later = await db.reviews
+          .where('[lemmaId+competency]')
+          .equals([review.lemmaId, review.competency])
+          .filter((r) => r.id !== review.id && (r.previousState?.reps ?? 0) > myReps)
+          .count();
+        if (later > 0)
+          throw new Error('Si può annullare solo l’ultima risposta di una modalità');
+        if (review.previousState) await db.srsStates.put(review.previousState);
+        else {
+          await db.srsStates
+            .where('[lemmaId+competency]')
+            .equals([review.lemmaId, review.competency])
+            .delete();
+        }
+        await db.reviews.delete(review.id);
+        if (review.sessionId) {
+          const session = await db.sessions.get(review.sessionId);
+          if (session) {
+            await db.sessions.update(session.id, {
+              completedCount: Math.max(0, session.completedCount - 1),
+            });
+          }
+        }
+        await this.log('review.undone', 'review', review.lemmaId, {
+          reviewId: review.id,
+          competency: review.competency,
+          rating: review.rating,
+          sessionId: review.sessionId,
+        });
+      },
+    );
+    this.notify();
+  }
+
+  async startSession(mode: SessionMode, plannedCount: number): Promise<StudySession> {
+    const session: StudySession = {
+      id: newId(),
+      startedAt: this.iso(),
+      endedAt: null,
+      plannedCount,
+      completedCount: 0,
+      mode,
+    };
+    await this.db.sessions.add(session);
+    this.notify();
+    return session;
+  }
+
+  async finishSession(id: string): Promise<StudySession | null> {
+    const session = await this.db.sessions.get(id);
+    if (!session) return null;
+    // Si può richiamare dopo un annullamento a fine sessione: la data di chiusura si aggiorna.
+    const done = { ...session, endedAt: this.iso() };
+    await this.db.sessions.put(done);
+    this.notify();
+    return done;
+  }
+
+  async getTodayStats(now: Date = this.now()): Promise<TodayStats> {
+    const start = startOfLocalDay(now).toISOString();
+    const [cardsSeen, sessions] = await Promise.all([
+      this.db.reviews.where('answeredAt').aboveOrEqual(start).count(),
+      this.db.sessions.where('startedAt').aboveOrEqual(start).toArray(),
+    ]);
+    return {
+      cardsSeen,
+      sessionsCompleted: sessions.filter((s) => s.endedAt && s.completedCount > 0).length,
+    };
+  }
+
+  async resetSrs(): Promise<{ states: number; reviews: number }> {
+    await this.getDeviceId();
+    const db = this.db;
+    const counts = await db.transaction(
+      'rw',
+      [db.srsStates, db.reviews, db.events],
+      async () => {
+        const states = await db.srsStates.count();
+        const reviews = await db.reviews.count();
+        await db.srsStates.clear();
+        await db.reviews.clear();
+        await this.log('srs.reset', 'archive', 'archive', { states, reviews });
+        return { states, reviews };
+      },
+    );
+    this.notify();
+    return counts;
   }
 
   // ---------- impostazioni ----------

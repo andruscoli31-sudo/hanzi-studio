@@ -1,5 +1,5 @@
 // Shell dell'app: intestazione (pinyin, impostazioni), navigazione (barra in basso o laterale) e contenuto.
-import { NavLink, Link, Outlet } from 'react-router-dom';
+import { NavLink, Link, Outlet, useMatch } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Settings, Languages } from 'lucide-react';
 import { AREAS } from './areas';
@@ -8,12 +8,15 @@ import { BackupReminder } from './BackupReminder';
 import { usePreferences } from './PreferencesProvider';
 
 interface LayoutProps {
-  /** Se vero nasconde la navigazione (per gli esercizi). Predisposto, non ancora usato. */
+  /** Se vero nasconde la navigazione. Si attiva comunque da solo durante la sessione di ripasso. */
   immersive?: boolean;
 }
 
-export function Layout({ immersive = false }: LayoutProps) {
+export function Layout({ immersive: forced = false }: LayoutProps) {
   const { t } = useTranslation();
+  // Modalità immersiva: durante gli esercizi la barra di navigazione sparisce (meno distrazioni).
+  const inSession = useMatch('/allenamento/sessione') !== null;
+  const immersive = forced || inSession;
   const { showPinyin, setShowPinyin } = usePreferences();
   return (
     <div className={`shell${immersive ? ' shell--immersive' : ''}`}>
@@ -60,7 +63,7 @@ export function Layout({ immersive = false }: LayoutProps) {
         </nav>
       )}
       <main id="contenuto" className="shell__main" tabIndex={-1}>
-        <BackupReminder />
+        {!immersive && <BackupReminder />}
         <Outlet />
       </main>
       <UpdatePrompt />

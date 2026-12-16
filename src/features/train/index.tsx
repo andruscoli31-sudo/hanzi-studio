@@ -1,6 +1,100 @@
-// Schermata Allenamento (segnaposto): sarà implementata nella fase 2.
-import { Placeholder } from '../../app/Placeholder';
+// Allenamento: scelta delle modalità, dei nuovi lemmi e della categoria di partenza, poi avvio della sessione.
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useRepoQuery } from '../../app/DataContext';
+import { useStudySettings } from '../../app/useStudySettings';
+import { COMPETENCIES } from '../../core/model';
+import type { Competency } from '../../core/model';
+import { categoryLabel, categoryTree } from '../archive/labels';
 
 export function TrainPage() {
-  return <Placeholder area="train" phase={2} />;
+  const { t } = useTranslation();
+  const { settings } = useStudySettings();
+  const { data: categories = [] } = useRepoQuery((r) => r.listCategories(), []);
+  // Scelte dell'utente; finché non tocca nulla valgono le modalità attive in Impostazioni.
+  const [picked, setPicked] = useState<Competency[] | null>(null);
+  const [includeNew, setIncludeNew] = useState(true);
+  const [categoryId, setCategoryId] = useState('');
+
+  if (!settings) return <p>{t('common.loading')}</p>;
+  const selected = picked ?? settings.competencies;
+  const toggle = (c: Competency) =>
+    setPicked(selected.includes(c) ? selected.filter((x) => x !== c) : [...selected, c]);
+
+  const query = new URLSearchParams({
+    modo: 'allenamento',
+    c: COMPETENCIES.filter((c) => selected.includes(c)).join(','),
+    nuovi: includeNew ? '1' : '0',
+  });
+  if (categoryId) query.set('cat', categoryId);
+  const all = categories.map((c) => c.category);
+
+  return (
+    <section>
+      <h1>{t('train.title')}</h1>
+      <p>{t('train.intro')}</p>
+
+      <fieldset className="card">
+        <legend className="field__label">{t('train.modes')}</legend>
+        <ul className="plain-list">
+          {COMPETENCIES.map((c) => (
+            <li key={c}>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={selected.includes(c)}
+                  onChange={() => toggle(c)}
+                />{' '}
+                {t(`study.competency.${c}`)}{' '}
+                <span className="muted">— {t(`study.competencyHint.${c}`)}</span>
+              </label>
+            </li>
+          ))}
+        </ul>
+        {selected.length === 0 && <p role="alert">{t('train.selectOne')}</p>}
+      </fieldset>
+
+      <div className="card">
+        <label>
+          <input
+            type="checkbox"
+            checked={includeNew}
+            onChange={(e) => setIncludeNew(e.target.checked)}
+          />{' '}
+          {t('train.includeNew', { count: settings.newCardsPerDay })}
+        </label>
+        <div className="field">
+          <label className="field__label" htmlFor="train-category">
+            {t('train.category')}
+          </label>
+          <select
+            id="train-category"
+            className="input"
+            value={categoryId}
+            onChange={(e) => setCategoryId(e.target.value)}
+          >
+            <option value="">{t('train.categoryNone')}</option>
+            {categoryTree(categories).map(({ category, depth }) => (
+              <option key={category.id} value={category.id}>
+                {depth ? '— ' : ''}
+                {categoryLabel(all, category.id)}
+              </option>
+            ))}
+          </select>
+          <p className="field__hint">{t('train.categoryHelp')}</p>
+        </div>
+      </div>
+
+      {selected.length > 0 ? (
+        <Link className="button" to={`/allenamento/sessione?${query.toString()}`}>
+          {t('train.start')}
+        </Link>
+      ) : (
+        <button type="button" className="button" disabled>
+          {t('train.start')}
+        </button>
+      )}
+    </section>
+  );
 }

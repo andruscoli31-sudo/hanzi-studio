@@ -8,14 +8,17 @@ import type {
   Lemma,
   LemmaTag,
   MediaAsset,
+  ReviewRecord,
   SettingEntry,
+  SrsState,
+  StudySession,
   Tag,
 } from '../core/model';
 
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 3;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -33,6 +36,21 @@ export const SCHEMA_V1 = {
   settings: 'key',
 } as const;
 
+/**
+ * Schema versione 3 (fase 2): aggiunge il ripasso SRS senza toccare le tabelle esistenti.
+ * - srsStates: uno stato per coppia lemma-competenza (indice univoco composto).
+ * - reviews: storico di ogni risposta (serve anche per l'annullamento).
+ * - sessions: le sessioni di studio.
+ * La versione 2 non è mai stata pubblicata con modifiche: è tenuta identica alla 1 per far coincidere
+ * il numero dello schema con quello previsto dalla specifica della fase.
+ */
+export const SCHEMA_V3 = {
+  ...SCHEMA_V1,
+  srsStates: 'id, &[lemmaId+competency], lemmaId, due',
+  reviews: 'id, lemmaId, [lemmaId+competency], answeredAt, sessionId',
+  sessions: 'id, startedAt',
+} as const;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -42,9 +60,14 @@ export class HanziDb extends Dexie {
   mediaAssets!: Table<MediaAsset, string>;
   events!: Table<ArchiveEvent, string>;
   settings!: Table<SettingEntry, string>;
+  srsStates!: Table<SrsState, string>;
+  reviews!: Table<ReviewRecord, string>;
+  sessions!: Table<StudySession, string>;
 
   constructor(name = DB_NAME) {
     super(name);
     this.version(1).stores(SCHEMA_V1);
+    this.version(2).stores(SCHEMA_V1);
+    this.version(3).stores(SCHEMA_V3);
   }
 }
