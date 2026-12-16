@@ -324,6 +324,7 @@
     "denied": "The browser refused the request. It often grants it after the app is installed or after some use."
   },
   "backup": {
+    "errorDetail": "Last error",
     "title": "Remote backup",
     "notActive": "Remote backup not active",
     "notActiveHelp": "The app works normally on this device. To enable backup to Supabase, the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY variables are needed (see the README). Meanwhile, use the export in Archive › Import / export.",

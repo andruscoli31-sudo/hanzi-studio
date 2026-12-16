@@ -157,6 +157,12 @@ export function BackupSection() {
             <dd>{t(`backup.states.${status.state}`)}</dd>
             <dt>{t('backup.last')}</dt>
             <dd>{date(status.lastBackupAt)}</dd>
+            {status.error && (
+              <>
+                <dt>{t('backup.errorDetail')}</dt>
+                <dd>{status.error}</dd>
+              </>
+            )}
             {status.pendingSince && (
               <>
                 <dt>{t('backup.pending')}</dt>

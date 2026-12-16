@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 0.2.2 — Migrazione del backup eseguibile su una tabella esistente
+
+- `0001_backups.sql` ora aggiunge le colonne mancanti (`add column if not exists`), assegna `select, insert, delete` al ruolo `authenticated` e si può rieseguire senza errori. Prima, su una tabella già esistente, mancavano `lemma_count` e i permessi ("permission denied for table backups").
+- Impostazioni mostra il messaggio dell'ultimo errore di backup.
+- Test: la migrazione contiene tutte le colonne usate dal codice, i permessi e policy rieseguibili.
+
 ## 0.2.1 — Correzioni del backup remoto
 
 - Le modifiche fatte mentre un backup è in invio restano in coda e partono subito dopo (prima venivano perse fino alla modifica successiva).
