@@ -6,17 +6,21 @@ import { HanziDb } from '../db';
 import { DexieArchiveRepository } from '../dexieRepository';
 import { readSupabaseConfig } from './config';
 import type { RemoteBackupInfo, RemoteBackupService, RemoteUser } from './remote';
-import { BackupScheduler, SETTING_PENDING } from './scheduler';
+import { BackupScheduler, SETTING_LAST_BACKUP, SETTING_PENDING } from './scheduler';
 
 class FakeRemote implements RemoteBackupService {
   backups: (RemoteBackupInfo & { snapshot: ArchiveSnapshot })[] = [];
   user: RemoteUser | null = { email: 'me@example.com' };
   fail = false;
+  failPrune = false;
+  /** Se impostata, l'upload aspetta questa promessa (per simulare un invio lento). */
+  gate: Promise<void> | null = null;
   private n = 0;
   async getUser() {
     return this.user;
   }
-  onAuthChange() {
+  onAuthChange(_listener: (user: RemoteUser | null) => void): () => void {
+    void _listener;
     return () => {};
   }
   async signIn() {}
@@ -24,6 +28,7 @@ class FakeRemote implements RemoteBackupService {
     this.user = null;
   }
   async upload(snapshot: ArchiveSnapshot) {
+    if (this.gate) await this.gate;
     if (this.fail) throw new Error('rete');
     const info = {
       id: String(++this.n),
@@ -41,6 +46,7 @@ class FakeRemote implements RemoteBackupService {
     return this.backups.find((b) => b.id === id)!.snapshot;
   }
   async prune(keep: number) {
+    if (this.failPrune) throw new Error('prune');
     const removed = this.backups.length - keep;
     this.backups = this.backups.slice(0, keep);
     return Math.max(0, removed);
@@ -78,6 +84,8 @@ const runTimers = async (s: BackupScheduler) => {
 beforeEach(async () => {
   repo = new DexieArchiveRepository(new HanziDb(`test-backup-${++k}`), '0.2.0');
   await repo.init();
+  // Per i test, l'utente ha già fatto un backup in passato (il primo backup ha un test a parte).
+  await repo.setSetting(SETTING_LAST_BACKUP, '2026-01-01T00:00:00.000Z');
   remote = new FakeRemote();
   online = true;
   timers = [];
@@ -168,6 +176,85 @@ describe('backup automatico', () => {
     for (let i = 0; i < 33; i++) await s.backupNow();
     expect(remote.backups).toHaveLength(30);
     expect(remote.backups[0].id).toBe('33');
+    s.stop();
+  });
+
+  it('le modifiche fatte durante un invio non vanno perse', async () => {
+    const s = scheduler();
+    await s.start();
+    await repo.createLemma(lemma('书', 'shu1'));
+    let open!: () => void;
+    remote.gate = new Promise((r) => (open = r));
+    const sending = s.backupNow();
+    await new Promise((r) => setTimeout(r, 10)); // l'istantanea è già stata presa
+    await repo.createLemma(lemma('猫', 'mao1')); // modifica durante l'invio
+    await new Promise((r) => setTimeout(r, 0));
+    open();
+    await sending;
+    expect(remote.backups[0].lemmaCount).toBe(1);
+    expect(s.getStatus().state).toBe('pending');
+    expect(await repo.getSetting(SETTING_PENDING)).toBeTruthy();
+    remote.gate = null;
+    await runTimers(s);
+    expect(remote.backups[0].lemmaCount).toBe(2);
+    expect(s.getStatus().state).toBe('idle');
+    s.stop();
+  });
+
+  it('dopo un errore riprova da solo', async () => {
+    const s = scheduler();
+    await s.start();
+    remote.fail = true;
+    await expect(s.backupNow()).rejects.toThrow();
+    expect(s.getStatus().state).toBe('error');
+    expect(timers.length).toBeGreaterThan(0); // nuovo tentativo programmato
+    remote.fail = false;
+    await runTimers(s);
+    expect(remote.backups).toHaveLength(1);
+    expect(s.getStatus().state).toBe('idle');
+    s.stop();
+  });
+
+  it('un errore nella pulizia dei vecchi backup non fa ripetere l’invio', async () => {
+    remote.failPrune = true;
+    const s = scheduler();
+    await s.start();
+    await s.backupNow();
+    expect(remote.backups).toHaveLength(1);
+    expect(s.getStatus().state).toBe('idle');
+    expect(await repo.getSetting(SETTING_PENDING)).toBeNull();
+    s.stop();
+  });
+
+  it('al primo accesso fa subito il primo backup dell’archivio esistente', async () => {
+    await repo.createLemma(lemma('书', 'shu1'));
+    await repo.setSetting(SETTING_PENDING, null); // archivio creato prima di configurare il backup
+    await repo.setSetting(SETTING_LAST_BACKUP, null); // nessun backup ancora
+    remote.user = null;
+    let notify!: (u: RemoteUser | null) => void;
+    remote.onAuthChange = (l: (u: RemoteUser | null) => void) => {
+      notify = l;
+      return () => {};
+    };
+    const s = scheduler();
+    await s.start();
+    expect(remote.backups).toHaveLength(0);
+    remote.user = { email: 'me@example.com' };
+    notify(remote.user);
+    await new Promise((r) => setTimeout(r, 20));
+    await s.flush();
+    expect(remote.backups).toHaveLength(1);
+    s.stop();
+  });
+
+  it('"Esegui backup ora" senza rete lascia il backup in coda', async () => {
+    online = false;
+    const s = scheduler();
+    await s.start();
+    await s.backupNow();
+    expect(remote.backups).toHaveLength(0);
+    expect(s.getStatus().state).toBe('pending');
+    expect(s.getStatus().offline).toBe(true);
     s.stop();
   });
 });

@@ -4,6 +4,9 @@ import type { RemoteBackupInfo, RemoteBackupService } from './remote';
 
 export const BACKUP_DELAY_MS = 30_000;
 export const BACKUP_KEEP = 30;
+/** Primo nuovo tentativo dopo un errore; poi raddoppia fino a 15 minuti. */
+export const RETRY_MS = 60_000;
+export const RETRY_MAX_MS = 15 * 60_000;
 export const SETTING_PENDING = 'backup.pendingSince';
 export const SETTING_LAST_BACKUP = 'backup.lastAt';
 
@@ -25,6 +28,7 @@ export interface BackupStatus {
 
 export interface SchedulerOptions {
   delayMs?: number;
+  retryMs?: number;
   keep?: number;
   isOnline?: () => boolean;
   now?: () => Date;
@@ -44,6 +48,9 @@ export class BackupScheduler {
   private timer: unknown = null;
   private running: Promise<void> | null = null;
   private signedIn = false;
+  /** Contatore delle modifiche: serve a capire se l'archivio è cambiato durante un invio. */
+  private changes = 0;
+  private failures = 0;
   private readonly opts: Required<SchedulerOptions>;
   private stops: (() => void)[] = [];
 
@@ -54,6 +61,7 @@ export class BackupScheduler {
   ) {
     this.opts = {
       delayMs: BACKUP_DELAY_MS,
+      retryMs: RETRY_MS,
       keep: BACKUP_KEEP,
       isOnline: () => (typeof navigator === 'undefined' ? true : navigator.onLine),
       now: () => new Date(),
@@ -95,9 +103,10 @@ export class BackupScheduler {
     this.stops.push(this.repo.subscribe(() => void this.markDirty()));
     this.stops.push(
       this.remote.onAuthChange((user) => {
+        const wasSignedIn = this.signedIn;
         this.signedIn = !!user;
         this.set({ state: this.baseState(this.status.pendingSince) });
-        if (user && this.status.pendingSince) void this.flush();
+        if (user && !wasSignedIn) void this.afterSignIn();
       }),
     );
     if (typeof window !== 'undefined') {
@@ -110,7 +119,30 @@ export class BackupScheduler {
         window.removeEventListener('offline', onOffline);
       });
     }
-    if (pendingSince) await this.flush();
+    if (this.signedIn) await this.afterSignIn();
+  }
+
+  /** Dopo l'accesso: invia la coda; se non c'è mai stato un backup, salva subito l'archivio esistente. */
+  private async afterSignIn(): Promise<void> {
+    if (!this.status.pendingSince && !this.status.lastBackupAt) await this.enqueue();
+    if (this.status.pendingSince) await this.flush();
+  }
+
+  /** Registra una modifica e salva subito la coda in IndexedDB, così sopravvive alla chiusura dell'app. */
+  private async enqueue(): Promise<void> {
+    this.changes++;
+    if (this.status.pendingSince) return;
+    const now = this.opts.now().toISOString();
+    await this.repo.setSetting(SETTING_PENDING, now);
+    this.set({ pendingSince: now });
+  }
+
+  private schedule(ms: number): void {
+    if (this.timer) this.opts.clearTimer(this.timer);
+    this.timer = this.opts.setTimer(() => {
+      this.timer = null;
+      void this.flush();
+    }, ms);
   }
 
   stop(): void {
@@ -128,27 +160,18 @@ export class BackupScheduler {
   /** Segna che l'archivio è cambiato: la coda è salvata subito, l'invio parte dopo il ritardo. */
   async markDirty(): Promise<void> {
     if (!this.remote) return;
-    let pendingSince = this.status.pendingSince;
-    if (!pendingSince) {
-      pendingSince = this.opts.now().toISOString();
-      await this.repo.setSetting(SETTING_PENDING, pendingSince);
+    await this.enqueue();
+    if (this.status.state !== 'running') {
+      this.set({ state: this.signedIn ? 'pending' : 'signedOut' });
     }
-    this.set({ pendingSince, state: this.signedIn ? 'pending' : 'signedOut' });
-    if (this.timer) this.opts.clearTimer(this.timer);
-    this.timer = this.opts.setTimer(() => {
-      this.timer = null;
-      void this.flush();
-    }, this.opts.delayMs);
+    this.schedule(this.opts.delayMs);
   }
 
   /** "Esegui backup ora": invia subito, anche senza modifiche in coda. */
   async backupNow(): Promise<void> {
     if (!this.remote) return;
-    if (!this.status.pendingSince) {
-      const now = this.opts.now().toISOString();
-      await this.repo.setSetting(SETTING_PENDING, now);
-      this.set({ pendingSince: now });
-    }
+    await this.enqueue();
+    await this.running; // se un invio è già in corso, si aspetta e si rinvia con i dati aggiornati
     await this.flush();
     if (this.status.state === 'error') throw new Error(this.status.error ?? 'backup');
   }
@@ -169,23 +192,34 @@ export class BackupScheduler {
       this.set({ state: this.baseState(this.status.pendingSince) });
       return;
     }
-    const startedPending = this.status.pendingSince;
+    const changesAtStart = this.changes;
     this.set({ state: 'running', error: null });
+    let info: RemoteBackupInfo;
     try {
       const snapshot = await this.repo.snapshot({ includeMedia: false });
-      const info: RemoteBackupInfo = await remote.upload(snapshot);
-      await remote.prune(this.opts.keep);
-      await this.repo.setSetting(SETTING_LAST_BACKUP, info.createdAt);
-      // Se sono arrivate altre modifiche durante l'invio, la coda resta.
-      const stillPending = this.status.pendingSince !== startedPending;
-      if (!stillPending) await this.repo.setSetting(SETTING_PENDING, null);
-      this.set({
-        state: stillPending ? 'pending' : 'idle',
-        pendingSince: stillPending ? this.status.pendingSince : null,
-        lastBackupAt: info.createdAt,
-      });
+      info = await remote.upload(snapshot);
     } catch (e) {
+      // La coda resta salvata; nuovo tentativo con attesa crescente (1, 2, 4… fino a 15 minuti).
+      const wait = Math.min(this.opts.retryMs * 2 ** this.failures, RETRY_MAX_MS);
+      this.failures++;
       this.set({ state: 'error', error: e instanceof Error ? e.message : String(e) });
+      this.schedule(wait);
+      return;
     }
+    this.failures = 0;
+    try {
+      await remote.prune(this.opts.keep);
+    } catch {
+      // La pulizia dei vecchi backup riproverà al prossimo invio: il backup appena fatto è valido.
+    }
+    await this.repo.setSetting(SETTING_LAST_BACKUP, info.createdAt);
+    // Se l'archivio è cambiato durante l'invio, quelle modifiche non sono nel backup: restano in coda.
+    if (this.changes !== changesAtStart) {
+      this.set({ state: 'pending', lastBackupAt: info.createdAt });
+      this.schedule(this.opts.delayMs);
+      return;
+    }
+    await this.repo.setSetting(SETTING_PENDING, null);
+    this.set({ state: 'idle', pendingSince: null, lastBackupAt: info.createdAt });
   }
 }
