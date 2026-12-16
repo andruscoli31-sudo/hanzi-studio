@@ -114,7 +114,10 @@
     "noResults": "Nessun lemma corrisponde alla ricerca.",
     "empty": "L'archivio è vuoto. Crea il primo lemma con «Nuovo lemma».",
     "listLabel": "Lemmi dell'archivio",
-    "archived": "Archiviato"
+    "archived": "Archiviato",
+    "filters": "Filtri e ordinamento",
+    "activeFilters_one": "{{count}} attivo",
+    "activeFilters_other": "{{count}} attivi"
   },
   "lemma": {
     "simplified": "Caratteri semplificati",

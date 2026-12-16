@@ -1,5 +1,5 @@
 // Schermata Archivio: ricerca unica, filtri, ordinamento e lista dei lemmi (virtualizzata oltre 200 voci).
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Plus, FolderTree, ArrowDownUp } from 'lucide-react';
@@ -43,6 +43,17 @@ export function ArchiveListPage() {
   const { data: categories = [] } = useRepoQuery((r) => r.listCategories(), []);
   const { data: tags = [] } = useRepoQuery((r) => r.listTags(), []);
   const cats = categories.map((c) => c.category);
+  const activeFilters = [
+    params.categoryId,
+    params.tagId,
+    params.hskLevel,
+    params.archived !== 'active' ? params.archived : null,
+    params.sort !== DEFAULT_SEARCH.sort || params.dir !== DEFAULT_SEARCH.dir
+      ? 'sort'
+      : null,
+  ].filter((x) => x !== null).length;
+  // Il pannello parte aperto se ci sono filtri attivi; poi lo apre e chiude solo l'utente.
+  const [filtersOpenAtStart] = useState(activeFilters > 0);
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(sp);
@@ -81,93 +92,106 @@ export function ArchiveListPage() {
           onChange={(e) => set('q', e.target.value)}
           autoComplete="off"
         />
-        <div className="filters">
-          <label>
-            <span>{t('archive.filterCategory')}</span>
-            <select
-              className="input"
-              value={params.categoryId ?? ''}
-              onChange={(e) => set('cat', e.target.value)}
-            >
-              <option value="">{t('archive.any')}</option>
-              {categoryTree(categories).map(({ category }) => (
-                <option key={category.id} value={category.id}>
-                  {categoryLabel(cats, category.id)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span>{t('archive.filterTag')}</span>
-            <select
-              className="input"
-              value={params.tagId ?? ''}
-              onChange={(e) => set('tag', e.target.value)}
-            >
-              <option value="">{t('archive.any')}</option>
-              {tags.map(({ tag }) => (
-                <option key={tag.id} value={tag.id}>
-                  {tag.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span>{t('archive.filterHsk')}</span>
-            <select
-              className="input"
-              value={params.hskLevel === null ? '' : String(params.hskLevel)}
-              onChange={(e) => set('hsk', e.target.value)}
-            >
-              <option value="">{t('archive.any')}</option>
-              {HSK_LEVELS.map((l) => (
-                <option key={l} value={l}>
-                  HSK {l}
-                </option>
-              ))}
-              <option value="none">{t('archive.noHsk')}</option>
-            </select>
-          </label>
-          <label>
-            <span>{t('archive.filterArchived')}</span>
-            <select
-              className="input"
-              value={params.archived}
-              onChange={(e) =>
-                set('arch', e.target.value === 'active' ? '' : e.target.value)
-              }
-            >
-              <option value="active">{t('archive.showActive')}</option>
-              <option value="archived">{t('archive.showArchived')}</option>
-              <option value="all">{t('archive.showAll')}</option>
-            </select>
-          </label>
-          <label>
-            <span>{t('archive.sortBy')}</span>
-            <select
-              className="input"
-              value={params.sort}
-              onChange={(e) => set('sort', e.target.value)}
-            >
-              {SORTS.map((s) => (
-                <option key={s} value={s}>
-                  {t(`archive.sort.${s}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            <span>{t('archive.direction')}</span>
-            <select
-              className="input"
-              value={params.dir}
-              onChange={(e) => set('dir', e.target.value as SortDir)}
-            >
-              <option value="asc">{t('archive.asc')}</option>
-              <option value="desc">{t('archive.desc')}</option>
-            </select>
-          </label>
-        </div>
+        <details className="filters-box" open={filtersOpenAtStart || undefined}>
+          <summary>
+            {t('archive.filters')}
+            {activeFilters > 0 &&
+              ` (${t('archive.activeFilters', { count: activeFilters })})`}
+          </summary>
+          <div className="filters">
+            <div className="filter">
+              <label htmlFor="filter-category">{t('archive.filterCategory')}</label>
+              <select
+                id="filter-category"
+                className="input"
+                value={params.categoryId ?? ''}
+                onChange={(e) => set('cat', e.target.value)}
+              >
+                <option value="">{t('archive.any')}</option>
+                {categoryTree(categories).map(({ category }) => (
+                  <option key={category.id} value={category.id}>
+                    {categoryLabel(cats, category.id)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="filter">
+              <label htmlFor="filter-tag">{t('archive.filterTag')}</label>
+              <select
+                id="filter-tag"
+                className="input"
+                value={params.tagId ?? ''}
+                onChange={(e) => set('tag', e.target.value)}
+              >
+                <option value="">{t('archive.any')}</option>
+                {tags.map(({ tag }) => (
+                  <option key={tag.id} value={tag.id}>
+                    {tag.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="filter">
+              <label htmlFor="filter-hsk">{t('archive.filterHsk')}</label>
+              <select
+                id="filter-hsk"
+                className="input"
+                value={params.hskLevel === null ? '' : String(params.hskLevel)}
+                onChange={(e) => set('hsk', e.target.value)}
+              >
+                <option value="">{t('archive.any')}</option>
+                {HSK_LEVELS.map((l) => (
+                  <option key={l} value={l}>
+                    HSK {l}
+                  </option>
+                ))}
+                <option value="none">{t('archive.noHsk')}</option>
+              </select>
+            </div>
+            <div className="filter">
+              <label htmlFor="filter-archived">{t('archive.filterArchived')}</label>
+              <select
+                id="filter-archived"
+                className="input"
+                value={params.archived}
+                onChange={(e) =>
+                  set('arch', e.target.value === 'active' ? '' : e.target.value)
+                }
+              >
+                <option value="active">{t('archive.showActive')}</option>
+                <option value="archived">{t('archive.showArchived')}</option>
+                <option value="all">{t('archive.showAll')}</option>
+              </select>
+            </div>
+            <div className="filter">
+              <label htmlFor="filter-sort">{t('archive.sortBy')}</label>
+              <select
+                id="filter-sort"
+                className="input"
+                value={params.sort}
+                onChange={(e) => set('sort', e.target.value)}
+              >
+                {SORTS.map((s) => (
+                  <option key={s} value={s}>
+                    {t(`archive.sort.${s}`)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="filter">
+              <label htmlFor="filter-dir">{t('archive.direction')}</label>
+              <select
+                id="filter-dir"
+                className="input"
+                value={params.dir}
+                onChange={(e) => set('dir', e.target.value as SortDir)}
+              >
+                <option value="asc">{t('archive.asc')}</option>
+                <option value="desc">{t('archive.desc')}</option>
+              </select>
+            </div>
+          </div>
+        </details>
       </div>
 
       <p className="muted" role="status" aria-live="polite">

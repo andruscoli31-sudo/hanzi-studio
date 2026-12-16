@@ -114,7 +114,10 @@
     "noResults": "No lemma matches your search.",
     "empty": "The archive is empty. Create the first lemma with “New lemma”.",
     "listLabel": "Archive lemmas",
-    "archived": "Archived"
+    "archived": "Archived",
+    "filters": "Filters and sorting",
+    "activeFilters_one": "{{count}} active",
+    "activeFilters_other": "{{count}} active"
   },
   "lemma": {
     "simplified": "Simplified characters",

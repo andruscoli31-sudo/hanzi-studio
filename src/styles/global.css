@@ -544,16 +544,36 @@ fieldset.field {
 .search-panel .input[type='search'] {
   font-size: var(--text-lg);
 }
+.filters-box {
+  margin-top: var(--space-3);
+}
+.filters-box summary::before {
+  content: '▸';
+  margin-right: var(--space-2);
+}
+.filters-box[open] summary::before {
+  content: '▾';
+}
+.filters-box summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
 .filters {
   display: grid;
   gap: var(--space-3);
-  grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
-  margin-top: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  margin-top: var(--space-2);
 }
-.filters label {
+.filters .filter {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+}
+.filters label {
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
