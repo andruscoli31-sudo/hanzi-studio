@@ -1,0 +1,53 @@
+{
+  "_commento": "Testi in italiano (lingua predefinita dell'app).",
+  "app": { "name": "Hanzi Studio", "skipToContent": "Vai al contenuto" },
+  "nav": {
+    "label": "Navigazione principale",
+    "today": "Oggi",
+    "train": "Allenamento",
+    "immersion": "Immersione",
+    "archive": "Archivio",
+    "stats": "Statistiche",
+    "settings": "Impostazioni e profilo"
+  },
+  "placeholder": {
+    "comingSoon": "In arrivo nella fase {{phase}}",
+    "today": "Qui troverai il piano del giorno, i ripassi in scadenza e le attività consigliate.",
+    "train": "Qui potrai esercitare le competenze: flashcard, ascolto, caratteri, grammatica e scrittura.",
+    "immersion": "Qui leggerai testi e ascolterai audio per esporti alla lingua.",
+    "archive": "Qui gestirai lemmi, frasi, grammatica, raccolte ed errori.",
+    "stats": "Qui vedrai i tuoi progressi: competenze, ritenzione e diagnostica."
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "language": { "title": "Lingua", "it": "Italiano", "en": "English" },
+    "theme": {
+      "title": "Tema",
+      "system": "Sistema",
+      "light": "Chiaro",
+      "dark": "Scuro"
+    },
+    "about": {
+      "title": "Informazioni",
+      "version": "Versione",
+      "buildDate": "Data di build",
+      "commit": "Commit",
+      "connection": "Connessione",
+      "online": "Online",
+      "offline": "Offline"
+    },
+    "storage": {
+      "title": "Diagnostica di archiviazione",
+      "description": "Scrive un valore di prova in IndexedDB, lo rilegge e lo cancella.",
+      "run": "Esegui il test",
+      "running": "Test in corso…",
+      "ok": "OK",
+      "error": "Errore"
+    }
+  },
+  "update": {
+    "available": "Nuova versione disponibile, ricarica",
+    "reload": "Ricarica",
+    "dismiss": "Chiudi"
+  }
+}

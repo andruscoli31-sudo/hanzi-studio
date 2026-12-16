@@ -1,0 +1,53 @@
+{
+  "_commento": "English texts (second supported language).",
+  "app": { "name": "Hanzi Studio", "skipToContent": "Skip to content" },
+  "nav": {
+    "label": "Main navigation",
+    "today": "Today",
+    "train": "Training",
+    "immersion": "Immersion",
+    "archive": "Archive",
+    "stats": "Statistics",
+    "settings": "Settings and profile"
+  },
+  "placeholder": {
+    "comingSoon": "Coming in phase {{phase}}",
+    "today": "Here you will find today's plan, reviews that are due and suggested activities.",
+    "train": "Here you will practise your skills: flashcards, listening, characters, grammar and writing.",
+    "immersion": "Here you will read texts and listen to audio to immerse yourself in the language.",
+    "archive": "Here you will manage lemmas, sentences, grammar, collections and errors.",
+    "stats": "Here you will see your progress: skills, retention and diagnostics."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": { "title": "Language", "it": "Italiano", "en": "English" },
+    "theme": {
+      "title": "Theme",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "about": {
+      "title": "About",
+      "version": "Version",
+      "buildDate": "Build date",
+      "commit": "Commit",
+      "connection": "Connection",
+      "online": "Online",
+      "offline": "Offline"
+    },
+    "storage": {
+      "title": "Storage diagnostics",
+      "description": "Writes a test value to IndexedDB, reads it back and deletes it.",
+      "run": "Run the test",
+      "running": "Test running…",
+      "ok": "OK",
+      "error": "Error"
+    }
+  },
+  "update": {
+    "available": "New version available, reload",
+    "reload": "Reload",
+    "dismiss": "Dismiss"
+  }
+}
