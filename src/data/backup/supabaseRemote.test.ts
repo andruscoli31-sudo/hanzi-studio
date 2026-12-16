@@ -1,0 +1,215 @@
+// @vitest-environment node
+// Test del vero client Supabase contro un server finto locale: richieste, autenticazione e colonne della migrazione SQL.
+import { createServer } from 'node:http';
+import type { IncomingMessage, Server } from 'node:http';
+import { readFileSync } from 'node:fs';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { ArchiveSnapshot } from '../../core/model';
+import { SupabaseBackupService } from './supabaseRemote';
+
+// Colonne della tabella "backups" lette dalla migrazione SQL versionata.
+const sql = readFileSync('supabase/migrations/0001_backups.sql', 'utf-8');
+const tableBody = sql.slice(sql.indexOf('create table'), sql.indexOf(');'));
+const COLUMNS = [
+  ...tableBody.matchAll(/^\s+([a-z_]+)\s+(?:uuid|timestamptz|text|integer|jsonb)/gm),
+].map((m) => m[1]);
+
+const USER_ID = '11111111-1111-4111-8111-111111111111';
+const b64url = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
+const TOKEN = `${b64url({ alg: 'HS256', typ: 'JWT' })}.${b64url({
+  sub: USER_ID,
+  email: 'me@example.com',
+  role: 'authenticated',
+  aud: 'authenticated',
+  exp: Math.floor(Date.now() / 1000) + 3600,
+})}.${b64url({ firma: 'finta' })}`;
+
+interface Row {
+  id: string;
+  user_id: string;
+  created_at: string;
+  app_version: string;
+  schema_version: number;
+  lemma_count: number;
+  payload: unknown;
+}
+
+let server: Server;
+let base = '';
+let rows: Row[] = [];
+const requests: { method: string; path: string; auth: string; apikey: string }[] = [];
+let n = 0;
+
+function readBody(req: IncomingMessage): Promise<string> {
+  return new Promise((resolve) => {
+    let data = '';
+    req.on('data', (c) => (data += c));
+    req.on('end', () => resolve(data));
+  });
+}
+
+function pick(row: Row, select: string | null): Partial<Row> {
+  if (!select || select === '*') return row;
+  const cols = select.split(',');
+  for (const c of cols)
+    if (!COLUMNS.includes(c)) throw new Error(`colonna sconosciuta: ${c}`);
+  return Object.fromEntries(cols.map((c) => [c, row[c as keyof Row]]));
+}
+
+beforeAll(async () => {
+  server = createServer(async (req, res) => {
+    const url = new URL(req.url!, 'http://x');
+    requests.push({
+      method: req.method!,
+      path: url.pathname + url.search,
+      auth: String(req.headers.authorization ?? ''),
+      apikey: String(req.headers.apikey ?? ''),
+    });
+    const send = (status: number, body: unknown) => {
+      res.writeHead(status, { 'content-type': 'application/json' });
+      res.end(JSON.stringify(body));
+    };
+    if (url.pathname === '/auth/v1/user') {
+      return send(200, {
+        id: USER_ID,
+        email: 'me@example.com',
+        aud: 'authenticated',
+        role: 'authenticated',
+      });
+    }
+    if (url.pathname !== '/rest/v1/backups') return send(404, { message: 'not found' });
+    // Come la RLS: senza il token dell'utente non si vede né si scrive nulla.
+    if (req.headers.authorization !== `Bearer ${TOKEN}`)
+      return send(401, { message: 'jwt mancante' });
+    const single = String(req.headers.accept ?? '').includes('vnd.pgrst.object');
+    const select = url.searchParams.get('select');
+    try {
+      if (req.method === 'POST') {
+        const body = JSON.parse(await readBody(req));
+        for (const k of Object.keys(body))
+          if (!COLUMNS.includes(k)) throw new Error(`colonna sconosciuta: ${k}`);
+        if ('user_id' in body || 'id' in body)
+          throw new Error('id e user_id li decide il database');
+        const row: Row = {
+          id: `00000000-0000-4000-8000-${String(++n).padStart(12, '0')}`,
+          user_id: USER_ID,
+          created_at: new Date(Date.UTC(2026, 0, 1, 0, 0, n)).toISOString(),
+          ...body,
+        };
+        rows.push(row);
+        return send(201, single ? pick(row, select) : [pick(row, select)]);
+      }
+      let list = [...rows];
+      const idEq = url.searchParams.get('id');
+      if (idEq?.startsWith('eq.')) list = list.filter((r) => r.id === idEq.slice(3));
+      if (idEq?.startsWith('in.(')) {
+        const ids = idEq.slice(4, -1).split(',');
+        list = list.filter((r) => ids.includes(r.id));
+      }
+      if (url.searchParams.get('order') === 'created_at.desc') {
+        list.sort((a, b) => b.created_at.localeCompare(a.created_at));
+      }
+      const offset = Number(url.searchParams.get('offset') ?? 0);
+      const limit = url.searchParams.get('limit');
+      list = list.slice(offset, limit ? offset + Number(limit) : undefined);
+      if (req.method === 'DELETE') {
+        rows = rows.filter((r) => !list.includes(r));
+        return send(204, null);
+      }
+      if (single)
+        return list.length === 1 ? send(200, pick(list[0], select)) : send(406, {});
+      return send(
+        200,
+        list.map((r) => pick(r, select)),
+      );
+    } catch (e) {
+      return send(400, { message: (e as Error).message });
+    }
+  });
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  const addr = server.address();
+  base = `http://127.0.0.1:${typeof addr === 'object' && addr ? addr.port : 0}`;
+});
+
+afterAll(() => server.close());
+
+function snapshot(lemmas: number): ArchiveSnapshot {
+  return {
+    format: 'hanzi-studio-archive',
+    formatVersion: 1,
+    schemaVersion: 1,
+    appVersion: '0.2.0',
+    exportedAt: '2026-01-01T00:00:00.000Z',
+    deviceId: 'dev',
+    data: {
+      lemmas: Array.from({ length: lemmas }, (_, i) => ({ id: String(i) })) as never,
+      examples: [],
+      categories: [],
+      tags: [],
+      lemmaTags: [],
+      mediaAssets: [],
+      events: [],
+    },
+  };
+}
+
+describe('SupabaseBackupService (client vero, server finto)', () => {
+  it('la migrazione SQL definisce le colonne usate dal codice', () => {
+    expect(COLUMNS).toEqual([
+      'id',
+      'user_id',
+      'created_at',
+      'app_version',
+      'schema_version',
+      'lemma_count',
+      'payload',
+    ]);
+  });
+
+  it('senza accesso non risulta nessun utente', async () => {
+    const svc = new SupabaseBackupService({ url: base, anonKey: 'chiave-anon-di-prova' });
+    expect(await svc.getUser()).toBeNull();
+  });
+
+  it('invia, elenca, scarica e pulisce i backup con il token dell’utente', async () => {
+    const svc = new SupabaseBackupService({ url: base, anonKey: 'chiave-anon-di-prova' });
+    const client = await (
+      svc as unknown as { client(): Promise<SupabaseClient> }
+    ).client();
+    const { error } = await client.auth.setSession({
+      access_token: TOKEN,
+      refresh_token: 'r',
+    });
+    expect(error).toBeNull();
+    expect(await svc.getUser()).toEqual({ email: 'me@example.com' });
+
+    const info = await svc.upload(snapshot(3));
+    expect(info).toMatchObject({ appVersion: '0.2.0', lemmaCount: 3 });
+    expect(rows[0]).toMatchObject({
+      user_id: USER_ID,
+      schema_version: 1,
+      lemma_count: 3,
+    });
+
+    for (let i = 0; i < 4; i++) await svc.upload(snapshot(i));
+    const list = await svc.list();
+    expect(list).toHaveLength(5);
+    expect(list[0].createdAt > list[4].createdAt).toBe(true); // dal più recente
+
+    const fetched = await svc.fetch(info.id);
+    expect(fetched.data.lemmas).toHaveLength(3);
+
+    expect(await svc.prune(2)).toBe(3);
+    expect((await svc.list()).map((b) => b.id)).toEqual(
+      list.slice(0, 2).map((b) => b.id),
+    );
+
+    const rest = requests.filter((r) => r.path.startsWith('/rest/'));
+    expect(
+      rest.every(
+        (r) => r.auth === `Bearer ${TOKEN}` && r.apikey === 'chiave-anon-di-prova',
+      ),
+    ).toBe(true);
+  });
+});
