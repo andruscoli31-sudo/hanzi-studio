@@ -1,0 +1,358 @@
+// Costruzione della coda di ripasso: ordine lessicografico (scadenze, errori, debolezze, nuovi) con vincoli di varietà.
+import { COMPETENCIES } from './model';
+import type { Competency, Lemma, ReviewRecord, SrsState } from './model';
+
+export type Bucket = 'due' | 'error' | 'weak' | 'new';
+/** Ordine di priorità: i primi hanno la precedenza assoluta sugli ultimi (nessun peso numerico). */
+export const BUCKET_ORDER: Bucket[] = ['due', 'error', 'weak', 'new'];
+
+/** Una proposta di esercizio. */
+export interface QueueItem {
+  lemmaId: string;
+  competency: Competency;
+  bucket: Bucket;
+}
+
+/** Dati letti dall'archivio per costruire la coda. */
+export interface StudyData {
+  /** Solo lemmi non archiviati. */
+  lemmas: Lemma[];
+  states: SrsState[];
+  /** Risposte delle ultime 24 ore e le ultime 200 (servono per gli errori recenti e il tempo medio). */
+  reviews: ReviewRecord[];
+  /** Lemmi con almeno una frase che contiene davvero la parola (per la frase con lacuna). */
+  clozeLemmaIds: ReadonlySet<string>;
+  /** Lemmi con un audio personale. */
+  audioLemmaIds: ReadonlySet<string>;
+}
+
+export interface QueueOptions {
+  now: Date;
+  newPerDay: number;
+  sessionMinutes: number;
+  /** Modalità attive. */
+  enabled: readonly Competency[];
+  /** Il dispositivo ha una voce cinese: l'ascolto è possibile per ogni lemma. */
+  speechAvailable: boolean;
+  /** Se falso non entrano nuovi lemmi (per esempio ripasso di sole scadenze). */
+  includeNew?: boolean;
+  /** I nuovi lemmi partono da questa categoria. */
+  categoryId?: string | null;
+}
+
+export const DAY_MS = 86_400_000;
+/** Stabilità (giorni) sotto la quale uno stato è considerato fragile. */
+export const FRAGILE_STABILITY_DAYS = 2;
+export const ERROR_WINDOW_MS = DAY_MS;
+/** Quota massima di una modalità nella sessione, finché le modalità disponibili lo permettono. */
+export const MAX_COMPETENCY_SHARE = 0.4;
+export const DEFAULT_RESPONSE_MS = 15_000;
+/** Tempo per leggere la risposta e dare il voto, oltre al tempo di risposta misurato. */
+export const RATING_OVERHEAD_MS = 4_000;
+
+export interface SessionPlan {
+  items: QueueItem[];
+  /** Ripassi scaduti per competenza (tutti, non solo quelli che entrano nella sessione). */
+  dueByCompetency: Record<Competency, number>;
+  dueTotal: number;
+  /** Lemmi nuovi che si potrebbero introdurre oggi (limite giornaliero residuo, nei limiti dell'archivio). */
+  newAvailable: number;
+  introducedToday: number;
+  /** Quanti elementi della sessione provengono da ogni gruppo. */
+  plannedByBucket: Record<Bucket, number>;
+  /** Lemmi distinti della sessione con un errore recente non ancora corretto. */
+  errorLemmas: number;
+  estimatedMinutes: number;
+  maxItems: number;
+  avgResponseMs: number;
+  /** Quota massima per modalità effettivamente applicata (0.4 salvo archivio molto sbilanciato). */
+  appliedShare: number;
+}
+
+export function startOfLocalDay(now: Date): Date {
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+/** Tempo medio di risposta (ogni risposta limitata a 60 s per ignorare le pause); predefinito con pochi dati. */
+export function averageResponseMs(reviews: readonly ReviewRecord[]): number {
+  const recent = [...reviews]
+    .sort((a, b) => b.answeredAt.localeCompare(a.answeredAt))
+    .slice(0, 100);
+  if (recent.length < 5) return DEFAULT_RESPONSE_MS;
+  const sum = recent.reduce((s, r) => s + Math.min(60_000, Math.max(0, r.responseMs)), 0);
+  return Math.min(60_000, Math.max(3_000, sum / recent.length));
+}
+
+/** Numero massimo di elementi: se si risponde piano la coda si accorcia. */
+export function maxItemsFor(sessionMinutes: number, avgMs: number): number {
+  return Math.max(
+    1,
+    Math.floor((sessionMinutes * 60_000) / (avgMs + RATING_OVERHEAD_MS)),
+  );
+}
+
+const COMP_INDEX = new Map(COMPETENCIES.map((c, i) => [c, i]));
+
+/** Modalità in cui si può proporre il lemma. */
+function isEligible(
+  lemma: Lemma,
+  competency: Competency,
+  data: StudyData,
+  opts: QueueOptions,
+): boolean {
+  if (!opts.enabled.includes(competency)) return false;
+  if (competency === 'cloze') return data.clozeLemmaIds.has(lemma.id);
+  if (competency === 'listening')
+    return opts.speechAvailable || data.audioLemmaIds.has(lemma.id);
+  return true;
+}
+
+interface Candidate extends QueueItem {
+  /** Chiave di ordinamento dentro il gruppo (più piccola = prima). */
+  sort: number;
+  sort2: number;
+}
+
+/** Quanti elementi entrano al massimo se nessuna modalità supera `share` della sessione. */
+function feasibleLength(pools: number[], target: number, share: number): number {
+  for (let len = target; len > 0; len--) {
+    const cap = Math.floor(share * len + 1e-9);
+    const room = pools.reduce((s, p) => s + Math.min(p, cap), 0);
+    if (room >= len) return len;
+  }
+  return 0;
+}
+
+/**
+ * Costruisce la sessione. Ordine dei gruppi: ripassi scaduti, errori recenti, debolezze (stati fragili e
+ * modalità poco esercitate), nuovi lemmi. Dentro la sessione: mai lo stesso lemma due volte di seguito,
+ * modalità alternate, nessuna modalità oltre il 40% (se le modalità disponibili lo permettono).
+ */
+export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPlan {
+  const nowMs = opts.now.getTime();
+  const dayStart = startOfLocalDay(opts.now).getTime();
+  const lemmaById = new Map(data.lemmas.map((l) => [l.id, l]));
+
+  // Stati per lemma
+  const statesByLemma = new Map<string, Map<Competency, SrsState>>();
+  for (const s of data.states) {
+    if (!lemmaById.has(s.lemmaId)) continue;
+    let m = statesByLemma.get(s.lemmaId);
+    if (!m) statesByLemma.set(s.lemmaId, (m = new Map()));
+    m.set(s.competency, s);
+  }
+
+  // Lemmi introdotti oggi: la loro prima risposta è di oggi.
+  let introducedToday = 0;
+  const introducedAt = new Map<string, number>();
+  for (const [lemmaId, m] of statesByLemma) {
+    let first = Infinity;
+    for (const s of m.values()) first = Math.min(first, new Date(s.createdAt).getTime());
+    introducedAt.set(lemmaId, first);
+    if (first >= dayStart) introducedToday++;
+  }
+
+  // Errori recenti non ancora corretti: l'ultima risposta della coppia (nelle ultime 24 ore) è Again.
+  const latest = new Map<string, ReviewRecord>();
+  for (const r of data.reviews) {
+    if (nowMs - new Date(r.answeredAt).getTime() > ERROR_WINDOW_MS) continue;
+    const key = `${r.lemmaId}|${r.competency}`;
+    const cur = latest.get(key);
+    if (!cur || r.answeredAt > cur.answeredAt) latest.set(key, r);
+  }
+  const errorAt = new Map<string, number>();
+  for (const [key, r] of latest) {
+    if (r.rating === 1) errorAt.set(key, new Date(r.answeredAt).getTime());
+  }
+
+  const dueByCompetency = Object.fromEntries(COMPETENCIES.map((c) => [c, 0])) as Record<
+    Competency,
+    number
+  >;
+  const buckets: Record<Bucket, Candidate[]> = { due: [], error: [], weak: [], new: [] };
+  const soonMs = nowMs + DAY_MS;
+
+  for (const [lemmaId, m] of statesByLemma) {
+    const lemma = lemmaById.get(lemmaId)!;
+    for (const s of m.values()) {
+      if (!isEligible(lemma, s.competency, data, opts)) continue;
+      const dueMs = new Date(s.due).getTime();
+      const key = `${lemmaId}|${s.competency}`;
+      const ci = COMP_INDEX.get(s.competency)!;
+      if (dueMs <= nowMs) {
+        dueByCompetency[s.competency]++;
+        buckets.due.push({
+          lemmaId,
+          competency: s.competency,
+          bucket: 'due',
+          sort: dueMs,
+          sort2: ci,
+        });
+      } else if (errorAt.has(key)) {
+        buckets.error.push({
+          lemmaId,
+          competency: s.competency,
+          bucket: 'error',
+          sort: -errorAt.get(key)!,
+          sort2: ci,
+        });
+      } else if (s.stability < FRAGILE_STABILITY_DAYS && dueMs <= soonMs) {
+        buckets.weak.push({
+          lemmaId,
+          competency: s.competency,
+          bucket: 'weak',
+          sort: s.stability,
+          sort2: ci,
+        });
+      }
+    }
+    // Modalità poco esercitate: il lemma è già introdotto ma questa modalità non ha ancora uno stato.
+    // Si propongono dal giorno dopo l'introduzione: un lemma appena visto non riempie la sessione di oggi.
+    if (introducedAt.get(lemmaId)! >= dayStart) continue;
+    for (const competency of COMPETENCIES) {
+      if (m.has(competency) || !isEligible(lemma, competency, data, opts)) continue;
+      buckets.weak.push({
+        lemmaId,
+        competency,
+        bucket: 'weak',
+        // Dopo gli stati fragili (stabilità < 2): le modalità mai provate, dal lemma introdotto da più tempo.
+        sort: FRAGILE_STABILITY_DAYS + introducedAt.get(lemmaId)! / 1e15,
+        sort2: COMP_INDEX.get(competency)!,
+      });
+    }
+  }
+
+  // Nuovi lemmi: senza alcuno stato, nel limite giornaliero.
+  const newLeft = Math.max(0, opts.newPerDay - introducedToday);
+  const intro = (lemma: Lemma): Competency | null =>
+    COMPETENCIES.find((c) => isEligible(lemma, c, data, opts)) ?? null;
+  const newPool: { lemma: Lemma; competency: Competency }[] = [];
+  for (const lemma of data.lemmas) {
+    if (statesByLemma.has(lemma.id)) continue;
+    const competency = intro(lemma);
+    if (competency) newPool.push({ lemma, competency });
+  }
+  newPool.sort((a, b) => {
+    const ca = opts.categoryId && a.lemma.categoryId === opts.categoryId ? 0 : 1;
+    const cb = opts.categoryId && b.lemma.categoryId === opts.categoryId ? 0 : 1;
+    return (
+      ca - cb ||
+      (a.lemma.hskLevel ?? 99) - (b.lemma.hskLevel ?? 99) ||
+      a.lemma.createdAt.localeCompare(b.lemma.createdAt) ||
+      a.lemma.id.localeCompare(b.lemma.id)
+    );
+  });
+  const newAvailable = opts.includeNew === false ? 0 : Math.min(newLeft, newPool.length);
+  newPool.slice(0, newAvailable).forEach(({ lemma, competency }, i) => {
+    buckets.new.push({ lemmaId: lemma.id, competency, bucket: 'new', sort: i, sort2: 0 });
+  });
+
+  const order = (a: Candidate, b: Candidate) =>
+    a.sort - b.sort || a.sort2 - b.sort2 || a.lemmaId.localeCompare(b.lemmaId);
+  const ordered: Candidate[] = BUCKET_ORDER.flatMap((b) => buckets[b].sort(order));
+
+  const avgResponseMs = averageResponseMs(data.reviews);
+  const maxItems = maxItemsFor(opts.sessionMinutes, avgResponseMs);
+  const { items, appliedShare } = arrange(ordered, maxItems);
+
+  const plannedByBucket: Record<Bucket, number> = { due: 0, error: 0, weak: 0, new: 0 };
+  const errorLemmaIds = new Set<string>();
+  for (const it of items) {
+    plannedByBucket[it.bucket]++;
+    if (errorAt.has(`${it.lemmaId}|${it.competency}`)) errorLemmaIds.add(it.lemmaId);
+  }
+
+  return {
+    items,
+    dueByCompetency,
+    dueTotal: buckets.due.length,
+    newAvailable,
+    introducedToday,
+    plannedByBucket,
+    errorLemmas: errorLemmaIds.size,
+    estimatedMinutes: items.length
+      ? Math.max(
+          1,
+          Math.ceil((items.length * (avgResponseMs + RATING_OVERHEAD_MS)) / 60_000),
+        )
+      : 0,
+    maxItems,
+    avgResponseMs,
+    appliedShare,
+  };
+}
+
+/**
+ * Sceglie e dispone gli elementi. La scelta segue la priorità dei gruppi (con la quota per modalità);
+ * l'ordine dentro la sessione alterna le modalità e non ripete il lemma, restando fedele alla priorità.
+ */
+function arrange(
+  ordered: Candidate[],
+  maxItems: number,
+): { items: QueueItem[]; appliedShare: number } {
+  const target = Math.min(maxItems, ordered.length);
+  if (!target) return { items: [], appliedShare: MAX_COMPETENCY_SHARE };
+
+  const pools = new Map<Competency, number>();
+  for (const c of ordered) pools.set(c.competency, (pools.get(c.competency) ?? 0) + 1);
+
+  // La regola del 40% vale solo con almeno tre modalità; se l'archivio è troppo sbilanciato la quota sale.
+  let share = pools.size >= 3 ? MAX_COMPETENCY_SHARE : 1;
+  let length = feasibleLength([...pools.values()], target, share);
+  while (share < 1 && length < Math.ceil(target * 0.6)) {
+    share = Math.min(1, Math.round((share + 0.1) * 10) / 10);
+    length = feasibleLength([...pools.values()], target, share);
+  }
+  const cap = Math.floor(share * length + 1e-9);
+
+  // 1) Scelta: in ordine di priorità, finché ogni modalità resta sotto la quota.
+  const taken = new Map<Competency, number>();
+  const selected: { c: Candidate; rank: number }[] = [];
+  for (let rank = 0; rank < ordered.length && selected.length < length; rank++) {
+    const c = ordered[rank];
+    const n = taken.get(c.competency) ?? 0;
+    if (n >= cap) continue;
+    taken.set(c.competency, n + 1);
+    selected.push({ c, rank });
+  }
+
+  // 2) Ordine: si alternano le modalità partendo da quella con più elementi rimasti (così non restano
+  //    code ripetute in fondo); dentro ogni modalità resta l'ordine di priorità; mai lo stesso lemma di seguito.
+  const lanes = new Map<Competency, { c: Candidate; rank: number }[]>();
+  for (const x of selected) {
+    const lane = lanes.get(x.c.competency);
+    if (lane) lane.push(x);
+    else lanes.set(x.c.competency, [x]);
+  }
+  const out: QueueItem[] = [];
+  let lastLemma: string | null = null;
+  let lastComp: Competency | null = null;
+  for (let left = selected.length; left > 0; left--) {
+    const open = [...lanes.entries()].filter(([, lane]) => lane.length);
+    // Prima le modalità diverse dall'ultima, poi (se non c'è altro) anche la stessa.
+    const order = (list: typeof open) =>
+      list.sort((a, b) => b[1].length - a[1].length || a[1][0].rank - b[1][0].rank);
+    const others = order(open.filter(([comp]) => comp !== lastComp));
+    const tryLanes = [...others, ...order(open.filter(([comp]) => comp === lastComp))];
+    let chosen: { c: Candidate; rank: number } | undefined;
+    for (const strict of [true, false]) {
+      for (const [, lane] of tryLanes) {
+        const i = lane.findIndex((x) => !strict || x.c.lemmaId !== lastLemma);
+        if (i >= 0) {
+          [chosen] = lane.splice(i, 1);
+          break;
+        }
+      }
+      if (chosen) break;
+    }
+    if (!chosen) break;
+    out.push({
+      lemmaId: chosen.c.lemmaId,
+      competency: chosen.c.competency,
+      bucket: chosen.c.bucket,
+    });
+    lastLemma = chosen.c.lemmaId;
+    lastComp = chosen.c.competency;
+  }
+  return { items: out, appliedShare: share };
+}

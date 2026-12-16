@@ -1,0 +1,161 @@
+// Costruzione degli esercizi: opzioni sbagliate tratte da lemmi reali dello stesso gruppo e frase con lacuna.
+import type { Competency, Example, Lemma } from './model';
+
+export interface ExerciseOption {
+  lemmaId: string;
+  /** Testo mostrato: caratteri oppure pinyin, secondo la modalità. */
+  label: string;
+  correct: boolean;
+  lemma: Lemma;
+}
+
+export interface Exercise {
+  competency: Competency;
+  lemma: Lemma;
+  /** "reveal": si rivela la risposta e ci si valuta; "choice": si sceglie tra le opzioni (con rivelazione opzionale). */
+  kind: 'reveal' | 'choice';
+  options: ExerciseOption[];
+  /** Frase con lacuna: pezzi di testo tra cui c'è la lacuna (tra un pezzo e il successivo). */
+  cloze: { segments: string[]; example: Example } | null;
+}
+
+export const OPTION_COUNT = 4;
+
+/** Generatore pseudo-casuale con seme (mulberry32): le prove sono ripetibili. */
+export function seededRandom(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Numero stabile dal testo (per dare un seme a ogni esercizio). */
+export function hashString(text: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < text.length; i++) {
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+export function shuffle<T>(items: readonly T[], rng: () => number): T[] {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/** Testo dell'opzione per la modalità: pinyin con toni per "pinyin", altrimenti i caratteri. */
+export function optionLabel(competency: Competency, lemma: Lemma): string {
+  return competency === 'pinyin' ? lemma.pinyin : lemma.simplified;
+}
+
+/**
+ * Sceglie le opzioni sbagliate tra i lemmi dell'archivio. Prima quelli dello stesso livello HSK e della
+ * stessa categoria, poi quelli con una delle due cose in comune (a parità, la stessa parte del discorso).
+ * Solo se i lemmi di questo gruppo non bastano si ripiega sugli altri.
+ */
+export function pickDistractors(
+  target: Lemma,
+  pool: readonly Lemma[],
+  competency: Competency,
+  rng: () => number,
+  count = OPTION_COUNT - 1,
+): Lemma[] {
+  const targetLabel = optionLabel(competency, target);
+  const seen = new Set<string>([targetLabel]);
+  const tiers: Lemma[][] = [[], [], []];
+  for (const l of pool) {
+    if (l.id === target.id || l.archived) continue;
+    // Stessi caratteri o stesso pinyin della risposta: l'opzione sarebbe ambigua.
+    if (optionLabel(competency, l) === targetLabel) continue;
+    if (competency === 'pinyin' ? false : l.simplified === target.simplified) continue;
+    const sameHsk = target.hskLevel !== null && l.hskLevel === target.hskLevel;
+    const sameCat = target.categoryId !== null && l.categoryId === target.categoryId;
+    tiers[sameHsk && sameCat ? 0 : sameHsk || sameCat ? 1 : 2].push(l);
+  }
+  const picked: Lemma[] = [];
+  for (const tier of tiers) {
+    // Dentro il gruppo, prima la stessa parte del discorso, poi in ordine casuale.
+    const shuffled = shuffle(tier, rng);
+    const samePos = shuffled.filter(
+      (l) => l.partOfSpeech && l.partOfSpeech === target.partOfSpeech,
+    );
+    const rest = shuffled.filter(
+      (l) => !(l.partOfSpeech && l.partOfSpeech === target.partOfSpeech),
+    );
+    for (const l of [...samePos, ...rest]) {
+      if (picked.length >= count) break;
+      const label = optionLabel(competency, l);
+      if (seen.has(label)) continue;
+      seen.add(label);
+      picked.push(l);
+    }
+    if (picked.length >= count) break;
+  }
+  return picked;
+}
+
+/** Spezza la frase attorno alla parola: tra un pezzo e il successivo va la lacuna. Null se la parola non c'è. */
+export function clozeSegments(chinese: string, word: string): string[] | null {
+  if (!word || !chinese.includes(word)) return null;
+  return chinese.split(word);
+}
+
+/** Prima frase d'esempio che contiene la parola (per ruotare le frasi si passa un indice). */
+export function pickClozeExample(
+  examples: readonly Example[],
+  lemma: Lemma,
+  rotation = 0,
+): Example | null {
+  const usable = examples.filter((e) => clozeSegments(e.chinese, lemma.simplified));
+  return usable.length ? usable[rotation % usable.length] : null;
+}
+
+export interface BuildExerciseInput {
+  competency: Competency;
+  lemma: Lemma;
+  /** Lemmi tra cui scegliere le opzioni sbagliate. */
+  pool: readonly Lemma[];
+  /** Frasi d'esempio del lemma (servono per la frase con lacuna). */
+  examples?: readonly Example[];
+  rng: () => number;
+  /** Per ruotare le frasi tra una risposta e l'altra. */
+  rotation?: number;
+}
+
+export function buildExercise(input: BuildExerciseInput): Exercise {
+  const { competency, lemma, pool, rng } = input;
+  let cloze: Exercise['cloze'] = null;
+  if (competency === 'cloze') {
+    const example = pickClozeExample(input.examples ?? [], lemma, input.rotation ?? 0);
+    const segments = example ? clozeSegments(example.chinese, lemma.simplified) : null;
+    if (example && segments) cloze = { segments, example };
+  }
+  if (competency === 'recognition' || (competency === 'cloze' && !cloze)) {
+    return { competency, lemma, kind: 'reveal', options: [], cloze };
+  }
+  const wrong = pickDistractors(lemma, pool, competency, rng);
+  // Con meno di una alternativa non c'è scelta: si ripiega sulla rivelazione.
+  if (wrong.length < 1) return { competency, lemma, kind: 'reveal', options: [], cloze };
+  const options = shuffle(
+    [
+      { lemmaId: lemma.id, label: optionLabel(competency, lemma), correct: true, lemma },
+      ...wrong.map((l) => ({
+        lemmaId: l.id,
+        label: optionLabel(competency, l),
+        correct: false,
+        lemma: l,
+      })),
+    ],
+    rng,
+  );
+  return { competency, lemma, kind: 'choice', options, cloze };
+}
