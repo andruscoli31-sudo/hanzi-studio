@@ -15,8 +15,6 @@
   },
   "placeholder": {
     "comingSoon": "Coming in phase {{phase}}",
-    "today": "Here you will find today's plan, reviews that are due and suggested activities.",
-    "train": "Here you will practise your skills: flashcards, listening, characters, grammar and writing.",
     "immersion": "Here you will read texts and listen to audio to immerse yourself in the language.",
     "archive": "Here you will manage lemmas, sentences, grammar, collections and errors.",
     "stats": "Here you will see your progress: skills, retention and diagnostics."
@@ -61,6 +59,26 @@
       "visible": "Visible",
       "hidden": "Hidden",
       "hint": "You can also show or hide it with the “Pinyin” button at the top, across the whole app."
+    },
+    "study": {
+      "title": "Review",
+      "newPerDay": "New lemmas per day",
+      "sessionMinutes": "Session length (minutes)",
+      "range": "From {{min}} to {{max}}.",
+      "minutesHint": "If you leave it alone: 15 minutes on a phone, 30 elsewhere.",
+      "modes": "Active modes",
+      "swipe": "Turn on swipe on the phone",
+      "swipeHint": "With swipe: right = Good, left = Again, tap = show the answer. It is off by default.",
+      "pinyinHint": "The default pinyin is the “Pinyin” setting above: it stays hidden during the question and appears after the answer.",
+      "reset": {
+        "title": "Reset the review state",
+        "description": "Clears the memory states and the answer history. The archive (lemmas, sentences, audio, categories) and the event log are left untouched.",
+        "start": "Reset the review…",
+        "first": "Every lemma becomes “new” for review: the review schedule is lost.",
+        "second": "Final confirmation: review states and answer history will be deleted.",
+        "confirm": "Yes, reset the review",
+        "done": "Review reset: {{states}} states and {{reviews}} answers cleared."
+      }
     }
   },
   "update": {
@@ -225,7 +243,14 @@
       "import": "Import",
       "export": "Export",
       "restore": "Restored from backup",
-      "backup": "Backup"
+      "backup": "Backup",
+      "review": {
+        "answered": "Review answer",
+        "undone": "Answer undone"
+      },
+      "srs": {
+        "reset": "Review reset"
+      }
     },
     "field": {
       "simplified": "characters",
@@ -377,5 +402,127 @@
     "confirm_other": "Delete {{count}} lemmas forever",
     "done_one": "{{count}} lemma permanently deleted.",
     "done_other": "{{count}} lemmas permanently deleted."
+  },
+  "study": {
+    "title": "Review session",
+    "preparing": "Preparing the session…",
+    "competency": {
+      "recognition": "Recognition",
+      "recall": "Recall",
+      "listening": "Listening",
+      "pinyin": "Pinyin",
+      "cloze": "Fill in the blank"
+    },
+    "competencyHint": {
+      "recognition": "character → meaning",
+      "recall": "meaning → character",
+      "listening": "audio → word",
+      "pinyin": "word → pinyin with tones",
+      "cloze": "use in a sentence"
+    },
+    "prompt": {
+      "recognition": "What does it mean?",
+      "recall": "Which word means this?",
+      "listening": "Listen and choose the word.",
+      "pinyin": "What is the pinyin, with tones?",
+      "cloze": "Complete the sentence with the right word."
+    },
+    "reveal": "Show the answer",
+    "answer": "Answer",
+    "options": "Answer options",
+    "blank": "blank",
+    "optionCorrect": "(correct answer)",
+    "optionWrong": "(wrong answer)",
+    "play": "Listen",
+    "replay": "Listen again",
+    "audioUnavailable": "This device has no Chinese voice and the lemma has no personal audio: use “Show the answer”.",
+    "rating": {
+      "label": "How did it go?",
+      "1": "Again",
+      "2": "Hard",
+      "3": "Good",
+      "4": "Easy"
+    },
+    "feedback": {
+      "correct": "Correct.",
+      "wrong": "Not this one: you chose {{chosen}} ({{pinyin}}), “{{meaning}}”. The right answer is {{word}} ({{answerPinyin}}), “{{answerMeaning}}”."
+    },
+    "next": "Next",
+    "undo": "Undo last answer",
+    "undone": "Last answer undone.",
+    "skip": "Skip",
+    "end": "Finish",
+    "progress": "{{done}} of {{total}}",
+    "progressLabel": "Session progress",
+    "shortcuts": "Shortcuts: Space shows the answer, 1–4 choose or rate, Ctrl+Z (Cmd+Z) undoes the last answer.",
+    "errorSave": "The answer could not be saved: {{message}}",
+    "errorStart": "The session could not be prepared: {{message}}",
+    "empty": {
+      "title": "Nothing to review for now",
+      "text": "There are no reviews due and no new lemmas to introduce with the current settings.",
+      "archive": "Go to the Archive"
+    },
+    "summary": {
+      "title": "Session finished",
+      "seen": "Cards seen",
+      "correct": "Correct answers",
+      "correctHelp": "Correct = rated Hard, Good or Easy (not “Again”).",
+      "time": "Time",
+      "duration": "{{minutes}} min {{seconds}} s",
+      "back": "Back to Today",
+      "again": "Another session"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Good morning",
+      "afternoon": "Good afternoon",
+      "evening": "Good evening"
+    },
+    "plan": {
+      "title": "Today's plan",
+      "due": "Reviews due",
+      "dueNone": "None",
+      "new": "New lemmas",
+      "newValue_one": "{{count}} to introduce (daily limit: {{limit}})",
+      "newValue_other": "{{count}} to introduce (daily limit: {{limit}})",
+      "time": "Estimated time",
+      "minutes_one": "about {{count}} minute",
+      "minutes_other": "about {{count}} minutes"
+    },
+    "reason": {
+      "include": "Includes {{list}}.",
+      "due_one": "{{count}} review due",
+      "due_other": "{{count}} reviews due",
+      "errors_one": "{{count}} lemma with recent mistakes",
+      "errors_other": "{{count}} lemmas with recent mistakes",
+      "weak_one": "{{count}} exercise to reinforce",
+      "weak_other": "{{count}} exercises to reinforce",
+      "new_one": "{{count}} new lemma",
+      "new_other": "{{count}} new lemmas"
+    },
+    "start": "Start review",
+    "nothing": "There is nothing to review for now.",
+    "status": {
+      "title": "Today so far",
+      "cardsSeen": "Cards seen",
+      "sessions": "Sessions completed"
+    },
+    "emptyArchive": {
+      "title": "The archive is empty",
+      "text": "You need at least one lemma to review: add the first one.",
+      "cta": "Add the first lemma"
+    }
+  },
+  "train": {
+    "title": "Training",
+    "intro": "Choose the modes to practise. Answers count towards each mode's review state, just like in the Today session.",
+    "modes": "Modes",
+    "selectOne": "Choose at least one mode.",
+    "includeNew": "Include new lemmas (within the daily limit of {{count}})",
+    "category": "New lemmas: start from this category",
+    "categoryNone": "No preference",
+    "categoryHelp": "Applies to new lemmas only; reviews that are due do not change.",
+    "start": "Start training"
   }
 }

@@ -15,8 +15,6 @@
   },
   "placeholder": {
     "comingSoon": "In arrivo nella fase {{phase}}",
-    "today": "Qui troverai il piano del giorno, i ripassi in scadenza e le attività consigliate.",
-    "train": "Qui potrai esercitare le competenze: flashcard, ascolto, caratteri, grammatica e scrittura.",
     "immersion": "Qui leggerai testi e ascolterai audio per esporti alla lingua.",
     "archive": "Qui gestirai lemmi, frasi, grammatica, raccolte ed errori.",
     "stats": "Qui vedrai i tuoi progressi: competenze, ritenzione e diagnostica."
@@ -61,6 +59,26 @@
       "visible": "Visibile",
       "hidden": "Nascosto",
       "hint": "Puoi mostrarlo o nasconderlo anche con il pulsante «Pinyin» in alto, in tutta l'app."
+    },
+    "study": {
+      "title": "Ripasso",
+      "newPerDay": "Nuovi lemmi al giorno",
+      "sessionMinutes": "Durata della sessione (minuti)",
+      "range": "Da {{min}} a {{max}}.",
+      "minutesHint": "Se non la cambi: 15 minuti sul telefono, 30 altrove.",
+      "modes": "Modalità attive",
+      "swipe": "Attiva lo swipe sul telefono",
+      "swipeHint": "Con lo swipe: destra = Bene, sinistra = Di nuovo, tocco = mostra la risposta. È disattivato di default.",
+      "pinyinHint": "Il pinyin predefinito è quello della sezione «Pinyin» qui sopra: resta nascosto durante la domanda e compare dopo la risposta.",
+      "reset": {
+        "title": "Reimposta lo stato di ripasso",
+        "description": "Azzera gli stati di memoria e lo storico delle risposte. L'archivio (lemmi, frasi, audio, categorie) e il registro degli eventi restano intatti.",
+        "start": "Reimposta il ripasso…",
+        "first": "Tutti i lemmi tornano «nuovi» per il ripasso: si perde la programmazione dei ripassi.",
+        "second": "Ultima conferma: stati di ripasso e storico delle risposte verranno cancellati.",
+        "confirm": "Sì, reimposta il ripasso",
+        "done": "Ripasso reimpostato: {{states}} stati e {{reviews}} risposte azzerati."
+      }
     }
   },
   "update": {
@@ -225,7 +243,14 @@
       "import": "Import",
       "export": "Export",
       "restore": "Ripristino da backup",
-      "backup": "Backup"
+      "backup": "Backup",
+      "review": {
+        "answered": "Risposta di ripasso",
+        "undone": "Risposta annullata"
+      },
+      "srs": {
+        "reset": "Ripasso reimpostato"
+      }
     },
     "field": {
       "simplified": "caratteri",
@@ -377,5 +402,127 @@
     "confirm_other": "Elimina {{count}} lemmi per sempre",
     "done_one": "{{count}} lemma eliminato definitivamente.",
     "done_other": "{{count}} lemmi eliminati definitivamente."
+  },
+  "study": {
+    "title": "Sessione di ripasso",
+    "preparing": "Preparo la sessione…",
+    "competency": {
+      "recognition": "Riconoscimento",
+      "recall": "Recupero",
+      "listening": "Ascolto",
+      "pinyin": "Pinyin",
+      "cloze": "Frase con lacuna"
+    },
+    "competencyHint": {
+      "recognition": "carattere → significato",
+      "recall": "significato → carattere",
+      "listening": "audio → parola",
+      "pinyin": "parola → pinyin con toni",
+      "cloze": "uso in una frase"
+    },
+    "prompt": {
+      "recognition": "Che cosa significa?",
+      "recall": "Quale parola significa questo?",
+      "listening": "Ascolta e scegli la parola.",
+      "pinyin": "Qual è il pinyin, con i toni?",
+      "cloze": "Completa la frase con la parola giusta."
+    },
+    "reveal": "Mostra la risposta",
+    "answer": "Risposta",
+    "options": "Opzioni di risposta",
+    "blank": "lacuna",
+    "optionCorrect": "(risposta giusta)",
+    "optionWrong": "(risposta sbagliata)",
+    "play": "Ascolta",
+    "replay": "Riascolta",
+    "audioUnavailable": "Questo dispositivo non ha una voce cinese e il lemma non ha un audio personale: usa «Mostra la risposta».",
+    "rating": {
+      "label": "Come è andata?",
+      "1": "Di nuovo",
+      "2": "Difficile",
+      "3": "Bene",
+      "4": "Facile"
+    },
+    "feedback": {
+      "correct": "Giusto.",
+      "wrong": "Non è questa: hai scelto {{chosen}} ({{pinyin}}), «{{meaning}}». La risposta giusta è {{word}} ({{answerPinyin}}), «{{answerMeaning}}»."
+    },
+    "next": "Avanti",
+    "undo": "Annulla ultima risposta",
+    "undone": "Ultima risposta annullata.",
+    "skip": "Salta",
+    "end": "Termina",
+    "progress": "{{done}} di {{total}}",
+    "progressLabel": "Avanzamento della sessione",
+    "shortcuts": "Scorciatoie: Spazio mostra la risposta, 1–4 scelgono o valutano, Ctrl+Z (Cmd+Z) annulla l'ultima risposta.",
+    "errorSave": "Non è stato possibile salvare la risposta: {{message}}",
+    "errorStart": "Non è stato possibile preparare la sessione: {{message}}",
+    "empty": {
+      "title": "Nessun ripasso per ora",
+      "text": "Non ci sono ripassi in scadenza né nuovi lemmi da introdurre con le impostazioni attuali.",
+      "archive": "Vai all'Archivio"
+    },
+    "summary": {
+      "title": "Sessione terminata",
+      "seen": "Carte viste",
+      "correct": "Risposte corrette",
+      "correctHelp": "Corretta = valutata Difficile, Bene o Facile (non «Di nuovo»).",
+      "time": "Tempo",
+      "duration": "{{minutes}} min {{seconds}} s",
+      "back": "Torna a Oggi",
+      "again": "Un'altra sessione"
+    }
+  },
+  "today": {
+    "greeting": {
+      "morning": "Buongiorno",
+      "afternoon": "Buon pomeriggio",
+      "evening": "Buonasera"
+    },
+    "plan": {
+      "title": "Piano di oggi",
+      "due": "Ripassi in scadenza",
+      "dueNone": "Nessuno",
+      "new": "Nuovi lemmi",
+      "newValue_one": "{{count}} da introdurre (limite giornaliero: {{limit}})",
+      "newValue_other": "{{count}} da introdurre (limite giornaliero: {{limit}})",
+      "time": "Tempo stimato",
+      "minutes_one": "circa {{count}} minuto",
+      "minutes_other": "circa {{count}} minuti"
+    },
+    "reason": {
+      "include": "Include {{list}}.",
+      "due_one": "{{count}} ripasso in scadenza",
+      "due_other": "{{count}} ripassi in scadenza",
+      "errors_one": "{{count}} lemma con errori recenti",
+      "errors_other": "{{count}} lemmi con errori recenti",
+      "weak_one": "{{count}} esercizio da rinforzare",
+      "weak_other": "{{count}} esercizi da rinforzare",
+      "new_one": "{{count}} nuovo lemma",
+      "new_other": "{{count}} nuovi lemmi"
+    },
+    "start": "Inizia ripasso",
+    "nothing": "Per ora non c'è niente da ripassare.",
+    "status": {
+      "title": "Oggi finora",
+      "cardsSeen": "Carte viste",
+      "sessions": "Sessioni completate"
+    },
+    "emptyArchive": {
+      "title": "L'archivio è vuoto",
+      "text": "Per ripassare serve almeno un lemma: inserisci il primo.",
+      "cta": "Inserisci il primo lemma"
+    }
+  },
+  "train": {
+    "title": "Allenamento",
+    "intro": "Scegli le modalità da esercitare. Le risposte contano per lo stato di ripasso di ciascuna modalità, come nella sessione di Oggi.",
+    "modes": "Modalità",
+    "selectOne": "Scegli almeno una modalità.",
+    "includeNew": "Includi nuovi lemmi (nel limite giornaliero di {{count}})",
+    "category": "Nuovi lemmi: parti da questa categoria",
+    "categoryNone": "Nessuna preferenza",
+    "categoryHelp": "Vale solo per i nuovi lemmi; i ripassi in scadenza non cambiano.",
+    "start": "Inizia allenamento"
   }
 }
