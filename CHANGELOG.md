@@ -2,6 +2,12 @@
 
 # Changelog
 
+## 0.2.3 — Errori di backup leggibili e controllo della sessione
+
+- Gli errori di Supabase non compaiono più come "[object Object]": Impostazioni mostra il messaggio reale (testo, codice, dettagli), anche per "Backup ora" e per l'accesso con link magico.
+- Prima di ogni operazione sul database si controlla che la sessione di accesso esista: se manca o è scaduta, l'errore lo dice chiaramente invece di inviare una richiesta senza utente.
+- Test: errori del database, server non raggiungibile e sessione assente.
+
 ## 0.2.2 — Migrazione del backup eseguibile su una tabella esistente
 
 - `0001_backups.sql` ora aggiunge le colonne mancanti (`add column if not exists`), assegna `select, insert, delete` al ruolo `authenticated` e si può rieseguire senza errori. Prima, su una tabella già esistente, mancavano `lemma_count` e i permessi ("permission denied for table backups").

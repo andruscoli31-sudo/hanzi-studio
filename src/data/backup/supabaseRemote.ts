@@ -2,6 +2,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ArchiveSnapshot } from '../../core/model';
 import type { SupabaseConfig } from './config';
+import { errorMessage } from '../../core/errorMessage';
 import type { RemoteBackupInfo, RemoteBackupService, RemoteUser } from './remote';
 
 interface BackupRow {
@@ -33,6 +34,17 @@ export class SupabaseBackupService implements RemoteBackupService {
     return this.clientPromise;
   }
 
+  /** Il client del database usa il token dell'utente: senza sessione la richiesta partirebbe con la sola chiave anonima. */
+  private async authedClient(): Promise<SupabaseClient> {
+    const client = await this.client();
+    const { data, error } = await client.auth.getSession();
+    if (error) throw new Error(`Sessione non leggibile: ${errorMessage(error)}`);
+    if (!data.session) {
+      throw new Error('Sessione di accesso assente o scaduta: esci e accedi di nuovo.');
+    }
+    return client;
+  }
+
   async getUser(): Promise<RemoteUser | null> {
     const { data } = await (await this.client()).auth.getSession();
     const email = data.session?.user.email;
@@ -58,7 +70,7 @@ export class SupabaseBackupService implements RemoteBackupService {
       email,
       options: { emailRedirectTo: redirectTo, shouldCreateUser: true },
     });
-    if (error) throw error;
+    if (error) throw new Error(errorMessage(error));
   }
 
   async signOut(): Promise<void> {
@@ -67,7 +79,7 @@ export class SupabaseBackupService implements RemoteBackupService {
 
   async upload(snapshot: ArchiveSnapshot): Promise<RemoteBackupInfo> {
     const { data, error } = await (
-      await this.client()
+      await this.authedClient()
     )
       .from('backups')
       .insert({
@@ -78,46 +90,46 @@ export class SupabaseBackupService implements RemoteBackupService {
       })
       .select('id, created_at, app_version, lemma_count')
       .single();
-    if (error) throw error;
+    if (error) throw new Error(errorMessage(error));
     return toInfo(data as BackupRow);
   }
 
   async list(): Promise<RemoteBackupInfo[]> {
     const { data, error } = await (
-      await this.client()
+      await this.authedClient()
     )
       .from('backups')
       .select('id, created_at, app_version, lemma_count')
       .order('created_at', { ascending: false })
       .limit(100);
-    if (error) throw error;
+    if (error) throw new Error(errorMessage(error));
     return (data as BackupRow[]).map(toInfo);
   }
 
   async fetch(id: string): Promise<ArchiveSnapshot> {
     const { data, error } = await (
-      await this.client()
+      await this.authedClient()
     )
       .from('backups')
       .select('payload')
       .eq('id', id)
       .single();
-    if (error) throw error;
+    if (error) throw new Error(errorMessage(error));
     return (data as { payload: ArchiveSnapshot }).payload;
   }
 
   async prune(keep: number): Promise<number> {
-    const client = await this.client();
+    const client = await this.authedClient();
     const { data, error } = await client
       .from('backups')
       .select('id')
       .order('created_at', { ascending: false })
       .range(keep, keep + 999);
-    if (error) throw error;
+    if (error) throw new Error(errorMessage(error));
     const ids = (data as { id: string }[]).map((r) => r.id);
     if (!ids.length) return 0;
     const { error: delError } = await client.from('backups').delete().in('id', ids);
-    if (delError) throw delError;
+    if (delError) throw new Error(errorMessage(delError));
     return ids.length;
   }
 }
