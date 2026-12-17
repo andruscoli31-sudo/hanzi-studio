@@ -577,6 +577,14 @@
       "flip": "Flip",
       "card": "Card",
       "note": "Note"
+    },
+    "chips": {
+      "all": "All",
+      "hsk": "HSK level",
+      "state": "State",
+      "state_new": "New",
+      "state_learning": "Learning",
+      "state_known": "Consolidated"
     }
   },
   "today": {

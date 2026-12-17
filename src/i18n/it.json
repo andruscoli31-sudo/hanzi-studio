@@ -577,6 +577,14 @@
       "flip": "Gira",
       "card": "Scheda",
       "note": "Nota"
+    },
+    "chips": {
+      "all": "Tutti",
+      "hsk": "Livello HSK",
+      "state": "Stato",
+      "state_new": "Nuove",
+      "state_learning": "In apprendimento",
+      "state_known": "Consolidate"
     }
   },
   "today": {

@@ -1,3 +1,7 @@
+## Non rilasciato — PR L3: filtri a chip nella sessione
+
+- Chip di livello HSK (1–6, 7–9) e di stato (nuove, in apprendimento, consolidate); la sessione si ricostruisce con il filtro.
+
 ## Non rilasciato — PR L2: carta della sessione
 
 - X quadrata in alto, avanzamento «N/M»; azioni sotto la carta (Gira, Salta, Scheda, Nota, Preferita, Approfondisci, Annulla).
