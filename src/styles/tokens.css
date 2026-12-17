@@ -23,6 +23,22 @@
   --color-focus: #0f766e;
   --color-ok: #166534;
   --color-error: #b91c1c;
+  /* Colori per sezione (come nella vecchia app): Allenamento rosso, Immersione e Archivio blu, Bozze ocra, Statistiche verde, Impostazioni ardesia */
+  --sec-train: #b4332b;
+  --sec-dict: #2b5b84;
+  --sec-drafts: #9a5b12;
+  --sec-stats: #2e7d4f;
+  --sec-settings: #5a626a;
+
+  /* Colori per competenza: uno per ciascuna delle otto modalità */
+  --comp-recognition: #1d5fbf;
+  --comp-recall: #6b5b95;
+  --comp-listening: #0d7470;
+  --comp-pinyin: #b34700;
+  --comp-cloze: #2e7d4f;
+  --comp-writing: #a8326b;
+  --comp-production: #7b2fbe;
+  --comp-grammar: #a35200;
 
   /* Spaziature */
   --space-1: 0.25rem;
@@ -77,6 +93,20 @@
     --color-focus: #2dd4bf;
     --color-ok: #4ade80;
     --color-error: #f87171;
+    --sec-train: #f07a70;
+    --sec-dict: #7fb0dc;
+    --sec-drafts: #e0a64a;
+    --sec-stats: #5cc28a;
+    --sec-settings: #a3abb3;
+
+    --comp-recognition: #7aa7ff;
+    --comp-recall: #b8a6e8;
+    --comp-listening: #4fd1c5;
+    --comp-pinyin: #ff9a62;
+    --comp-cloze: #5cc28a;
+    --comp-writing: #f08cb8;
+    --comp-production: #c79bff;
+    --comp-grammar: #f0a24b;
     --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
   }
 }
@@ -97,5 +127,19 @@
   --color-focus: #2dd4bf;
   --color-ok: #4ade80;
   --color-error: #f87171;
+  --sec-train: #f07a70;
+  --sec-dict: #7fb0dc;
+  --sec-drafts: #e0a64a;
+  --sec-stats: #5cc28a;
+  --sec-settings: #a3abb3;
+
+  --comp-recognition: #7aa7ff;
+  --comp-recall: #b8a6e8;
+  --comp-listening: #4fd1c5;
+  --comp-pinyin: #ff9a62;
+  --comp-cloze: #5cc28a;
+  --comp-writing: #f08cb8;
+  --comp-production: #c79bff;
+  --comp-grammar: #f0a24b;
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
 }

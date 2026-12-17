@@ -251,3 +251,12 @@ Da fare sul telefono, con l'app installata (PWA). Il primo avvio dopo l'aggiorna
 9. **Aggiunta automatica**: se le parole nuove (senza ripassi) sono meno di 10, aprendo «Oggi» ne compaiono altre 10 e la Home dice «Ho aggiunto 10 parole HSK (livello 1) il …». Se ne hai già 10 o più non aggiunge niente. In Impostazioni → «Parole HSK aggiunte da sole» puoi spegnerla o cambiare la soglia.
 10. **Copia dall'Archivio**: in Archivio premi «Seleziona», tocca alcune parole, poi «Copia selezionate» (una parola per riga) oppure «Copia prompt impaginazione». Incolla in un'app di note per controllare.
 11. **Offline**: con la modalità aereo la griglia, «Studia» e le Bozze funzionano uguale (la lista è nell'app).
+
+## 21. Colori per sezione e per competenza (PR A)
+
+Da fare sul telefono, con l'app aperta.
+
+1. **Barra in basso**: ogni voce ha il suo colore quando è attiva. Allenamento è rosso, Oggi è verde-acqua, Immersione e Archivio sono blu, Statistiche è verde.
+2. **Tema scuro**: in Impostazioni → Tema scegli «Scuro». I colori restano leggibili e le voci attive si distinguono dalle altre.
+3. **Contrasto**: le scritte grigie della barra si leggono anche con il sole. Se una scritta non si legge, scrivilo nella PR.
+4. **Competenze**: la scelta dei colori per competenza è pronta nel codice, ma non ancora visibile nelle schermate: la userà la PR Home.

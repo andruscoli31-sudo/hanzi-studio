@@ -2,6 +2,12 @@
 
 # Changelog
 
+## Non rilasciato — PR A: colori per sezione e competenza
+
+- Colori per le cinque sezioni (rosso Allenamento, blu Immersione e Archivio, verde Statistiche, verde-acqua Oggi) e per le otto competenze, presi dalla palette della vecchia app, con varianti scure per il testo dove serve.
+- Barra in basso: la voce attiva prende il colore della sua sezione.
+- Test di contrasto WCAG AA per i nuovi colori in tema chiaro e scuro.
+
 ## Non rilasciato — R2: livello HSK su ogni parola e Bozze
 
 - Lista ufficiale HSK 3.0 (10.969 voci, `src/data/hsk30/`, licenza accanto ai dati) caricata solo quando serve; ogni parola riceve `hskState` («in lista» / «fuori lista») e, se manca, il livello 1–9 (fonte `list`). I livelli già presenti non si toccano.
