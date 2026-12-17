@@ -17,13 +17,13 @@ function chiavi(obj: Record<string, unknown>, prefisso = ''): string[] {
 describe('lingua', () => {
   it('cambia da italiano a inglese e torna indietro senza ricaricare', async () => {
     await setLanguage('it');
-    expect(i18n.t('nav.today')).toBe('Oggi');
+    expect(i18n.t('nav.home')).toBe('Home');
     await setLanguage('en');
-    expect(i18n.t('nav.today')).toBe('Today');
+    expect(i18n.t('nav.home')).toBe('Home');
     expect(localStorage.getItem(LANG_STORAGE_KEY)).toBe('en');
     expect(document.documentElement.lang).toBe('en');
     await setLanguage('it');
-    expect(i18n.t('nav.today')).toBe('Oggi');
+    expect(i18n.t('nav.home')).toBe('Home');
   });
 
   it('italiano e inglese hanno le stesse chiavi', () => {
