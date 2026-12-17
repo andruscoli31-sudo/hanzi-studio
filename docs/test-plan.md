@@ -505,3 +505,15 @@ Da provare dal telefono:
 1. Archivio → Griglia HSK: sotto «HSK 3.0» ci sono i pulsanti 1–6 su una riga e «HSK 7–9» a tutta larghezza.
 2. Tocca un livello: sotto compare la sua griglia, con il titolo e «iniziate · aggiunte · totale».
 3. Tocca di nuovo lo stesso pulsante per chiudere la griglia.
+
+## 43. Carta della sessione: barra, azioni, trascinamento (PR L2)
+
+Automatici: `e2e/sessione-carta.spec.ts` (X quadrata in alto a sinistra con «Chiudi la sessione», avanzamento «N/M» a destra; azioni sotto la carta: Gira, Salta, Scheda, Nota, Preferita, Approfondisci, Annulla; Preferita si segna; la X torna ad Allenamento); `e2e/ripasso.spec.ts` (swipe e tastiera invariati).
+
+Da provare dal telefono:
+
+1. In alto: X quadrata a sinistra (torna ad Allenamento), «N/M» a destra.
+2. Trascina la carta girata: segue il dito, ruota un po', e torna al centro se il gesto è corto; con un gesto lungo esce nella direzione del voto.
+3. Sotto la carta: Gira, Salta per ora, Scheda; poi Nota, Preferita, Approfondisci; poi Annulla.
+
+Fuori da questa PR: i filtri a chip (HSK, Stato, Contenuto, Apprendimento) e il checkbox «Disegna i toni», che richiedono una decisione di prodotto e un cambio di costruzione della coda (vedi descrizione).
