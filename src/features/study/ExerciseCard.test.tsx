@@ -60,8 +60,6 @@ function show(exercise: Exercise, phase: Phase) {
         phase={phase}
         onReveal={() => {}}
         onChoose={() => {}}
-        onPlay={() => {}}
-        audioProblem={false}
       />
     </PreferencesProvider>,
   );

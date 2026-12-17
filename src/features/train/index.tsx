@@ -97,6 +97,14 @@ export function TrainPage() {
       )}
 
       <div className="card">
+        <h2>{t('train.listening.title')}</h2>
+        <p>{t('train.listening.text')}</p>
+        <Link className="button button--secondary" to="/allenamento/ascolto">
+          {t('train.listening.open')}
+        </Link>
+      </div>
+
+      <div className="card">
         <h2>{t('train.extra.title')}</h2>
         <p>{t('train.extra.text', { count: settings.extraPerDay })}</p>
         <p className="muted small">

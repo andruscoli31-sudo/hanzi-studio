@@ -33,8 +33,6 @@ export interface QueueOptions {
   sessionMinutes: number;
   /** Modalità attive. */
   enabled: readonly Competency[];
-  /** Il dispositivo ha una voce cinese: l'ascolto è possibile per ogni lemma. */
-  speechAvailable: boolean;
   /** Se falso non entrano nuovi lemmi (per esempio ripasso di sole scadenze). */
   includeNew?: boolean;
   /** I nuovi lemmi partono da questa categoria. */
@@ -109,8 +107,8 @@ function isEligible(
   // Scrittura: solo lemmi fatti tutti di caratteri cinesi (i dati dei tratti esistono solo per quelli).
   if (competency === 'writing' || competency === 'production')
     return isWritable(lemma.simplified);
-  if (competency === 'listening')
-    return opts.speechAvailable || data.audioLemmaIds.has(lemma.id);
+  // Ascolto (fase 7b): solo con un audio importato dall'utente; niente sintesi vocale.
+  if (competency === 'listening') return data.audioLemmaIds.has(lemma.id);
   return true;
 }
 
@@ -304,7 +302,7 @@ export interface ExtraPlan {
  */
 export function buildExtraQueue(
   data: StudyData,
-  opts: Pick<QueueOptions, 'now' | 'sessionMinutes' | 'enabled' | 'speechAvailable'>,
+  opts: Pick<QueueOptions, 'now' | 'sessionMinutes' | 'enabled'>,
   extraLeftToday: number,
 ): ExtraPlan {
   const nowMs = opts.now.getTime();

@@ -2,6 +2,8 @@
 import type { WritingOutcome } from './handwriting';
 import type { ProductionOutcome } from './production';
 import type { ReadingText } from './reader';
+import type { AudioLicense } from './audio';
+import type { ListeningOutcome } from './listening';
 
 export const PARTS_OF_SPEECH = [
   'noun',
@@ -112,6 +114,15 @@ export interface MediaAsset {
   size: number;
   blob: Blob;
   createdAt: string;
+  /** Frase d'esempio a cui appartiene l'audio (fase 7b); assente = audio della parola. */
+  exampleId?: string;
+  /** Metadati obbligatori dalla fase 7b: fonte, licenza, parlante (vedi core/audio.ts). */
+  source?: string;
+  license?: AudioLicense;
+  licenseText?: string;
+  speaker?: string;
+  /** Audio di prima della fase 7b, senza fonte né licenza: escluso dagli esercizi finché non si completano. */
+  needsMetadata?: boolean;
 }
 
 export type EventType =
@@ -225,6 +236,8 @@ export interface ReviewRecord {
   writing?: WritingOutcome;
   /** Esito della produzione scritta (fase 6): tipo di esercizio, risposta, verdetto. Non indicizzato. */
   production?: ProductionOutcome;
+  /** Esito dell'ascolto (fase 7b): scelta o dettato, risposta, tipo di errore, velocità. Non indicizzato. */
+  listening?: ListeningOutcome;
 }
 
 /** 'extra' = ripasso infinito (fase 6). */

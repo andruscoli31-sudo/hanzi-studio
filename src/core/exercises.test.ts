@@ -164,8 +164,23 @@ describe('buildExercise', () => {
   });
 
   it('modalità a scelta: 4 opzioni, una sola giusta, etichetta secondo la modalità', () => {
+    // Ascolto (fase 7b): serve un audio importato con fonte e licenza.
+    const audio = [
+      {
+        id: 'a1',
+        lemmaId: target.id,
+        kind: 'audio' as const,
+        mimeType: 'audio/wav',
+        name: 'a.wav',
+        size: 1,
+        blob: new Blob(['x']),
+        createdAt: '',
+        source: 'mia',
+        license: 'own' as const,
+      },
+    ];
     for (const c of ['recall', 'listening', 'pinyin'] as const) {
-      const e = buildExercise({ competency: c, lemma: target, pool, rng: rng() });
+      const e = buildExercise({ competency: c, lemma: target, pool, rng: rng(), audio });
       expect(e.kind).toBe('choice');
       expect(e.options).toHaveLength(4);
       expect(e.options.filter((o) => o.correct)).toHaveLength(1);

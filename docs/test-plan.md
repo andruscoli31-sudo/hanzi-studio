@@ -187,3 +187,18 @@ Da fare sul telefono, con l'app installata (PWA) e l'archivio reale.
 8. **Estensiva**: in modalità estensiva restano evidenziate solo le parole fuori archivio, e la scheda è breve.
 9. **Dopo il ripasso**: finisci una sessione in Oggi. Nel riepilogo compare «Leggi ora» con un testo breve che contiene i lemmi ripassati (oppure le loro frasi d'esempio).
 10. **Offline**: con la modalità aereo il lettore e l'aggiunta di parole funzionano uguale.
+
+## 17. Ascolto (fase 7b)
+
+Da fare sul telefono, con l'app installata (PWA). Usa solo file audio tuoi o di un dataset con licenza esplicita.
+
+1. **Import con metadati**: in Allenamento apri «Ascolto» e scegli due file audio. Senza fonte e licenza, «Importa» mostra un errore e non importa nulla. Con fonte e licenza i file compaiono nell'elenco con «Fonte · licenza».
+2. **Attribuzione**: scegli la licenza CC BY: il campo diventa «Parlante o autore (richiesto dalla licenza)» e senza nome l'import si rifiuta.
+3. **Abbinamento**: un file chiamato con i caratteri di un lemma (per esempio `你好.mp3`) viene proposto da solo; un nome qualsiasi dice «Nessuna corrispondenza» finché non scrivi i caratteri del lemma.
+4. **Lettore**: «Ascolta» riproduce il file. Con la velocità a 0,7 si sente più lento, a 1,2 più veloce. «Pausa» ferma, «Da capo» riparte dall'inizio, «Ripeti di continuo» lo ripete.
+5. **Esercizio**: «Inizia l'ascolto» propone i lemmi con audio. Al primo ascolto è a scelta; dal ripasso successivo compare il dettato. Scrivi il pinyin con il tono sbagliato: compare «Confusione tonale» e la risposta vale «Di nuovo».
+6. **Lemma senza audio**: apri in Archivio un lemma senza audio: c'è scritto «Questo lemma non ha audio» con il link per importarlo. Nell'area Ascolto, «Lemmi senza audio» lo elenca.
+7. **Spazio**: metti il limite a 10 MB e prova a importare file che lo superano: compare «Spazio per gli audio esaurito».
+8. **Offline**: con la modalità aereo, gli audio importati si ascoltano e gli esercizi funzionano.
+9. **Backup**: esporta il JSON da Archivio → Importa ed esporta. Il file è piccolo (niente audio), e dopo un ripristino gli audio locali restano.
+10. **Audio di prima**: se avevi audio personali caricati prima dell'aggiornamento, compaiono con «Fonte e licenza mancanti». Dopo averle completate entrano negli esercizi.

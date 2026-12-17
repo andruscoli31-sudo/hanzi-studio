@@ -21,6 +21,8 @@ import type {
 } from '../core/model';
 import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
 import type { SearchParams } from '../core/search';
+import type { ListeningOutcome } from '../core/listening';
+import type { AudioMeta } from '../core/audio';
 import type { StudyData } from '../core/studyQueue';
 
 export interface LemmaListItem {
@@ -54,6 +56,27 @@ export interface AudioFile {
   type: string;
   size: number;
   blob: Blob;
+  /** Fonte, licenza e parlante: obbligatori dalla fase 7b (senza, il file non si importa). */
+  meta: AudioMeta;
+  /** Frase d'esempio del lemma a cui appartiene l'audio; assente = audio della parola. */
+  exampleId?: string;
+}
+
+/** Spazio occupato dagli audio e limite configurato. */
+export interface AudioUsage {
+  count: number;
+  usedBytes: number;
+  limitMb: number;
+}
+
+/** Errore di spazio: il file supera il limite configurato per gli audio. */
+export class AudioQuotaError extends Error {
+  constructor(
+    readonly usedBytes: number,
+    readonly limitMb: number,
+  ) {
+    super('Spazio per gli audio esaurito');
+  }
 }
 
 /** Una risposta dello studente da registrare. */
@@ -67,6 +90,8 @@ export interface ReviewInput {
   writing?: WritingOutcome;
   /** Esito della produzione scritta, solo per la competenza `production`. */
   production?: ProductionOutcome;
+  /** Esito dell'ascolto (scelta o dettato), solo per la competenza `listening`. */
+  listening?: ListeningOutcome;
   /**
    * Ripasso infinito con «aggiorna lo stato» attivo: la risposta aggiorna lo stato come le altre e,
    * nella stessa transazione, scrive anche l'evento `review.extra` (così si conta tra le extra).
@@ -139,6 +164,8 @@ export interface ArchiveRepository {
 
   // Frasi d'esempio
   listExamples(lemmaId: string): Promise<Example[]>;
+  /** Tutte le frasi d'esempio (area Ascolto, abbinamento degli audio). */
+  listAllExamples(): Promise<Example[]>;
   addExample(example: NewExample): Promise<Example>;
   deleteExample(id: string): Promise<void>;
 
@@ -154,8 +181,14 @@ export interface ArchiveRepository {
 
   // Audio personale
   listAudio(lemmaId: string): Promise<MediaAsset[]>;
+  /** Tutti gli audio (area Ascolto). */
+  listAllAudio(): Promise<MediaAsset[]>;
+  /** Aggiunge un audio: rifiuta metadati incompleti e file oltre il limite di spazio (AudioQuotaError). */
   addAudio(lemmaId: string, file: AudioFile): Promise<MediaAsset>;
+  /** Completa o corregge fonte, licenza e parlante (scrive un evento `update`). */
+  updateAudioMeta(id: string, meta: AudioMeta): Promise<void>;
   deleteAudio(id: string): Promise<void>;
+  audioUsage(): Promise<AudioUsage>;
 
   // Cronologia
   listEvents(entityId: string): Promise<ArchiveEvent[]>;
@@ -163,7 +196,7 @@ export interface ArchiveRepository {
   // Import, export, backup
   exportCsv(): Promise<string>;
   exportJson(): Promise<ArchiveSnapshot>;
-  /** Istantanea per il backup remoto (audio solo come metadati). */
+  /** Istantanea per backup ed export: gli audio sono sempre solo metadati (fase 7b). */
   snapshot(options: { includeMedia: boolean }): Promise<ArchiveSnapshot>;
   previewCsvImport(text: string): Promise<ImportPlan>;
   applyCsvImport(plan: ImportPlan): Promise<ImportPlan>;

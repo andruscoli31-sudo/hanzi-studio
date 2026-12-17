@@ -94,7 +94,6 @@ const opts = (over: Partial<QueueOptions> = {}): QueueOptions => ({
   newPerDay: 10,
   sessionMinutes: 30,
   enabled: COMPETENCIES,
-  speechAvailable: true,
   ...over,
 });
 
@@ -150,7 +149,6 @@ describe('ordine lessicografico dei gruppi', () => {
       data({ lemmas, states }),
       opts({
         enabled: ['recognition', 'recall', 'listening', 'cloze'],
-        speechAvailable: false,
       }),
     );
     // niente ascolto (nessuna voce né audio) e niente lacuna (nessuna frase) né pinyin (disattivato)
@@ -170,7 +168,7 @@ describe('ordine lessicografico dei gruppi', () => {
     const states = [state('l0', 'writing'), state('l1', 'writing')];
     const plan = buildSessionPlan(
       data({ lemmas, states }),
-      opts({ enabled: ['writing'], speechAvailable: false }),
+      opts({ enabled: ['writing'] }),
     );
     expect(plan.dueByCompetency.writing).toBe(1);
   });
@@ -311,7 +309,7 @@ describe('modalità poco esercitate e stati fragili', () => {
     expect(keys(plan.items)).toEqual(['l2:cloze']);
   });
 
-  it('l’ascolto richiede una voce cinese oppure un audio personale', () => {
+  it('l’ascolto richiede un audio importato (niente sintesi vocale)', () => {
     const lemmas = [lemma(1), lemma(2)];
     const states = lemmas.map((l) => state(l.id, 'recognition', { due: iso(10 * D) }));
     const base = data({ lemmas, states, audioLemmaIds: new Set(['l1']) });
@@ -319,14 +317,7 @@ describe('modalità poco esercitate e stati fragili', () => {
       enabled: ['recognition', 'listening'] as Competency[],
       includeNew: false,
     };
-    expect(
-      keys(buildSessionPlan(base, opts({ ...common, speechAvailable: false })).items),
-    ).toEqual(['l1:listening']);
-    expect(
-      keys(
-        buildSessionPlan(base, opts({ ...common, speechAvailable: true })).items,
-      ).sort(),
-    ).toEqual(['l1:listening', 'l2:listening']);
+    expect(keys(buildSessionPlan(base, opts(common)).items)).toEqual(['l1:listening']);
   });
 
   it('ignora gli stati di lemmi non presenti (archiviati o eliminati)', () => {
@@ -446,7 +437,12 @@ describe('varietà e durata', () => {
   it('un solo lemma: le modalità vengono proposte comunque, anche di seguito', () => {
     const states = COMPETENCIES.map((c) => state('l0', c, { due: iso(-H) }));
     const plan = buildSessionPlan(
-      data({ lemmas: [lemma(0)], states, clozeLemmaIds: new Set(['l0']) }),
+      data({
+        lemmas: [lemma(0)],
+        states,
+        clozeLemmaIds: new Set(['l0']),
+        audioLemmaIds: new Set(['l0']),
+      }),
       opts(),
     );
     expect(plan.items).toHaveLength(5);
@@ -518,7 +514,6 @@ describe('coda del ripasso infinito (fase 6)', () => {
     now: NOW,
     sessionMinutes: 30,
     enabled: COMPETENCIES,
-    speechAvailable: true,
   };
 
   it('solo carte già studiate e non scadute: errori recenti, poi fragili, poi le più vicine', () => {

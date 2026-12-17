@@ -79,6 +79,7 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 ## Decisioni della fase 7 (da rispettare)
 
 - **7a Lettore** (`docs/fase-7a-lettore.md`): testi dell'utente nella tabella `texts` (schema Dexie v6, `upgradeV5toV6`), con fonte obbligatoria; divisione in parole con corrispondenza più lunga sull'archivio, senza dizionari esterni (CC-CEDICT è CC BY-SA, non ammessa); il lettore non modifica gli stati SRS; la pressione prolungata crea un lemma senza stati («non ancora studiato»), con il tag `da-completare` se mancano pinyin o significato; parola «nota» = stabilità media ≥ soglia (`reader.knownThresholdDays`, 7).
+- **7b Ascolto** (`docs/fase-7b-ascolto.md`): niente sintesi vocale; la competenza ascolto usa solo audio importati dall'utente, con fonte e licenza obbligatorie (anche CC BY-NC: i file restano sul dispositivo) e parlante per le licenze con attribuzione; nessun file audio nel repository, nei backup o nell'export JSON (solo metadati); limite `audio.maxTotalMB` (200); schema Dexie v7 (`exampleId`, `upgradeV6toV7` con `needsMetadata` per gli audio di prima); dettato nella stessa competenza, esito in `review.listening`; test solo con toni sintetici generati dal test.
 
 ## Regole di lavoro
 

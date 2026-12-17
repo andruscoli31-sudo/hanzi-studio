@@ -9,6 +9,7 @@ import {
   SCHEMA_V4,
   SCHEMA_V5,
   SCHEMA_V6,
+  SCHEMA_V7,
   SCHEMA_VERSION,
 } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
@@ -63,12 +64,12 @@ async function populate(name: string, version: 1 | 2) {
 }
 
 describe('migrazioni dello schema', () => {
-  it('lo schema attuale ha le tabelle del ripasso, l’indice legacyId e i testi (v6)', async () => {
+  it('lo schema attuale ha ripasso, legacyId, testi (v6) e audio delle frasi (v7)', async () => {
     const db = new HanziDb('test-migr-v4-now');
     await db.open();
-    expect(SCHEMA_VERSION).toBe(6);
+    expect(SCHEMA_VERSION).toBe(7);
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V6).sort());
+    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V7).sort());
     for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
       expect(db.table(table).schema.idxByName.legacyId).toBeDefined();
     }
@@ -335,7 +336,7 @@ describe('migrazioni dello schema', () => {
 
     const db = new HanziDb(name);
     await db.open();
-    expect(db.verno).toBe(6);
+    expect(db.verno).toBe(SCHEMA_VERSION);
     expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书', 2));
     expect(await db.texts.count()).toBe(0);
     db.close();
@@ -357,5 +358,49 @@ describe('migrazioni dello schema', () => {
     void _texts;
     await repo.restoreSnapshot({ ...snap, schemaVersion: 5, data: oldData }, 'file');
     expect(await repo.listTexts()).toHaveLength(1);
+  });
+
+  it('v6 → v7: gli audio senza fonte né licenza ricevono needsMetadata, con un evento', async () => {
+    const name = 'test-migr-v6-v7';
+    const v6 = new Dexie(name);
+    v6.version(1).stores(SCHEMA_V1);
+    v6.version(2).stores(SCHEMA_V1);
+    v6.version(3).stores(SCHEMA_V3);
+    v6.version(4).stores(SCHEMA_V4);
+    v6.version(5).stores(SCHEMA_V5);
+    v6.version(6).stores(SCHEMA_V6);
+    await v6.table('lemmas').add(lemma('l1', '书', 2));
+    await v6.table('mediaAssets').add({
+      id: 'm1',
+      lemmaId: 'l1',
+      kind: 'audio',
+      mimeType: 'audio/mpeg',
+      name: 'vecchio.mp3',
+      size: 3,
+      blob: new Blob(['abc']),
+      createdAt: '2026-01-01T00:00:00.000Z',
+    });
+    await v6.table('settings').put({ key: 'deviceId', value: 'dev' });
+    v6.close();
+
+    const db = new HanziDb(name);
+    await db.open();
+    expect(db.verno).toBe(7);
+    const asset = await db.mediaAssets.get('m1');
+    expect(asset?.needsMetadata).toBe(true);
+    expect(asset?.name).toBe('vecchio.mp3');
+    const events = await db.events.where('entityId').equals('m1').toArray();
+    expect(events).toHaveLength(1);
+    expect(events[0].payload).toMatchObject({ reason: 'migration.audioMetadata' });
+    expect(await db.mediaAssets.where('exampleId').equals('x').count()).toBe(0);
+    db.close();
+
+    // Fuori dagli esercizi finché non si completano fonte e licenza.
+    const repo = new DexieArchiveRepository(new HanziDb(name), '0.7.2');
+    await repo.init();
+    expect((await repo.loadStudyData()).audioLemmaIds.size).toBe(0);
+    await repo.updateAudioMeta('m1', { source: 'mia registrazione', license: 'own' });
+    expect((await repo.db.mediaAssets.get('m1'))?.needsMetadata).toBeUndefined();
+    expect([...(await repo.loadStudyData()).audioLemmaIds]).toEqual(['l1']);
   });
 });

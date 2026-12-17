@@ -2,6 +2,16 @@
 
 # Changelog
 
+## 0.7.2 — Fase 7b: ascolto
+
+- Area **Ascolto** in Allenamento: import a blocchi di file audio dell'utente, abbinati a lemmi o frasi (proposta dal nome del file), con fonte e licenza obbligatorie e parlante per le licenze con attribuzione (`docs/fase-7b-ascolto.md`).
+- Lettore con pausa, «da capo», ripetizione continua e velocità da 0,7 a 1,2.
+- Competenza ascolto solo con audio importati: esercizi a scelta e dettato (pinyin o caratteri), con tipologia degli errori (confusione tonale, sillaba, recupero lessicale) in `review.listening`.
+- Tolta la sintesi vocale del dispositivo: si ascoltano solo i file importati. I lemmi senza audio lo dicono chiaramente.
+- Limite di spazio configurabile (200 MB di default); file fino a 5 MB, anche wav.
+- Nessun file audio nei backup e nell'export JSON, solo i metadati.
+- Schema Dexie v7 (`exampleId` sugli audio); gli audio di prima ricevono `needsMetadata` e restano fuori dagli esercizi finché non si completano fonte e licenza.
+
 ## 0.7.1 — Fase 7a: lettore di testi
 
 - Area **Immersione** con i testi dell'utente: scritti nell'app o importati da `.txt` o `.md`, con fonte obbligatoria (`docs/fase-7a-lettore.md`).

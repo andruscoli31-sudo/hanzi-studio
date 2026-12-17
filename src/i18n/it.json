@@ -421,7 +421,7 @@
     "competencyHint": {
       "recognition": "carattere → significato",
       "recall": "significato → carattere",
-      "listening": "audio → parola",
+      "listening": "audio importato → parola o dettato",
       "pinyin": "parola → pinyin con toni",
       "cloze": "uso in una frase",
       "writing": "scrittura a mano, tratto per tratto",
@@ -430,7 +430,7 @@
     "prompt": {
       "recognition": "Che cosa significa?",
       "recall": "Quale parola significa questo?",
-      "listening": "Ascolta e scegli la parola.",
+      "listening": "Ascolta e rispondi.",
       "pinyin": "Qual è il pinyin, con i toni?",
       "cloze": "Completa la frase con la parola giusta.",
       "writing": "Scrivi il carattere con i tratti nell’ordine giusto.",
@@ -546,6 +546,11 @@
       "title": "Scrittura",
       "text": "Traduzioni, frasi da completare e parole dal significato, scritte con la tastiera, solo sui lemmi già studiati.",
       "start": "Inizia la scrittura"
+    },
+    "listening": {
+      "title": "Ascolto",
+      "text": "Importa i tuoi file audio, abbinali a lemmi e frasi e allenati con ascolto e dettato.",
+      "open": "Apri l'area Ascolto"
     }
   },
   "stats": {
@@ -859,6 +864,86 @@
       "text": "Un testo breve riusa {{count}} lemmi appena ripassati.",
       "examples": "Leggi le frasi d'esempio dei lemmi appena ripassati.",
       "read": "Leggi"
+    }
+  },
+  "listening": {
+    "title": "Ascolto",
+    "intro": "Importa file audio tuoi o di un dataset che hai scaricato, e abbinali ai lemmi o alle frasi. I file restano solo su questo dispositivo: non entrano nei backup e l'app non li ridistribuisce.",
+    "usage": "{{count}} file audio, {{used}} usati su {{limit}} MB",
+    "limit": "Limite di spazio per gli audio (MB)",
+    "saveLimit": "Salva il limite",
+    "start": "Inizia l'ascolto",
+    "importTitle": "Importa file audio",
+    "importHint": "Fonte e licenza sono obbligatorie: senza, i file non si importano. Il nome del file propone l'abbinamento (caratteri o pinyin numerico del lemma, oppure il testo della frase).",
+    "files": "File audio (mp3, m4a, ogg, wav)",
+    "rows": "File scelti",
+    "matchLabel": "Abbina «{{name}}» a (caratteri del lemma o testo della frase)",
+    "matchLemma": "→ lemma {{label}}",
+    "matchExample": "→ frase {{label}}",
+    "noMatch": "Nessuna corrispondenza: il file non verrà importato.",
+    "importAll": "Importa",
+    "importOne": "Importa l'audio",
+    "report": "Importati {{ok}} file; saltati {{skipped}} {{names}}",
+    "listTitle": "Audio importati ({{count}})",
+    "listEmpty": "Nessun audio importato.",
+    "sentenceAudio": "frase",
+    "withoutAudio": "Lemmi senza audio: {{count}}",
+    "withoutAudioHint": "Questi lemmi non compaiono negli esercizi di ascolto finché non importi un audio.",
+    "more": "…e altri {{count}}",
+    "noAudio": "Questo lemma non ha audio.",
+    "importLink": "Importa un audio",
+    "uploadHint": "mp3, m4a, ogg o wav, al massimo 5 MB. Fonte e licenza obbligatorie.",
+    "missingMeta": "Fonte e licenza mancanti: completale per usarlo negli esercizi",
+    "editMeta": "Fonte e licenza",
+    "saveMeta": "Salva fonte e licenza",
+    "metaLine": "Fonte: {{source}} · licenza: {{license}}",
+    "speakerLine": "parlante: {{speaker}}",
+    "meta": {
+      "source": "Fonte",
+      "sourceHint": "Per esempio «Common Voice 17, zh-CN», un indirizzo, oppure «mia registrazione».",
+      "license": "Licenza",
+      "choose": "Scegli…",
+      "licenseText": "Quale licenza",
+      "speaker": "Parlante (facoltativo)",
+      "speakerRequired": "Parlante o autore (richiesto dalla licenza)"
+    },
+    "license": {
+      "cc0": "CC0 (pubblico dominio)",
+      "cc-by": "CC BY",
+      "cc-by-sa": "CC BY-SA",
+      "cc-by-nc": "CC BY-NC",
+      "own": "Mia registrazione",
+      "other": "Altra licenza"
+    },
+    "errors": {
+      "source": "Indica la fonte dell'audio.",
+      "license": "Scegli la licenza.",
+      "licenseText": "Scrivi quale licenza.",
+      "speaker": "Questa licenza chiede il nome del parlante o dell'autore.",
+      "file": "Scegli almeno un file audio.",
+      "quota": "Spazio per gli audio esaurito (limite {{limit}} MB). Alza il limite o cancella qualche file.",
+      "limit": "Il limite va da {{min}} a {{max}} MB."
+    },
+    "player": {
+      "label": "Audio {{name}}",
+      "play": "Ascolta",
+      "pause": "Pausa",
+      "again": "Da capo",
+      "loop": "Ripeti di continuo",
+      "rate": "Velocità {{rate}}×",
+      "blocked": "Il browser non ha avviato l'audio: premi «Ascolta»."
+    },
+    "dictation": {
+      "word": "Scrivi la parola che senti (pinyin con i toni o caratteri)",
+      "sentence": "Scrivi la frase che senti (pinyin con i toni o caratteri)",
+      "hint": "Il pinyin si può scrivere con i numeri dei toni (ni3 hao3) o con gli accenti.",
+      "check": "Verifica"
+    },
+    "errorKind": {
+      "empty": "Nessuna risposta.",
+      "tone": "Confusione tonale: le sillabe sono giuste, i toni no.",
+      "syllable": "Sillaba non riconosciuta.",
+      "lexical": "Mancato recupero lessicale: non è la parola sentita."
     }
   }
 }

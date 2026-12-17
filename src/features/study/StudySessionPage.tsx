@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
-import { isChineseVoiceAvailable } from '../../app/speech';
 import { loadStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import type { Competency, SessionMode, StudySession } from '../../core/model';
@@ -63,12 +62,7 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
             ? COMPETENCIES.filter((c) => competenciesParam.split(',').includes(c))
             : settings.competencies;
         const t0 = performance.now();
-        const [data, speechAvailable] = await Promise.all([
-          repo.loadStudyData(),
-          enabled.includes('listening')
-            ? isChineseVoiceAvailable()
-            : Promise.resolve(false),
-        ]);
+        const data = await repo.loadStudyData();
         measure('hanzi:study-load', t0);
         if (mode === 'extra') {
           // Ripasso infinito: carte non scadute, nel limite giornaliero delle revisioni extra.
@@ -79,7 +73,6 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
               now: new Date(),
               sessionMinutes: settings.sessionMinutes,
               enabled: enabled.length ? enabled : settings.competencies,
-              speechAvailable,
             },
             left,
           );
@@ -94,7 +87,6 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
           newPerDay: settings.newCardsPerDay,
           sessionMinutes: settings.sessionMinutes,
           enabled: enabled.length ? enabled : settings.competencies,
-          speechAvailable,
           includeNew,
           categoryId,
         });

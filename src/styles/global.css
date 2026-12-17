@@ -1272,3 +1272,44 @@ fieldset.field {
 .text-list li {
   margin-bottom: var(--space-2);
 }
+
+/* Ascolto (fase 7b): lettore audio, righe d'importazione, avvisi sui metadati. */
+.player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+
+.player__rate {
+  display: inline-flex;
+  flex-direction: column;
+  min-width: 10rem;
+}
+
+.player__loop {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1, 0.25rem);
+}
+
+.listening-row {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-2) 0;
+}
+
+.dictation {
+  margin-top: var(--space-3);
+}
+
+.dictation__result {
+  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+}
+
+.badge--warning {
+  background: color-mix(in srgb, var(--color-error) 15%, transparent);
+  color: var(--color-text);
+}

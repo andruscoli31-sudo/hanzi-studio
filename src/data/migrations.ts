@@ -8,7 +8,7 @@ import type { Lemma, LemmaTag, Tag } from '../core/model';
  * e reviews. Migrazione esplicita ma senza riscrittura: `legacyId` esiste solo per gli elementi importati
  * dalla vecchia app, quindi le righe già presenti restano identiche (IndexedDB non indicizza i valori assenti).
  * Qui si verifica soltanto che nessuna riga abbia un `legacyId` vuoto, che finirebbe nell'indice per sbaglio.
- * (Storia: 1 = fase 1, 2 = vuota, 3 = ripasso SRS della fase 2, 4 = legacyId, 5 = HSK 3.0, 6 = testi.)
+ * (Storia: 1 = fase 1, 2 = vuota, 3 = ripasso SRS della fase 2, 4 = legacyId, 5 = HSK 3.0, 6 = testi, 7 = audio con metadati.)
  */
 export async function upgradeV3toV4(tx: Transaction): Promise<void> {
   for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
@@ -76,4 +76,43 @@ export async function upgradeV4toV5(tx: Transaction): Promise<void> {
 export async function upgradeV5toV6(tx: Transaction): Promise<void> {
   const count = await tx.table('texts').count();
   if (count !== 0) throw new Error('Migrazione v6: la tabella dei testi non è vuota');
+}
+
+/**
+ * Versione 6 → 7 (fase 7b, ascolto): indice `exampleId` sugli audio. Gli audio salvati prima non hanno
+ * fonte né licenza: ricevono `needsMetadata: true` (restano ascoltabili nella scheda, ma fuori dagli
+ * esercizi finché l'utente non completa i metadati), con un evento `update` ciascuno.
+ */
+export async function upgradeV6toV7(tx: Transaction): Promise<void> {
+  const assets = (await tx.table('mediaAssets').toArray()) as {
+    id: string;
+    lemmaId: string;
+    name: string;
+    license?: string;
+  }[];
+  const missing = assets.filter((a) => !a.license);
+  if (!missing.length) return;
+  const device = (await tx.table('settings').get('deviceId')) as
+    { value?: unknown } | undefined;
+  const deviceId = typeof device?.value === 'string' ? device.value : 'migrazione';
+  const now = new Date().toISOString();
+  for (const a of missing) {
+    await tx.table('mediaAssets').update(a.id, { needsMetadata: true });
+  }
+  await tx.table('events').bulkAdd(
+    missing.map((a) => ({
+      id: crypto.randomUUID(),
+      type: 'update',
+      entityType: 'media',
+      entityId: a.id,
+      payload: {
+        reason: 'migration.audioMetadata',
+        lemmaId: a.lemmaId,
+        name: a.name,
+        changes: { needsMetadata: { from: undefined, to: true } },
+      },
+      createdAt: now,
+      deviceId,
+    })),
+  );
 }
