@@ -252,6 +252,18 @@ Da fare sul telefono, con l'app installata (PWA). Il primo avvio dopo l'aggiorna
 10. **Copia dall'Archivio**: in Archivio premi «Seleziona», tocca alcune parole, poi «Copia selezionate» (una parola per riga) oppure «Copia prompt impaginazione». Incolla in un'app di note per controllare.
 11. **Offline**: con la modalità aereo la griglia, «Studia» e le Bozze funzionano uguale (la lista è nell'app).
 
+## 23. Home: anello, obiettivi, serie e progressi (PR C)
+
+Da fare sul telefono.
+
+1. **Anello**: in alto in Home c'è il cerchio con la percentuale di oggi e «X di Y». Ogni ripasso fatto lo fa salire.
+2. **Serie**: accanto al cerchio c'è il numero di giorni di fila con almeno un ripasso. Se oggi non hai ancora ripassato, la serie non si rompe.
+3. **Pulsanti**: «Inizia ripasso» (se c'è qualcosa in scadenza), «Ripasso infinito», «Scrittura».
+4. **Filtro**: in «Su cosa lavorare» scegli una categoria, poi tocca «Inizia ripasso»: le parole nuove di quella categoria vengono prima.
+5. **Obiettivi**: nuove parole, ripassi e scrittura, con «X / Y» e quanto manca.
+6. **Impostazioni → Obiettivi del giorno**: il target di scrittura è 10 di default. Cambialo (per esempio in 25) e torna in Home: il totale dell'anello cambia.
+7. **Progressi**: «Oggi hai imparato N parole» e «Oggi hai consolidato N parole», che si aggiornano dopo un ripasso.
+
 ## 22. Barra in basso con cinque sezioni (PR B)
 
 Da fare sul telefono.
@@ -289,3 +301,12 @@ Dipende da PR B (barra in basso) e PR D (Bozze, a cui rimandano le parole nuove)
 9. **Ricerca e selezione** (già presenti): in Archivio cerca una parola, poi «Seleziona», «Seleziona tutte», «Copia selezionate».
 
 Limiti dichiarati: le parole sconosciute di più caratteri compaiono come singoli caratteri (la divisione usa solo l'archivio). Non ci sono ancora stella dei preferiti, icona audio nella lista, filtro dedicato e collegamento «Vedi progressi» dal dizionario: sono nella lista di PR E da completare.
+
+## 21. Colori per sezione e per competenza (PR A)
+
+Da fare sul telefono, con l'app aperta.
+
+1. **Barra in basso**: ogni voce ha il suo colore quando è attiva. Allenamento è rosso, Oggi è verde-acqua, Immersione e Archivio sono blu, Statistiche è verde.
+2. **Tema scuro**: in Impostazioni → Tema scegli «Scuro». I colori restano leggibili e le voci attive si distinguono dalle altre.
+3. **Contrasto**: le scritte grigie della barra si leggono anche con il sole. Se una scritta non si legge, scrivilo nella PR.
+4. **Competenze**: la scelta dei colori per competenza è pronta nel codice, ma non ancora visibile nelle schermate: la userà la PR Home.
