@@ -1912,14 +1912,31 @@
     "label": "Open the analysis document",
     "hint": "Tap the black hole to create the analysis to send to the AI."
   },
-  "analysis": {
-    "title": "Analysis document",
-    "soon": "The analysis document to send to the AI will be created here. It arrives in a later phase."
-  },
   "noLevel": {
     "title": "No HSK level",
     "intro": "Complete words without an HSK level: proper names and words outside the list.",
     "empty": "No words without a level.",
     "link": "No HSK level"
+  },
+  "brain": {
+    "title": "Brain",
+    "intro": "Choose interests, areas and period: Brain collects your study data and prepares the prompt for the AI.",
+    "areas": "Areas",
+    "period": "Period",
+    "window": {
+      "1": "Today",
+      "7": "7 days",
+      "30": "30 days"
+    },
+    "categories": "Categories",
+    "noCategories": "No categories: the analysis uses the whole archive.",
+    "interests": "Interests",
+    "interestsHint": "e.g. travel, cooking, work",
+    "collected": "Collected data",
+    "summary": "{{lemmas}} words in the filter: {{notStarted}} not started, {{learning}} learning, {{diamonds}} diamonds. Overdue: {{overdue}}. Answers loaded in the period: {{reviews}}.",
+    "noReviews": "no answers",
+    "readPrompt": "Read the prompt",
+    "export": "Export the file for the AI",
+    "exportHint": "The file contains the prompt and the data. Send it to the AI; importing the answer comes later."
   }
 }
