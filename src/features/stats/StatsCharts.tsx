@@ -4,7 +4,7 @@ import type { DayOutcome } from '../../core/statsCharts';
 
 /** Ripassi per giorno: verde = ricordate, rosso = non ricordate. Il testo alternativo riassume i giorni. */
 export function DailyOutcomesChart({ rows }: { rows: readonly DayOutcome[] }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const max = Math.max(1, ...rows.map((r) => r.remembered + r.forgotten));
   const W = 320;
   const H = 120;
@@ -54,9 +54,7 @@ export function DailyOutcomesChart({ rows }: { rows: readonly DayOutcome[] }) {
           );
         })}
       </svg>
-      <figcaption className="muted small">
-        {t('stats.charts.daily.legend')} · {i18n.language}
-      </figcaption>
+      <figcaption className="muted small">{t('stats.charts.daily.legend')}</figcaption>
     </figure>
   );
 }

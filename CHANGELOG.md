@@ -1,3 +1,7 @@
+## Non rilasciato — PR P2: grafici di Statistiche
+
+- Ripassi per giorno (verde/rosso), ritenzione per competenza, ripasso infinito, avanzamento HSK, parole per stato e consolidate nel tempo.
+
 ## Non rilasciato — PR P1: statistiche, schede e riquadri
 
 - Statistiche con due schede (Andamento, Parole HSK) e 13 riquadri nell'ordine della vecchia app, con riga di riepilogo.

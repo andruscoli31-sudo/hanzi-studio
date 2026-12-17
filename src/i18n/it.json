@@ -804,6 +804,30 @@
       "daily": {
         "title": "Ripassi per giorno",
         "legend": "Verde: ricordate · Rosso: non ricordate"
+      },
+      "retention": {
+        "title": "Ritenzione per competenza"
+      },
+      "infinite": {
+        "title": "Ripasso infinito",
+        "answers": "risposte",
+        "correct": "giuste",
+        "words": "parole",
+        "hint": "Le revisioni extra non cambiano gli stati di ripasso. Giuste e parole non sono ancora calcolate."
+      },
+      "hskProgress": {
+        "title": "Avanzamento HSK"
+      },
+      "byState": {
+        "title": "Parole per stato",
+        "new": "Nuova",
+        "learning": "In apprendimento",
+        "known": "Consolidata",
+        "toRecover": "Da recuperare"
+      },
+      "consolidated": {
+        "title": "Parole consolidate nel tempo",
+        "week": "{{count}} sett. fa"
       }
     }
   },

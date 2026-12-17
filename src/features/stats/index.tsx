@@ -16,10 +16,17 @@ import type { Knowledge } from '../../core/reader';
 import type { HskWordRow } from '../../core/statsBoxes';
 import { useState } from 'react';
 import type { HskRow, StatsSummary } from '../../core/stats';
-import type { Lemma, SrsState } from '../../core/model';
+import type { Lemma, ReviewRecord, SrsState } from '../../core/model';
+import { COMPETENCIES } from '../../core/model';
+import { accuracyByCompetency } from '../../core/approfondimento';
+import { dailyOutcomes } from '../../core/statsCharts';
+import { DailyOutcomesChart, HorizontalBars } from './StatsCharts';
+import type { BarRow } from './StatsCharts';
+import type { TFunction } from 'i18next';
 import type { ArchiveRepository } from '../../data/repository';
 
 interface StatsView {
+  reviews: ReviewRecord[];
   summary: StatsSummary;
   lemmaById: Map<string, Lemma>;
   lemmas: Lemma[];
@@ -31,6 +38,7 @@ async function loadStats(repo: ArchiveRepository): Promise<StatsView> {
   const now = new Date();
   const data = await repo.loadStatsData(now);
   return {
+    reviews: [...data.reviews],
     summary: computeStats(data, now),
     lemmaById: new Map(data.lemmas.map((l) => [l.id, l])),
     lemmas: data.lemmas,
@@ -297,6 +305,72 @@ function level(count: number): 0 | 1 | 2 | 3 {
   return 3;
 }
 
+/** Avanzamento HSK: livelli 1–6 e la fascia 7–9 (come nella vecchia app). */
+function hskBands(s: StatsSummary): { label: string; learned: number; total: number }[] {
+  const rows = s.hsk.levels;
+  const sum = (levels: number[]) =>
+    rows
+      .filter((r) => r.level !== null && levels.includes(r.level))
+      .reduce(
+        (acc, r) => ({ learned: acc.learned + r.learned, total: acc.total + r.total }),
+        {
+          learned: 0,
+          total: 0,
+        },
+      );
+  const out = [1, 2, 3, 4, 5, 6].map((lv) => ({ label: `HSK ${lv}`, ...sum([lv]) }));
+  return [...out, { label: 'HSK 7–9', ...sum([7, 8, 9]) }];
+}
+
+/** Parole per stato: nuova, in apprendimento, consolidata, da recuperare (con errori ricorrenti). */
+function stateRows(
+  lemmas: readonly Lemma[],
+  states: readonly SrsState[],
+  s: StatsSummary,
+  t: TFunction,
+): BarRow[] {
+  const c = wordStateCounts(lemmas, states);
+  const active = Math.max(1, c.new + c.learning + c.known);
+  const row = (label: string, value: number, color: string): BarRow => ({
+    label,
+    percent: Math.round((value * 100) / active),
+    detail: String(value),
+    color,
+  });
+  return [
+    row(t('stats.charts.byState.new'), c.new, 'var(--color-text-muted)'),
+    row(t('stats.charts.byState.learning'), c.learning, 'var(--comp-pinyin)'),
+    row(t('stats.charts.byState.known'), c.known, 'var(--sec-stats)'),
+    row(t('stats.charts.byState.toRecover'), s.errors.length, 'var(--sec-train)'),
+  ];
+}
+
+/** Parole consolidate per settimana: quattro settimane, la più vecchia per prima. */
+function WeekBars({
+  lemmas,
+  states,
+  now,
+}: {
+  lemmas: readonly Lemma[];
+  states: readonly SrsState[];
+  now: Date;
+}) {
+  const { t } = useTranslation();
+  const weeks = consolidatedByWeek(lemmas, states, now, 4);
+  const max = Math.max(1, ...weeks);
+  return (
+    <HorizontalBars
+      title={t('stats.charts.consolidated.title')}
+      rows={weeks.map((n, i) => ({
+        label: t('stats.charts.consolidated.week', { count: 3 - i }),
+        percent: Math.round((n * 100) / max),
+        detail: String(n),
+        color: 'var(--sec-stats)',
+      }))}
+    />
+  );
+}
+
 export function StatsPage() {
   const { t, i18n } = useTranslation();
   const { data } = useRepoQuery(loadStats, []);
@@ -312,7 +386,7 @@ export function StatsPage() {
     );
   }
 
-  const { summary: s, lemmaById, lemmas, states, now } = data;
+  const { summary: s, lemmaById, lemmas, states, now, reviews } = data;
   const todayKey = s.grid[s.grid.length - 1]?.date;
 
   return (
@@ -358,6 +432,81 @@ export function StatsPage() {
               answers: s.counts.last30,
             })}
           </p>
+          <div className="stats__charts">
+            <section className="card" aria-labelledby="chart-daily">
+              <h2 id="chart-daily">{t('stats.charts.daily.title')}</h2>
+              <DailyOutcomesChart rows={dailyOutcomes(reviews, now, 14)} />
+            </section>
+
+            <section className="card" aria-labelledby="chart-retention">
+              <h2 id="chart-retention">{t('stats.charts.retention.title')}</h2>
+              <HorizontalBars
+                title={t('stats.charts.retention.title')}
+                rows={COMPETENCIES.map((c) => {
+                  const row = accuracyByCompetency(reviews).find(
+                    (a) => a.competency === c,
+                  );
+                  return {
+                    label: t(`study.competency.${c}`),
+                    percent: row ? row.percent : null,
+                    detail: row ? `${row.percent}%` : '–',
+                    color: `var(--comp-${c})`,
+                  };
+                })}
+              />
+            </section>
+
+            <section className="card" aria-labelledby="chart-infinite">
+              <h2 id="chart-infinite">{t('stats.charts.infinite.title')}</h2>
+              <ul className="stat-tiles">
+                <li className="stat-tile">
+                  <span className="stat-tile__value">{s.extra.last30}</span>
+                  <span className="stat-tile__label">
+                    {t('stats.charts.infinite.answers')}
+                  </span>
+                </li>
+                <li className="stat-tile">
+                  <span className="stat-tile__value">–</span>
+                  <span className="stat-tile__label">
+                    {t('stats.charts.infinite.correct')}
+                  </span>
+                </li>
+                <li className="stat-tile">
+                  <span className="stat-tile__value">–</span>
+                  <span className="stat-tile__label">
+                    {t('stats.charts.infinite.words')}
+                  </span>
+                </li>
+              </ul>
+              <p className="muted small">{t('stats.charts.infinite.hint')}</p>
+            </section>
+
+            <section className="card" aria-labelledby="chart-hsk">
+              <h2 id="chart-hsk">{t('stats.charts.hskProgress.title')}</h2>
+              <HorizontalBars
+                title={t('stats.charts.hskProgress.title')}
+                rows={hskBands(s).map((b) => ({
+                  label: b.label,
+                  percent: b.total > 0 ? Math.round((b.learned * 100) / b.total) : 0,
+                  detail: `${b.learned}/${b.total}`,
+                  color: 'var(--sec-stats)',
+                }))}
+              />
+            </section>
+
+            <section className="card" aria-labelledby="chart-states">
+              <h2 id="chart-states">{t('stats.charts.byState.title')}</h2>
+              <HorizontalBars
+                title={t('stats.charts.byState.title')}
+                rows={stateRows(lemmas, states, s, t)}
+              />
+            </section>
+
+            <section className="card" aria-labelledby="chart-consolidated">
+              <h2 id="chart-consolidated">{t('stats.charts.consolidated.title')}</h2>
+              <WeekBars lemmas={lemmas} states={states} now={now} />
+            </section>
+          </div>
         </>
       )}
 
