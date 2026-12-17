@@ -437,3 +437,13 @@ Da provare dal telefono:
 4. «Archivia» toglie la parola dalla sessione e passa alla carta successiva.
 
 Fuori da questa PR: le schede «Ripasso per versione» e «Note» nel foglio, e il «Cerca immagine» (vedi descrizione).
+
+## 37. Scrittura in stile vecchia app (PR Q)
+
+Automatici: `e2e/scrittura-stile.spec.ts` (intestazione «Scrittura dei caratteri» con barra nel colore dell'area, pulsante indietro quadrato che torna in Allenamento); `e2e/scrittura.spec.ts` invariato (funzione e numerazione).
+
+Da provare dal telefono:
+
+1. Allenamento → Scrittura: il titolo ha la barra verde-acqua a sinistra e, in alto, il pulsante indietro quadrato.
+2. I pulsanti principali sono nel colore dell'area Scrittura; quelli secondari hanno il bordo nello stesso colore.
+3. Il comportamento è identico a prima: stessi passaggi, stessa numerazione delle frasi.

@@ -1841,6 +1841,10 @@ fieldset.field {
 [data-sec='settings'] {
   --sec: var(--sec-settings);
 }
+/* Scrittura: il colore è quello dell'area Scrittura della vecchia app (--wri). */
+[data-sec='writing'] {
+  --sec: var(--comp-writing);
+}
 
 .pill-tabs {
   display: flex;
@@ -2029,4 +2033,14 @@ select.input {
 }
 .sheet__archive {
   width: 100%;
+}
+
+/* PR Q: Scrittura come nella vecchia app: pulsanti principali nel colore della sezione. */
+.writing-train .button:not(.button--secondary) {
+  background: var(--sec, var(--color-accent));
+  border-color: var(--sec, var(--color-accent));
+  color: var(--color-accent-contrast);
+}
+.writing-train .button--secondary {
+  border-color: var(--sec, var(--color-accent));
 }

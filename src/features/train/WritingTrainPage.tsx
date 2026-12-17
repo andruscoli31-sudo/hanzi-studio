@@ -1,8 +1,8 @@
 // Allenamento → scrittura dei caratteri: si preparano parole, si copia il prompt per l'AI, si incolla la risposta, poi si scrive a mano.
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
+import { PageHeading } from '../../app/PageHeading';
 import { copyText } from '../../app/clipboard';
 import { DEFAULT_SEARCH } from '../../core/search';
 import type { WritingOutcome } from '../../core/handwriting';
@@ -122,11 +122,13 @@ export function WritingTrainPage() {
   };
 
   return (
-    <section>
-      <p>
-        <Link to="/allenamento">← {t('train.backToTrain')}</Link>
-      </p>
-      <h1>{t('train.writing.title')}</h1>
+    <section className="writing-train">
+      <PageHeading
+        title={t('train.writing.title')}
+        section="writing"
+        back="/allenamento"
+        backLabel={t('common.back')}
+      />
       <p>{t('train.writing.intro')}</p>
       {message && (
         <p role="status" className="card">
