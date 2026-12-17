@@ -1,3 +1,7 @@
+## Non rilasciato — PR O2: livelli HSK come pulsanti
+
+- Griglia HSK: livelli 1–6 e fascia 7–9 scelti con pulsanti, al posto delle sezioni a fisarmonica.
+
 ## Non rilasciato — PR N2: ripasso per versione e note nel foglio
 
 - Nel foglio della parola: stato di ripasso per competenza e note del lemma.

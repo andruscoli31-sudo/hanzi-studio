@@ -7,7 +7,7 @@ test('griglia HSK: Piccoli / Medi / Grandi cambiano la dimensione; il tocco apre
 }) => {
   await seed(page, { lemmas: 3 });
   await page.goto('/archivio/hsk');
-  await page.locator('summary', { hasText: 'HSK 1' }).click();
+  await page.getByRole('button', { name: '1', exact: true }).click();
   const grid = page.locator('ul.hsk-grid').first();
   await expect(grid).toHaveClass(/hsk-grid--m/);
   await page.getByRole('button', { name: 'Grandi', exact: true }).click();

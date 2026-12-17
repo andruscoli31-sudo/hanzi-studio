@@ -495,3 +495,13 @@ Da provare dal telefono:
 1. Pressione prolungata sulla carta: nel foglio c'è «Ripasso per versione» con una riga per competenza.
 2. Una competenza non ancora studiata dice «non ancora studiata»; una studiata mostra fase, prossimo ripasso, ripassi ed errori.
 3. «Note» mostra il testo della nota del lemma, o «Nessuna nota.».
+
+## 42. Griglia HSK: livelli come pulsanti (PR O2)
+
+Automatici: `e2e/hsk.spec.ts`, `hsk-stile.spec.ts`, `bozze.spec.ts` aggiornati: si sceglie il livello con il pulsante, non con la sezione a fisarmonica.
+
+Da provare dal telefono:
+
+1. Archivio → Griglia HSK: sotto «HSK 3.0» ci sono i pulsanti 1–6 su una riga e «HSK 7–9» a tutta larghezza.
+2. Tocca un livello: sotto compare la sua griglia, con il titolo e «iniziate · aggiunte · totale».
+3. Tocca di nuovo lo stesso pulsante per chiudere la griglia.

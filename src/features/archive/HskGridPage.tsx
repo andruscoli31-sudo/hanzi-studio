@@ -3,7 +3,6 @@ import { PageHeading } from '../../app/PageHeading';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import type { TFunction } from 'i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { useHskIndex } from '../../app/useHskIndex';
 import { listPinyin } from '../../core/hskList';
@@ -17,8 +16,99 @@ type CellState = 'started' | 'added' | 'missing';
 type GridSize = 's' | 'm' | 'l';
 const SIZES: GridSize[] = ['s', 'm', 'l'];
 
-function levelLabel(t: TFunction, level: number) {
-  return level === 7 ? t('hsk.band') : t('hsk.level', { level });
+/** Le parole di un livello (1–6), o della fascia 7–9. */
+function entriesFor(
+  groups: Map<number, HskEntry[]>,
+  chosen: number | 'band',
+): HskEntry[] {
+  if (chosen === 'band') {
+    return [...groups.entries()]
+      .filter(([lv]) => lv >= 7)
+      .flatMap(([, list]) => list)
+      .sort((a, b) => a.zh.localeCompare(b.zh, 'zh-Hans-CN'));
+  }
+  return groups.get(chosen) ?? [];
+}
+
+function HskLevelGrid({
+  title,
+  entries,
+  stateOf,
+  byZh,
+  size,
+  bandNote,
+  onPick,
+}: {
+  title: string;
+  onPick: (entry: HskEntry) => void;
+  entries: HskEntry[];
+  stateOf: (zh: string) => CellState;
+  byZh: Map<string, { lemmaId: string; started: boolean }>;
+  size: GridSize;
+  bandNote: boolean;
+}) {
+  const { t } = useTranslation();
+  let started = 0;
+  let added = 0;
+  for (const e of entries) {
+    const s = stateOf(e.zh);
+    if (s === 'started') started++;
+    else if (s === 'added') added++;
+  }
+  return (
+    <section className="card hsk-group" aria-label={title}>
+      <h2 className="hsk-group__title">
+        {title}{' '}
+        <span className="muted small">
+          {t('hsk.progress', { started, added, total: entries.length })}
+        </span>
+      </h2>
+      {bandNote && <p className="muted">{t('hsk.bandNote')}</p>}
+      <ul className={`hsk-grid hsk-grid--${size}`} aria-label={title}>
+        {entries.map((e) => {
+          const state = stateOf(e.zh);
+          const p = byZh.get(e.zh);
+          const label = t(
+            state === 'started'
+              ? 'hsk.cellStarted'
+              : state === 'added'
+                ? 'hsk.cellAdded'
+                : 'hsk.cellMissing',
+            { zh: e.zh },
+          );
+          return (
+            <li key={e.zh}>
+              {state === 'missing' ? (
+                <button
+                  type="button"
+                  className="hsk-cell hsk-cell--missing hanzi"
+                  lang="zh-CN"
+                  aria-label={label}
+                  data-state={state}
+                  onClick={() => onPick(e)}
+                >
+                  {e.zh}
+                </button>
+              ) : (
+                <Link
+                  to={`/archivio/lemma/${p!.lemmaId}`}
+                  className={`hsk-cell hsk-cell--${state} hanzi`}
+                  lang="zh-CN"
+                  aria-label={label}
+                  data-state={state}
+                >
+                  {e.zh}
+                  {state === 'started' && (
+                    <Check className="hsk-cell__check" aria-hidden="true" size={12} />
+                  )}
+                </Link>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
 }
 
 export function HskGridPage() {
@@ -26,7 +116,8 @@ export function HskGridPage() {
   const { repo } = useData();
   const index = useHskIndex();
   const { data: progress } = useRepoQuery((r) => r.listHskProgress(), []);
-  const [open, setOpen] = useState<Set<number>>(new Set());
+  /** Livello scelto: 1–6, la fascia 7–9 (come nella vecchia app), o nessuno. */
+  const [chosen, setChosen] = useState<number | 'band' | null>(null);
   const [picked, setPicked] = useState<HskEntry | null>(null);
   const [message, setMessage] = useState('');
   const [size, setSize] = useState<GridSize>('m');
@@ -166,96 +257,48 @@ export function HskGridPage() {
         </div>
       )}
 
-      {[...groups.keys()]
-        .sort((a, b) => a - b)
-        .map((level) => {
-          const entries = groups.get(level)!;
-          let started = 0;
-          let added = 0;
-          for (const e of entries) {
-            const s = stateOf(e.zh);
-            if (s === 'started') started++;
-            else if (s === 'added') added++;
-          }
-          return (
-            <details
-              key={level}
-              className="card hsk-group"
-              onToggle={(e) => {
-                const isOpen = (e.currentTarget as HTMLDetailsElement).open;
-                setOpen((prev) => {
-                  const next = new Set(prev);
-                  if (isOpen) next.add(level);
-                  else next.delete(level);
-                  return next;
-                });
-              }}
+      <div className="card hsk-levels" aria-labelledby="hsk-levels-title">
+        <h2 id="hsk-levels-title" className="hsk-levels__title">
+          {t('hsk.levelsTitle')}
+        </h2>
+        <div className="hsk-levels__row" role="group" aria-label={t('hsk.levelsTitle')}>
+          {[1, 2, 3, 4, 5, 6].map((lv) => (
+            <button
+              key={lv}
+              type="button"
+              className="button button--secondary hsk-levels__button"
+              aria-pressed={chosen === lv}
+              onClick={() => setChosen(chosen === lv ? null : lv)}
             >
-              <summary>
-                <strong>{levelLabel(t, level)}</strong>{' '}
-                <span className="muted">
-                  {t('hsk.progress', { started, added, total: entries.length })}
-                </span>
-              </summary>
-              {level === 7 && <p className="muted">{t('hsk.bandNote')}</p>}
-              {open.has(level) && (
-                <ul
-                  className={`hsk-grid hsk-grid--${size}`}
-                  aria-label={levelLabel(t, level)}
-                >
-                  {entries.map((e) => {
-                    const state = stateOf(e.zh);
-                    const p = byZh.get(e.zh);
-                    const label = t(
-                      state === 'started'
-                        ? 'hsk.cellStarted'
-                        : state === 'added'
-                          ? 'hsk.cellAdded'
-                          : 'hsk.cellMissing',
-                      { zh: e.zh },
-                    );
-                    return (
-                      <li key={e.zh}>
-                        {state === 'missing' ? (
-                          <button
-                            type="button"
-                            className="hsk-cell hsk-cell--missing hanzi"
-                            lang="zh-CN"
-                            aria-label={label}
-                            data-state={state}
-                            onClick={() => {
-                              setMessage('');
-                              setPicked(e);
-                            }}
-                          >
-                            {e.zh}
-                          </button>
-                        ) : (
-                          <Link
-                            to={`/archivio/lemma/${p!.lemmaId}`}
-                            className={`hsk-cell hsk-cell--${state} hanzi`}
-                            lang="zh-CN"
-                            aria-label={label}
-                            data-state={state}
-                          >
-                            {e.zh}
-                            {state === 'started' && (
-                              <Check
-                                className="hsk-cell__check"
-                                aria-hidden="true"
-                                size={12}
-                              />
-                            )}
-                          </Link>
-                        )}
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </details>
-          );
-        })}
+              {lv}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          className="button button--secondary hsk-levels__band"
+          aria-pressed={chosen === 'band'}
+          onClick={() => setChosen(chosen === 'band' ? null : 'band')}
+        >
+          {t('hsk.band')}
+        </button>
+      </div>
+
+      {chosen !== null && (
+        <HskLevelGrid
+          key={String(chosen)}
+          title={chosen === 'band' ? t('hsk.band') : t('hsk.level', { level: chosen })}
+          entries={entriesFor(groups, chosen)}
+          stateOf={stateOf}
+          byZh={byZh}
+          size={size}
+          bandNote={chosen === 'band'}
+          onPick={(e) => {
+            setMessage('');
+            setPicked(e);
+          }}
+        />
+      )}
     </section>
   );
 }
