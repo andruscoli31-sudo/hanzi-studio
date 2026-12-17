@@ -2140,3 +2140,28 @@ select.input {
 .stats__charts select.input {
   width: 100%;
 }
+
+/* PR O2: scelta del livello HSK 3.0 con pulsanti 1–6 e fascia 7–9 a tutta larghezza. */
+.hsk-levels__title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-base);
+}
+.hsk-levels__row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.hsk-levels__button[aria-pressed='true'],
+.hsk-levels__band[aria-pressed='true'] {
+  border-color: var(--sec-stats);
+  box-shadow: inset 0 0 0 1px var(--sec-stats);
+  font-weight: 600;
+}
+.hsk-levels__band {
+  width: 100%;
+  margin-top: var(--space-2);
+}
+.hsk-group__title {
+  margin: 0;
+  font-size: var(--text-base);
+}

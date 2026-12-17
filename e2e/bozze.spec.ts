@@ -27,7 +27,7 @@ test('una bozza si cancella dalla lista (resta nel registro, come archiviata)', 
 }) => {
   await seed(page, { lemmas: 3 });
   await page.goto('/archivio/hsk');
-  await page.locator('summary', { hasText: 'HSK 1' }).click();
+  await page.getByRole('button', { name: '1', exact: true }).click();
   const gray = page.locator('button.hsk-cell--missing').first();
   const zh = ((await gray.getAttribute('aria-label')) ?? '').split(':')[0];
   await gray.click();
