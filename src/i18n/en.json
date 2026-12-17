@@ -524,5 +524,57 @@
     "categoryNone": "No preference",
     "categoryHelp": "Applies to new lemmas only; reviews that are due do not change.",
     "start": "Start training"
+  },
+  "stats": {
+    "intro": "Numbers computed on your device, without judgement: they show where you are, not a score to chase.",
+    "summary": {
+      "title": "Summary",
+      "total": "Total lemmas",
+      "active": "Active lemmas",
+      "archived": "Archived lemmas"
+    },
+    "hsk": {
+      "title": "By HSK level",
+      "hint": "Learned: lemmas with at least one mode already tried in review. Only active lemmas count.",
+      "noLevel": "No level",
+      "learnedOf": "{{learned}} learned of {{total}}"
+    },
+    "review": {
+      "title": "Review",
+      "today": "Answers today",
+      "last7": "Last 7 days",
+      "last30": "Last 30 days",
+      "accuracy": "Correct answers (Good or Easy, 30 days)",
+      "accuracyValue": "{{percent}}% of {{count}} answers",
+      "insufficient": "not enough data ({{count}} answers so far)",
+      "overdue": "Cards already due",
+      "next7": "Cards due in the next 7 days",
+      "hint": "A card is a lemma in one review mode. The percentage appears after at least 20 answers."
+    },
+    "consistency": {
+      "title": "Consistency",
+      "streak": "Consecutive days",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "active": "Study days in the last 30",
+      "activeOf": "{{count}} of {{total}}",
+      "gridLabel": "Last 30 days, oldest to today",
+      "answers_one": "{{count}} answer",
+      "answers_other": "{{count}} answers",
+      "legend": "Each square is a day, from the oldest (top left) to today (last, outlined). Darker means more answers."
+    },
+    "time": {
+      "title": "Time",
+      "last7": "Study in the last 7 days",
+      "minutes_one": "{{count}} minute",
+      "minutes_other": "{{count}} minutes",
+      "hint": "From finished sessions. Time is context, not a measure of progress."
+    },
+    "errors": {
+      "title": "Recurring mistakes",
+      "empty": "No mistakes in the last 30 days.",
+      "again_one": "Again: {{count}} time",
+      "again_other": "Again: {{count}} times"
+    }
   }
 }

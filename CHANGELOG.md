@@ -2,6 +2,15 @@
 
 # Changelog
 
+## 0.4.0 — Fase 3: pagina Statistiche
+
+- Nuova pagina **Statistiche**, calcolata in locale da IndexedDB (nessuna dipendenza nuova, nessuna modifica allo schema Dexie: restano la versione 3 e i suoi indici `answeredAt`, `startedAt`, `due`).
+- Indicatori: riepilogo dei lemmi (totali, attivi, archiviati); lemmi per livello HSK 1–6 con quanti sono «appresi» (almeno una modalità con stato diverso da nuovo); ripasso (risposte di oggi, 7 e 30 giorni, percentuale di risposte Bene o Facile, carte scadute e in scadenza nei prossimi 7 giorni); costanza (giorni consecutivi e griglia degli ultimi 30 giorni); minuti di studio degli ultimi 7 giorni dalle sessioni concluse; i 10 lemmi con più «Di nuovo» negli ultimi 30 giorni, con carattere e pinyin.
+- La percentuale di risposte corrette si mostra solo da 20 risposte in su; sotto compare «dati insufficienti» (soglia di affidabilità della specifica).
+- Calcolo in funzioni pure in `src/core/stats.ts` (orologio passato come parametro, giorni nel fuso orario locale del dispositivo, ora legale compresa). Lettura con `loadStatsData`: usa gli indici per leggere solo le risposte degli ultimi 30 giorni e le sessioni degli ultimi 7, più le sole chiavi dell'indice per la serie di giorni. Misurato: calcolo su 20.000 risposte e 5.000 lemmi sotto i 500 ms (test automatico).
+- Interfaccia: schede semplici su una colonna sotto i 600 px (due colonne oltre), barre in CSS, testi in italiano e inglese. Nessun grafico, nessun export, nessuna sincronizzazione; la logica del ripasso della fase 2 non è toccata.
+- Test: unitari per ogni funzione di `stats.ts` (buco nella serie, confine di mezzanotte, ora legale, lista errori vuota), sul repository, ed E2E (3 lemmi importati, 2 ripassi, conteggi coerenti).
+
 ## 0.3.0 — Fase 2: ripasso SRS multimodale e Oggi
 
 - Cinque modalità di ripasso con stato di memoria separato per lemma e modalità: riconoscimento, recupero, ascolto, pinyin, frase con lacuna. Programmazione FSRS con `ts-fsrs` (licenza MIT), parametri di default, versione dei parametri salvata in ogni stato.

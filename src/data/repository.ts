@@ -72,6 +72,18 @@ export interface TodayStats {
   sessionsCompleted: number;
 }
 
+/** Dati grezzi per la pagina Statistiche (solo finestre recenti, più i timestamp di tutte le risposte). */
+export interface StatsData {
+  lemmas: Lemma[];
+  states: SrsState[];
+  /** Risposte degli ultimi 30 giorni (indice `answeredAt`). */
+  reviews: ReviewRecord[];
+  /** Data di tutte le risposte, solo le chiavi dell'indice `answeredAt`: serve alla serie di giorni. */
+  reviewTimestamps: string[];
+  /** Sessioni degli ultimi 7 giorni (indice `startedAt`). */
+  sessions: StudySession[];
+}
+
 export interface ArchiveRepository {
   /** Avvisa quando i dati dell'archivio cambiano (non le impostazioni). Restituisce la disiscrizione. */
   subscribe(listener: () => void): () => void;
@@ -136,6 +148,8 @@ export interface ArchiveRepository {
   startSession(mode: SessionMode, plannedCount: number): Promise<StudySession>;
   finishSession(id: string): Promise<StudySession | null>;
   getTodayStats(now?: Date): Promise<TodayStats>;
+  /** Legge i dati per la pagina Statistiche, usando gli indici per leggere solo le finestre recenti. */
+  loadStatsData(now?: Date): Promise<StatsData>;
   /** Azzera stati e storico del ripasso (non l'archivio); lascia un evento "srs.reset". */
   resetSrs(): Promise<{ states: number; reviews: number }>;
 

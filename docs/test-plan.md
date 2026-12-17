@@ -1,4 +1,4 @@
-<!-- Elenco delle prove manuali da fare sul telefono a ogni rilascio (fasi 1 e 2). -->
+<!-- Elenco delle prove manuali da fare sul telefono a ogni rilascio (fasi 1, 2 e 3). -->
 
 # Piano di prove manuali sul telefono
 
@@ -87,3 +87,20 @@ Prima: servono almeno 20 lemmi con pinyin e significato e almeno 5 frasi d'esemp
 11. **Reimposta**: Impostazioni → Reimposta il ripasso chiede due conferme; dopo, Oggi non ha più scadenze e l'archivio è intatto.
 12. **Backup**: dopo una sessione, in Impostazioni → Backup compare un nuovo backup entro un minuto; ripristinarlo su un altro dispositivo riporta anche il ripasso.
 13. **Offline**: con la modalità aereo la sessione funziona e le risposte restano salvate.
+
+## 12. Statistiche (fase 3)
+
+Prima: servono almeno 5 lemmi con livelli HSK diversi (di cui uno senza livello) e almeno due giorni di ripasso (anche con l'orologio del telefono sul fuso giusto). Le date si contano nel fuso orario del telefono.
+
+1. **Apertura**: dalla barra in basso tocca **Statistiche**: compare la pagina a schede, in una sola colonna, senza scorrimento orizzontale e senza grafici (solo numeri, barre e una griglia di quadrati).
+2. **Riepilogo**: lemmi totali = attivi + archiviati. Archivia un lemma: attivi −1, archiviati +1, totali invariati.
+3. **Per livello HSK**: ogni livello da 1 a 6 mostra «N appresi su M» con una barra. Dopo la prima risposta a un lemma nuovo il livello sale di uno; un lemma archiviato non è contato; «Senza livello» compare solo se esiste un lemma senza livello.
+4. **Ripasso**: «Risposte di oggi» sale di uno a ogni risposta data in una sessione; «Ultimi 7 giorni» e «Ultimi 30 giorni» non sono mai minori di oggi. Sotto 20 risposte in 30 giorni la percentuale dice «dati insufficienti»; da 20 in poi compare la percentuale con il numero di risposte.
+5. **Carte in scadenza**: dopo una risposta «Facile» a una carta, «Carte in scadenza nei prossimi 7 giorni» o «Carte già scadute» cambia di conseguenza; la somma delle due non scende se non archivi lemmi.
+6. **Costanza**: dopo una sessione oggi la serie è almeno «1 giorno» e l'ultimo quadrato della griglia (con il bordo) è colorato. Se ieri non hai studiato, la serie riparte da 1; se hai studiato ieri ma non ancora oggi, la serie di ieri è ancora visibile. Un quadrato più scuro corrisponde a più risposte (il testo del quadrato dice giorno e numero di risposte al lettore di schermo).
+7. **Mezzanotte**: studia alle 23:50 e di nuovo dopo le 00:00 (ora del telefono): le risposte vanno in due giorni diversi, «Risposte di oggi» riparte da quelle dopo mezzanotte e la serie sale di uno.
+8. **Tempo**: avvia una sessione, aspetta circa due minuti e tocca **Termina**: «Studio negli ultimi 7 giorni» aumenta di circa 2 minuti. Chiudi l'app a metà di una sessione senza terminarla: quel tempo non viene contato.
+9. **Errori ricorrenti**: sbaglia più volte la stessa carta (scelta sbagliata o «Di nuovo»): il lemma compare in lista con il carattere cinese **e il pinyin** e «Di nuovo: N volte»; la lista è in ordine decrescente e al massimo di 10 lemmi. Toccando un lemma si apre la sua scheda. Senza errori compare «Nessun errore negli ultimi 30 giorni».
+10. **Lingua e tema**: passa a English in Impostazioni: tutti i testi della pagina cambiano; con il tema scuro i quadrati della griglia restano distinguibili e il testo leggibile.
+11. **Rapidità e offline**: con almeno qualche migliaio di risposte (o dopo mesi di uso) la pagina si apre senza attese percepibili; in modalità aereo funziona uguale.
+12. **Tono**: nessuna schermata usa colori di allarme, punteggi o confronti: i numeri sono neutri.
