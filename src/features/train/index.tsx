@@ -126,6 +126,14 @@ export function TrainPage() {
       </div>
 
       <div className="card">
+        <h2>{t('train.writing.title')}</h2>
+        <p>{t('train.writing.intro')}</p>
+        <Link className="button" to="/allenamento/scrittura">
+          {t('train.writing.open')}
+        </Link>
+      </div>
+
+      <div className="card">
         <h2>{t('train.immersion.title')}</h2>
         <p>{t('train.immersion.text')}</p>
         <Link className="button button--secondary" to="/immersione">
@@ -142,6 +150,17 @@ export function TrainPage() {
         >
           {t('train.production.start')}
         </Link>
+      </div>
+      <div className="card" data-testid="train-soon">
+        <h2>{t('train.soon.title')}</h2>
+        <ul className="plain-list">
+          {['match', 'quiz', 'translation', 'sentences'].map((k) => (
+            <li key={k}>
+              {t(`train.soon.${k}`)}{' '}
+              <span className="muted">— {t('train.soon.inArrival')}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -605,6 +605,46 @@
       "title": "Immersion",
       "text": "Read a Chinese text and tap the words you do not know. New words go to Drafts.",
       "open": "Open immersion"
+    },
+    "backToTrain": "Back to Training",
+    "writing": {
+      "title": "Character writing",
+      "intro": "You prepare a group of words, copy the prompt into the AI, paste the reply and then write each word by hand. This exercise does not change review states.",
+      "noWords": "No word matches the filters.",
+      "anyLevel": "Any level",
+      "textTitle": "Writing of {{date}}",
+      "textSource": "Generated with AI: to be checked",
+      "saved": "Text saved in Immersion: {{title}}",
+      "count": "How many words",
+      "level": "HSK level",
+      "create": "Create the exercise",
+      "pasteHint": "You have {{count}} words. Copy the prompt, paste it into the AI, then paste the reply here.",
+      "copyPrompt": "Copy the prompt for the AI",
+      "paste": "AI reply",
+      "check": "Check the reply",
+      "cancel": "Cancel",
+      "issues": "The reply is not valid: nothing has been saved or applied. Fix:",
+      "noneApplied": "No sentence has been used.",
+      "fixReply": "Go back to paste the reply",
+      "save": "Save in archive",
+      "start": "Start exercise",
+      "discard": "Do not save",
+      "summary": "Final comparison",
+      "score": "Correct: {{correct}} of {{total}}",
+      "right": "correct",
+      "wrong": "wrong",
+      "noSrs": "This exercise does not change review states.",
+      "again": "New exercise",
+      "pinyinAfter": "The pinyin of the sentence appears after writing.",
+      "open": "Open writing"
+    },
+    "soon": {
+      "title": "More exercises",
+      "match": "Quick match",
+      "quiz": "Quiz with pinyin choice",
+      "translation": "Translation",
+      "sentences": "Sentences",
+      "inArrival": "coming soon"
     }
   },
   "stats": {
@@ -931,6 +971,13 @@
       "text": "A short text reuses {{count}} lemmas you just reviewed.",
       "examples": "Read the example sentences of the lemmas you just reviewed.",
       "read": "Read"
+    },
+    "csv": {
+      "export": "Export CSV",
+      "import": "Import CSV",
+      "hint": "Columns: title, source, body, createdAt (createdAt is not needed). Incomplete rows are skipped and numbered.",
+      "badHeader": "The file has no title, source and body columns.",
+      "result": "Added {{added}} texts. Skipped {{skipped}} (rows {{lines}})."
     }
   },
   "listening": {

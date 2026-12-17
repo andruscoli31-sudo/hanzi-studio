@@ -2,6 +2,12 @@
 
 # Changelog
 
+## Non rilasciato — PR G: scrittura dei caratteri in Allenamento
+
+- Allenamento → Scrittura dei caratteri: prompt per l'AI, risposta letta per ID (niente applicato se c'è un errore), salvataggio come testo o esercizio con pannello di scrittura e confronto finale. Non cambia i ripassi.
+- Immersione: esporta e importa i testi in CSV.
+- Altri esercizi indicati come «in arrivo».
+
 ## Non rilasciato — PR F: Statistiche con riquadri e schede HSK cliccabili
 
 - Riquadri: parole da iniziare, in apprendimento, consolidate (con elenco) e più difficili; colonne per settimana di primo incontro.

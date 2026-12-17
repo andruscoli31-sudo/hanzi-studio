@@ -605,6 +605,46 @@
       "title": "Immersione",
       "text": "Leggi un testo cinese e tocca le parole che non conosci. Le parole nuove si mandano alle Bozze.",
       "open": "Apri l'immersione"
+    },
+    "backToTrain": "Torna ad Allenamento",
+    "writing": {
+      "title": "Scrittura dei caratteri",
+      "intro": "Prepari un gruppo di parole, copi il prompt nell'AI, incolli la risposta e poi scrivi ogni parola a mano. Questo esercizio non cambia gli stati di ripasso.",
+      "noWords": "Nessuna parola corrisponde ai filtri.",
+      "anyLevel": "Qualsiasi livello",
+      "textTitle": "Scrittura del {{date}}",
+      "textSource": "Generato con AI: da verificare",
+      "saved": "Testo salvato in Immersione: {{title}}",
+      "count": "Quante parole",
+      "level": "Livello HSK",
+      "create": "Crea l'esercizio",
+      "pasteHint": "Hai {{count}} parole. Copia il prompt, incollalo nell'AI, poi incolla qui la risposta.",
+      "copyPrompt": "Copia il prompt per l'AI",
+      "paste": "Risposta dell'AI",
+      "check": "Controlla la risposta",
+      "cancel": "Annulla",
+      "issues": "La risposta non è valida: nulla è stato salvato né applicato. Correggi:",
+      "noneApplied": "Nessuna frase è stata usata.",
+      "fixReply": "Torna a incollare la risposta",
+      "save": "Salva in archivio",
+      "start": "Inizia esercizio",
+      "discard": "Non salvare",
+      "summary": "Confronto finale",
+      "score": "Corrette: {{correct}} su {{total}}",
+      "right": "corretta",
+      "wrong": "sbagliata",
+      "noSrs": "Questo esercizio non cambia gli stati di ripasso.",
+      "again": "Nuovo esercizio",
+      "pinyinAfter": "Il pinyin della frase compare dopo la scrittura.",
+      "open": "Apri la scrittura"
+    },
+    "soon": {
+      "title": "Altri esercizi",
+      "match": "Accoppia veloce",
+      "quiz": "Quiz con scelta del pinyin",
+      "translation": "Traduzione",
+      "sentences": "Frasi",
+      "inArrival": "in arrivo"
     }
   },
   "stats": {
@@ -931,6 +971,13 @@
       "text": "Un testo breve riusa {{count}} lemmi appena ripassati.",
       "examples": "Leggi le frasi d'esempio dei lemmi appena ripassati.",
       "read": "Leggi"
+    },
+    "csv": {
+      "export": "Esporta CSV",
+      "import": "Importa CSV",
+      "hint": "Colonne: title, source, body, createdAt (createdAt non serve). Le righe incomplete vengono saltate e numerate.",
+      "badHeader": "Il file non ha le colonne title, source e body.",
+      "result": "Aggiunti {{added}} testi. Saltati {{skipped}} (righe {{lines}})."
     }
   },
   "listening": {
