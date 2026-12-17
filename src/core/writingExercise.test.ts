@@ -80,3 +80,64 @@ describe('buildWritingPrompt e blankedSentence', () => {
     expect(blankedSentence(item)).toBe('我是＿＿。');
   });
 });
+
+// Formato a sezioni numerate (vecchia app). Esempio con dati inventati: tre parole, numeri 1–3.
+const three: WritingWord[] = [
+  { zh: '你', pinyin: 'nǐ', meaning: 'tu' },
+  { zh: '好', pinyin: 'hǎo', meaning: 'buono' },
+  { zh: '茶', pinyin: 'chá', meaning: 'tè' },
+];
+
+describe('formato a sezioni numerate', () => {
+  it('lega pinyin e traduzione per numero, anche se arrivano in ordine diverso', () => {
+    const text = [
+      'TESTO:',
+      '1. 你好。',
+      '2. 我喝好茶。',
+      '3. 茶好。',
+      'PINYIN:',
+      '3. chá hǎo.',
+      '1. nǐ hǎo.',
+      '2. wǒ hē hǎo chá.',
+      'TRADUZIONE:',
+      '1. Ciao.',
+      '2. Bevo un buon tè.',
+      '3. Il tè è buono.',
+    ].join('\n');
+    const reply = parseWritingReply(text, three);
+    expect(reply.issues).toEqual([]);
+    expect(reply.items.map((i) => [i.id, i.pinyin, i.translation])).toEqual([
+      [1, 'nǐ hǎo.', 'Ciao.'],
+      [2, 'wǒ hē hǎo chá.', 'Bevo un buon tè.'],
+      [3, 'chá hǎo.', 'Il tè è buono.'],
+    ]);
+  });
+
+  it('con PINYIN che salta un numero non accoppia in ordine: segnala il numero mancante e non applica nulla', () => {
+    const text = [
+      'TESTO:',
+      '1. 你好。',
+      '2. 我喝茶。',
+      '3. 茶好。',
+      'PINYIN:',
+      '1. nǐ hǎo.',
+      '3. chá hǎo.',
+    ].join('\n');
+    const reply = parseWritingReply(text, three);
+    expect(reply.items).toEqual([]);
+    expect(reply.issues).toEqual([
+      {
+        code: 'numberMismatch',
+        id: 2,
+        detail:
+          'frase 2: manca il pinyin 2 in PINYIN (TESTO e PINYIN non hanno lo stesso numero)',
+      },
+    ]);
+  });
+
+  it('una riga senza numero viene segnalata, non attaccata alla frase sbagliata', () => {
+    const text = ['TESTO:', 'nǐ hǎo', '1. 你好。'].join('\n');
+    const codes = parseWritingReply(text, three).issues.map((i) => i.code);
+    expect(codes).toContain('noNumber');
+  });
+});

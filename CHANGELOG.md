@@ -2,6 +2,10 @@
 
 # Changelog
 
+## Non rilasciato — PR H: numerazione delle frasi
+
+- Le risposte a sezioni numerate (TESTO/PINYIN/TRADUZIONE con «1.», «2.») si accoppiano per numero, mai per posizione: un numero mancante blocca la risposta e lo segnala.
+
 ## Non rilasciato — PR G: scrittura dei caratteri in Allenamento
 
 - Allenamento → Scrittura dei caratteri: prompt per l'AI, risposta letta per ID (niente applicato se c'è un errore), salvataggio come testo o esercizio con pannello di scrittura e confronto finale. Non cambia i ripassi.
