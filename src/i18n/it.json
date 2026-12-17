@@ -619,7 +619,9 @@
       "title": "Per livello HSK",
       "hint": "Appresi: lemmi con almeno una modalità già provata nel ripasso. Contano solo i lemmi attivi.",
       "noLevel": "Senza livello",
-      "learnedOf": "{{learned}} appresi su {{total}}"
+      "learnedOf": "{{learned}} appresi su {{total}}",
+      "filter": "Filtra per parola, pinyin o significato",
+      "noMatch": "Nessuna parola corrisponde."
     },
     "review": {
       "title": "Ripasso",
@@ -669,6 +671,17 @@
       "wrong": "Sbagliate",
       "unverified": "Da verificare",
       "contests": "Contestazioni"
+    },
+    "boxes": {
+      "title": "Riquadri",
+      "new": "Da iniziare",
+      "learning": "In apprendimento",
+      "known": "Consolidate",
+      "hard": "Più difficili",
+      "empty": "Nessuna parola in questo riquadro.",
+      "overTime": "Consolidate per settimana del primo incontro",
+      "overTimeLabel": "Consolidate per settimana, dalla più vecchia: {{weeks}}",
+      "overTimeHint": "Ogni colonna conta le parole consolidate oggi, raggruppate per la settimana in cui le hai incontrate per la prima volta. Ultima colonna: questa settimana."
     }
   },
   "legacy": {

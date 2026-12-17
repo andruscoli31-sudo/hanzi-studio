@@ -619,7 +619,9 @@
       "title": "By HSK level",
       "hint": "Learned: lemmas with at least one mode already tried in review. Only active lemmas count.",
       "noLevel": "No level",
-      "learnedOf": "{{learned}} learned of {{total}}"
+      "learnedOf": "{{learned}} learned of {{total}}",
+      "filter": "Filter by word, pinyin or meaning",
+      "noMatch": "No word matches."
     },
     "review": {
       "title": "Review",
@@ -669,6 +671,17 @@
       "wrong": "Wrong",
       "unverified": "To be checked",
       "contests": "Contests"
+    },
+    "boxes": {
+      "title": "Boxes",
+      "new": "To start",
+      "learning": "Learning",
+      "known": "Consolidated",
+      "hard": "Hardest",
+      "empty": "No words in this box.",
+      "overTime": "Consolidated, by week of first encounter",
+      "overTimeLabel": "Consolidated per week, oldest first: {{weeks}}",
+      "overTimeHint": "Each column counts today's consolidated words, grouped by the week you first met them. Last column: this week."
     }
   },
   "legacy": {

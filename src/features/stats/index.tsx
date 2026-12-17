@@ -3,13 +3,25 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
 import { computeStats } from '../../core/stats';
+import {
+  CONSOLIDATED_DAYS,
+  consolidatedByWeek,
+  hskWordRows,
+  wordStateCounts,
+} from '../../core/statsBoxes';
+import { groupStates, knowledgeOf } from '../../core/reader';
+import type { Knowledge } from '../../core/reader';
+import type { HskWordRow } from '../../core/statsBoxes';
+import { useState } from 'react';
 import type { HskRow, StatsSummary } from '../../core/stats';
-import type { Lemma } from '../../core/model';
+import type { Lemma, SrsState } from '../../core/model';
 import type { ArchiveRepository } from '../../data/repository';
 
 interface StatsView {
   summary: StatsSummary;
   lemmaById: Map<string, Lemma>;
+  lemmas: Lemma[];
+  states: SrsState[];
   now: Date;
 }
 
@@ -19,6 +31,8 @@ async function loadStats(repo: ArchiveRepository): Promise<StatsView> {
   return {
     summary: computeStats(data, now),
     lemmaById: new Map(data.lemmas.map((l) => [l.id, l])),
+    lemmas: data.lemmas,
+    states: data.states,
     now,
   };
 }
@@ -33,16 +47,236 @@ function Bar({ value, max, label }: { value: number; max: number; label: string 
   );
 }
 
-function HskRowView({ row }: { row: HskRow }) {
+/** Scheda di un livello HSK: tocco per aprire l'elenco delle sue parole, con filtro di testo. */
+function HskRowView({
+  row,
+  open,
+  onToggle,
+  lemmas,
+  states,
+}: {
+  row: HskRow;
+  open: boolean;
+  onToggle: () => void;
+  lemmas: Lemma[];
+  states: SrsState[];
+}) {
   const { t } = useTranslation();
   const label = row.level ? `HSK ${row.level}` : t('stats.hsk.noLevel');
   const value = t('stats.hsk.learnedOf', { learned: row.learned, total: row.total });
   return (
     <li className="stat-row" data-testid={`hsk-${row.level ?? 'none'}`}>
-      <span className="stat-row__label">{label}</span>
-      <span className="stat-row__value">{value}</span>
-      <Bar value={row.learned} max={row.total} label={`${label}: ${value}`} />
+      <button
+        type="button"
+        className="stat-row__button"
+        aria-expanded={open}
+        onClick={onToggle}
+      >
+        <span className="stat-row__label">{label}</span>
+        <span className="stat-row__value">{value}</span>
+        <Bar value={row.learned} max={row.total} label={`${label}: ${value}`} />
+      </button>
+      {open && <HskWords level={row.level} lemmas={lemmas} states={states} />}
     </li>
+  );
+}
+
+function knowledgeLabel(k: HskWordRow['knowledge'], t: (key: string) => string): string {
+  if (k === 'known') return t('stats.boxes.known');
+  if (k === 'learning') return t('stats.boxes.learning');
+  return t('stats.boxes.new');
+}
+
+function HskWords({
+  level,
+  lemmas,
+  states,
+}: {
+  level: number | null;
+  lemmas: Lemma[];
+  states: SrsState[];
+}) {
+  const { t } = useTranslation();
+  const [filter, setFilter] = useState('');
+  const rows = hskWordRows(lemmas, states, level, filter);
+  return (
+    <div className="hsk-words">
+      <label className="field">
+        <span className="field__label">{t('stats.hsk.filter')}</span>
+        <input
+          className="input"
+          type="search"
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+        />
+      </label>
+      <ul className="plain-list" data-testid="hsk-words">
+        {rows.map((r) => (
+          <li key={r.lemma.id}>
+            <Link to={`/archivio/lemma/${r.lemma.id}`}>
+              <span className="hanzi" lang="zh-Hans">
+                {r.lemma.simplified}
+              </span>{' '}
+              <span className="pinyin" lang="zh-Latn-pinyin">
+                {r.lemma.pinyin}
+              </span>{' '}
+              <span className="muted small">{knowledgeLabel(r.knowledge, t)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      {rows.length === 0 && <p className="muted">{t('stats.hsk.noMatch')}</p>}
+    </div>
+  );
+}
+
+type Box = 'new' | 'learning' | 'known' | 'hard';
+
+/** Tre riquadri cliccabili: parole per stato, consolidate nel tempo, più difficili. */
+function WordBoxes({
+  lemmas,
+  states,
+  lemmaById,
+  errors,
+  now,
+}: {
+  lemmas: Lemma[];
+  states: SrsState[];
+  lemmaById: Map<string, Lemma>;
+  errors: StatsSummary['errors'];
+  now: Date;
+}) {
+  const { t } = useTranslation();
+  const [box, setBox] = useState<Box | null>('hard');
+  const counts = wordStateCounts(lemmas, states);
+  const weeks = consolidatedByWeek(lemmas, states, now);
+  const maxWeek = Math.max(1, ...weeks);
+  const listed =
+    box && box !== 'hard'
+      ? lemmas
+          .filter((l) => !l.archived)
+          .map((lemma) => ({ lemma, knowledge: knowledgeOfLemma(lemma.id, states) }))
+          .filter((r) => r.knowledge === box)
+      : [];
+  const toggle = (b: Box) => setBox((cur) => (cur === b ? null : b));
+  return (
+    <>
+      <div className="word-boxes">
+        <button
+          type="button"
+          className="word-box"
+          aria-pressed={box === 'new'}
+          onClick={() => toggle('new')}
+        >
+          <span className="word-box__value">{counts.new}</span>
+          <span>{t('stats.boxes.new')}</span>
+        </button>
+        <button
+          type="button"
+          className="word-box"
+          aria-pressed={box === 'learning'}
+          onClick={() => toggle('learning')}
+        >
+          <span className="word-box__value">{counts.learning}</span>
+          <span>{t('stats.boxes.learning')}</span>
+        </button>
+        <button
+          type="button"
+          className="word-box"
+          aria-pressed={box === 'known'}
+          onClick={() => toggle('known')}
+        >
+          <span className="word-box__value">{counts.known}</span>
+          <span>{t('stats.boxes.known')}</span>
+        </button>
+        <button
+          type="button"
+          className="word-box"
+          aria-pressed={box === 'hard'}
+          onClick={() => toggle('hard')}
+        >
+          <span className="word-box__value">{errors.length}</span>
+          <span>{t('stats.boxes.hard')}</span>
+        </button>
+      </div>
+
+      {box && box !== 'hard' && (
+        <ul className="plain-list" data-testid="box-words">
+          {listed.map((r) => (
+            <li key={r.lemma.id}>
+              <Link to={`/archivio/lemma/${r.lemma.id}`}>
+                <span className="hanzi" lang="zh-Hans">
+                  {r.lemma.simplified}
+                </span>{' '}
+                <span className="pinyin" lang="zh-Latn-pinyin">
+                  {r.lemma.pinyin}
+                </span>
+              </Link>
+            </li>
+          ))}
+          {listed.length === 0 && <li className="muted">{t('stats.boxes.empty')}</li>}
+        </ul>
+      )}
+
+      <h3>{t('stats.boxes.overTime')}</h3>
+      <div
+        className="week-bars"
+        role="img"
+        aria-label={t('stats.boxes.overTimeLabel', { weeks: weeks.join(', ') })}
+      >
+        {weeks.map((n, i) => (
+          <div key={i} className="week-bars__col">
+            <div
+              className="week-bars__bar"
+              style={{ height: `${Math.round((n / maxWeek) * 100)}%` }}
+            />
+            <span className="small">{n}</span>
+          </div>
+        ))}
+      </div>
+      <p className="muted small">{t('stats.boxes.overTimeHint')}</p>
+
+      {box === 'hard' && <ErrorList errors={errors} lemmaById={lemmaById} />}
+    </>
+  );
+}
+
+function knowledgeOfLemma(id: string, states: SrsState[]): Knowledge {
+  return knowledgeOf(id, groupStates(states), CONSOLIDATED_DAYS);
+}
+
+function ErrorList({
+  errors,
+  lemmaById,
+}: {
+  errors: StatsSummary['errors'];
+  lemmaById: Map<string, Lemma>;
+}) {
+  const { t } = useTranslation();
+  if (errors.length === 0)
+    return <p data-testid="errors-empty">{t('stats.errors.empty')}</p>;
+  return (
+    <ol className="stat-errors" data-testid="errors-list">
+      {errors.map((e) => {
+        const lemma = lemmaById.get(e.lemmaId);
+        if (!lemma) return null;
+        return (
+          <li key={e.lemmaId}>
+            <Link to={`/archivio/lemma/${lemma.id}`} className="stat-errors__lemma">
+              <span className="stat-errors__hanzi" lang="zh-Hans">
+                {lemma.simplified}
+              </span>
+              <span className="pinyin" lang="zh-Latn-pinyin">
+                {lemma.pinyin}
+              </span>
+            </Link>
+            <span className="stat-errors__count">
+              {t('stats.errors.again', { count: e.again })}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -64,6 +298,7 @@ function level(count: number): 0 | 1 | 2 | 3 {
 export function StatsPage() {
   const { t, i18n } = useTranslation();
   const { data } = useRepoQuery(loadStats, []);
+  const [openLevel, setOpenLevel] = useState<number | 'none' | undefined>(undefined);
 
   if (!data) {
     return (
@@ -74,7 +309,7 @@ export function StatsPage() {
     );
   }
 
-  const { summary: s, lemmaById } = data;
+  const { summary: s, lemmaById, lemmas, states, now } = data;
   const todayKey = s.grid[s.grid.length - 1]?.date;
 
   return (
@@ -100,9 +335,28 @@ export function StatsPage() {
           <p className="muted small">{t('stats.hsk.hint')}</p>
           <ul className="plain-list stat-rows">
             {s.hsk.levels.map((row) => (
-              <HskRowView key={row.level} row={row} />
+              <HskRowView
+                key={row.level}
+                row={row}
+                open={openLevel === row.level}
+                onToggle={() =>
+                  setOpenLevel(
+                    openLevel === row.level ? undefined : (row.level ?? undefined),
+                  )
+                }
+                lemmas={lemmas}
+                states={states}
+              />
             ))}
-            {s.hsk.noLevel.total > 0 && <HskRowView row={s.hsk.noLevel} />}
+            {s.hsk.noLevel.total > 0 && (
+              <HskRowView
+                row={s.hsk.noLevel}
+                open={openLevel === 'none'}
+                onToggle={() => setOpenLevel(openLevel === 'none' ? undefined : 'none')}
+                lemmas={lemmas}
+                states={states}
+              />
+            )}
           </ul>
         </div>
 
@@ -206,36 +460,15 @@ export function StatsPage() {
           <p className="muted small">{t('stats.time.hint')}</p>
         </div>
 
-        <div className="card" aria-labelledby="stats-errors">
-          <h2 id="stats-errors">{t('stats.errors.title')}</h2>
-          {s.errors.length === 0 ? (
-            <p data-testid="errors-empty">{t('stats.errors.empty')}</p>
-          ) : (
-            <ol className="stat-errors" data-testid="errors-list">
-              {s.errors.map((e) => {
-                const lemma = lemmaById.get(e.lemmaId);
-                if (!lemma) return null;
-                return (
-                  <li key={e.lemmaId}>
-                    <Link
-                      to={`/archivio/lemma/${lemma.id}`}
-                      className="stat-errors__lemma"
-                    >
-                      <span className="stat-errors__hanzi" lang="zh-Hans">
-                        {lemma.simplified}
-                      </span>
-                      <span className="pinyin" lang="zh-Latn-pinyin">
-                        {lemma.pinyin}
-                      </span>
-                    </Link>
-                    <span className="stat-errors__count">
-                      {t('stats.errors.again', { count: e.again })}
-                    </span>
-                  </li>
-                );
-              })}
-            </ol>
-          )}
+        <div className="card" aria-labelledby="stats-boxes">
+          <h2 id="stats-boxes">{t('stats.boxes.title')}</h2>
+          <WordBoxes
+            lemmas={lemmas}
+            states={states}
+            lemmaById={lemmaById}
+            errors={s.errors}
+            now={now}
+          />
         </div>
       </div>
     </section>

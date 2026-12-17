@@ -2,6 +2,11 @@
 
 # Changelog
 
+## Non rilasciato — PR F: Statistiche con riquadri e schede HSK cliccabili
+
+- Riquadri: parole da iniziare, in apprendimento, consolidate (con elenco) e più difficili; colonne per settimana di primo incontro.
+- Per livello HSK: ogni scheda apre l'elenco delle parole con lo stato, filtrabile per testo.
+
 ## Non rilasciato — PR E2: dizionario personale
 
 - Archivio: stella dei preferiti (campo `favorite`, registrato nel log), filtro «Solo preferiti», icona audio, conteggio delle parole con livello HSK e collegamento ai progressi HSK.
