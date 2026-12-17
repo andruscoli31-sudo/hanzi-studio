@@ -2,6 +2,12 @@
 
 # Changelog
 
+## Non rilasciato — PR B: barra in basso con cinque sezioni
+
+- Barra: Allenamento, Home, Bozze, Archivio, Statistiche (in quest'ordine). «Oggi» diventa «Home».
+- L'immersione si apre da Allenamento; i percorsi vecchi restano attivi.
+- Test E2E della navigazione tra le cinque sezioni.
+
 ## Non rilasciato — R2: livello HSK su ogni parola e Bozze
 
 - Lista ufficiale HSK 3.0 (10.969 voci, `src/data/hsk30/`, licenza accanto ai dati) caricata solo quando serve; ogni parola riceve `hskState` («in lista» / «fuori lista») e, se manca, il livello 1–9 (fonte `list`). I livelli già presenti non si toccano.

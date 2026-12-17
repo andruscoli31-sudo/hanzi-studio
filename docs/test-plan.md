@@ -251,3 +251,13 @@ Da fare sul telefono, con l'app installata (PWA). Il primo avvio dopo l'aggiorna
 9. **Aggiunta automatica**: se le parole nuove (senza ripassi) sono meno di 10, aprendo «Oggi» ne compaiono altre 10 e la Home dice «Ho aggiunto 10 parole HSK (livello 1) il …». Se ne hai già 10 o più non aggiunge niente. In Impostazioni → «Parole HSK aggiunte da sole» puoi spegnerla o cambiare la soglia.
 10. **Copia dall'Archivio**: in Archivio premi «Seleziona», tocca alcune parole, poi «Copia selezionate» (una parola per riga) oppure «Copia prompt impaginazione». Incolla in un'app di note per controllare.
 11. **Offline**: con la modalità aereo la griglia, «Studia» e le Bozze funzionano uguale (la lista è nell'app).
+
+## 22. Barra in basso con cinque sezioni (PR B)
+
+Da fare sul telefono.
+
+1. **Cinque voci**: in basso leggi, in ordine, Allenamento, Home, Bozze, Archivio, Statistiche. Non c'è più «Immersione» né «Oggi».
+2. **Allenamento**: tocca Allenamento. In fondo alla pagina c'è la card «Immersione»: tocca «Apri l'immersione» e leggi il lettore di testi.
+3. **Bozze**: tocca Bozze. Si apre la pagina delle parole da completare.
+4. **Home**: tocca Home. È la schermata del giorno di prima.
+5. **Percorsi vecchi**: se avevi un segnalibro su un indirizzo come `/archivio/bozze`, si apre ancora.

@@ -6,12 +6,13 @@
   },
   "nav": {
     "label": "Main navigation",
-    "today": "Today",
+    "home": "Home",
     "train": "Training",
     "immersion": "Immersion",
     "archive": "Archive",
     "stats": "Statistics",
-    "settings": "Settings and profile"
+    "settings": "Settings and profile",
+    "drafts": "Drafts"
   },
   "placeholder": {
     "comingSoon": "Coming in phase {{phase}}",
@@ -584,6 +585,11 @@
       "title": "Grammar",
       "text": "Exercises in sequence on one structure at a time: recognition, reordering, translation, free production.",
       "open": "Open grammar"
+    },
+    "immersion": {
+      "title": "Immersion",
+      "text": "Read a Chinese text and tap the words you do not know. New words go to Drafts.",
+      "open": "Open immersion"
     }
   },
   "stats": {

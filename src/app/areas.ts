@@ -1,17 +1,17 @@
-// Elenco delle cinque aree principali (percorso, chiave di traduzione, icona).
-import { CalendarCheck, Dumbbell, BookOpen, Archive, BarChart3 } from 'lucide-react';
+// Le cinque aree della barra in basso, nell'ordine: Allenamento, Home, Bozze, Archivio, Statistiche.
+import { CalendarCheck, Dumbbell, ClipboardList, Archive, BarChart3 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export interface Area {
   path: string;
-  key: 'today' | 'train' | 'immersion' | 'archive' | 'stats';
+  key: 'train' | 'home' | 'drafts' | 'archive' | 'stats';
   icon: LucideIcon;
 }
 
 export const AREAS: Area[] = [
-  { path: '/', key: 'today', icon: CalendarCheck },
   { path: '/allenamento', key: 'train', icon: Dumbbell },
-  { path: '/immersione', key: 'immersion', icon: BookOpen },
+  { path: '/', key: 'home', icon: CalendarCheck },
+  { path: '/bozze', key: 'drafts', icon: ClipboardList },
   { path: '/archivio', key: 'archive', icon: Archive },
   { path: '/statistiche', key: 'stats', icon: BarChart3 },
 ];

@@ -11,6 +11,7 @@ import { StudySessionPage } from '../features/study/StudySessionPage';
 import { ListeningPage } from '../features/listening/ListeningPage';
 import { ImmersionPage } from '../features/immersion';
 import { ArchiveRoutes } from '../features/archive';
+import { DraftsPage } from '../features/archive/DraftsPage';
 import { GrammarTrainPage } from '../features/grammar/GrammarTrainPage';
 import { GrammarPracticePage } from '../features/grammar/GrammarPracticePage';
 import { StatsPage } from '../features/stats';
@@ -54,6 +55,7 @@ export function App() {
                   element={<GrammarPracticePage />}
                 />
                 <Route path="immersione/*" element={<ImmersionPage />} />
+                <Route path="bozze" element={<DraftsPage />} />
                 <Route path="archivio/*" element={<ArchiveRoutes />} />
                 <Route path="statistiche" element={<StatsPage />} />
                 <Route path="impostazioni" element={<SettingsPage />} />
