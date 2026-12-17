@@ -1,4 +1,4 @@
-// I quattro pulsanti di valutazione (Again, Hard, Good, Easy) con le scorciatoie 1-4.
+// I quattro pulsanti di valutazione (Di nuovo, Difficile, Bene, Facile) con sottotitolo e scorciatoie 1-4.
 import { useTranslation } from 'react-i18next';
 import type { Rating } from '../../core/model';
 
@@ -26,7 +26,10 @@ export function RatingBar({
           <span className="exercise__key" aria-hidden="true">
             {r}
           </span>
-          {t(`study.rating.${r}`)}
+          <span className="rating__text">
+            <span className="rating__label">{t(`study.rating.${r}`)}</span>
+            <span className="rating__hint">{t(`study.ratingHint.${r}`)}</span>
+          </span>
         </button>
       ))}
     </div>

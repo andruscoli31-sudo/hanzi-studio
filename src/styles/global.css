@@ -1854,3 +1854,65 @@ select.input {
     5px 5px;
   background-repeat: no-repeat;
 }
+
+/* PR L: modo della sessione con il colore della competenza, pulsanti di voto con sottotitolo. */
+.session {
+  --mode: var(--color-accent);
+}
+.session[data-mode='recognition'] {
+  --mode: var(--comp-recognition);
+}
+.session[data-mode='production'] {
+  --mode: var(--comp-production);
+}
+.session[data-mode='pinyin'] {
+  --mode: var(--comp-pinyin);
+}
+.session[data-mode='listening'] {
+  --mode: var(--comp-listening);
+}
+.session__mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin: 0;
+}
+.session__pill {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  border: 2px solid var(--mode);
+  color: var(--mode);
+  font-weight: 600;
+  font-size: var(--text-sm);
+}
+.session__card {
+  border-top: 4px solid var(--mode);
+}
+.rating__text {
+  display: grid;
+  gap: 0;
+  justify-items: center;
+}
+.rating__label {
+  font-weight: 600;
+}
+.rating__hint {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+.rating__button--1 {
+  border: 2px dashed var(--sec-train);
+  color: var(--sec-train);
+}
+.rating__button--2 {
+  border: 2px solid var(--sec-drafts);
+}
+.rating__button--3 {
+  border: 2px solid var(--sec-stats);
+}
+.rating__button--4 {
+  border: 2px solid var(--sec-dict);
+}

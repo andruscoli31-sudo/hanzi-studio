@@ -385,3 +385,17 @@ Da fare sul telefono.
 2. Apri **Archivio** → **Griglia HSK**: il titolo ha una barra blu e a sinistra c'è un pulsante quadrato con la freccia indietro.
 3. Cambia il tema (Impostazioni → Aspetto): chiaro e scuro devono restare leggibili, con lo sfondo caldo come nella vecchia app.
 4. Le tendine (per esempio il periodo in Statistiche) occupano tutta la larghezza e hanno la freccia.
+
+## 33. Flashcard: modo con colore, sottotitoli di voto (PR L)
+
+Automatici: `RatingBar.test.tsx` (quattro voti con sottotitolo, voto al clic, pulsanti disabilitati); `StudyRunner.test.tsx` (avanzamento «1/4», modo e livello HSK nella sessione; swipe e tastiera invariati).
+
+Da provare dal telefono:
+
+1. Apri Allenamento e avvia una sessione: in alto c'è la pillola con il nome del modo e, sotto, «… · HSK n» (o «senza livello»).
+2. Il bordo superiore della carta e la pillola prendono il colore del modo (riconoscimento blu, produzione viola, pinyin arancio, ascolto verde-acqua).
+3. Il contatore è «N/M», non «N di M».
+4. I quattro pulsanti di voto mostrano sotto il nome: di nuovo, la so poco, abbastanza, subito.
+5. Con la carta girata, uno swipe nelle quattro diagonali vota come prima.
+
+Fuori da questa PR: Gira / Salta per ora / Scheda in fondo alla carta, la X quadrata in alto a sinistra e i filtri a chip restano per una PR successiva (vedi nota nella descrizione).

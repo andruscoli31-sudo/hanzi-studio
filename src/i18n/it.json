@@ -513,6 +513,14 @@
       "3": "Bene",
       "4": "Facile"
     },
+    "ratingHint": {
+      "1": "di nuovo",
+      "2": "la so poco",
+      "3": "abbastanza",
+      "4": "subito"
+    },
+    "modeLine": "{{name}} · {{meta}}",
+    "noLevel": "senza livello",
     "feedback": {
       "correct": "Giusto.",
       "wrong": "Non è questa: hai scelto {{chosen}} ({{pinyin}}), «{{meaning}}». La risposta giusta è {{word}} ({{answerPinyin}}), «{{answerMeaning}}»."
@@ -522,7 +530,7 @@
     "undone": "Ultima risposta annullata.",
     "skip": "Salta",
     "end": "Termina",
-    "progress": "{{done}} di {{total}}",
+    "progress": "{{done}}/{{total}}",
     "progressLabel": "Avanzamento della sessione",
     "flipHint": "Tocca la carta per girarla",
     "shortcuts": "Scorciatoie: Spazio o Invio girano la carta, 1–4 scelgono o danno il voto, Backspace o Z annullano l'ultimo voto.",

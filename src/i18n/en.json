@@ -513,6 +513,14 @@
       "3": "Good",
       "4": "Easy"
     },
+    "ratingHint": {
+      "1": "again",
+      "2": "know it a little",
+      "3": "enough",
+      "4": "right away"
+    },
+    "modeLine": "{{name}} · {{meta}}",
+    "noLevel": "no level",
     "feedback": {
       "correct": "Correct.",
       "wrong": "Not this one: you chose {{chosen}} ({{pinyin}}), “{{meaning}}”. The right answer is {{word}} ({{answerPinyin}}), “{{answerMeaning}}”."
@@ -522,7 +530,7 @@
     "undone": "Last answer undone.",
     "skip": "Skip",
     "end": "Finish",
-    "progress": "{{done}} of {{total}}",
+    "progress": "{{done}}/{{total}}",
     "progressLabel": "Session progress",
     "flipHint": "Tap the card to flip it",
     "shortcuts": "Shortcuts: Space or Enter flip the card, 1–4 choose or rate, Backspace or Z undo the last rating.",

@@ -698,7 +698,11 @@ export function StudyRunner({
   const total = stats.seen + queue.length;
 
   return (
-    <section className="session" aria-labelledby="session-title">
+    <section
+      className="session"
+      aria-labelledby="session-title"
+      data-mode={exercise?.competency}
+    >
       <h1 id="session-title" className="sr-only">
         {t('study.title')}
       </h1>
@@ -706,6 +710,21 @@ export function StudyRunner({
         <p className="session__progress" aria-live="off">
           {t('study.progress', { done: stats.seen, total })}
         </p>
+        {exercise && (
+          <p className="session__mode">
+            <span className="session__pill">
+              {t(`study.competency.${exercise.competency}`)}
+            </span>{' '}
+            <span className="muted small">
+              {t('study.modeLine', {
+                name: t(`study.competencyHint.${exercise.competency}`),
+                meta: exercise.lemma.hskLevel
+                  ? `HSK${exercise.lemma.hskLevel}`
+                  : t('study.noLevel'),
+              })}
+            </span>
+          </p>
+        )}
         <progress
           value={stats.seen}
           max={Math.max(1, total)}
