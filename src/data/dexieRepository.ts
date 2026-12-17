@@ -11,6 +11,8 @@ import type { GrammarReview, GrammarState } from '../core/grammar';
 import { grammarCard } from '../core/grammarCards';
 import { cleanLemmaInput } from '../core/lemmaValidation';
 import { assignHsk, assignHskToLemmas, listPinyin } from '../core/hskList';
+import { streakDays } from '../core/homeProgress';
+import type { HomeProgress } from '../core/homeProgress';
 import {
   HSK_AUTO_BATCH,
   HSK_AUTO_THRESHOLD,
@@ -1683,6 +1685,33 @@ export class DexieArchiveRepository implements ArchiveRepository {
       cardsSeen,
       sessionsCompleted: sessions.filter((s) => s.endedAt && s.completedCount > 0).length,
     };
+  }
+
+  async getHomeProgress(now: Date = this.now()): Promise<HomeProgress> {
+    const start = startOfLocalDay(now).toISOString();
+    const today = await this.db.reviews.where('answeredAt').aboveOrEqual(start).toArray();
+    const lemmaIds = [...new Set(today.map((r) => r.lemmaId))];
+    // La prima risposta di una parola decide se è nuova: se è di oggi, la parola è stata introdotta oggi.
+    const introduced = new Set<string>();
+    for (const id of lemmaIds) {
+      const earliest = (
+        await this.db.reviews.where('lemmaId').equals(id).sortBy('answeredAt')
+      )[0];
+      if (earliest && earliest.answeredAt >= start) introduced.add(id);
+    }
+    const learnedToday = introduced.size;
+    const consolidatedToday = lemmaIds.length - learnedToday;
+    return {
+      learnedToday,
+      consolidatedToday,
+      reviewsToday: today.filter((r) => !introduced.has(r.lemmaId)).length,
+      writingToday: today.filter((r) => r.competency === 'writing').length,
+    };
+  }
+
+  async getStreakDays(now: Date = this.now()): Promise<number> {
+    const keys = await this.db.reviews.orderBy('answeredAt').keys();
+    return streakDays(keys.map(String), now);
   }
 
   async loadStatsData(now: Date = this.now()): Promise<StatsData> {

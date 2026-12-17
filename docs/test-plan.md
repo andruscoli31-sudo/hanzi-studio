@@ -252,6 +252,17 @@ Da fare sul telefono, con l'app installata (PWA). Il primo avvio dopo l'aggiorna
 10. **Copia dall'Archivio**: in Archivio premi «Seleziona», tocca alcune parole, poi «Copia selezionate» (una parola per riga) oppure «Copia prompt impaginazione». Incolla in un'app di note per controllare.
 11. **Offline**: con la modalità aereo la griglia, «Studia» e le Bozze funzionano uguale (la lista è nell'app).
 
+## 23. Home: anello, obiettivi, serie e progressi (PR C)
+
+Da fare sul telefono.
+
+1. **Anello**: in alto in Home c'è il cerchio con la percentuale di oggi e «X di Y». Ogni ripasso fatto lo fa salire.
+2. **Serie**: accanto al cerchio c'è il numero di giorni di fila con almeno un ripasso. Se oggi non hai ancora ripassato, la serie non si rompe.
+3. **Pulsanti**: «Inizia ripasso» (se c'è qualcosa in scadenza), «Ripasso infinito», «Scrittura».
+4. **Filtro**: in «Su cosa lavorare» scegli una categoria, poi tocca «Inizia ripasso»: le parole nuove di quella categoria vengono prima.
+5. **Obiettivi**: nuove parole, ripassi e scrittura, con «X / Y» e quanto manca.
+6. **Impostazioni → Obiettivi del giorno**: il target di scrittura è 10 di default. Cambialo (per esempio in 25) e torna in Home: il totale dell'anello cambia.
+7. **Progressi**: «Oggi hai imparato N parole» e «Oggi hai consolidato N parole», che si aggiornano dopo un ripasso.
 ## 22. Barra in basso con cinque sezioni (PR B)
 
 Da fare sul telefono.

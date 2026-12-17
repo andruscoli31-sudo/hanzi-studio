@@ -2,6 +2,12 @@
 
 # Changelog
 
+## Non rilasciato — PR C: Home
+
+- Anello dell'avanzamento di oggi, serie di giorni con almeno un ripasso.
+- Pulsanti «Inizia ripasso», «Ripasso infinito», «Scrittura»; filtro per categoria che dà precedenza alle parole nuove.
+- Obiettivi del giorno (nuove parole, ripassi, scrittura) con target modificabile in Impostazioni (scrittura, predefinito 10).
+- Progressi di oggi: parole imparate e consolidate.
 ## Non rilasciato — PR B: barra in basso con cinque sezioni
 
 - Barra: Allenamento, Home, Bozze, Archivio, Statistiche (in quest'ordine). «Oggi» diventa «Home».
