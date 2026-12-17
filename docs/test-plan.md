@@ -357,3 +357,12 @@ Da fare sul telefono.
 3. Rilassato imposta anche la pausa ogni 20 minuti.
 4. Cambia a mano un numero (per esempio i nuovi lemmi al giorno): il profilo diventa «Personalizzato».
 5. La ritenzione obiettivo (90, 92, 85%) è indicata ma non ancora applicata.
+
+## 29. Risposte a sezioni numerate: accoppiamento per numero (PR H)
+
+Da fare sul telefono.
+
+1. In Allenamento → **Scrittura dei caratteri**, crea l'esercizio e incolla una risposta con le sezioni numerate: `TESTO:` poi `1. …`, `2. …`; `PINYIN:` con gli stessi numeri; `TRADUZIONE:` con gli stessi numeri.
+2. Se il pinyin ha numeri diversi dal testo (per esempio manca il 2), compare «frase 2: manca il pinyin 2 in PINYIN». Non si applica nulla e nessuna frase viene accoppiata in ordine.
+3. Se una riga non ha il numero, compare «la riga … non ha il numero».
+4. Con i numeri giusti l'esercizio parte e ogni pinyin è quello della sua frase, anche se nella risposta arriva in un altro ordine.
