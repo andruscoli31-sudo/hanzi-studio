@@ -76,6 +76,10 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Scrittura (produzione)** (decisione B): competenza `production` (settima), distinta da `writing`. Valutazione locale in `src/core/production.ts` con risposte accettate (lemma, frasi, `acceptedAnswers`); errore (significato, carattere, pinyin) solo se certo, altrimenti «da verificare»: «Contesto: è giusta» registra `production.contest` e aggiunge l'alternativa, «Era sbagliata» vale Again. Esito in `review.production`. Nessuna AI.
 - Nessuna nuova versione Dexie in fase 6: i nuovi campi sono facoltativi e non indicizzati.
 
+## Decisioni della fase 7 (da rispettare)
+
+- **7a Lettore** (`docs/fase-7a-lettore.md`): testi dell'utente nella tabella `texts` (schema Dexie v6, `upgradeV5toV6`), con fonte obbligatoria; divisione in parole con corrispondenza più lunga sull'archivio, senza dizionari esterni (CC-CEDICT è CC BY-SA, non ammessa); il lettore non modifica gli stati SRS; la pressione prolungata crea un lemma senza stati («non ancora studiato»), con il tag `da-completare` se mancano pinyin o significato; parola «nota» = stabilità media ≥ soglia (`reader.knownThresholdDays`, 7).
+
 ## Regole di lavoro
 
 1. Leggere `docs/specifica.md` prima di lavorare. Se una scelta la contraddice, fermarsi e chiedere conferma.

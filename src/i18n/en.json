@@ -779,5 +779,86 @@
       "text": "There are no studied, not-yet-due cards in the chosen modes.",
       "limit": "You have reached the daily limit of extra reviews. You can change it in Settings."
     }
+  },
+  "reader": {
+    "intro": "Read texts you wrote or imported. Tap a word for its card, press and hold to add it to the archive.",
+    "newText": "New text",
+    "editText": "Edit text",
+    "empty": "No texts. Write one or import a .txt or .md file.",
+    "listMeta": "{{count}} characters · {{date}} · source: {{source}}",
+    "legacyNote": "Long texts from the old app are not imported: to read them, paste them here by hand.",
+    "backToList": "Back to texts",
+    "notFound": "Text not found",
+    "sourceLabel": "Source: {{source}}",
+    "importFile": "Import from file (.txt or .md)",
+    "importHint": "The file stays on the device. Title from the file name.",
+    "fields": {
+      "title": "Title",
+      "body": "Chinese text",
+      "source": "Source",
+      "sourceHint": "For example “written by me”, or the work and its licence. No texts copied from protected sources."
+    },
+    "save": "Save text",
+    "archiveText": "Delete text",
+    "archiveConfirm": "Delete the text? It stays in the history.",
+    "errors": {
+      "title": "A title is needed.",
+      "noChinese": "The text contains no Chinese characters.",
+      "source": "Give the source of the text.",
+      "fileType": "Only .txt or .md files are allowed."
+    },
+    "meta": {
+      "title": "Text data",
+      "level": "Estimated level",
+      "noLevel": "no estimate",
+      "length": "Length",
+      "chars": "{{count}} characters",
+      "newLemmas": "New words",
+      "known": "Known words"
+    },
+    "mode": {
+      "label": "Reading mode",
+      "intensive": "Intensive",
+      "extensive": "Extensive",
+      "intensiveHint": "Vocabulary and syntax: full card, joining and splitting words.",
+      "extensiveHint": "General meaning: short card, fewer interruptions."
+    },
+    "threshold": "“Known” threshold: mean stability of at least {{count}} days",
+    "legend": "Colour legend",
+    "knowledge": {
+      "unknown": "not in archive",
+      "new": "not studied yet",
+      "learning": "learning",
+      "known": "known"
+    },
+    "sentencePinyin": "Pinyin of sentence {{n}}",
+    "alreadyInArchive": "“{{word}}” is already in the archive.",
+    "added": "“{{word}}” added to the archive, not studied yet.",
+    "panel": {
+      "title": "Word {{word}}",
+      "close": "Close",
+      "open": "Open the full card",
+      "notInArchive": "This word is not in the archive.",
+      "add": "Add to archive",
+      "longPressHint": "You can also press and hold the word in the text.",
+      "merge": "Join into “{{word}}”",
+      "split": "Split into characters"
+    },
+    "add": {
+      "title": "Add “{{word}}”",
+      "hint": "Pinyin and meaning are optional: if missing, the lemma gets the tag “da-completare”.",
+      "pinyin": "Pinyin",
+      "meaning": "Meaning in Italian",
+      "save": "Add to archive"
+    },
+    "examplesTitle": "Sentences of reviewed lemmas",
+    "examplesHint": "No suitable short text: here are the example sentences of the lemmas you just reviewed.",
+    "examplesEmpty": "No example sentences for these lemmas.",
+    "suggestion": {
+      "title": "Read now",
+      "text": "A short text reuses {{count}} lemmas you just reviewed.",
+      "examples": "Read the example sentences of the lemmas you just reviewed.",
+      "read": "Read"
+    }
   }
 }

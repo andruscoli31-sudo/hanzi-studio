@@ -2,6 +2,16 @@
 
 # Changelog
 
+## 0.7.1 — Fase 7a: lettore di testi
+
+- Area **Immersione** con i testi dell'utente: scritti nell'app o importati da `.txt` o `.md`, con fonte obbligatoria (`docs/fase-7a-lettore.md`).
+- Divisione in parole sull'archivio (corrispondenza più lunga), con unione e divisione a mano per testo.
+- Tocco su una parola: scheda laterale senza uscire dal testo. Pressione prolungata: aggiunta all'archivio come lemma non ancora studiato.
+- Parole colorate in 4 livelli di conoscenza, con soglia regolabile; modalità intensiva ed estensiva; pinyin attivabile per frase.
+- Metadati del testo: livello HSK stimato, lunghezza, parole nuove, percentuale di parole note.
+- Dopo il ripasso, proposta di un testo breve che riusa i lemmi appena ripassati (o delle loro frasi d'esempio).
+- Schema Dexie v6 con la tabella `texts` (migrazione testata); i testi entrano nel backup JSON.
+
 ## 0.7.0 — Fase 6: ripasso infinito e scrittura (produzione)
 
 - **Ripasso infinito** (`docs/ripasso-infinito-e-scrittura.md`, decisione A):

@@ -779,5 +779,86 @@
       "text": "Non ci sono carte già studiate e non scadute nelle modalità scelte.",
       "limit": "Hai raggiunto il limite giornaliero di revisioni extra. Puoi cambiarlo in Impostazioni."
     }
+  },
+  "reader": {
+    "intro": "Leggi testi scritti o importati da te. Tocca una parola per la scheda, tienila premuta per aggiungerla all'archivio.",
+    "newText": "Nuovo testo",
+    "editText": "Modifica il testo",
+    "empty": "Nessun testo. Scrivine uno o importa un file .txt o .md.",
+    "listMeta": "{{count}} caratteri · {{date}} · fonte: {{source}}",
+    "legacyNote": "I testi lunghi della vecchia app non sono importati: se vuoi leggerli, incollali qui a mano.",
+    "backToList": "Torna ai testi",
+    "notFound": "Testo non trovato",
+    "sourceLabel": "Fonte: {{source}}",
+    "importFile": "Importa da file (.txt o .md)",
+    "importHint": "Il file resta sul dispositivo. Titolo dal nome del file.",
+    "fields": {
+      "title": "Titolo",
+      "body": "Testo in cinese",
+      "source": "Fonte",
+      "sourceHint": "Per esempio «scritto da me», oppure l'opera e la sua licenza. Niente testi copiati da fonti protette."
+    },
+    "save": "Salva il testo",
+    "archiveText": "Elimina il testo",
+    "archiveConfirm": "Eliminare il testo? Resta nella cronologia.",
+    "errors": {
+      "title": "Serve un titolo.",
+      "noChinese": "Il testo non contiene caratteri cinesi.",
+      "source": "Indica la fonte del testo.",
+      "fileType": "Sono ammessi solo file .txt o .md."
+    },
+    "meta": {
+      "title": "Dati del testo",
+      "level": "Livello stimato",
+      "noLevel": "senza stima",
+      "length": "Lunghezza",
+      "chars": "{{count}} caratteri",
+      "newLemmas": "Parole nuove",
+      "known": "Parole note"
+    },
+    "mode": {
+      "label": "Modalità di lettura",
+      "intensive": "Intensiva",
+      "extensive": "Estensiva",
+      "intensiveHint": "Lessico e sintassi: scheda completa, unione e divisione delle parole.",
+      "extensiveHint": "Senso generale: scheda breve, meno interruzioni."
+    },
+    "threshold": "Soglia «nota»: stabilità media di almeno {{count}} giorni",
+    "legend": "Legenda dei colori",
+    "knowledge": {
+      "unknown": "non in archivio",
+      "new": "non ancora studiata",
+      "learning": "in apprendimento",
+      "known": "nota"
+    },
+    "sentencePinyin": "Pinyin della frase {{n}}",
+    "alreadyInArchive": "«{{word}}» è già in archivio.",
+    "added": "«{{word}}» aggiunta all'archivio, non ancora studiata.",
+    "panel": {
+      "title": "Parola {{word}}",
+      "close": "Chiudi",
+      "open": "Apri la scheda completa",
+      "notInArchive": "Questa parola non è in archivio.",
+      "add": "Aggiungi all'archivio",
+      "longPressHint": "Puoi anche tenere premuta la parola nel testo.",
+      "merge": "Unisci in «{{word}}»",
+      "split": "Dividi in caratteri"
+    },
+    "add": {
+      "title": "Aggiungi «{{word}}»",
+      "hint": "Pinyin e significato sono facoltativi: se mancano, il lemma riceve il tag «da-completare».",
+      "pinyin": "Pinyin",
+      "meaning": "Significato in italiano",
+      "save": "Aggiungi all'archivio"
+    },
+    "examplesTitle": "Frasi dei lemmi ripassati",
+    "examplesHint": "Non c'è un testo breve adatto: ecco le frasi d'esempio dei lemmi appena ripassati.",
+    "examplesEmpty": "Nessuna frase d'esempio per questi lemmi.",
+    "suggestion": {
+      "title": "Leggi ora",
+      "text": "Un testo breve riusa {{count}} lemmi appena ripassati.",
+      "examples": "Leggi le frasi d'esempio dei lemmi appena ripassati.",
+      "read": "Leggi"
+    }
   }
 }

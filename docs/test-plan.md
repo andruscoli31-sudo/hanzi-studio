@@ -172,3 +172,18 @@ Da fare sul telefono, con l'app installata (PWA) e l'archivio reale.
 6. **Scrittura, errore**: scrivi il pinyin invece dei caratteri, o un'altra parola dell'archivio. Compare «Sbagliato» con il tipo di errore (pinyin o significato) e «Avanti»; la risposta vale «Di nuovo».
 7. **Da verificare e contestazione**: in una traduzione scrivi una frase corretta ma diversa dall'esempio. Compare «Da verificare»; premi «Contesto: è giusta» e scegli il voto. Ripeti più avanti la stessa frase: ora è «Giusto!». In Statistiche «Contestazioni» vale 1.
 8. **Tastiera e swipe**: mentre scrivi nella casella, lo spazio e i numeri non attivano le scorciatoie e lo swipe non scatta. Con la modalità aereo tutto funziona uguale.
+
+## 16. Lettore di testi (fase 7a)
+
+Da fare sul telefono, con l'app installata (PWA) e l'archivio reale.
+
+1. **Nuovo testo**: in Immersione premi «Nuovo testo», incolla un breve testo cinese, scrivi titolo e fonte («scritto da me») e salva. Si apre il lettore; senza fonte compare un errore e non si salva.
+2. **Import da file**: scegli un file `.txt` dal telefono. Titolo e testo si riempiono; un file di altro tipo dà un messaggio chiaro.
+3. **Metadati**: in alto compaiono livello stimato (o «senza stima»), lunghezza, parole nuove e percentuale di parole note, coerenti con il testo.
+4. **Colori e soglia**: le parole fuori archivio hanno sfondo rosso e sottolineatura punteggiata; quelle note nessuno sfondo. Spostando la soglia verso 1 giorno, la percentuale di parole note sale.
+5. **Tocco**: tocca una parola nota. Compare la scheda laterale con pinyin e significato, e il testo resta visibile e nella stessa posizione.
+6. **Pressione prolungata**: tieni premuta una parola rossa per circa mezzo secondo. Si apre «Aggiungi»; inserisci il significato e conferma. La parola diventa «non ancora studiata» e in Archivio compare il lemma, con il tag `da-completare` se manca il pinyin. Il menu del browser non si apre e il testo non viene selezionato.
+7. **Pinyin per frase**: il pulsante 拼 accanto a una frase mostra o nasconde il pinyin solo di quella frase.
+8. **Estensiva**: in modalità estensiva restano evidenziate solo le parole fuori archivio, e la scheda è breve.
+9. **Dopo il ripasso**: finisci una sessione in Oggi. Nel riepilogo compare «Leggi ora» con un testo breve che contiene i lemmi ripassati (oppure le loro frasi d'esempio).
+10. **Offline**: con la modalità aereo il lettore e l'aggiunta di parole funzionano uguale.

@@ -59,6 +59,7 @@ export function StudyRunner({
   const { t } = useTranslation();
   const [queue, setQueue] = useState<QueueItem[]>(initialQueue);
   const [done, setDone] = useState(false);
+  const [reviewed, setReviewed] = useState<string[]>([]);
   const [stats, setStats] = useState({ seen: 0, correct: 0, ms: 0, extra: 0 });
   const [historyCount, setHistoryCount] = useState(0);
   /** Cambia a ogni modifica della coda, così la scheda e la fase si azzerano da sole. */
@@ -190,6 +191,7 @@ export function StudyRunner({
           history.current.push({ ...base, review, extraEventId: null });
         }
         setHistoryCount(history.current.length);
+        setReviewed(history.current.map((h) => h.item.lemmaId));
         setStats((s) => ({
           seen: s.seen + 1,
           correct: s.correct + (rating >= 2 ? 1 : 0),
@@ -363,6 +365,7 @@ export function StudyRunner({
       else if (last.review) await repo.undoReview(last.review.id);
       history.current.pop();
       setHistoryCount(history.current.length);
+      setReviewed(history.current.map((h) => h.item.lemmaId));
       setStats((s) => ({
         seen: Math.max(0, s.seen - 1),
         correct: Math.max(0, s.correct - (last.rating >= 2 ? 1 : 0)),
@@ -459,6 +462,7 @@ export function StudyRunner({
         onUndo={() => void undo()}
         onAgain={onRestart}
         message={message}
+        reviewedLemmaIds={reviewed}
       />
     );
   }

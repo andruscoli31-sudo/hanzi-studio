@@ -1,6 +1,7 @@
 // Fine sessione: solo conteggi (carte viste, risposte corrette, tempo), senza punteggi né giudizi.
 import { Link } from 'react-router-dom';
-import { Undo2 } from 'lucide-react';
+import { BookOpen, Undo2 } from 'lucide-react';
+import { useRepoQuery } from '../../app/DataContext';
 import { useTranslation } from 'react-i18next';
 
 export interface SummaryStats {
@@ -17,10 +18,24 @@ interface Props {
   onUndo: () => void;
   onAgain: () => void;
   message: string;
+  /** Lemmi ripassati nella sessione: servono a proporre un testo breve (fase 7a). */
+  reviewedLemmaIds?: string[];
 }
 
-export function SessionSummary({ stats, canUndo, onUndo, onAgain, message }: Props) {
+export function SessionSummary({
+  stats,
+  canUndo,
+  onUndo,
+  onAgain,
+  message,
+  reviewedLemmaIds = [],
+}: Props) {
   const { t } = useTranslation();
+  const ids = reviewedLemmaIds.join(',');
+  const { data: suggestion } = useRepoQuery(
+    (r) => r.readingSuggestion(ids ? ids.split(',') : []),
+    [ids],
+  );
   const totalSeconds = Math.round(stats.elapsedMs / 1000);
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
@@ -42,6 +57,26 @@ export function SessionSummary({ stats, canUndo, onUndo, onAgain, message }: Pro
         </dl>
         <p className="muted small">{t('study.summary.correctHelp')}</p>
       </div>
+      {suggestion && (
+        <div className="card" data-testid="reading-suggestion">
+          <h2>{t('reader.suggestion.title')}</h2>
+          <p>
+            {suggestion.kind === 'text'
+              ? t('reader.suggestion.text', { count: suggestion.reused })
+              : t('reader.suggestion.examples')}
+          </p>
+          <Link
+            className="button button--secondary"
+            to={
+              suggestion.kind === 'text'
+                ? `/immersione/testo/${suggestion.textId}`
+                : `/immersione/frasi?l=${suggestion.lemmaIds.join(',')}`
+            }
+          >
+            <BookOpen aria-hidden="true" size={18} /> {t('reader.suggestion.read')}
+          </Link>
+        </div>
+      )}
       <p role="status" aria-live="polite">
         {message}
       </p>

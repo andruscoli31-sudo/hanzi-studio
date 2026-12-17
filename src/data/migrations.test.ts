@@ -2,7 +2,15 @@
 // @vitest-environment node
 import Dexie from 'dexie';
 import { describe, expect, it } from 'vitest';
-import { HanziDb, SCHEMA_V1, SCHEMA_V3, SCHEMA_V4, SCHEMA_VERSION } from './db';
+import {
+  HanziDb,
+  SCHEMA_V1,
+  SCHEMA_V3,
+  SCHEMA_V4,
+  SCHEMA_V5,
+  SCHEMA_V6,
+  SCHEMA_VERSION,
+} from './db';
 import { DexieArchiveRepository } from './dexieRepository';
 
 const lemma = (id: string, simplified: string, hskLevel: number | null = null) => ({
@@ -55,12 +63,12 @@ async function populate(name: string, version: 1 | 2) {
 }
 
 describe('migrazioni dello schema', () => {
-  it('lo schema attuale è la versione 5, con le tabelle del ripasso e l’indice legacyId', async () => {
+  it('lo schema attuale ha le tabelle del ripasso, l’indice legacyId e i testi (v6)', async () => {
     const db = new HanziDb('test-migr-v4-now');
     await db.open();
-    expect(SCHEMA_VERSION).toBe(5);
-    expect(db.verno).toBe(5);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V4).sort());
+    expect(SCHEMA_VERSION).toBe(6);
+    expect(db.verno).toBe(SCHEMA_VERSION);
+    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V6).sort());
     for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
       expect(db.table(table).schema.idxByName.legacyId).toBeDefined();
     }
@@ -126,7 +134,8 @@ describe('migrazioni dello schema', () => {
     const repo = new DexieArchiveRepository(new HanziDb(name), '0.5.0');
     await repo.init();
     const snap = await repo.snapshot({ includeMedia: false });
-    expect(snap.schemaVersion).toBe(5);
+    expect(snap.schemaVersion).toBe(SCHEMA_VERSION);
+    expect(snap.data.texts).toEqual([]);
     expect(snap.data.lemmas).toHaveLength(2);
     expect(snap.data.srsStates).toEqual([]);
     expect(snap.data.reviews).toEqual([]);
@@ -247,7 +256,7 @@ describe('migrazioni dello schema', () => {
 
     const db = new HanziDb(name);
     await db.open();
-    expect(db.verno).toBe(5);
+    expect(db.verno).toBe(SCHEMA_VERSION);
     expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书', null));
     expect(await db.lemmas.get('l2')).toEqual(lemma('l2', '水', null));
     expect((await db.lemmas.get('l3'))?.hskLevel).toBeNull();
@@ -310,5 +319,43 @@ describe('migrazioni dello schema', () => {
       'file',
     );
     expect((await repo.db.lemmas.get('l1'))?.hskLevel).toBe(2);
+  });
+
+  it('v5 → v6: dati intatti e tabella dei testi nuova, vuota e utilizzabile', async () => {
+    const name = 'test-migr-v5-v6';
+    const v5 = new Dexie(name);
+    v5.version(1).stores(SCHEMA_V1);
+    v5.version(2).stores(SCHEMA_V1);
+    v5.version(3).stores(SCHEMA_V3);
+    v5.version(4).stores(SCHEMA_V4);
+    v5.version(5).stores(SCHEMA_V5);
+    await v5.table('lemmas').add(lemma('l1', '书', 2));
+    await v5.table('settings').put({ key: 'deviceId', value: 'dev' });
+    v5.close();
+
+    const db = new HanziDb(name);
+    await db.open();
+    expect(db.verno).toBe(6);
+    expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书', 2));
+    expect(await db.texts.count()).toBe(0);
+    db.close();
+
+    const repo = new DexieArchiveRepository(new HanziDb(name), '0.7.1');
+    await repo.init();
+    const text = await repo.createText({ title: 'T', body: '我有书。', source: 'mio' });
+    expect((await repo.listTexts()).map((t) => t.id)).toEqual([text.id]);
+    const snap = await repo.snapshot({ includeMedia: false });
+    expect(snap.data.texts).toHaveLength(1);
+  });
+
+  it('un backup senza testi (versioni precedenti) lascia i testi locali', async () => {
+    const repo = new DexieArchiveRepository(new HanziDb('test-restore-texts'), '0.7.1');
+    await repo.init();
+    await repo.createText({ title: 'T', body: '我有书。', source: 'mio' });
+    const snap = await repo.snapshot({ includeMedia: false });
+    const { texts: _texts, ...oldData } = snap.data;
+    void _texts;
+    await repo.restoreSnapshot({ ...snap, schemaVersion: 5, data: oldData }, 'file');
+    expect(await repo.listTexts()).toHaveLength(1);
   });
 });

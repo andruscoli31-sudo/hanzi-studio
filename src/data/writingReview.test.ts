@@ -2,7 +2,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { WritingOutcome } from '../core/handwriting';
-import { HanziDb, SCHEMA_VERSION } from './db';
+import { HanziDb, SCHEMA_V4, SCHEMA_V5 } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
 
 let repo: DexieArchiveRepository;
@@ -51,8 +51,8 @@ const lemma = () =>
   });
 
 describe('competenza scrittura', () => {
-  it('nessuna nuova versione dello schema: resta la 5', () => {
-    expect(SCHEMA_VERSION).toBe(5);
+  it('la scrittura non ha aggiunto indici: la v5 ha gli stessi della v4', () => {
+    expect(SCHEMA_V5).toEqual(SCHEMA_V4);
   });
 
   it('salva l’esito (errore di ordine) nella risposta, con uno stato separato per la scrittura', async () => {
