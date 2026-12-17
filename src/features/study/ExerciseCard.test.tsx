@@ -137,8 +137,8 @@ describe('fronte e retro (PR M)', () => {
     expect(pinyinOnScreen()).toContain('xǐhuan');
   });
 
-  it('senza audio il fronte lo dice; con la voce del dispositivo il pulsante è dichiarato come tale', () => {
+  it('senza audio il fronte non mostra testo: solo l’emoji della voce del dispositivo, se disponibile', () => {
     show(make('recognition'), { kind: 'question' });
-    expect(screen.getByText('Questo lemma non ha audio.')).toBeTruthy();
+    expect(screen.queryByText('Questo lemma non ha audio.')).toBeNull();
   });
 });

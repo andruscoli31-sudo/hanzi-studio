@@ -91,6 +91,19 @@ const inArea = (el: EventTarget | null, selector: string) =>
 
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
+/**
+ * Lo swipe sulla carta di solo riconoscimento (fronte, senza girarla) dà il voto direttamente:
+ * la competenza è il riconoscimento e non ha una risposta da scegliere prima.
+ */
+function canSwipeFromFront(phase: Phase, exercise: Exercise | null): boolean {
+  return (
+    phase.kind === 'question' &&
+    exercise !== null &&
+    exercise.competency === 'recognition' &&
+    !exercise.listening
+  );
+}
+
 /** Si può dare il voto: risposta rivelata, scelta giusta, scrittura/dettato/produzione corretti o contestati. */
 function canRatePhase(phase: Phase): boolean {
   return (
@@ -450,9 +463,11 @@ export function StudyRunner({
 
   /** Voto: registrato in memoria e la carta successiva compare subito; la scrittura segue in sottofondo. */
   const rate = useCallback(
-    (rating: Rating) => {
+    (rating: Rating, fromFront = false) => {
       // Il doppio voto sulla stessa scheda lo evita `commit`; il blocco di 80 ms vale solo per i tasti.
-      if (!head || busy || !canRatePhase(phase)) return;
+      if (!head || busy) return;
+      if (!canRatePhase(phase) && !(fromFront && canSwipeFromFront(phase, exercise)))
+        return;
       lockUntil.current = Date.now() + DOUBLE_TAP_LOCK_MS;
       commit(
         head,
@@ -468,7 +483,7 @@ export function StudyRunner({
       );
       advance();
     },
-    [head, busy, phase, commit, advance, chosenOutcome],
+    [head, busy, phase, exercise, commit, advance, chosenOutcome],
   );
 
   const choose = useCallback(
@@ -689,14 +704,14 @@ export function StudyRunner({
       if (!isTapMove(dx, dy)) suppressClick.current = true;
       const rating = swipeRating(dx, dy, settings.swipeThreshold, settings.swipeMap);
       if (rating) {
-        // Esce nella direzione del gesto, poi il voto.
+        // Esce nella direzione del gesto, poi il voto (dal fronte se è solo riconoscimento).
         el.style.transition = 'transform 180ms ease-out';
         el.style.transform = `translate(${dx * 4}px, ${dy * 4}px) rotate(${dx / 10}deg)`;
         window.setTimeout(() => {
           el.style.transition = '';
           el.style.transform = '';
         }, 200);
-        rate(rating);
+        rate(rating, true);
       } else {
         // Torna al centro.
         el.style.transition = 'transform 180ms ease-out';
@@ -730,7 +745,14 @@ export function StudyRunner({
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onCancel);
     };
-  }, [settings.enableSwipe, settings.swipeThreshold, settings.swipeMap, rate, exercise]);
+  }, [
+    settings.enableSwipe,
+    settings.swipeThreshold,
+    settings.swipeMap,
+    rate,
+    exercise,
+    phase.kind,
+  ]);
 
   /** Un tocco sulla carta la gira (non sui pulsanti, sul lettore audio e sulle aree di scrittura). */
   const onCardClick = (e: ReactMouseEvent) => {
@@ -836,7 +858,11 @@ export function StudyRunner({
         ref={cardRef}
         className="card session__card"
         tabIndex={-1}
-        data-swipe={settings.enableSwipe && canRate ? 'on' : 'off'}
+        data-swipe={
+          settings.enableSwipe && (canRate || canSwipeFromFront(phase, exercise))
+            ? 'on'
+            : 'off'
+        }
         onClick={onCardClick}
       >
         {exercise ? (
@@ -914,7 +940,7 @@ export function StudyRunner({
           }}
         />
       )}
-      {canRate && <RatingBar onRate={rate} disabled={busy} />}
+      {canRate && <RatingBar onRate={(r) => rate(r)} disabled={busy} />}
       {exercise && (
         <div className="session__actions" data-testid="session-actions">
           <div className="session__row">
