@@ -145,7 +145,7 @@ test('tastiera: Spazio rivela, 1-4 valutano', async ({ page }) => {
 test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
   await seed(page, { lemmas: 12 });
   await page.goto('/impostazioni');
-  const input = page.getByLabel('Nuovi lemmi al giorno');
+  const input = page.getByLabel('Nuove carte al giorno');
   await input.fill('3');
   await input.blur();
   await page.goto('/');
@@ -175,8 +175,9 @@ test('impostazioni del ripasso: swipe acceso di default e modificabile; il reset
   });
   await page.goto('/impostazioni');
   await expect(page.getByLabel('Attiva lo swipe sul telefono')).toBeChecked();
-  await expect(page.getByLabel('Destra-alto')).toHaveValue('4');
-  await page.getByLabel('Destra-alto').selectOption('2');
+  await page.locator('details[data-sec="ges"] > summary').click();
+  await expect(page.getByLabel('Gesto: trascina verso destra in alto')).toHaveValue('4');
+  await page.getByLabel('Gesto: trascina verso destra in alto').selectOption('2');
   await page.getByLabel('Attiva lo swipe sul telefono').uncheck();
   // Il cambio è mostrato subito e salvato in sottofondo: si aspetta che sia scritto prima di ricaricare.
   await page.waitForFunction(
@@ -200,7 +201,7 @@ test('impostazioni del ripasso: swipe acceso di default e modificabile; il reset
   await page.reload();
   await expect(page.getByLabel('Attiva lo swipe sul telefono')).not.toBeChecked();
   await page.getByLabel('Attiva lo swipe sul telefono').check();
-  await expect(page.getByLabel('Destra-alto')).toHaveValue('2');
+  await expect(page.getByLabel('Gesto: trascina verso destra in alto')).toHaveValue('2');
 
   await page.getByRole('button', { name: 'Reimposta il ripasso…' }).click();
   await page.getByRole('button', { name: 'Continua' }).click();

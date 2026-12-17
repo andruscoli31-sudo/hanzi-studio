@@ -119,8 +119,9 @@ describe('abbinamento dal nome del file', () => {
 });
 
 describe('esercizio e velocità', () => {
-  it('velocità limitata tra 0,7 e 1,2', () => {
-    expect(clampRate(0.5)).toBe(0.7);
+  it('velocità limitata tra 0,5 e 1,2, come nella vecchia app', () => {
+    expect(clampRate(0.3)).toBe(0.5);
+    expect(clampRate(0.5)).toBe(0.5);
     expect(clampRate(1.5)).toBe(1.2);
     expect(clampRate(0.94)).toBe(0.9);
   });

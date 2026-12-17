@@ -7,13 +7,13 @@ test('applicare un profilo lo rende attivo; cambiare un valore lo rende personal
 }) => {
   await seed(page, { lemmas: 1 });
   await page.goto('/impostazioni');
-  await page.getByTestId('profile-relaxed').click();
-  await expect(page.getByTestId('profile-current')).toHaveText('Rilassato');
-  await expect(page.getByTestId('profile-relaxed')).toHaveAttribute(
+  await page.getByTestId('profile-rilassato').click();
+  await expect(page.getByTestId('profile-current')).toContainText('Rilassato');
+  await expect(page.getByTestId('profile-rilassato')).toHaveAttribute(
     'aria-pressed',
     'true',
   );
 
-  await page.getByLabel('Nuovi lemmi al giorno').fill('7');
-  await expect(page.getByTestId('profile-current')).toHaveText('Personalizzato');
+  await page.getByLabel('Nuove carte al giorno').fill('7');
+  await expect(page.getByTestId('profile-current')).toContainText('Personalizzato');
 });

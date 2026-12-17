@@ -120,6 +120,402 @@
       "break": "break every {{minutes}} min",
       "retention": "Target retention {{percent}}%",
       "notApplied": "The target retention is not applied yet: review uses the default value. Extra reviews do not change SRS state."
+    },
+    "reg": {
+      "newPerDay": {
+        "l": "New cards per day",
+        "h": "How many new cards (new words or new versions) at most each day."
+      },
+      "revPerDay": {
+        "l": "Reviews per day",
+        "h": "Daily review cap. If you reach it often, overdue reviews pile up."
+      },
+      "ret": {
+        "l": "Desired retention",
+        "h": "Chance of remembering a card when it comes back. Higher means more frequent reviews."
+      },
+      "wrMax": {
+        "l": "Words to practise",
+        "h": "How many weak words at most go into the Writing section message."
+      },
+      "wrLen": {
+        "l": "Text length",
+        "h": "How many sentences to ask the AI for."
+      },
+      "wrMix": {
+        "l": "Weight of words to practise",
+        "h": "Share of the text words that must be among the words to practise; the rest are glue words."
+      },
+      "wrGram": {
+        "l": "Vocabulary ↔ grammar",
+        "h": "0 = the text is only for vocabulary, 100 = only for grammar. It changes the message instructions, not the chosen words."
+      },
+      "wrPanel": {
+        "l": "Turn on the writing panel",
+        "h": "Panel to draw pinyin tones, under the card on phones and beside it on tablets or in landscape. Off, the section works as before."
+      },
+      "tnMode": {
+        "l": "Panel mode",
+        "h": "Tone only: you draw the tone of the syllables shown. Letters + tone: type the letters, then draw the tone. You can also switch with a swipe on the panel bar."
+      },
+      "rvDraw": {
+        "l": "Draw tones",
+        "h": "Panel inside the card, in review and infinite review (the switch on the card turns it on too): draw the tones or write the pinyin, and on Production and Listening cards the character first. «Check» suggests a rating."
+      },
+      "rvWrite": {
+        "l": "Mandatory writing",
+        "h": "In review the «Draw tones» panel is open on every card (the switch on the card closes it for that card only). See the translation (or hear the audio): write the character, then the tones."
+      },
+      "pyReq": {
+        "l": "Require pinyin in production exercises",
+        "h": "On: where you choose below, you must also write the pinyin with tones, with letters in the tone panel. In review (Listening cards) the panel opens by itself."
+      },
+      "pyReqT": {
+        "l": "Pinyin required in",
+        "h": "Exercises where «Require pinyin» applies. Usually all together."
+      },
+      "infMode": {
+        "l": "Infinite review: card selection",
+        "h": "Personalised: first the difficult words, then the oldest and recent errors, according to the statistics. Random: cards at random among those in the filters. It never changes classic review."
+      },
+      "flt": {
+        "l": "Filter bar",
+        "h": "Common filter for Statistics, review, infinite review and Writing: change it from the bar, not from here."
+      },
+      "hskAuto": {
+        "l": "Automatic new words from the HSK list",
+        "h": "When new words run out, the app adds the next ones from the HSK 3.0 list (all of HSK 1 first, then HSK 2…), within the daily new-card limit. Words you already have are not added again."
+      },
+      "mixEvery": {
+        "l": "One new card every how many reviews",
+        "h": "In a session new cards alternate with reviews."
+      },
+      "spacing": {
+        "l": "Distance between versions of the same word",
+        "h": "How many cards at least between two versions of the same word in the same session. 0 = no limit."
+      },
+      "skillOrder": {
+        "l": "Unlock order of versions",
+        "h": "A version unlocks after the previous one, in this order."
+      },
+      "skillGap": {
+        "l": "Minimum days between one version and the next",
+        "h": "A new version never arrives on the same day as the previous one."
+      },
+      "dayStart": {
+        "l": "The study day starts at",
+        "h": "When the day counts restart: those who study after midnight stay in the previous day."
+      },
+      "sessionMax": {
+        "l": "Maximum session length (minutes)",
+        "h": "After this continuous study time the app suggests a break. 0 = no limit."
+      },
+      "excl": {
+        "l": "Categories excluded from sessions",
+        "h": "Words of these categories do not enter review or exercises."
+      },
+      "skills": {
+        "l": "Active versions",
+        "h": "Each word is studied in several versions, each with its own review. Daily limits count card-versions: the same word in Recognition and Production counts as two cards."
+      },
+      "faces_recognition": {
+        "l": "Card «Recognition»: front and back",
+        "h": "What to show besides character on the front and the character on the back."
+      },
+      "faces_production": {
+        "l": "Card «Production»: front and back",
+        "h": "What to show besides translation on the front and the character on the back."
+      },
+      "faces_pinyin": {
+        "l": "Card «Pinyin»: front and back",
+        "h": "What to show besides character on the front and the character on the back."
+      },
+      "faces_listening": {
+        "l": "Card «Listening»: front and back",
+        "h": "What to show besides audio only on the front and the character on the back."
+      },
+      "imgAuto": {
+        "l": "Automatic images",
+        "h": "On the back, in the deepening view and in the sheet a photo from Wikimedia Commons appears. Images stay only on this device and do not go to the cloud."
+      },
+      "imgOffline": {
+        "l": "Images to prepare offline",
+        "h": "More images stay ready offline, but use more space and more data on the first sync."
+      },
+      "types": {
+        "l": "Active exercise types",
+        "h": "Choice exercises use only the ticked types."
+      },
+      "hskZoom": {
+        "l": "HSK grid: tile size",
+        "h": "In Statistics, HSK words. Large tiles also show the pinyin."
+      },
+      "sounds": {
+        "l": "Sounds",
+        "h": "A short sound for the right answer and one for the wrong one, in Speedy match and in the Quiz."
+      },
+      "choices": {
+        "l": "Wrong answers in choice questions",
+        "h": "How many wrong alternatives (decoys) next to the right one."
+      },
+      "exTime": {
+        "l": "Time to answer (seconds)",
+        "h": "In choice questions, when time runs out the answer counts as wrong. 0 = no time limit."
+      },
+      "flashMs": {
+        "l": "Duration of feedback in Match (milliseconds)",
+        "h": "How long the two tiles stay coloured after an attempt."
+      },
+      "ro_max": {
+        "l": "Reorder: words at most",
+        "h": "Longer sentences are harder."
+      },
+      "ro_decoys": {
+        "l": "Reorder: decoy tiles",
+        "h": "Extra words that are not part of the sentence."
+      },
+      "ro_py": {
+        "l": "Reorder: pinyin on the tiles",
+        "h": "Helps read the words you do not know yet."
+      },
+      "ro_it": {
+        "l": "Reorder: Italian translation as a hint",
+        "h": "Shows the meaning of the sentence to rebuild."
+      },
+      "theme": {
+        "l": "Theme",
+        "h": "Light, dark, or follow the system."
+      },
+      "accent": {
+        "l": "Accent colour",
+        "h": "Colour of active buttons and highlights."
+      },
+      "zhSize": {
+        "l": "Chinese character size on the card",
+        "h": "Enlarge if the strokes are hard to tell apart."
+      },
+      "density": {
+        "l": "Density",
+        "h": "Compact shows more elements on screen."
+      },
+      "motion": {
+        "l": "Animations",
+        "h": "Reduced removes transitions (useful if they bother you). Automatic follows the system setting."
+      },
+      "tones": {
+        "l": "Tone colours in pinyin",
+        "h": "Each tone has its own colour: it helps remember it."
+      },
+      "voice": {
+        "l": "Chinese voice",
+        "h": "The available voices depend on the device."
+      },
+      "rate": {
+        "l": "Voice speed",
+        "h": "Slower helps tell the tones apart."
+      },
+      "autoplay": {
+        "l": "Automatic playback",
+        "h": "Says the word by itself when the chosen face appears. The Listening version always speaks on the front."
+      },
+      "gest_lb": {
+        "l": "Gesture: drag towards bottom left",
+        "h": "Rating given by this gesture."
+      },
+      "gest_lt": {
+        "l": "Gesture: drag towards top left",
+        "h": "Rating given by this gesture."
+      },
+      "gest_rb": {
+        "l": "Gesture: drag towards bottom right",
+        "h": "Rating given by this gesture."
+      },
+      "gest_rt": {
+        "l": "Gesture: drag towards top right",
+        "h": "Rating given by this gesture."
+      },
+      "swipe": {
+        "l": "Gesture sensitivity",
+        "h": "How far to drag the card to count as a rating: fewer pixels = more sensitive."
+      },
+      "keys_1": {
+        "l": "Key: Rating 1 (did not know)",
+        "h": "Tap the box and press the key to use."
+      },
+      "keys_2": {
+        "l": "Key: Rating 2 (knew little)",
+        "h": "Tap the box and press the key to use."
+      },
+      "keys_3": {
+        "l": "Key: Rating 3 (fairly well)",
+        "h": "Tap the box and press the key to use."
+      },
+      "keys_4": {
+        "l": "Key: Rating 4 (easy)",
+        "h": "Tap the box and press the key to use."
+      },
+      "keys_flip": {
+        "l": "Key: Flip the card",
+        "h": "Tap the box and press the key to use."
+      },
+      "keys_undo": {
+        "l": "Key: Undo the last answer",
+        "h": "Tap the box and press the key to use."
+      },
+      "vibrate": {
+        "l": "Vibration",
+        "h": "A short vibration at each rating, on phones that support it."
+      },
+      "prompt": {
+        "l": "Prompt text for the AI",
+        "h": "The text before the list of drafts when you press «Copy everything for the AI». The recommended one produces the format the app can read."
+      },
+      "aiFmt": {
+        "l": "Format of the copied list",
+        "h": "What to copy for each draft."
+      }
+    },
+    "opt": {
+      "tnMode": {
+        "solo": "Tone only",
+        "lettere": "Letters + tone"
+      },
+      "pyReqT": {
+        "listening": "Review: Listening cards",
+        "pinyin": "Writing: pinyin text"
+      },
+      "infMode": {
+        "cal": "Personalised (follows the statistics)",
+        "rnd": "Random"
+      },
+      "dayStart": {
+        "0": "0:00",
+        "1": "1:00",
+        "2": "2:00",
+        "3": "3:00",
+        "4": "4:00",
+        "5": "5:00",
+        "6": "6:00"
+      },
+      "types": {
+        "match": "Match the words",
+        "py": "Pinyin",
+        "tone": "Tones",
+        "tr": "Characters → translation",
+        "sent": "Translation → Chinese sentence"
+      },
+      "hskZoom": {
+        "s": "Small",
+        "m": "Medium",
+        "l": "Large"
+      },
+      "theme": {
+        "auto": "Automatic",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "accent": {
+        "rosso": "Red",
+        "blu": "Blue",
+        "verde": "Green",
+        "viola": "Purple",
+        "arancio": "Orange",
+        "ardesia": "Slate"
+      },
+      "density": {
+        "comoda": "Comfortable",
+        "compatta": "Compact"
+      },
+      "motion": {
+        "auto": "Automatic",
+        "ridotte": "Reduced"
+      },
+      "tones": {
+        "std": "Standard",
+        "alto": "High contrast",
+        "off": "Off"
+      },
+      "autoplay": {
+        "off": "No",
+        "front": "On the front",
+        "back": "On the back"
+      },
+      "gest_lb": {
+        "1": "1 · Did not know",
+        "2": "2 · Knew little",
+        "3": "3 · Fairly well",
+        "4": "4 · Easy"
+      },
+      "gest_lt": {
+        "1": "1 · Did not know",
+        "2": "2 · Knew little",
+        "3": "3 · Fairly well",
+        "4": "4 · Easy"
+      },
+      "gest_rb": {
+        "1": "1 · Did not know",
+        "2": "2 · Knew little",
+        "3": "3 · Fairly well",
+        "4": "4 · Easy"
+      },
+      "gest_rt": {
+        "1": "1 · Did not know",
+        "2": "2 · Knew little",
+        "3": "3 · Fairly well",
+        "4": "4 · Easy"
+      },
+      "aiFmt": {
+        "full": "Character ; pinyin ; translation (what there is)",
+        "zh": "Characters only"
+      }
+    },
+    "sec": {
+      "cat": "Category management",
+      "rip": "Review",
+      "ver": "Card versions",
+      "es": "Exercises",
+      "scr": "Writing",
+      "asp": "Appearance",
+      "aud": "Audio",
+      "ges": "Gestures and keyboard",
+      "dati": "Data and sync",
+      "ai": "Drafts and AI",
+      "adv": "Advanced"
+    },
+    "v": {
+      "active": "active",
+      "automatic": "automatic",
+      "backOf": "Back",
+      "frontOf": "Front: {{main}}",
+      "cancel": "Cancel",
+      "changed": "changed",
+      "filterBarNote": "The session filter bar is on the Study page.",
+      "loading": "Loading settings…",
+      "moveUp": "Move up: {{name}}",
+      "no": "no",
+      "yes": "yes",
+      "noCategories": "No categories.",
+      "noResults": "No setting matches the search.",
+      "noVoice": "No Chinese voice installed on this device.",
+      "nothingMore": "Nothing more to show.",
+      "pressKey": "Press a key…",
+      "profile": "Profile",
+      "recommended": "recommended: {{value}}",
+      "resetSection": "Restore recommended",
+      "search": "Search settings…",
+      "tryVoice": "Try the voice",
+      "voiceLabel": "Device voice",
+      "profiles": {
+        "custom": "custom",
+        "hint": {
+          "consigliato": "Values recommended for most students.",
+          "intensivo": "More new items and more review each day.",
+          "rilassato": "Lighter load, shorter sessions.",
+          "ripasso": "Review only, no new items.",
+          "custom": "Custom values: they differ from a profile."
+        }
+      },
+      "continue": "Continue"
     }
   },
   "update": {
