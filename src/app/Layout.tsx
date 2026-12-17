@@ -53,7 +53,11 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
           <ul className="nav__list">
             {AREAS.map(({ path, key, icon: Icon }) => (
               <li key={path}>
-                <NavLink to={path} end={path === '/'} className="nav__link">
+                <NavLink
+                  to={path}
+                  end={path === '/'}
+                  className={`nav__link nav__link--${key}`}
+                >
                   <Icon aria-hidden="true" />
                   <span>{t(`nav.${key}`)}</span>
                 </NavLink>

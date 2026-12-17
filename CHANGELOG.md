@@ -7,6 +7,11 @@
 - Barra: Allenamento, Home, Bozze, Archivio, Statistiche (in quest'ordine). «Oggi» diventa «Home».
 - L'immersione si apre da Allenamento; i percorsi vecchi restano attivi.
 - Test E2E della navigazione tra le cinque sezioni.
+## Non rilasciato — PR A: colori per sezione e competenza
+
+- Colori per le cinque sezioni (rosso Allenamento, blu Immersione e Archivio, verde Statistiche, verde-acqua Oggi) e per le otto competenze, presi dalla palette della vecchia app, con varianti scure per il testo dove serve.
+- Barra in basso: la voce attiva prende il colore della sua sezione.
+- Test di contrasto WCAG AA per i nuovi colori in tema chiaro e scuro.
 
 ## Non rilasciato — R2: livello HSK su ogni parola e Bozze
 

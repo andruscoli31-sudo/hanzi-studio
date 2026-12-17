@@ -38,11 +38,36 @@ const coppie: [string, string][] = [
   ['color-error', 'color-surface'],
 ];
 
+// Colori di sezione e di competenza: testo su superficie e sfondo, e testo dell'accento sul colore pieno.
+const colori = [
+  'sec-train',
+  'sec-dict',
+  'sec-drafts',
+  'sec-stats',
+  'sec-settings',
+  'comp-recognition',
+  'comp-recall',
+  'comp-listening',
+  'comp-pinyin',
+  'comp-cloze',
+  'comp-writing',
+  'comp-production',
+  'comp-grammar',
+];
+const coppieColori: [string, string][] = colori.flatMap((c): [string, string][] => [
+  [c, 'color-surface'],
+  [c, 'color-bg'],
+]);
+
 describe.each([
   ['chiaro', chiaro],
   ['scuro', scuro],
 ])('contrasto tema %s', (_nome, v) => {
-  it.each(coppie)('%s su %s ≥ 4,5:1', (fg, bg) => {
+  it.each([...coppie, ...coppieColori])('%s su %s ≥ 4,5:1', (fg, bg) => {
     expect(contrasto(v[fg], v[bg])).toBeGreaterThanOrEqual(4.5);
+  });
+  // Testo sul colore pieno (pulsanti, segnalini): il colore di testo dell'accento di quel tema.
+  it.each(colori)("testo dell'accento su %s ≥ 4,5:1", (c) => {
+    expect(contrasto(v['color-accent-contrast'], v[c])).toBeGreaterThanOrEqual(4.5);
   });
 });

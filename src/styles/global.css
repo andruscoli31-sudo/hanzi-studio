@@ -152,8 +152,22 @@ p {
   text-decoration: none;
 }
 .nav__link[aria-current='page'] {
-  color: var(--color-accent);
+  color: var(--nav-color, var(--color-accent));
   font-weight: 600;
+}
+/* Colore della sezione nella barra: ogni voce porta il colore fissato per la sua area. */
+.nav__link--train {
+  --nav-color: var(--sec-train);
+}
+.nav__link--immersion,
+.nav__link--archive {
+  --nav-color: var(--sec-dict);
+}
+.nav__link--today {
+  --nav-color: var(--color-accent);
+}
+.nav__link--stats {
+  --nav-color: var(--sec-stats);
 }
 .nav__link[aria-current='page'] svg {
   stroke-width: 2.4;
@@ -195,7 +209,7 @@ p {
   }
   .nav__link[aria-current='page'] {
     background: var(--color-accent-soft);
-    color: var(--color-accent-soft-text);
+    color: var(--nav-color, var(--color-accent-soft-text));
   }
   .shell__main {
     padding-bottom: var(--space-7);
