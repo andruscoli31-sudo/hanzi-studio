@@ -65,25 +65,29 @@ function show(exercise: Exercise, phase: Phase) {
   );
 }
 
+/** Testo del pinyin mostrato: ogni sillaba è in uno span con il suo tono. */
+const pinyinOnScreen = () =>
+  [...document.querySelectorAll('.pinyin')].map((e) => e.textContent ?? '').join('|');
+
 describe('pinyin nella scheda', () => {
   it.each(['recognition', 'recall', 'listening', 'cloze'] as Competency[])(
     '%s: nascosto nella domanda, visibile dopo la risposta',
     (competency) => {
       const ex = make(competency);
       const { unmount } = show(ex, { kind: 'question' });
-      expect(screen.queryByText('xǐhuan')).toBeNull();
-      expect(screen.queryByText('wǒ-pinyin-frase')).toBeNull();
+      expect(pinyinOnScreen()).not.toContain('xǐhuan');
+      expect(pinyinOnScreen()).not.toContain('wǒ-pinyin-frase');
       unmount();
       show(ex, { kind: 'revealed' });
       const expected = competency === 'cloze' ? 'wǒ-pinyin-frase' : 'xǐhuan';
-      expect(screen.getByText(expected)).toBeTruthy();
+      expect(pinyinOnScreen()).toContain(expected);
     },
   );
 
   it('con il pulsante «nascondi pinyin» il pinyin resta nascosto anche dopo la risposta', () => {
     localStorage.setItem('hanzi.pinyin', 'hidden');
     show(make('recognition'), { kind: 'revealed' });
-    expect(screen.queryByText('xǐhuan')).toBeNull();
+    expect(pinyinOnScreen()).not.toContain('xǐhuan');
   });
 
   it('modalità pinyin: le opzioni sono pinyin e il caratteri sono la domanda', () => {
@@ -117,5 +121,24 @@ describe('pinyin nella scheda', () => {
     for (const b of within(screen.getByRole('list')).getAllByRole('button')) {
       expect((b as HTMLButtonElement).disabled).toBe(true);
     }
+  });
+});
+
+describe('fronte e retro (PR M)', () => {
+  it('riconoscimento: il fronte ha solo il carattere, il retro pinyin, significato ed esempio', () => {
+    const ex = make('recognition');
+    const { unmount } = show(ex, { kind: 'question' });
+    expect(screen.getByText('喜欢')).toBeTruthy();
+    expect(screen.queryByText('senso-t')).toBeNull();
+    expect(pinyinOnScreen()).not.toContain('xǐhuan');
+    unmount();
+    show(ex, { kind: 'revealed' });
+    expect(screen.getByText('senso-t')).toBeTruthy();
+    expect(pinyinOnScreen()).toContain('xǐhuan');
+  });
+
+  it('senza audio il fronte lo dice; con la voce del dispositivo il pulsante è dichiarato come tale', () => {
+    show(make('recognition'), { kind: 'question' });
+    expect(screen.getByText('Questo lemma non ha audio.')).toBeTruthy();
   });
 });

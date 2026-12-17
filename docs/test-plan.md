@@ -399,3 +399,15 @@ Da provare dal telefono:
 5. Con la carta girata, uno swipe nelle quattro diagonali vota come prima.
 
 Fuori da questa PR: Gira / Salta per ora / Scheda in fondo alla carta, la X quadrata in alto a sinistra e i filtri a chip restano per una PR successiva (vedi nota nella descrizione).
+
+## 34. Fronte e retro: pinyin per tono, audio sul fronte (PR M)
+
+Automatici: `Pinyin.test.tsx` (sillabe colorate per tono, con segni, con cifre e con ü, testo senza toni neutro); `ExerciseCard.test.tsx` (riconoscimento: sul fronte solo il carattere, sul retro pinyin e significato; senza audio il fronte lo dice); `contrasto.test.ts` (colori dei toni su superficie).
+
+Da provare dal telefono:
+
+1. Nel ripasso riconoscimento e pinyin, sul fronte sotto il carattere c'è «Questo lemma non ha audio.» se la parola non ha un audio importato, con il pulsante «Ascolta» della voce del dispositivo.
+2. Girando la carta, il pinyin compare con le sillabe colorate: 1 rosso, 2 arancio, 3 verde, 4 blu, neutro grigio.
+3. Il fronte non mostra mai significato né pinyin prima di girare.
+
+Fuori da questa PR: fronte e retro specifici di produzione, pinyin e ascolto, e il pulsante «Cerca immagine» (vedi descrizione).
