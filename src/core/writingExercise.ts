@@ -14,7 +14,13 @@ export interface WritingSentence {
 }
 
 export type ReplyIssueCode =
-  'missingBlock' | 'unknownId' | 'duplicateId' | 'missingField' | 'wordMissing';
+  | 'missingBlock'
+  | 'unknownId'
+  | 'duplicateId'
+  | 'missingField'
+  | 'wordMissing'
+  | 'noNumber'
+  | 'numberMismatch';
 
 export interface ReplyIssue {
   code: ReplyIssueCode;
@@ -48,6 +54,113 @@ export function buildWritingPrompt(words: readonly WritingWord[], level: string)
 
 const FIELD = /^(ID|TESTO|PINYIN|TRADUZIONE)\s*:\s*(.*)$/i;
 
+type Field = 'TESTO' | 'PINYIN' | 'TRADUZIONE';
+const NUMBERED = /^\s*(\d+)\s*[.)、．:：]\s*(.*)$/;
+const SECTION = /^\s*[#*\s]*(TESTO|PINYIN|TRADUZIONE)\s*\**\s*[:：]\s*\**\s*(.*)$/i;
+
+/**
+ * Formato a sezioni numerate (come nelle risposte della vecchia app): «TESTO:», «PINYIN:», «TRADUZIONE:»
+ * e poi righe «1. …», «2. …». La frase n si lega al pinyin n e alla traduzione n per NUMERO, mai per posizione:
+ * se i numeri non coincidono si segnala quale manca, senza accoppiare in ordine.
+ */
+function parseNumberedReply(raw: string, words: readonly WritingWord[]): ParsedReply {
+  const maps: Record<Field, Map<number, string>> = {
+    TESTO: new Map(),
+    PINYIN: new Map(),
+    TRADUZIONE: new Map(),
+  };
+  const issues: ReplyIssue[] = [];
+  let field: Field | null = null;
+  let last: number | null = null;
+  for (const line of raw.split(/\r?\n/)) {
+    const sec = SECTION.exec(line);
+    if (sec) {
+      field = sec[1].toUpperCase() as Field;
+      last = null;
+      if (sec[2].trim()) {
+        const num = NUMBERED.exec(sec[2]);
+        if (num) {
+          last = Number(num[1]);
+          maps[field].set(last, num[2].trim());
+        } else {
+          issues.push({
+            code: 'noNumber',
+            id: null,
+            detail: `${field}: la riga «${sec[2].trim()}» non ha il numero`,
+          });
+        }
+      }
+      continue;
+    }
+    if (!field || !line.trim()) continue;
+    const num = NUMBERED.exec(line);
+    if (num) {
+      last = Number(num[1]);
+      maps[field].set(last, num[2].trim());
+    } else if (last !== null) {
+      // Una riga senza numero dopo una numerata continua quella frase (come nella vecchia app).
+      maps[field].set(last, `${maps[field].get(last) ?? ''} ${line.trim()}`.trim());
+    } else {
+      issues.push({
+        code: 'noNumber',
+        id: null,
+        detail: `${field}: la riga «${line.trim()}» non ha il numero`,
+      });
+    }
+  }
+
+  const items: WritingSentence[] = [];
+  words.forEach((word, index) => {
+    const n = index + 1;
+    const text = maps.TESTO.get(n);
+    const pinyin = maps.PINYIN.get(n);
+    if (text === undefined) {
+      issues.push({
+        code: 'missingBlock',
+        id: n,
+        detail: `manca la frase ${n} in TESTO (${word.zh})`,
+      });
+      return;
+    }
+    if (pinyin === undefined) {
+      issues.push({
+        code: 'numberMismatch',
+        id: n,
+        detail: `frase ${n}: manca il pinyin ${n} in PINYIN (TESTO e PINYIN non hanno lo stesso numero)`,
+      });
+      return;
+    }
+    if (!text.includes(word.zh)) {
+      issues.push({
+        code: 'wordMissing',
+        id: n,
+        detail: `frase ${n}: non contiene ${word.zh}`,
+      });
+      return;
+    }
+    items.push({ id: n, word, text, pinyin, translation: maps.TRADUZIONE.get(n) ?? '' });
+  });
+  for (const n of maps.TESTO.keys()) {
+    if (n < 1 || n > words.length) {
+      issues.push({
+        code: 'unknownId',
+        id: n,
+        detail: `frase ${n} non è tra quelle richieste`,
+      });
+    }
+  }
+  for (const n of maps.PINYIN.keys()) {
+    if (!maps.TESTO.has(n)) {
+      issues.push({
+        code: 'numberMismatch',
+        id: n,
+        detail: `pinyin ${n} senza frase ${n} in TESTO`,
+      });
+    }
+  }
+  return issues.length ? { items: [], issues } : { items, issues };
+}
+
 /**
  * Legge la risposta: ogni blocco comincia con «ID:» e l'ID lega il blocco alla parola (mai per posizione).
  * Controlla blocchi mancanti, ID sconosciuti o doppi, campi vuoti e frase che non contiene la parola.
@@ -57,6 +170,10 @@ export function parseWritingReply(
   raw: string,
   words: readonly WritingWord[],
 ): ParsedReply {
+  // Formato a sezioni numerate (vecchia app): niente blocchi «ID:», ma intestazioni TESTO/PINYIN.
+  if (!/^\s*ID\s*:/im.test(raw) && /^\s*[#*\s]*TESTO\s*\**\s*[:：]/im.test(raw)) {
+    return parseNumberedReply(raw, words);
+  }
   const blocks = new Map<
     number,
     Partial<Record<'TESTO' | 'PINYIN' | 'TRADUZIONE', string>>

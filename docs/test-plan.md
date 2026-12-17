@@ -347,3 +347,12 @@ Da fare sul telefono.
 7. Alla fine c'è il confronto: quante corrette, quali sbagliate. Questo esercizio non cambia i ripassi.
 8. In fondo ad Allenamento: «Altri esercizi» (accoppia veloce, quiz con scelta del pinyin, traduzione, frasi) sono «in arrivo».
 9. In Immersione → **Esporta CSV** scarica i testi; **Importa CSV** li riporta. Le righe senza titolo, fonte o testo vengono saltate e numerate.
+
+## 29. Risposte a sezioni numerate: accoppiamento per numero (PR H)
+
+Da fare sul telefono.
+
+1. In Allenamento → **Scrittura dei caratteri**, crea l'esercizio e incolla una risposta con le sezioni numerate: `TESTO:` poi `1. …`, `2. …`; `PINYIN:` con gli stessi numeri; `TRADUZIONE:` con gli stessi numeri.
+2. Se il pinyin ha numeri diversi dal testo (per esempio manca il 2), compare «frase 2: manca il pinyin 2 in PINYIN». Non si applica nulla e nessuna frase viene accoppiata in ordine.
+3. Se una riga non ha il numero, compare «la riga … non ha il numero».
+4. Con i numeri giusti l'esercizio parte e ogni pinyin è quello della sua frase, anche se nella risposta arriva in un altro ordine.
