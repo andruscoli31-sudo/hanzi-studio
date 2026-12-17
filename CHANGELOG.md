@@ -2,6 +2,13 @@
 
 # Changelog
 
+## Non rilasciato — PR C: Home
+
+- Anello dell'avanzamento di oggi, serie di giorni con almeno un ripasso.
+- Pulsanti «Inizia ripasso», «Ripasso infinito», «Scrittura»; filtro per categoria che dà precedenza alle parole nuove.
+- Obiettivi del giorno (nuove parole, ripassi, scrittura) con target modificabile in Impostazioni (scrittura, predefinito 10).
+- Progressi di oggi: parole imparate e consolidate.
+
 ## Non rilasciato — R2: livello HSK su ogni parola e Bozze
 
 - Lista ufficiale HSK 3.0 (10.969 voci, `src/data/hsk30/`, licenza accanto ai dati) caricata solo quando serve; ogni parola riceve `hskState` («in lista» / «fuori lista») e, se manca, il livello 1–9 (fonte `list`). I livelli già presenti non si toccano.
