@@ -83,3 +83,22 @@ export function hskWordRows(
     }))
     .sort((a, b) => a.lemma.simplified.localeCompare(b.lemma.simplified, 'zh-Hans-CN'));
 }
+
+/** Parole attive la cui prima competenza è nata negli ultimi `days` giorni («apprese» in 7 o 30 giorni). */
+export function learnedWithin(
+  lemmas: readonly Lemma[],
+  states: readonly SrsState[],
+  now: Date,
+  days: number,
+): number {
+  const byLemma = groupStates(states);
+  const since = now.getTime() - days * 24 * 60 * 60 * 1000;
+  let count = 0;
+  for (const lemma of lemmas) {
+    if (lemma.archived) continue;
+    const created = (byLemma.get(lemma.id) ?? []).map((s) => Date.parse(s.createdAt));
+    const first = Math.min(...created);
+    if (Number.isFinite(first) && first >= since && first <= now.getTime()) count += 1;
+  }
+  return count;
+}

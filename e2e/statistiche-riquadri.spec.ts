@@ -7,6 +7,7 @@ test('i riquadri aprono l elenco delle parole; la scheda HSK apre l elenco filtr
 }) => {
   await seed(page, { lemmas: 3 });
   await page.goto('/statistiche');
+  await page.getByRole('button', { name: 'Parole HSK' }).click();
 
   await page.getByRole('button', { name: 'Da iniziare' }).click();
   await expect(page.getByTestId('box-words')).toBeVisible();

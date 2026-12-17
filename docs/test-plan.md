@@ -447,3 +447,16 @@ Da provare dal telefono:
 1. Allenamento → Scrittura: il titolo ha la barra verde-acqua a sinistra e, in alto, il pulsante indietro quadrato.
 2. I pulsanti principali sono nel colore dell'area Scrittura; quelli secondari hanno il bordo nello stesso colore.
 3. Il comportamento è identico a prima: stessi passaggi, stessa numerazione delle frasi.
+
+## 38. Statistiche: schede e riquadri del riepilogo (PR P1)
+
+Automatici: `src/core/statsTiles.test.ts` (13 riquadri nell'ordine, percentuali, «–» senza dati); `src/core/statsBoxes.test.ts` (apprese in 7 e 30 giorni); `e2e/statistiche-andamento.spec.ts` (due schede, 13 riquadri, riga di riepilogo, passaggio a Parole HSK); `e2e/statistiche.spec.ts` e `statistiche-riquadri.spec.ts` aggiornati alla scheda.
+
+Da provare dal telefono:
+
+1. Apri Statistiche: in alto ci sono due schede, Andamento (attiva) e Parole HSK.
+2. In Andamento: 13 riquadri in tre colonne, nell'ordine totali, nuove, in apprendimento, consolidate, da ripassare, da recuperare, corrette SRS, corrette esercizi, dimenticate, apprese 7 giorni, apprese 30 giorni, giorni di serie, saltate per ora.
+3. Sotto i riquadri: «Tempo di studio (ultimi 7 giorni): N min · risposte negli ultimi 30 giorni: N».
+4. In Parole HSK: livelli HSK e parole per stato.
+
+Fuori da questa PR: il menu «Mese», i grafici SVG (PR P2), i riquadri cliccabili con l'elenco filtrato (PR P3), «saltate per ora» (il dato non è registrato).

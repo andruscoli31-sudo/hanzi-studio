@@ -1,3 +1,7 @@
+## Non rilasciato — PR P1: statistiche, schede e riquadri
+
+- Statistiche con due schede (Andamento, Parole HSK) e 13 riquadri nell'ordine della vecchia app, con riga di riepilogo.
+
 ## Non rilasciato — PR Q: scrittura in stile vecchia app
 
 - Intestazione «Scrittura dei caratteri» con barra nel colore dell'area e pulsante indietro quadrato; pulsanti nel colore della sezione. Nessun cambio di funzione.
