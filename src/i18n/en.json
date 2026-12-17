@@ -131,7 +131,8 @@
     "loading": "Loading…",
     "save": "Save",
     "cancel": "Cancel",
-    "back": "Back"
+    "back": "Back",
+    "close": "Close"
   },
   "pinyin": {
     "label": "Pinyin",
@@ -556,7 +557,14 @@
       "regular": "Regular reviews",
       "extra": "Extra reviews"
     },
-    "noAudio": "This word has no audio."
+    "noAudio": "This word has no audio.",
+    "sheet": {
+      "edit": "Edit",
+      "deepen": "Learn more",
+      "favorite": "Favorite",
+      "favoriteOn": "Favorite ✓",
+      "archive": "Archive"
+    }
   },
   "today": {
     "greeting": {

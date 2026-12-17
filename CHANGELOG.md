@@ -1,3 +1,7 @@
+## Non rilasciato — PR N: foglio della parola
+
+- Pressione prolungata sulla carta in sessione: foglio con carattere, pinyin, significato, Modifica, Approfondisci, Preferita e Archivia.
+
 ## Non rilasciato — PR O: griglia HSK in stile vecchia app
 
 - Piccoli / Medi / Grandi per le caselle; caselle iniziate verdi con il segno di spunta.

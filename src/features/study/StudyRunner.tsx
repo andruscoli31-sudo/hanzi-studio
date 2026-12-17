@@ -11,7 +11,13 @@ import type { WritingOutcome } from '../../core/handwriting';
 import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
 import { isTapMove, swipeRating } from '../../core/gesture';
 import { isFlipKey, isUndoKey, ratingFromKey } from '../../core/studyKeys';
-import type { MediaAsset, Rating, ReviewRecord, StudySession } from '../../core/model';
+import type {
+  Lemma,
+  MediaAsset,
+  Rating,
+  ReviewRecord,
+  StudySession,
+} from '../../core/model';
 import type { ListeningOutcome } from '../../core/listening';
 import { wordAudio } from '../../core/audio';
 import type { QueueItem, StudyData } from '../../core/studyQueue';
@@ -19,6 +25,7 @@ import type { StudySettings } from '../../core/studySettings';
 import { errorMessage } from '../../core/errorMessage';
 import type { ArchiveRepository, ReviewInput } from '../../data/repository';
 import { ExerciseCard } from './ExerciseCard';
+import { LemmaSheet } from './LemmaSheet';
 import type { Phase } from './ExerciseCard';
 import { RatingBar } from './RatingBar';
 import { SessionSummary } from './SessionSummary';
@@ -65,6 +72,9 @@ const SAVE_RETRY_DELAYS_MS: readonly number[] = [500, 1000, 2000, 4000, 8000];
 /** Esercizi già costruiti tenuti in memoria (corrente, successivo e qualche precedente). */
 const LOAD_CACHE_SIZE = 6;
 /** Aree in cui il dito disegna o scrive: né swipe né giro con un tocco. */
+/** Millisecondi di pressione ferma per aprire il foglio della parola. */
+const LONG_PRESS_MS = 550;
+
 const DRAWING_AREA =
   '.writing, .production, .dictation, .player, input, textarea, select';
 const NO_FLIP_AREA = `button, a, summary, audio, ${DRAWING_AREA}`;
@@ -162,6 +172,13 @@ export function StudyRunner({
   const keyRef = useRef('');
   /** Dopo uno swipe col mouse arriva anche un «click»: non deve girare la carta successiva. */
   const suppressClick = useRef(false);
+  /** Pressione prolungata sulla carta: foglio con le informazioni della parola. */
+  const [sheetLemma, setSheetLemma] = useState<Lemma | null>(null);
+  const longPress = useRef<number | null>(null);
+  const cancelLongPress = () => {
+    if (longPress.current !== null) window.clearTimeout(longPress.current);
+    longPress.current = null;
+  };
 
   const head = queue[0];
   const following = queue[1];
@@ -618,6 +635,23 @@ export function StudyRunner({
     let start: { x: number; y: number } | null = null;
     const onDown = (e: PointerEvent) => {
       suppressClick.current = false;
+      cancelLongPress();
+      // Il foglio si apre dopo una pressione ferma: il tocco breve gira la carta come sempre.
+      if (e.pointerType !== 'mouse' || e.button === 0) {
+        const lemmaNow = exercise?.lemma ?? null;
+        if (
+          lemmaNow &&
+          !inArea(e.target, DRAWING_AREA) &&
+          !inArea(e.target, NO_FLIP_AREA)
+        ) {
+          longPress.current = window.setTimeout(() => {
+            longPress.current = null;
+            suppressClick.current = true;
+            start = null;
+            setSheetLemma(lemmaNow);
+          }, LONG_PRESS_MS);
+        }
+      }
       // Nell'area di scrittura il dito disegna: niente swipe.
       if (
         (e.pointerType === 'mouse' && e.button !== 0) ||
@@ -629,6 +663,7 @@ export function StudyRunner({
       start = { x: e.clientX, y: e.clientY };
     };
     const onUp = (e: PointerEvent) => {
+      cancelLongPress();
       if (!start) return;
       const dx = e.clientX - start.x;
       const dy = e.clientY - start.y;
@@ -639,6 +674,7 @@ export function StudyRunner({
       if (rating) rate(rating);
     };
     const onCancel = () => {
+      cancelLongPress();
       start = null;
     };
     el.addEventListener('pointerdown', onDown);
@@ -826,6 +862,20 @@ export function StudyRunner({
       </div>
       {saveIssue && <SaveIssue issue={saveIssue} onRetry={retryFailed} />}
 
+      {sheetLemma && (
+        <LemmaSheet
+          lemma={sheetLemma}
+          onClose={() => setSheetLemma(null)}
+          onArchived={(lemmaId) => {
+            // La parola archiviata non si ripropone: si passa alla carta successiva, se c'è.
+            setSheetLemma(null);
+            // Via da questa sessione tutte le schede della parola; la successiva diventa la corrente.
+            setQueue((q) => q.filter((item) => item.lemmaId !== lemmaId));
+            setPresentation((p) => p + 1);
+            setMessage('');
+          }}
+        />
+      )}
       {canRate && <RatingBar onRate={rate} disabled={busy} />}
       {(wrong || writtenWrong) && (
         <button

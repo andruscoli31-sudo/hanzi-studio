@@ -424,3 +424,16 @@ Da provare dal telefono:
 4. Tocca una casella tratteggiata: il foglio mostra il carattere, il pinyin, il significato e «Studia».
 
 Fuori da questa PR: la scelta dei livelli come pulsanti 1–6 e 7–9 a tutta larghezza, e i tocchi su caselle già in lista che aprono la scheda della parola (come prima).
+
+## 36. Foglio della parola: pressione prolungata in sessione (PR N)
+
+Automatici: `e2e/foglio-parola.spec.ts` (tocco breve gira la carta; pressione ferma apre il foglio con Modifica e Approfondisci; Preferita si segna; Archivia chiude il foglio e la sessione prosegue).
+
+Da provare dal telefono:
+
+1. Durante una sessione, tieni premuto il dito sulla carta per mezzo secondo: si apre il foglio dal basso.
+2. Il foglio mostra il carattere grande, il pinyin con i toni colorati, il significato e il pulsante X.
+3. «Modifica» apre il modulo del lemma; «Approfondisci» apre la scheda; «Preferita» segna la stella.
+4. «Archivia» toglie la parola dalla sessione e passa alla carta successiva.
+
+Fuori da questa PR: le schede «Ripasso per versione» e «Note» nel foglio, e il «Cerca immagine» (vedi descrizione).
