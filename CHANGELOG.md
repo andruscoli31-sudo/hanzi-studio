@@ -1,3 +1,8 @@
+## Non rilasciato — PR K: stile della vecchia app
+
+- Palette, colori di sezione e di competenza presi dalla vecchia app (chiaro e scuro); il contrasto resta verificato.
+- Titoli di pagina con barra colorata e pulsante indietro quadrato; tab a pillola; tendine a tutta larghezza.
+
 <!-- Registro delle modifiche del progetto, una voce per versione. -->
 
 # Changelog

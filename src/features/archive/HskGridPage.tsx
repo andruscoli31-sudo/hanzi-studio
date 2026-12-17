@@ -1,4 +1,5 @@
 // Griglia HSK 3.0: una casella per ogni parola della lista, per livello; le grigie si aggiungono con «Studia».
+import { PageHeading } from '../../app/PageHeading';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -58,7 +59,12 @@ export function HskGridPage() {
   if (!index || !progress) {
     return (
       <section>
-        <h1>{t('hsk.title')}</h1>
+        <PageHeading
+          title={t('hsk.title')}
+          section="dict"
+          back="/archivio"
+          backLabel={t('common.back')}
+        />
         <p>{t('common.loading')}</p>
       </section>
     );
@@ -67,7 +73,12 @@ export function HskGridPage() {
   return (
     <section>
       <div className="page-head">
-        <h1>{t('hsk.title')}</h1>
+        <PageHeading
+          title={t('hsk.title')}
+          section="dict"
+          back="/archivio"
+          backLabel={t('common.back')}
+        />
         <div className="toolbar">
           <Link to="/archivio" className="button button--secondary">
             {t('nav.archive')}

@@ -376,3 +376,12 @@ Da fare sul telefono.
 3. «Perché la griglia può sembrare vuota» spiega la griglia di costanza.
 4. Un giorno in cui hai fatto solo ripasso infinito ora compare nella griglia e non interrompe la serie. Prima non compariva.
 5. Apri una parola senza audio importato: sotto c'è «Ascolta (voce sintetica)». La scritta accanto dice che è la voce del dispositivo, non una registrazione. Se il telefono non ha la voce, il pulsante non c'è.
+
+## 32. Stile della vecchia app: colori, titoli, tendine (PR K)
+
+Da fare sul telefono.
+
+1. Apri **Statistiche**: il titolo è grande, con una barra verde a sinistra.
+2. Apri **Archivio** → **Griglia HSK**: il titolo ha una barra blu e a sinistra c'è un pulsante quadrato con la freccia indietro.
+3. Cambia il tema (Impostazioni → Aspetto): chiaro e scuro devono restare leggibili, con lo sfondo caldo come nella vecchia app.
+4. Le tendine (per esempio il periodo in Statistiche) occupano tutta la larghezza e hanno la freccia.

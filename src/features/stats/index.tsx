@@ -1,5 +1,6 @@
 // Pagina Statistiche: indicatori di base calcolati in locale (solo numeri, barre in CSS e griglia di costanza).
 import { Link } from 'react-router-dom';
+import { PageHeading } from '../../app/PageHeading';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
 import { computeStats } from '../../core/stats';
@@ -303,7 +304,7 @@ export function StatsPage() {
   if (!data) {
     return (
       <section>
-        <h1>{t('nav.stats')}</h1>
+        <PageHeading title={t('nav.stats')} section="stats" />
         <p>{t('common.loading')}</p>
       </section>
     );
@@ -314,7 +315,7 @@ export function StatsPage() {
 
   return (
     <section className="stats">
-      <h1>{t('nav.stats')}</h1>
+      <PageHeading title={t('nav.stats')} section="stats" />
       <p className="muted">{t('stats.intro')}</p>
       <p>
         <Link to="/statistiche/approfondimento">{t('stats.deep.open')}</Link>
