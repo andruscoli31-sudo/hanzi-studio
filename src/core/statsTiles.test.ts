@@ -13,7 +13,7 @@ const summary = {
   due: { overdue: 2, next7: 0 },
   streak: 5,
   minutes7: 30,
-  errors: [{ lemmaId: 'a' }],
+  toRecoverIds: ['a'],
   production: { total: 4, correct: 3, wrong: 1, unverified: 0, contests: 0 },
 } as unknown as StatsSummary;
 
@@ -73,5 +73,58 @@ describe('summaryTiles', () => {
     const tiles = summaryTiles(empty, [], [], NOW);
     expect(value('srsCorrect', tiles)).toBe('–');
     expect(value('exerciseCorrect', tiles)).toBe('–');
+  });
+});
+
+import { lemmasForTile } from './statsTiles';
+
+describe('lemmasForTile', () => {
+  const NOW2 = new Date('2026-06-15T12:00:00Z');
+  const lm = (id: string, archived = false) =>
+    ({
+      id,
+      archived,
+      simplified: id,
+      meaningsIt: [],
+      meaningsEn: [],
+      pinyin: '',
+      hskLevel: null,
+      notes: '',
+      categoryId: null,
+      partOfSpeech: null,
+      createdAt: '',
+      updatedAt: '',
+      pinyinNumeric: '',
+      pinyinPlain: '',
+    }) as unknown as Lemma;
+  const st = (
+    lemmaId: string,
+    o: { due?: number; lapses?: number; createdDays?: number },
+  ) =>
+    ({
+      lemmaId,
+      competency: 'recognition',
+      due: new Date(NOW2.getTime() + (o.due ?? 5) * 86400000).toISOString(),
+      lapses: o.lapses ?? 0,
+      stability: 3,
+      createdAt: new Date(
+        NOW2.getTime() - (o.createdDays ?? 20) * 86400000,
+      ).toISOString(),
+    }) as unknown as SrsState;
+
+  it('la lista di un riquadro ha lo stesso numero del riquadro (e le archiviate restano fuori)', () => {
+    const lemmas = [lm('a'), lm('b'), lm('c'), lm('x', true)];
+    const states = [
+      st('a', { due: -1, lapses: 1, createdDays: 3 }),
+      st('b', { createdDays: 20 }),
+      st('x', { due: -1, createdDays: 1 }),
+    ];
+    const input = { lemmas, states, toRecoverIds: ['a'], now: NOW2 };
+    expect(lemmasForTile('total', input).map((l) => l.id)).toEqual(['a', 'b', 'c']);
+    expect(lemmasForTile('overdue', input).map((l) => l.id)).toEqual(['a']);
+    expect(lemmasForTile('toRecover', input).map((l) => l.id)).toEqual(['a']);
+    expect(lemmasForTile('forgotten', input).map((l) => l.id)).toEqual(['a']);
+    expect(lemmasForTile('learned7', input).map((l) => l.id)).toEqual(['a']);
+    expect(lemmasForTile('learned30', input).map((l) => l.id)).toEqual(['a', 'b']);
   });
 });

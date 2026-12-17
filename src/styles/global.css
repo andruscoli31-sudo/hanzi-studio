@@ -2118,3 +2118,25 @@ select.input {
   min-width: 3rem;
   text-align: right;
 }
+
+/* PR P3: riquadri cliccabili (aprono l'elenco delle parole) e menu del periodo. */
+.stat-tile__button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.stat-tile:has(.stat-tile__button[aria-pressed='true']) {
+  border-color: var(--sec-stats);
+  box-shadow: inset 0 0 0 1px var(--sec-stats);
+}
+.stats__charts select.input {
+  width: 100%;
+}
