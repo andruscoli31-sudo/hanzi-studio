@@ -1888,5 +1888,13 @@
   "voice": {
     "listen": "Ascolta (voce sintetica)",
     "disclaimer": "Voce sintetica del dispositivo: non è una registrazione."
+  },
+  "selection": {
+    "addDraft": "Aggiungi alle bozze",
+    "alreadyThere": "Già in archivio: {{zh}}",
+    "added": "Aggiunta alle bozze: {{zh}}",
+    "tooLong": "Seleziona una sola parola (massimo {{max}} caratteri).",
+    "none": "Nessun carattere cinese nella selezione.",
+    "close": "Chiudi"
   }
 }

@@ -4,6 +4,7 @@ import {
   averageHskLevel,
   draftReasons,
   fillPrompt,
+  listWithoutLevel,
   parseDraftLines,
   planDraftChanges,
   selectionText,
@@ -29,13 +30,22 @@ const lemma = (over: Partial<Lemma>): Lemma => ({
 });
 
 describe('draftReasons e prompt', () => {
-  it('riconosce significato mancante, pinyin mancante e fuori lista', () => {
+  it('riconosce significato mancante e pinyin mancante; il livello HSK non è un motivo', () => {
     expect(draftReasons(lemma({}))).toEqual([]);
     expect(draftReasons(lemma({ meaningsIt: [] }))).toEqual(['noMeaning']);
     expect(draftReasons(lemma({ pinyin: ' ', hskState: 'fuori lista' }))).toEqual([
       'noPinyin',
-      'outOfList',
     ]);
+    expect(draftReasons(lemma({ hskLevel: null, hskState: 'fuori lista' }))).toEqual([]);
+  });
+
+  it('la cartella «Senza livello HSK» contiene solo parole complete senza livello', () => {
+    const l = [
+      lemma({ simplified: '王', hskLevel: null }),
+      lemma({ simplified: '北京', hskLevel: null, meaningsIt: [] }),
+      lemma({ simplified: '你', hskLevel: 1 }),
+    ];
+    expect(listWithoutLevel(l).map((x) => x.simplified)).toEqual(['王']);
   });
 
   it('mette le parole nel prompt e il livello medio', () => {

@@ -5,7 +5,12 @@ import { HanziDb } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
 import { loadHskIndex } from './hskList';
 import type { LemmaInput } from '../core/model';
-import { planDraftChanges, parseDraftLines, listDrafts } from '../core/drafts';
+import {
+  planDraftChanges,
+  parseDraftLines,
+  listDrafts,
+  listWithoutLevel,
+} from '../core/drafts';
 
 const input = (zh: string, over: Partial<LemmaInput> = {}): LemmaInput => ({
   simplified: zh,
@@ -72,9 +77,11 @@ describe('«Studia» e griglia', () => {
       (await repo.db.lemmas.where('simplified').equals('谢谢').toArray()).length,
     ).toBe(1);
     const drafts = listDrafts(await repo.db.lemmas.toArray());
-    expect(drafts.map((d) => d.lemma.simplified)).toEqual(
-      expect.arrayContaining(['谢谢', '非表一']),
-    );
+    expect(drafts.map((d) => d.lemma.simplified)).toEqual(['谢谢']);
+    // La parola fuori lista, completa ma senza livello, va nella cartella «Senza livello HSK».
+    expect(
+      listWithoutLevel(await repo.db.lemmas.toArray()).map((l) => l.simplified),
+    ).toContain('非表一');
     expect(await repo.studyHskWord('非表una')).toBeNull();
   });
 

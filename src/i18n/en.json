@@ -1888,5 +1888,13 @@
   "voice": {
     "listen": "Listen (synthetic voice)",
     "disclaimer": "Synthetic voice from the device: it is not a recording."
+  },
+  "selection": {
+    "addDraft": "Add to drafts",
+    "alreadyThere": "Already in archive: {{zh}}",
+    "added": "Added to drafts: {{zh}}",
+    "tooLong": "Select a single word (up to {{max}} characters).",
+    "none": "No Chinese characters in the selection.",
+    "close": "Close"
   }
 }

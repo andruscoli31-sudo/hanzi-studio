@@ -6,6 +6,7 @@ import { AREAS } from './areas';
 import { UpdatePrompt } from './UpdatePrompt';
 import { BackupReminder } from './BackupReminder';
 import { usePreferences } from './PreferencesProvider';
+import { SelectionDraft } from './SelectionDraft';
 
 interface LayoutProps {
   /** Se vero nasconde la navigazione. Si attiva comunque da solo durante la sessione di ripasso. */
@@ -20,6 +21,7 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
   const { showPinyin, setShowPinyin } = usePreferences();
   return (
     <div className={`shell${immersive ? ' shell--immersive' : ''}`}>
+      <SelectionDraft />
       <a className="skip-link" href="#contenuto">
         {t('app.skipToContent')}
       </a>
