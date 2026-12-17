@@ -12,8 +12,10 @@
   - i Vocaboli diventano lemmi, arricchiti dalla loro scheda;
   - le Frasi e gli esempi delle schede diventano frasi d'esempio;
   - `cats` e `tags` diventano categoria e tag;
-  - lo stato SRS diventa uno stato ts-fsrs nella competenza dedotta da `set.faces` (modificabile nell'anteprima);
-  - il `log` diventa lo storico delle risposte, con `k`, `g`, `ok` e `n` originali salvati come sono.
+  - lo stato SRS diventa uno stato ts-fsrs nella competenza riconoscimento (regola fissa, non dedotta né scelta);
+  - il `log` diventa lo storico delle risposte, con `k`, `g`, `ok` e `n` originali salvati come sono;
+  - voti fissi: 0 → 1 (Ancora), 1–4 invariati, 5 → 4 (Facile); il voto vuoto viene escluso e segnalato;
+  - tipi di ripasso sconosciuti (per esempio e, i, t, c): importati senza interpretazione, con il numero di casi nel riepilogo.
 
   Nessun valore inventato: i campi non interpretabili lasciano la competenza nuova e vengono segnalati.
 
