@@ -87,7 +87,7 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 1. Leggere `docs/specifica.md` prima di lavorare. Se una scelta la contraddice, fermarsi e chiedere conferma.
 2. Non lavorare direttamente su `main`: usare un ramo di lavoro. Il merge su `main` lo decide l'utente.
 3. Commit piccoli e frequenti, messaggi in italiano nel formato `tipo: descrizione` (es. `feat: aggiunge shell di navigazione`, `chore: configura eslint`).
-4. Nessuna dipendenza a pagamento né servizio esterno. Solo librerie open source con licenza permissiva (MIT, Apache 2.0, ISC, BSD), OFL per i font o Arphic Public License per i dati dei tratti dei caratteri (accettata dall'utente in fase 5: la licenza va tenuta inalterata accanto ai dati).
+4. Nessuna dipendenza a pagamento né servizio esterno, con una sola eccezione: la lettura pubblica di Wikimedia Commons per le immagini delle parole (porting, 17/12/2026, vedi `docs/decisioni-porting.md`), con licenza e autore mostrati; nessun dato dell'utente viene inviato. Solo librerie open source con licenza permissiva (MIT, Apache 2.0, ISC, BSD), OFL per i font o Arphic Public License per i dati dei tratti dei caratteri (accettata dall'utente in fase 5: la licenza va tenuta inalterata accanto ai dati).
 5. Nessuna chiave API, nessun Supabase, nessuna chiamata a modelli di intelligenza artificiale finché la specifica non lo prevede (backend e AI non esistono in fase 0).
 6. Ogni file nuovo inizia con un commento di una riga che dice a cosa serve (per i file JSON, che non ammettono commenti, vale una chiave `_commento` dove è possibile).
 7. Le route devono funzionare anche da file statici; i font non si caricano da servizi esterni.
