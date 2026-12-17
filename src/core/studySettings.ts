@@ -15,7 +15,7 @@ export const SETTING_COMPETENCIES = 'srs.competencies';
 export const SETTING_EXTRA_PER_DAY = 'srs.extraPerDay';
 export const SETTING_EXTRA_UPDATES_STATE = 'srs.extraUpdatesState';
 
-export const NEW_PER_DAY = { min: 1, max: 50, default: 10 } as const;
+export const NEW_PER_DAY = { min: 0, max: 50, default: 10 } as const;
 export const SESSION_MINUTES = { min: 5, max: 60 } as const;
 export const EXTRA_PER_DAY = { min: 0, max: 500, default: 50 } as const;
 

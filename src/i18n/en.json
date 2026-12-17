@@ -100,6 +100,26 @@
       "writingHint": "Default: 10. Range 0 to 200.",
       "newHint": "New words are set in the Review section above (default: 10).",
       "reviewHint": "Reviews come from the study plan and are not set here."
+    },
+    "groups": {
+      "look": "Look and display",
+      "study": "Review and goals",
+      "data": "Data and backup"
+    },
+    "profiles": {
+      "title": "Study profiles",
+      "hint": "A profile sets new words per day and extra reviews. Changing a value makes the profile «Custom».",
+      "custom": "Custom",
+      "names": {
+        "recommended": "Recommended",
+        "intensive": "Intensive",
+        "relaxed": "Relaxed",
+        "reviewOnly": "Review only"
+      },
+      "line": "{{newPerDay}} new per day · {{extraPerDay}} extra reviews",
+      "break": "break every {{minutes}} min",
+      "retention": "Target retention {{percent}}%",
+      "notApplied": "The target retention is not applied yet: review uses the default value. Extra reviews do not change SRS state."
     }
   },
   "update": {

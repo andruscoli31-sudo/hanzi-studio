@@ -100,6 +100,26 @@
       "writingHint": "Predefinito: 10. Va da 0 a 200.",
       "newHint": "Le nuove parole si impostano nella sezione «Ripasso» qui sopra (predefinito: 10).",
       "reviewHint": "I ripassi vengono dal piano di studio e non si impostano."
+    },
+    "groups": {
+      "look": "Aspetto e visualizzazione",
+      "study": "Ripasso e obiettivi",
+      "data": "Dati e backup"
+    },
+    "profiles": {
+      "title": "Profili di studio",
+      "hint": "Un profilo imposta i nuovi lemmi al giorno e il ripasso infinito. Cambiando un valore il profilo diventa «Personalizzato».",
+      "custom": "Personalizzato",
+      "names": {
+        "recommended": "Consigliato",
+        "intensive": "Intensivo",
+        "relaxed": "Rilassato",
+        "reviewOnly": "Solo ripasso"
+      },
+      "line": "{{newPerDay}} nuovi al giorno · {{extraPerDay}} ripassi extra",
+      "break": "pausa ogni {{minutes}} min",
+      "retention": "Ritenzione obiettivo {{percent}}%",
+      "notApplied": "La ritenzione obiettivo non è ancora applicata: il ripasso usa il valore predefinito. Il ripasso extra non cambia lo stato SRS."
     }
   },
   "update": {
