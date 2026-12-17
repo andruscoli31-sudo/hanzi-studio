@@ -4,6 +4,12 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import type { HskAutoAddSummary } from '../../core/hskAuto';
+import {
+  dailyGoals,
+  readWritingGoal,
+  SETTING_WRITING_GOAL,
+} from '../../core/homeProgress';
+import { HomeOverview } from './HomeOverview';
 import { useStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import { buildSessionPlan } from '../../core/studyQueue';
@@ -57,6 +63,20 @@ export function TodayPage() {
     async (repo) => (settings ? loadToday(repo, settings) : undefined),
     [settings],
   );
+  const { data: home } = useRepoQuery(async (repo) => {
+    const [progress, streak, writing, categories] = await Promise.all([
+      repo.getHomeProgress(),
+      repo.getStreakDays(),
+      repo.getSetting<number>(SETTING_WRITING_GOAL),
+      repo.listCategories(),
+    ]);
+    return {
+      progress,
+      streak,
+      writingTarget: readWritingGoal(writing),
+      categories,
+    };
+  }, []);
 
   const greeting = t(`today.greeting.${greetingKey(new Date().getHours())}`);
   if (!settings || !data) {
@@ -105,6 +125,26 @@ export function TodayPage() {
   return (
     <section>
       <h1>{greeting}</h1>
+
+      {home && data && (
+        <HomeOverview
+          canStart={data.plan.items.length > 0}
+          categories={home.categories}
+          progress={home.progress}
+          streak={home.streak}
+          goals={dailyGoals(
+            {
+              newTarget: settings.newCardsPerDay,
+              reviewTarget:
+                data.plan.plannedByBucket.due +
+                data.plan.plannedByBucket.error +
+                data.plan.plannedByBucket.weak,
+              writingTarget: home.writingTarget,
+            },
+            home.progress,
+          )}
+        />
+      )}
 
       {autoAdded && autoAdded.count > 0 && (
         <div
@@ -177,11 +217,7 @@ export function TodayPage() {
             {reason}
           </p>
         )}
-        {plan.items.length > 0 ? (
-          <Link className="button" to="/allenamento/sessione?modo=oggi">
-            {t('today.start')}
-          </Link>
-        ) : (
+        {plan.items.length === 0 && (
           <>
             <p>{t('today.nothing')}</p>
             <Link className="button button--secondary" to="/allenamento">

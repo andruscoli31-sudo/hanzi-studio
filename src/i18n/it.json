@@ -93,6 +93,13 @@
       "extraPerDay": "Revisioni extra al giorno (ripasso infinito)",
       "extraUpdatesState": "Le revisioni extra aggiornano lo stato delle carte",
       "extraUpdatesStateHint": "Spento (consigliato): le revisioni extra non cambiano le scadenze."
+    },
+    "goals": {
+      "title": "Obiettivi del giorno",
+      "writing": "Scrittura: esercizi al giorno",
+      "writingHint": "Predefinito: 10. Va da 0 a 200.",
+      "newHint": "Le nuove parole si impostano nella sezione «Ripasso» qui sopra (predefinito: 10).",
+      "reviewHint": "I ripassi vengono dal piano di studio e non si impostano."
     }
   },
   "update": {
@@ -1177,5 +1184,44 @@
   },
   "layoutPrompt": {
     "defaultText": "Prepara una scheda di studio con queste parole cinesi per uno studente italiano (livello HSK circa {{level}}). Usa i caratteri semplificati e scrivi sempre il pinyin con i toni.\nRispondi con queste sezioni, una sotto l'altra:\nTITOLO: un titolo breve\nTESTO: un breve testo in cinese che usa le parole\nPINYIN: il pinyin del testo\nTRADUZIONE: la traduzione in italiano\nPAROLE DA ESERCITARE: l'elenco delle parole con una frase d'esempio per ciascuna\n\nParole:\n{{words}}"
+  },
+  "home": {
+    "overview": {
+      "title": "Avanzamento di oggi"
+    },
+    "ring": {
+      "alt": "Hai fatto {{done}} su {{total}} obiettivi di oggi",
+      "done": "{{done}} di {{total}}"
+    },
+    "streak_one": "giorno di fila",
+    "streak_other": "giorni di fila",
+    "actions": {
+      "review": "Inizia ripasso",
+      "infinite": "Ripasso infinito",
+      "writing": "Scrittura",
+      "nothing": "Oggi non c'è nulla in scadenza: puoi fare il ripasso infinito o la scrittura."
+    },
+    "filter": {
+      "label": "Su cosa lavorare",
+      "all": "Tutte le categorie",
+      "hint": "Le parole nuove della categoria scelta vengono prima; i ripassi restano quelli in scadenza."
+    },
+    "goals": {
+      "title": "Obiettivi di oggi",
+      "new": "Nuove parole",
+      "review": "Ripassi",
+      "writing": "Scrittura",
+      "missing_one": "manca {{count}}",
+      "missing_other": "mancano {{count}}",
+      "reached": "fatto",
+      "hint": "Le nuove parole e i ripassi vengono dal piano di studio; la scrittura si imposta in Impostazioni."
+    },
+    "progress": {
+      "title": "Progressi di oggi",
+      "learned_one": "Oggi hai imparato {{count}} parola",
+      "learned_other": "Oggi hai imparato {{count}} parole",
+      "consolidated_one": "Oggi hai consolidato {{count}} parola",
+      "consolidated_other": "Oggi hai consolidato {{count}} parole"
+    }
   }
 }

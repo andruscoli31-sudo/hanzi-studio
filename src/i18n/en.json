@@ -93,6 +93,13 @@
       "extraPerDay": "Extra reviews per day (infinite review)",
       "extraUpdatesState": "Extra reviews update card state",
       "extraUpdatesStateHint": "Off (recommended): extra reviews don't change due dates."
+    },
+    "goals": {
+      "title": "Daily goals",
+      "writing": "Writing: exercises per day",
+      "writingHint": "Default: 10. Range 0 to 200.",
+      "newHint": "New words are set in the Review section above (default: 10).",
+      "reviewHint": "Reviews come from the study plan and are not set here."
     }
   },
   "update": {
@@ -1177,5 +1184,44 @@
   },
   "layoutPrompt": {
     "defaultText": "Prepare a study sheet with these Chinese words for an Italian student (about HSK level {{level}}). Use simplified characters and always write pinyin with tone marks.\nAnswer with these sections, one under the other:\nTITOLO: a short title\nTESTO: a short Chinese text that uses the words\nPINYIN: the pinyin of the text\nTRADUZIONE: the Italian translation\nPAROLE DA ESERCITARE: the list of words with one example sentence each\n\nWords:\n{{words}}"
+  },
+  "home": {
+    "overview": {
+      "title": "Today's progress"
+    },
+    "ring": {
+      "alt": "You have done {{done}} of {{total}} goals today",
+      "done": "{{done}} of {{total}}"
+    },
+    "streak_one": "day in a row",
+    "streak_other": "days in a row",
+    "actions": {
+      "review": "Start review",
+      "infinite": "Endless review",
+      "writing": "Writing",
+      "nothing": "Nothing is due today: you can do endless review or writing."
+    },
+    "filter": {
+      "label": "What to work on",
+      "all": "All categories",
+      "hint": "New words from the chosen category come first; reviews are still the ones due."
+    },
+    "goals": {
+      "title": "Today's goals",
+      "new": "New words",
+      "review": "Reviews",
+      "writing": "Writing",
+      "missing_one": "{{count}} left",
+      "missing_other": "{{count}} left",
+      "reached": "done",
+      "hint": "New words and reviews come from the study plan; the writing goal is set in Settings."
+    },
+    "progress": {
+      "title": "Today's progress",
+      "learned_one": "Today you learned {{count}} word",
+      "learned_other": "Today you learned {{count}} words",
+      "consolidated_one": "Today you consolidated {{count}} word",
+      "consolidated_other": "Today you consolidated {{count}} words"
+    }
   }
 }

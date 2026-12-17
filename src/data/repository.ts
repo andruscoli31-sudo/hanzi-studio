@@ -25,6 +25,7 @@ import type { ListeningOutcome } from '../core/listening';
 import type { AudioMeta } from '../core/audio';
 import type { GrammarOutcome, GrammarReview, GrammarState } from '../core/grammar';
 import type { StudyData } from '../core/studyQueue';
+import type { HomeProgress } from '../core/homeProgress';
 import type { HskAutoAddSummary } from '../core/hskAuto';
 import type { DraftChange } from '../core/drafts';
 
@@ -129,6 +130,8 @@ export interface ReviewResult {
 }
 
 /** Conteggi di oggi per la schermata Oggi (solo numeri, nessun grafico). */
+export type { HomeProgress } from '../core/homeProgress';
+
 export interface TodayStats {
   cardsSeen: number;
   sessionsCompleted: number;
@@ -243,6 +246,10 @@ export interface ArchiveRepository {
   startSession(mode: SessionMode, plannedCount: number): Promise<StudySession>;
   finishSession(id: string): Promise<StudySession | null>;
   getTodayStats(now?: Date): Promise<TodayStats>;
+  /** Progressi di oggi per la Home: parole introdotte, consolidate, ripassi e scrittura. */
+  getHomeProgress(now?: Date): Promise<HomeProgress>;
+  /** Serie di giorni con almeno una risposta, fino a oggi (per l'anello della Home). */
+  getStreakDays(now?: Date): Promise<number>;
   /** Legge i dati per la pagina Statistiche, usando gli indici per leggere solo le finestre recenti. */
   loadStatsData(now?: Date): Promise<StatsData>;
   /** Azzera stati e storico del ripasso (non l'archivio); lascia un evento "srs.reset". */
