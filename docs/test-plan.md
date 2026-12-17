@@ -144,3 +144,18 @@ Prima:
    - Fai un ripasso di un lemma importato: l'intervallo proposto è coerente con quello della vecchia app, non riparte da zero.
 8. **Seconda importazione**: importa di nuovo lo stesso file. L'anteprima mostra 0 lemmi nuovi e tutto «già presente»; dopo la conferma i conteggi dell'Archivio non cambiano.
 9. **Offline**: con la modalità aereo l'intero import funziona uguale.
+
+## 14. Modello HSK 3.0 e scrittura a mano (fase 5)
+
+Da fare sul telefono, con l'app installata (PWA) e l'archivio reale.
+
+1. **Migrazione HSK**: dopo l'aggiornamento, in Archivio nessun lemma ha più un livello HSK 1–6 di prima. Filtra per tag `hsk2.0-1`: compaiono i lemmi che prima erano HSK 1. In Statistiche, le righe vanno da HSK 1 a HSK 9.
+2. **Livello manuale**: modifica un lemma e imposta il livello 7. Il modulo offre i livelli da 1 a 9; il lemma mostra «HSK 7».
+3. **Area di scrittura**: in Allenamento scegli solo «Scrittura». Scrivi un carattere che conosci (per esempio 十) con il dito, nell'ordine giusto. I tratti sono fluidi, ogni tratto accettato resta disegnato, e alla fine compare «Corretto» con il carattere e il pinyin nel riquadro di riferimento. Scegli «Bene».
+4. **Errore di ordine**: con un carattere a due o più tratti, disegna per primo un tratto che viene dopo. Compare «errore di ordine»; premi «Non lo so». Compaiono «Sbagliato · errore grafico», il carattere corretto con il pinyin e «Avanti». La risposta conta come «Di nuovo».
+5. **Cancellazioni**: disegna due tratti giusti, premi «Cancella ultimo tratto» (il conteggio scende di uno), poi «Cancella tutto» (torna a 0). Mentre disegni, la pagina non scorre e lo swipe del ripasso non scatta.
+6. **Schermo intero**: «Schermo intero» ingrandisce l'area; «Metà schermo» la riporta com'era. Il disegno funziona in entrambi i casi e in verticale e orizzontale.
+7. **Candidati e tempo**: alla fine compaiono 3 candidati con il pinyin. Toccandone uno, l'app dice se è il carattere atteso. Il tempo di riconoscimento mostrato è sotto 1 secondo (atteso: pochi millisecondi). Annota il valore e il modello del telefono.
+8. **Ordine dei tratti**: «Mostra l'ordine dei tratti» anima il carattere. Con «riduci movimento» attivo nel telefono, il carattere compare senza animazione.
+9. **Offline**: con la modalità aereo, i caratteri già scritti una volta funzionano. Un carattere mai usato mostra «Dati dei tratti non disponibili» e si può rispondere «Non lo so».
+10. **Stato di ripasso**: in Oggi compare «Scrittura» tra le competenze in scadenza il giorno dopo per i lemmi scritti; il riconoscimento degli stessi lemmi non cambia.
