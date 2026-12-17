@@ -23,6 +23,7 @@ import type {
   StudySession,
 } from '../core/model';
 import { scheduleReview } from '../core/srs';
+import { MONTH_DAYS, WEEK_DAYS, windowStart } from '../core/stats';
 import { ERROR_WINDOW_MS, startOfLocalDay } from '../core/studyQueue';
 import type { StudyData } from '../core/studyQueue';
 import { clozeSegments } from '../core/exercises';
@@ -40,6 +41,7 @@ import type {
   ReviewInput,
   ReviewResult,
   TagWithCount,
+  StatsData,
   TodayStats,
 } from './repository';
 
@@ -1023,6 +1025,26 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return {
       cardsSeen,
       sessionsCompleted: sessions.filter((s) => s.endedAt && s.completedCount > 0).length,
+    };
+  }
+
+  async loadStatsData(now: Date = this.now()): Promise<StatsData> {
+    const cache = await this.load();
+    const monthStart = windowStart(now, MONTH_DAYS).toISOString();
+    const weekStart = windowStart(now, WEEK_DAYS).toISOString();
+    const [states, reviews, keys, sessions] = await Promise.all([
+      this.db.srsStates.toArray(),
+      this.db.reviews.where('answeredAt').aboveOrEqual(monthStart).toArray(),
+      // Solo le chiavi dell'indice: non si leggono le righe complete (con lo stato precedente).
+      this.db.reviews.orderBy('answeredAt').keys(),
+      this.db.sessions.where('startedAt').aboveOrEqual(weekStart).toArray(),
+    ]);
+    return {
+      lemmas: cache.indexed.map((i) => i.lemma),
+      states,
+      reviews,
+      reviewTimestamps: keys.map(String),
+      sessions,
     };
   }
 
