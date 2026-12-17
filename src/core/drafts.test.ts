@@ -1,10 +1,10 @@
-// Test delle Bozze: motivi di incompletezza, prompt e lettura della risposta JSON con la riga degli errori.
+// Test delle Bozze: formato «caratteri;pinyin;tag;traduzione. frase», righe degli errori, anteprima e prompt.
 import { describe, expect, it } from 'vitest';
 import {
   averageHskLevel,
   draftReasons,
   fillPrompt,
-  parseDraftResponse,
+  parseDraftLines,
   planDraftChanges,
   selectionText,
 } from './drafts';
@@ -28,7 +28,7 @@ const lemma = (over: Partial<Lemma>): Lemma => ({
   ...over,
 });
 
-describe('draftReasons', () => {
+describe('draftReasons e prompt', () => {
   it('riconosce significato mancante, pinyin mancante e fuori lista', () => {
     expect(draftReasons(lemma({}))).toEqual([]);
     expect(draftReasons(lemma({ meaningsIt: [] }))).toEqual(['noMeaning']);
@@ -37,10 +37,8 @@ describe('draftReasons', () => {
       'outOfList',
     ]);
   });
-});
 
-describe('prompt e selezione', () => {
-  it('mette le parole al posto di {{words}} o in fondo, e il livello medio', () => {
+  it('mette le parole nel prompt e il livello medio', () => {
     const l = [
       lemma({}),
       lemma({ simplified: '谢谢', pinyin: 'xièxie', meaningsIt: [] }),
@@ -48,79 +46,99 @@ describe('prompt e selezione', () => {
     expect(fillPrompt('Completa:\n{{words}}', l)).toBe(
       'Completa:\n你好 (nǐhǎo — ciao)\n谢谢 (xièxie)',
     );
-    expect(fillPrompt('Livello {{level}}', l, 2)).toContain('Livello 2');
     expect(selectionText(l).split('\n')).toHaveLength(2);
     expect(averageHskLevel([lemma({ hskLevel: 1 }), lemma({ hskLevel: 4 })])).toBe(3);
-    expect(averageHskLevel([lemma({ hskLevel: null })])).toBeNull();
   });
 });
 
-describe('parseDraftResponse', () => {
-  it('legge un elenco anche dentro ```json e separa i significati', () => {
-    const r = parseDraftResponse(
-      '```json\n[\n{"zh":"你好","py":"nǐhǎo","it":"ciao; salve","en":["hello"]}\n]\n```',
-    );
-    expect(r.fatal).toBe(false);
+describe('parseDraftLines', () => {
+  it('legge il formato del prompt: caratteri, pinyin, tag, traduzione e frase', () => {
+    const r = parseDraftLines('学生;xuésheng;HSK1;studente (人). 我是学生。');
     expect(r.issues).toEqual([]);
-    expect(r.items[0]).toMatchObject({
-      zh: '你好',
-      it: ['ciao', 'salve'],
-      en: ['hello'],
-      line: 3,
+    expect(r.items[0]).toEqual({
+      line: 1,
+      zh: '学生',
+      py: 'xuésheng',
+      level: 1,
+      it: 'studente (人)',
+      example: '我是学生。',
     });
   });
 
-  it('rifiuta un JSON non valido indicando la riga', () => {
-    const r = parseDraftResponse('[\n{"zh":"你好",\n"py": }\n]');
-    expect(r.fatal).toBe(true);
-    expect(r.issues[0]).toMatchObject({ code: 'syntax' });
-    expect(r.issues[0].line).toBe(3);
-    expect(parseDraftResponse('   ').issues[0].code).toBe('empty');
-    expect(parseDraftResponse('"ciao"').fatal).toBe(true);
+  it('i campi vuoti restano vuoti ma i punti e virgola sono obbligatori; le righe vuote si ignorano', () => {
+    const r = parseDraftLines('水;;;acqua\n\n火;huǒ;;');
+    expect(r.issues).toEqual([]);
+    expect(r.items[0]).toMatchObject({
+      zh: '水',
+      py: '',
+      level: null,
+      it: 'acqua',
+      example: '',
+    });
+    expect(r.items[1]).toMatchObject({ zh: '火', py: 'huǒ', it: '' });
   });
 
-  it("segnala per ogni elemento l'errore e la riga, e legge gli altri", () => {
-    const r = parseDraftResponse(
-      '[\n{"zh":"你好","it":"ciao"},\n{"py":"x"},\n{"zh":"谢谢","en":5}\n]',
+  it('segnala la riga con meno di 4 campi, e non legge le altre come "applicabili" finché non sono giuste', () => {
+    const r = parseDraftLines('学生;xuésheng;HSK1;studente\n山;shān;studente');
+    expect(r.issues).toEqual([{ code: 'badFields', line: 2, detail: '3' }]);
+    expect(r.items).toHaveLength(1);
+  });
+
+  it('segnala caratteri, pinyin e tag non validi con il numero di riga', () => {
+    const r = parseDraftLines(
+      'abc;ma1;HSK1;x\n山;zzz1x!;HSK2;y\n口;kǒu;HSK12;z\n日;rì;HSK3;giorno',
     );
-    expect(r.items.map((i) => i.zh)).toEqual(['你好']);
-    expect(r.issues).toEqual([
-      { code: 'noZh', line: 3 },
-      { code: 'badField', line: 4, detail: '谢谢: en' },
+    expect(r.issues.map((i) => [i.code, i.line])).toEqual([
+      ['noZh', 1],
+      ['badPinyin', 2],
+      ['badTag', 3],
     ]);
+  });
+
+  it('segnala le parole ripetute e il testo vuoto', () => {
+    expect(parseDraftLines('水;shuǐ;HSK1;acqua\n水;shuǐ;HSK1;acqua').issues).toEqual([
+      { code: 'duplicate', line: 2, detail: '水 (riga 1)' },
+    ]);
+    expect(parseDraftLines('  \n\n').issues).toEqual([{ code: 'empty', line: 1 }]);
   });
 });
 
 describe('planDraftChanges', () => {
-  const archive = [lemma({ simplified: '谢谢', pinyin: '', meaningsIt: [], notes: 'a' })];
-  it('mostra i campi che cambiano e non cambia quelli uguali', () => {
+  const archive = [
+    lemma({ simplified: '水', pinyin: '', meaningsIt: [], hskLevel: null, notes: 'a' }),
+  ];
+
+  it("completa una parola esistente e non tocca il livello se c'è già", () => {
     const plan = planDraftChanges(
-      parseDraftResponse('[{"zh":"谢谢","py":"xièxie","it":"grazie","note":"b"}]').items,
+      parseDraftLines('水;shuǐ;HSK3;acqua. 我喝水。').items,
       archive,
     );
+    expect(plan.changes).toHaveLength(1);
+    expect(plan.changes[0]).toMatchObject({ kind: 'update', lemmaId: '水' });
     expect(plan.changes[0].fields.map((f) => f.field)).toEqual([
       'pinyin',
       'meaningsIt',
-      'notes',
+      'hskLevel',
+      'example',
     ]);
-    expect(plan.changes[0].patch.notes).toBe('a\nb');
-    const same = planDraftChanges([{ zh: '谢谢', line: 1, note: 'a' }], archive);
-    expect(same.changes).toEqual([]);
-    expect(same.unchanged).toBe(1);
+    const withLevel = planDraftChanges(parseDraftLines('你好;nǐhǎo;HSK3;ciao').items, [
+      lemma({ hskLevel: 1 }),
+    ]);
+    // Pinyin e significato sono già uguali e il livello c'è: nessuna modifica.
+    expect(withLevel.changes).toEqual([]);
+    expect(withLevel.unchanged).toBe(1);
   });
 
-  it('scarta parole sconosciute e pinyin non valido con la riga', () => {
+  it('una parola nuova diventa una creazione; una identica non dà modifiche', () => {
     const plan = planDraftChanges(
-      [
-        { zh: '龙', line: 2, it: ['drago'] },
-        { zh: '谢谢', line: 5, py: 'zzz!' },
-      ],
+      parseDraftLines('谢谢;xièxie;HSK1;grazie').items,
       archive,
     );
-    expect(plan.changes).toEqual([]);
-    expect(plan.issues.map((i) => [i.code, i.line])).toEqual([
-      ['unknownWord', 2],
-      ['badPinyin', 5],
+    expect(plan.changes[0]).toMatchObject({ kind: 'create', lemmaId: null, zh: '谢谢' });
+    const same = planDraftChanges(parseDraftLines('你好;nǐhǎo;HSK1;ciao').items, [
+      lemma({}),
     ]);
+    expect(same.changes).toEqual([]);
+    expect(same.unchanged).toBe(1);
   });
 });

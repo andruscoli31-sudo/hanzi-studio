@@ -2,6 +2,12 @@
 
 # Changelog
 
+## Non rilasciato — PR D: Bozze
+
+- Bozze: «+» per aggiungere parola, frase o testo; «Copia tutto per l'AI» copia il prompt modificabile; lista con data, matita e cestino.
+- Risposta dell'AI solo nel formato `caratteri;pinyin;tag;traduzione. frase d'esempio`: righe sbagliate indicate con il numero, nessuna modifica finché non è tutto a posto; anteprima e conferma.
+- Il JSON di R2 è tolto.
+
 ## Non rilasciato — PR C: Home
 
 - Anello dell'avanzamento di oggi, serie di giorni con almeno un ripasso.
@@ -25,7 +31,7 @@
 - Schema Dexie v9 con migrazione `upgradeV8toV9`, preceduta da una copia di sicurezza automatica in IndexedDB (`hanzi-studio-backup`, ultime 3, scaricabile da Impostazioni); se la copia fallisce la migrazione non parte.
 - Griglia HSK 3.0 (Archivio → Griglia HSK) con parole iniziate, aggiunte e mancanti; «Studia» aggiunge la parola e la manda alle Bozze.
 - Aggiunta automatica: sotto la soglia di parole nuove (10 di base) si aggiunge la decina successiva; riepilogo in Oggi; spegnibile in Impostazioni.
-- Bozze: parole incomplete, «Copia per l'AI» con prompt modificabile, lettura della risposta JSON con la riga degli errori, anteprima e conferma.
+- Bozze: parole incomplete, «Copia per l'AI» con prompt modificabile, lettura della risposta con la riga degli errori, anteprima e conferma (formato con punto e virgola, da PR D).
 - Archivio: «Seleziona», «Copia selezionate», «Copia prompt impaginazione», filtro e segno «fuori lista».
 
 ## Non rilasciato — R1: ripasso veloce

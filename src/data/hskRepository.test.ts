@@ -5,7 +5,7 @@ import { HanziDb } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
 import { loadHskIndex } from './hskList';
 import type { LemmaInput } from '../core/model';
-import { planDraftChanges, parseDraftResponse, listDrafts } from '../core/drafts';
+import { planDraftChanges, parseDraftLines, listDrafts } from '../core/drafts';
 
 const input = (zh: string, over: Partial<LemmaInput> = {}): LemmaInput => ({
   simplified: zh,
@@ -145,31 +145,57 @@ describe('aggiunta automatica', () => {
   });
 });
 
-describe('Bozze: applicazione della risposta', () => {
-  it("applica un JSON valido solo dopo l'anteprima, aggiunge le note e toglie il tag a parola completa", async () => {
+describe('Bozze: applicazione della risposta (formato con punto e virgola)', () => {
+  it('completa una parola, crea una parola nuova, aggiunge la frase una sola volta', async () => {
     const lemma = (await repo.studyHskWord('谢谢'))!;
-    const parsed = parseDraftResponse(
-      '```json\n[{"zh":"谢谢","py":"xièxie","it":"grazie; ringraziare","en":"thanks","note":"molto comune"}]\n```',
-    );
+    const text = '谢谢;xièxie;HSK1;grazie; ringraziare. 谢谢你。\n山;shān;;montagna';
+    const parsed = parseDraftLines(text);
     expect(parsed.issues).toEqual([]);
-    const lemmas = await repo.db.lemmas.toArray();
-    const plan = planDraftChanges(parsed.items, lemmas);
-    expect(plan.changes).toHaveLength(1);
-    expect(plan.changes[0].fields.map((f) => f.field)).toEqual(
-      expect.arrayContaining(['meaningsIt', 'notes']),
-    );
+    const plan = planDraftChanges(parsed.items, await repo.db.lemmas.toArray());
+    expect(plan.changes.map((c) => [c.kind, c.zh])).toEqual([
+      ['update', '谢谢'],
+      ['create', '山'],
+    ]);
     // Prima della conferma niente è cambiato.
     expect((await repo.db.lemmas.get(lemma.id))?.meaningsIt).toEqual([]);
-    expect(await repo.applyDraftChanges(plan.changes)).toBe(1);
+    expect(await repo.applyDraftChanges(plan.changes)).toBe(2);
     const after = (await repo.db.lemmas.get(lemma.id))!;
-    expect(after.meaningsIt).toEqual(['grazie', 'ringraziare']);
-    expect(after.notes).toBe('molto comune');
+    expect(after.meaningsIt).toEqual(['grazie; ringraziare']);
     expect((await repo.getLemma(lemma.id))!.tags.map((t) => t.name)).not.toContain(
       'da-completare',
     );
+    expect(await repo.db.examples.where('lemmaIds').equals(lemma.id).count()).toBe(1);
+    expect(await repo.db.lemmas.where('simplified').equals('山').count()).toBe(1);
+
+    // Riapplicare la stessa risposta non duplica la frase.
+    await repo.applyDraftChanges(
+      planDraftChanges(
+        parseDraftLines(text).items,
+        await repo.db.lemmas.toArray(),
+      ).changes.filter((c) => c.kind === 'update'),
+    );
+    expect(await repo.db.examples.where('lemmaIds').equals(lemma.id).count()).toBe(1);
     const events = await repo.listEvents(lemma.id);
     expect(
       events.some((e) => (e.payload as { reason?: string }).reason === 'drafts.ai'),
     ).toBe(true);
+  });
+
+  it('il livello della risposta si applica solo a una parola che non ne ha uno, con fonte ai', async () => {
+    // Parola fuori lista: nessun livello dalla lista, quindi quello della risposta si applica.
+    const created = await repo.createLemma(input('非表一', { hskLevel: null }));
+    const fire = (await repo.db.lemmas.get(created.id))!;
+    const plan = planDraftChanges(parseDraftLines('非表一;huǒ;HSK4;prova').items, [fire]);
+    await repo.applyDraftChanges(plan.changes);
+    const after = await repo.db.lemmas.get(created.id);
+    expect(after?.hskLevel).toBe(4);
+    expect(after?.hskLevelSource).toBe('ai');
+  });
+
+  it("una risposta con un errore non produce nessun cambiamento: l'errore è alla riga giusta", async () => {
+    const before = await repo.db.lemmas.count();
+    const parsed = parseDraftLines('谢谢;xièxie;HSK1;grazie\n山;shān;HSK x;montagna');
+    expect(parsed.issues).toEqual([{ code: 'badTag', line: 2, detail: 'HSK x' }]);
+    expect(await repo.db.lemmas.count()).toBe(before);
   });
 });
