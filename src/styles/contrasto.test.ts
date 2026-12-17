@@ -42,7 +42,7 @@ const coppie: [string, string][] = [
 const colori = [
   'sec-train',
   'sec-dict',
-  'sec-drafts',
+  'sec-drafts-text',
   'sec-stats',
   'sec-settings',
   'comp-recognition',
@@ -54,6 +54,8 @@ const colori = [
   'comp-production',
   'comp-grammar',
 ];
+// Colore non di testo (icone, barre): contrasto minimo 3:1 come da WCAG 1.4.11.
+const nonTesto = ['sec-drafts'] as const;
 const coppieColori: [string, string][] = colori.flatMap((c): [string, string][] => [
   [c, 'color-surface'],
   [c, 'color-bg'],
@@ -66,6 +68,12 @@ describe.each([
   it.each([...coppie, ...coppieColori])('%s su %s ≥ 4,5:1', (fg, bg) => {
     expect(contrasto(v[fg], v[bg])).toBeGreaterThanOrEqual(4.5);
   });
+  it.each(nonTesto.map((c): [string, string] => [c, 'color-surface']))(
+    '%s su %s ≥ 3:1 (non testo)',
+    (fg, bg) => {
+      expect(contrasto(v[fg], v[bg])).toBeGreaterThanOrEqual(3);
+    },
+  );
   // Testo sul colore pieno (pulsanti, segnalini): il colore di testo dell'accento di quel tema.
   it.each(colori)("testo dell'accento su %s ≥ 4,5:1", (c) => {
     expect(contrasto(v['color-accent-contrast'], v[c])).toBeGreaterThanOrEqual(4.5);

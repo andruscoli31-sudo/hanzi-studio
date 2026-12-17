@@ -1760,3 +1760,97 @@ fieldset.field {
   align-items: center;
   gap: var(--space-2);
 }
+
+/* ---- Stile della vecchia app (PR K): titoli di pagina, pulsante indietro, tab a pillola, tendine a tutta larghezza ---- */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-4);
+}
+.page-head__back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.page-title {
+  position: relative;
+  margin: 0;
+  padding-left: var(--space-3);
+  font-size: var(--text-2xl);
+}
+/* Barra verticale colorata a sinistra del titolo: il colore è quello della sezione (data-sec). */
+.page-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  bottom: 0.15em;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--sec, var(--color-accent));
+}
+[data-sec='train'] {
+  --sec: var(--sec-train);
+}
+[data-sec='dict'] {
+  --sec: var(--sec-dict);
+}
+[data-sec='drafts'] {
+  --sec: var(--sec-drafts);
+}
+[data-sec='stats'] {
+  --sec: var(--sec-stats);
+}
+[data-sec='settings'] {
+  --sec: var(--sec-settings);
+}
+
+.pill-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-4);
+}
+.pill-tab {
+  font: inherit;
+  min-height: 2.5rem;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.pill-tab[aria-selected='true'],
+.pill-tab[aria-pressed='true'] {
+  border-color: var(--sec, var(--color-accent));
+  box-shadow: inset 0 0 0 1px var(--sec, var(--color-accent));
+  font-weight: 600;
+}
+
+/* Tendine a tutta larghezza, con bordo sottile e freccia (come «Mese» nella vecchia app). */
+.field select.input,
+select.input {
+  width: 100%;
+  appearance: none;
+  padding-right: var(--space-5);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%),
+    linear-gradient(135deg, var(--color-text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 14px) 55%,
+    calc(100% - 9px) 55%;
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+}
