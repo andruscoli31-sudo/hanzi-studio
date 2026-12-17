@@ -777,6 +777,28 @@
       "accuracyHint": "Corretta = Bene o Facile.",
       "gridTitle": "Perché la griglia può sembrare vuota",
       "gridText": "La griglia di costanza conta i giorni in cui hai risposto, sia nel ripasso normale sia nel ripasso infinito. Un giorno con solo ripasso infinito compare, e non interrompe la serie."
+    },
+    "tabs": {
+      "label": "Vista delle statistiche",
+      "progress": "Andamento",
+      "hskWords": "Parole HSK"
+    },
+    "tiles": {
+      "label": "Riepilogo in riquadri",
+      "summaryLine": "Tempo di studio (ultimi 7 giorni): {{minutes}} min · risposte negli ultimi 30 giorni: {{answers}}",
+      "total": "totali",
+      "new": "nuove",
+      "learning": "in apprendimento",
+      "known": "consolidate",
+      "overdue": "da ripassare",
+      "toRecover": "da recuperare",
+      "srsCorrect": "corrette SRS",
+      "exerciseCorrect": "corrette esercizi",
+      "forgotten": "dimenticate",
+      "learned7": "apprese 7 giorni",
+      "learned30": "apprese 30 giorni",
+      "streak": "giorni di serie",
+      "skipped": "saltate per ora"
     }
   },
   "legacy": {

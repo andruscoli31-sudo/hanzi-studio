@@ -777,6 +777,28 @@
       "accuracyHint": "Correct = Good or Easy.",
       "gridTitle": "Why the grid can look empty",
       "gridText": "The consistency grid counts the days you answered, both in normal review and in extra review. A day with only extra review shows up and does not break the streak."
+    },
+    "tabs": {
+      "label": "Statistics view",
+      "progress": "Progress",
+      "hskWords": "HSK words"
+    },
+    "tiles": {
+      "label": "Summary tiles",
+      "summaryLine": "Study time (last 7 days): {{minutes}} min · answers in the last 30 days: {{answers}}",
+      "total": "total",
+      "new": "new",
+      "learning": "learning",
+      "known": "consolidated",
+      "overdue": "due",
+      "toRecover": "to recover",
+      "srsCorrect": "SRS correct",
+      "exerciseCorrect": "exercises correct",
+      "forgotten": "forgotten",
+      "learned7": "learned 7 days",
+      "learned30": "learned 30 days",
+      "streak": "day streak",
+      "skipped": "skipped for now"
     }
   },
   "legacy": {

@@ -4,6 +4,7 @@ import { PageHeading } from '../../app/PageHeading';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
 import { computeStats } from '../../core/stats';
+import { summaryTiles } from '../../core/statsTiles';
 import {
   CONSOLIDATED_DAYS,
   consolidatedByWeek,
@@ -300,6 +301,7 @@ export function StatsPage() {
   const { t, i18n } = useTranslation();
   const { data } = useRepoQuery(loadStats, []);
   const [openLevel, setOpenLevel] = useState<number | 'none' | undefined>(undefined);
+  const [tab, setTab] = useState<'andamento' | 'hsk'>('andamento');
 
   if (!data) {
     return (
@@ -321,159 +323,207 @@ export function StatsPage() {
         <Link to="/statistiche/approfondimento">{t('stats.deep.open')}</Link>
       </p>
 
-      <div className="stats__grid">
-        <div className="card" aria-labelledby="stats-summary">
-          <h2 id="stats-summary">{t('stats.summary.title')}</h2>
-          <dl className="info-list">
-            <dt>{t('stats.summary.total')}</dt>
-            <dd data-testid="lemmas-total">{s.lemmas.total}</dd>
-            <dt>{t('stats.summary.active')}</dt>
-            <dd data-testid="lemmas-active">{s.lemmas.active}</dd>
-            <dt>{t('stats.summary.archived')}</dt>
-            <dd data-testid="lemmas-archived">{s.lemmas.archived}</dd>
-          </dl>
-        </div>
+      <div className="pill-tabs" role="group" aria-label={t('stats.tabs.label')}>
+        <button
+          type="button"
+          className="pill-tab"
+          aria-pressed={tab === 'andamento'}
+          onClick={() => setTab('andamento')}
+        >
+          {t('stats.tabs.progress')}
+        </button>
+        <button
+          type="button"
+          className="pill-tab"
+          aria-pressed={tab === 'hsk'}
+          onClick={() => setTab('hsk')}
+        >
+          {t('stats.tabs.hskWords')}
+        </button>
+      </div>
 
-        <div className="card" aria-labelledby="stats-hsk">
-          <h2 id="stats-hsk">{t('stats.hsk.title')}</h2>
-          <p className="muted small">{t('stats.hsk.hint')}</p>
-          <ul className="plain-list stat-rows">
-            {s.hsk.levels.map((row) => (
-              <HskRowView
-                key={row.level}
-                row={row}
-                open={openLevel === row.level}
-                onToggle={() =>
-                  setOpenLevel(
-                    openLevel === row.level ? undefined : (row.level ?? undefined),
-                  )
-                }
-                lemmas={lemmas}
-                states={states}
-              />
-            ))}
-            {s.hsk.noLevel.total > 0 && (
-              <HskRowView
-                row={s.hsk.noLevel}
-                open={openLevel === 'none'}
-                onToggle={() => setOpenLevel(openLevel === 'none' ? undefined : 'none')}
-                lemmas={lemmas}
-                states={states}
-              />
-            )}
-          </ul>
-        </div>
-
-        <div className="card" aria-labelledby="stats-review">
-          <h2 id="stats-review">{t('stats.review.title')}</h2>
-          <dl className="info-list">
-            <dt>{t('stats.review.today')}</dt>
-            <dd data-testid="reviews-today">{s.counts.today}</dd>
-            <dt>{t('stats.review.last7')}</dt>
-            <dd data-testid="reviews-7">{s.counts.last7}</dd>
-            <dt>{t('stats.review.last30')}</dt>
-            <dd data-testid="reviews-30">{s.counts.last30}</dd>
-            <dt>{t('stats.review.accuracy')}</dt>
-            <dd data-testid="accuracy">
-              {s.accuracy.percent === null
-                ? t('stats.review.insufficient', { count: s.accuracy.trials })
-                : t('stats.review.accuracyValue', {
-                    percent: s.accuracy.percent,
-                    count: s.accuracy.trials,
-                  })}
-            </dd>
-            <dt>{t('stats.review.overdue')}</dt>
-            <dd data-testid="due-overdue">{s.due.overdue}</dd>
-            <dt>{t('stats.review.next7')}</dt>
-            <dd data-testid="due-next7">{s.due.next7}</dd>
-          </dl>
-          <p className="muted small">{t('stats.review.hint')}</p>
-        </div>
-
-        <div className="card" aria-labelledby="stats-extra">
-          <h2 id="stats-extra">{t('stats.extra.title')}</h2>
-          <dl className="info-list">
-            <dt>{t('stats.review.today')}</dt>
-            <dd data-testid="extra-today">{s.extra.today}</dd>
-            <dt>{t('stats.review.last7')}</dt>
-            <dd data-testid="extra-7">{s.extra.last7}</dd>
-            <dt>{t('stats.review.last30')}</dt>
-            <dd data-testid="extra-30">{s.extra.last30}</dd>
-          </dl>
-          <p className="muted small">{t('stats.extra.hint')}</p>
-        </div>
-
-        <div className="card" aria-labelledby="stats-production">
-          <h2 id="stats-production">{t('stats.production.title')}</h2>
-          <dl className="info-list">
-            <dt>{t('stats.production.total')}</dt>
-            <dd data-testid="production-total">{s.production.total}</dd>
-            <dt>{t('stats.production.correct')}</dt>
-            <dd data-testid="production-correct">{s.production.correct}</dd>
-            <dt>{t('stats.production.wrong')}</dt>
-            <dd data-testid="production-wrong">{s.production.wrong}</dd>
-            <dt>{t('stats.production.unverified')}</dt>
-            <dd data-testid="production-unverified">{s.production.unverified}</dd>
-            <dt>{t('stats.production.contests')}</dt>
-            <dd data-testid="production-contests">{s.production.contests}</dd>
-          </dl>
-        </div>
-
-        <div className="card" aria-labelledby="stats-consistency">
-          <h2 id="stats-consistency">{t('stats.consistency.title')}</h2>
-          <dl className="info-list">
-            <dt>{t('stats.consistency.streak')}</dt>
-            <dd data-testid="streak">
-              {t('stats.consistency.days', { count: s.streak })}
-            </dd>
-            <dt>{t('stats.consistency.active')}</dt>
-            <dd data-testid="active-days">
-              {t('stats.consistency.activeOf', {
-                count: s.activeDays,
-                total: s.grid.length,
-              })}
-            </dd>
-          </dl>
-          <ol className="activity-grid" aria-label={t('stats.consistency.gridLabel')}>
-            {s.grid.map((day) => (
-              <li
-                key={day.date}
-                className="activity-grid__cell"
-                data-level={level(day.count)}
-                data-today={day.date === todayKey ? 'true' : undefined}
-                title={`${dayLabel(day.date, i18n.language)}: ${t('stats.consistency.answers', { count: day.count })}`}
-              >
-                <span className="sr-only">
-                  {dayLabel(day.date, i18n.language)}:{' '}
-                  {t('stats.consistency.answers', { count: day.count })}
-                </span>
+      {tab === 'andamento' && (
+        <>
+          <ul className="stat-tiles" aria-label={t('stats.tiles.label')}>
+            {summaryTiles(s, lemmas, states, now).map((tile) => (
+              <li key={tile.key} className="stat-tile" data-tile={tile.key}>
+                <span className="stat-tile__value">{tile.value}</span>
+                <span className="stat-tile__label">{t(`stats.tiles.${tile.key}`)}</span>
               </li>
             ))}
-          </ol>
-          <p className="muted small">{t('stats.consistency.legend')}</p>
-        </div>
+          </ul>
+          <p className="muted small" data-testid="stats-summary-line">
+            {t('stats.tiles.summaryLine', {
+              minutes: s.minutes7,
+              answers: s.counts.last30,
+            })}
+          </p>
+        </>
+      )}
 
-        <div className="card" aria-labelledby="stats-time">
-          <h2 id="stats-time">{t('stats.time.title')}</h2>
-          <dl className="info-list">
-            <dt>{t('stats.time.last7')}</dt>
-            <dd data-testid="minutes-7">
-              {t('stats.time.minutes', { count: s.minutes7 })}
-            </dd>
-          </dl>
-          <p className="muted small">{t('stats.time.hint')}</p>
-        </div>
+      <div className="stats__grid">
+        {tab === 'andamento' && (
+          <div className="card" aria-labelledby="stats-summary">
+            <h2 id="stats-summary">{t('stats.summary.title')}</h2>
+            <dl className="info-list">
+              <dt>{t('stats.summary.total')}</dt>
+              <dd data-testid="lemmas-total">{s.lemmas.total}</dd>
+              <dt>{t('stats.summary.active')}</dt>
+              <dd data-testid="lemmas-active">{s.lemmas.active}</dd>
+              <dt>{t('stats.summary.archived')}</dt>
+              <dd data-testid="lemmas-archived">{s.lemmas.archived}</dd>
+            </dl>
+          </div>
+        )}
 
-        <div className="card" aria-labelledby="stats-boxes">
-          <h2 id="stats-boxes">{t('stats.boxes.title')}</h2>
-          <WordBoxes
-            lemmas={lemmas}
-            states={states}
-            lemmaById={lemmaById}
-            errors={s.errors}
-            now={now}
-          />
-        </div>
+        {tab === 'hsk' && (
+          <div className="card" aria-labelledby="stats-hsk">
+            <h2 id="stats-hsk">{t('stats.hsk.title')}</h2>
+            <p className="muted small">{t('stats.hsk.hint')}</p>
+            <ul className="plain-list stat-rows">
+              {s.hsk.levels.map((row) => (
+                <HskRowView
+                  key={row.level}
+                  row={row}
+                  open={openLevel === row.level}
+                  onToggle={() =>
+                    setOpenLevel(
+                      openLevel === row.level ? undefined : (row.level ?? undefined),
+                    )
+                  }
+                  lemmas={lemmas}
+                  states={states}
+                />
+              ))}
+              {s.hsk.noLevel.total > 0 && (
+                <HskRowView
+                  row={s.hsk.noLevel}
+                  open={openLevel === 'none'}
+                  onToggle={() => setOpenLevel(openLevel === 'none' ? undefined : 'none')}
+                  lemmas={lemmas}
+                  states={states}
+                />
+              )}
+            </ul>
+          </div>
+        )}
+
+        {tab === 'andamento' && (
+          <>
+            <div className="card" aria-labelledby="stats-review">
+              <h2 id="stats-review">{t('stats.review.title')}</h2>
+              <dl className="info-list">
+                <dt>{t('stats.review.today')}</dt>
+                <dd data-testid="reviews-today">{s.counts.today}</dd>
+                <dt>{t('stats.review.last7')}</dt>
+                <dd data-testid="reviews-7">{s.counts.last7}</dd>
+                <dt>{t('stats.review.last30')}</dt>
+                <dd data-testid="reviews-30">{s.counts.last30}</dd>
+                <dt>{t('stats.review.accuracy')}</dt>
+                <dd data-testid="accuracy">
+                  {s.accuracy.percent === null
+                    ? t('stats.review.insufficient', { count: s.accuracy.trials })
+                    : t('stats.review.accuracyValue', {
+                        percent: s.accuracy.percent,
+                        count: s.accuracy.trials,
+                      })}
+                </dd>
+                <dt>{t('stats.review.overdue')}</dt>
+                <dd data-testid="due-overdue">{s.due.overdue}</dd>
+                <dt>{t('stats.review.next7')}</dt>
+                <dd data-testid="due-next7">{s.due.next7}</dd>
+              </dl>
+              <p className="muted small">{t('stats.review.hint')}</p>
+            </div>
+
+            <div className="card" aria-labelledby="stats-extra">
+              <h2 id="stats-extra">{t('stats.extra.title')}</h2>
+              <dl className="info-list">
+                <dt>{t('stats.review.today')}</dt>
+                <dd data-testid="extra-today">{s.extra.today}</dd>
+                <dt>{t('stats.review.last7')}</dt>
+                <dd data-testid="extra-7">{s.extra.last7}</dd>
+                <dt>{t('stats.review.last30')}</dt>
+                <dd data-testid="extra-30">{s.extra.last30}</dd>
+              </dl>
+              <p className="muted small">{t('stats.extra.hint')}</p>
+            </div>
+
+            <div className="card" aria-labelledby="stats-production">
+              <h2 id="stats-production">{t('stats.production.title')}</h2>
+              <dl className="info-list">
+                <dt>{t('stats.production.total')}</dt>
+                <dd data-testid="production-total">{s.production.total}</dd>
+                <dt>{t('stats.production.correct')}</dt>
+                <dd data-testid="production-correct">{s.production.correct}</dd>
+                <dt>{t('stats.production.wrong')}</dt>
+                <dd data-testid="production-wrong">{s.production.wrong}</dd>
+                <dt>{t('stats.production.unverified')}</dt>
+                <dd data-testid="production-unverified">{s.production.unverified}</dd>
+                <dt>{t('stats.production.contests')}</dt>
+                <dd data-testid="production-contests">{s.production.contests}</dd>
+              </dl>
+            </div>
+
+            <div className="card" aria-labelledby="stats-consistency">
+              <h2 id="stats-consistency">{t('stats.consistency.title')}</h2>
+              <dl className="info-list">
+                <dt>{t('stats.consistency.streak')}</dt>
+                <dd data-testid="streak">
+                  {t('stats.consistency.days', { count: s.streak })}
+                </dd>
+                <dt>{t('stats.consistency.active')}</dt>
+                <dd data-testid="active-days">
+                  {t('stats.consistency.activeOf', {
+                    count: s.activeDays,
+                    total: s.grid.length,
+                  })}
+                </dd>
+              </dl>
+              <ol className="activity-grid" aria-label={t('stats.consistency.gridLabel')}>
+                {s.grid.map((day) => (
+                  <li
+                    key={day.date}
+                    className="activity-grid__cell"
+                    data-level={level(day.count)}
+                    data-today={day.date === todayKey ? 'true' : undefined}
+                    title={`${dayLabel(day.date, i18n.language)}: ${t('stats.consistency.answers', { count: day.count })}`}
+                  >
+                    <span className="sr-only">
+                      {dayLabel(day.date, i18n.language)}:{' '}
+                      {t('stats.consistency.answers', { count: day.count })}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              <p className="muted small">{t('stats.consistency.legend')}</p>
+            </div>
+
+            <div className="card" aria-labelledby="stats-time">
+              <h2 id="stats-time">{t('stats.time.title')}</h2>
+              <dl className="info-list">
+                <dt>{t('stats.time.last7')}</dt>
+                <dd data-testid="minutes-7">
+                  {t('stats.time.minutes', { count: s.minutes7 })}
+                </dd>
+              </dl>
+              <p className="muted small">{t('stats.time.hint')}</p>
+            </div>
+          </>
+        )}
+
+        {tab === 'hsk' && (
+          <div className="card" aria-labelledby="stats-boxes">
+            <h2 id="stats-boxes">{t('stats.boxes.title')}</h2>
+            <WordBoxes
+              lemmas={lemmas}
+              states={states}
+              lemmaById={lemmaById}
+              errors={s.errors}
+              now={now}
+            />
+          </div>
+        )}
       </div>
     </section>
   );
