@@ -1423,7 +1423,6 @@ fieldset.field {
   margin: var(--space-3) 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
   gap: var(--space-1);
 }
 .hsk-cell {
@@ -1441,9 +1440,38 @@ fieldset.field {
   cursor: pointer;
 }
 .hsk-cell--started {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-accent-contrast);
+  background: var(--sec-stats);
+  border-color: var(--sec-stats);
+  color: #ffffff;
+}
+.hsk-cell__check {
+  position: absolute;
+  top: 0.2rem;
+  right: 0.2rem;
+}
+.hsk-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+.hsk-sizes [aria-pressed='true'] {
+  border-color: var(--sec-stats);
+  box-shadow: inset 0 0 0 1px var(--sec-stats);
+  font-weight: 600;
+}
+.hsk-grid--s {
+  grid-template-columns: repeat(auto-fill, minmax(2.6rem, 1fr));
+}
+.hsk-grid--m {
+  grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+}
+.hsk-grid--l {
+  grid-template-columns: repeat(auto-fill, minmax(4.8rem, 1fr));
+}
+.hsk-grid--l .hsk-cell {
+  min-height: 3.5rem;
+  font-size: var(--text-lg);
 }
 .hsk-cell--added {
   background: var(--color-surface);

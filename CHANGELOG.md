@@ -1,3 +1,8 @@
+## Non rilasciato — PR O: griglia HSK in stile vecchia app
+
+- Piccoli / Medi / Grandi per le caselle; caselle iniziate verdi con il segno di spunta.
+- Foglio del tocco: fonte del significato e livello HSK 3.0.
+
 ## Non rilasciato — PR M: fronte e retro, pinyin per tono
 
 - Pinyin con le sillabe colorate per tono, come nella vecchia app (1 rosso, 2 arancio, 3 verde, 4 blu).

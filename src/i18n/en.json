@@ -1234,7 +1234,15 @@
       "none": "No copy yet: one is made at the first data structure update.",
       "row": "{{date}} — from version {{from}} to {{to}}, {{count}} words",
       "download": "Download"
-    }
+    },
+    "size": {
+      "label": "Tile size",
+      "s": "Small",
+      "m": "Medium",
+      "l": "Large"
+    },
+    "notInList": "Not in your words yet.",
+    "sheetSource": "English meaning (CC-CEDICT) · HSK 3.0 level {{level}}"
   },
   "drafts": {
     "title": "Drafts",
