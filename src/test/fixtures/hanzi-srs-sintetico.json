@@ -1,0 +1,835 @@
+{
+  "_commento": "Backup sintetico e anonimo nel formato di Hanzi SRS, inventato per i test: nessun dato reale.",
+  "dict": [
+    {
+      "id": "d1",
+      "it": "libro",
+      "py": "shū",
+      "zh": "书",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d2",
+      "it": "acqua",
+      "py": "shuǐ",
+      "zh": "水",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d3",
+      "it": "fuoco",
+      "py": "huǒ",
+      "zh": "火",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d4",
+      "it": "montagna",
+      "py": "shān",
+      "zh": "山",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d5",
+      "it": "amico",
+      "py": "péngyou",
+      "zh": "朋友",
+      "cat": "Vocaboli",
+      "tit": "Racconto di prova",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d6",
+      "it": "scuola",
+      "py": "xuéxiào",
+      "zh": "学校",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d7",
+      "it": "insegnante",
+      "py": "lǎoshī",
+      "zh": "老师",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d8",
+      "it": "mela",
+      "py": "píngguǒ",
+      "zh": "苹果",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d9",
+      "it": "bere",
+      "py": "hē",
+      "zh": "喝",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d10",
+      "it": "mangiare",
+      "py": "chī",
+      "zh": "吃",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d11",
+      "it": "gatto",
+      "py": "māo",
+      "zh": "猫",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d12",
+      "it": "computer",
+      "py": "",
+      "zh": "电脑",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d13",
+      "it": "",
+      "py": "tiānqì",
+      "zh": "天气",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "d14",
+      "it": "caffè",
+      "py": "kāfēi",
+      "zh": "咖啡",
+      "cat": "Vocaboli",
+      "tit": "",
+      "ts": 1767603600000
+    },
+    {
+      "id": "f1",
+      "it": "Bevo acqua.",
+      "py": "wǒ hē shuǐ.",
+      "zh": "我喝水。",
+      "cat": "Frasi",
+      "tit": "",
+      "ts": 1767690000000
+    },
+    {
+      "id": "f2",
+      "it": "Il mio amico è un insegnante.",
+      "py": "wǒ de péngyou shì lǎoshī.",
+      "zh": "我的朋友是老师。",
+      "cat": "Frasi",
+      "tit": "",
+      "ts": 1767690000000
+    },
+    {
+      "id": "f3",
+      "it": "Oggi il tempo è bello.",
+      "py": "jīntiān tiānqì hěn hǎo.",
+      "zh": "今天天气很好。",
+      "cat": "Frasi",
+      "tit": "",
+      "ts": 1767690000000
+    },
+    {
+      "id": "f4",
+      "it": "Come stai?",
+      "py": "nǐ hǎo ma?",
+      "zh": "你好吗？",
+      "cat": "Frasi",
+      "tit": "",
+      "ts": 1767690000000
+    },
+    {
+      "id": "t1",
+      "it": "Un breve testo inventato.",
+      "py": "",
+      "zh": "这是一个很长的测试文本。我们用它来检查。",
+      "cat": "Testi",
+      "tit": "Testo inventato 1",
+      "ts": 1767776400000
+    },
+    {
+      "id": "t2",
+      "it": "Un altro testo inventato.",
+      "py": "",
+      "zh": "第二个文本也是假的。",
+      "cat": "Testi",
+      "tit": "Testo inventato 2",
+      "ts": 1767776400000
+    }
+  ],
+  "cards": [
+    {
+      "id": "c1",
+      "zh": "书",
+      "py": "shū",
+      "it": "libro",
+      "src": "Lezione 1",
+      "cats": ["Scuola"],
+      "exIt": "Leggo un libro.",
+      "exPy": "我看书。",
+      "tags": ["base"],
+      "added": 1768035660000,
+      "dictId": "d1"
+    },
+    {
+      "id": "c2",
+      "zh": "水",
+      "py": "shuǐ",
+      "it": "acqua",
+      "src": "Lezione 1",
+      "cats": ["Cibo"],
+      "exIt": "Bevo acqua.",
+      "exPy": "wǒ hē shuǐ",
+      "tags": ["base"],
+      "added": 1768035720000,
+      "dictId": "d2"
+    },
+    {
+      "id": "c3",
+      "zh": "火",
+      "py": "huǒ",
+      "it": "fuoco",
+      "src": "Lezione 1",
+      "cats": ["Natura", "Elementi"],
+      "exIt": "",
+      "exPy": "",
+      "tags": ["base"],
+      "added": 1768035780000,
+      "dictId": "d3"
+    },
+    {
+      "id": "c4",
+      "zh": "山",
+      "py": "shān",
+      "it": "montagna",
+      "src": "",
+      "cats": ["Natura"],
+      "exIt": "",
+      "exPy": "",
+      "tags": ["base"],
+      "added": 1768035840000,
+      "dictId": "d4"
+    },
+    {
+      "id": "c5",
+      "zh": "朋友",
+      "py": "péngyou",
+      "it": "amico",
+      "src": "",
+      "cats": ["Persone"],
+      "exIt": "Lui è mio amico.",
+      "exPy": "他是我的朋友。",
+      "tags": ["base"],
+      "added": 1768035900000,
+      "dictId": "d5"
+    },
+    {
+      "id": "c6",
+      "zh": "学校",
+      "py": "xuéxiào",
+      "it": "scuola",
+      "src": "",
+      "cats": ["Scuola"],
+      "exIt": "",
+      "exPy": "",
+      "tags": ["base"],
+      "added": 1768035960000,
+      "dictId": "d6"
+    },
+    {
+      "id": "c7",
+      "zh": "老师",
+      "py": "lǎoshī",
+      "it": "insegnante",
+      "src": "",
+      "cats": ["Persone"],
+      "exIt": "",
+      "exPy": "",
+      "tags": [],
+      "added": 1768036020000,
+      "dictId": "d7"
+    },
+    {
+      "id": "c8",
+      "zh": "苹果",
+      "py": "píngguǒ",
+      "it": "mela",
+      "src": "",
+      "cats": ["Cibo"],
+      "exIt": "",
+      "exPy": "",
+      "tags": [],
+      "added": 1768036080000,
+      "dictId": "d8"
+    },
+    {
+      "id": "c9",
+      "zh": "喝",
+      "py": "hē",
+      "it": "bere",
+      "src": "",
+      "cats": ["Cibo"],
+      "exIt": "",
+      "exPy": "",
+      "tags": [],
+      "added": 1768036140000,
+      "dictId": "d9"
+    },
+    {
+      "id": "c10",
+      "zh": "吃",
+      "py": "chī",
+      "it": "mangiare",
+      "src": "",
+      "cats": ["Cibo"],
+      "exIt": "",
+      "exPy": "",
+      "tags": [],
+      "added": 1768036200000,
+      "dictId": "d10"
+    },
+    {
+      "id": "c11",
+      "zh": "猫",
+      "py": "māo",
+      "it": "gatto",
+      "src": "",
+      "cats": ["Animali"],
+      "exIt": "",
+      "exPy": "",
+      "tags": [],
+      "added": 1768036260000,
+      "dictId": "d11"
+    },
+    {
+      "id": "c12",
+      "zh": "电脑",
+      "py": "",
+      "it": "computer",
+      "src": "",
+      "cats": [],
+      "exIt": "",
+      "exPy": "",
+      "tags": [],
+      "added": 1768036320000,
+      "dictId": "d12"
+    },
+    {
+      "id": "c13",
+      "zh": "我喝水。",
+      "py": "wǒ hē shuǐ.",
+      "it": "Bevo acqua.",
+      "src": "",
+      "cats": [],
+      "exIt": "",
+      "exPy": "",
+      "tags": [],
+      "added": 1768122000000,
+      "dictId": "f1"
+    },
+    {
+      "id": "c14",
+      "zh": "狗",
+      "py": "gǒu",
+      "it": "cane",
+      "src": "",
+      "cats": ["Animali"],
+      "exIt": "",
+      "exPy": "",
+      "tags": ["base"],
+      "added": 1768122000000,
+      "dictId": null
+    },
+    {
+      "id": "c15",
+      "zh": "鱼",
+      "py": "yu2",
+      "it": "pesce",
+      "src": "",
+      "cats": ["Animali"],
+      "exIt": "",
+      "exPy": "",
+      "tags": [],
+      "added": 1768122000000,
+      "dictId": "d99"
+    }
+  ],
+  "srs": {
+    "c1": {
+      "D": 5.2,
+      "S": 12.5,
+      "due": 1773435600000,
+      "last": 1772355600000,
+      "first": 1768467600000,
+      "reps": 3,
+      "lapses": 0,
+      "lg": 3,
+      "u": 1,
+      "cons": 2,
+      "eerr": 0
+    },
+    "c2": {
+      "D": 6.8,
+      "S": 3.2,
+      "due": 1772718480000,
+      "last": 1772442000000,
+      "first": 1768554000000,
+      "reps": 4,
+      "lapses": 1,
+      "lg": 3,
+      "u": 1,
+      "cons": 2,
+      "eerr": 0
+    },
+    "c3": {
+      "D": 3.1,
+      "S": 25.0,
+      "due": 1774688400000,
+      "last": 1772528400000,
+      "first": 1768640400000,
+      "reps": 5,
+      "lapses": 0,
+      "lg": 3,
+      "u": 1,
+      "cons": 2,
+      "eerr": 0
+    },
+    "c4": {
+      "D": 4.4,
+      "S": 7.75,
+      "due": 1773284400000,
+      "last": 1772614800000,
+      "first": 1768726800000,
+      "reps": 6,
+      "lapses": 1,
+      "lg": 3,
+      "u": 1,
+      "cons": 2,
+      "eerr": 0
+    },
+    "c5": {
+      "D": 8.9,
+      "S": 1.4,
+      "due": 1772822160000,
+      "last": 1772701200000,
+      "first": 1768813200000,
+      "reps": 7,
+      "lapses": 0,
+      "lg": 3,
+      "u": 1,
+      "cons": 2,
+      "eerr": 0
+    },
+    "c6": {
+      "D": 2.5,
+      "S": 40.0,
+      "due": 1776243600000,
+      "last": 1772787600000,
+      "first": 1768899600000,
+      "reps": 8,
+      "lapses": 1,
+      "lg": 3,
+      "u": 1,
+      "cons": 2,
+      "eerr": 0
+    },
+    "c14": {
+      "D": 5.0,
+      "S": 5.0,
+      "due": 1773306000000,
+      "last": 1772874000000,
+      "first": 1768986000000,
+      "reps": 9,
+      "lapses": 0,
+      "lg": 3,
+      "u": 1,
+      "cons": 2,
+      "eerr": 0
+    },
+    "c7": {
+      "D": 0,
+      "S": 4.0,
+      "due": 1773133200000,
+      "last": 1772787600000,
+      "first": 1768899600000,
+      "reps": 2,
+      "lapses": 0,
+      "lg": 3,
+      "u": 1,
+      "cons": 1,
+      "eerr": 0
+    },
+    "c13": {
+      "D": 5,
+      "S": 2,
+      "due": 1772701200000,
+      "last": 1772528400000,
+      "first": 1768899600000,
+      "reps": 2,
+      "lapses": 0,
+      "lg": 3,
+      "u": 1,
+      "cons": 1,
+      "eerr": 0
+    },
+    "d_d14": {
+      "D": 5,
+      "S": 2,
+      "due": 1772701200000,
+      "last": 1772528400000,
+      "first": 1768899600000,
+      "reps": 1,
+      "lapses": 0,
+      "lg": 3,
+      "u": 0,
+      "cons": 0,
+      "eerr": 0
+    }
+  },
+  "log": [
+    {
+      "id": "c1",
+      "t": 1769940000000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c1",
+      "t": 1770544800000,
+      "g": 1,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": false
+    },
+    {
+      "id": "c1",
+      "t": 1771149600000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c2",
+      "t": 1769940060000,
+      "g": 1,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": false
+    },
+    {
+      "id": "c2",
+      "t": 1770544860000,
+      "g": 1,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": false
+    },
+    {
+      "id": "c2",
+      "t": 1771149660000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c3",
+      "t": 1769940120000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c3",
+      "t": 1770544920000,
+      "g": 4,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c3",
+      "t": 1771149720000,
+      "g": 4,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c4",
+      "t": 1769940180000,
+      "g": 2,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c4",
+      "t": 1770544980000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c4",
+      "t": 1771149780000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c5",
+      "t": 1769940240000,
+      "g": 1,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": false
+    },
+    {
+      "id": "c5",
+      "t": 1770545040000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c5",
+      "t": 1771149840000,
+      "g": 1,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": false
+    },
+    {
+      "id": "c6",
+      "t": 1769940300000,
+      "g": 4,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c6",
+      "t": 1770545100000,
+      "g": 4,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c6",
+      "t": 1771149900000,
+      "g": 4,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c14",
+      "t": 1769940360000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c14",
+      "t": 1770545160000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c14",
+      "t": 1771149960000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c7",
+      "t": 1770109200000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c7",
+      "t": 1772787600000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c13",
+      "t": 1770109200000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c1",
+      "t": 1771578000000,
+      "g": 3,
+      "k": "x",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c1",
+      "t": 1771664400000,
+      "g": 1,
+      "k": "x",
+      "n": 1,
+      "ms": 2500,
+      "ok": false
+    },
+    {
+      "id": "c2",
+      "t": 1771750800000,
+      "g": 0,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": false
+    },
+    {
+      "id": "c77",
+      "t": 1771750800000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    },
+    {
+      "id": "c15",
+      "t": 1771837200000,
+      "g": 3,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": false
+    },
+    {
+      "id": "c12",
+      "t": 1771923600000,
+      "g": 2,
+      "k": "s",
+      "n": 1,
+      "ms": 2500,
+      "ok": true
+    }
+  ],
+  "set": {
+    "ret": 0.9,
+    "rate": 1,
+    "faces": {
+      "front": "zh",
+      "back": ["py", "it"]
+    },
+    "keys": {
+      "again": "1",
+      "good": "3"
+    },
+    "sel": "all"
+  },
+  "notes": [
+    {
+      "id": "n1",
+      "txt": "nota inventata"
+    },
+    {
+      "id": "n2",
+      "txt": "altra nota"
+    }
+  ],
+  "writes": [
+    {
+      "id": "w1",
+      "zh": "写"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "txt": "prompt inventato"
+    }
+  ],
+  "sents": [
+    {
+      "id": "s1",
+      "zh": "句子"
+    }
+  ],
+  "del": [
+    {
+      "id": "c99"
+    },
+    {
+      "id": "d98"
+    }
+  ]
+}

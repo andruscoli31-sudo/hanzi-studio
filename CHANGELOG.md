@@ -2,6 +2,36 @@
 
 # Changelog
 
+## 0.5.0 — Fase 4: import da Hanzi SRS
+
+- Nuova pagina **Importa da Hanzi SRS** (Archivio → Importa ed esporta), in tre passi:
+  1. **File**: verifica del file, con messaggi chiari se non è un backup valido.
+  2. **Anteprima**, senza scritture: lemmi nuovi e già presenti, frasi, stati di ripasso, risposte, testi lunghi, elementi non migrati, valori di `k` e `g`, problemi con esempi in cinese e pinyin, riepilogo scaricabile.
+  3. **Conferma**: copia di sicurezza locale, poi un'unica transazione Dexie.
+- **Mappatura** (documentata in `docs/migrazione-hanzi-srs.md`):
+  - i Vocaboli diventano lemmi, arricchiti dalla loro scheda;
+  - le Frasi e gli esempi delle schede diventano frasi d'esempio;
+  - `cats` e `tags` diventano categoria e tag;
+  - lo stato SRS diventa uno stato ts-fsrs nella competenza dedotta da `set.faces` (modificabile nell'anteprima);
+  - il `log` diventa lo storico delle risposte, con `k`, `g`, `ok` e `n` originali salvati come sono.
+
+  Nessun valore inventato: i campi non interpretabili lasciano la competenza nuova e vengono segnalati.
+
+- **Non migrati**:
+  - note, testi scritti, prompt, frasi della vecchia app ed elementi cancellati;
+  - testi lunghi, contati e non importati;
+  - `ret` e `rate`, registrati ma non applicati: la logica del ripasso della fase 2 non cambia.
+- **Idempotenza**: ogni elemento importato conserva l'id originale in `legacyId`, che resta anche dopo modifiche e ripassi. La seconda importazione non duplica nulla.
+- **Dati**: schema Dexie versione 4 con indice `legacyId` su lemmi, frasi, stati e risposte; migrazione v3→v4 esplicita e testata.
+  - Ogni import scrive un evento per lemma, frase e stato (con i valori originali), più un riepilogo.
+  - La copia di sicurezza prima del ripristino e dell'import è ora condivisa (`src/app/safetyCopy.ts`).
+- **Sicurezza dei dati**: il file non lascia il dispositivo. Nel repository c'è solo una fixture sintetica e anonima. Il `.gitignore` esclude `*backup*.json` e `*hanzisrs*.json`, senza distinguere maiuscole e minuscole.
+- **Test**:
+  - unitari per parser, conversione di ogni campo FSRS, competenza, mappatura, chiavi `d_`, `k` sconosciuti e idempotenza;
+  - sul repository: transazione unica e annullamento completo in caso di errore;
+  - migrazione v3→v4;
+  - E2E con anteprima, conferma, Archivio, Statistiche e secondo import.
+
 ## 0.4.0 — Fase 3: pagina Statistiche
 
 - Nuova pagina **Statistiche**, calcolata in locale da IndexedDB (nessuna dipendenza nuova, nessuna modifica allo schema Dexie: restano la versione 3 e i suoi indici `answeredAt`, `startedAt`, `due`).

@@ -7,3 +7,10 @@ coverage
 test-results
 playwright-report
 .env
+
+# Backup reali (anche della vecchia app Hanzi SRS): mai nel repository.
+*backup*.json
+*hanzisrs*.json
+# Stessi controlli senza distinguere maiuscole e minuscole (per esempio HanziSRS-Backup.json).
+*[Bb][Aa][Cc][Kk][Uu][Pp]*.json
+*[Hh][Aa][Nn][Zz][Ii][Ss][Rr][Ss]*.json

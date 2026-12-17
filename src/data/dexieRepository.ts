@@ -11,6 +11,7 @@ import type {
   ArchiveEvent,
   ArchiveSnapshot,
   Category,
+  Competency,
   EntityType,
   EventType,
   Example,
@@ -22,6 +23,8 @@ import type {
   Tag,
   StudySession,
 } from '../core/model';
+import { SETTING_LEGACY_SETTINGS, planHanziSrsImport } from '../core/hanziSrs';
+import type { HanziSrsBackup, HanziSrsPlan } from '../core/hanziSrs';
 import { scheduleReview } from '../core/srs';
 import { MONTH_DAYS, WEEK_DAYS, windowStart } from '../core/stats';
 import { ERROR_WINDOW_MS, startOfLocalDay } from '../core/studyQueue';
@@ -295,6 +298,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
       createdAt: before.createdAt,
       archived: archived ?? before.archived,
     });
+    // L'id della vecchia app resta: serve a non duplicare il lemma a una nuova importazione.
+    if (before.legacyId) after.legacyId = before.legacyId;
     await this.db.lemmas.put(after);
     const tagsAfter = await this.writeTags(id, input.tags);
     const changes: Record<string, { from: unknown; to: unknown }> = {};
@@ -785,6 +790,126 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return plan;
   }
 
+  // ---------- import da Hanzi SRS (fase 4) ----------
+
+  /** Legge solo ciò che serve alla deduplica, usando l'indice `legacyId` per frasi e risposte. */
+  private async existingForLegacyImport() {
+    const [lemmas, states, exampleIds, reviewIds] = await Promise.all([
+      this.db.lemmas.toArray(),
+      this.db.srsStates.toArray(),
+      this.db.examples.orderBy('legacyId').keys(),
+      this.db.reviews.orderBy('legacyId').keys(),
+    ]);
+    return {
+      lemmas,
+      states,
+      exampleLegacyIds: new Set(exampleIds.map(String)),
+      reviewLegacyIds: new Set(reviewIds.map(String)),
+    };
+  }
+
+  async previewHanziSrsImport(
+    backup: HanziSrsBackup,
+    competency?: Competency | null,
+  ): Promise<HanziSrsPlan> {
+    return planHanziSrsImport(backup, await this.existingForLegacyImport(), {
+      competency,
+      now: this.now(),
+      newId,
+    });
+  }
+
+  async applyHanziSrsImport(
+    backup: HanziSrsBackup,
+    competency?: Competency | null,
+  ): Promise<HanziSrsPlan> {
+    await this.getDeviceId();
+    const db = this.db;
+    const plan = await db.transaction(
+      'rw',
+      [
+        db.lemmas,
+        db.tags,
+        db.lemmaTags,
+        db.categories,
+        db.examples,
+        db.srsStates,
+        db.reviews,
+        db.events,
+        db.settings,
+      ],
+      async () => {
+        // Il piano si ricalcola dentro la transazione: se l'archivio è cambiato dopo l'anteprima, vale lo stato attuale.
+        const p = planHanziSrsImport(backup, await this.existingForLegacyImport(), {
+          competency,
+          now: this.now(),
+          newId,
+        });
+        const categoryByName = new Map(
+          (await db.categories.toArray()).map((c) => [c.name.toLowerCase(), c]),
+        );
+        for (const planned of p.lemmas) {
+          const { lemma } = planned;
+          if (planned.categoryName) {
+            const key = planned.categoryName.toLowerCase();
+            let category = categoryByName.get(key);
+            if (!category) {
+              category = await this.insertCategory(planned.categoryName, null);
+              categoryByName.set(key, category);
+            }
+            lemma.categoryId = category.id;
+          }
+          await db.lemmas.add(lemma);
+          const tags = await this.writeTags(lemma.id, planned.tags);
+          await this.log('import', 'lemma', lemma.id, {
+            source: 'hanzi-srs',
+            legacyId: lemma.legacyId,
+            incomplete: planned.incomplete,
+            lemma,
+            tags,
+          });
+        }
+        for (const example of p.examples) {
+          await db.examples.add(example);
+          await this.log('import', 'example', example.id, {
+            source: 'hanzi-srs',
+            example,
+          });
+        }
+        for (const { state, raw } of p.states) {
+          await db.srsStates.add(state);
+          await this.log('import', 'review', state.lemmaId, {
+            source: 'hanzi-srs',
+            legacyId: state.legacyId,
+            competency: state.competency,
+            state,
+            raw,
+          });
+        }
+        await db.reviews.bulkAdd(p.reviews);
+        if (Object.keys(p.settings).length) {
+          await db.settings.put({
+            key: SETTING_LEGACY_SETTINGS,
+            value: { ...p.settings, importedAt: this.iso() },
+          });
+        }
+        await this.log('import', 'archive', 'archive', {
+          source: 'hanzi-srs',
+          counts: p.counts,
+          competency: p.competency,
+          reviewIds: p.reviews.map((r) => r.id),
+          issues: p.issues.length,
+          kinds: p.kinds,
+          grades: p.grades,
+          notMigrated: p.notMigrated,
+        });
+        return p;
+      },
+    );
+    this.changed();
+    return plan;
+  }
+
   async restoreSnapshot(snapshot: ArchiveSnapshot, source: string): Promise<void> {
     if (snapshot.format !== 'hanzi-studio-archive')
       throw new Error('Formato di backup non valido');
@@ -911,6 +1036,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
           input.rating,
           now,
         );
+        // Solo l'identificativo della vecchia app passa allo stato nuovo; il calcolo resta quello della fase 2.
+        if (previous?.legacyId) state.legacyId = previous.legacyId;
         const review: ReviewRecord = {
           id: newId(),
           lemmaId: input.lemmaId,

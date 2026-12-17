@@ -576,5 +576,109 @@
       "again_one": "Di nuovo: {{count}} volta",
       "again_other": "Di nuovo: {{count}} volte"
     }
+  },
+  "legacy": {
+    "title": "Importa da Hanzi SRS",
+    "entry": "Importa da Hanzi SRS",
+    "entryHint": "Porta nell'app il backup JSON della vecchia app Hanzi SRS: vocaboli, frasi, stato del ripasso e storico. Prima vedrai un'anteprima.",
+    "step1": "1. Scegli il backup",
+    "intro": "Scegli il file JSON esportato da Hanzi SRS. Vocaboli e frasi diventano lemmi e frasi d'esempio; lo stato di ripasso e lo storico delle risposte vengono conservati.",
+    "privacy": "Il file viene letto solo su questo dispositivo: non viene inviato a nessun server.",
+    "chooseFile": "Scegli il backup JSON di Hanzi SRS",
+    "step2": "2. Anteprima di {{file}}",
+    "previewHint": "Niente è ancora stato scritto. Controlla i numeri e i problemi, poi conferma.",
+    "noPinyin": "(senza pinyin)",
+    "error": {
+      "notJson": "Il file non è un JSON valido.",
+      "notObject": "Il file non ha la struttura di un backup di Hanzi SRS.",
+      "hanziStudioBackup": "Questo è un backup di Hanzi Studio, non di Hanzi SRS: per ripristinarlo usa Impostazioni → Backup.",
+      "missingKeys": "Non sembra un backup di Hanzi SRS: mancano le sezioni {{keys}}.",
+      "wrongType": "Il backup è danneggiato: le sezioni {{keys}} non hanno il formato atteso.",
+      "read": "Impossibile leggere il file: {{message}}",
+      "apply": "Import non riuscito, nessun dato è stato modificato: {{message}}"
+    },
+    "competency": {
+      "title": "Competenza allenata dalla vecchia app",
+      "reason": {
+        "facesFrontHanzi": "Dalle impostazioni della vecchia app: la domanda mostrava i caratteri, quindi è il riconoscimento.",
+        "facesFrontMeaning": "Dalle impostazioni della vecchia app: la domanda mostrava il significato, quindi è il recupero.",
+        "facesMissing": "Il backup non dice quale lato della scheda era la domanda: scegli tu. Senza scelta, stato e storico non vengono importati.",
+        "facesAmbiguous": "La configurazione dei lati della vecchia app non è univoca: scegli tu. Senza scelta, stato e storico non vengono importati."
+      },
+      "choice": {
+        "recognition": "Riconoscimento (carattere → significato)",
+        "recall": "Recupero (significato → carattere)",
+        "none": "Non importare stato e storico del ripasso"
+      }
+    },
+    "summary": "Cosa verrà importato",
+    "count": {
+      "lemmasNew": "Lemmi nuovi",
+      "lemmasExisting": "Lemmi già importati in precedenza",
+      "lemmasMatchedByForm": "Lemmi già presenti con stessi caratteri e pinyin",
+      "lemmasIncomplete": "Lemmi incompleti (tag «da-completare»)",
+      "examples": "Frasi d'esempio",
+      "states": "Stati di ripasso",
+      "reviews": "Risposte dello storico",
+      "longTexts": "Testi lunghi (contati, non importati)"
+    },
+    "newAndExisting_one": "{{count}} nuova, {{existing}} già presenti",
+    "newAndExisting_other": "{{count}} nuove, {{existing}} già presenti",
+    "notMigrated": {
+      "title": "Non migrati",
+      "section": {
+        "notes": "Note",
+        "writes": "Testi scritti",
+        "prompts": "Prompt",
+        "sents": "Frasi della vecchia app",
+        "del": "Elementi cancellati"
+      },
+      "longTexts": "Testi lunghi (rinviati a una fase successiva)",
+      "settings": "Impostazioni senza equivalente",
+      "recorded": "Registrate ma non applicate (il ripasso resta quello attuale): {{keys}}",
+      "malformed": "Elementi illeggibili"
+    },
+    "log": {
+      "title": "Storico della vecchia app",
+      "kinds": "Tipi di risposta (k)",
+      "grades": "Voti (g)"
+    },
+    "issues": {
+      "title": "Problemi trovati",
+      "none": "Nessun problema.",
+      "more_one": "… e altro {{count}}",
+      "more_other": "… e altri {{count}}"
+    },
+    "issue": {
+      "missingTranslation": "Voci senza traduzione (importate come incomplete)",
+      "missingPinyin": "Voci senza pinyin (importate come incomplete)",
+      "invalidPinyin": "Pinyin non riconosciuto (importate come incomplete, originale nelle note)",
+      "invalidSimplified": "Caratteri mancanti o non cinesi (non importate)",
+      "duplicateInFile": "Voci ripetute nel file (unite alla prima)",
+      "cardMissingDict": "Schede collegate a una voce del dizionario che non c'è (importate dalla scheda)",
+      "cardOfText": "Schede di testi lunghi (non importate)",
+      "extraCard": "Più schede sulla stessa voce (stato importato solo dalla prima)",
+      "exampleWithoutChinese": "Frasi d'esempio senza caratteri cinesi (importate con il solo pinyin)",
+      "phraseWithoutLemma": "Frasi che non contengono nessun lemma dell'archivio",
+      "srsDKey": "Stati con chiave d_ che non corrispondono a una scheda (non importati)",
+      "srsUnknownCard": "Stati di schede che non esistono (non importati)",
+      "srsInvalid": "Stati con valori non interpretabili (la competenza resta nuova)",
+      "srsOfPhrase": "Stati di schede di frasi (le frasi non hanno ripasso: non importati)",
+      "srsConflict": "Stati già presenti nella nuova app per lo stesso lemma (si tiene quello attuale)",
+      "srsNoCompetency": "Stati non importati perché non è stata scelta la competenza",
+      "reviewUnknownCard": "Risposte di schede che non esistono (non importate)",
+      "reviewOfPhrase": "Risposte di schede di frasi (non importate)",
+      "reviewInvalidGrade": "Risposte con un voto non interpretabile (non importate)",
+      "reviewInvalidTime": "Risposte senza una data valida (non importate)",
+      "reviewOkMismatch": "Risposte in cui esito e voto non concordano (importate con il voto)",
+      "reviewNoCompetency": "Risposte non importate perché non è stata scelta la competenza",
+      "unknownKind": "Tipi di risposta (k) sconosciuti, salvati come sono"
+    },
+    "safetyHint": "Alla conferma l'app salva e scarica una copia di sicurezza dell'archivio attuale, poi importa tutto in un'unica operazione: o tutto o niente.",
+    "confirm": "Conferma l'import",
+    "downloadReport": "Scarica il riepilogo",
+    "done": "Import da Hanzi SRS completato",
+    "doneIssues_one": "{{count}} problema segnalato: lo trovi nel riepilogo scaricabile.",
+    "doneIssues_other": "{{count}} problemi segnalati: li trovi nel riepilogo scaricabile."
   }
 }

@@ -1,9 +1,8 @@
-// Test delle migrazioni Dexie: v1 → v3 e v2 → v3 conservano i dati; la migrazione d'esempio verso la v4 funziona.
+// Test delle migrazioni Dexie: v1, v2 e v3 passano alla v4 conservando i dati; l'indice legacyId della v4 funziona.
 // @vitest-environment node
 import Dexie from 'dexie';
 import { describe, expect, it } from 'vitest';
-import { HanziDb, SCHEMA_V1, SCHEMA_V3, SCHEMA_VERSION } from './db';
-import { applyExampleMigrationV4 } from './migrations';
+import { HanziDb, SCHEMA_V1, SCHEMA_V3, SCHEMA_V4, SCHEMA_VERSION } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
 
 const lemma = (id: string, simplified: string) => ({
@@ -56,12 +55,15 @@ async function populate(name: string, version: 1 | 2) {
 }
 
 describe('migrazioni dello schema', () => {
-  it('lo schema attuale è la versione 3 con le nuove tabelle del ripasso', async () => {
-    const db = new HanziDb('test-migr-v3');
+  it('lo schema attuale è la versione 4, con le tabelle del ripasso e l’indice legacyId', async () => {
+    const db = new HanziDb('test-migr-v4-now');
     await db.open();
-    expect(SCHEMA_VERSION).toBe(3);
-    expect(db.verno).toBe(3);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V3).sort());
+    expect(SCHEMA_VERSION).toBe(4);
+    expect(db.verno).toBe(4);
+    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V4).sort());
+    for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
+      expect(db.table(table).schema.idxByName.legacyId).toBeDefined();
+    }
     expect(db.tables.map((t) => t.name)).toEqual(
       expect.arrayContaining(['srsStates', 'reviews', 'sessions']),
     );
@@ -69,14 +71,14 @@ describe('migrazioni dello schema', () => {
   });
 
   it.each([1, 2] as const)(
-    'un archivio della versione %i passa alla 3 senza perdere dati',
+    'un archivio della versione %i passa alla 4 senza perdere dati',
     async (from) => {
       const name = `test-migr-from-${from}`;
       await populate(name, from);
 
       const db = new HanziDb(name);
       await db.open();
-      expect(db.verno).toBe(3);
+      expect(db.verno).toBe(4);
       // Tutti i dati di prima sono ancora lì, uguali.
       expect((await db.lemmas.toArray()).map((l) => l.simplified).sort()).toEqual([
         '书',
@@ -121,10 +123,10 @@ describe('migrazioni dello schema', () => {
   it('il repository funziona su un archivio migrato e lo include nell’istantanea', async () => {
     const name = 'test-migr-repo';
     await populate(name, 1);
-    const repo = new DexieArchiveRepository(new HanziDb(name), '0.3.0');
+    const repo = new DexieArchiveRepository(new HanziDb(name), '0.5.0');
     await repo.init();
     const snap = await repo.snapshot({ includeMedia: false });
-    expect(snap.schemaVersion).toBe(3);
+    expect(snap.schemaVersion).toBe(4);
     expect(snap.data.lemmas).toHaveLength(2);
     expect(snap.data.srsStates).toEqual([]);
     expect(snap.data.reviews).toEqual([]);
@@ -139,23 +141,79 @@ describe('migrazioni dello schema', () => {
     expect((await repo.snapshot({ includeMedia: false })).data.srsStates).toHaveLength(1);
   });
 
-  it('la migrazione d’esempio v3 → v4 conserva i dati e aggiunge l’indice', async () => {
-    const name = 'test-migr-v4';
-    const v3 = new HanziDb(name);
-    await v3.lemmas.add(lemma('l1', '书') as never);
+  it('v3 → v4: dati di prova del ripasso intatti, nessun legacyId inventato, indice utilizzabile', async () => {
+    const name = 'test-migr-v3-v4';
+    const v3 = new Dexie(name);
+    v3.version(1).stores(SCHEMA_V1);
+    v3.version(2).stores(SCHEMA_V1);
+    v3.version(3).stores(SCHEMA_V3);
+    const state = {
+      id: 's1',
+      lemmaId: 'l1',
+      competency: 'recognition',
+      due: '2026-01-05T00:00:00.000Z',
+      stability: 4,
+      difficulty: 5,
+      reps: 2,
+      lapses: 0,
+      state: 2,
+      lastReview: '2026-01-01T00:00:00.000Z',
+      paramsVersion: 'fsrs6-default-nofuzz-1',
+      learningSteps: 0,
+      scheduledDays: 4,
+      elapsedDays: 1,
+      createdAt: '2026-01-01T00:00:00.000Z',
+      updatedAt: '2026-01-01T00:00:00.000Z',
+    };
+    const review = {
+      id: 'r1',
+      lemmaId: 'l1',
+      competency: 'recognition',
+      rating: 3,
+      answeredAt: '2026-01-01T00:00:00.000Z',
+      responseMs: 3000,
+      sessionId: 'x1',
+      previousState: null,
+    };
+    await v3
+      .table('lemmas')
+      .bulkAdd([lemma('l1', '书'), { ...lemma('l2', '水'), legacyId: '' }]);
+    await v3.table('srsStates').add(state);
+    await v3.table('reviews').add(review);
+    await v3.table('sessions').add({
+      id: 'x1',
+      startedAt: '2026-01-01T00:00:00.000Z',
+      endedAt: '2026-01-01T00:05:00.000Z',
+      plannedCount: 1,
+      completedCount: 1,
+      mode: 'today',
+    });
+    await v3.table('examples').add({
+      id: 'e1',
+      lemmaIds: ['l1'],
+      chinese: '我有书',
+      pinyin: '',
+      translationIt: '',
+      createdAt: '2026-01-01T00:00:00.000Z',
+    });
     v3.close();
 
-    const v4 = new Dexie(name);
-    v4.version(1).stores(SCHEMA_V1);
-    v4.version(2).stores(SCHEMA_V1);
-    v4.version(3).stores(SCHEMA_V3);
-    applyExampleMigrationV4(v4);
-    await v4.open();
-    expect(v4.verno).toBe(4);
-    const l = await v4.table('lemmas').get('l1');
-    expect(l.simplified).toBe('书');
-    expect(l.partOfSpeech).toBeNull();
-    expect(await v4.table('lemmas').where('partOfSpeech').equals('noun').count()).toBe(0);
-    v4.close();
+    const db = new HanziDb(name);
+    await db.open();
+    expect(db.verno).toBe(4);
+    expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书'));
+    // Un legacyId vuoto (mai scritto dall'app, ma possibile) viene tolto invece di finire nell'indice.
+    expect(await db.lemmas.get('l2')).toEqual(lemma('l2', '水'));
+    expect(await db.srsStates.get('s1')).toEqual(state);
+    expect(await db.reviews.get('r1')).toEqual(review);
+    expect(await db.sessions.count()).toBe(1);
+    expect(await db.examples.count()).toBe(1);
+    // Nessuna riga esistente ha un legacyId; le righe nuove lo hanno e si trovano con l'indice.
+    expect(await db.lemmas.where('legacyId').above('').count()).toBe(0);
+    await db.lemmas.add({ ...lemma('l3', '火'), legacyId: 'hanzisrs:dict:7' } as never);
+    expect(
+      (await db.lemmas.where('legacyId').equals('hanzisrs:dict:7').first())?.id,
+    ).toBe('l3');
+    db.close();
   });
 });

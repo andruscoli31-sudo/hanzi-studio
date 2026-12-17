@@ -3,7 +3,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { LemmaInput } from '../core/model';
 import { buildSessionPlan } from '../core/studyQueue';
-import { HanziDb } from './db';
+import { HanziDb, SCHEMA_VERSION } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
 
 const input = (simplified: string, over: Partial<LemmaInput> = {}): LemmaInput => ({
@@ -249,7 +249,7 @@ describe('backup e ripristino con il ripasso', () => {
     const s = await repo.startSession('today', 1);
     await answer(l.id, 'recognition', 3, s.id);
     const snap = await repo.snapshot({ includeMedia: false });
-    expect(snap.schemaVersion).toBe(3);
+    expect(snap.schemaVersion).toBe(SCHEMA_VERSION);
     expect(snap.data.srsStates).toHaveLength(1);
     expect(snap.data.reviews).toHaveLength(1);
     expect(snap.data.sessions).toHaveLength(1);

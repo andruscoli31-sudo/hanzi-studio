@@ -41,6 +41,8 @@ export interface Lemma {
   updatedAt: string;
   /** Cancellazione logica. */
   archived: boolean;
+  /** Id nella vecchia app (Hanzi SRS), per non duplicare a una seconda importazione. Assente per i lemmi nati qui. */
+  legacyId?: string;
 }
 
 /** Dati modificabili dall'utente per creare o aggiornare un lemma. */
@@ -63,6 +65,8 @@ export interface Example {
   pinyin: string;
   translationIt: string;
   createdAt: string;
+  /** Id nella vecchia app, se la frase è stata importata. */
+  legacyId?: string;
 }
 
 export interface Category {
@@ -159,6 +163,17 @@ export interface SrsState {
   /** Data della prima risposta: serve a contare i lemmi introdotti oggi. */
   createdAt: string;
   updatedAt: string;
+  /** Id nella vecchia app, se lo stato è stato importato (si conserva anche dopo i ripassi successivi). */
+  legacyId?: string;
+}
+
+/** Valori originali di una risposta importata dalla vecchia app, salvati come sono, senza interpretarli. */
+export interface LegacyReviewData {
+  source: string;
+  k: unknown;
+  g: unknown;
+  ok: unknown;
+  n: unknown;
 }
 
 /** Una risposta dello studente. `previousState` serve per l'annullamento (null = prima risposta). */
@@ -171,6 +186,10 @@ export interface ReviewRecord {
   responseMs: number;
   sessionId: string | null;
   previousState: SrsState | null;
+  /** Id nella vecchia app, se la risposta è stata importata. */
+  legacyId?: string;
+  /** Campi originali del log della vecchia app (tipo k, voto g, esito ok, n). */
+  legacy?: LegacyReviewData;
 }
 
 export type SessionMode = 'today' | 'train';
