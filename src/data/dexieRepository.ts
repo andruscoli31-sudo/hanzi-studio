@@ -40,6 +40,7 @@ import type {
   LemmaInput,
   MediaAsset,
   ReviewRecord,
+  SrsState,
   SessionMode,
   Tag,
   StudySession,
@@ -232,6 +233,10 @@ export class DexieArchiveRepository implements ArchiveRepository {
       lemma,
       tags: this.tagsOf(cache, lemma.id),
     }));
+  }
+
+  async listStatesForLemma(lemmaId: string): Promise<SrsState[]> {
+    return this.db.srsStates.where('lemmaId').equals(lemmaId).toArray();
   }
 
   async getLemma(id: string): Promise<LemmaDetails | null> {

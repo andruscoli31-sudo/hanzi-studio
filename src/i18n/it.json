@@ -563,7 +563,14 @@
       "deepen": "Approfondisci",
       "favorite": "Preferita",
       "favoriteOn": "Preferita ✓",
-      "archive": "Archivia"
+      "archive": "Archivia",
+      "versions": "Ripasso per versione",
+      "notes": "Note",
+      "noNotes": "Nessuna nota.",
+      "notStudied": "non ancora studiata",
+      "learning": "in apprendimento",
+      "consolidated": "consolidata",
+      "versionLine": "{{phase}} · prossimo {{due}} · {{reps}} ripassi, {{lapses}} errori"
     }
   },
   "today": {

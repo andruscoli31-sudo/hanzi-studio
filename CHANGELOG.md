@@ -1,3 +1,7 @@
+## Non rilasciato — PR N2: ripasso per versione e note nel foglio
+
+- Nel foglio della parola: stato di ripasso per competenza e note del lemma.
+
 ## Non rilasciato — PR P3: riquadri cliccabili e periodo
 
 - I riquadri con parole aprono l'elenco; il menu «Periodo» (7, 14, 30 giorni) regola il grafico dei ripassi per giorno.

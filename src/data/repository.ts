@@ -179,6 +179,8 @@ export interface ArchiveRepository {
   updateLemma(id: string, input: LemmaInput): Promise<Lemma>;
   setArchived(id: string, archived: boolean): Promise<void>;
   setFavorite(id: string, favorite: boolean): Promise<void>;
+  /** Stati di ripasso di un lemma, una riga per competenza (vuoto se non ancora studiato). */
+  listStatesForLemma(lemmaId: string): Promise<SrsState[]>;
   countLemmas(): Promise<{ total: number; archived: number }>;
   /** Elimina definitivamente i lemmi archiviati (solo da Impostazioni). Restituisce quanti. */
   purgeArchived(): Promise<number>;
