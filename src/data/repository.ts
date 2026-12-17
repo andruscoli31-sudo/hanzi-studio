@@ -140,16 +140,10 @@ export interface ArchiveRepository {
   restoreSnapshot(snapshot: ArchiveSnapshot, source: string): Promise<void>;
 
   // Import dalla vecchia app Hanzi SRS (fase 4)
-  /** Anteprima: calcola cosa verrebbe importato, senza scrivere. `competency` undefined = quella dedotta. */
-  previewHanziSrsImport(
-    backup: HanziSrsBackup,
-    competency?: Competency | null,
-  ): Promise<HanziSrsPlan>;
+  /** Anteprima: calcola cosa verrebbe importato, senza scrivere. */
+  previewHanziSrsImport(backup: HanziSrsBackup): Promise<HanziSrsPlan>;
   /** Importa tutto in una sola transazione; un secondo import dello stesso file non duplica nulla. */
-  applyHanziSrsImport(
-    backup: HanziSrsBackup,
-    competency?: Competency | null,
-  ): Promise<HanziSrsPlan>;
+  applyHanziSrsImport(backup: HanziSrsBackup): Promise<HanziSrsPlan>;
 
   // Ripasso SRS (fase 2)
   /** Legge i dati per costruire la coda del giorno. */

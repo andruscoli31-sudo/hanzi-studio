@@ -11,7 +11,6 @@ import type {
   ArchiveEvent,
   ArchiveSnapshot,
   Category,
-  Competency,
   EntityType,
   EventType,
   Example,
@@ -23,7 +22,11 @@ import type {
   Tag,
   StudySession,
 } from '../core/model';
-import { SETTING_LEGACY_SETTINGS, planHanziSrsImport } from '../core/hanziSrs';
+import {
+  LEGACY_COMPETENCY,
+  SETTING_LEGACY_SETTINGS,
+  planHanziSrsImport,
+} from '../core/hanziSrs';
 import type { HanziSrsBackup, HanziSrsPlan } from '../core/hanziSrs';
 import { scheduleReview } from '../core/srs';
 import { MONTH_DAYS, WEEK_DAYS, windowStart } from '../core/stats';
@@ -808,21 +811,14 @@ export class DexieArchiveRepository implements ArchiveRepository {
     };
   }
 
-  async previewHanziSrsImport(
-    backup: HanziSrsBackup,
-    competency?: Competency | null,
-  ): Promise<HanziSrsPlan> {
+  async previewHanziSrsImport(backup: HanziSrsBackup): Promise<HanziSrsPlan> {
     return planHanziSrsImport(backup, await this.existingForLegacyImport(), {
-      competency,
       now: this.now(),
       newId,
     });
   }
 
-  async applyHanziSrsImport(
-    backup: HanziSrsBackup,
-    competency?: Competency | null,
-  ): Promise<HanziSrsPlan> {
+  async applyHanziSrsImport(backup: HanziSrsBackup): Promise<HanziSrsPlan> {
     await this.getDeviceId();
     const db = this.db;
     const plan = await db.transaction(
@@ -841,7 +837,6 @@ export class DexieArchiveRepository implements ArchiveRepository {
       async () => {
         // Il piano si ricalcola dentro la transazione: se l'archivio è cambiato dopo l'anteprima, vale lo stato attuale.
         const p = planHanziSrsImport(backup, await this.existingForLegacyImport(), {
-          competency,
           now: this.now(),
           newId,
         });
@@ -896,7 +891,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         await this.log('import', 'archive', 'archive', {
           source: 'hanzi-srs',
           counts: p.counts,
-          competency: p.competency,
+          competency: LEGACY_COMPETENCY,
           reviewIds: p.reviews.map((r) => r.id),
           issues: p.issues.length,
           kinds: p.kinds,

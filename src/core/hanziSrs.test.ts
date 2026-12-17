@@ -4,10 +4,10 @@ import {
   INCOMPLETE_TAG,
   LEGACY_PARAMS_VERSION,
   convertSrsEntry,
-  inferCompetency,
+  LEGACY_COMPETENCY,
   issueCounts,
+  legacyGrade,
   legacyIds,
-  legacyRating,
   legacyTime,
   parseHanziSrsBackup,
   planHanziSrsImport,
@@ -33,15 +33,10 @@ const EMPTY: ExistingArchive = {
 };
 
 let seq = 0;
-const plan = (
-  backup: HanziSrsBackup = fixture(),
-  existing: ExistingArchive = EMPTY,
-  competency?: Parameters<typeof planHanziSrsImport>[2]['competency'],
-) =>
+const plan = (backup: HanziSrsBackup = fixture(), existing: ExistingArchive = EMPTY) =>
   planHanziSrsImport(backup, existing, {
     now: NOW,
     newId: () => `id-${++seq}`,
-    ...(competency === undefined ? {} : { competency }),
   });
 
 /** L'archivio come sarebbe dopo aver scritto il piano: serve a provare la seconda importazione. */
@@ -233,34 +228,25 @@ describe('convertSrsEntry: un caso per ogni campo', () => {
   });
 });
 
-describe('legacyRating', () => {
-  it('solo 1–4 interi sono voti certi', () => {
-    expect([1, 2, 3, 4, '3'].map(legacyRating)).toEqual([1, 2, 3, 4, 3]);
-    expect([0, 5, 2.5, null, 'good'].map(legacyRating)).toEqual([
-      null,
-      null,
-      null,
-      null,
-      null,
-    ]);
+describe('legacyGrade: regola fissa dei voti', () => {
+  it('0 diventa 1 (Ancora), 1–4 restano invariati, 5 diventa 4 (Facile)', () => {
+    expect(legacyGrade(0)).toEqual({ ok: true, rating: 1, mapped: 'zeroToOne' });
+    expect(legacyGrade(1)).toEqual({ ok: true, rating: 1, mapped: null });
+    expect(legacyGrade(2)).toEqual({ ok: true, rating: 2, mapped: null });
+    expect(legacyGrade(3)).toEqual({ ok: true, rating: 3, mapped: null });
+    expect(legacyGrade(4)).toEqual({ ok: true, rating: 4, mapped: null });
+    expect(legacyGrade(5)).toEqual({ ok: true, rating: 4, mapped: 'fiveToFour' });
+    expect(legacyGrade('5')).toEqual({ ok: true, rating: 4, mapped: 'fiveToFour' });
   });
-});
-
-describe('inferCompetency', () => {
-  it.each([
-    [{ faces: { front: 'zh', back: ['py', 'it'] } }, 'recognition', 'facesFrontHanzi'],
-    [{ faces: { front: ['zh', 'py'] } }, 'recognition', 'facesFrontHanzi'],
-    [{ faces: ['zh', 'it'] }, 'recognition', 'facesFrontHanzi'],
-    [{ faces: 'it' }, 'recall', 'facesFrontMeaning'],
-    [{ faces: [{ front: 'zh' }, { front: 'it' }] }, null, 'facesAmbiguous'],
-    [{ faces: { front: 'py' } }, null, 'facesAmbiguous'],
-    [{ faces: 42 }, null, 'facesAmbiguous'],
-    [{}, null, 'facesMissing'],
-  ] as const)('%j → %s', (set, competency, reason) => {
-    expect(inferCompetency(set as Record<string, unknown>)).toEqual({
-      competency,
-      reason,
-    });
+  it('voto vuoto (assente, null, stringa vuota) → escluso come vuoto', () => {
+    for (const g of [undefined, null, '', '   ']) {
+      expect(legacyGrade(g)).toEqual({ ok: false, reason: 'empty' });
+    }
+  });
+  it('altri valori non interpretabili → esclusi come non validi', () => {
+    for (const g of [6, -1, 2.5, 'good', {}]) {
+      expect(legacyGrade(g)).toEqual({ ok: false, reason: 'invalid' });
+    }
   });
 });
 
@@ -277,8 +263,11 @@ describe('planHanziSrsImport sulla fixture', () => {
       examplesExisting: 0,
       statesNew: 7,
       statesExisting: 0,
-      reviewsNew: 27,
+      reviewsNew: 28,
       reviewsExisting: 0,
+      gradesZeroToOne: 1, // c2, 22 feb: voto 0 → 1
+      gradesFiveToFour: 0,
+      reviewsUnknownKind: 2, // due risposte con k = "x", salvate come sono
       longTexts: 2,
       phrases: 4,
     });
@@ -295,7 +284,6 @@ describe('planHanziSrsImport sulla fixture', () => {
       srsOfPhrase: 1,
       srsDKey: 1,
       reviewOfPhrase: 1,
-      reviewInvalidGrade: 1,
       reviewUnknownCard: 1,
       reviewOkMismatch: 1,
       unknownKind: 1,
@@ -312,6 +300,7 @@ describe('planHanziSrsImport sulla fixture', () => {
       detail: '2',
     });
     expect(p.kinds).toEqual({ s: 28, x: 2 });
+    expect(p.grades).toEqual({ '0': 1, '1': 6, '2': 2, '3': 16, '4': 5 });
   });
 
   it('voce del dizionario + scheda → un lemma con categoria, tag, note e data originale', () => {
@@ -377,12 +366,12 @@ describe('planHanziSrsImport sulla fixture', () => {
     expect(p.examples.some((e) => e.legacyId?.includes(':t1'))).toBe(false);
   });
 
-  it('stati di ripasso nella competenza dedotta, con la data della prima risposta', () => {
-    expect(p.competency).toEqual({
-      inferred: 'recognition',
-      reason: 'facesFrontHanzi',
-      used: 'recognition',
-    });
+  it('stati di ripasso nella competenza riconoscimento, con la data della prima risposta', () => {
+    // Regola fissa: tutti gli stati importati vanno a «riconoscimento», qualunque sia la configurazione.
+    expect(p.states.length).toBeGreaterThan(0);
+    expect(p.states.every((x) => x.state.competency === LEGACY_COMPETENCY)).toBe(true);
+    expect(LEGACY_COMPETENCY).toBe('recognition');
+    expect(p.reviews.every((r) => r.competency === 'recognition')).toBe(true);
     const s = p.states.find((x) => x.state.legacyId === 'hanzisrs:srs:c1')!;
     expect(s.state).toMatchObject({
       competency: 'recognition',
@@ -453,7 +442,7 @@ describe('idempotenza', () => {
       lemmasExisting: 16,
       examplesExisting: 7,
       statesExisting: 7,
-      reviewsExisting: 27,
+      reviewsExisting: 28,
     });
     expect(issueCounts(second.issues).srsConflict).toBeUndefined();
   });
@@ -483,22 +472,86 @@ describe('idempotenza', () => {
   });
 });
 
-describe('casi particolari', () => {
-  it('senza competenza scelta non si importano né stati né storico', () => {
-    const p = plan(fixture(), EMPTY, null);
-    expect(p.states).toEqual([]);
-    expect(p.reviews).toEqual([]);
-    expect(issueCounts(p.issues)).toMatchObject({
-      srsNoCompetency: 7,
-      reviewNoCompetency: 27,
-    });
-    expect(p.lemmas).toHaveLength(16); // lemmi e frasi si importano comunque
+describe('regole fisse: competenza, voti e tipi di ripasso', () => {
+  /** Un backup minimo con una scheda e le risposte indicate. */
+  const withLog = (log: Record<string, unknown>[], set: Record<string, unknown> = {}) => {
+    const r = parseHanziSrsBackup(
+      minimal({
+        dict: [],
+        cards: [{ id: 'c1', zh: '书', py: 'shu1', it: 'libro', dictId: null }],
+        set,
+        log: log.map((e) => ({
+          id: 'c1',
+          t: Date.UTC(2026, 1, 1, 10),
+          g: 3,
+          k: 's',
+          ms: 1000,
+          ok: true,
+          ...e,
+        })),
+      }),
+    );
+    if (!r.ok) throw new Error('backup di prova non valido');
+    return r.backup;
+  };
+
+  it('la competenza è sempre riconoscimento, anche con faces che dice il contrario', () => {
+    const p1 = plan(withLog([{}], { faces: 'it' }));
+    const p2 = plan(withLog([{}], {}));
+    expect(p1.reviews[0].competency).toBe('recognition');
+    expect(p2.reviews[0].competency).toBe('recognition');
   });
 
-  it('la competenza scelta nell’anteprima prevale su quella dedotta', () => {
-    const p = plan(fixture(), EMPTY, 'recall');
-    expect(p.competency.used).toBe('recall');
-    expect(p.states.every((s) => s.state.competency === 'recall')).toBe(true);
+  it('voto 0 → 1 e voto 5 → 4, con il conteggio della conversione', () => {
+    const p = plan(
+      withLog([
+        { g: 0, t: Date.UTC(2026, 1, 1, 10) },
+        { g: 5, t: Date.UTC(2026, 1, 1, 11) },
+      ]),
+    );
+    expect(p.reviews.map((r) => r.rating)).toEqual([1, 4]);
+    expect(p.counts).toMatchObject({
+      gradesZeroToOne: 1,
+      gradesFiveToFour: 1,
+      reviewsNew: 2,
+    });
+    expect(p.reviews[0].legacy?.g).toBe(0); // il voto originale resta nel campo legacy
+  });
+
+  it('voto vuoto: escluso e segnalato nel riepilogo, senza creare una risposta', () => {
+    const p = plan(withLog([{ g: undefined }, { g: null }, { g: '' }]));
+    expect(p.reviews).toEqual([]);
+    expect(issueCounts(p.issues)).toEqual({ reviewEmptyGrade: 3 });
+    expect(p.grades).toEqual({ '(vuoto)': 3 });
+  });
+
+  it('tipi di ripasso sconosciuti (e, i, t, c): importati senza interpretarli, con il numero di casi', () => {
+    const p = plan(
+      withLog([
+        { k: 'e' },
+        { k: 'i', t: Date.UTC(2026, 1, 1, 12) },
+        { k: 't', t: Date.UTC(2026, 1, 1, 13) },
+        { k: 'c', t: Date.UTC(2026, 1, 1, 14) },
+        { k: 'c', t: Date.UTC(2026, 1, 1, 15) },
+        { k: 's', t: Date.UTC(2026, 1, 1, 16) },
+      ]),
+    );
+    expect(p.reviews).toHaveLength(6);
+    expect(p.reviews.map((r) => r.legacy?.k)).toEqual(['e', 'i', 't', 'c', 'c', 's']);
+    expect(p.counts.reviewsUnknownKind).toBe(5);
+    expect(p.issues.filter((i) => i.kind === 'unknownKind')).toEqual([
+      { kind: 'unknownKind', legacyId: 'e', detail: '1' },
+      { kind: 'unknownKind', legacyId: 'i', detail: '1' },
+      { kind: 'unknownKind', legacyId: 't', detail: '1' },
+      { kind: 'unknownKind', legacyId: 'c', detail: '2' },
+    ]);
+  });
+
+  it('dopo la correzione l’anteprima della fixture ha stati e ripassi diversi da zero', () => {
+    const p = plan();
+    expect(p.counts.statesNew).toBeGreaterThan(0);
+    expect(p.counts.reviewsNew).toBeGreaterThan(0);
+    expect(p.counts.statesNew + p.counts.reviewsNew).toBe(35);
   });
 
   it('due voci uguali nel file: un solo lemma; due schede sulla stessa voce: la seconda è segnalata', () => {

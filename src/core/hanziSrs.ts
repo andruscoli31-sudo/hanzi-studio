@@ -287,10 +287,25 @@ export function convertSrsEntry(raw: Record<string, unknown>): SrsConversion {
   };
 }
 
-/** Voto del log → valutazione 1–4. Solo gli interi 1, 2, 3, 4 sono certi; il resto non si interpreta. */
-export function legacyRating(g: unknown): Rating | null {
+/**
+ * Voto del log → valutazione 1–4 (regola fissa, decisa dall'utente):
+ * 0 → 1 (Ancora); 1, 2, 3, 4 invariati; 5 → 4 (Facile).
+ * Voto vuoto (assente, null, stringa vuota) → escluso e segnalato. Altri valori → non interpretabili, esclusi.
+ */
+export type GradeOutcome =
+  | { ok: true; rating: Rating; mapped: 'zeroToOne' | 'fiveToFour' | null }
+  | { ok: false; reason: 'empty' | 'invalid' };
+
+export function legacyGrade(g: unknown): GradeOutcome {
+  if (g === undefined || g === null || (typeof g === 'string' && g.trim() === '')) {
+    return { ok: false, reason: 'empty' };
+  }
   const n = num(g);
-  return n === 1 || n === 2 || n === 3 || n === 4 ? n : null;
+  if (n === 0) return { ok: true, rating: 1, mapped: 'zeroToOne' };
+  if (n === 1 || n === 2 || n === 3 || n === 4)
+    return { ok: true, rating: n, mapped: null };
+  if (n === 5) return { ok: true, rating: 4, mapped: 'fiveToFour' };
+  return { ok: false, reason: 'invalid' };
 }
 
 /** Esito `ok` del log come booleano, se lo è davvero. */
@@ -300,71 +315,13 @@ function legacyOk(ok: unknown): boolean | null {
   return null;
 }
 
-// ---------- Competenza usata dalla vecchia app ----------
-
-export type CompetencyReason =
-  'facesFrontHanzi' | 'facesFrontMeaning' | 'facesMissing' | 'facesAmbiguous';
-
-const FACE_ALIASES: Record<string, 'zh' | 'py' | 'it'> = {
-  zh: 'zh',
-  hanzi: 'zh',
-  cn: 'zh',
-  char: 'zh',
-  chars: 'zh',
-  characters: 'zh',
-  py: 'py',
-  pinyin: 'py',
-  it: 'it',
-  ita: 'it',
-  meaning: 'it',
-  tr: 'it',
-};
-
-function faceNames(v: unknown): string[] {
-  return strList(v).map((s) => FACE_ALIASES[s.toLowerCase()] ?? `?${s}`);
-}
-
-/** Lati mostrati come domanda, per ogni direzione configurata in `faces`. */
-function frontsOf(faces: unknown): string[][] {
-  if (typeof faces === 'string') return [faceNames(faces)];
-  if (Array.isArray(faces)) {
-    if (faces.every((f) => typeof f === 'string')) return [faceNames(faces[0])];
-    return faces.flatMap((f) => (isObject(f) ? frontsOf(f) : []));
-  }
-  if (isObject(faces)) {
-    for (const key of ['front', 'f', 'q', 'question']) {
-      if (key in faces) return [faceNames(faces[key])];
-    }
-  }
-  return [];
-}
+// ---------- Competenza ----------
 
 /**
- * Deduce dalla configurazione `faces` quale competenza allenava la vecchia app (una sola scheda per voce):
- * domanda con i caratteri → riconoscimento; domanda con il significato → recupero.
- * Più direzioni diverse, lati sconosciuti o `faces` assente → nessuna deduzione: decide l'utente nell'anteprima.
+ * Regola fissa: tutti gli stati e tutti i ripassi della vecchia app vanno alla competenza «riconoscimento».
+ * Le altre competenze restano disponibili nella nuova app e partono come nuove.
  */
-export function inferCompetency(set: Record<string, unknown>): {
-  competency: Competency | null;
-  reason: CompetencyReason;
-} {
-  if (!('faces' in set)) return { competency: null, reason: 'facesMissing' };
-  const fronts = frontsOf(set.faces).filter((f) => f.length > 0);
-  const kinds = new Set(
-    fronts.map((f) =>
-      f.every((x) => x === 'zh' || x === 'py') && f.includes('zh')
-        ? 'zh'
-        : f.length === 1 && f[0] === 'it'
-          ? 'it'
-          : 'other',
-    ),
-  );
-  if (kinds.size === 1 && kinds.has('zh'))
-    return { competency: 'recognition', reason: 'facesFrontHanzi' };
-  if (kinds.size === 1 && kinds.has('it'))
-    return { competency: 'recall', reason: 'facesFrontMeaning' };
-  return { competency: null, reason: 'facesAmbiguous' };
-}
+export const LEGACY_COMPETENCY: Competency = 'recognition';
 
 // ---------- Piano di import ----------
 
@@ -384,13 +341,12 @@ export type IssueKind =
   | 'srsInvalid'
   | 'srsOfPhrase'
   | 'srsConflict'
-  | 'srsNoCompetency'
   | 'reviewUnknownCard'
   | 'reviewOfPhrase'
+  | 'reviewEmptyGrade'
   | 'reviewInvalidGrade'
   | 'reviewInvalidTime'
   | 'reviewOkMismatch'
-  | 'reviewNoCompetency'
   | 'unknownKind';
 
 export interface ImportIssue {
@@ -428,6 +384,12 @@ export interface ImportCounts {
   statesExisting: number;
   reviewsNew: number;
   reviewsExisting: number;
+  /** Voti 0 convertiti in 1 (Ancora), nelle risposte importate. */
+  gradesZeroToOne: number;
+  /** Voti 5 convertiti in 4 (Facile), nelle risposte importate. */
+  gradesFiveToFour: number;
+  /** Risposte importate con un tipo di ripasso (k) sconosciuto: salvate com'erano, senza interpretarle. */
+  reviewsUnknownKind: number;
   longTexts: number;
   phrases: number;
 }
@@ -442,11 +404,6 @@ export interface HanziSrsPlan {
   /** Quante volte compare ogni valore di `k` e di `g` nel log. */
   kinds: Record<string, number>;
   grades: Record<string, number>;
-  competency: {
-    inferred: Competency | null;
-    reason: CompetencyReason;
-    used: Competency | null;
-  };
   /** `ret` e `rate`, registrati nelle impostazioni ma non applicati (vedi docs/migrazione-hanzi-srs.md). */
   settings: Record<string, unknown>;
   /** Tema da applicare, se la vecchia app ne aveva uno con un equivalente. */
@@ -467,8 +424,6 @@ export interface ExistingArchive {
 }
 
 export interface PlanOptions {
-  /** Competenza a cui assegnare stati e ripassi; null = non importarli. Predefinita: quella dedotta. */
-  competency?: Competency | null;
   now: Date;
   newId: () => string;
 }
@@ -510,9 +465,7 @@ export function planHanziSrsImport(
   options: PlanOptions,
 ): HanziSrsPlan {
   const nowIso = options.now.toISOString();
-  const inferred = inferCompetency(backup.set);
-  const competency =
-    options.competency === undefined ? inferred.competency : options.competency;
+  const competency = LEGACY_COMPETENCY;
   const issues: ImportIssue[] = [];
   const counts: ImportCounts = {
     lemmasNew: 0,
@@ -525,6 +478,9 @@ export function planHanziSrsImport(
     statesExisting: 0,
     reviewsNew: 0,
     reviewsExisting: 0,
+    gradesZeroToOne: 0,
+    gradesFiveToFour: 0,
+    reviewsUnknownKind: 0,
     longTexts: 0,
     phrases: 0,
   };
@@ -816,10 +772,6 @@ export function planHanziSrsImport(
       }
       continue;
     }
-    if (!competency) {
-      issues.push({ kind: 'srsNoCompetency', legacyId: key, zh: card.zh, py: card.py });
-      continue;
-    }
     const pair = `${lemmaId}|${competency}`;
     if (takenPairs.has(pair)) {
       if (takenPairs.get(pair) === legacyId) counts.statesExisting += 1;
@@ -852,7 +804,8 @@ export function planHanziSrsImport(
   for (const e of backup.log) {
     const kind = str(e.k) || '(vuoto)';
     kinds[kind] = (kinds[kind] ?? 0) + 1;
-    const gradeKey = e.g === undefined ? '(vuoto)' : String(e.g);
+    const grade = legacyGrade(e.g);
+    const gradeKey = !grade.ok && grade.reason === 'empty' ? '(vuoto)' : String(e.g);
     grades[gradeKey] = (grades[gradeKey] ?? 0) + 1;
 
     const base = `${e.id}|${str(e.t)}|${str(e.k)}`;
@@ -880,30 +833,29 @@ export function planHanziSrsImport(
       });
       continue;
     }
-    const rating = legacyRating(e.g);
-    if (!rating) {
-      issues.push({
-        kind: 'reviewInvalidGrade',
-        legacyId: e.id,
-        zh: card.zh,
-        py: card.py,
-        detail: JSON.stringify(e.g) ?? 'undefined',
-      });
+    if (!grade.ok) {
+      issues.push(
+        grade.reason === 'empty'
+          ? { kind: 'reviewEmptyGrade', legacyId: e.id, zh: card.zh, py: card.py }
+          : {
+              kind: 'reviewInvalidGrade',
+              legacyId: e.id,
+              zh: card.zh,
+              py: card.py,
+              detail: JSON.stringify(e.g) ?? 'undefined',
+            },
+      );
       continue;
     }
-    if (!competency) {
-      issues.push({
-        kind: 'reviewNoCompetency',
-        legacyId: e.id,
-        zh: card.zh,
-        py: card.py,
-      });
-      continue;
-    }
+    const rating = grade.rating;
     if (existing.reviewLegacyIds.has(legacyId)) {
       counts.reviewsExisting += 1;
       continue;
     }
+    if (grade.mapped === 'zeroToOne') counts.gradesZeroToOne += 1;
+    if (grade.mapped === 'fiveToFour') counts.gradesFiveToFour += 1;
+    if (!KNOWN_LOG_KINDS.includes(kind as (typeof KNOWN_LOG_KINDS)[number]))
+      counts.reviewsUnknownKind += 1;
     const ok = legacyOk(e.ok);
     if (ok !== null && ok !== rating >= 2) {
       issues.push({
@@ -935,9 +887,8 @@ export function planHanziSrsImport(
     });
     counts.reviewsNew += 1;
   }
-  const known = new Set<string>(KNOWN_LOG_KINDS);
   for (const [kind, count] of Object.entries(kinds)) {
-    if (!known.has(kind))
+    if (!KNOWN_LOG_KINDS.includes(kind as (typeof KNOWN_LOG_KINDS)[number]))
       issues.push({ kind: 'unknownKind', legacyId: kind, detail: String(count) });
   }
 
@@ -961,11 +912,6 @@ export function planHanziSrsImport(
     issues,
     kinds,
     grades,
-    competency: {
-      inferred: inferred.competency,
-      reason: inferred.reason,
-      used: competency,
-    },
     settings,
     theme,
     notMigrated: {

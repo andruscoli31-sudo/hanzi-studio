@@ -43,15 +43,15 @@ Lo stato di ripasso (`srs`) e lo storico (`log`) sono legati alla **scheda** (ch
 
 Il lemma è l'unità centrale della nuova app, quindi:
 
-| Origine                                                     | Diventa                                                   | legacyId                                |
-| ----------------------------------------------------------- | --------------------------------------------------------- | --------------------------------------- |
-| voce `dict` con `cat: "Vocaboli"` (o categoria sconosciuta) | un **lemma**, arricchito dalla sua scheda                 | `hanzisrs:dict:<id>`                    |
-| scheda senza `dictId`, o con un `dictId` che non esiste     | un **lemma** con i dati della scheda                      | `hanzisrs:card:<id>`                    |
-| voce `dict` con `cat: "Frasi"`                              | una **frase d'esempio**, collegata ai lemmi che contiene  | `hanzisrs:dict:<id>`                    |
-| voce `dict` con `cat: "Testi"`                              | niente: contata nel riepilogo (rinviata)                  | —                                       |
-| `exIt` / `exPy` di una scheda                               | una **frase d'esempio** del lemma della scheda            | `hanzisrs:card:<id>:ex`                 |
-| `srs[<idScheda>]`                                           | lo **stato di ripasso** del lemma nella competenza scelta | `hanzisrs:srs:<idScheda>`               |
-| ogni voce di `log`                                          | una **risposta** nello storico (`reviews`)                | `hanzisrs:log:<idScheda>:<t>:<k>[:<n>]` |
+| Origine                                                     | Diventa                                                               | legacyId                                |
+| ----------------------------------------------------------- | --------------------------------------------------------------------- | --------------------------------------- |
+| voce `dict` con `cat: "Vocaboli"` (o categoria sconosciuta) | un **lemma**, arricchito dalla sua scheda                             | `hanzisrs:dict:<id>`                    |
+| scheda senza `dictId`, o con un `dictId` che non esiste     | un **lemma** con i dati della scheda                                  | `hanzisrs:card:<id>`                    |
+| voce `dict` con `cat: "Frasi"`                              | una **frase d'esempio**, collegata ai lemmi che contiene              | `hanzisrs:dict:<id>`                    |
+| voce `dict` con `cat: "Testi"`                              | niente: contata nel riepilogo (rinviata)                              | —                                       |
+| `exIt` / `exPy` di una scheda                               | una **frase d'esempio** del lemma della scheda                        | `hanzisrs:card:<id>:ex`                 |
+| `srs[<idScheda>]`                                           | lo **stato di ripasso** del lemma nella competenza **riconoscimento** | `hanzisrs:srs:<idScheda>`               |
+| ogni voce di `log`                                          | una **risposta** nello storico (`reviews`)                            | `hanzisrs:log:<idScheda>:<t>:<k>[:<n>]` |
 
 Esempio inventato. Nel backup ci sono:
 
@@ -99,17 +99,15 @@ Un lemma che ha già uno stato nella stessa competenza, nato nella nuova app, lo
 
 Il `legacyId` resta anche dopo la modifica del lemma e dopo i ripassi fatti nella nuova app.
 
-### Competenza
+### Competenza (regola fissa)
 
-La vecchia app ha un solo stato per scheda, quindi una sola competenza. Viene dedotta da `set.faces`:
+**Tutti gli stati e tutti i ripassi della vecchia app vanno alla competenza «riconoscimento».** La regola è fissa: non si deduce più da `set.faces` e non si sceglie nell'anteprima. Le altre competenze (recupero, ascolto, pinyin, frase con lacuna) restano disponibili nella nuova app e partono come nuove, come per ogni lemma.
 
-- domanda con i caratteri (con o senza pinyin) → **riconoscimento**;
-- domanda con il significato → **recupero**;
-- più direzioni, lati sconosciuti o `faces` assente → **nessuna deduzione**.
+Conseguenze:
 
-Il campo `k` del log non serve alla deduzione: nei dati visti vale solo `s` e non indica un lato.
-
-Nell'anteprima si può confermare o cambiare la competenza, oppure scegliere di non importare stato e storico. Senza competenza si importano solo lemmi e frasi. Le altre competenze del lemma partono nuove, come per ogni lemma.
+- l'anteprima mostra sempre stati e ripassi, se il file li contiene;
+- `set.faces` non influisce più sull'import: resta nei non migrati;
+- il riepilogo ricorda la regola nella sezione «Cosa verrà importato».
 
 ### Conversione dei campi SRS (verso ts-fsrs)
 
@@ -132,17 +130,27 @@ I numeri scritti come stringhe sono accettati. I secondi al posto dei millisecon
 
 ### Storico (`log`)
 
-Ogni voce diventa una riga di `reviews`, senza sessione e senza `previousState`:
+Ogni voce diventa una riga di `reviews`, senza sessione e senza `previousState`, nella competenza riconoscimento:
 
-| Vecchia app         | Nuova app    | Regola                                                                        |
-| ------------------- | ------------ | ----------------------------------------------------------------------------- |
-| `t`                 | `answeredAt` | millisecondi; se non sono validi la risposta viene scartata e segnalata       |
-| `g`                 | `rating`     | solo 1, 2, 3, 4; altri valori (per esempio 0) scartano la risposta, segnalata |
-| `ms`                | `responseMs` | intero ≥ 0, altrimenti 0                                                      |
-| `k`, `g`, `ok`, `n` | `legacy`     | salvati **come sono**, senza interpretazione                                  |
+| Vecchia app         | Nuova app    | Regola                                                                                     |
+| ------------------- | ------------ | ------------------------------------------------------------------------------------------ |
+| `t`                 | `answeredAt` | millisecondi; se non sono validi la risposta viene scartata e segnalata                    |
+| `g`                 | `rating`     | vedi la tabella dei voti qui sotto                                                         |
+| `ms`                | `responseMs` | intero ≥ 0, altrimenti 0                                                                   |
+| `k`, `g`, `ok`, `n` | `legacy`     | salvati **come sono**, senza interpretazione (il voto originale resta anche se convertito) |
 
-- **Tipi `k`**: il solo valore riconosciuto è `s`. Ogni altro valore viene contato, mostrato nell'anteprima e salvato com'è in `legacy.k`.
-- **Esito `ok`**: se contraddice il voto (fallita = solo «Di nuovo»), vale il voto e la risposta è segnalata.
+**Voti (regola fissa):**
+
+| Voto nel file                            | Diventa                   | Nel riepilogo                            |
+| ---------------------------------------- | ------------------------- | ---------------------------------------- |
+| `0`                                      | `1` (Ancora)              | conteggiato come «voto 0 → 1»            |
+| `1`, `2`, `3`, `4`                       | invariato                 | —                                        |
+| `5`                                      | `4` (Facile)              | conteggiato come «voto 5 → 4»            |
+| vuoto (assente, `null`, testo vuoto)     | escluso, nessuna risposta | segnalato come «Risposte senza voto»     |
+| altro (per esempio `6`, `2.5`, `"good"`) | escluso, nessuna risposta | segnalato come «voto non interpretabile» |
+
+- **Tipi `k` sconosciuti** (per esempio `e`, `i`, `t`, `c`): la risposta viene **importata**, con il valore originale in `legacy.k`, senza interpretarlo. Nel riepilogo compaiono il numero totale di risposte con tipo sconosciuto e il numero di casi per ogni tipo. Il solo valore riconosciuto è `s`.
+- **Esito `ok`**: se contraddice il voto convertito (fallita = solo «Di nuovo»), vale il voto e la risposta è segnalata.
 - **Altre risposte scartate e segnalate**: quelle di schede che non esistono e quelle di schede di frasi.
 - **Annullamento**: le risposte importate non si possono annullare, perché l'annullamento riguarda solo la sessione in corso. Non entrano negli errori recenti della coda, che guarda solo le ultime 24 ore. Contano invece nelle Statistiche.
 
@@ -154,7 +162,7 @@ Non corrispondono a una scheda. Non vengono importate e sono elencate nel riepil
 
 - **`ret` e `rate`**: salvate in `settings` sotto `import.hanziSrs.settings`, ma **non applicate**. La nuova app usa la ritenzione di default di ts-fsrs, uguale per tutte le competenze (fase 2), e una velocità di sintesi vocale fissa. Applicarle cambierebbe la logica del ripasso.
 - **Tema**: un tema con equivalente (`theme`: light/dark/system, o `dark: true/false`) viene applicato.
-- **Il resto** (`faces`, `keys`, `sel`, …) è elencato come «non migrato». `faces` serve solo a dedurre la competenza.
+- **Il resto** (`faces`, `keys`, `sel`, …) è elencato come «non migrato». `faces` non influisce più sulla competenza, che è fissa.
 
 ### Non migrati (decisione dell'utente)
 
@@ -166,15 +174,15 @@ Non corrispondono a una scheda. Non vengono importate e sono elencate nel riepil
 Nella stessa transazione dell'import si scrivono questi eventi immutabili:
 
 - un evento `import` per ogni lemma, frase e stato di ripasso; quello dello stato contiene anche i valori originali;
-- un evento riepilogativo con conteggi, competenza, valori di `k` e `g`, elementi non migrati e gli id delle risposte create.
+- un evento riepilogativo con conteggi (compresi voti convertiti e risposte con tipo sconosciuto), competenza fissa, valori di `k` e `g`, elementi non migrati e gli id delle risposte create.
 
 L'anteprima permette di scaricare il riepilogo completo in JSON. Resta sul dispositivo.
 
 ## Casi non gestiti o da verificare con il file reale
 
-1. **Formato di `faces`**: la deduzione riconosce una stringa, un array (il primo elemento è la domanda), un oggetto con `front`/`f`/`q`/`question`, o un array di direzioni. Se il file reale usa un'altra forma, l'anteprima dice «non univoca» e la scelta è manuale.
-2. **Significato di `k`**: solo `s` è riconosciuto. Se compaiono altri valori, l'anteprima li elenca: vanno chiariti prima di dar loro un significato.
-3. **Scala dei voti `g`**: si assume 1–4 come FSRS. Se il file usa 0–3, gli 0 vengono scartati e gli altri voti sarebbero spostati di uno. L'anteprima mostra la distribuzione dei voti: se compaiono degli 0, non confermare e segnalarlo.
+1. **Scala dei voti**: la conversione fissa (0 → 1, 5 → 4) è una decisione dell'utente. Se il file reale usa altre scale, i conteggi «voto 0 → 1» e «voto 5 → 4» nell'anteprima lo mostrano; in quel caso va rivista la regola prima di confermare.
+2. **Tipi di ripasso sconosciuti**: restano nel campo `legacy.k` senza interpretazione. Il loro significato va chiarito con l'autore della vecchia app prima di dar loro un valore nella nuova.
+3. **Stato già presente nella nuova app**: se la competenza riconoscimento di quel lemma ha già uno stato creato nella nuova app, lo stato importato non lo sovrascrive e il conflitto è segnalato.
 4. **`exPy` senza caratteri**: il backup ha solo `exIt` ed `exPy`. Se `exPy` contiene caratteri cinesi è la frase; altrimenti la frase viene salvata con il solo pinyin e segnalata.
 5. **`it` con più significati in una stringa**: resta un solo significato, che si può dividere a mano dalla scheda.
 6. **Più schede sulla stessa voce**: si importa solo lo stato della prima. Lo storico di tutte le schede finisce sullo stesso lemma.

@@ -45,17 +45,23 @@ test('importa la fixture: anteprima, conferma, Archivio, Statistiche e nessun du
   await expect(page.getByTestId('legacy-lemmas-existing')).toHaveText('0');
   await expect(page.getByTestId('legacy-lemmas-incomplete')).toHaveText('2');
   await expect(page.getByTestId('legacy-examples')).toHaveText('7 nuove, 0 già presenti');
+  // Stati e ripassi non sono zero: tutto va alla competenza riconoscimento.
   await expect(page.getByTestId('legacy-states')).toHaveText('7 nuove, 0 già presenti');
-  await expect(page.getByTestId('legacy-reviews')).toHaveText('27 nuove, 0 già presenti');
+  await expect(page.getByTestId('legacy-reviews')).toHaveText('28 nuove, 0 già presenti');
+  await expect(page.getByTestId('legacy-grades')).toHaveText(
+    'Voto 0 → 1 (Ancora): 1; voto 5 → 4 (Facile): 0',
+  );
+  await expect(page.getByTestId('legacy-unknown-kind')).toHaveText('2');
+  await expect(page.getByTestId('legacy-competency')).toContainText('riconoscimento');
   await expect(page.getByTestId('legacy-long-texts')).toHaveText('2');
   await expect(page.getByTestId('legacy-kinds')).toHaveText('s (28), x (2)');
-  await expect(page.getByTestId('legacy-competency-reason')).toContainText(
-    'riconoscimento',
-  );
-  await expect(page.getByRole('radio', { name: /^Riconoscimento/ })).toBeChecked();
+  await expect(page.getByRole('radio')).toHaveCount(0);
   const issues = page.getByTestId('legacy-issues');
   await expect(issues.locator('[data-kind="srsDKey"]')).toContainText('d_d14');
   await expect(issues.locator('[data-kind="unknownKind"]')).toContainText('x');
+  await expect(page.getByTestId('legacy-unknown-kind-case')).toHaveText(
+    'Tipo «x»: 2 casi, salvati come sono',
+  );
   // Caratteri cinesi con il pinyin (o l'indicazione che manca).
   await expect(issues.locator('[data-kind="missingTranslation"]')).toContainText(
     '天气 tiānqì',
@@ -103,7 +109,7 @@ test('importa la fixture: anteprima, conferma, Archivio, Statistiche e nessun du
   await chooseBackup(page);
   await expect(page.getByTestId('legacy-lemmas-new')).toHaveText('0');
   await expect(page.getByTestId('legacy-lemmas-existing')).toHaveText('16');
-  await expect(page.getByTestId('legacy-reviews')).toHaveText('0 nuove, 27 già presenti');
+  await expect(page.getByTestId('legacy-reviews')).toHaveText('0 nuove, 28 già presenti');
   await page.getByRole('button', { name: "Conferma l'import" }).click();
   await expect(
     page.getByRole('heading', { name: 'Import da Hanzi SRS completato' }),
