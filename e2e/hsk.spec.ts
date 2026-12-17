@@ -37,7 +37,7 @@ test("Bozze: una riga sbagliata è indicata con il numero, una giusta si applica
 
   const paste = page.getByLabel("Incolla la risposta dell'AI");
   const read = page.getByRole('button', {
-    name: 'Leggi la risposta, per aggiungere quei contenuti',
+    name: 'Leggi la risposta',
   });
   // Seconda riga con pochi campi: l'errore indica la riga 2 e non si applica nulla.
   await paste.fill(`${zh};ni3;HSK1;prova\n山;shān`);
@@ -48,7 +48,7 @@ test("Bozze: una riga sbagliata è indicata con il numero, una giusta si applica
   await paste.fill(`${zh};nǐhǎo;HSK1;significato di prova. 你好。`);
   await read.click();
   await expect(page.getByTestId('drafts-preview')).toContainText('significato di prova');
-  await page.getByRole('button', { name: /Conferma e aggiungi 1 voci/ }).click();
+  await page.getByRole('button', { name: 'Conferma', exact: true }).click();
   await expect(page.getByTestId('drafts-applied')).toContainText('Fatto: 1 voce');
   // La parola è completa: esce dalle Bozze.
   await expect(page.getByTestId('draft-item').filter({ hasText: zh })).toHaveCount(0);

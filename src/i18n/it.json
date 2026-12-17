@@ -1391,7 +1391,34 @@
     "empty_value": "(vuoto)",
     "apply": "Conferma e aggiungi {{count}} voci",
     "applied_one": "Fatto: {{count}} voce aggiornata.",
-    "applied_other": "Fatto: {{count}} voci aggiornate."
+    "applied_other": "Fatto: {{count}} voci aggiornate.",
+    "v": {
+      "addPlaceholder": "Aggiungi una parola cinese",
+      "addButton": "+ Aggiungi alle Bozze",
+      "copyWhat": "Cosa copiare",
+      "modeAll": "tutte",
+      "modeSel": "solo le selezionate",
+      "modeNew": "solo non ancora copiate",
+      "noneSelected": "Nessuna bozza selezionata",
+      "noneToCopy": "Nessuna bozza da copiare",
+      "copied": "{{count}} bozze copiate",
+      "unsentAll": "Segna tutte come non inviate",
+      "unsentOne": "Annulla segno di invio",
+      "select": "Seleziona",
+      "noPinyin": "pinyin mancante",
+      "noMeaning": "traduzione mancante",
+      "createdOn": "creata il {{date}}",
+      "sent": "inviata {{date}}",
+      "needChinese": "Serve almeno un carattere cinese",
+      "alreadyThere": "«{{zh}}» è già nell'archivio",
+      "added": "Aggiunta alle Bozze: {{zh}}",
+      "previewCounts": "{{changes}} da aggiornare o creare · {{unchanged}} già presenti (saltate)",
+      "confirm": "Conferma",
+      "cancel": "Annulla",
+      "intro": "Le parole aggiunte a cui mancano ancora pinyin o traduzione. Copiale per l'AI, poi incolla qui la risposta: diventano carte.",
+      "empty": "Nessuna bozza. Le parole nuove senza pinyin o traduzione compaiono qui.",
+      "read": "Leggi la risposta"
+    }
   },
   "layoutPrompt": {
     "defaultText": "Prepara una scheda di studio con queste parole cinesi per uno studente italiano (livello HSK circa {{level}}). Usa i caratteri semplificati e scrivi sempre il pinyin con i toni.\nRispondi con queste sezioni, una sotto l'altra:\nTITOLO: un titolo breve\nTESTO: un breve testo in cinese che usa le parole\nPINYIN: il pinyin del testo\nTRADUZIONE: la traduzione in italiano\nPAROLE DA ESERCITARE: l'elenco delle parole con una frase d'esempio per ciascuna\n\nParole:\n{{words}}"

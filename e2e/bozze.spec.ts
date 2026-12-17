@@ -2,24 +2,25 @@
 import { expect, test } from '@playwright/test';
 import { seed } from './seed';
 
-test('«+» apre il menu con parola, frase e testo; copia tutto copia il prompt', async ({
+test('la casella «+ Aggiungi alle Bozze» aggiunge la parola; copia tutto copia il prompt e segna le bozze inviate', async ({
   page,
   context,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await seed(page, { lemmas: 1 });
   await page.goto('/bozze');
-  await page.getByRole('button', { name: 'Aggiungi' }).click();
-  const menu = page.getByRole('navigation', { name: 'Aggiungi' });
-  await expect(menu.getByRole('link', { name: 'Parola' })).toBeVisible();
-  await expect(menu.getByRole('link', { name: 'Frase' })).toBeVisible();
-  await expect(menu.getByRole('link', { name: 'Testo' })).toBeVisible();
+  await page.getByPlaceholder('Aggiungi una parola cinese').fill('山');
+  await page.getByRole('button', { name: '+ Aggiungi alle Bozze' }).click();
+  await expect(page.getByTestId('draft-item').filter({ hasText: '山' })).toBeVisible();
 
   await page.getByRole('button', { name: "Copia tutto per l'AI" }).click();
-  await expect(page.getByRole('status').filter({ hasText: 'Copiato' })).toBeVisible();
+  await expect(
+    page.getByRole('status').filter({ hasText: 'bozze copiate' }),
+  ).toBeVisible();
   const copied = await page.evaluate(() => navigator.clipboard.readText());
   expect(copied).toContain("Sei un assistente per un'app di studio del cinese");
-  expect(copied).toContain("caratteri;pinyin;tag;traduzione. frase d'esempio");
+  expect(copied).toContain('山');
+  await expect(page.getByText(/inviata /)).toBeVisible();
 });
 
 test('una bozza si cancella dalla lista (resta nel registro, come archiviata)', async ({
