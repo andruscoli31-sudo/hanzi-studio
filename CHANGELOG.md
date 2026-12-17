@@ -1,3 +1,7 @@
+## Non rilasciato — PR Q: scrittura in stile vecchia app
+
+- Intestazione «Scrittura dei caratteri» con barra nel colore dell'area e pulsante indietro quadrato; pulsanti nel colore della sezione. Nessun cambio di funzione.
+
 ## Non rilasciato — PR N: foglio della parola
 
 - Pressione prolungata sulla carta in sessione: foglio con carattere, pinyin, significato, Modifica, Approfondisci, Preferita e Archivia.

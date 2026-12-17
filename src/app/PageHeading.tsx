@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
-export type SectionKey = 'train' | 'dict' | 'drafts' | 'stats' | 'settings';
+export type SectionKey = 'train' | 'dict' | 'drafts' | 'stats' | 'settings' | 'writing';
 
 export function PageHeading({
   title,
