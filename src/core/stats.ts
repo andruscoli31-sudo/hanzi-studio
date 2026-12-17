@@ -1,4 +1,5 @@
 // Statistiche di base calcolate in locale: funzioni pure (niente React, niente database), con l'orologio passato come parametro.
+import { HSK_LEVELS } from './model';
 import type { Lemma, ReviewRecord, SrsState, StudySession } from './model';
 import { startOfLocalDay } from './studyQueue';
 
@@ -62,7 +63,7 @@ export function lemmaSummary(lemmas: readonly Lemma[]): LemmaSummary {
 // ---- 2. Per livello HSK ----
 
 export interface HskRow {
-  /** 1–6, oppure null per i lemmi senza livello. */
+  /** 1–9 (HSK 3.0), oppure null per i lemmi senza livello. */
   level: number | null;
   total: number;
   /** Lemmi con almeno una competenza il cui stato di ripasso non è «nuovo». */
@@ -70,7 +71,7 @@ export interface HskRow {
 }
 
 /**
- * Lemmi attivi (non archiviati) per livello HSK 1–6, più una riga per quelli senza livello.
+ * Lemmi attivi (non archiviati) per livello HSK 3.0 (1–9), più una riga per quelli senza livello.
  * «Appreso» = esiste almeno uno stato di ripasso del lemma con fase diversa da «nuova».
  * È un conteggio calcolato al momento: non esiste né si salva uno «stato del lemma» aggregato.
  */
@@ -80,7 +81,7 @@ export function hskBreakdown(
 ): { levels: HskRow[]; noLevel: HskRow } {
   const learnedIds = new Set<string>();
   for (const s of states) if (s.state !== 0) learnedIds.add(s.lemmaId);
-  const levels: HskRow[] = [1, 2, 3, 4, 5, 6].map((level) => ({
+  const levels: HskRow[] = HSK_LEVELS.map((level) => ({
     level,
     total: 0,
     learned: 0,

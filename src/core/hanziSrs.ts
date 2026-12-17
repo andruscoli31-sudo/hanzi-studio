@@ -1,6 +1,7 @@
 // Import del backup JSON di Hanzi SRS (la vecchia app): lettura, verifica e piano di import puri, senza database né rete.
 import { cleanHanzi, containsHanzi, isValidHanzi } from './hanzi';
-import { normalizeTagName } from './model';
+import { hsk2Tag } from './hskModel';
+import { HSK_LEVELS, normalizeTagName } from './model';
 import type {
   Competency,
   Example,
@@ -325,31 +326,49 @@ function legacyOk(ok: unknown): boolean | null {
 export const LEGACY_COMPETENCY: Competency = 'recognition';
 
 /**
- * Livello HSK dalle categorie di una scheda. Solo «HSK1»…«HSK6» (con o senza spazio, maiuscole indifferenti)
- * diventano il livello del lemma e non restano categorie. Le altre, come «HSK 3.0/1», restano categorie
- * senza livello. Se la scheda ha due livelli diversi il livello non si imposta: le categorie restano
- * tutte e il caso è segnalato (`hskConflict`).
+ * Livello HSK dalle categorie di una scheda (modello HSK 3.0, vedi docs/modello-hsk.md).
+ * - «HSK 3.0/n» con n da 1 a 9 → livello n (fonte `backup`). Fuori scala → nessun livello, segnalato.
+ * - «HSK1»…«HSK6» sono livelli HSK 2.0 → tag `hsk2.0-n`, mai un livello.
+ * Maiuscole e spazi indifferenti. Le voci HSK non restano categorie, tranne quelle fuori scala, che si
+ * conservano com'erano. Due livelli 3.0 diversi → nessun livello, segnalato (`hskConflict`).
  */
 export function hskFromCats(cats: readonly string[]): {
   level: HskLevel | null;
+  hsk2Tags: string[];
   rest: string[];
   conflict: boolean;
   levels: number[];
+  outOfRange: string[];
 } {
-  const levelOf = (c: string): number | null => {
+  const v3 = (c: string): number | null => {
+    const m = /^HSK\s*3\.0\s*\/\s*(\d+)$/i.exec(c.trim());
+    return m ? Number(m[1]) : null;
+  };
+  const v2 = (c: string): number | null => {
     const m = /^HSK\s*([1-6])$/i.exec(c.trim());
     return m ? Number(m[1]) : null;
   };
-  const levels = [...new Set(cats.map(levelOf).filter((n): n is number => n !== null))];
-  if (levels.length === 1) {
-    return {
-      level: levels[0] as HskLevel,
-      rest: cats.filter((c) => levelOf(c) === null),
-      conflict: false,
-      levels,
-    };
+  const inScale = (n: number) => (HSK_LEVELS as readonly number[]).includes(n);
+  const levels: number[] = [];
+  const hsk2Tags: string[] = [];
+  const rest: string[] = [];
+  const outOfRange: string[] = [];
+  for (const c of cats) {
+    const n3 = v3(c);
+    const n2 = v2(c);
+    if (n3 !== null && inScale(n3)) {
+      if (!levels.includes(n3)) levels.push(n3);
+    } else if (n3 !== null) {
+      outOfRange.push(c);
+      rest.push(c);
+    } else if (n2 !== null) {
+      const tag = hsk2Tag(n2);
+      if (!hsk2Tags.includes(tag)) hsk2Tags.push(tag);
+    } else rest.push(c);
   }
-  return { level: null, rest: [...cats], conflict: levels.length > 1, levels };
+  const conflict = levels.length > 1;
+  const level = levels.length === 1 ? (levels[0] as HskLevel) : null;
+  return { level, hsk2Tags, rest, conflict, levels, outOfRange };
 }
 
 // ---------- Piano di import ----------
@@ -373,6 +392,7 @@ export type IssueKind =
   | 'reviewUnknownCard'
   | 'reviewOfPhrase'
   | 'hskConflict'
+  | 'hskOutOfRange'
   | 'reviewEmptyGrade'
   | 'reviewInvalidGrade'
   | 'reviewInvalidTime'
@@ -420,8 +440,12 @@ export interface ImportCounts {
   gradesFiveToFour: number;
   /** Risposte importate con un tipo di ripasso (k) sconosciuto: salvate com'erano, senza interpretarle. */
   reviewsUnknownKind: number;
-  /** Lemmi importati con un livello HSK (1–6) preso dalle categorie della scheda. */
+  /** Lemmi nuovi con un livello HSK 3.0 (fonte `backup`). */
   lemmasWithLevel: number;
+  /** Lemmi nuovi senza livello 3.0 ma con un tag HSK 2.0. */
+  lemmasOnlyHsk2Tag: number;
+  /** Lemmi nuovi senza nessuna informazione HSK: le lacune da completare in seguito. */
+  lemmasWithoutLevel: number;
   longTexts: number;
   phrases: number;
 }
@@ -514,6 +538,8 @@ export function planHanziSrsImport(
     gradesFiveToFour: 0,
     reviewsUnknownKind: 0,
     lemmasWithLevel: 0,
+    lemmasOnlyHsk2Tag: 0,
+    lemmasWithoutLevel: 0,
     longTexts: 0,
     phrases: 0,
   };
@@ -617,9 +643,19 @@ export function planHanziSrsImport(
         legacyId,
         zh: simplified,
         py: pyRaw,
-        detail: hsk.levels.map((n) => `HSK${n}`).join(', '),
+        detail: hsk.levels.map((n) => `HSK 3.0/${n}`).join(', '),
       });
     }
+    for (const c of hsk.outOfRange) {
+      issues.push({
+        kind: 'hskOutOfRange',
+        legacyId,
+        zh: simplified,
+        py: pyRaw,
+        detail: c,
+      });
+    }
+    tags.push(...hsk.hsk2Tags);
     // Un lemma ha una sola categoria: la prima delle rimaste; le altre diventano tag.
     for (const extra of hsk.rest.slice(1)) tags.push(normalizeTagName(extra));
     if (!pyRaw) issues.push({ kind: 'missingPinyin', legacyId, zh: simplified });
@@ -644,6 +680,7 @@ export function planHanziSrsImport(
       meaningsEn: [],
       partOfSpeech: null,
       hskLevel: hsk.level,
+      ...(hsk.level !== null ? { hskLevelSource: 'backup' as const } : {}),
       notes: notes.join('\n'),
       categoryId: null,
       createdAt: legacyTime(createdAtRaw) ?? nowIso,
@@ -663,6 +700,8 @@ export function planHanziSrsImport(
     formOf.set(lemma.id, { zh: simplified, py: lemma.pinyin });
     counts.lemmasNew += 1;
     if (lemma.hskLevel !== null) counts.lemmasWithLevel += 1;
+    else if (hsk.hsk2Tags.length > 0) counts.lemmasOnlyHsk2Tag += 1;
+    else counts.lemmasWithoutLevel += 1;
     return lemma.id;
   };
 

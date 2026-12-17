@@ -1,4 +1,5 @@
 // Implementazione del repository dell'archivio su IndexedDB (Dexie), con log immutabile degli eventi.
+import { convertHsk2Levels } from '../core/hskModel';
 import { archiveToCsv, planCsvImport } from '../core/archiveCsv';
 import type { ImportPlan, LemmaWithRelations } from '../core/archiveCsv';
 import { parseCsv } from '../core/csv';
@@ -226,7 +227,18 @@ export class DexieArchiveRepository implements ArchiveRepository {
   private buildLemma(
     input: LemmaInput,
     base: Pick<Lemma, 'id' | 'createdAt' | 'archived'>,
+    before?: Lemma,
   ): Lemma {
+    // Provenienza del livello: quella indicata, altrimenti quella di prima se il livello non cambia,
+    // altrimenti `manual` (lo ha inserito l'utente). Nessuna provenienza senza livello.
+    const source =
+      input.hskLevel === null
+        ? undefined
+        : (input.hskLevelSource ??
+          (before && before.hskLevel === input.hskLevel
+            ? before.hskLevelSource
+            : undefined) ??
+          'manual');
     return {
       ...base,
       simplified: input.simplified,
@@ -237,6 +249,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
       meaningsEn: input.meaningsEn,
       partOfSpeech: input.partOfSpeech,
       hskLevel: input.hskLevel,
+      ...(source ? { hskLevelSource: source } : {}),
       notes: input.notes,
       categoryId: input.categoryId,
       updatedAt: this.iso(),
@@ -296,11 +309,15 @@ export class DexieArchiveRepository implements ArchiveRepository {
     if (!before) throw new Error(`Lemma ${id} non trovato`);
     const input = cleanLemmaInput(raw);
     const tagsBefore = await this.tagNamesOf(id);
-    const after = this.buildLemma(input, {
-      id,
-      createdAt: before.createdAt,
-      archived: archived ?? before.archived,
-    });
+    const after = this.buildLemma(
+      input,
+      {
+        id,
+        createdAt: before.createdAt,
+        archived: archived ?? before.archived,
+      },
+      before,
+    );
     // L'id della vecchia app resta: serve a non duplicare il lemma a una nuova importazione.
     if (before.legacyId) after.legacyId = before.legacyId;
     await this.db.lemmas.put(after);
@@ -948,11 +965,16 @@ export class DexieArchiveRepository implements ArchiveRepository {
           db.lemmaTags.clear(),
           db.mediaAssets.clear(),
         ]);
-        await db.lemmas.bulkAdd(d.lemmas);
+        // Backup di prima della v5: i livelli erano HSK 2.0 e si convertono come nella migrazione.
+        const conv =
+          snapshot.schemaVersion < 5
+            ? convertHsk2Levels(d.lemmas, d.tags, d.lemmaTags, newId)
+            : { lemmas: d.lemmas, newTags: [], newLinks: [], changes: [] };
+        await db.lemmas.bulkAdd(conv.lemmas);
         await db.examples.bulkAdd(d.examples);
         await db.categories.bulkAdd(d.categories);
-        await db.tags.bulkAdd(d.tags);
-        await db.lemmaTags.bulkAdd(d.lemmaTags);
+        await db.tags.bulkAdd([...d.tags, ...conv.newTags]);
+        await db.lemmaTags.bulkAdd([...d.lemmaTags, ...conv.newLinks]);
         await db.mediaAssets.bulkAdd(restoredMedia);
         // Ripasso: i backup delle versioni precedenti non lo contengono e lasciano quello locale com'è.
         if (d.srsStates) {
@@ -972,6 +994,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
           exportedAt: snapshot.exportedAt,
           appVersion: snapshot.appVersion,
           lemmaCount: d.lemmas.length,
+          ...(conv.changes.length > 0 ? { hsk2Converted: conv.changes } : {}),
         });
       },
     );

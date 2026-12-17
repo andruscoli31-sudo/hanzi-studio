@@ -17,8 +17,13 @@ export const PARTS_OF_SPEECH = [
 ] as const;
 export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 
-export const HSK_LEVELS = [1, 2, 3, 4, 5, 6] as const;
+/** Livelli dell'HSK 3.0 (nove livelli). È l'unica scala dell'app: i livelli HSK 2.0 sono tag `hsk2.0-n`. */
+export const HSK_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 export type HskLevel = (typeof HSK_LEVELS)[number];
+
+/** Provenienza del livello HSK 3.0: dal backup importato, inserito dall'utente, o riempito da uno strumento. */
+export const HSK_LEVEL_SOURCES = ['backup', 'manual', 'ai'] as const;
+export type HskLevelSource = (typeof HSK_LEVEL_SOURCES)[number];
 
 export interface Lemma {
   /** Identificativo stabile (UUID), mai cambiato. */
@@ -34,6 +39,8 @@ export interface Lemma {
   meaningsEn: string[];
   partOfSpeech: PartOfSpeech | null;
   hskLevel: HskLevel | null;
+  /** Provenienza del livello: presente solo se `hskLevel` non è null. */
+  hskLevelSource?: HskLevelSource;
   notes: string;
   /** Una sola categoria per lemma (campo diretto, non tabella di collegamento). */
   categoryId: string | null;
@@ -53,6 +60,8 @@ export interface LemmaInput {
   meaningsEn: string[];
   partOfSpeech: PartOfSpeech | null;
   hskLevel: HskLevel | null;
+  /** Provenienza del livello; se manca vale `manual` (o resta quella di prima se il livello non cambia). */
+  hskLevelSource?: HskLevelSource;
   notes: string;
   categoryId: string | null;
   tags: string[];
