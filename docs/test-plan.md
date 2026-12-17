@@ -117,14 +117,16 @@ Prima:
 
 1. **Ingresso**: Archivio → Importa ed esporta → **Importa da Hanzi SRS** apre la pagina in tre passi. Scegliendo un file che non è il backup (per esempio un CSV o l'export JSON di Hanzi Studio) compare un messaggio chiaro e nessuna anteprima.
 2. **Anteprima**: con il backup reale compaiono i conteggi: lemmi nuovi, frasi, stati di ripasso, risposte, testi lunghi. Annota questi valori:
-   - i **tipi di risposta (k)** e i **voti (g)**;
-   - la **competenza dedotta** e il motivo;
+   - i **tipi di risposta (k)**, con il numero di casi per tipo;
+   - i **voti convertiti** (0 → 1 e 5 → 4) e i voti vuoti esclusi;
    - i numeri dei **problemi**.
+
+   Le competenze sono fisse: tutti gli stati e i ripassi vanno a **riconoscimento**. Non c'è nessuna scelta da fare.
 
    Controlla che le risposte importate più quelle segnalate (schede di frasi, voti non validi, schede inesistenti) siano circa 4.300 e che gli stati più i problemi sugli stati siano circa 1.629.
 
 3. **Casi da controllare nell'anteprima**:
-   - se tra i voti compare `0`, **non confermare** e segnalalo: la scala potrebbe essere 0–3;
+   - se il riepilogo mostra voti convertiti (0 → 1 o 5 → 4) in numero che non ti aspetti, **non confermare** e segnalalo: la scala del tuo backup potrebbe essere diversa;
    - se tra i tipi k compaiono valori diversi da `s`, annotali;
    - le chiavi `d_` sono nell'elenco dei problemi;
    - in ogni esempio di problema i caratteri cinesi sono accompagnati dal pinyin, o da «(senza pinyin)».
@@ -137,7 +139,7 @@ Prima:
    - Apri tre lemmi che conosci: caratteri, pinyin, significato, categoria, tag e frase d'esempio corrispondono alla vecchia app.
    - Filtra per tag `da-completare`: compaiono i lemmi senza pinyin o traduzione.
 7. **Ripasso e Statistiche**:
-   - Oggi mostra ripassi in scadenza nella competenza scelta, senza consumare il limite dei nuovi lemmi.
+   - Oggi mostra ripassi in scadenza nella competenza riconoscimento, senza consumare il limite dei nuovi lemmi.
    - Statistiche: «appresi» per livello (senza livello) è circa il numero di stati importati, e lo storico recente compare nella griglia di costanza.
    - Fai un ripasso di un lemma importato: l'intervallo proposto è coerente con quello della vecchia app, non riparte da zero.
 8. **Seconda importazione**: importa di nuovo lo stesso file. L'anteprima mostra 0 lemmi nuovi e tutto «già presente»; dopo la conferma i conteggi dell'Archivio non cambiano.
