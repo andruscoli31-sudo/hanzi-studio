@@ -8,7 +8,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ArchiveSnapshot } from '../../core/model';
 import { SupabaseBackupService } from './supabaseRemote';
 import { errorMessage } from '../../core/errorMessage';
-import { HanziDb } from '../db';
+import { HanziDb, SCHEMA_VERSION } from '../db';
 import { DexieArchiveRepository } from '../dexieRepository';
 import { BackupScheduler } from './scheduler';
 
@@ -349,7 +349,7 @@ describe('backup remoto con il ripasso', () => {
 
     const last = rows[rows.length - 1];
     const payload = last.payload as ArchiveSnapshot;
-    expect(payload.schemaVersion).toBe(3);
+    expect(payload.schemaVersion).toBe(SCHEMA_VERSION);
     expect(payload.data.srsStates).toHaveLength(1);
     expect(payload.data.srsStates![0]).toMatchObject({
       lemmaId: lemma.id,

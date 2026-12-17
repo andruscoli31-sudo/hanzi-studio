@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import type { LemmaInput, ReviewRecord, StudySession } from '../core/model';
 import { computeStats } from '../core/stats';
-import { HanziDb } from './db';
+import { HanziDb, SCHEMA_VERSION } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
 
 const NOW = new Date(2026, 2, 11, 10, 0, 0);
@@ -89,7 +89,7 @@ describe('loadStatsData', () => {
     const before = await repo.db.events.count();
     await repo.loadStatsData(NOW);
     expect(await repo.db.events.count()).toBe(before);
-    expect(repo.db.verno).toBe(3);
+    expect(repo.db.verno).toBe(SCHEMA_VERSION);
   });
 
   it('con 20.000 risposte e 2.000 lemmi legge e calcola in meno di mezzo secondo', async () => {
