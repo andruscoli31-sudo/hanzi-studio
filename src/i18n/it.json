@@ -131,7 +131,8 @@
     "loading": "Caricamento…",
     "save": "Salva",
     "cancel": "Annulla",
-    "back": "Indietro"
+    "back": "Indietro",
+    "close": "Chiudi"
   },
   "pinyin": {
     "label": "Pinyin",
@@ -556,7 +557,14 @@
       "regular": "Revisioni regolari",
       "extra": "Revisioni extra"
     },
-    "noAudio": "Questo lemma non ha audio."
+    "noAudio": "Questo lemma non ha audio.",
+    "sheet": {
+      "edit": "Modifica",
+      "deepen": "Approfondisci",
+      "favorite": "Preferita",
+      "favoriteOn": "Preferita ✓",
+      "archive": "Archivia"
+    }
   },
   "today": {
     "greeting": {
