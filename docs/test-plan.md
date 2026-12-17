@@ -411,3 +411,16 @@ Da provare dal telefono:
 3. Il fronte non mostra mai significato né pinyin prima di girare.
 
 Fuori da questa PR: fronte e retro specifici di produzione, pinyin e ascolto, e il pulsante «Cerca immagine» (vedi descrizione).
+
+## 35. Griglia HSK: dimensione delle caselle, stati, foglio del tocco (PR O)
+
+Automatici: `e2e/hsk-stile.spec.ts` (Piccoli / Medi / Grandi cambiano la griglia e il pulsante attivo; il tocco su una casella grigia mostra la fonte «CC-CEDICT · HSK 3.0 livello N» e «Non ancora tra le tue parole.»); `e2e/hsk.spec.ts` (Studia e Bozze invariati).
+
+Da provare dal telefono:
+
+1. Apri Archivio → Griglia HSK e apri un livello.
+2. Sopra la griglia ci sono Piccoli / Medi / Grandi: la casella cambia dimensione e il pulsante attivo ha il bordo verde.
+3. Le caselle iniziate sono verdi con il segno di spunta; quelle in lista ma non studiate hanno il punto; le non aggiunte sono tratteggiate.
+4. Tocca una casella tratteggiata: il foglio mostra il carattere, il pinyin, il significato e «Studia».
+
+Fuori da questa PR: la scelta dei livelli come pulsanti 1–6 e 7–9 a tutta larghezza, e i tocchi su caselle già in lista che aprono la scheda della parola (come prima).

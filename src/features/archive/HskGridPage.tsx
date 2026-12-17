@@ -9,8 +9,13 @@ import { useHskIndex } from '../../app/useHskIndex';
 import { listPinyin } from '../../core/hskList';
 import type { HskEntry } from '../../core/hskList';
 import { Pinyin } from '../../app/Pinyin';
+import { Check } from 'lucide-react';
 
 type CellState = 'started' | 'added' | 'missing';
+
+/** Dimensione delle caselle, come nella vecchia app (Piccoli / Medi / Grandi). */
+type GridSize = 's' | 'm' | 'l';
+const SIZES: GridSize[] = ['s', 'm', 'l'];
 
 function levelLabel(t: TFunction, level: number) {
   return level === 7 ? t('hsk.band') : t('hsk.level', { level });
@@ -24,6 +29,7 @@ export function HskGridPage() {
   const [open, setOpen] = useState<Set<number>>(new Set());
   const [picked, setPicked] = useState<HskEntry | null>(null);
   const [message, setMessage] = useState('');
+  const [size, setSize] = useState<GridSize>('m');
 
   const byZh = useMemo(() => {
     const m = new Map<string, { lemmaId: string; started: boolean }>();
@@ -90,6 +96,20 @@ export function HskGridPage() {
       </div>
       <p className="muted">{t('hsk.intro')}</p>
 
+      <div className="hsk-sizes" role="group" aria-label={t('hsk.size.label')}>
+        {SIZES.map((sz) => (
+          <button
+            key={sz}
+            type="button"
+            className="button button--secondary"
+            aria-pressed={size === sz}
+            onClick={() => setSize(sz)}
+          >
+            {t(`hsk.size.${sz}`)}
+          </button>
+        ))}
+      </div>
+
       <div className="card hsk-legend" aria-label={t('hsk.legend.title')}>
         <span>
           <span
@@ -128,7 +148,9 @@ export function HskGridPage() {
           <p>
             <Pinyin text={listPinyin(picked.py)} /> — {picked.en}
           </p>
-          <p className="muted">{t('hsk.studyHint')}</p>
+          <p className="muted small">{t('hsk.sheetSource', { level: picked.level })}</p>
+          <p className="muted">{t('hsk.notInList')}</p>
+          <p className="muted small">{t('hsk.studyHint')}</p>
           <div className="toolbar">
             <button type="button" className="button" onClick={() => void study(picked)}>
               {t('hsk.study')}
@@ -177,7 +199,10 @@ export function HskGridPage() {
               </summary>
               {level === 7 && <p className="muted">{t('hsk.bandNote')}</p>}
               {open.has(level) && (
-                <ul className="hsk-grid" aria-label={levelLabel(t, level)}>
+                <ul
+                  className={`hsk-grid hsk-grid--${size}`}
+                  aria-label={levelLabel(t, level)}
+                >
                   {entries.map((e) => {
                     const state = stateOf(e.zh);
                     const p = byZh.get(e.zh);
@@ -214,6 +239,13 @@ export function HskGridPage() {
                             data-state={state}
                           >
                             {e.zh}
+                            {state === 'started' && (
+                              <Check
+                                className="hsk-cell__check"
+                                aria-hidden="true"
+                                size={12}
+                              />
+                            )}
                           </Link>
                         )}
                       </li>
