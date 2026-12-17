@@ -1,4 +1,4 @@
-// Route dell'area Archivio: lista, nuovo lemma, scheda, modifica, categorie e tag, import/export, import da Hanzi SRS.
+// Route dell'area Archivio: lista, nuovo lemma, scheda, modifica, categorie e tag, import/export, import da Hanzi SRS, grammatica.
 import { Route, Routes } from 'react-router-dom';
 import { ArchiveListPage } from './ArchiveListPage';
 import { LemmaFormPage } from './LemmaFormPage';
@@ -6,6 +6,8 @@ import { LemmaDetailPage } from './LemmaDetailPage';
 import { ManagePage } from './ManagePage';
 import { ImportExportPage } from './ImportExportPage';
 import { HanziSrsImportPage } from './HanziSrsImportPage';
+import { GrammarListPage } from '../grammar/GrammarListPage';
+import { GrammarCardPage } from '../grammar/GrammarCardPage';
 
 export function ArchiveRoutes() {
   return (
@@ -17,6 +19,8 @@ export function ArchiveRoutes() {
       <Route path="gestione" element={<ManagePage />} />
       <Route path="import-export" element={<ImportExportPage />} />
       <Route path="import-hanzi-srs" element={<HanziSrsImportPage />} />
+      <Route path="grammatica" element={<GrammarListPage />} />
+      <Route path="grammatica/:id" element={<GrammarCardPage />} />
     </Routes>
   );
 }

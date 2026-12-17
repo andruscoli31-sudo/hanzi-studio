@@ -23,7 +23,15 @@ import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
 import type { SearchParams } from '../core/search';
 import type { ListeningOutcome } from '../core/listening';
 import type { AudioMeta } from '../core/audio';
+import type { GrammarOutcome, GrammarReview, GrammarState } from '../core/grammar';
 import type { StudyData } from '../core/studyQueue';
+
+export interface GrammarReviewInput {
+  structureId: string;
+  rating: Rating;
+  responseMs: number;
+  outcome: GrammarOutcome;
+}
 
 export interface LemmaListItem {
   lemma: Lemma;
@@ -244,6 +252,13 @@ export interface ArchiveRepository {
   archiveText(id: string): Promise<void>;
   /** Testo (o frasi d'esempio) da proporre dopo il ripasso dei lemmi indicati. */
   readingSuggestion(reviewedLemmaIds: string[]): Promise<ReadingSuggestion>;
+
+  // Grammatica (fase 7c): stato SRS per struttura, separato dagli stati dei lemmi
+  listGrammarStates(): Promise<GrammarState[]>;
+  /** Risposte a una struttura, dalla più recente; senza id, tutte. */
+  listGrammarReviews(structureId?: string): Promise<GrammarReview[]>;
+  /** Stato, riga di cronologia ed evento `grammar.answered` nella stessa transazione. */
+  recordGrammarReview(input: GrammarReviewInput): Promise<GrammarState>;
 
   // Impostazioni locali
   getSetting<T>(key: string): Promise<T | undefined>;

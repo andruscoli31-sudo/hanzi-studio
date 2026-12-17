@@ -202,3 +202,15 @@ Da fare sul telefono, con l'app installata (PWA). Usa solo file audio tuoi o di 
 8. **Offline**: con la modalità aereo, gli audio importati si ascoltano e gli esercizi funzionano.
 9. **Backup**: esporta il JSON da Archivio → Importa ed esporta. Il file è piccolo (niente audio), e dopo un ripristino gli audio locali restano.
 10. **Audio di prima**: se avevi audio personali caricati prima dell'aggiornamento, compaiono con «Fonte e licenza mancanti». Dopo averle completate entrano negli esercizi.
+
+## 18. Grammatica (fase 7c)
+
+1. **Schede**: Archivio → «Grammatica» mostra 12 strutture con livello e «Da verificare». Una scheda ha spiegazione, condizioni, registro, esempi con pinyin, esempi contrastivi, interferenza, lemmi collegati e cronologia; cambiando lingua in inglese, il testo delle schede è in inglese.
+2. **Lemma collegato**: se nell'archivio c'è 把, la scheda di 把 lo collega con un link; se manca, dice «non è nell'archivio».
+3. **Sequenza**: «Esercitati» propone i quattro esercizi in ordine; i passi fatti si attenuano. Il riordino si fa toccando i segmenti, toccando di nuovo un segmento lo si toglie.
+4. **Errore**: una scelta sbagliata nel riconoscimento mostra la categoria; alla fine il voto è solo «Di nuovo».
+5. **Traduzione da verificare**: una traduzione corretta ma diversa mostra la risposta attesa e i pulsanti «È giusta» e le categorie d'errore.
+6. **Produzione**: senza 就 nella frase di 既然…就… compare «Manca: 就».
+7. **Cronologia**: dopo aver registrato, la scheda mostra data, voto e categorie d'errore; Allenamento → Grammatica non propone più la struttura fino alla scadenza.
+8. **Backup**: dopo un export e un ripristino, stati e cronologia della grammatica ci sono ancora.
+9. **Tastiera cinese**: la traduzione e la produzione funzionano con l'input pinyin del telefono.

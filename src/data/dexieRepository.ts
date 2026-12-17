@@ -6,6 +6,9 @@ import type { ImportPlan, LemmaWithRelations } from '../core/archiveCsv';
 import { parseCsv } from '../core/csv';
 import { cleanHanzi } from '../core/hanzi';
 import { newId } from '../core/id';
+import { scheduleGrammar } from '../core/grammar';
+import type { GrammarReview, GrammarState } from '../core/grammar';
+import { grammarCard } from '../core/grammarCards';
 import { cleanLemmaInput } from '../core/lemmaValidation';
 import { normalizeTagName } from '../core/model';
 import { COMPETENCIES } from '../core/model';
@@ -65,6 +68,7 @@ import type {
   StatsData,
   TodayStats,
   AudioUsage,
+  GrammarReviewInput,
 } from './repository';
 import { AudioQuotaError } from './repository';
 
@@ -612,6 +616,71 @@ export class DexieArchiveRepository implements ArchiveRepository {
     );
   }
 
+  // ---------- grammatica (fase 7c) ----------
+
+  async listGrammarStates(): Promise<GrammarState[]> {
+    return this.db.grammarStates.toArray();
+  }
+
+  async listGrammarReviews(structureId?: string): Promise<GrammarReview[]> {
+    const rows = structureId
+      ? await this.db.grammarReviews.where('structureId').equals(structureId).toArray()
+      : await this.db.grammarReviews.toArray();
+    return rows.sort((a, b) => b.answeredAt.localeCompare(a.answeredAt));
+  }
+
+  async recordGrammarReview(input: GrammarReviewInput): Promise<GrammarState> {
+    if (!grammarCard(input.structureId)) throw new Error('Struttura sconosciuta');
+    if (![1, 2, 3, 4].includes(input.rating)) throw new Error('Voto non valido');
+    if (input.outcome.steps.some((st) => !st.correct) && input.rating !== 1)
+      throw new Error('Con un errore nella sequenza il voto è «Di nuovo»');
+    const now = this.now();
+    const next = await this.db.transaction(
+      'rw',
+      this.db.grammarStates,
+      this.db.grammarReviews,
+      this.db.events,
+      async () => {
+        const previous =
+          (await this.db.grammarStates
+            .where('structureId')
+            .equals(input.structureId)
+            .first()) ?? null;
+        const state = scheduleGrammar(
+          previous,
+          input.structureId,
+          input.rating,
+          now,
+          newId,
+        );
+        await this.db.grammarStates.put(state);
+        const review: GrammarReview = {
+          id: newId(),
+          structureId: input.structureId,
+          rating: input.rating,
+          answeredAt: now.toISOString(),
+          responseMs: Math.max(0, Math.round(input.responseMs)),
+          previousState: previous,
+          outcome: input.outcome,
+        };
+        await this.db.grammarReviews.add(review);
+        await this.log('grammar.answered', 'grammar', input.structureId, {
+          reviewId: review.id,
+          rating: input.rating,
+          errors: input.outcome.errors,
+          steps: input.outcome.steps.map((st) => ({
+            step: st.step,
+            correct: st.correct,
+          })),
+          due: state.due,
+        });
+        return state;
+      },
+    );
+    this.notify();
+    return next;
+  }
+
   // ---------- categorie e tag ----------
 
   async listCategories(): Promise<CategoryWithCount[]> {
@@ -947,6 +1016,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.reviews,
         db.sessions,
         db.texts,
+        db.grammarStates,
+        db.grammarReviews,
       ],
       async () => {
         const media = await db.mediaAssets.toArray();
@@ -974,6 +1045,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
             reviews: await db.reviews.orderBy('answeredAt').toArray(),
             sessions: await db.sessions.toArray(),
             texts: await db.texts.toArray(),
+            grammarStates: await db.grammarStates.toArray(),
+            grammarReviews: await db.grammarReviews.toArray(),
           },
         };
       },
@@ -1166,6 +1239,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.reviews,
         db.sessions,
         db.texts,
+        db.grammarStates,
+        db.grammarReviews,
       ],
       async () => {
         // Gli audio senza dati nel backup restano quelli locali, se il lemma esiste ancora.
@@ -1216,6 +1291,12 @@ export class DexieArchiveRepository implements ArchiveRepository {
         if (d.texts) {
           await db.texts.clear();
           await db.texts.bulkAdd(d.texts);
+        }
+        // Grammatica: i backup precedenti alla fase 7c non la contengono e lasciano quella locale.
+        if (d.grammarStates) {
+          await Promise.all([db.grammarStates.clear(), db.grammarReviews.clear()]);
+          await db.grammarStates.bulkAdd(d.grammarStates);
+          await db.grammarReviews.bulkAdd(d.grammarReviews ?? []);
         }
         // Il log è immutabile: si aggiungono gli eventi del backup che mancano, senza cancellarne.
         await db.events.bulkPut(d.events);
