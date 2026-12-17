@@ -1726,7 +1726,10 @@
     },
     "notInList": "Non ancora tra le tue parole.",
     "sheetSource": "Significato in inglese (CC-CEDICT) · HSK 3.0 livello {{level}}",
-    "levelsTitle": "HSK 3.0"
+    "levelsTitle": "HSK 3.0",
+    "rows": {
+      "label": "Righe"
+    }
   },
   "drafts": {
     "title": "Bozze",

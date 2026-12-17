@@ -15,6 +15,8 @@ type CellState = 'started' | 'added' | 'missing';
 /** Dimensione delle caselle, come nella vecchia app (Piccoli / Medi / Grandi). */
 type GridSize = 's' | 'm' | 'l';
 const SIZES: GridSize[] = ['s', 'm', 'l'];
+/** Righe della griglia orizzontale: la lista scorre a destra, come nella vecchia app ma su più righe. */
+const ROWS = [2, 3, 4, 5, 6] as const;
 
 /** Le parole di un livello (1–6), o della fascia 7–9. */
 function entriesFor(
@@ -36,10 +38,12 @@ function HskLevelGrid({
   stateOf,
   byZh,
   size,
+  rows,
   bandNote,
   onPick,
 }: {
   title: string;
+  rows: number;
   onPick: (entry: HskEntry) => void;
   entries: HskEntry[];
   stateOf: (zh: string) => CellState;
@@ -64,49 +68,55 @@ function HskLevelGrid({
         </span>
       </h2>
       {bandNote && <p className="muted">{t('hsk.bandNote')}</p>}
-      <ul className={`hsk-grid hsk-grid--${size}`} aria-label={title}>
-        {entries.map((e) => {
-          const state = stateOf(e.zh);
-          const p = byZh.get(e.zh);
-          const label = t(
-            state === 'started'
-              ? 'hsk.cellStarted'
-              : state === 'added'
-                ? 'hsk.cellAdded'
-                : 'hsk.cellMissing',
-            { zh: e.zh },
-          );
-          return (
-            <li key={e.zh}>
-              {state === 'missing' ? (
-                <button
-                  type="button"
-                  className="hsk-cell hsk-cell--missing hanzi"
-                  lang="zh-CN"
-                  aria-label={label}
-                  data-state={state}
-                  onClick={() => onPick(e)}
-                >
-                  {e.zh}
-                </button>
-              ) : (
-                <Link
-                  to={`/archivio/lemma/${p!.lemmaId}`}
-                  className={`hsk-cell hsk-cell--${state} hanzi`}
-                  lang="zh-CN"
-                  aria-label={label}
-                  data-state={state}
-                >
-                  {e.zh}
-                  {state === 'started' && (
-                    <Check className="hsk-cell__check" aria-hidden="true" size={12} />
-                  )}
-                </Link>
-              )}
-            </li>
-          );
-        })}
-      </ul>
+      <div className="hsk-strip">
+        <ul
+          className={`hsk-grid hsk-grid--${size}`}
+          style={{ gridTemplateRows: `repeat(${rows}, var(--hsk-cell))` }}
+          aria-label={title}
+        >
+          {entries.map((e) => {
+            const state = stateOf(e.zh);
+            const p = byZh.get(e.zh);
+            const label = t(
+              state === 'started'
+                ? 'hsk.cellStarted'
+                : state === 'added'
+                  ? 'hsk.cellAdded'
+                  : 'hsk.cellMissing',
+              { zh: e.zh },
+            );
+            return (
+              <li key={e.zh}>
+                {state === 'missing' ? (
+                  <button
+                    type="button"
+                    className="hsk-cell hsk-cell--missing hanzi"
+                    lang="zh-CN"
+                    aria-label={label}
+                    data-state={state}
+                    onClick={() => onPick(e)}
+                  >
+                    {e.zh}
+                  </button>
+                ) : (
+                  <Link
+                    to={`/archivio/lemma/${p!.lemmaId}`}
+                    className={`hsk-cell hsk-cell--${state} hanzi`}
+                    lang="zh-CN"
+                    aria-label={label}
+                    data-state={state}
+                  >
+                    {e.zh}
+                    {state === 'started' && (
+                      <Check className="hsk-cell__check" aria-hidden="true" size={12} />
+                    )}
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -121,6 +131,7 @@ export function HskGridPage() {
   const [picked, setPicked] = useState<HskEntry | null>(null);
   const [message, setMessage] = useState('');
   const [size, setSize] = useState<GridSize>('m');
+  const [rows, setRows] = useState<number>(4);
 
   const byZh = useMemo(() => {
     const m = new Map<string, { lemmaId: string; started: boolean }>();
@@ -197,6 +208,18 @@ export function HskGridPage() {
             onClick={() => setSize(sz)}
           >
             {t(`hsk.size.${sz}`)}
+          </button>
+        ))}
+        <span className="muted small">{t('hsk.rows.label')}</span>
+        {ROWS.map((r) => (
+          <button
+            key={r}
+            type="button"
+            className="button button--secondary"
+            aria-pressed={rows === r}
+            onClick={() => setRows(r)}
+          >
+            {r}
           </button>
         ))}
       </div>
@@ -292,6 +315,7 @@ export function HskGridPage() {
           stateOf={stateOf}
           byZh={byZh}
           size={size}
+          rows={rows}
           bandNote={chosen === 'band'}
           onPick={(e) => {
             setMessage('');

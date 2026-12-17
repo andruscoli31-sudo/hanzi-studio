@@ -1726,7 +1726,10 @@
     },
     "notInList": "Not in your words yet.",
     "sheetSource": "English meaning (CC-CEDICT) · HSK 3.0 level {{level}}",
-    "levelsTitle": "HSK 3.0"
+    "levelsTitle": "HSK 3.0",
+    "rows": {
+      "label": "Rows"
+    }
   },
   "drafts": {
     "title": "Drafts",
