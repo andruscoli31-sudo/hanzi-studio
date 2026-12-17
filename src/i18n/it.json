@@ -608,7 +608,8 @@
       "reviews": "Risposte dello storico",
       "longTexts": "Testi lunghi (contati, non importati)",
       "grades": "Voti convertiti",
-      "unknownKind": "Risposte con tipo di ripasso sconosciuto (salvate come sono)"
+      "unknownKind": "Risposte con tipo di ripasso sconosciuto (salvate come sono)",
+      "withLevel": "Lemmi con livello HSK 1–6 (dalle categorie della scheda)"
     },
     "newAndExisting_one": "{{count}} nuova, {{existing}} già presenti",
     "newAndExisting_other": "{{count}} nuove, {{existing}} già presenti",
@@ -659,7 +660,8 @@
       "reviewInvalidTime": "Risposte senza una data valida (non importate)",
       "reviewOkMismatch": "Risposte in cui esito e voto non concordano (importate con il voto)",
       "unknownKind": "Tipi di ripasso sconosciuti (k), salvati come sono nel campo legacy",
-      "reviewEmptyGrade": "Risposte senza voto (escluse)"
+      "reviewEmptyGrade": "Risposte senza voto (escluse)",
+      "hskConflict": "Schede con due livelli HSK diversi (livello non impostato, categorie tutte tenute)"
     },
     "safetyHint": "Alla conferma l'app salva e scarica una copia di sicurezza dell'archivio attuale, poi importa tutto in un'unica operazione: o tutto o niente.",
     "confirm": "Conferma l'import",

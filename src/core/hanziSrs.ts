@@ -4,6 +4,7 @@ import { normalizeTagName } from './model';
 import type {
   Competency,
   Example,
+  HskLevel,
   Lemma,
   MemoryPhase,
   Rating,
@@ -323,6 +324,34 @@ function legacyOk(ok: unknown): boolean | null {
  */
 export const LEGACY_COMPETENCY: Competency = 'recognition';
 
+/**
+ * Livello HSK dalle categorie di una scheda. Solo «HSK1»…«HSK6» (con o senza spazio, maiuscole indifferenti)
+ * diventano il livello del lemma e non restano categorie. Le altre, come «HSK 3.0/1», restano categorie
+ * senza livello. Se la scheda ha due livelli diversi il livello non si imposta: le categorie restano
+ * tutte e il caso è segnalato (`hskConflict`).
+ */
+export function hskFromCats(cats: readonly string[]): {
+  level: HskLevel | null;
+  rest: string[];
+  conflict: boolean;
+  levels: number[];
+} {
+  const levelOf = (c: string): number | null => {
+    const m = /^HSK\s*([1-6])$/i.exec(c.trim());
+    return m ? Number(m[1]) : null;
+  };
+  const levels = [...new Set(cats.map(levelOf).filter((n): n is number => n !== null))];
+  if (levels.length === 1) {
+    return {
+      level: levels[0] as HskLevel,
+      rest: cats.filter((c) => levelOf(c) === null),
+      conflict: false,
+      levels,
+    };
+  }
+  return { level: null, rest: [...cats], conflict: levels.length > 1, levels };
+}
+
 // ---------- Piano di import ----------
 
 export type IssueKind =
@@ -343,6 +372,7 @@ export type IssueKind =
   | 'srsConflict'
   | 'reviewUnknownCard'
   | 'reviewOfPhrase'
+  | 'hskConflict'
   | 'reviewEmptyGrade'
   | 'reviewInvalidGrade'
   | 'reviewInvalidTime'
@@ -390,6 +420,8 @@ export interface ImportCounts {
   gradesFiveToFour: number;
   /** Risposte importate con un tipo di ripasso (k) sconosciuto: salvate com'erano, senza interpretarle. */
   reviewsUnknownKind: number;
+  /** Lemmi importati con un livello HSK (1–6) preso dalle categorie della scheda. */
+  lemmasWithLevel: number;
   longTexts: number;
   phrases: number;
 }
@@ -481,6 +513,7 @@ export function planHanziSrsImport(
     gradesZeroToOne: 0,
     gradesFiveToFour: 0,
     reviewsUnknownKind: 0,
+    lemmasWithLevel: 0,
     longTexts: 0,
     phrases: 0,
   };
@@ -577,9 +610,18 @@ export function planHanziSrsImport(
       }
     }
     const tags = (card?.tags ?? []).map(normalizeTagName).filter(Boolean);
-    const cats = card?.cats ?? [];
-    // Un lemma ha una sola categoria: la prima; le altre diventano tag.
-    for (const extra of cats.slice(1)) tags.push(normalizeTagName(extra));
+    const hsk = hskFromCats(card?.cats ?? []);
+    if (hsk.conflict) {
+      issues.push({
+        kind: 'hskConflict',
+        legacyId,
+        zh: simplified,
+        py: pyRaw,
+        detail: hsk.levels.map((n) => `HSK${n}`).join(', '),
+      });
+    }
+    // Un lemma ha una sola categoria: la prima delle rimaste; le altre diventano tag.
+    for (const extra of hsk.rest.slice(1)) tags.push(normalizeTagName(extra));
     if (!pyRaw) issues.push({ kind: 'missingPinyin', legacyId, zh: simplified });
     else if (!pinyinOk)
       issues.push({ kind: 'invalidPinyin', legacyId, zh: simplified, py: pyRaw });
@@ -601,7 +643,7 @@ export function planHanziSrsImport(
       meaningsIt: it ? [it] : [],
       meaningsEn: [],
       partOfSpeech: null,
-      hskLevel: null,
+      hskLevel: hsk.level,
       notes: notes.join('\n'),
       categoryId: null,
       createdAt: legacyTime(createdAtRaw) ?? nowIso,
@@ -612,7 +654,7 @@ export function planHanziSrsImport(
     const planned: PlannedLemma = {
       lemma,
       tags: [...new Set(tags)],
-      categoryName: cats[0] ?? null,
+      categoryName: hsk.rest[0] ?? null,
       incomplete,
     };
     lemmas.push(planned);
@@ -620,6 +662,7 @@ export function planHanziSrsImport(
     if (formKey) plannedByForm.set(formKey, lemma.id);
     formOf.set(lemma.id, { zh: simplified, py: lemma.pinyin });
     counts.lemmasNew += 1;
+    if (lemma.hskLevel !== null) counts.lemmasWithLevel += 1;
     return lemma.id;
   };
 
