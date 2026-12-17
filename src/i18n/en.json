@@ -78,7 +78,10 @@
         "second": "Final confirmation: review states and answer history will be deleted.",
         "confirm": "Yes, reset the review",
         "done": "Review reset: {{states}} states and {{reviews}} answers cleared."
-      }
+      },
+      "extraPerDay": "Extra reviews per day (infinite review)",
+      "extraUpdatesState": "Extra reviews update card state",
+      "extraUpdatesStateHint": "Off (recommended): extra reviews don't change due dates."
     }
   },
   "update": {
@@ -412,7 +415,8 @@
       "listening": "Listening",
       "pinyin": "Pinyin",
       "cloze": "Fill in the blank",
-      "writing": "Writing"
+      "writing": "Writing",
+      "production": "Writing (production)"
     },
     "competencyHint": {
       "recognition": "character → meaning",
@@ -420,7 +424,8 @@
       "listening": "audio → word",
       "pinyin": "word → pinyin with tones",
       "cloze": "use in a sentence",
-      "writing": "handwriting, stroke by stroke"
+      "writing": "handwriting, stroke by stroke",
+      "production": "type the answer on the keyboard"
     },
     "prompt": {
       "recognition": "What does it mean?",
@@ -428,7 +433,8 @@
       "listening": "Listen and choose the word.",
       "pinyin": "What is the pinyin, with tones?",
       "cloze": "Complete the sentence with the right word.",
-      "writing": "Write the character with the strokes in the right order."
+      "writing": "Write the character with the strokes in the right order.",
+      "production": "Write the answer in Chinese characters."
     },
     "reveal": "Show the answer",
     "answer": "Answer",
@@ -473,7 +479,9 @@
       "time": "Time",
       "duration": "{{minutes}} min {{seconds}} s",
       "back": "Back to Today",
-      "again": "Another session"
+      "again": "Another session",
+      "regular": "Regular reviews",
+      "extra": "Extra reviews"
     }
   },
   "today": {
@@ -526,7 +534,19 @@
     "category": "New lemmas: start from this category",
     "categoryNone": "No preference",
     "categoryHelp": "Applies to new lemmas only; reviews that are due do not change.",
-    "start": "Start training"
+    "start": "Start training",
+    "extra": {
+      "title": "Review more",
+      "text": "Review studied cards that are not due yet (up to {{count}} a day).",
+      "noUpdates": "Extra answers are recorded separately and don't change due dates.",
+      "updates": "Extra answers update card state (setting on).",
+      "start": "Review more"
+    },
+    "production": {
+      "title": "Writing",
+      "text": "Translations, sentences to complete and words from meaning, typed on the keyboard, only for lemmas already studied.",
+      "start": "Start writing"
+    }
   },
   "stats": {
     "intro": "Numbers computed on your device, without judgement: they show where you are, not a score to chase.",
@@ -578,6 +598,18 @@
       "empty": "No mistakes in the last 30 days.",
       "again_one": "Again: {{count}} time",
       "again_other": "Again: {{count}} times"
+    },
+    "extra": {
+      "title": "Extra reviews",
+      "hint": "Infinite review: counted separately from regular reviews."
+    },
+    "production": {
+      "title": "Writing (production)",
+      "total": "Answers",
+      "correct": "Correct",
+      "wrong": "Wrong",
+      "unverified": "To be checked",
+      "contests": "Contests"
     }
   },
   "legacy": {
@@ -709,5 +741,43 @@
     "recognitionTime": "Recognition: {{ms}} ms",
     "noData": "Stroke data not available for this character (needed once online).",
     "feedbackWrong": "Wrong. The correct character is {{word}} ({{pinyin}})."
+  },
+  "production": {
+    "prompt": {
+      "translate": "Translate into Chinese.",
+      "complete": "Write the missing character or word.",
+      "fromMeaning": "Write in characters the word that means:"
+    },
+    "answerLabel": "Your answer",
+    "check": "Check",
+    "dontKnow": "I don't know",
+    "correct": "Correct!",
+    "wrong": "Wrong.",
+    "unverified": "To be checked.",
+    "unverifiedHint": "The answer is not among the known ones: I can't say for sure whether it is right.",
+    "contest": "I contest: it's right",
+    "admitWrong": "It was wrong",
+    "contested": "Contest recorded: the answer is added to the accepted alternatives. Choose the grade.",
+    "expected": "Expected answer",
+    "errorKind": {
+      "meaning": "Meaning error",
+      "character": "Character error",
+      "pinyin": "Pinyin error"
+    },
+    "reason": {
+      "empty": "No answer.",
+      "otherWord": "“{{written}}” is another word in the archive, with another meaning.",
+      "homophone": "“{{written}}” sounds like the right word but is written with other characters.",
+      "oneChar": "One character differs: you wrote “{{written}}”, expected “{{expected}}”.",
+      "pinyinOnly": "You wrote pinyin: the word in characters is needed ({{word}}).",
+      "tones": "Pinyin with wrong tones: the word in characters is needed ({{word}})."
+    }
+  },
+  "extra": {
+    "empty": {
+      "title": "No cards for extra review",
+      "text": "There are no studied, not-yet-due cards in the chosen modes.",
+      "limit": "You have reached the daily limit of extra reviews. You can change it in Settings."
+    }
   }
 }

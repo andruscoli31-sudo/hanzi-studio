@@ -7,6 +7,8 @@ export interface SummaryStats {
   seen: number;
   correct: number;
   elapsedMs: number;
+  /** Revisioni extra (ripasso infinito), contate a parte da quelle regolari. */
+  extra?: number;
 }
 
 interface Props {
@@ -31,6 +33,10 @@ export function SessionSummary({ stats, canUndo, onUndo, onAgain, message }: Pro
           <dd data-testid="summary-seen">{stats.seen}</dd>
           <dt>{t('study.summary.correct')}</dt>
           <dd data-testid="summary-correct">{stats.correct}</dd>
+          <dt>{t('study.summary.regular')}</dt>
+          <dd data-testid="summary-regular">{stats.seen - (stats.extra ?? 0)}</dd>
+          <dt>{t('study.summary.extra')}</dt>
+          <dd data-testid="summary-extra">{stats.extra ?? 0}</dd>
           <dt>{t('study.summary.time')}</dt>
           <dd>{t('study.summary.duration', { minutes, seconds })}</dd>
         </dl>

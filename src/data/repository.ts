@@ -1,5 +1,6 @@
 // Interfaccia unica di accesso all'archivio: i componenti React usano solo questa, mai Dexie o Supabase.
 import type { WritingOutcome } from '../core/handwriting';
+import type { ProductionKind, ProductionOutcome } from '../core/production';
 import type { ImportPlan } from '../core/archiveCsv';
 import type { HanziSrsBackup, HanziSrsPlan } from '../core/hanziSrs';
 import type {
@@ -63,6 +64,27 @@ export interface ReviewInput {
   sessionId: string | null;
   /** Esito della scrittura a mano, solo per la competenza `writing`. */
   writing?: WritingOutcome;
+  /** Esito della produzione scritta, solo per la competenza `production`. */
+  production?: ProductionOutcome;
+  /**
+   * Ripasso infinito con «aggiorna lo stato» attivo: la risposta aggiorna lo stato come le altre e,
+   * nella stessa transazione, scrive anche l'evento `review.extra` (così si conta tra le extra).
+   */
+  extra?: boolean;
+}
+
+/** Una revisione extra registrata solo come evento (decisione A: lo stato SRS non cambia). */
+export interface ExtraReviewResult {
+  eventId: string;
+}
+
+/** Contestazione di un esito «da verificare» nella produzione scritta. */
+export interface ProductionContest {
+  lemmaId: string;
+  kind: ProductionKind;
+  answer: string;
+  /** Frase della traduzione: l'alternativa si aggiunge alla frase, non al lemma. */
+  exampleId: string | null;
 }
 
 export interface ReviewResult {
@@ -86,6 +108,10 @@ export interface StatsData {
   reviewTimestamps: string[];
   /** Sessioni degli ultimi 7 giorni (indice `startedAt`). */
   sessions: StudySession[];
+  /** Revisioni extra degli ultimi 30 giorni (eventi `review.extra` non annullati). */
+  extra: { at: string; competency: Competency }[];
+  /** Contestazioni della produzione scritta negli ultimi 30 giorni (date). */
+  contests: string[];
 }
 
 export interface ArchiveRepository {
@@ -155,6 +181,14 @@ export interface ArchiveRepository {
   recordReview(input: ReviewInput): Promise<ReviewResult>;
   /** Annulla una risposta (solo l'ultima della coppia): ripristina lo stato precedente e cancella la riga. */
   undoReview(reviewId: string): Promise<void>;
+  /** Ripasso infinito (fase 6): registra una revisione extra solo come evento, senza toccare lo stato. */
+  recordExtraReview(input: ReviewInput): Promise<ExtraReviewResult>;
+  /** Annulla una revisione extra: aggiunge l'evento `review.extra.undone`, non cancella nulla. */
+  undoExtraReview(eventId: string): Promise<void>;
+  /** Revisioni extra di oggi (non annullate), per il limite giornaliero. */
+  countExtraToday(now?: Date): Promise<number>;
+  /** Registra la contestazione e aggiunge la risposta alle alternative accettate. */
+  contestProduction(contest: ProductionContest): Promise<void>;
   startSession(mode: SessionMode, plannedCount: number): Promise<StudySession>;
   finishSession(id: string): Promise<StudySession | null>;
   getTodayStats(now?: Date): Promise<TodayStats>;

@@ -312,6 +312,49 @@ export interface StatsInput {
   reviewTimestamps: readonly string[];
   /** Sessioni degli ultimi 7 giorni (bastano quelle). */
   sessions: readonly StudySession[];
+  /** Revisioni extra (ripasso infinito) degli ultimi 30 giorni, non annullate. */
+  extra?: readonly { at: string }[];
+  /** Date delle contestazioni della produzione scritta (ultimi 30 giorni). */
+  contests?: readonly string[];
+}
+
+export interface ProductionSummary {
+  /** Risposte di produzione scritta negli ultimi 30 giorni, per esito. */
+  total: number;
+  correct: number;
+  wrong: number;
+  unverified: number;
+  contests: number;
+}
+
+/** Produzione scritta degli ultimi 30 giorni: esiti e contestazioni. */
+export function productionSummary(
+  reviews: readonly ReviewRecord[],
+  contests: readonly string[],
+  now: Date,
+): ProductionSummary {
+  const month = windowRange(now, MONTH_DAYS);
+  const inMonth = (iso: string) => {
+    const t = new Date(iso).getTime();
+    return t >= month.from && t < month.to;
+  };
+  const out: ProductionSummary = {
+    total: 0,
+    correct: 0,
+    wrong: 0,
+    unverified: 0,
+    contests: 0,
+  };
+  for (const r of reviews) {
+    if (r.competency !== 'production' || !inMonth(r.answeredAt)) continue;
+    out.total += 1;
+    const v = r.production?.verdict;
+    if (v === 'correct') out.correct += 1;
+    else if (v === 'unverified') out.unverified += 1;
+    else if (v === 'wrong') out.wrong += 1;
+  }
+  out.contests = contests.filter(inMonth).length;
+  return out;
 }
 
 export interface StatsSummary {
@@ -325,6 +368,9 @@ export interface StatsSummary {
   activeDays: number;
   minutes7: number;
   errors: RecurringError[];
+  /** Revisioni extra (ripasso infinito), contate a parte dalle risposte regolari. */
+  extra: ReviewCounts;
+  production: ProductionSummary;
 }
 
 export function computeStats(input: StatsInput, now: Date): StatsSummary {
@@ -340,5 +386,10 @@ export function computeStats(input: StatsInput, now: Date): StatsSummary {
     activeDays: activeDaysIn(grid),
     minutes7: studyMinutesLast7(input.sessions, now),
     errors: recurringErrors(input.reviews, now),
+    extra: reviewCounts(
+      (input.extra ?? []).map((e) => ({ answeredAt: e.at })),
+      now,
+    ),
+    production: productionSummary(input.reviews, input.contests ?? [], now),
   };
 }

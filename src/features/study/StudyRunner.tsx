@@ -6,6 +6,7 @@ import { buildExercise, hashString, seededRandom } from '../../core/exercises';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
 import { charPinyinMap } from '../../core/handwriting';
 import type { WritingOutcome } from '../../core/handwriting';
+import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
 import { classifyGesture } from '../../core/gesture';
 import type { Rating, ReviewRecord, StudySession } from '../../core/model';
 import type { QueueItem, StudyData } from '../../core/studyQueue';
@@ -25,11 +26,17 @@ interface Props {
   session: StudySession;
   initialQueue: QueueItem[];
   onRestart: () => void;
+  /** Ripasso infinito (fase 6): risposte extra; lo stato cambia solo se l'impostazione lo prevede. */
+  extra?: { updatesState: boolean } | null;
 }
 
 interface HistoryEntry {
-  review: ReviewRecord;
+  review: ReviewRecord | null;
+  extraEventId: string | null;
   item: QueueItem;
+  rating: Rating;
+  responseMs: number;
+  extra: boolean;
 }
 
 /** Tempo minimo tra due risposte da tastiera: evita che un tasto premuto due volte valuti subito la risposta. */
@@ -47,11 +54,12 @@ export function StudyRunner({
   session,
   initialQueue,
   onRestart,
+  extra = null,
 }: Props) {
   const { t } = useTranslation();
   const [queue, setQueue] = useState<QueueItem[]>(initialQueue);
   const [done, setDone] = useState(false);
-  const [stats, setStats] = useState({ seen: 0, correct: 0, ms: 0 });
+  const [stats, setStats] = useState({ seen: 0, correct: 0, ms: 0, extra: 0 });
   const [historyCount, setHistoryCount] = useState(0);
   /** Cambia a ogni modifica della coda, così la scheda e la fase si azzerano da sole. */
   const [presentation, setPresentation] = useState(0);
@@ -104,7 +112,9 @@ export function StudyRunner({
       const target = lemmaById.get(head.lemmaId);
       if (!target) return;
       const examples =
-        head.competency === 'cloze' ? await repo.listExamples(target.id) : [];
+        head.competency === 'cloze' || head.competency === 'production'
+          ? await repo.listExamples(target.id)
+          : [];
       const reps =
         data.states.find(
           (s) => s.lemmaId === target.id && s.competency === head.competency,
@@ -158,22 +168,33 @@ export function StudyRunner({
       rating: Rating,
       responseMs: number,
       writing?: WritingOutcome,
+      production?: ProductionOutcome,
     ): Promise<boolean> => {
       try {
-        const { review } = await repo.recordReview({
+        const input = {
           lemmaId: item.lemmaId,
           competency: item.competency,
           rating,
           responseMs,
           sessionId: session.id,
           ...(writing ? { writing } : {}),
-        });
-        history.current.push({ review, item });
+          ...(production ? { production } : {}),
+        };
+        const base = { item, rating, responseMs, extra: !!extra };
+        // Decisione A: nel ripasso infinito, di default solo un evento extra (stato e scadenza invariati).
+        if (extra && !extra.updatesState) {
+          const { eventId } = await repo.recordExtraReview(input);
+          history.current.push({ ...base, review: null, extraEventId: eventId });
+        } else {
+          const { review } = await repo.recordReview({ ...input, extra: !!extra });
+          history.current.push({ ...base, review, extraEventId: null });
+        }
         setHistoryCount(history.current.length);
         setStats((s) => ({
           seen: s.seen + 1,
           correct: s.correct + (rating >= 2 ? 1 : 0),
           ms: s.ms + responseMs,
+          extra: s.extra + (extra ? 1 : 0),
         }));
         return true;
       } catch (e) {
@@ -181,7 +202,7 @@ export function StudyRunner({
         return false;
       }
     },
-    [repo, session.id, t],
+    [repo, session.id, t, extra],
   );
 
   /** Passa all'elemento successivo, o chiude la sessione se la coda è finita o il tempo è scaduto. */
@@ -198,7 +219,12 @@ export function StudyRunner({
   }, [queue, settings.sessionMinutes, startedAt, finish]);
 
   const reveal = useCallback(() => {
-    if (!exercise || phase.kind !== 'question' || exercise.competency === 'writing')
+    if (
+      !exercise ||
+      phase.kind !== 'question' ||
+      exercise.competency === 'writing' ||
+      exercise.competency === 'production'
+    )
       return;
     answerMs.current = performance.now() - shownAt.current;
     setPhase({ kind: 'revealed' });
@@ -210,7 +236,9 @@ export function StudyRunner({
       const canRate =
         phase.kind === 'revealed' ||
         (phase.kind === 'chosen' && phase.correct) ||
-        (phase.kind === 'written' && phase.outcome.correct);
+        (phase.kind === 'written' && phase.outcome.correct) ||
+        (phase.kind === 'produced' &&
+          (phase.verdict.verdict === 'correct' || phase.settled === 'contested'));
       if (!canRate) return;
       setBusy(true);
       lockUntil.current = Date.now() + KEY_LOCK_MS;
@@ -219,6 +247,7 @@ export function StudyRunner({
         rating,
         answerMs.current,
         phase.kind === 'written' ? phase.outcome : undefined,
+        phase.kind === 'produced' ? phase.outcome : undefined,
       );
       setBusy(false);
       if (ok) advance();
@@ -258,10 +287,62 @@ export function StudyRunner({
     [head, phase.kind, commit, setPhase],
   );
 
+  /** Produzione valutata: sbagliata vale «Again» subito; «da verificare» aspetta la scelta dello studente. */
+  const produced = useCallback(
+    async (outcome: ProductionOutcome, verdict: ProductionVerdict) => {
+      if (!head || phase.kind !== 'question') return;
+      answerMs.current = performance.now() - shownAt.current;
+      setPhase({ kind: 'produced', outcome, verdict, settled: null });
+      lockUntil.current = Date.now() + KEY_LOCK_MS;
+      if (verdict.verdict === 'wrong') {
+        setBusy(true);
+        await commit(head, 1, answerMs.current, undefined, outcome);
+        setBusy(false);
+      }
+    },
+    [head, phase.kind, commit, setPhase],
+  );
+
+  /** Contestazione di un esito «da verificare»: si registra, poi si sceglie il voto. */
+  const contest = useCallback(async () => {
+    if (!head || !exercise?.production || phase.kind !== 'produced' || busy) return;
+    if (phase.verdict.verdict !== 'unverified' || phase.settled) return;
+    setBusy(true);
+    try {
+      const prod = exercise.production;
+      await repo.contestProduction({
+        lemmaId: head.lemmaId,
+        kind: prod.kind,
+        answer: phase.outcome.answer,
+        exampleId: prod.kind === 'translate' ? (prod.example?.id ?? null) : null,
+      });
+      setPhase({
+        ...phase,
+        outcome: { ...phase.outcome, contested: true },
+        settled: 'contested',
+      });
+    } catch (e) {
+      setMessage(t('study.errorSave', { message: errorMessage(e) }));
+    } finally {
+      setBusy(false);
+    }
+  }, [head, exercise, phase, busy, repo, setPhase, t]);
+
+  /** «Era sbagliata»: vale «Again». */
+  const admitWrong = useCallback(async () => {
+    if (!head || phase.kind !== 'produced' || busy || phase.settled) return;
+    setPhase({ ...phase, settled: 'admitted' });
+    setBusy(true);
+    await commit(head, 1, answerMs.current, undefined, phase.outcome);
+    setBusy(false);
+  }, [head, phase, busy, commit, setPhase]);
+
   const next = useCallback(() => {
     const wrongNow =
       (phase.kind === 'chosen' && !phase.correct) ||
-      (phase.kind === 'written' && !phase.outcome.correct);
+      (phase.kind === 'written' && !phase.outcome.correct) ||
+      (phase.kind === 'produced' &&
+        (phase.verdict.verdict === 'wrong' || phase.settled === 'admitted'));
     if (busy || !wrongNow) return;
     advance();
   }, [busy, phase, advance]);
@@ -278,13 +359,15 @@ export function StudyRunner({
     if (!last || busy) return;
     setBusy(true);
     try {
-      await repo.undoReview(last.review.id);
+      if (last.extraEventId) await repo.undoExtraReview(last.extraEventId);
+      else if (last.review) await repo.undoReview(last.review.id);
       history.current.pop();
       setHistoryCount(history.current.length);
       setStats((s) => ({
         seen: Math.max(0, s.seen - 1),
-        correct: Math.max(0, s.correct - (last.review.rating >= 2 ? 1 : 0)),
-        ms: Math.max(0, s.ms - last.review.responseMs),
+        correct: Math.max(0, s.correct - (last.rating >= 2 ? 1 : 0)),
+        ms: Math.max(0, s.ms - last.responseMs),
+        extra: Math.max(0, s.extra - (last.extra ? 1 : 0)),
       }));
       // L'elemento annullato torna in testa e si riprova subito (da fine sessione si riapre).
       setQueue((q) => [last.item, ...q]);
@@ -335,7 +418,7 @@ export function StudyRunner({
     let start: { x: number; y: number; t: number } | null = null;
     const onStart = (e: TouchEvent) => {
       // Nell'area di scrittura il dito disegna: niente swipe.
-      if (e.target instanceof Element && e.target.closest('.writing')) {
+      if (e.target instanceof Element && e.target.closest('.writing, .production')) {
         start = null;
         return;
       }
@@ -370,6 +453,7 @@ export function StudyRunner({
           seen: stats.seen,
           correct: stats.correct,
           elapsedMs,
+          extra: stats.extra,
         }}
         canUndo={historyCount > 0}
         onUndo={() => void undo()}
@@ -382,9 +466,15 @@ export function StudyRunner({
   const canRate =
     phase.kind === 'revealed' ||
     (phase.kind === 'chosen' && phase.correct) ||
-    (phase.kind === 'written' && phase.outcome.correct);
+    (phase.kind === 'written' && phase.outcome.correct) ||
+    (phase.kind === 'produced' &&
+      (phase.verdict.verdict === 'correct' || phase.settled === 'contested'));
   const wrong = phase.kind === 'chosen' && !phase.correct;
-  const writtenWrong = phase.kind === 'written' && !phase.outcome.correct;
+  const handWrong = phase.kind === 'written' && !phase.outcome.correct;
+  const writtenWrong =
+    handWrong ||
+    (phase.kind === 'produced' &&
+      (phase.verdict.verdict === 'wrong' || phase.settled === 'admitted'));
   const chosen =
     exercise && phase.kind === 'chosen'
       ? exercise.options.find((o) => o.lemmaId === phase.optionId)
@@ -445,6 +535,11 @@ export function StudyRunner({
             onWritten={(o) => void written(o)}
             writingPool={writingPool}
             pinyinOf={pinyinOf}
+            archive={data.lemmas}
+            onProduced={(o, v) => void produced(o, v)}
+            onContest={() => void contest()}
+            onAdmitWrong={() => void admitWrong()}
+            busy={busy}
           />
         ) : (
           <p>{t('common.loading')}</p>
@@ -456,7 +551,7 @@ export function StudyRunner({
         {phase.kind === 'written' && phase.outcome.correct && (
           <p>{t('study.feedback.correct')}</p>
         )}
-        {writtenWrong && exercise && (
+        {handWrong && exercise && (
           <p>
             {t('writing.feedbackWrong', {
               word: exercise.lemma.simplified,

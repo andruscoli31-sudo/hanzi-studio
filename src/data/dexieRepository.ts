@@ -1,4 +1,5 @@
 // Implementazione del repository dell'archivio su IndexedDB (Dexie), con log immutabile degli eventi.
+import { contestedForm } from '../core/production';
 import { convertHsk2Levels } from '../core/hskModel';
 import { archiveToCsv, planCsvImport } from '../core/archiveCsv';
 import type { ImportPlan, LemmaWithRelations } from '../core/archiveCsv';
@@ -12,6 +13,7 @@ import type {
   ArchiveEvent,
   ArchiveSnapshot,
   Category,
+  Competency,
   EntityType,
   EventType,
   Example,
@@ -47,6 +49,8 @@ import type {
   NewExample,
   ReviewInput,
   ReviewResult,
+  ExtraReviewResult,
+  ProductionContest,
   TagWithCount,
   StatsData,
   TodayStats,
@@ -320,6 +324,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
     );
     // L'id della vecchia app resta: serve a non duplicare il lemma a una nuova importazione.
     if (before.legacyId) after.legacyId = before.legacyId;
+    // Le alternative accettate (produzione scritta) non sono nel modulo: restano quelle di prima.
+    if (before.acceptedAnswers) after.acceptedAnswers = before.acceptedAnswers;
     await this.db.lemmas.put(after);
     const tagsAfter = await this.writeTags(id, input.tags);
     const changes: Record<string, { from: unknown; to: unknown }> = {};
@@ -1068,6 +1074,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
           ...(input.writing && input.competency === 'writing'
             ? { writing: input.writing }
             : {}),
+          ...(input.production && input.competency === 'production'
+            ? { production: input.production }
+            : {}),
         };
         await db.srsStates.put(state);
         await db.reviews.add(review);
@@ -1093,9 +1102,30 @@ export class DexieArchiveRepository implements ArchiveRepository {
                 },
               }
             : {}),
+          ...(review.production
+            ? {
+                production: {
+                  kind: review.production.kind,
+                  verdict: review.production.verdict,
+                  errorKind: review.production.errorKind ?? null,
+                  contested: review.production.contested === true,
+                },
+              }
+            : {}),
           due: state.due,
           first: previous === null,
         });
+        // Ripasso infinito con «aggiorna lo stato» attivo: si conta anche come revisione extra.
+        if (input.extra) {
+          await this.log('review.extra', 'review', input.lemmaId, {
+            competency: input.competency,
+            rating: input.rating,
+            responseMs: review.responseMs,
+            sessionId: input.sessionId,
+            updatesState: true,
+            reviewId: review.id,
+          });
+        }
         return { review, state };
       },
     );
@@ -1146,6 +1176,118 @@ export class DexieArchiveRepository implements ArchiveRepository {
       },
     );
     this.notify();
+  }
+
+  async recordExtraReview(input: ReviewInput): Promise<ExtraReviewResult> {
+    if (![1, 2, 3, 4].includes(input.rating)) throw new Error('Valutazione non valida');
+    if (!COMPETENCIES.includes(input.competency)) throw new Error('Modalità non valida');
+    await this.getDeviceId();
+    const db = this.db;
+    const eventId = await db.transaction(
+      'rw',
+      [db.lemmas, db.sessions, db.events],
+      async () => {
+        if (!(await db.lemmas.get(input.lemmaId))) throw new Error('Lemma non trovato');
+        if (input.sessionId) {
+          const session = await db.sessions.get(input.sessionId);
+          if (session)
+            await db.sessions.update(session.id, {
+              completedCount: session.completedCount + 1,
+            });
+        }
+        // Decisione A: solo l'evento, con data, competenza e voto. Stato e storico non cambiano.
+        const ev = await this.log('review.extra', 'review', input.lemmaId, {
+          competency: input.competency,
+          rating: input.rating,
+          responseMs: Math.max(0, Math.round(input.responseMs)),
+          sessionId: input.sessionId,
+          updatesState: false,
+          ...(input.production ? { production: input.production } : {}),
+        });
+        return ev.id;
+      },
+    );
+    this.notify();
+    return { eventId };
+  }
+
+  async undoExtraReview(eventId: string): Promise<void> {
+    await this.getDeviceId();
+    const db = this.db;
+    await db.transaction('rw', [db.sessions, db.events], async () => {
+      const ev = await db.events.get(eventId);
+      if (!ev || ev.type !== 'review.extra')
+        throw new Error('Revisione extra non trovata');
+      const p = ev.payload as { sessionId?: string | null; competency?: string };
+      if (p.sessionId) {
+        const session = await db.sessions.get(p.sessionId);
+        if (session)
+          await db.sessions.update(session.id, {
+            completedCount: Math.max(0, session.completedCount - 1),
+          });
+      }
+      await this.log('review.extra.undone', 'review', ev.entityId, {
+        extraEventId: eventId,
+        competency: p.competency,
+      });
+    });
+    this.notify();
+  }
+
+  /** Eventi extra non annullati da una data in poi. */
+  private async extraSince(fromIso: string): Promise<ArchiveEvent[]> {
+    const [extra, undone] = await Promise.all([
+      this.db.events.where('type').equals('review.extra').toArray(),
+      this.db.events.where('type').equals('review.extra.undone').toArray(),
+    ]);
+    const gone = new Set(
+      undone.map((e) => (e.payload as { extraEventId?: string }).extraEventId),
+    );
+    return extra.filter((e) => e.createdAt >= fromIso && !gone.has(e.id));
+  }
+
+  async countExtraToday(now: Date = this.now()): Promise<number> {
+    return (await this.extraSince(startOfLocalDay(now).toISOString())).length;
+  }
+
+  async contestProduction(contest: ProductionContest): Promise<void> {
+    await this.getDeviceId();
+    const db = this.db;
+    const form = contestedForm(contest.answer);
+    if (!form) throw new Error('Risposta vuota');
+    await db.transaction('rw', [db.lemmas, db.examples, db.events], async () => {
+      const lemma = await db.lemmas.get(contest.lemmaId);
+      if (!lemma) throw new Error('Lemma non trovato');
+      await this.log('production.contest', 'lemma', lemma.id, {
+        kind: contest.kind,
+        answer: form,
+        exampleId: contest.exampleId,
+      });
+      // La risposta contestata diventa un'alternativa accettata (del lemma o della frase tradotta).
+      if (contest.kind === 'translate' && contest.exampleId) {
+        const ex = await db.examples.get(contest.exampleId);
+        if (ex && !(ex.acceptedAnswers ?? []).includes(form)) {
+          const acceptedAnswers = [...(ex.acceptedAnswers ?? []), form];
+          await db.examples.update(ex.id, { acceptedAnswers });
+          await this.log('update', 'example', ex.id, {
+            reason: 'production.contest',
+            changes: {
+              acceptedAnswers: { from: ex.acceptedAnswers ?? [], to: acceptedAnswers },
+            },
+          });
+        }
+      } else if (!(lemma.acceptedAnswers ?? []).includes(form)) {
+        const acceptedAnswers = [...(lemma.acceptedAnswers ?? []), form];
+        await db.lemmas.update(lemma.id, { acceptedAnswers });
+        await this.log('update', 'lemma', lemma.id, {
+          reason: 'production.contest',
+          changes: {
+            acceptedAnswers: { from: lemma.acceptedAnswers ?? [], to: acceptedAnswers },
+          },
+        });
+      }
+    });
+    this.changed();
   }
 
   async startSession(mode: SessionMode, plannedCount: number): Promise<StudySession> {
@@ -1201,6 +1343,15 @@ export class DexieArchiveRepository implements ArchiveRepository {
       reviews,
       reviewTimestamps: keys.map(String),
       sessions,
+      extra: (await this.extraSince(monthStart)).map((e) => ({
+        at: e.createdAt,
+        competency: (e.payload as { competency: Competency }).competency,
+      })),
+      contests: (
+        await this.db.events.where('type').equals('production.contest').toArray()
+      )
+        .map((e) => e.createdAt)
+        .filter((at) => at >= monthStart),
     };
   }
 

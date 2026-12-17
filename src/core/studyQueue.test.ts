@@ -2,7 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import { COMPETENCIES } from './model';
 import type { Competency, Lemma, Rating, ReviewRecord, SrsState } from './model';
-import { buildSessionPlan, averageResponseMs, maxItemsFor } from './studyQueue';
+import {
+  buildExtraQueue,
+  buildSessionPlan,
+  averageResponseMs,
+  maxItemsFor,
+} from './studyQueue';
 import type { QueueOptions, StudyData } from './studyQueue';
 
 const NOW = new Date('2026-03-10T10:00:00.000Z');
@@ -156,6 +161,7 @@ describe('ordine lessicografico dei gruppi', () => {
       pinyin: 0,
       cloze: 0,
       writing: 0,
+      production: 0,
     });
   });
 
@@ -504,5 +510,49 @@ describe('prestazioni', () => {
     const median = times[3];
     console.info(`coda su 5000 lemmi / 15000 stati: mediana ${median.toFixed(1)} ms`);
     expect(median).toBeLessThan(100);
+  });
+});
+
+describe('coda del ripasso infinito (fase 6)', () => {
+  const xopts = {
+    now: NOW,
+    sessionMinutes: 30,
+    enabled: COMPETENCIES,
+    speechAvailable: true,
+  };
+
+  it('solo carte già studiate e non scadute: errori recenti, poi fragili, poi le più vicine', () => {
+    const lemmas = ['a', 'b', 'c', 'd', 'e', 'n'].map((id, i) => lemma(i, { id }));
+    const states = [
+      state('a', 'recognition', { due: iso(-D) }), // scaduta: resta al ripasso regolare
+      state('b', 'recognition', { due: iso(9 * D) }),
+      state('c', 'recognition', { due: iso(3 * D) }),
+      state('d', 'recognition', { due: iso(5 * D), stability: 1 }),
+      state('e', 'recognition', { due: iso(10 * D) }),
+    ];
+    const reviews = [review('e', 'recognition', 1, -2 * H)];
+    const plan = buildExtraQueue(data({ lemmas, states, reviews }), xopts, 50);
+    expect(keys(plan.items)).toEqual([
+      'e:recognition',
+      'd:recognition',
+      'c:recognition',
+      'b:recognition',
+    ]);
+    expect(plan.available).toBe(4);
+  });
+
+  it('rispetta il limite giornaliero rimasto', () => {
+    const lemmas = ['a', 'b', 'c'].map((id, i) => lemma(i, { id }));
+    const states = lemmas.map((l) => state(l.id, 'recognition', { due: iso(4 * D) }));
+    expect(buildExtraQueue(data({ lemmas, states }), xopts, 2).items).toHaveLength(2);
+    expect(buildExtraQueue(data({ lemmas, states }), xopts, 0).items).toHaveLength(0);
+  });
+
+  it('non cambia gli stati in ingresso', () => {
+    const lemmas = [lemma(1, { id: 'a' })];
+    const states = [state('a', 'recognition', { due: iso(4 * D) })];
+    const copy = structuredClone(states);
+    buildExtraQueue(data({ lemmas, states }), xopts, 10);
+    expect(states).toEqual(copy);
   });
 });

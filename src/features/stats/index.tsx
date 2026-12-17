@@ -132,6 +132,35 @@ export function StatsPage() {
           <p className="muted small">{t('stats.review.hint')}</p>
         </div>
 
+        <div className="card" aria-labelledby="stats-extra">
+          <h2 id="stats-extra">{t('stats.extra.title')}</h2>
+          <dl className="info-list">
+            <dt>{t('stats.review.today')}</dt>
+            <dd data-testid="extra-today">{s.extra.today}</dd>
+            <dt>{t('stats.review.last7')}</dt>
+            <dd data-testid="extra-7">{s.extra.last7}</dd>
+            <dt>{t('stats.review.last30')}</dt>
+            <dd data-testid="extra-30">{s.extra.last30}</dd>
+          </dl>
+          <p className="muted small">{t('stats.extra.hint')}</p>
+        </div>
+
+        <div className="card" aria-labelledby="stats-production">
+          <h2 id="stats-production">{t('stats.production.title')}</h2>
+          <dl className="info-list">
+            <dt>{t('stats.production.total')}</dt>
+            <dd data-testid="production-total">{s.production.total}</dd>
+            <dt>{t('stats.production.correct')}</dt>
+            <dd data-testid="production-correct">{s.production.correct}</dd>
+            <dt>{t('stats.production.wrong')}</dt>
+            <dd data-testid="production-wrong">{s.production.wrong}</dd>
+            <dt>{t('stats.production.unverified')}</dt>
+            <dd data-testid="production-unverified">{s.production.unverified}</dd>
+            <dt>{t('stats.production.contests')}</dt>
+            <dd data-testid="production-contests">{s.production.contests}</dd>
+          </dl>
+        </div>
+
         <div className="card" aria-labelledby="stats-consistency">
           <h2 id="stats-consistency">{t('stats.consistency.title')}</h2>
           <dl className="info-list">

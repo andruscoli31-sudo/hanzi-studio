@@ -2,6 +2,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
   SETTING_COMPETENCIES,
+  SETTING_EXTRA_PER_DAY,
+  SETTING_EXTRA_UPDATES_STATE,
   SETTING_NEW_PER_DAY,
   SETTING_SESSION_MINUTES,
   SETTING_SWIPE,
@@ -25,6 +27,8 @@ const KEYS = [
   SETTING_SESSION_MINUTES,
   SETTING_SWIPE,
   SETTING_COMPETENCIES,
+  SETTING_EXTRA_PER_DAY,
+  SETTING_EXTRA_UPDATES_STATE,
 ];
 
 export async function loadStudySettings(repo: ArchiveRepository): Promise<StudySettings> {
@@ -45,6 +49,10 @@ export async function saveStudySettings(
     await repo.setSetting(SETTING_SWIPE, patch.enableSwipe);
   if (patch.competencies !== undefined)
     await repo.setSetting(SETTING_COMPETENCIES, patch.competencies);
+  if (patch.extraPerDay !== undefined)
+    await repo.setSetting(SETTING_EXTRA_PER_DAY, patch.extraPerDay);
+  if (patch.extraUpdatesState !== undefined)
+    await repo.setSetting(SETTING_EXTRA_UPDATES_STATE, patch.extraUpdatesState);
 }
 
 /** Impostazioni del ripasso; `undefined` finché non sono state lette. */

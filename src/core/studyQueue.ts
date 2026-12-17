@@ -107,7 +107,8 @@ function isEligible(
   if (!opts.enabled.includes(competency)) return false;
   if (competency === 'cloze') return data.clozeLemmaIds.has(lemma.id);
   // Scrittura: solo lemmi fatti tutti di caratteri cinesi (i dati dei tratti esistono solo per quelli).
-  if (competency === 'writing') return isWritable(lemma.simplified);
+  if (competency === 'writing' || competency === 'production')
+    return isWritable(lemma.simplified);
   if (competency === 'listening')
     return opts.speechAvailable || data.audioLemmaIds.has(lemma.id);
   return true;
@@ -286,6 +287,60 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
     avgResponseMs,
     appliedShare,
   };
+}
+
+export interface ExtraPlan {
+  items: QueueItem[];
+  /** Carte non in scadenza che si potrebbero ripassare (prima del limite). */
+  available: number;
+  /** Ripassi extra ancora possibili oggi. */
+  remainingToday: number;
+}
+
+/**
+ * Ripasso infinito (fase 6): solo carte con uno stato e **non** in scadenza (quelle scadute restano del
+ * ripasso regolare). Stesso ordine lessicografico: errori recenti non corretti, poi stati fragili, poi le
+ * altre, dalla scadenza più vicina. Nessun lemma nuovo. Limite: il residuo giornaliero e la durata.
+ */
+export function buildExtraQueue(
+  data: StudyData,
+  opts: Pick<QueueOptions, 'now' | 'sessionMinutes' | 'enabled' | 'speechAvailable'>,
+  extraLeftToday: number,
+): ExtraPlan {
+  const nowMs = opts.now.getTime();
+  const lemmaById = new Map(data.lemmas.map((l) => [l.id, l]));
+  const latest = new Map<string, ReviewRecord>();
+  for (const r of data.reviews) {
+    if (nowMs - new Date(r.answeredAt).getTime() > ERROR_WINDOW_MS) continue;
+    const key = `${r.lemmaId}|${r.competency}`;
+    const cur = latest.get(key);
+    if (!cur || r.answeredAt > cur.answeredAt) latest.set(key, r);
+  }
+  const groups: Candidate[][] = [[], [], []];
+  const full: QueueOptions = { ...opts, newPerDay: 0 };
+  for (const s of data.states) {
+    const lemma = lemmaById.get(s.lemmaId);
+    if (!lemma || !isEligible(lemma, s.competency, data, full)) continue;
+    const dueMs = new Date(s.due).getTime();
+    if (dueMs <= nowMs) continue;
+    const ci = COMP_INDEX.get(s.competency)!;
+    const base = { lemmaId: s.lemmaId, competency: s.competency, sort2: ci };
+    if (latest.get(`${s.lemmaId}|${s.competency}`)?.rating === 1)
+      groups[0].push({ ...base, bucket: 'error', sort: dueMs });
+    else if (s.stability < FRAGILE_STABILITY_DAYS)
+      groups[1].push({ ...base, bucket: 'weak', sort: s.stability });
+    else groups[2].push({ ...base, bucket: 'weak', sort: dueMs });
+  }
+  const order = (a: Candidate, b: Candidate) =>
+    a.sort - b.sort || a.sort2 - b.sort2 || a.lemmaId.localeCompare(b.lemmaId);
+  const ordered = groups.flatMap((g) => g.sort(order));
+  const remainingToday = Math.max(0, extraLeftToday);
+  const max = Math.min(
+    remainingToday,
+    maxItemsFor(opts.sessionMinutes, averageResponseMs(data.reviews)),
+  );
+  const { items } = arrange(ordered, max);
+  return { items, available: ordered.length, remainingToday };
 }
 
 /**

@@ -1,5 +1,7 @@
 // Costruzione degli esercizi: opzioni sbagliate tratte da lemmi reali dello stesso gruppo e frase con lacuna.
 import type { Competency, Example, Lemma } from './model';
+import { buildProductionExercise } from './production';
+import type { ProductionExercise } from './production';
 
 export interface ExerciseOption {
   lemmaId: string;
@@ -17,6 +19,8 @@ export interface Exercise {
   options: ExerciseOption[];
   /** Frase con lacuna: pezzi di testo tra cui c'è la lacuna (tra un pezzo e il successivo). */
   cloze: { segments: string[]; example: Example } | null;
+  /** Produzione scritta (fase 6): esercizio testuale da digitare. */
+  production?: ProductionExercise | null;
 }
 
 export const OPTION_COUNT = 4;
@@ -145,6 +149,15 @@ export function buildExercise(input: BuildExerciseInput): Exercise {
   // Scrittura: nessuna opzione, si scrive il carattere (verifica tratto per tratto nell'area di scrittura).
   if (competency === 'writing')
     return { competency, lemma, kind: 'reveal', options: [], cloze };
+  // Produzione scritta: si digita la risposta (traduzione, completamento senza opzioni, dal significato).
+  if (competency === 'production') {
+    const production = buildProductionExercise(
+      lemma,
+      input.examples ?? [],
+      input.rotation ?? 0,
+    );
+    return { competency, lemma, kind: 'reveal', options: [], cloze, production };
+  }
   const wrong = pickDistractors(lemma, pool, competency, rng);
   // Con meno di una alternativa non c'è scelta: si ripiega sulla rivelazione.
   if (wrong.length < 1) return { competency, lemma, kind: 'reveal', options: [], cloze };
