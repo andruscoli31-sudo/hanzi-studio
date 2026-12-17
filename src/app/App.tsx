@@ -15,6 +15,7 @@ import { ArchiveRoutes } from '../features/archive';
 import { DraftsPage } from '../features/archive/DraftsPage';
 import { GrammarTrainPage } from '../features/grammar/GrammarTrainPage';
 import { GrammarPracticePage } from '../features/grammar/GrammarPracticePage';
+import { ApprofondimentoPage } from '../features/stats/ApprofondimentoPage';
 import { StatsPage } from '../features/stats';
 import { SettingsPage } from '../features/settings';
 import { createDataServices } from '../data';
@@ -60,6 +61,10 @@ export function App() {
                 <Route path="bozze" element={<DraftsPage />} />
                 <Route path="archivio/*" element={<ArchiveRoutes />} />
                 <Route path="statistiche" element={<StatsPage />} />
+                <Route
+                  path="statistiche/approfondimento"
+                  element={<ApprofondimentoPage />}
+                />
                 <Route path="impostazioni" element={<SettingsPage />} />
                 <Route path="*" element={<Navigate to="/" replace />} />
               </Route>
