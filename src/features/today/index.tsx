@@ -10,6 +10,7 @@ import {
   SETTING_WRITING_GOAL,
 } from '../../core/homeProgress';
 import { HomeOverview } from './HomeOverview';
+import { BlackHole } from './BlackHole';
 import { useStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import { buildSessionPlan } from '../../core/studyQueue';
@@ -236,6 +237,7 @@ export function TodayPage() {
           <dd data-testid="sessions-done">{stats.sessionsCompleted}</dd>
         </dl>
       </div>
+      <BlackHole />
     </section>
   );
 }
