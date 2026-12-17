@@ -39,6 +39,7 @@ function readParams(sp: URLSearchParams): SearchParams {
         : sp.get('lista') === 'out'
           ? 'fuori lista'
           : null,
+    favoriteOnly: sp.get('pref') === '1',
     archived: arch === 'archived' || arch === 'all' ? arch : 'active',
     sort: sort && SORTS.includes(sort) ? sort : DEFAULT_SEARCH.sort,
     dir:
@@ -57,6 +58,8 @@ export function ArchiveListPage() {
   const { data: items } = useRepoQuery((r) => r.search(params), [params]);
   const { data: categories = [] } = useRepoQuery((r) => r.listCategories(), []);
   const { data: tags = [] } = useRepoQuery((r) => r.listTags(), []);
+  const { data: audio = [] } = useRepoQuery((r) => r.listAllAudio(), []);
+  const withAudio = useMemo(() => new Set(audio.map((a) => a.lemmaId)), [audio]);
   const cats = categories.map((c) => c.category);
   const activeFilters = [
     params.categoryId,
@@ -111,7 +114,11 @@ export function ArchiveListPage() {
         toggle(item.lemma.id);
       }}
     >
-      <LemmaRow item={item} />
+      <LemmaRow
+        item={item}
+        hasAudio={withAudio.has(item.lemma.id)}
+        showFavorite={!selecting}
+      />
     </div>
   );
 
@@ -286,9 +293,22 @@ export function ArchiveListPage() {
         {items === undefined
           ? t('common.loading')
           : t('archive.count', { count: items.length })}
+        {items !== undefined &&
+          ` · ${t('archive.hskCount', { count: items.filter((i) => i.lemma.hskLevel !== null).length })}`}
       </p>
 
       <div className="toolbar" aria-label={t('archive.selectMode')}>
+        <button
+          type="button"
+          className="button button--secondary"
+          aria-pressed={params.favoriteOnly ?? false}
+          onClick={() => set('pref', params.favoriteOnly ? '' : '1')}
+        >
+          {t('archive.favoritesOnly')}
+        </button>
+        <Link to="/archivio/hsk" className="button button--secondary">
+          {t('archive.seeProgress')}
+        </Link>
         <button
           type="button"
           className="button button--secondary"

@@ -2,6 +2,10 @@
 
 # Changelog
 
+## Non rilasciato — PR E2: dizionario personale
+
+- Archivio: stella dei preferiti (campo `favorite`, registrato nel log), filtro «Solo preferiti», icona audio, conteggio delle parole con livello HSK e collegamento ai progressi HSK.
+
 ## Non rilasciato — PR E: Archivio, Aggiungi e Leggi un testo
 
 - Archivio → «Aggiungi»: testo incollato o allegato (.txt, .md, .csv, .xlsx) e prompt di impaginazione copiabile; salvataggio come testo.
@@ -20,11 +24,13 @@
 - Pulsanti «Inizia ripasso», «Ripasso infinito», «Scrittura»; filtro per categoria che dà precedenza alle parole nuove.
 - Obiettivi del giorno (nuove parole, ripassi, scrittura) con target modificabile in Impostazioni (scrittura, predefinito 10).
 - Progressi di oggi: parole imparate e consolidate.
+
 ## Non rilasciato — PR B: barra in basso con cinque sezioni
 
 - Barra: Allenamento, Home, Bozze, Archivio, Statistiche (in quest'ordine). «Oggi» diventa «Home».
 - L'immersione si apre da Allenamento; i percorsi vecchi restano attivi.
 - Test E2E della navigazione tra le cinque sezioni.
+
 ## Non rilasciato — PR A: colori per sezione e competenza
 
 - Colori per le cinque sezioni (rosso Allenamento, blu Immersione e Archivio, verde Statistiche, verde-acqua Oggi) e per le otto competenze, presi dalla palette della vecchia app, con varianti scure per il testo dove serve.

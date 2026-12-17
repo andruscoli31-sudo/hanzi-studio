@@ -379,6 +379,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
     if (before.legacyId) after.legacyId = before.legacyId;
     // Le alternative accettate (produzione scritta) non sono nel modulo: restano quelle di prima.
     if (before.acceptedAnswers) after.acceptedAnswers = before.acceptedAnswers;
+    // Il preferito non è nel modulo: resta quello di prima.
+    if (before.favorite !== undefined) after.favorite = before.favorite;
     await this.db.lemmas.put(after);
     const tagsAfter = await this.writeTags(id, input.tags);
     const changes: Record<string, { from: unknown; to: unknown }> = {};
@@ -434,6 +436,17 @@ export class DexieArchiveRepository implements ArchiveRepository {
       await this.log(archived ? 'archive' : 'unarchive', 'lemma', id, {
         simplified: lemma.simplified,
       });
+    });
+    this.changed();
+  }
+
+  async setFavorite(id: string, favorite: boolean): Promise<void> {
+    await this.getDeviceId();
+    await this.db.transaction('rw', this.db.lemmas, this.db.events, async () => {
+      const lemma = await this.db.lemmas.get(id);
+      if (!lemma || Boolean(lemma.favorite) === favorite) return;
+      await this.db.lemmas.update(id, { favorite, updatedAt: this.iso() });
+      await this.log('update', 'lemma', id, { simplified: lemma.simplified, favorite });
     });
     this.changed();
   }

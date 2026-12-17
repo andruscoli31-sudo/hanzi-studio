@@ -172,7 +172,13 @@
     "drafts": "Bozze",
     "outOfList": "fuori lista",
     "linkAdd": "Aggiungi",
-    "linkRead": "Leggi un testo"
+    "linkRead": "Leggi un testo",
+    "hasAudio": "Ha un audio",
+    "favorite": "Aggiungi ai preferiti",
+    "unfavorite": "Togli dai preferiti",
+    "favoritesOnly": "Solo preferiti",
+    "seeProgress": "Vedi progressi HSK",
+    "hskCount": "{{count}} con livello HSK"
   },
   "lemma": {
     "simplified": "Caratteri semplificati",

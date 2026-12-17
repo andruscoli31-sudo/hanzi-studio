@@ -1606,3 +1606,18 @@ fieldset.field {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Dizionario (PR E2): riga con stella dei preferiti accanto al collegamento. */
+.lemma-row-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+.lemma-row-wrap > .lemma-row {
+  flex: 1;
+  min-width: 0;
+}
+.lemma-row__star {
+  align-self: center;
+  flex: none;
+}

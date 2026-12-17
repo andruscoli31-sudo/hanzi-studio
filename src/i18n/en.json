@@ -172,7 +172,13 @@
     "drafts": "Drafts",
     "outOfList": "out of list",
     "linkAdd": "Add",
-    "linkRead": "Read a text"
+    "linkRead": "Read a text",
+    "hasAudio": "Has audio",
+    "favorite": "Add to favourites",
+    "unfavorite": "Remove from favourites",
+    "favoritesOnly": "Favourites only",
+    "seeProgress": "See HSK progress",
+    "hskCount": "{{count}} with an HSK level"
   },
   "lemma": {
     "simplified": "Simplified characters",

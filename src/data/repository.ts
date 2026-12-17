@@ -178,6 +178,7 @@ export interface ArchiveRepository {
   createLemma(input: LemmaInput): Promise<Lemma>;
   updateLemma(id: string, input: LemmaInput): Promise<Lemma>;
   setArchived(id: string, archived: boolean): Promise<void>;
+  setFavorite(id: string, favorite: boolean): Promise<void>;
   countLemmas(): Promise<{ total: number; archived: number }>;
   /** Elimina definitivamente i lemmi archiviati (solo da Impostazioni). Restituisce quanti. */
   purgeArchived(): Promise<number>;
