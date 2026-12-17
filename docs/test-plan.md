@@ -460,3 +460,16 @@ Da provare dal telefono:
 4. In Parole HSK: livelli HSK e parole per stato.
 
 Fuori da questa PR: il menu «Mese», i grafici SVG (PR P2), i riquadri cliccabili con l'elenco filtrato (PR P3), «saltate per ora» (il dato non è registrato).
+
+## 39. Statistiche: grafici (PR P2)
+
+Automatici: `src/core/statsCharts.test.ts` (ripassi per giorno, giorno locale, esiti, finestra di 14 giorni); `e2e/statistiche-andamento.spec.ts` (sei grafici con titolo, grafico SVG con testo alternativo, ritenzione per competenza come lista).
+
+Da provare dal telefono:
+
+1. Statistiche → Andamento: sotto i riquadri ci sono i grafici in quest'ordine: ripassi per giorno, ritenzione per competenza, ripasso infinito, avanzamento HSK, parole per stato, parole consolidate nel tempo.
+2. Ripassi per giorno: barre verdi (ricordate) e rosse (non ricordate) per gli ultimi 14 giorni, con le date sotto.
+3. Ritenzione: una barra per competenza con la percentuale; «–» dove non ci sono risposte.
+4. Avanzamento HSK: barre verdi per i livelli 1–6 e la fascia 7–9, con «iniziate/totale».
+
+Fuori da questa PR: il menu «Mese» (periodo), le giuste % e le parole del ripasso infinito (non ancora calcolate), i riquadri cliccabili con l'elenco filtrato (P3).

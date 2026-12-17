@@ -33,8 +33,3 @@ export function dailyOutcomes(
   }
   return out;
 }
-
-/** Percentuale in testo; «–» quando non ci sono risposte. */
-export function percentText(good: number, total: number): string {
-  return total > 0 ? `${Math.round((good * 100) / total)}%` : '–';
-}

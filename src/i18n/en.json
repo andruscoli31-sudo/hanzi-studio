@@ -804,6 +804,30 @@
       "daily": {
         "title": "Reviews per day",
         "legend": "Green: remembered · Red: not remembered"
+      },
+      "retention": {
+        "title": "Retention by competency"
+      },
+      "infinite": {
+        "title": "Infinite review",
+        "answers": "answers",
+        "correct": "correct",
+        "words": "words",
+        "hint": "Extra reviews do not change review states. Correct and words are not computed yet."
+      },
+      "hskProgress": {
+        "title": "HSK progress"
+      },
+      "byState": {
+        "title": "Words by state",
+        "new": "New",
+        "learning": "Learning",
+        "known": "Consolidated",
+        "toRecover": "To recover"
+      },
+      "consolidated": {
+        "title": "Words consolidated over time",
+        "week": "{{count}} wk ago"
       }
     }
   },
