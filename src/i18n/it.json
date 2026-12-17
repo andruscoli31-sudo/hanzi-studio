@@ -78,7 +78,10 @@
         "second": "Ultima conferma: stati di ripasso e storico delle risposte verranno cancellati.",
         "confirm": "Sì, reimposta il ripasso",
         "done": "Ripasso reimpostato: {{states}} stati e {{reviews}} risposte azzerati."
-      }
+      },
+      "extraPerDay": "Revisioni extra al giorno (ripasso infinito)",
+      "extraUpdatesState": "Le revisioni extra aggiornano lo stato delle carte",
+      "extraUpdatesStateHint": "Spento (consigliato): le revisioni extra non cambiano le scadenze."
     }
   },
   "update": {
@@ -412,7 +415,8 @@
       "listening": "Ascolto",
       "pinyin": "Pinyin",
       "cloze": "Frase con lacuna",
-      "writing": "Scrittura"
+      "writing": "Scrittura",
+      "production": "Scrittura (produzione)"
     },
     "competencyHint": {
       "recognition": "carattere → significato",
@@ -420,7 +424,8 @@
       "listening": "audio → parola",
       "pinyin": "parola → pinyin con toni",
       "cloze": "uso in una frase",
-      "writing": "scrittura a mano, tratto per tratto"
+      "writing": "scrittura a mano, tratto per tratto",
+      "production": "scrivi la risposta con la tastiera"
     },
     "prompt": {
       "recognition": "Che cosa significa?",
@@ -428,7 +433,8 @@
       "listening": "Ascolta e scegli la parola.",
       "pinyin": "Qual è il pinyin, con i toni?",
       "cloze": "Completa la frase con la parola giusta.",
-      "writing": "Scrivi il carattere con i tratti nell’ordine giusto."
+      "writing": "Scrivi il carattere con i tratti nell’ordine giusto.",
+      "production": "Scrivi la risposta in caratteri cinesi."
     },
     "reveal": "Mostra la risposta",
     "answer": "Risposta",
@@ -473,7 +479,9 @@
       "time": "Tempo",
       "duration": "{{minutes}} min {{seconds}} s",
       "back": "Torna a Oggi",
-      "again": "Un'altra sessione"
+      "again": "Un'altra sessione",
+      "regular": "Revisioni regolari",
+      "extra": "Revisioni extra"
     }
   },
   "today": {
@@ -526,7 +534,19 @@
     "category": "Nuovi lemmi: parti da questa categoria",
     "categoryNone": "Nessuna preferenza",
     "categoryHelp": "Vale solo per i nuovi lemmi; i ripassi in scadenza non cambiano.",
-    "start": "Inizia allenamento"
+    "start": "Inizia allenamento",
+    "extra": {
+      "title": "Ripassa ancora",
+      "text": "Ripassa carte già studiate che non sono ancora scadute (fino a {{count}} al giorno).",
+      "noUpdates": "Le risposte extra sono registrate a parte e non cambiano le scadenze.",
+      "updates": "Le risposte extra aggiornano lo stato delle carte (impostazione attiva).",
+      "start": "Ripassa ancora"
+    },
+    "production": {
+      "title": "Scrittura",
+      "text": "Traduzioni, frasi da completare e parole dal significato, scritte con la tastiera, solo sui lemmi già studiati.",
+      "start": "Inizia la scrittura"
+    }
   },
   "stats": {
     "intro": "Numeri calcolati sul tuo dispositivo, senza giudizi: servono a capire dove sei, non a fare punteggio.",
@@ -578,6 +598,18 @@
       "empty": "Nessun errore negli ultimi 30 giorni.",
       "again_one": "Di nuovo: {{count}} volta",
       "again_other": "Di nuovo: {{count}} volte"
+    },
+    "extra": {
+      "title": "Revisioni extra",
+      "hint": "Ripasso infinito: contate a parte dalle revisioni regolari."
+    },
+    "production": {
+      "title": "Scrittura (produzione)",
+      "total": "Risposte",
+      "correct": "Giuste",
+      "wrong": "Sbagliate",
+      "unverified": "Da verificare",
+      "contests": "Contestazioni"
     }
   },
   "legacy": {
@@ -709,5 +741,43 @@
     "recognitionTime": "Riconoscimento: {{ms}} ms",
     "noData": "Dati dei tratti non disponibili per questo carattere (servono una volta in linea).",
     "feedbackWrong": "Sbagliato. Il carattere corretto è {{word}} ({{pinyin}})."
+  },
+  "production": {
+    "prompt": {
+      "translate": "Traduci in cinese.",
+      "complete": "Scrivi il carattere o la parola che manca.",
+      "fromMeaning": "Scrivi in caratteri la parola che significa:"
+    },
+    "answerLabel": "La tua risposta",
+    "check": "Verifica",
+    "dontKnow": "Non lo so",
+    "correct": "Giusto!",
+    "wrong": "Sbagliato.",
+    "unverified": "Da verificare.",
+    "unverifiedHint": "La risposta non è tra quelle note: non posso dire con certezza se è giusta.",
+    "contest": "Contesto: è giusta",
+    "admitWrong": "Era sbagliata",
+    "contested": "Contestazione registrata: la risposta è aggiunta alle alternative accettate. Scegli il voto.",
+    "expected": "Risposta attesa",
+    "errorKind": {
+      "meaning": "Errore di significato",
+      "character": "Errore di carattere",
+      "pinyin": "Errore di pinyin"
+    },
+    "reason": {
+      "empty": "Nessuna risposta.",
+      "otherWord": "«{{written}}» è un'altra parola dell'archivio, con un altro significato.",
+      "homophone": "«{{written}}» si legge come la parola giusta ma si scrive con altri caratteri.",
+      "oneChar": "Un carattere è diverso: hai scritto «{{written}}», atteso «{{expected}}».",
+      "pinyinOnly": "Hai scritto il pinyin: serve la parola in caratteri ({{word}}).",
+      "tones": "Pinyin con i toni sbagliati: serve la parola in caratteri ({{word}})."
+    }
+  },
+  "extra": {
+    "empty": {
+      "title": "Nessuna carta per il ripasso extra",
+      "text": "Non ci sono carte già studiate e non scadute nelle modalità scelte.",
+      "limit": "Hai raggiunto il limite giornaliero di revisioni extra. Puoi cambiarlo in Impostazioni."
+    }
   }
 }

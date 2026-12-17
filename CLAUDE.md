@@ -70,6 +70,12 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Nessun tratto salvato**: l'esito va nel campo facoltativo `review.writing` (conteggi, candidati, tempo), non indicizzato; nessuna nuova versione Dexie per la scrittura.
 - **Dati dei tratti**: `npm run strokes` copia `hanzi-writer-data` in `public/strokes/` (escluso dal repository, servito dallo stesso sito, mai da server esterni); la licenza Arphic PL è in `licenses/ARPHICPL.TXT` e accanto ai dati. Il service worker li tiene alla prima lettura (non sono nella precache).
 
+## Decisioni della fase 6 (da rispettare)
+
+- **Ripasso infinito** (`docs/ripasso-infinito-e-scrittura.md`, decisione A): `buildExtraQueue` prende solo carte con stato e non scadute; di default ogni risposta scrive solo l'evento `review.extra` (nessuna riga in `reviews`, nessuna modifica in `srsStates`); `srs.extraUpdatesState` (spenta) la fa passare da `recordReview`; limite `srs.extraPerDay` (50); annullamento con `review.extra.undone`; conteggi separati nel riepilogo e in Statistiche.
+- **Scrittura (produzione)** (decisione B): competenza `production` (settima), distinta da `writing`. Valutazione locale in `src/core/production.ts` con risposte accettate (lemma, frasi, `acceptedAnswers`); errore (significato, carattere, pinyin) solo se certo, altrimenti «da verificare»: «Contesto: è giusta» registra `production.contest` e aggiunge l'alternativa, «Era sbagliata» vale Again. Esito in `review.production`. Nessuna AI.
+- Nessuna nuova versione Dexie in fase 6: i nuovi campi sono facoltativi e non indicizzati.
+
 ## Regole di lavoro
 
 1. Leggere `docs/specifica.md` prima di lavorare. Se una scelta la contraddice, fermarsi e chiedere conferma.

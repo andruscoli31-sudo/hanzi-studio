@@ -6,9 +6,13 @@ export const SETTING_NEW_PER_DAY = 'srs.newCardsPerDay';
 export const SETTING_SESSION_MINUTES = 'srs.sessionMinutes';
 export const SETTING_SWIPE = 'srs.enableSwipe';
 export const SETTING_COMPETENCIES = 'srs.competencies';
+/** Ripasso infinito (fase 6): revisioni extra al giorno e se aggiornano lo stato SRS (decisione A: no). */
+export const SETTING_EXTRA_PER_DAY = 'srs.extraPerDay';
+export const SETTING_EXTRA_UPDATES_STATE = 'srs.extraUpdatesState';
 
 export const NEW_PER_DAY = { min: 1, max: 50, default: 10 } as const;
 export const SESSION_MINUTES = { min: 5, max: 60 } as const;
+export const EXTRA_PER_DAY = { min: 0, max: 500, default: 50 } as const;
 
 export interface StudySettings {
   newCardsPerDay: number;
@@ -16,6 +20,10 @@ export interface StudySettings {
   enableSwipe: boolean;
   /** Modalità attive. */
   competencies: Competency[];
+  /** Revisioni extra (ripasso infinito) al giorno. */
+  extraPerDay: number;
+  /** Se vero, le revisioni extra aggiornano lo stato SRS come quelle regolari. Predefinito: falso. */
+  extraUpdatesState: boolean;
 }
 
 /** Durata predefinita: 15 minuti sul telefono, 30 altrove. */
@@ -60,5 +68,12 @@ export function readStudySettings(
     ),
     enableSwipe: get(SETTING_SWIPE) === true,
     competencies: cleanCompetencies(get(SETTING_COMPETENCIES)),
+    extraPerDay: clampInt(
+      get(SETTING_EXTRA_PER_DAY),
+      EXTRA_PER_DAY.min,
+      EXTRA_PER_DAY.max,
+      EXTRA_PER_DAY.default,
+    ),
+    extraUpdatesState: get(SETTING_EXTRA_UPDATES_STATE) === true,
   };
 }

@@ -1124,3 +1124,28 @@ fieldset.field {
 .writing__candidate .hanzi {
   font-size: 1.5rem;
 }
+
+/* Produzione scritta (fase 6): risposta da tastiera, esito e risposta attesa. */
+.production {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.production__form {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.production__form .input {
+  font-size: 1.4em;
+}
+
+.production__result,
+.production__expected {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-3);
+}
+
+.production__why {
+  margin: var(--space-2) 0;
+}

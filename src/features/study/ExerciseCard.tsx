@@ -6,13 +6,22 @@ import type { Exercise, ExerciseOption } from '../../core/exercises';
 import type { WritingOutcome } from '../../core/handwriting';
 import type { Lemma } from '../../core/model';
 import { WritingPad } from './WritingPad';
+import { ProductionCard } from './ProductionCard';
+import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
 
 /** Fase dell'esercizio: domanda, risposta rivelata (voto libero), scelta fatta (giusta o sbagliata). */
 export type Phase =
   | { kind: 'question' }
   | { kind: 'revealed' }
   | { kind: 'chosen'; optionId: string; correct: boolean }
-  | { kind: 'written'; outcome: WritingOutcome };
+  | { kind: 'written'; outcome: WritingOutcome }
+  | {
+      kind: 'produced';
+      outcome: ProductionOutcome;
+      verdict: ProductionVerdict;
+      /** «Da verificare»: lo studente ha contestato (è giusta) o ammesso l'errore. */
+      settled: 'contested' | 'admitted' | null;
+    };
 
 interface Props {
   exercise: Exercise;
@@ -26,10 +35,17 @@ interface Props {
   /** Caratteri dell'archivio tra cui cercare i candidati della scrittura. */
   writingPool?: readonly string[];
   pinyinOf?: ReadonlyMap<string, string>;
+  /** Produzione scritta: lemmi dell'archivio, esito e scelte sull'esito «da verificare». */
+  archive?: readonly Lemma[];
+  onProduced?: (outcome: ProductionOutcome, verdict: ProductionVerdict) => void;
+  onContest?: () => void;
+  onAdmitWrong?: () => void;
+  busy?: boolean;
 }
 
 const NO_CHARS: readonly string[] = [];
 const NO_PINYIN: ReadonlyMap<string, string> = new Map();
+const NO_LEMMAS: readonly Lemma[] = [];
 
 const meaning = (l: Lemma) => l.meaningsIt.join('; ');
 
@@ -60,6 +76,11 @@ export function ExerciseCard({
   onWritten,
   writingPool = NO_CHARS,
   pinyinOf = NO_PINYIN,
+  archive = NO_LEMMAS,
+  onProduced,
+  onContest,
+  onAdmitWrong,
+  busy = false,
 }: Props) {
   const { t } = useTranslation();
   const { competency, lemma, kind, options, cloze } = exercise;
@@ -78,6 +99,18 @@ export function ExerciseCard({
         <div className="exercise__hanzi hanzi" lang="zh-Hans">
           {lemma.simplified}
         </div>
+      )}
+      {competency === 'production' && exercise.production && (
+        <ProductionCard
+          key={lemma.id}
+          exercise={exercise.production}
+          archive={archive}
+          onEvaluated={(o, v) => onProduced?.(o, v)}
+          onContest={() => onContest?.()}
+          onAdmitWrong={() => onAdmitWrong?.()}
+          settled={phase.kind === 'produced' ? phase.settled : null}
+          busy={busy}
+        />
       )}
       {(competency === 'recall' || competency === 'writing') && (
         <>
@@ -184,7 +217,7 @@ export function ExerciseCard({
         </ul>
       )}
 
-      {!answered && competency !== 'writing' && (
+      {!answered && competency !== 'writing' && competency !== 'production' && (
         <button
           type="button"
           className="button button--secondary exercise__reveal"
@@ -198,9 +231,11 @@ export function ExerciseCard({
       {/* Risposta */}
       {answered && (
         <div className="exercise__back" role="group" aria-label={t('study.answer')}>
-          {competency !== 'cloze' && competency !== 'writing' && (
-            <AnswerBlock lemma={lemma} pinyinAlways={competency === 'pinyin'} />
-          )}
+          {competency !== 'cloze' &&
+            competency !== 'writing' &&
+            competency !== 'production' && (
+              <AnswerBlock lemma={lemma} pinyinAlways={competency === 'pinyin'} />
+            )}
           {competency === 'cloze' && cloze && (
             <>
               <Pinyin text={cloze.example.pinyin} className="exercise__pinyin" />

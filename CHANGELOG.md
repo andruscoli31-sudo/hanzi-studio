@@ -2,6 +2,20 @@
 
 # Changelog
 
+## 0.7.0 — Fase 6: ripasso infinito e scrittura (produzione)
+
+- **Ripasso infinito** (`docs/ripasso-infinito-e-scrittura.md`, decisione A):
+  - pulsante «Ripassa ancora» in Allenamento, con carte già studiate e non scadute (errori recenti, poi fragili, poi le più vicine alla scadenza);
+  - ogni risposta scrive l'evento `review.extra` (lemma, competenza, voto, tempo, data) senza cambiare stato né scadenza; l'impostazione «Le revisioni extra aggiornano lo stato» (spenta) le fa passare dal ripasso regolare;
+  - limite giornaliero configurabile (50 di default); annullamento con `review.extra.undone`;
+  - revisioni extra contate a parte nel riepilogo della sessione e in Statistiche.
+- **Scrittura (produzione)** (decisione B):
+  - nuova competenza con il proprio stato: traduzione italiano → cinese, frase da completare senza opzioni, parola dal significato;
+  - valutazione sul dispositivo con le risposte accettate (lemma, frasi, alternative), normalizzazione di spazi, punteggiatura, larghezza e toni;
+  - errore spiegato (significato, carattere, pinyin) solo quando è certo, altrimenti «da verificare» con «Contesto: è giusta» (evento `production.contest`, risposta aggiunta alle alternative) o «Era sbagliata»;
+  - sezione «Scrittura» in Allenamento e conteggi in Statistiche.
+- Nessuna nuova versione Dexie: campi facoltativi `acceptedAnswers` (lemma e frase) e `production` (risposta), non indicizzati.
+
 ## 0.6.0 — Fase 5: modello HSK 3.0 e scrittura a mano
 
 - **Modello HSK 3.0** (`docs/modello-hsk.md`):

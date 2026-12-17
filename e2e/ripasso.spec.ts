@@ -11,8 +11,9 @@ async function answerCurrent(
   rating: 'Di nuovo' | 'Difficile' | 'Bene' | 'Facile',
 ) {
   const options = page.locator('.exercise__option');
-  // Scrittura a mano: qui non si disegna (c'è un test dedicato), si risponde «Non lo so» e si prosegue.
-  if ((await page.locator('.exercise').getAttribute('data-competency')) === 'writing') {
+  // Scrittura a mano e produzione: qui non si scrive (ci sono test dedicati), «Non lo so» e si prosegue.
+  const competency = await page.locator('.exercise').getAttribute('data-competency');
+  if (competency === 'writing' || competency === 'production') {
     await page.getByRole('button', { name: 'Non lo so' }).click();
     await page.getByRole('button', { name: 'Avanti' }).click();
     return;
@@ -207,7 +208,14 @@ test('Allenamento: una sola modalità, e le risposte contano per quella competen
     withStates: { count: 8, competencies: ['recognition'] },
   });
   await page.goto('/allenamento');
-  for (const name of ['Recupero', 'Ascolto', 'Pinyin', 'Frase con lacuna', 'Scrittura']) {
+  for (const name of [
+    'Recupero',
+    'Ascolto',
+    'Pinyin',
+    'Frase con lacuna',
+    'Scrittura —',
+    'Scrittura \\(produzione\\)',
+  ]) {
     await page.getByRole('checkbox', { name: new RegExp(`^${name}`) }).uncheck();
   }
   await page.getByRole('checkbox', { name: /^Riconoscimento/ }).check();

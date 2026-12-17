@@ -7,13 +7,13 @@ import { isChineseVoiceAvailable } from '../../app/speech';
 import { loadStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import type { Competency, SessionMode, StudySession } from '../../core/model';
-import { buildSessionPlan } from '../../core/studyQueue';
+import { buildExtraQueue, buildSessionPlan } from '../../core/studyQueue';
 import type { QueueItem, SessionPlan, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import { StudyRunner } from './StudyRunner';
 
 type Boot =
-  | { kind: 'empty'; plan: SessionPlan }
+  | { kind: 'empty'; plan: SessionPlan | null; extraLimitReached?: boolean }
   | {
       kind: 'ready';
       session: StudySession;
@@ -47,7 +47,9 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
   // La stessa preparazione serve ai due avvii del controllo rigoroso di React: una sola sessione creata.
   const pending = useRef<Promise<Boot> | null>(null);
 
-  const mode: SessionMode = params.get('modo') === 'allenamento' ? 'train' : 'today';
+  const modeParam = params.get('modo');
+  const mode: SessionMode =
+    modeParam === 'allenamento' ? 'train' : modeParam === 'extra' ? 'extra' : 'today';
   const competenciesParam = params.get('c');
   const categoryId = params.get('cat');
   const includeNew = params.get('nuovi') !== '0';
@@ -68,6 +70,24 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
             : Promise.resolve(false),
         ]);
         measure('hanzi:study-load', t0);
+        if (mode === 'extra') {
+          // Ripasso infinito: carte non scadute, nel limite giornaliero delle revisioni extra.
+          const left = Math.max(0, settings.extraPerDay - (await repo.countExtraToday()));
+          const extraPlan = buildExtraQueue(
+            data,
+            {
+              now: new Date(),
+              sessionMinutes: settings.sessionMinutes,
+              enabled: enabled.length ? enabled : settings.competencies,
+              speechAvailable,
+            },
+            left,
+          );
+          if (!extraPlan.items.length)
+            return { kind: 'empty', plan: null, extraLimitReached: left === 0 };
+          const session = await repo.startSession('extra', extraPlan.items.length);
+          return { kind: 'ready', session, queue: extraPlan.items, data, settings };
+        }
         const t1 = performance.now();
         const plan = buildSessionPlan(data, {
           now: new Date(),
@@ -108,9 +128,15 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
   if (boot.kind === 'empty') {
     return (
       <section>
-        <h1>{t('study.empty.title')}</h1>
+        <h1>{t(mode === 'extra' ? 'extra.empty.title' : 'study.empty.title')}</h1>
         <div className="card">
-          <p>{t('study.empty.text')}</p>
+          <p>
+            {mode !== 'extra'
+              ? t('study.empty.text')
+              : boot.extraLimitReached
+                ? t('extra.empty.limit')
+                : t('extra.empty.text')}
+          </p>
           <div className="toolbar">
             <Link className="button" to="/">
               {t('study.summary.back')}
@@ -131,6 +157,7 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
       session={boot.session}
       initialQueue={boot.queue}
       onRestart={onRestart}
+      extra={mode === 'extra' ? { updatesState: boot.settings.extraUpdatesState } : null}
     />
   );
 }

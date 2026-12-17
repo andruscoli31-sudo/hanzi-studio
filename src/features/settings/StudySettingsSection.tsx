@@ -5,21 +5,30 @@ import { useData } from '../../app/DataContext';
 import { useStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import type { Competency } from '../../core/model';
-import { NEW_PER_DAY, SESSION_MINUTES, clampInt } from '../../core/studySettings';
+import {
+  EXTRA_PER_DAY,
+  NEW_PER_DAY,
+  SESSION_MINUTES,
+  clampInt,
+} from '../../core/studySettings';
 
 export function StudySettingsSection() {
   const { t } = useTranslation();
   const { repo } = useData();
   const { settings, update } = useStudySettings();
   // Testo digitato nei campi numerici: si salva solo quando è un numero valido, così si può cancellare e riscrivere.
-  const [draft, setDraft] = useState<{ newPerDay?: string; minutes?: string }>({});
+  const [draft, setDraft] = useState<{
+    newPerDay?: string;
+    minutes?: string;
+    extra?: string;
+  }>({});
   const [step, setStep] = useState<0 | 1 | 2>(0);
   const [result, setResult] = useState('');
 
   if (!settings) return null;
 
   const setNumber = (
-    field: 'newPerDay' | 'minutes',
+    field: 'newPerDay' | 'minutes' | 'extra',
     raw: string,
     min: number,
     max: number,
@@ -29,7 +38,11 @@ export function StudySettingsSection() {
     if (raw.trim() === '' || !Number.isFinite(n)) return;
     const value = clampInt(n, min, max, min);
     void update(
-      field === 'newPerDay' ? { newCardsPerDay: value } : { sessionMinutes: value },
+      field === 'newPerDay'
+        ? { newCardsPerDay: value }
+        : field === 'extra'
+          ? { extraPerDay: value }
+          : { sessionMinutes: value },
     );
   };
 
@@ -122,6 +135,41 @@ export function StudySettingsSection() {
             ))}
           </ul>
         </fieldset>
+
+        <div className="field">
+          <label className="field__label" htmlFor="set-extra">
+            {t('settings.study.extraPerDay')}
+          </label>
+          <input
+            id="set-extra"
+            className="input"
+            type="number"
+            inputMode="numeric"
+            min={EXTRA_PER_DAY.min}
+            max={EXTRA_PER_DAY.max}
+            value={draft.extra ?? String(settings.extraPerDay)}
+            onChange={(e) =>
+              setNumber('extra', e.target.value, EXTRA_PER_DAY.min, EXTRA_PER_DAY.max)
+            }
+            onBlur={() => setDraft((d) => ({ ...d, extra: undefined }))}
+          />
+          <p className="field__hint">
+            {t('settings.study.range', {
+              min: EXTRA_PER_DAY.min,
+              max: EXTRA_PER_DAY.max,
+            })}
+          </p>
+        </div>
+
+        <label>
+          <input
+            type="checkbox"
+            checked={settings.extraUpdatesState}
+            onChange={(e) => void update({ extraUpdatesState: e.target.checked })}
+          />{' '}
+          {t('settings.study.extraUpdatesState')}
+        </label>
+        <p className="field__hint">{t('settings.study.extraUpdatesStateHint')}</p>
 
         <label>
           <input

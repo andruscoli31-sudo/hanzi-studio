@@ -95,6 +95,30 @@ export function TrainPage() {
           {t('train.start')}
         </button>
       )}
+
+      <div className="card">
+        <h2>{t('train.extra.title')}</h2>
+        <p>{t('train.extra.text', { count: settings.extraPerDay })}</p>
+        <p className="muted small">
+          {t(
+            settings.extraUpdatesState ? 'train.extra.updates' : 'train.extra.noUpdates',
+          )}
+        </p>
+        <Link className="button button--secondary" to="/allenamento/sessione?modo=extra">
+          {t('train.extra.start')}
+        </Link>
+      </div>
+
+      <div className="card">
+        <h2>{t('train.production.title')}</h2>
+        <p>{t('train.production.text')}</p>
+        <Link
+          className="button button--secondary"
+          to="/allenamento/sessione?modo=allenamento&c=production&nuovi=0"
+        >
+          {t('train.production.start')}
+        </Link>
+      </div>
     </section>
   );
 }

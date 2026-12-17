@@ -1,5 +1,6 @@
 // Tipi del modello dati: lemma, frase d'esempio, categoria, tag, audio, ripasso SRS, evento, istantanea dell'archivio.
 import type { WritingOutcome } from './handwriting';
+import type { ProductionOutcome } from './production';
 
 export const PARTS_OF_SPEECH = [
   'noun',
@@ -42,6 +43,8 @@ export interface Lemma {
   hskLevel: HskLevel | null;
   /** Provenienza del livello: presente solo se `hskLevel` non è null. */
   hskLevelSource?: HskLevelSource;
+  /** Produzione scritta: forme alternative accettate oltre ai caratteri del lemma (non indicizzato). */
+  acceptedAnswers?: string[];
   notes: string;
   /** Una sola categoria per lemma (campo diretto, non tabella di collegamento). */
   categoryId: string | null;
@@ -75,6 +78,8 @@ export interface Example {
   pinyin: string;
   translationIt: string;
   createdAt: string;
+  /** Produzione scritta: traduzioni cinesi alternative accettate per questa frase (non indicizzato). */
+  acceptedAnswers?: string[];
   /** Id nella vecchia app, se la frase è stata importata. */
   legacyId?: string;
 }
@@ -120,7 +125,12 @@ export type EventType =
   | 'backup'
   | 'review.answered'
   | 'review.undone'
-  | 'srs.reset';
+  | 'srs.reset'
+  /** Ripasso infinito (fase 6): risposta a una carta non in scadenza. */
+  | 'review.extra'
+  | 'review.extra.undone'
+  /** Produzione scritta (fase 6): lo studente contesta un esito «da verificare». */
+  | 'production.contest';
 
 export type EntityType =
   'lemma' | 'example' | 'category' | 'tag' | 'media' | 'archive' | 'review';
@@ -143,6 +153,7 @@ export const COMPETENCIES = [
   'pinyin', // parola → pinyin con toni
   'cloze', // frase con lacuna
   'writing', // significato → scrittura a mano, tratto per tratto (fase 5)
+  'production', // produzione scritta in forma testuale: traduzione, completamento, dal significato (fase 6)
 ] as const;
 export type Competency = (typeof COMPETENCIES)[number];
 
@@ -203,9 +214,12 @@ export interface ReviewRecord {
   legacy?: LegacyReviewData;
   /** Esito della scrittura a mano (solo conteggi e candidati, mai i tratti). Non indicizzato. */
   writing?: WritingOutcome;
+  /** Esito della produzione scritta (fase 6): tipo di esercizio, risposta, verdetto. Non indicizzato. */
+  production?: ProductionOutcome;
 }
 
-export type SessionMode = 'today' | 'train';
+/** 'extra' = ripasso infinito (fase 6). */
+export type SessionMode = 'today' | 'train' | 'extra';
 
 export interface StudySession {
   id: string;
