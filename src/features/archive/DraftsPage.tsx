@@ -1,32 +1,29 @@
-// Bozze: parole incomplete, prompt da copiare per l'AI e applicazione della risposta JSON dopo anteprima e conferma.
+// Bozze: parole da completare, «+» per aggiungere parole, frasi e testi, prompt per l'AI e lettura della risposta con anteprima e conferma.
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { copyText } from '../../app/clipboard';
 import { DEFAULT_SEARCH } from '../../core/search';
-import {
-  fillPrompt,
-  listDrafts,
-  parseDraftResponse,
-  planDraftChanges,
-} from '../../core/drafts';
+import { listDrafts, parseDraftLines, planDraftChanges } from '../../core/drafts';
 import type { DraftIssue, DraftPlan } from '../../core/drafts';
+import { Pinyin } from '../../app/Pinyin';
+import { meaningText } from '../../core/lemmaText';
 
 export const SETTING_DRAFTS_PROMPT = 'drafts.prompt';
 
 /** Una riga di messaggio per un problema, con la riga del testo incollato. */
 function issueText(t: TFunction, issue: DraftIssue): string {
-  const where =
-    issue.line === null
-      ? t('drafts.lineUnknown')
-      : t('drafts.lineN', { line: issue.line });
-  return t(`drafts.issue.${issue.code}`, { where, detail: issue.detail ?? '' });
+  return t(`drafts.issue.${issue.code}`, {
+    line: issue.line,
+    detail: issue.detail ?? '',
+  });
 }
 
 export function DraftsPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { repo } = useData();
   const { data: items } = useRepoQuery(
     (r) => r.search({ ...DEFAULT_SEARCH, archived: 'active' }),
@@ -34,7 +31,7 @@ export function DraftsPage() {
   );
   const drafts = useMemo(() => listDrafts((items ?? []).map((i) => i.lemma)), [items]);
 
-  // Il testo del prompt è salvato nelle impostazioni; finché non lo cambi vale quello predefinito.
+  // Il prompt è salvato nelle impostazioni; finché non lo cambi vale quello predefinito.
   const defaultPrompt = t('drafts.defaultPrompt');
   const [prompt, setPrompt] = useState<string | null>(null);
   useEffect(() => {
@@ -53,36 +50,28 @@ export function DraftsPage() {
   };
 
   const [copyState, setCopyState] = useState<'' | 'ok' | 'fail'>('');
-  const copy = async () => {
-    const ok = await copyText(
-      fillPrompt(
-        promptText,
-        drafts.map((d) => d.lemma),
-      ),
-    );
-    setCopyState(ok ? 'ok' : 'fail');
-  };
+  const copy = async () => setCopyState((await copyText(promptText)) ? 'ok' : 'fail');
 
+  const [addOpen, setAddOpen] = useState(false);
   const [pasted, setPasted] = useState('');
   const [plan, setPlan] = useState<DraftPlan | null>(null);
   const [issues, setIssues] = useState<DraftIssue[]>([]);
   const [applied, setApplied] = useState<number | null>(null);
 
-  const check = async () => {
+  const read = async () => {
     setApplied(null);
-    const parsed = parseDraftResponse(pasted);
-    if (parsed.fatal) {
+    const parsed = parseDraftLines(pasted);
+    // Formato sbagliato in una riga: non si applica nulla, si mostrano le righe da correggere.
+    if (parsed.issues.length) {
       setPlan(null);
       setIssues(parsed.issues);
       return;
     }
-    // Il confronto è con tutte le parole attive, non solo con le bozze: l'AI può correggere anche altre.
     const lemmas = (await repo.search({ ...DEFAULT_SEARCH, archived: 'active' })).map(
       (i) => i.lemma,
     );
-    const next = planDraftChanges(parsed.items, lemmas);
-    setPlan(next);
-    setIssues([...parsed.issues, ...next.issues]);
+    setPlan(planDraftChanges(parsed.items, lemmas));
+    setIssues([]);
   };
 
   const apply = async () => {
@@ -90,23 +79,51 @@ export function DraftsPage() {
     const n = await repo.applyDraftChanges(plan.changes);
     setApplied(n);
     setPlan(null);
-    setIssues([]);
     setPasted('');
   };
+
+  const remove = async (id: string, zh: string) => {
+    if (!window.confirm(t('drafts.deleteConfirm', { zh }))) return;
+    await repo.setArchived(id, true);
+  };
+
+  const dateText = (iso: string) => new Date(iso).toLocaleDateString(i18n.language);
 
   return (
     <section>
       <div className="page-head">
         <h1>{t('drafts.title')}</h1>
         <div className="toolbar">
-          <Link to="/archivio" className="button button--secondary">
-            {t('nav.archive')}
-          </Link>
-          <Link to="/archivio/hsk" className="button button--secondary">
-            {t('archive.hskGrid')}
-          </Link>
+          <button
+            type="button"
+            className="icon-button drafts-add"
+            aria-expanded={addOpen}
+            aria-controls="drafts-add-menu"
+            aria-label={t('drafts.add.open')}
+            title={t('drafts.add.open')}
+            onClick={() => setAddOpen((v) => !v)}
+          >
+            <Plus aria-hidden="true" />
+          </button>
         </div>
       </div>
+      {addOpen && (
+        <nav
+          id="drafts-add-menu"
+          className="card drafts-add-menu"
+          aria-label={t('drafts.add.open')}
+        >
+          <Link to="/archivio/nuovo" className="button button--secondary">
+            {t('drafts.add.word')}
+          </Link>
+          <Link to="/immersione/nuovo" className="button button--secondary">
+            {t('drafts.add.sentence')}
+          </Link>
+          <Link to="/immersione/nuovo" className="button button--secondary">
+            {t('drafts.add.text')}
+          </Link>
+        </nav>
+      )}
       <p className="muted">{t('drafts.intro')}</p>
 
       {items === undefined ? (
@@ -120,63 +137,93 @@ export function DraftsPage() {
           <p role="status" data-testid="drafts-count">
             {t('drafts.count', { count: drafts.length })}
           </p>
-          <ul className="plain-list" aria-label={t('drafts.title')}>
+          <ol className="draft-list" aria-label={t('drafts.title')}>
             {drafts.map(({ lemma, reasons }) => (
-              <li key={lemma.id} data-testid="draft-item">
-                <Link to={`/archivio/lemma/${lemma.id}`}>
+              <li key={lemma.id} className="draft-list__item" data-testid="draft-item">
+                <Link to={`/archivio/lemma/${lemma.id}`} className="draft-list__word">
                   <span className="hanzi" lang="zh-CN">
                     {lemma.simplified}
                   </span>
-                </Link>{' '}
+                  {lemma.pinyin && (
+                    <span className="draft-list__pinyin">
+                      <Pinyin text={lemma.pinyin} />
+                    </span>
+                  )}
+                  {meaningText(lemma) && (
+                    <span className="muted"> {meaningText(lemma)}</span>
+                  )}
+                </Link>
+                <span className="muted draft-list__date">
+                  {t('drafts.addedOn', { date: dateText(lemma.createdAt) })}
+                </span>
                 {reasons.map((r) => (
                   <span key={r} className="badge badge--warning">
                     {t(`drafts.reason.${r}`)}
                   </span>
                 ))}
+                <span className="draft-list__actions">
+                  <Link
+                    to={`/archivio/lemma/${lemma.id}/modifica`}
+                    className="icon-button"
+                    aria-label={t('drafts.edit', { zh: lemma.simplified })}
+                    title={t('drafts.edit', { zh: lemma.simplified })}
+                  >
+                    <Pencil aria-hidden="true" />
+                  </Link>
+                  <button
+                    type="button"
+                    className="icon-button"
+                    aria-label={t('drafts.delete', { zh: lemma.simplified })}
+                    title={t('drafts.delete', { zh: lemma.simplified })}
+                    onClick={() => void remove(lemma.id, lemma.simplified)}
+                  >
+                    <Trash2 aria-hidden="true" />
+                  </button>
+                </span>
               </li>
             ))}
-          </ul>
-          <div className="toolbar">
-            <button type="button" className="button" onClick={() => void copy()}>
-              {t('drafts.copyPrompt')}
-            </button>
-          </div>
-          {copyState && (
-            <p
-              role="status"
-              className={copyState === 'ok' ? 'status--ok' : 'field__error'}
-            >
-              {copyState === 'ok' ? t('drafts.copied') : t('drafts.copyFailed')}
-            </p>
-          )}
+          </ol>
         </div>
       )}
 
-      <details className="card">
-        <summary>{t('drafts.promptTitle')}</summary>
-        <label className="field__label" htmlFor="drafts-prompt">
-          {t('drafts.promptTitle')}
-        </label>
-        <textarea
-          id="drafts-prompt"
-          className="input draft-prompt"
-          value={promptText}
-          onChange={(e) => savePrompt(e.target.value)}
-        />
-        <p className="field__hint">{t('drafts.promptHint')}</p>
-        <button
-          type="button"
-          className="button button--secondary"
-          onClick={() => savePrompt('')}
-        >
-          {t('drafts.promptReset')}
-        </button>
-      </details>
+      <div className="card">
+        <h2>{t('drafts.copyTitle')}</h2>
+        <p className="field__hint">{t('drafts.copyHint')}</p>
+        <div className="toolbar">
+          <button type="button" className="button" onClick={() => void copy()}>
+            {t('drafts.copyAll')}
+          </button>
+        </div>
+        {copyState && (
+          <p role="status" className={copyState === 'ok' ? 'status--ok' : 'field__error'}>
+            {copyState === 'ok' ? t('drafts.copied') : t('drafts.copyFailed')}
+          </p>
+        )}
+        <details>
+          <summary>{t('drafts.promptTitle')}</summary>
+          <label className="field__label" htmlFor="drafts-prompt">
+            {t('drafts.promptTitle')}
+          </label>
+          <textarea
+            id="drafts-prompt"
+            className="input draft-prompt"
+            value={promptText}
+            onChange={(e) => savePrompt(e.target.value)}
+          />
+          <p className="field__hint">{t('drafts.promptHint')}</p>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => savePrompt('')}
+          >
+            {t('drafts.promptReset')}
+          </button>
+        </details>
+      </div>
 
       <div className="card">
-        <h2>{t('drafts.pasteTitle')}</h2>
         <label className="field__label" htmlFor="drafts-paste">
-          {t('drafts.pasteHint')}
+          {t('drafts.pasteTitle')}
         </label>
         <textarea
           id="drafts-paste"
@@ -190,8 +237,8 @@ export function DraftsPage() {
           }}
         />
         <div className="toolbar">
-          <button type="button" className="button" onClick={() => void check()}>
-            {t('drafts.check')}
+          <button type="button" className="button" onClick={() => void read()}>
+            {t('drafts.read')}
           </button>
         </div>
 
@@ -222,10 +269,11 @@ export function DraftsPage() {
                   <tbody>
                     {plan.changes.map((c) =>
                       c.fields.map((f, i) => (
-                        <tr key={`${c.lemmaId}-${f.field}`}>
+                        <tr key={`${c.zh}-${f.field}`}>
                           <th scope="row" className="hanzi" lang="zh-CN">
                             {i === 0 ? c.zh : ''}
                           </th>
+                          <td>{t(`drafts.new.${c.kind}`)}</td>
                           <td>{t(`drafts.field.${f.field}`)}</td>
                           <td className="muted">{f.from || t('drafts.empty_value')}</td>
                           <td>→ {f.to}</td>

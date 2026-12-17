@@ -246,8 +246,8 @@ Da fare sul telefono, con l'app installata (PWA). Il primo avvio dopo l'aggiorna
 4. **Griglia**: Archivio → «Griglia HSK». Tocca «HSK 1» per aprirlo. Caselle piene = parole iniziate (almeno un ripasso); con puntino = aggiunte ma mai studiate; grigie = non ci sono. «HSK 7–9» è un gruppo solo: la lista non distingue 7, 8 e 9.
 5. **Studia**: tocca una casella grigia, poi «Studia». Compare «Aggiunta. La trovi nelle Bozze» e la casella ora ha il puntino.
 6. **Bozze**: Archivio → «Bozze». La parola appena aggiunta è lì con «manca il significato».
-7. **Copia per l'AI**: in Bozze premi «Copia per l'AI», apri un'AI, incolla e invia. Il testo si può cambiare in «Testo del prompt» (si salva da solo; «Ripristina» torna all'originale).
-8. **Risposta dell'AI**: incolla la risposta nel campo «Risposta dell'AI» e premi «Controlla». Se il JSON ha un errore (per esempio manca una virgola) vedi «riga N» e non cambia niente. Se è giusto vedi l'anteprima campo per campo (vecchio → nuovo). Solo con «Applica a N parole» le modifiche vengono scritte. Le parole complete escono dalle Bozze.
+7. **Copia per l'AI**: in Bozze premi «Copia tutto per l'AI», apri un'AI e incolla. Il prompt si può cambiare in «Testo del prompt» (si salva da solo; «Ripristina» torna al testo predefinito). Dalla sezione 24 il formato è quello con i punti e virgola, non più il JSON.
+8. **Risposta dell'AI**: incolla la risposta in «Incolla la risposta dell'AI» e premi «Leggi la risposta, per aggiungere quei contenuti». Se una riga è sbagliata vedi «Riga N» e non cambia niente. Se è giusta vedi l'anteprima. Solo con «Conferma e aggiungi» le modifiche vengono scritte.
 9. **Aggiunta automatica**: se le parole nuove (senza ripassi) sono meno di 10, aprendo «Oggi» ne compaiono altre 10 e la Home dice «Ho aggiunto 10 parole HSK (livello 1) il …». Se ne hai già 10 o più non aggiunge niente. In Impostazioni → «Parole HSK aggiunte da sole» puoi spegnerla o cambiare la soglia.
 10. **Copia dall'Archivio**: in Archivio premi «Seleziona», tocca alcune parole, poi «Copia selezionate» (una parola per riga) oppure «Copia prompt impaginazione». Incolla in un'app di note per controllare.
 11. **Offline**: con la modalità aereo la griglia, «Studia» e le Bozze funzionano uguale (la lista è nell'app).
@@ -261,3 +261,15 @@ Da fare sul telefono.
 3. **Bozze**: tocca Bozze. Si apre la pagina delle parole da completare.
 4. **Home**: tocca Home. È la schermata del giorno di prima.
 5. **Percorsi vecchi**: se avevi un segnalibro su un indirizzo come `/archivio/bozze`, si apre ancora.
+
+## 24. Bozze: «+», formato con punto e virgola, copia e cancellazione (PR D)
+
+Dipende da PR B (la pagina Bozze è in barra in basso). Da fare sul telefono.
+
+1. **«+»**: in Bozze tocca il segno più in alto. Compare il menu con Parola, Frase e Testo. Parola apre il modulo per una parola nuova, Frase e Testo aprono la pagina dei testi.
+2. **Copia**: tocca «Copia tutto per l'AI». Compare «Copiato». Incolla in una nota: deve iniziare con «Sei un assistente per un'app di studio del cinese».
+3. **Testo del prompt**: apri «Testo del prompt», cambia una parola, torna in Bozze e riapri: la modifica è rimasta. «Ripristina il testo predefinito» la toglie.
+4. **Riga sbagliata**: incolla `学生;xuésheng;HSK1` (tre campi, manca la traduzione) e tocca «Leggi la risposta…». Compare «Riga 1: servono 4 campi…». Nessuna parola viene aggiunta.
+5. **Riga giusta**: incolla `学生;xuésheng;HSK1;studente (人). 我是学生。` e tocca «Leggi la risposta…». Compare l'anteprima con «nuova» o «esistente» per ogni campo.
+6. **Conferma**: tocca «Conferma e aggiungi 1 voce». Compare «Fatto»; la parola è in archivio con la frase d'esempio.
+7. **Lista**: ogni voce mostra parola, pinyin, data di aggiunta, la matita (modifica) e il cestino. Il cestino chiede conferma e toglie la parola dalle Bozze (resta nel registro).

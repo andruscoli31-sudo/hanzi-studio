@@ -1116,7 +1116,7 @@
   },
   "drafts": {
     "title": "Drafts",
-    "intro": "Words to complete: no Italian meaning, no pinyin, or outside the HSK 3.0 list.",
+    "intro": "Words to complete: no Italian meaning, no pinyin, or outside the HSK 3.0 list. Words you add with «+» end up here too.",
     "count_one": "{{count}} word to complete",
     "count_other": "{{count}} words to complete",
     "empty": "Nothing to complete. All good.",
@@ -1126,44 +1126,54 @@
       "noPinyin": "pinyin missing",
       "outOfList": "out of list"
     },
-    "copyPrompt": "Copy for the AI",
+    "addedOn": "added {{date}}",
+    "edit": "Edit {{zh}}",
+    "delete": "Delete {{zh}}",
+    "deleteConfirm": "Delete {{zh}} from drafts? It stays in the log and you can restore it from the archive.",
+    "add": {
+      "open": "Add",
+      "word": "Word",
+      "sentence": "Sentence",
+      "text": "Text"
+    },
+    "copyTitle": "Copy for the AI",
+    "copyHint": "Copy the prompt, paste it into the AI you prefer, then paste your text after the prompt. You can edit the prompt below.",
+    "copyAll": "Copy everything for the AI",
     "copied": "Copied. Paste it into the AI you prefer.",
     "copyFailed": "I could not copy: select the text and copy it by hand.",
     "promptTitle": "Prompt text",
-    "promptHint": "You can edit it: it saves by itself. {{words}} is where the word list goes.",
-    "promptReset": "Restore the original text",
-    "defaultPrompt": "Complete the data of these Chinese words (simplified characters) for an Italian student.\nAnswer ONLY with a JSON list, with no other text. Each item has these fields:\n- zh: the characters, the same I give you\n- py: pinyin with tone marks (for example \"xièxie\")\n- en: English meanings, separated by semicolons\n- it: Italian meanings, separated by semicolons\n- note: a short usage note (optional)\n\nExample: [{\"zh\":\"谢谢\",\"py\":\"xièxie\",\"en\":\"thanks\",\"it\":\"grazie\",\"note\":\"\"}]\n\nWords:\n{{words}}",
-    "pasteTitle": "The AI's answer",
-    "pasteHint": "Paste the answer here (the ```json lines are fine).",
-    "check": "Check",
+    "promptHint": "You can edit it: it saves by itself. «Restore» goes back to the default text.",
+    "promptReset": "Restore the default text",
+    "defaultPrompt": "You are an assistant for a Chinese study app. Rewrite the text I paste into the format below.\nEach word is one line, and each paragraph is one word. Leave an empty line between one paragraph and the next.\nFormat (fields separated by semicolons):\ncharacters;pinyin;tag;translation. example sentence\n- characters: the words in simplified Chinese (required)\n- pinyin: with tone marks, syllables separated by spaces (required)\n- tag: HSK level (e.g. HSK3) - required\n- translation: in Italian; extra information such as measure words stays in brackets, e.g. (座) - required\n- example sentence: the last sentence after the full stop, in Chinese - optional\nExample:\n学生;xuésheng;HSK1;studente (人). 我是学生。\nIf you do not know a field, leave it empty but keep the semicolons.\nIf you prefer a CSV file, use the same information in columns: characters, pinyin, tag, translation, example sentence.\nDo not add comments or explanations, return only the text in the format.",
+    "pasteTitle": "Paste the AI's answer",
+    "read": "Read the answer, to add that content",
+    "issuesTitle": "To fix (nothing is applied until everything is right)",
+    "issue": {
+      "empty": "You did not paste anything.",
+      "badFields": "Line {{line}}: 4 fields separated by semicolons are needed (characters;pinyin;tag;translation), I found {{detail}}.",
+      "noZh": "Line {{line}}: the first field must contain Chinese characters («{{detail}}»).",
+      "badPinyin": "Line {{line}}: invalid pinyin («{{detail}}»). Use syllables separated by spaces, with tones.",
+      "badTag": "Line {{line}}: the tag must be «HSK» with a number from 1 to 9 («{{detail}}»), or empty.",
+      "duplicate": "Line {{line}}: the word repeats ({{detail}})."
+    },
     "previewTitle": "Preview: what would change",
     "unchanged_one": "{{count}} word is already the same.",
     "unchanged_other": "{{count}} words are already the same.",
     "nothing": "No changes to apply.",
-    "apply": "Apply to {{count}} words",
-    "applyAgain": "Confirm: apply the changes",
-    "applied_one": "{{count}} word changed.",
-    "applied_other": "{{count}} words changed.",
+    "new": {
+      "create": "new",
+      "update": "existing"
+    },
     "field": {
       "pinyin": "Pinyin",
-      "meaningsIt": "Meaning (Italian)",
-      "meaningsEn": "Meaning (English)",
-      "notes": "Notes"
+      "meaningsIt": "Translation",
+      "hskLevel": "HSK level",
+      "example": "Example sentence"
     },
     "empty_value": "(empty)",
-    "lineN": "line {{line}}",
-    "lineUnknown": "line not found",
-    "issuesTitle": "To fix",
-    "issue": {
-      "syntax": "The JSON is not valid ({{where}}): {{detail}}",
-      "empty": "You did not paste anything.",
-      "notArray": "The answer must be a list of words.",
-      "notObject": "{{where}}: the item is not a word (an object with zh, py, en, it, note is needed).",
-      "noZh": "{{where}}: the zh field (the characters) is missing.",
-      "badField": "{{where}}: invalid field ({{detail}}).",
-      "badPinyin": "{{where}}: invalid pinyin ({{detail}}). The word will not be changed.",
-      "unknownWord": "{{where}}: \"{{detail}}\" is not in the archive. It is ignored."
-    }
+    "apply": "Confirm and add {{count}} entries",
+    "applied_one": "Done: {{count}} entry updated.",
+    "applied_other": "Done: {{count}} entries updated."
   },
   "layoutPrompt": {
     "defaultText": "Prepare a study sheet with these Chinese words for an Italian student (about HSK level {{level}}). Use simplified characters and always write pinyin with tone marks.\nAnswer with these sections, one under the other:\nTITOLO: a short title\nTESTO: a short Chinese text that uses the words\nPINYIN: the pinyin of the text\nTRADUZIONE: the Italian translation\nPAROLE DA ESERCITARE: the list of words with one example sentence each\n\nWords:\n{{words}}"

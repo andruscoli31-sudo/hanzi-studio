@@ -23,7 +23,7 @@ test('griglia HSK: tocco su una parola grigia, «Studia» e la parola compare ne
   await expect(page.getByTestId('draft-item').filter({ hasText: zh })).toBeVisible();
 });
 
-test("Bozze: una risposta non valida è rifiutata con la riga, una valida si applica dopo l'anteprima", async ({
+test("Bozze: una riga sbagliata è indicata con il numero, una giusta si applica dopo l'anteprima", async ({
   page,
 }) => {
   await seed(page, { lemmas: 3 });
@@ -33,19 +33,23 @@ test("Bozze: una risposta non valida è rifiutata con la riga, una valida si app
   const zh = ((await gray.getAttribute('aria-label')) ?? '').split(':')[0];
   await gray.click();
   await page.getByRole('button', { name: 'Studia', exact: true }).click();
-  await expect(page.getByTestId('hsk-message')).toBeVisible();
-  await page.goto('/archivio/bozze');
+  await page.goto('/bozze');
 
-  const paste = page.getByLabel(/Incolla qui la risposta/);
-  await paste.fill('[\n{"zh":"' + zh + '",\n"it": }\n]');
-  await page.getByRole('button', { name: 'Controlla' }).click();
-  await expect(page.getByTestId('drafts-issues')).toContainText('riga 3');
+  const paste = page.getByLabel("Incolla la risposta dell'AI");
+  const read = page.getByRole('button', {
+    name: 'Leggi la risposta, per aggiungere quei contenuti',
+  });
+  // Seconda riga con pochi campi: l'errore indica la riga 2 e non si applica nulla.
+  await paste.fill(`${zh};ni3;HSK1;prova\n山;shān`);
+  await read.click();
+  await expect(page.getByTestId('drafts-issues')).toContainText('Riga 2');
+  await expect(page.getByTestId('drafts-preview')).toHaveCount(0);
 
-  await paste.fill(`[{"zh":"${zh}","it":"significato di prova","note":"nota di prova"}]`);
-  await page.getByRole('button', { name: 'Controlla' }).click();
+  await paste.fill(`${zh};nǐhǎo;HSK1;significato di prova. 你好。`);
+  await read.click();
   await expect(page.getByTestId('drafts-preview')).toContainText('significato di prova');
-  await page.getByRole('button', { name: /Applica a 1 parole/ }).click();
-  await expect(page.getByTestId('drafts-applied')).toContainText('Modificata 1 parola');
+  await page.getByRole('button', { name: /Conferma e aggiungi 1 voci/ }).click();
+  await expect(page.getByTestId('drafts-applied')).toContainText('Fatto: 1 voce');
   // La parola è completa: esce dalle Bozze.
   await expect(page.getByTestId('draft-item').filter({ hasText: zh })).toHaveCount(0);
 });

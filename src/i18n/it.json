@@ -1116,7 +1116,7 @@
   },
   "drafts": {
     "title": "Bozze",
-    "intro": "Parole da completare: senza significato in italiano, senza pinyin o fuori dalla lista HSK 3.0.",
+    "intro": "Parole da completare: senza significato in italiano, senza pinyin o fuori dalla lista HSK 3.0. Qui arrivano anche le parole che aggiungi con «+».",
     "count_one": "{{count}} parola da completare",
     "count_other": "{{count}} parole da completare",
     "empty": "Niente da completare. Bene così.",
@@ -1126,44 +1126,54 @@
       "noPinyin": "manca il pinyin",
       "outOfList": "fuori lista"
     },
-    "copyPrompt": "Copia per l'AI",
+    "addedOn": "aggiunta il {{date}}",
+    "edit": "Modifica {{zh}}",
+    "delete": "Cancella {{zh}}",
+    "deleteConfirm": "Cancellare {{zh}} dalle bozze? Resta nel registro e puoi riattivarla dall'archivio.",
+    "add": {
+      "open": "Aggiungi",
+      "word": "Parola",
+      "sentence": "Frase",
+      "text": "Testo"
+    },
+    "copyTitle": "Copia per l'AI",
+    "copyHint": "Copia il prompt, incollalo nell'AI che preferisci, poi incolla il tuo testo dopo il prompt. Il prompt si può modificare qui sotto.",
+    "copyAll": "Copia tutto per l'AI",
     "copied": "Copiato. Incollalo nell'AI che preferisci.",
     "copyFailed": "Non sono riuscito a copiare: seleziona il testo e copialo a mano.",
     "promptTitle": "Testo del prompt",
-    "promptHint": "Puoi modificarlo: si salva da solo. {{words}} è il punto dove va l'elenco delle parole.",
-    "promptReset": "Ripristina il testo originale",
-    "defaultPrompt": "Completa i dati di queste parole cinesi (caratteri semplificati) per uno studente italiano.\nRispondi SOLO con un elenco JSON, senza altro testo. Ogni elemento ha questi campi:\n- zh: i caratteri, uguali a quelli che ti do\n- py: il pinyin con i toni (per esempio \"xièxie\")\n- en: significati in inglese, separati da punto e virgola\n- it: significati in italiano, separati da punto e virgola\n- note: una nota breve d'uso (facoltativa)\n\nEsempio: [{\"zh\":\"谢谢\",\"py\":\"xièxie\",\"en\":\"thanks\",\"it\":\"grazie\",\"note\":\"\"}]\n\nParole:\n{{words}}",
-    "pasteTitle": "Risposta dell'AI",
-    "pasteHint": "Incolla qui la risposta (anche con le righe ```json).",
-    "check": "Controlla",
+    "promptHint": "Puoi modificarlo: si salva da solo. «Ripristina» torna al testo predefinito.",
+    "promptReset": "Ripristina il testo predefinito",
+    "defaultPrompt": "Sei un assistente per un'app di studio del cinese. Riscrivi il testo che ti incollo nel formato seguente.\nOgni vocabolo è una riga, e ogni paragrafo è un vocabolo. Tra un paragrafo e l'altro lascia una riga vuota.\nFormato (campi separati da punto e virgola):\ncaratteri;pinyin;tag;traduzione. frase d'esempio\n- caratteri: le parole in cinese semplificato (obbligatorio)\n- pinyin: con i segni dei toni, sillabe separate da spazi (obbligatorio)\n- tag: livello HSK (es HSK3) -obbligatorio\n- traduzione: in italiano; le informazioni aggiuntive come i classificatori restano tra parentesi, es. (座) — obbligatorio\n- frase d'esempio: l'ultima frase dopo il punto, in cinese — facoltativa\nEsempio:\n学生;xuésheng;HSK1;studente (人). 我是学生。\nSe un campo non lo conosci, lascialo vuoto ma mantieni i punti e virgola.\nSe preferisci un file CSV, usa le stesse informazioni in colonne: caratteri, pinyin, tag, traduzione, frase d'esempio.\nNon aggiungere commenti o spiegazioni, restituisci solo il testo nel formato.",
+    "pasteTitle": "Incolla la risposta dell'AI",
+    "read": "Leggi la risposta, per aggiungere quei contenuti",
+    "issuesTitle": "Da correggere (non si applica nulla finché non è tutto a posto)",
+    "issue": {
+      "empty": "Non hai incollato niente.",
+      "badFields": "Riga {{line}}: servono 4 campi separati da punto e virgola (caratteri;pinyin;tag;traduzione), ne ho trovati {{detail}}.",
+      "noZh": "Riga {{line}}: il primo campo deve contenere i caratteri cinesi («{{detail}}»).",
+      "badPinyin": "Riga {{line}}: pinyin non valido («{{detail}}»). Usa sillabe separate da spazi, con i toni.",
+      "badTag": "Riga {{line}}: il tag deve essere «HSK» con un numero da 1 a 9 («{{detail}}»), o vuoto.",
+      "duplicate": "Riga {{line}}: la parola si ripete ({{detail}})."
+    },
     "previewTitle": "Anteprima: cosa cambierebbe",
     "unchanged_one": "{{count}} parola è già uguale.",
     "unchanged_other": "{{count}} parole sono già uguali.",
     "nothing": "Nessuna modifica da applicare.",
-    "apply": "Applica a {{count}} parole",
-    "applyAgain": "Conferma: applica le modifiche",
-    "applied_one": "Modificata {{count}} parola.",
-    "applied_other": "Modificate {{count}} parole.",
+    "new": {
+      "create": "nuova",
+      "update": "esistente"
+    },
     "field": {
       "pinyin": "Pinyin",
-      "meaningsIt": "Significato (italiano)",
-      "meaningsEn": "Significato (inglese)",
-      "notes": "Note"
+      "meaningsIt": "Traduzione",
+      "hskLevel": "Livello HSK",
+      "example": "Frase d'esempio"
     },
     "empty_value": "(vuoto)",
-    "lineN": "riga {{line}}",
-    "lineUnknown": "riga non individuata",
-    "issuesTitle": "Da correggere",
-    "issue": {
-      "syntax": "Il JSON non è valido ({{where}}): {{detail}}",
-      "empty": "Non hai incollato niente.",
-      "notArray": "La risposta deve essere un elenco di parole.",
-      "notObject": "{{where}}: l'elemento non è una parola (serve un oggetto con zh, py, en, it, note).",
-      "noZh": "{{where}}: manca il campo zh (i caratteri).",
-      "badField": "{{where}}: campo non valido ({{detail}}).",
-      "badPinyin": "{{where}}: pinyin non valido ({{detail}}). La parola non verrà cambiata.",
-      "unknownWord": "{{where}}: «{{detail}}» non è nell'archivio. Viene ignorata."
-    }
+    "apply": "Conferma e aggiungi {{count}} voci",
+    "applied_one": "Fatto: {{count}} voce aggiornata.",
+    "applied_other": "Fatto: {{count}} voci aggiornate."
   },
   "layoutPrompt": {
     "defaultText": "Prepara una scheda di studio con queste parole cinesi per uno studente italiano (livello HSK circa {{level}}). Usa i caratteri semplificati e scrivi sempre il pinyin con i toni.\nRispondi con queste sezioni, una sotto l'altra:\nTITOLO: un titolo breve\nTESTO: un breve testo in cinese che usa le parole\nPINYIN: il pinyin del testo\nTRADUZIONE: la traduzione in italiano\nPAROLE DA ESERCITARE: l'elenco delle parole con una frase d'esempio per ciascuna\n\nParole:\n{{words}}"

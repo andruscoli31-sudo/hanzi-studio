@@ -1862,39 +1862,93 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return summary;
   }
 
+  /**
+   * Applica le modifiche confermate dall'anteprima: crea le parole nuove, completa le esistenti (senza
+   * sovrascrivere un livello già presente) e aggiunge le frasi d'esempio non ancora presenti.
+   */
   async applyDraftChanges(changes: readonly DraftChange[]): Promise<number> {
     await this.getDeviceId();
     await loadHskIndex();
     let applied = 0;
-    await this.db.transaction('rw', this.lemmaTables, async () => {
+    await this.db.transaction('rw', [...this.lemmaTables, this.db.examples], async () => {
       for (const change of changes) {
+        if (change.kind === 'create') {
+          const lemma = await this.insertLemma(
+            {
+              simplified: change.zh,
+              pinyin: change.patch.pinyin ?? '',
+              meaningsIt: change.patch.meaningsIt ?? [],
+              meaningsEn: [],
+              partOfSpeech: null,
+              hskLevel: change.patch.hskLevel ?? null,
+              ...(change.patch.hskLevel ? { hskLevelSource: 'ai' as const } : {}),
+              notes: '',
+              categoryId: null,
+              tags: [],
+            },
+            newId(),
+            'create',
+            { reason: 'drafts.ai' },
+          );
+          await this.addDraftExample(lemma.id, change.patch.example);
+          applied++;
+          continue;
+        }
+        if (!change.lemmaId) continue;
         const before = await this.db.lemmas.get(change.lemmaId);
         if (!before || before.archived) continue;
         const tags = await this.tagNamesOf(before.id);
         const next = { ...before, ...change.patch };
-        const complete = draftReasons({ ...next, hskState: 'in lista' }).length === 0;
+        const hasLevel = before.hskLevel !== null;
+        const levelPatch =
+          !hasLevel && change.patch.hskLevel
+            ? { hskLevel: change.patch.hskLevel, hskLevelSource: 'ai' as const }
+            : {};
+        const merged = { ...next, ...levelPatch };
+        const complete = draftReasons({ ...merged, hskState: 'in lista' }).length === 0;
         await this.modifyLemma(
           before.id,
           {
             simplified: before.simplified,
-            pinyin: next.pinyin,
-            meaningsIt: next.meaningsIt,
-            meaningsEn: next.meaningsEn,
+            pinyin: merged.pinyin,
+            meaningsIt: merged.meaningsIt,
+            meaningsEn: merged.meaningsEn,
             partOfSpeech: before.partOfSpeech,
-            hskLevel: before.hskLevel,
-            ...(before.hskLevelSource ? { hskLevelSource: before.hskLevelSource } : {}),
-            notes: next.notes,
+            hskLevel: merged.hskLevel,
+            ...(merged.hskLevelSource ? { hskLevelSource: merged.hskLevelSource } : {}),
+            notes: before.notes,
             categoryId: before.categoryId,
             tags: complete ? tags.filter((t) => t !== DRAFT_TAG) : tags,
           },
           'update',
           { reason: 'drafts.ai' },
         );
+        await this.addDraftExample(before.id, change.patch.example);
         applied++;
       }
     });
     if (applied) this.changed();
     return applied;
+  }
+
+  /** Frase d'esempio dalla risposta dell'AI, se la parola non ne ha già una uguale. */
+  private async addDraftExample(
+    lemmaId: string,
+    chinese: string | undefined,
+  ): Promise<void> {
+    if (!chinese) return;
+    const existing = await this.db.examples.where('lemmaIds').equals(lemmaId).toArray();
+    if (existing.some((e) => e.chinese === chinese)) return;
+    const example = {
+      id: newId(),
+      lemmaIds: [lemmaId],
+      chinese,
+      pinyin: '',
+      translationIt: '',
+      createdAt: this.iso(),
+    };
+    await this.db.examples.add(example);
+    await this.log('create', 'example', example.id, { ...example, reason: 'drafts.ai' });
   }
 
   // ---------- impostazioni ----------
