@@ -10,6 +10,19 @@ import { scheduleGrammar } from '../core/grammar';
 import type { GrammarReview, GrammarState } from '../core/grammar';
 import { grammarCard } from '../core/grammarCards';
 import { cleanLemmaInput } from '../core/lemmaValidation';
+import { assignHsk, assignHskToLemmas, listPinyin } from '../core/hskList';
+import {
+  HSK_AUTO_BATCH,
+  HSK_AUTO_THRESHOLD,
+  countNewLemmas,
+  planAutoAdd,
+  summarizeAutoAdd,
+} from '../core/hskAuto';
+import type { HskEntry } from '../core/hskList';
+import type { HskAutoAddSummary } from '../core/hskAuto';
+import { draftReasons } from '../core/drafts';
+import type { DraftChange } from '../core/drafts';
+import { getLoadedHskIndex, loadHskIndex } from './hskList';
 import { normalizeTagName } from '../core/model';
 import { COMPETENCIES } from '../core/model';
 import type {
@@ -20,6 +33,7 @@ import type {
   EntityType,
   EventType,
   Example,
+  HskLevel,
   Lemma,
   LemmaInput,
   MediaAsset,
@@ -69,6 +83,7 @@ import type {
   TodayStats,
   AudioUsage,
   GrammarReviewInput,
+  HskProgressItem,
 } from './repository';
 import { AudioQuotaError } from './repository';
 
@@ -100,6 +115,11 @@ function base64ToBlob(data: string, type: string): Blob {
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return new Blob([bytes], { type });
 }
+
+const DRAFT_TAG = 'da-completare';
+const SETTING_HSK_AUTO = 'hsk.autoAdd';
+const SETTING_HSK_AUTO_THRESHOLD = 'hsk.autoAddThreshold';
+const SETTING_HSK_AUTO_LAST = 'hsk.autoAdd.last';
 
 export class DexieArchiveRepository implements ArchiveRepository {
   private cache: Cache | null = null;
@@ -260,7 +280,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
             ? before.hskLevelSource
             : undefined) ??
           'manual');
-    return {
+    const built: Lemma = {
       ...base,
       simplified: input.simplified,
       pinyin: pinyinNormalize(input.pinyin),
@@ -275,6 +295,20 @@ export class DexieArchiveRepository implements ArchiveRepository {
       categoryId: input.categoryId,
       updatedAt: this.iso(),
     };
+    // Lista HSK 3.0: stato e (se manca) livello si assegnano al salvataggio. Se la lista non è caricata
+    // lo stato resta quello di prima (la rete di sicurezza `ensureHskStates` lo completa).
+    const index = getLoadedHskIndex();
+    if (index) {
+      const a = assignHsk(built, index);
+      built.hskState = a.hskState;
+      if (a.hskLevel !== undefined) {
+        built.hskLevel = a.hskLevel;
+        built.hskLevelSource = 'list';
+      }
+    } else if (before?.hskState) {
+      built.hskState = before.hskState;
+    }
+    return built;
   }
 
   /** Collega i tag (per nome) al lemma, creando quelli che mancano. Restituisce i nomi. */
@@ -371,6 +405,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
 
   async createLemma(input: LemmaInput): Promise<Lemma> {
     await this.getDeviceId();
+    await loadHskIndex();
     const lemma = await this.db.transaction('rw', this.lemmaTables, () =>
       this.insertLemma(input, newId(), 'create'),
     );
@@ -380,6 +415,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
 
   async updateLemma(id: string, input: LemmaInput): Promise<Lemma> {
     await this.getDeviceId();
+    await loadHskIndex();
     const lemma = await this.db.transaction('rw', this.lemmaTables, () =>
       this.modifyLemma(id, input, 'update'),
     );
@@ -1058,6 +1094,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
   }
 
   async applyCsvImport(plan: ImportPlan): Promise<ImportPlan> {
+    await loadHskIndex();
     await this.getDeviceId();
     await this.db.transaction(
       'rw',
@@ -1215,6 +1252,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         return p;
       },
     );
+    await this.ensureHskStates();
     this.changed();
     return plan;
   }
@@ -1309,6 +1347,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         });
       },
     );
+    await this.ensureHskStates();
     this.changed();
   }
 
@@ -1692,6 +1731,170 @@ export class DexieArchiveRepository implements ArchiveRepository {
     );
     this.notify();
     return counts;
+  }
+
+  // ---------- lista HSK 3.0 (R2) ----------
+
+  async ensureHskStates(): Promise<number> {
+    const index = await loadHskIndex();
+    await this.getDeviceId();
+    const n = await this.db.transaction(
+      'rw',
+      [this.db.lemmas, this.db.events, this.db.settings],
+      async () => {
+        const lemmas = await this.db.lemmas.toArray();
+        const result = assignHskToLemmas(lemmas, index);
+        if (!result.lemmas.length) return 0;
+        await this.db.lemmas.bulkPut(result.lemmas);
+        for (const c of result.changes) {
+          await this.log('update', 'lemma', c.lemmaId, {
+            reason: 'hsk.ensure',
+            changes: {
+              hskState: c.hskState,
+              ...(c.hskLevel ? { hskLevel: c.hskLevel, hskLevelSource: 'list' } : {}),
+            },
+          });
+        }
+        return result.lemmas.length;
+      },
+    );
+    if (n) this.changed();
+    return n;
+  }
+
+  async listHskProgress(): Promise<HskProgressItem[]> {
+    const [lemmas, states] = await Promise.all([
+      this.db.lemmas.toArray(),
+      this.db.srsStates.toArray(),
+    ]);
+    const started = new Set(states.filter((s) => s.reps > 0).map((s) => s.lemmaId));
+    return lemmas
+      .filter((l) => !l.archived)
+      .map((l) => ({ zh: l.simplified, lemmaId: l.id, started: started.has(l.id) }));
+  }
+
+  async studyHskWord(zh: string): Promise<Lemma | null> {
+    const index = await loadHskIndex();
+    const entry = index.byZh.get(zh);
+    if (!entry) return null;
+    await this.getDeviceId();
+    const lemma = await this.db.transaction('rw', this.lemmaTables, async () => {
+      const existing = await this.db.lemmas.where('simplified').equals(zh).first();
+      if (existing) {
+        if (existing.archived) {
+          await this.db.lemmas.update(existing.id, {
+            archived: false,
+            updatedAt: this.iso(),
+          });
+          await this.log('unarchive', 'lemma', existing.id, {
+            simplified: zh,
+            reason: 'hsk.study',
+          });
+        }
+        return { ...existing, archived: false };
+      }
+      return this.insertLemma(this.hskEntryInput(entry), newId(), 'create', {
+        reason: 'hsk.study',
+      });
+    });
+    this.changed();
+    return lemma;
+  }
+
+  private hskEntryInput(entry: HskEntry): LemmaInput {
+    return {
+      simplified: entry.zh,
+      pinyin: listPinyin(entry.py),
+      meaningsIt: [],
+      meaningsEn: entry.en ? [entry.en] : [],
+      partOfSpeech: null,
+      hskLevel: entry.level as HskLevel,
+      hskLevelSource: 'list',
+      notes: '',
+      categoryId: null,
+      tags: [DRAFT_TAG],
+    };
+  }
+
+  private autoAddRunning: Promise<HskAutoAddSummary | null> | null = null;
+
+  autoAddHskWords(): Promise<HskAutoAddSummary | null> {
+    // Chiamate ravvicinate (per esempio la pagina che si rimonta) condividono lo stesso lavoro: una sola decina.
+    this.autoAddRunning ??= this.runAutoAdd().finally(() => {
+      this.autoAddRunning = null;
+    });
+    return this.autoAddRunning;
+  }
+
+  private async runAutoAdd(): Promise<HskAutoAddSummary | null> {
+    if ((await this.getSetting<boolean>(SETTING_HSK_AUTO)) === false) return null;
+    const stored = await this.getSetting<number>(SETTING_HSK_AUTO_THRESHOLD);
+    const threshold =
+      typeof stored === 'number' && stored >= HSK_AUTO_THRESHOLD.min
+        ? Math.min(stored, HSK_AUTO_THRESHOLD.max)
+        : HSK_AUTO_THRESHOLD.default;
+    const [lemmas, states] = await Promise.all([
+      this.db.lemmas.toArray(),
+      this.db.srsStates.toArray(),
+    ]);
+    // Archivio vuoto: si lascia l'invito di benvenuto, la lista si sceglie a mano.
+    if (!lemmas.length) return null;
+    if (countNewLemmas(lemmas, states) >= threshold) return null;
+    const index = await loadHskIndex();
+    const picked = planAutoAdd(
+      index,
+      new Set(lemmas.map((l) => l.simplified)),
+      countNewLemmas(lemmas, states),
+      threshold,
+      HSK_AUTO_BATCH,
+    );
+    if (!picked.length) return null;
+    await this.getDeviceId();
+    const summary = summarizeAutoAdd(picked, this.iso());
+    await this.db.transaction('rw', [...this.lemmaTables], async () => {
+      for (const entry of picked)
+        await this.insertLemma(this.hskEntryInput(entry), newId(), 'create', {
+          reason: 'hsk.auto',
+        });
+      await this.setSetting(SETTING_HSK_AUTO_LAST, summary);
+    });
+    this.changed();
+    return summary;
+  }
+
+  async applyDraftChanges(changes: readonly DraftChange[]): Promise<number> {
+    await this.getDeviceId();
+    await loadHskIndex();
+    let applied = 0;
+    await this.db.transaction('rw', this.lemmaTables, async () => {
+      for (const change of changes) {
+        const before = await this.db.lemmas.get(change.lemmaId);
+        if (!before || before.archived) continue;
+        const tags = await this.tagNamesOf(before.id);
+        const next = { ...before, ...change.patch };
+        const complete = draftReasons({ ...next, hskState: 'in lista' }).length === 0;
+        await this.modifyLemma(
+          before.id,
+          {
+            simplified: before.simplified,
+            pinyin: next.pinyin,
+            meaningsIt: next.meaningsIt,
+            meaningsEn: next.meaningsEn,
+            partOfSpeech: before.partOfSpeech,
+            hskLevel: before.hskLevel,
+            ...(before.hskLevelSource ? { hskLevelSource: before.hskLevelSource } : {}),
+            notes: next.notes,
+            categoryId: before.categoryId,
+            tags: complete ? tags.filter((t) => t !== DRAFT_TAG) : tags,
+          },
+          'update',
+          { reason: 'drafts.ai' },
+        );
+        applied++;
+      }
+    });
+    if (applied) this.changed();
+    return applied;
   }
 
   // ---------- impostazioni ----------

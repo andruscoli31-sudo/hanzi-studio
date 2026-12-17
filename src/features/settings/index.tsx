@@ -14,6 +14,7 @@ import { StorageSection } from './StorageSection';
 import { BackupSection } from './BackupSection';
 import { DangerZone } from './DangerZone';
 import { StudySettingsSection } from './StudySettingsSection';
+import { HskSettingsSection } from './HskSettingsSection';
 
 const THEMES: ThemePreference[] = ['system', 'light', 'dark'];
 
@@ -118,6 +119,7 @@ export function SettingsPage() {
       </fieldset>
 
       <StudySettingsSection />
+      <HskSettingsSection />
       <StorageSection />
       <BackupSection />
 

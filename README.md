@@ -15,6 +15,7 @@ L'area **Archivio** è il tuo archivio personale di parole cinesi (lemmi), utili
 - ogni lemma ha una scheda con frasi d'esempio, audio (sintesi vocale o registrazione tua) e la cronologia delle modifiche;
 - esporti e importi l'archivio in CSV (anche con Excel) e in JSON;
 - se lo configuri, fai il backup su Supabase;
+- ogni parola ha il livello **HSK 3.0** dalla lista ufficiale (o «fuori lista»); la **griglia HSK** mostra cosa hai già e cosa manca, e le **Bozze** raccolgono le parole da completare (anche con l'aiuto di un'AI: copi un prompt, incolli la risposta e controlli l'anteprima);
 - **ripassi** i lemmi ogni giorno, in cinque modalità, con un piano nella schermata **Oggi** (vedi «Come funziona il ripasso»).
 
 Immersione e Statistiche sono ancora segnaposto. I dati restano **sul dispositivo** (nel browser): nessun server è necessario per studiare.

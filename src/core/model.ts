@@ -27,9 +27,13 @@ export type PartOfSpeech = (typeof PARTS_OF_SPEECH)[number];
 export const HSK_LEVELS = [1, 2, 3, 4, 5, 6, 7, 8, 9] as const;
 export type HskLevel = (typeof HSK_LEVELS)[number];
 
-/** Provenienza del livello HSK 3.0: dal backup importato, inserito dall'utente, o riempito da uno strumento. */
-export const HSK_LEVEL_SOURCES = ['backup', 'manual', 'ai'] as const;
+/** Provenienza del livello HSK 3.0: dal backup importato, inserito dall'utente, dalla lista ufficiale o da uno strumento. */
+export const HSK_LEVEL_SOURCES = ['backup', 'manual', 'ai', 'list'] as const;
 export type HskLevelSource = (typeof HSK_LEVEL_SOURCES)[number];
+
+/** La parola è nella lista ufficiale HSK 3.0 oppure no (R2). */
+export const HSK_STATES = ['in lista', 'fuori lista'] as const;
+export type HskState = (typeof HSK_STATES)[number];
 
 export interface Lemma {
   /** Identificativo stabile (UUID), mai cambiato. */
@@ -47,6 +51,8 @@ export interface Lemma {
   hskLevel: HskLevel | null;
   /** Provenienza del livello: presente solo se `hskLevel` non è null. */
   hskLevelSource?: HskLevelSource;
+  /** Presenza nella lista ufficiale HSK 3.0, calcolata sui caratteri; assente finché la lista non è stata applicata. */
+  hskState?: HskState;
   /** Produzione scritta: forme alternative accettate oltre ai caratteri del lemma (non indicizzato). */
   acceptedAnswers?: string[];
   notes: string;

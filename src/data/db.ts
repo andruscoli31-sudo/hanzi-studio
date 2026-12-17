@@ -1,12 +1,15 @@
 // Database locale IndexedDB gestito con Dexie: tabelle, indici e versione dello schema.
 import Dexie from 'dexie';
-import type { Table } from 'dexie';
+import type { PromiseExtended, Table } from 'dexie';
+import { loadHskIndex } from './hskList';
+import { backupBeforeMigration } from './preMigrationBackup';
 import {
   upgradeV3toV4,
   upgradeV4toV5,
   upgradeV5toV6,
   upgradeV6toV7,
   upgradeV7toV8,
+  upgradeV8toV9,
 } from './migrations';
 import type { GrammarReview, GrammarState } from '../core/grammar';
 import type { ReadingText } from '../core/reader';
@@ -27,7 +30,7 @@ import type {
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -102,6 +105,12 @@ export const SCHEMA_V8 = {
   grammarReviews: 'id, structureId, answeredAt',
 } as const;
 
+/**
+ * Schema versione 9 (R2): stessi indici della 8. La versione esiste per la migrazione dei dati alla lista
+ * HSK 3.0 (`hskState` e livello di ogni lemma, vedi upgradeV8toV9): i nuovi campi non sono indicizzati.
+ */
+export const SCHEMA_V9 = SCHEMA_V8;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -128,5 +137,28 @@ export class HanziDb extends Dexie {
     this.version(6).stores(SCHEMA_V6).upgrade(upgradeV5toV6);
     this.version(7).stores(SCHEMA_V7).upgrade(upgradeV6toV7);
     this.version(8).stores(SCHEMA_V8).upgrade(upgradeV7toV8);
+    this.version(9).stores(SCHEMA_V9).upgrade(upgradeV8toV9);
+  }
+
+  private prepared: Promise<void> | null = null;
+
+  /**
+   * Prima di ogni migrazione: copia di sicurezza automatica del database di prima, poi caricamento della
+   * lista HSK 3.0 (serve alla migrazione v9). Un database nuovo o già aggiornato non fa niente di tutto ciò.
+   * Il database si apre sempre da qui (anche l'apertura automatica alla prima lettura), quindi la copia
+   * precede sempre la migrazione. Se la copia fallisce, il database non si apre e non cambia nulla.
+   */
+  override open(): PromiseExtended<Dexie> {
+    this.prepared ??= (async () => {
+      const backup = await backupBeforeMigration(this.name, SCHEMA_VERSION);
+      if (backup && backup.fromVersion < 9) await loadHskIndex();
+    })().catch((e: unknown) => {
+      this.prepared = null; // alla prossima apertura si riprova
+      throw e;
+    });
+    const prepared = this.prepared;
+    return new Dexie.Promise<Dexie>((resolve, reject) => {
+      prepared.then(() => super.open().then(resolve, reject), reject);
+    });
   }
 }

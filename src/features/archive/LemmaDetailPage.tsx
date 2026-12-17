@@ -93,7 +93,17 @@ export function LemmaDetailPage() {
           <dt>{t('lemma.partOfSpeech')}</dt>
           <dd>{lemma.partOfSpeech ? t(`pos.${lemma.partOfSpeech}`) : '—'}</dd>
           <dt>{t('lemma.hskLevel')}</dt>
-          <dd>{lemma.hskLevel ? `HSK ${lemma.hskLevel}` : '—'}</dd>
+          <dd>
+            {lemma.hskLevel ? `HSK ${lemma.hskLevel}` : '—'}
+            {lemma.hskState === 'fuori lista' && (
+              <>
+                {' '}
+                <span className="badge badge--muted" title={t('hsk.outOfListHint')}>
+                  {t('archive.outOfList')}
+                </span>
+              </>
+            )}
+          </dd>
           <dt>{t('lemma.category')}</dt>
           <dd>
             {categoryLabel(

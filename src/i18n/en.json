@@ -148,7 +148,21 @@
     "archived": "Archived",
     "filters": "Filters and sorting",
     "activeFilters_one": "{{count}} active",
-    "activeFilters_other": "{{count}} active"
+    "activeFilters_other": "{{count}} active",
+    "selectMode": "Select",
+    "selectDone": "Done selecting",
+    "selectAll": "Select all",
+    "selectedCount_one": "{{count}} selected",
+    "selectedCount_other": "{{count}} selected",
+    "copySelected": "Copy selected",
+    "copyLayoutPrompt": "Copy layout prompt",
+    "copied": "Copied.",
+    "copyFailed": "I could not copy.",
+    "pickFirst": "Select at least one word.",
+    "filterList": "HSK 3.0 list",
+    "hskGrid": "HSK grid",
+    "drafts": "Drafts",
+    "outOfList": "out of list"
   },
   "lemma": {
     "simplified": "Simplified characters",
@@ -1041,5 +1055,111 @@
     "nothingDue": "No structures due now.",
     "start": "Start ({{count}})",
     "allCards": "All cards"
+  },
+  "hsk": {
+    "title": "HSK 3.0 grid",
+    "intro": "Each square is a word from the official HSK 3.0 list. Tap a gray word to add it.",
+    "loading": "Loading the list…",
+    "legend": {
+      "title": "Legend",
+      "started": "Started (at least one review)",
+      "added": "Added, not studied yet",
+      "missing": "Not in the archive"
+    },
+    "level": "HSK {{level}}",
+    "band": "HSK 7–9",
+    "bandNote": "The official list used here does not tell levels 7, 8 and 9 apart: their words are together.",
+    "progress": "{{started}} started · {{added}} added · {{total}} in the list",
+    "cellStarted": "{{zh}}: started",
+    "cellAdded": "{{zh}}: added, not studied yet",
+    "cellMissing": "{{zh}}: not in the archive",
+    "study": "Study",
+    "studied": "Added. You will find it in Drafts, to complete.",
+    "studyHint": "Adds the word to the archive with the list's English meaning. It stays in Drafts until you add the Italian meaning.",
+    "openLemma": "Open the card",
+    "close": "Close",
+    "state": {
+      "inList": "in list",
+      "outOfList": "out of list"
+    },
+    "outOfListHint": "This word is not in the HSK 3.0 list.",
+    "autoAdd": {
+      "title": "HSK words added automatically",
+      "enabled": "Automatically add the next HSK words",
+      "threshold": "New words threshold",
+      "thresholdHint": "When new words (with no review yet) drop below this number, the app adds 10 more in level and frequency order.",
+      "off": "Off: the archive only grows when you add words yourself."
+    },
+    "today": {
+      "title": "HSK words added",
+      "summary_one": "I added {{count}} HSK word ({{levels}}) on {{date}}.",
+      "summary_other": "I added {{count}} HSK words ({{levels}}) on {{date}}.",
+      "levelOne": "level {{level}}",
+      "levelRange": "from level {{from}} to {{to}}",
+      "levelBand": "level 7–9",
+      "link": "See the grid",
+      "drafts": "Complete them in Drafts"
+    },
+    "backups": {
+      "title": "Safety copies before updates",
+      "intro": "Before updating the data structure the app saves a copy on the device by itself (it keeps the last 3). Audio is not included.",
+      "none": "No copy yet: one is made at the first data structure update.",
+      "row": "{{date}} — from version {{from}} to {{to}}, {{count}} words",
+      "download": "Download"
+    }
+  },
+  "drafts": {
+    "title": "Drafts",
+    "intro": "Words to complete: no Italian meaning, no pinyin, or outside the HSK 3.0 list.",
+    "count_one": "{{count}} word to complete",
+    "count_other": "{{count}} words to complete",
+    "empty": "Nothing to complete. All good.",
+    "loading": "Loading drafts…",
+    "reason": {
+      "noMeaning": "meaning missing",
+      "noPinyin": "pinyin missing",
+      "outOfList": "out of list"
+    },
+    "copyPrompt": "Copy for the AI",
+    "copied": "Copied. Paste it into the AI you prefer.",
+    "copyFailed": "I could not copy: select the text and copy it by hand.",
+    "promptTitle": "Prompt text",
+    "promptHint": "You can edit it: it saves by itself. {{words}} is where the word list goes.",
+    "promptReset": "Restore the original text",
+    "defaultPrompt": "Complete the data of these Chinese words (simplified characters) for an Italian student.\nAnswer ONLY with a JSON list, with no other text. Each item has these fields:\n- zh: the characters, the same I give you\n- py: pinyin with tone marks (for example \"xièxie\")\n- en: English meanings, separated by semicolons\n- it: Italian meanings, separated by semicolons\n- note: a short usage note (optional)\n\nExample: [{\"zh\":\"谢谢\",\"py\":\"xièxie\",\"en\":\"thanks\",\"it\":\"grazie\",\"note\":\"\"}]\n\nWords:\n{{words}}",
+    "pasteTitle": "The AI's answer",
+    "pasteHint": "Paste the answer here (the ```json lines are fine).",
+    "check": "Check",
+    "previewTitle": "Preview: what would change",
+    "unchanged_one": "{{count}} word is already the same.",
+    "unchanged_other": "{{count}} words are already the same.",
+    "nothing": "No changes to apply.",
+    "apply": "Apply to {{count}} words",
+    "applyAgain": "Confirm: apply the changes",
+    "applied_one": "{{count}} word changed.",
+    "applied_other": "{{count}} words changed.",
+    "field": {
+      "pinyin": "Pinyin",
+      "meaningsIt": "Meaning (Italian)",
+      "meaningsEn": "Meaning (English)",
+      "notes": "Notes"
+    },
+    "empty_value": "(empty)",
+    "lineN": "line {{line}}",
+    "lineUnknown": "line not found",
+    "issuesTitle": "To fix",
+    "issue": {
+      "syntax": "The JSON is not valid ({{where}}): {{detail}}",
+      "empty": "You did not paste anything.",
+      "notArray": "The answer must be a list of words.",
+      "notObject": "{{where}}: the item is not a word (an object with zh, py, en, it, note is needed).",
+      "noZh": "{{where}}: the zh field (the characters) is missing.",
+      "badField": "{{where}}: invalid field ({{detail}}).",
+      "badPinyin": "{{where}}: invalid pinyin ({{detail}}). The word will not be changed.",
+      "unknownWord": "{{where}}: \"{{detail}}\" is not in the archive. It is ignored."
+    }
+  },
+  "layoutPrompt": {
+    "defaultText": "Prepare a study sheet with these Chinese words for an Italian student (about HSK level {{level}}). Use simplified characters and always write pinyin with tone marks.\nAnswer with these sections, one under the other:\nTITOLO: a short title\nTESTO: a short Chinese text that uses the words\nPINYIN: the pinyin of the text\nTRADUZIONE: the Italian translation\nPAROLE DA ESERCITARE: the list of words with one example sentence each\n\nWords:\n{{words}}"
   }
 }

@@ -1,6 +1,7 @@
 // Test end-to-end dell'import da Hanzi SRS: fixture sintetica, anteprima, conferma, Archivio, Statistiche, secondo import.
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { disableHskAutoAdd } from './seed';
 import type { Page } from '@playwright/test';
 
 const FIXTURE = readFileSync('src/test/fixtures/hanzi-srs-sintetico.json');
@@ -38,6 +39,7 @@ test('un file che non è un backup di Hanzi SRS dà un messaggio chiaro', async 
 test('importa la fixture: anteprima, conferma, Archivio, Statistiche e nessun duplicato al secondo import', async ({
   page,
 }) => {
+  await disableHskAutoAdd(page);
   await chooseBackup(page);
 
   // Anteprima: nessuna scrittura, conteggi e problemi.
@@ -104,7 +106,8 @@ test('importa la fixture: anteprima, conferma, Archivio, Statistiche e nessun du
   // Statistiche della fase 3: lemmi e stati importati.
   await page.goto('/statistiche');
   await expect(page.getByTestId('lemmas-total')).toHaveText('16');
-  await expect(page.getByTestId('hsk-none')).toContainText('appresi su 13');
+  // Le parole senza livello nel backup lo ricevono dalla lista HSK 3.0 (R2): nessuna resta senza livello.
+  await expect(page.getByTestId('hsk-none')).toHaveCount(0);
   const overdue = Number(await page.getByTestId('due-overdue').innerText());
   const next7 = Number(await page.getByTestId('due-next7').innerText());
   expect(overdue + next7).toBe(7);

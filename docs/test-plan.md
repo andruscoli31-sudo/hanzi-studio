@@ -235,3 +235,19 @@ Da fare sul telefono, con l'app installata. Servono almeno 10 parole già studia
 9. **Esercizi scritti**: in Impostazioni → Ripasso → Modalità attive togli «Scrittura —» (a mano) e «Scrittura (produzione)»: nel ripasso di Oggi non compaiono più né la scrittura a mano né la scrittura con la tastiera. Toglila anche dall'Ascolto per non avere il dettato. Rimettili e tornano.
 10. **Salvataggio**: metti il telefono in modalità aereo e vota 3 carte: tutto funziona (l'archivio è sul telefono). Chiudi la sessione con «Termina», apri Oggi: le carte viste sono 3.
 11. **Se qualcosa non si salva** (raro): sotto la carta compare un avviso rosso. L'app riprova da sola; se non ci riesce c'è il pulsante «Riprova a salvare». Annota il testo dell'avviso.
+
+## 20. Livello HSK su ogni parola, griglia, Bozze (R2)
+
+Da fare sul telefono, con l'app installata (PWA). Il primo avvio dopo l'aggiornamento fa una **copia di sicurezza automatica** e poi assegna il livello a tutte le parole: aspetta qualche secondo, poi controlla.
+
+1. **Primo avvio**: apri l'app. Non compare nessun errore. In Impostazioni → «Copie di sicurezza prima degli aggiornamenti» c'è una riga con la data di oggi e «dalla versione 8 alla 9». Con «Scarica» salvi la copia come file (tienila).
+2. **Livelli assegnati**: in Archivio apri una parola comune (per esempio 朋友): ha «HSK 1» senza che tu l'abbia scritto. Una parola che avevi già con un livello tuo lo conserva.
+3. **Fuori lista**: apri Archivio → Filtri → «Lista HSK 3.0» → «fuori lista»: vedi le parole che non sono nella lista ufficiale, con il segno «fuori lista». Sono anche in Bozze.
+4. **Griglia**: Archivio → «Griglia HSK». Tocca «HSK 1» per aprirlo. Caselle piene = parole iniziate (almeno un ripasso); con puntino = aggiunte ma mai studiate; grigie = non ci sono. «HSK 7–9» è un gruppo solo: la lista non distingue 7, 8 e 9.
+5. **Studia**: tocca una casella grigia, poi «Studia». Compare «Aggiunta. La trovi nelle Bozze» e la casella ora ha il puntino.
+6. **Bozze**: Archivio → «Bozze». La parola appena aggiunta è lì con «manca il significato».
+7. **Copia per l'AI**: in Bozze premi «Copia per l'AI», apri un'AI, incolla e invia. Il testo si può cambiare in «Testo del prompt» (si salva da solo; «Ripristina» torna all'originale).
+8. **Risposta dell'AI**: incolla la risposta nel campo «Risposta dell'AI» e premi «Controlla». Se il JSON ha un errore (per esempio manca una virgola) vedi «riga N» e non cambia niente. Se è giusto vedi l'anteprima campo per campo (vecchio → nuovo). Solo con «Applica a N parole» le modifiche vengono scritte. Le parole complete escono dalle Bozze.
+9. **Aggiunta automatica**: se le parole nuove (senza ripassi) sono meno di 10, aprendo «Oggi» ne compaiono altre 10 e la Home dice «Ho aggiunto 10 parole HSK (livello 1) il …». Se ne hai già 10 o più non aggiunge niente. In Impostazioni → «Parole HSK aggiunte da sole» puoi spegnerla o cambiare la soglia.
+10. **Copia dall'Archivio**: in Archivio premi «Seleziona», tocca alcune parole, poi «Copia selezionate» (una parola per riga) oppure «Copia prompt impaginazione». Incolla in un'app di note per controllare.
+11. **Offline**: con la modalità aereo la griglia, «Studia» e le Bozze funzionano uguale (la lista è nell'app).

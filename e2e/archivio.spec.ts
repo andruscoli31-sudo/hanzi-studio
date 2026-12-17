@@ -1,5 +1,6 @@
 // Test end-to-end dell'archivio: creazione e ricerca, export CSV, import CSV con duplicato.
 import { expect, test } from '@playwright/test';
+import { disableHskAutoAdd } from './seed';
 import type { Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 
@@ -75,6 +76,7 @@ test('esporta l’archivio in CSV leggibile da Excel', async ({ page }) => {
 });
 
 test('importa un CSV con anteprima, duplicato e report', async ({ page }) => {
+  await disableHskAutoAdd(page);
   await createLemma(page, '你好', 'ni3hao3', 'ciao');
   await expect(page.getByRole('heading', { level: 1, name: '你好' })).toBeVisible();
   await page.goto('/archivio/import-export');

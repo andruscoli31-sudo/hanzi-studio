@@ -2,11 +2,20 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, FolderTree, ArrowDownUp, BookOpen } from 'lucide-react';
+import {
+  Plus,
+  FolderTree,
+  ArrowDownUp,
+  BookOpen,
+  Grid3x3,
+  ClipboardList,
+} from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { DEFAULT_SEARCH } from '../../core/search';
 import type { SearchParams, SortDir, SortKey } from '../../core/search';
 import { HSK_LEVELS } from '../../core/model';
+import { copyText } from '../../app/clipboard';
+import { averageHskLevel, fillPrompt, selectionText } from '../../core/drafts';
 import type { HskLevel } from '../../core/model';
 import { VirtualList } from './VirtualList';
 import { LemmaRow, ROW_HEIGHT_REM } from './LemmaRow';
@@ -24,6 +33,12 @@ function readParams(sp: URLSearchParams): SearchParams {
     categoryId: sp.get('cat') || null,
     tagId: sp.get('tag') || null,
     hskLevel: hsk === 'none' ? 'none' : hsk ? (Number(hsk) as HskLevel) : null,
+    hskState:
+      sp.get('lista') === 'in'
+        ? 'in lista'
+        : sp.get('lista') === 'out'
+          ? 'fuori lista'
+          : null,
     archived: arch === 'archived' || arch === 'all' ? arch : 'active',
     sort: sort && SORTS.includes(sort) ? sort : DEFAULT_SEARCH.sort,
     dir:
@@ -47,6 +62,7 @@ export function ArchiveListPage() {
     params.categoryId,
     params.tagId,
     params.hskLevel,
+    params.hskState,
     params.archived !== 'active' ? params.archived : null,
     params.sort !== DEFAULT_SEARCH.sort || params.dir !== DEFAULT_SEARCH.dir
       ? 'sort'
@@ -54,6 +70,50 @@ export function ArchiveListPage() {
   ].filter((x) => x !== null).length;
   // Il pannello parte aperto se ci sono filtri attivi; poi lo apre e chiude solo l'utente.
   const [filtersOpenAtStart] = useState(activeFilters > 0);
+
+  // Selezione di parole da copiare (testo semplice o prompt di impaginazione).
+  const [selecting, setSelecting] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [copyMsg, setCopyMsg] = useState('');
+  const toggle = (id: string) =>
+    setSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  const chosen = (items ?? [])
+    .filter((i) => selected.has(i.lemma.id))
+    .map((i) => i.lemma);
+  const copyChosen = async (kind: 'words' | 'layout') => {
+    if (!chosen.length) {
+      setCopyMsg(t('archive.pickFirst'));
+      return;
+    }
+    const text =
+      kind === 'words'
+        ? selectionText(chosen)
+        : fillPrompt(
+            t('layoutPrompt.defaultText'),
+            chosen,
+            averageHskLevel(chosen) ?? '',
+          );
+    setCopyMsg((await copyText(text)) ? t('archive.copied') : t('archive.copyFailed'));
+  };
+  const selectable = (item: NonNullable<typeof items>[number]) => (
+    <div
+      className="select-row"
+      data-selected={selected.has(item.lemma.id)}
+      onClickCapture={(e) => {
+        if (!selecting) return;
+        e.preventDefault();
+        e.stopPropagation();
+        toggle(item.lemma.id);
+      }}
+    >
+      <LemmaRow item={item} />
+    </div>
+  );
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(sp);
@@ -78,6 +138,12 @@ export function ArchiveListPage() {
           </Link>
           <Link to="/archivio/grammatica" className="button button--secondary">
             <BookOpen aria-hidden="true" size={18} /> {t('grammar.title')}
+          </Link>
+          <Link to="/archivio/hsk" className="button button--secondary">
+            <Grid3x3 aria-hidden="true" size={18} /> {t('archive.hskGrid')}
+          </Link>
+          <Link to="/archivio/bozze" className="button button--secondary">
+            <ClipboardList aria-hidden="true" size={18} /> {t('archive.drafts')}
           </Link>
         </div>
       </div>
@@ -152,6 +218,19 @@ export function ArchiveListPage() {
               </select>
             </div>
             <div className="filter">
+              <label htmlFor="filter-list">{t('archive.filterList')}</label>
+              <select
+                id="filter-list"
+                className="input"
+                value={sp.get('lista') ?? ''}
+                onChange={(e) => set('lista', e.target.value)}
+              >
+                <option value="">{t('archive.any')}</option>
+                <option value="in">{t('hsk.state.inList')}</option>
+                <option value="out">{t('hsk.state.outOfList')}</option>
+              </select>
+            </div>
+            <div className="filter">
               <label htmlFor="filter-archived">{t('archive.filterArchived')}</label>
               <select
                 id="filter-archived"
@@ -203,6 +282,49 @@ export function ArchiveListPage() {
           : t('archive.count', { count: items.length })}
       </p>
 
+      <div className="toolbar" aria-label={t('archive.selectMode')}>
+        <button
+          type="button"
+          className="button button--secondary"
+          aria-pressed={selecting}
+          onClick={() => {
+            setSelecting((v) => !v);
+            setCopyMsg('');
+          }}
+        >
+          {selecting ? t('archive.selectDone') : t('archive.selectMode')}
+        </button>
+        {selecting && (
+          <>
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={() => setSelected(new Set((items ?? []).map((i) => i.lemma.id)))}
+            >
+              {t('archive.selectAll')}
+            </button>
+            <button
+              type="button"
+              className="button"
+              onClick={() => void copyChosen('words')}
+            >
+              {t('archive.copySelected')}
+            </button>
+            <button
+              type="button"
+              className="button"
+              onClick={() => void copyChosen('layout')}
+            >
+              {t('archive.copyLayoutPrompt')}
+            </button>
+            <span className="muted" role="status">
+              {t('archive.selectedCount', { count: selected.size })}
+              {copyMsg && ` — ${copyMsg}`}
+            </span>
+          </>
+        )}
+      </div>
+
       {items && items.length === 0 && (
         <div className="card empty">
           <p>{params.query ? t('archive.noResults') : t('archive.empty')}</p>
@@ -214,7 +336,7 @@ export function ArchiveListPage() {
           items={items}
           rowHeightRem={ROW_HEIGHT_REM}
           getKey={(i) => i.lemma.id}
-          renderRow={(i) => <LemmaRow item={i} />}
+          renderRow={(i) => selectable(i)}
           label={t('archive.listLabel')}
         />
       )}
@@ -222,7 +344,7 @@ export function ArchiveListPage() {
         <ul className="lemma-list" aria-label={t('archive.listLabel')}>
           {items.map((i) => (
             <li key={i.lemma.id} style={{ height: `${ROW_HEIGHT_REM}rem` }}>
-              <LemmaRow item={i} />
+              {selectable(i)}
             </li>
           ))}
         </ul>

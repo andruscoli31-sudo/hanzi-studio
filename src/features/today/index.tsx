@@ -1,7 +1,9 @@
 // Schermata Oggi: saluto, piano del giorno (ripassi in scadenza, nuovi lemmi, tempo), motivo della selezione e avvio.
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { useRepoQuery } from '../../app/DataContext';
+import { useData, useRepoQuery } from '../../app/DataContext';
+import type { HskAutoAddSummary } from '../../core/hskAuto';
 import { useStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import { buildSessionPlan } from '../../core/studyQueue';
@@ -40,8 +42,17 @@ function greetingKey(hour: number): 'morning' | 'afternoon' | 'evening' {
 }
 
 export function TodayPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { settings } = useStudySettings();
+  const { repo } = useData();
+  // Aggiunta automatica delle parole HSK: a ogni apertura, se le parole nuove sono sotto la soglia.
+  useEffect(() => {
+    void repo.autoAddHskWords();
+  }, [repo]);
+  const { data: autoAdded } = useRepoQuery(
+    (r) => r.getSetting<HskAutoAddSummary>('hsk.autoAdd.last'),
+    [],
+  );
   const { data } = useRepoQuery(
     async (repo) => (settings ? loadToday(repo, settings) : undefined),
     [settings],
@@ -94,6 +105,39 @@ export function TodayPage() {
   return (
     <section>
       <h1>{greeting}</h1>
+
+      {autoAdded && autoAdded.count > 0 && (
+        <div
+          className="card"
+          aria-labelledby="hsk-auto-title"
+          data-testid="hsk-auto-summary"
+        >
+          <h2 id="hsk-auto-title">{t('hsk.today.title')}</h2>
+          <p>
+            {t('hsk.today.summary', {
+              count: autoAdded.count,
+              levels:
+                autoAdded.toLevel === 7 && autoAdded.fromLevel === 7
+                  ? t('hsk.today.levelBand')
+                  : autoAdded.fromLevel === autoAdded.toLevel
+                    ? t('hsk.today.levelOne', { level: autoAdded.fromLevel })
+                    : t('hsk.today.levelRange', {
+                        from: autoAdded.fromLevel,
+                        to: autoAdded.toLevel,
+                      }),
+              date: new Date(autoAdded.at).toLocaleDateString(i18n.language),
+            })}
+          </p>
+          <div className="toolbar">
+            <Link className="button button--secondary" to="/archivio/hsk">
+              {t('hsk.today.link')}
+            </Link>
+            <Link className="button button--secondary" to="/archivio/bozze">
+              {t('hsk.today.drafts')}
+            </Link>
+          </div>
+        </div>
+      )}
 
       <div className="card" aria-labelledby="plan-title">
         <h2 id="plan-title">{t('today.plan.title')}</h2>

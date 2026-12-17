@@ -14,6 +14,8 @@ export interface SeedOptions {
   };
   /** Per i primi N lemmi crea una frase d'esempio che contiene la parola. */
   examples?: number;
+  /** Aggiunta automatica delle parole HSK: spenta di norma, così i conteggi dei test non cambiano da soli. */
+  hskAutoAdd?: boolean;
 }
 
 /** Apre l'app (crea il database), inserisce i dati e ricarica la pagina. */
@@ -26,7 +28,11 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
       r.onsuccess = () => resolve(r.result);
       r.onerror = () => reject(r.error);
     });
-    const tx = db.transaction(['lemmas', 'srsStates', 'examples'], 'readwrite');
+    const tx = db.transaction(
+      ['lemmas', 'srsStates', 'examples', 'settings'],
+      'readwrite',
+    );
+    tx.objectStore('settings').put({ key: 'hsk.autoAdd', value: o.hskAutoAdd === true });
     const now = Date.now();
     const iso = (ms: number) => new Date(ms).toISOString();
     const pin = ['shū', 'rén', 'dà', 'xiǎo', 'shuǐ', 'huǒ', 'shān', 'mù', 'kǒu', 'rì'];
@@ -97,4 +103,24 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
   }, options);
   await page.reload();
   await page.getByRole('heading', { level: 1 }).waitFor();
+}
+
+/** Spegne l'aggiunta automatica delle parole HSK per i test che partono da un archivio vuoto e contano i lemmi. */
+export async function disableHskAutoAdd(page: Page): Promise<void> {
+  await page.goto('/');
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const r = indexedDB.open('hanzi-studio');
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+    });
+    await new Promise<void>((resolve, reject) => {
+      const tx = db.transaction('settings', 'readwrite');
+      tx.objectStore('settings').put({ key: 'hsk.autoAdd', value: false });
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+    db.close();
+  });
 }
