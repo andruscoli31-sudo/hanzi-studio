@@ -1896,5 +1896,19 @@
     "tooLong": "Seleziona una sola parola (massimo {{max}} caratteri).",
     "none": "Nessun carattere cinese nella selezione.",
     "close": "Chiudi"
+  },
+  "blackhole": {
+    "label": "Apri il documento d'analisi",
+    "hint": "Tocca il buco nero per creare l'analisi da mandare all'IA."
+  },
+  "analysis": {
+    "title": "Documento d'analisi",
+    "soon": "Qui si creerà il documento d'analisi da mandare all'IA. Arriva in una fase successiva."
+  },
+  "noLevel": {
+    "title": "Senza livello HSK",
+    "intro": "Parole complete ma senza livello HSK: nomi propri e parole fuori lista.",
+    "empty": "Nessuna parola senza livello.",
+    "link": "Senza livello HSK"
   }
 }

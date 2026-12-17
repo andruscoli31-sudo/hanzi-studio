@@ -146,6 +146,9 @@ export function ArchiveListPage() {
           <Link to="/archivio/grammatica" className="button button--secondary">
             <BookOpen aria-hidden="true" size={18} /> {t('grammar.title')}
           </Link>
+          <Link to="/archivio/senza-livello" className="button button--secondary">
+            {t('noLevel.link')}
+          </Link>
           <Link to="/archivio/hsk" className="button button--secondary">
             <Grid3x3 aria-hidden="true" size={18} /> {t('archive.hskGrid')}
           </Link>

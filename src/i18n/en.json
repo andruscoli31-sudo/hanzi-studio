@@ -1896,5 +1896,19 @@
     "tooLong": "Select a single word (up to {{max}} characters).",
     "none": "No Chinese characters in the selection.",
     "close": "Close"
+  },
+  "blackhole": {
+    "label": "Open the analysis document",
+    "hint": "Tap the black hole to create the analysis to send to the AI."
+  },
+  "analysis": {
+    "title": "Analysis document",
+    "soon": "The analysis document to send to the AI will be created here. It arrives in a later phase."
+  },
+  "noLevel": {
+    "title": "No HSK level",
+    "intro": "Complete words without an HSK level: proper names and words outside the list.",
+    "empty": "No words without a level.",
+    "link": "No HSK level"
   }
 }

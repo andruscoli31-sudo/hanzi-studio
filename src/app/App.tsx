@@ -7,6 +7,7 @@ import { DataProvider } from './DataContext';
 import { SettingsValuesProvider } from './SettingsValuesProvider';
 import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
+import { AnalysisPage } from '../features/analysis/AnalysisPage';
 import { WritingTrainPage } from '../features/train/WritingTrainPage';
 import { TrainPage } from '../features/train';
 import { StudySessionPage } from '../features/study/StudySessionPage';
@@ -61,6 +62,7 @@ export function App() {
                   />
                   <Route path="immersione/*" element={<ImmersionPage />} />
                   <Route path="bozze" element={<DraftsPage />} />
+                  <Route path="analisi" element={<AnalysisPage />} />
                   <Route path="archivio/*" element={<ArchiveRoutes />} />
                   <Route path="statistiche" element={<StatsPage />} />
                   <Route
