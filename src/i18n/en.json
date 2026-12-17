@@ -551,6 +551,11 @@
       "title": "Listening",
       "text": "Import your audio files, link them to lemmas and sentences, and practise listening and dictation.",
       "open": "Open the Listening area"
+    },
+    "grammar": {
+      "title": "Grammar",
+      "text": "Exercises in sequence on one structure at a time: recognition, reordering, translation, free production.",
+      "open": "Open grammar"
     }
   },
   "stats": {
@@ -945,5 +950,82 @@
       "syllable": "Syllable not recognised.",
       "lexical": "Lexical retrieval failure: not the word you heard."
     }
+  },
+  "grammar": {
+    "title": "Grammar",
+    "intro": "One card per structure. The content was written by Claude Code and must be checked against a reference grammar: unchecked cards are labelled “to verify”.",
+    "practiceAll": "Practise",
+    "backToArchive": "Back to the archive",
+    "backToList": "← All structures",
+    "level": "HSK {{level}} (approximate)",
+    "toVerify": "To verify",
+    "verified": "Verified",
+    "reference": "Reference to check against: {{ref}}.",
+    "noReference": "No source given.",
+    "practice": "Practise this structure",
+    "notFound": "Structure not found.",
+    "sections": {
+      "explanation": "Explanation",
+      "conditions": "When to use it",
+      "register": "Register",
+      "examples": "Examples",
+      "contrastive": "Contrastive examples",
+      "interference": "Typical interference for Italian speakers",
+      "lemmas": "Linked lemmas",
+      "history": "History"
+    },
+    "notInArchive": "(not in the archive)",
+    "noHistory": "No answers yet.",
+    "state": {
+      "new": "Never studied",
+      "due": "Due",
+      "next": "Next review: {{date}}"
+    },
+    "errors": {
+      "order": "Word order",
+      "particle": "Particles",
+      "logic": "Logical relation",
+      "classifier": "Classifiers"
+    },
+    "openCard": "Open the card",
+    "stepsLabel": "Exercises in the sequence",
+    "steps": {
+      "recognition": "Recognition",
+      "reorder": "Reordering",
+      "translation": "Translation",
+      "production": "Free production"
+    },
+    "prompt": {
+      "recognition": "Which sentence uses the structure correctly?",
+      "reorder": "Tap the segments in the right order.",
+      "translation": "Translate into Chinese:"
+    },
+    "correct": "Correct",
+    "wrong": "Wrong",
+    "next": "Next",
+    "summary": "Summary",
+    "forcedAgain": "There is at least one error in the sequence: the answer counts as “Again”.",
+    "record": "Record",
+    "saved": "Recorded: {{rating}}.",
+    "nextStructure": "Next structure",
+    "segments": "Segments",
+    "reset": "Start over",
+    "check": "Check",
+    "yourTranslation": "Your translation",
+    "expected": "Expected answer:",
+    "missing": "Missing: {{words}}.",
+    "toCheck": "To verify: the answer differs from the expected ones. Compare it with the expected answer.",
+    "selfRight": "It’s right",
+    "selfWrong": "It was wrong. What kind of error?",
+    "yourSentence": "Your sentence",
+    "selfCheck": "Self-check: tick what is true of your sentence",
+    "selfCheckHint": "An unticked item counts as an error.",
+    "confirm": "Confirm",
+    "modelAnswers": "Reference examples:",
+    "trainTitle": "Grammar",
+    "trainIntro": "Due structures first, then those never studied, from the lowest level.",
+    "nothingDue": "No structures due now.",
+    "start": "Start ({{count}})",
+    "allCards": "All cards"
   }
 }

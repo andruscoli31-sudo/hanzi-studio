@@ -4,6 +4,7 @@ import type { ProductionOutcome } from './production';
 import type { ReadingText } from './reader';
 import type { AudioLicense } from './audio';
 import type { ListeningOutcome } from './listening';
+import type { GrammarReview, GrammarState } from './grammar';
 
 export const PARTS_OF_SPEECH = [
   'noun',
@@ -142,7 +143,9 @@ export type EventType =
   | 'review.extra'
   | 'review.extra.undone'
   /** Produzione scritta (fase 6): lo studente contesta un esito «da verificare». */
-  | 'production.contest';
+  | 'production.contest'
+  /** Grammatica (fase 7c): risposta alla sequenza di esercizi di una struttura. */
+  | 'grammar.answered';
 
 export type EntityType =
   | 'lemma'
@@ -153,7 +156,9 @@ export type EntityType =
   | 'archive'
   | 'review'
   /** Testi del lettore (fase 7a). */
-  | 'text';
+  | 'text'
+  /** Strutture grammaticali (fase 7c). */
+  | 'grammar';
 
 export interface ArchiveEvent {
   id: string;
@@ -280,6 +285,8 @@ export interface ArchiveSnapshot {
     sessions?: StudySession[];
     /** Testi del lettore (fase 7a): assenti nei backup delle versioni precedenti. */
     texts?: ReadingText[];
+    grammarStates?: GrammarState[];
+    grammarReviews?: GrammarReview[];
   };
 }
 

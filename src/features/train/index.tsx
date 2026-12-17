@@ -105,6 +105,14 @@ export function TrainPage() {
       </div>
 
       <div className="card">
+        <h2>{t('train.grammar.title')}</h2>
+        <p>{t('train.grammar.text')}</p>
+        <Link className="button button--secondary" to="/allenamento/grammatica">
+          {t('train.grammar.open')}
+        </Link>
+      </div>
+
+      <div className="card">
         <h2>{t('train.extra.title')}</h2>
         <p>{t('train.extra.text', { count: settings.extraPerDay })}</p>
         <p className="muted small">

@@ -116,3 +116,11 @@ export async function upgradeV6toV7(tx: Transaction): Promise<void> {
     })),
   );
 }
+
+/** Versione 7 → 8 (fase 7c, grammatica): due tabelle nuove e vuote, nessun dato da convertire. */
+export async function upgradeV7toV8(tx: Transaction): Promise<void> {
+  const states = await tx.table('grammarStates').count();
+  const reviews = await tx.table('grammarReviews').count();
+  if (states || reviews)
+    throw new Error('Migrazione v8: le tabelle della grammatica non sono vuote');
+}

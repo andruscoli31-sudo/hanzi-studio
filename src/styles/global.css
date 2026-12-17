@@ -1313,3 +1313,78 @@ fieldset.field {
   background: color-mix(in srgb, var(--color-error) 15%, transparent);
   color: var(--color-text);
 }
+
+/* Grammatica (fase 7c) */
+.grammar-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.grammar-list__title {
+  font-weight: 600;
+}
+.grammar-list__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.grammar-pattern {
+  font-size: 1.2em;
+}
+.grammar-example {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin-bottom: 0.75rem;
+}
+.hanzi-inline {
+  font-size: 1.2em;
+}
+.grammar-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.grammar-steps li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border, #ccc);
+}
+.grammar-steps li[aria-current='step'] {
+  font-weight: 700;
+  border-color: currentColor;
+}
+.grammar-steps li[data-done='true'] {
+  opacity: 0.6;
+}
+.grammar-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  margin-bottom: 0.5rem;
+}
+.grammar-option[data-correct='true'] {
+  outline: 2px solid var(--success, green);
+}
+.reorder-line {
+  min-height: 2.5rem;
+  border-bottom: 1px dashed var(--border, #ccc);
+}
+.chip {
+  font: inherit;
+  font-size: 1.1em;
+  padding: 0.3rem 0.7rem;
+  margin: 0.15rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border, #ccc);
+  background: var(--surface, transparent);
+  color: inherit;
+  cursor: pointer;
+}
+.checkbox-row {
+  display: block;
+  margin: 0.35rem 0;
+}

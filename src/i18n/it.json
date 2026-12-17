@@ -551,6 +551,11 @@
       "title": "Ascolto",
       "text": "Importa i tuoi file audio, abbinali a lemmi e frasi e allenati con ascolto e dettato.",
       "open": "Apri l'area Ascolto"
+    },
+    "grammar": {
+      "title": "Grammatica",
+      "text": "Esercizi in sequenza su una struttura alla volta: riconoscimento, riordino, traduzione, produzione libera.",
+      "open": "Apri la grammatica"
     }
   },
   "stats": {
@@ -945,5 +950,82 @@
       "syllable": "Sillaba non riconosciuta.",
       "lexical": "Mancato recupero lessicale: non è la parola sentita."
     }
+  },
+  "grammar": {
+    "title": "Grammatica",
+    "intro": "Una scheda per ogni struttura. Il contenuto è scritto da Claude Code e va verificato su una grammatica di riferimento: le schede non verificate hanno l’etichetta «da verificare».",
+    "practiceAll": "Esercitati",
+    "backToArchive": "Torna all’archivio",
+    "backToList": "← Tutte le strutture",
+    "level": "HSK {{level}} (indicativo)",
+    "toVerify": "Da verificare",
+    "verified": "Verificata",
+    "reference": "Fonte di riferimento per la verifica: {{ref}}.",
+    "noReference": "Nessuna fonte indicata.",
+    "practice": "Esercitati su questa struttura",
+    "notFound": "Struttura non trovata.",
+    "sections": {
+      "explanation": "Spiegazione",
+      "conditions": "Quando si usa",
+      "register": "Registro",
+      "examples": "Esempi",
+      "contrastive": "Esempi contrastivi",
+      "interference": "Interferenza tipica per chi parla italiano",
+      "lemmas": "Lemmi collegati",
+      "history": "Cronologia"
+    },
+    "notInArchive": "(non è nell’archivio)",
+    "noHistory": "Nessuna risposta finora.",
+    "state": {
+      "new": "Mai studiata",
+      "due": "Da ripassare",
+      "next": "Prossimo ripasso: {{date}}"
+    },
+    "errors": {
+      "order": "Ordine sintattico",
+      "particle": "Particelle",
+      "logic": "Relazione logica",
+      "classifier": "Classificatori"
+    },
+    "openCard": "Apri la scheda",
+    "stepsLabel": "Esercizi della sequenza",
+    "steps": {
+      "recognition": "Riconoscimento",
+      "reorder": "Riordino",
+      "translation": "Traduzione",
+      "production": "Produzione libera"
+    },
+    "prompt": {
+      "recognition": "Quale frase usa la struttura in modo corretto?",
+      "reorder": "Tocca i segmenti nell’ordine giusto.",
+      "translation": "Traduci in cinese:"
+    },
+    "correct": "Giusto",
+    "wrong": "Sbagliato",
+    "next": "Avanti",
+    "summary": "Riepilogo",
+    "forcedAgain": "C’è almeno un errore nella sequenza: la risposta vale «Di nuovo».",
+    "record": "Registra",
+    "saved": "Registrato: {{rating}}.",
+    "nextStructure": "Struttura successiva",
+    "segments": "Segmenti",
+    "reset": "Ricomincia",
+    "check": "Verifica",
+    "yourTranslation": "La tua traduzione",
+    "expected": "Risposta attesa:",
+    "missing": "Manca: {{words}}.",
+    "toCheck": "Da verificare: la risposta è diversa da quelle previste. Confrontala con la risposta attesa.",
+    "selfRight": "È giusta",
+    "selfWrong": "Era sbagliata. Che tipo di errore?",
+    "yourSentence": "La tua frase",
+    "selfCheck": "Autovalutazione: spunta ciò che è vero per la tua frase",
+    "selfCheckHint": "Una voce non spuntata conta come errore.",
+    "confirm": "Conferma",
+    "modelAnswers": "Esempi di riferimento:",
+    "trainTitle": "Grammatica",
+    "trainIntro": "Prima le strutture da ripassare, poi quelle mai studiate, dal livello più basso.",
+    "nothingDue": "Nessuna struttura da ripassare ora.",
+    "start": "Inizia ({{count}})",
+    "allCards": "Tutte le schede"
   }
 }

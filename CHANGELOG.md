@@ -2,6 +2,14 @@
 
 # Changelog
 
+## 0.7.3 — Fase 7c: grammatica
+
+- 12 schede di grammatica (A1–B2) in italiano e inglese, con pinyin, esempi contrastivi, interferenze per chi parla italiano e lemmi collegati; tutte «da verificare», con un riferimento bibliografico per la verifica (`docs/fase-7c-grammatica.md`).
+- Archivio → Grammatica e Allenamento → Grammatica.
+- Esercizi in sequenza: riconoscimento, riordino, traduzione dall'italiano, produzione libera con controllo degli elementi richiesti e autovalutazione.
+- Categorie d'errore (ordine sintattico, particelle, relazione logica, classificatori) nella cronologia.
+- Competenza `grammar` con stato SRS per struttura; schema Dexie v8 (`grammarStates`, `grammarReviews`) con migrazione testata; inclusa nei backup.
+
 ## 0.7.2 — Fase 7b: ascolto
 
 - Area **Ascolto** in Allenamento: import a blocchi di file audio dell'utente, abbinati a lemmi o frasi (proposta dal nome del file), con fonte e licenza obbligatorie e parlante per le licenze con attribuzione (`docs/fase-7b-ascolto.md`).

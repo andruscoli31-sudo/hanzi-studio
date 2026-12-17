@@ -10,6 +10,7 @@ import {
   SCHEMA_V5,
   SCHEMA_V6,
   SCHEMA_V7,
+  SCHEMA_V8,
   SCHEMA_VERSION,
 } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
@@ -64,12 +65,12 @@ async function populate(name: string, version: 1 | 2) {
 }
 
 describe('migrazioni dello schema', () => {
-  it('lo schema attuale ha ripasso, legacyId, testi (v6) e audio delle frasi (v7)', async () => {
+  it('lo schema attuale ha ripasso, legacyId, testi (v6), audio delle frasi (v7) e grammatica (v8)', async () => {
     const db = new HanziDb('test-migr-v4-now');
     await db.open();
-    expect(SCHEMA_VERSION).toBe(7);
+    expect(SCHEMA_VERSION).toBe(8);
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V7).sort());
+    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V8).sort());
     for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
       expect(db.table(table).schema.idxByName.legacyId).toBeDefined();
     }
@@ -385,7 +386,7 @@ describe('migrazioni dello schema', () => {
 
     const db = new HanziDb(name);
     await db.open();
-    expect(db.verno).toBe(7);
+    expect(db.verno).toBe(SCHEMA_VERSION);
     const asset = await db.mediaAssets.get('m1');
     expect(asset?.needsMetadata).toBe(true);
     expect(asset?.name).toBe('vecchio.mp3');
@@ -402,5 +403,39 @@ describe('migrazioni dello schema', () => {
     await repo.updateAudioMeta('m1', { source: 'mia registrazione', license: 'own' });
     expect((await repo.db.mediaAssets.get('m1'))?.needsMetadata).toBeUndefined();
     expect([...(await repo.loadStudyData()).audioLemmaIds]).toEqual(['l1']);
+  });
+
+  it('v7 → v8: dati intatti e tabelle della grammatica nuove, vuote e utilizzabili', async () => {
+    const name = 'test-migr-v7-v8';
+    const v7 = new Dexie(name);
+    v7.version(1).stores(SCHEMA_V1);
+    v7.version(2).stores(SCHEMA_V1);
+    v7.version(3).stores(SCHEMA_V3);
+    v7.version(4).stores(SCHEMA_V4);
+    v7.version(5).stores(SCHEMA_V5);
+    v7.version(6).stores(SCHEMA_V6);
+    v7.version(7).stores(SCHEMA_V7);
+    await v7.table('lemmas').add(lemma('l1', '把', 3));
+    await v7.table('settings').put({ key: 'deviceId', value: 'dev' });
+    v7.close();
+
+    const db = new HanziDb(name);
+    await db.open();
+    expect(db.verno).toBe(8);
+    expect((await db.lemmas.get('l1'))?.simplified).toBe('把');
+    expect(await db.grammarStates.count()).toBe(0);
+    expect(await db.grammarReviews.count()).toBe(0);
+    expect(db.grammarStates.schema.idxByName.structureId.unique).toBe(true);
+    db.close();
+
+    const repo = new DexieArchiveRepository(new HanziDb(name), '0.7.3');
+    await repo.init();
+    await repo.recordGrammarReview({
+      structureId: 'ba',
+      rating: 3,
+      responseMs: 1000,
+      outcome: { steps: [], errors: [] },
+    });
+    expect(await repo.listGrammarStates()).toHaveLength(1);
   });
 });

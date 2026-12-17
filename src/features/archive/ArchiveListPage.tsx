@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus, FolderTree, ArrowDownUp } from 'lucide-react';
+import { Plus, FolderTree, ArrowDownUp, BookOpen } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { DEFAULT_SEARCH } from '../../core/search';
 import type { SearchParams, SortDir, SortKey } from '../../core/search';
@@ -75,6 +75,9 @@ export function ArchiveListPage() {
           </Link>
           <Link to="/archivio/import-export" className="button button--secondary">
             <ArrowDownUp aria-hidden="true" size={18} /> {t('archive.importExport')}
+          </Link>
+          <Link to="/archivio/grammatica" className="button button--secondary">
+            <BookOpen aria-hidden="true" size={18} /> {t('grammar.title')}
           </Link>
         </div>
       </div>
