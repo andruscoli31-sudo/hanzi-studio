@@ -55,7 +55,7 @@ test('ripasso infinito: revisioni extra contate a parte, senza toccare lo stato'
   await page.getByRole('link', { name: 'Ripassa ancora' }).click();
   await expect(page).toHaveURL(/modo=extra/);
   for (let i = 0; i < 3; i++) {
-    await expect(page.locator('.session__progress')).toContainText(`${i} di`);
+    await expect(page.locator('.session__progress')).toContainText(`${i}/`);
     await answerAny(page);
   }
   await page.getByRole('button', { name: 'Termina' }).click();
@@ -93,7 +93,7 @@ test('scrittura (produzione): giusta, sbagliata, da verificare e contestata', as
   await rateGood(page);
 
   // 2) Sbagliata: «Non lo so» vale «Di nuovo».
-  await expect(page.locator('.session__progress')).toContainText('1 di');
+  await expect(page.locator('.session__progress')).toContainText('1/');
   await page.getByRole('button', { name: 'Non lo so' }).click();
   await expect(page.getByTestId('production-result')).toHaveAttribute(
     'data-verdict',
@@ -102,7 +102,7 @@ test('scrittura (produzione): giusta, sbagliata, da verificare e contestata', as
   await page.getByRole('button', { name: 'Avanti' }).click();
 
   // 3) Da verificare, ammessa come sbagliata.
-  await expect(page.locator('.session__progress')).toContainText('2 di');
+  await expect(page.locator('.session__progress')).toContainText('2/');
   await input.fill('qualcosa');
   await page.getByRole('button', { name: 'Verifica' }).click();
   await expect(page.getByTestId('production-result')).toHaveAttribute(
@@ -113,7 +113,7 @@ test('scrittura (produzione): giusta, sbagliata, da verificare e contestata', as
   await page.getByRole('button', { name: 'Avanti' }).click();
 
   // 4) Da verificare, contestata: la contestazione si registra, poi si sceglie il voto.
-  await expect(page.locator('.session__progress')).toContainText('3 di');
+  await expect(page.locator('.session__progress')).toContainText('3/');
   await input.fill('altro');
   await page.getByRole('button', { name: 'Verifica' }).click();
   await page.getByRole('button', { name: 'Contesto: è giusta' }).click();
