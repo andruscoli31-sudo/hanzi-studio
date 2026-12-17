@@ -186,11 +186,11 @@ describe('StudyRunner: tastiera uguale allo swipe', () => {
     });
   }
 
-  it('uno swipe sulla carta non girata non vota e non gira la carta dopo', async () => {
+  it('uno swipe sulla carta di riconoscimento non girata vota dal fronte, senza girarla', async () => {
     await setup();
     await swipe(120, 100);
-    expect(progress()).toContain('0/');
-    expect(await ratings()).toEqual([]);
+    await waitFor(() => expect(progress()).toContain('1/'));
+    expect(await ratings()).toHaveLength(1);
   });
 
   it('uno swipe troppo corto non vota', async () => {
