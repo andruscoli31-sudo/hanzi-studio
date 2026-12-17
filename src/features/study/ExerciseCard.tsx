@@ -7,6 +7,7 @@ import type { ListeningOutcome } from '../../core/listening';
 import type { MediaAsset } from '../../core/model';
 import { useTranslation } from 'react-i18next';
 import { Pinyin } from '../../app/Pinyin';
+import { SyntheticVoiceButton } from '../../app/SyntheticVoiceButton';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
 import type { WritingOutcome } from '../../core/handwriting';
 import type { Lemma } from '../../core/model';
@@ -78,6 +79,29 @@ function AnswerBlock({ lemma, pinyinAlways }: { lemma: Lemma; pinyinAlways: bool
   );
 }
 
+/**
+ * Sul fronte, sotto il carattere: l'audio della parola se c'è. Altrimenti lo dice e offre la voce
+ * del dispositivo, dichiarata come tale (mai presentata come registrazione).
+ */
+function FrontAudio({ audio, text }: { audio: MediaAsset | null; text: string }) {
+  const { t } = useTranslation();
+  if (audio) {
+    return (
+      <div className="exercise__speaker">
+        <AudioPlayer key={audio.id} blob={audio.blob} label={audio.name} />
+      </div>
+    );
+  }
+  return (
+    <div className="exercise__speaker">
+      <p className="muted small" data-testid="no-audio">
+        {t('study.noAudio')}
+      </p>
+      <SyntheticVoiceButton text={text} />
+    </div>
+  );
+}
+
 export function ExerciseCard({
   exercise,
   phase,
@@ -110,9 +134,12 @@ export function ExerciseCard({
 
       {/* Domanda */}
       {competency === 'recognition' && (
-        <div className="exercise__hanzi hanzi" lang="zh-Hans">
-          {lemma.simplified}
-        </div>
+        <>
+          <div className="exercise__hanzi hanzi" lang="zh-Hans">
+            {lemma.simplified}
+          </div>
+          {!answered && <FrontAudio audio={wordAudio} text={lemma.simplified} />}
+        </>
       )}
       {competency === 'production' && exercise.production && (
         <ProductionCard
@@ -157,9 +184,12 @@ export function ExerciseCard({
           <p role="status">{t('listening.noAudio')}</p>
         ))}
       {competency === 'pinyin' && (
-        <div className="exercise__hanzi hanzi" lang="zh-Hans">
-          {lemma.simplified}
-        </div>
+        <>
+          <div className="exercise__hanzi hanzi" lang="zh-Hans">
+            {lemma.simplified}
+          </div>
+          {!answered && <FrontAudio audio={wordAudio} text={lemma.simplified} />}
+        </>
       )}
       {competency === 'cloze' && cloze && (
         <div className="exercise__sentence hanzi" lang="zh-Hans">

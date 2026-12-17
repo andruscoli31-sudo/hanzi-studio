@@ -53,6 +53,11 @@ const colori = [
   'comp-writing',
   'comp-production',
   'comp-grammar',
+  'tone-1',
+  'tone-2',
+  'tone-3',
+  'tone-4',
+  'tone-5',
 ];
 // Colore non di testo (icone, barre): contrasto minimo 3:1 come da WCAG 1.4.11.
 const nonTesto = ['sec-drafts'] as const;

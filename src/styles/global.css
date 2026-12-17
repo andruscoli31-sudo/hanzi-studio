@@ -1916,3 +1916,20 @@ select.input {
 .rating__button--4 {
   border: 2px solid var(--sec-dict);
 }
+
+/* PR M: toni del pinyin colorati come nella vecchia app (1 rosso, 2 arancio, 3 verde, 4 blu, neutro grigio). */
+.tone-1 {
+  color: var(--tone-1);
+}
+.tone-2 {
+  color: var(--tone-2);
+}
+.tone-3 {
+  color: var(--tone-3);
+}
+.tone-4 {
+  color: var(--tone-4);
+}
+.tone-5 {
+  color: var(--tone-5);
+}

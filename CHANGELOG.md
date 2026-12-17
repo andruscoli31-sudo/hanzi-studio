@@ -1,3 +1,8 @@
+## Non rilasciato — PR M: fronte e retro, pinyin per tono
+
+- Pinyin con le sillabe colorate per tono, come nella vecchia app (1 rosso, 2 arancio, 3 verde, 4 blu).
+- Sul fronte di riconoscimento e pinyin, audio della parola o avviso «Questo lemma non ha audio.» con la voce del dispositivo.
+
 ## Non rilasciato — PR L: flashcard con colore per modo
 
 - Pillola del modo con il nome della competenza e la riga «· HSK n»; il bordo della carta prende il colore del modo.
