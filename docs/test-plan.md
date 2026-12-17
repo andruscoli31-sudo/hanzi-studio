@@ -263,3 +263,20 @@ Da fare sul telefono.
 5. **Obiettivi**: nuove parole, ripassi e scrittura, con «X / Y» e quanto manca.
 6. **Impostazioni → Obiettivi del giorno**: il target di scrittura è 10 di default. Cambialo (per esempio in 25) e torna in Home: il totale dell'anello cambia.
 7. **Progressi**: «Oggi hai imparato N parole» e «Oggi hai consolidato N parole», che si aggiornano dopo un ripasso.
+## 22. Barra in basso con cinque sezioni (PR B)
+
+Da fare sul telefono.
+
+1. **Cinque voci**: in basso leggi, in ordine, Allenamento, Home, Bozze, Archivio, Statistiche. Non c'è più «Immersione» né «Oggi».
+2. **Allenamento**: tocca Allenamento. In fondo alla pagina c'è la card «Immersione»: tocca «Apri l'immersione» e leggi il lettore di testi.
+3. **Bozze**: tocca Bozze. Si apre la pagina delle parole da completare.
+4. **Home**: tocca Home. È la schermata del giorno di prima.
+5. **Percorsi vecchi**: se avevi un segnalibro su un indirizzo come `/archivio/bozze`, si apre ancora.
+## 21. Colori per sezione e per competenza (PR A)
+
+Da fare sul telefono, con l'app aperta.
+
+1. **Barra in basso**: ogni voce ha il suo colore quando è attiva. Allenamento è rosso, Oggi è verde-acqua, Immersione e Archivio sono blu, Statistiche è verde.
+2. **Tema scuro**: in Impostazioni → Tema scegli «Scuro». I colori restano leggibili e le voci attive si distinguono dalle altre.
+3. **Contrasto**: le scritte grigie della barra si leggono anche con il sole. Se una scritta non si legge, scrivilo nella PR.
+4. **Competenze**: la scelta dei colori per competenza è pronta nel codice, ma non ancora visibile nelle schermate: la userà la PR Home.

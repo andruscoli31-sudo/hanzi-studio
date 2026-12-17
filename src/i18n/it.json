@@ -6,12 +6,13 @@
   },
   "nav": {
     "label": "Navigazione principale",
-    "today": "Oggi",
+    "home": "Home",
     "train": "Allenamento",
     "immersion": "Immersione",
     "archive": "Archivio",
     "stats": "Statistiche",
-    "settings": "Impostazioni e profilo"
+    "settings": "Impostazioni e profilo",
+    "drafts": "Bozze"
   },
   "placeholder": {
     "comingSoon": "In arrivo nella fase {{phase}}",
@@ -591,6 +592,11 @@
       "title": "Grammatica",
       "text": "Esercizi in sequenza su una struttura alla volta: riconoscimento, riordino, traduzione, produzione libera.",
       "open": "Apri la grammatica"
+    },
+    "immersion": {
+      "title": "Immersione",
+      "text": "Leggi un testo cinese e tocca le parole che non conosci. Le parole nuove si mandano alle Bozze.",
+      "open": "Apri l'immersione"
     }
   },
   "stats": {
