@@ -5,22 +5,31 @@ import type { HskLevel, Lemma } from './model';
 import { meaningText } from './lemmaText';
 
 /** Perché una parola è una bozza. */
-export type DraftReason = 'noMeaning' | 'noPinyin' | 'outOfList';
+export type DraftReason = 'noMeaning' | 'noPinyin';
 
 export interface Draft {
   lemma: Lemma;
   reasons: DraftReason[];
 }
 
-/** Incompleta se manca il significato (italiano), manca il pinyin, o non è nella lista HSK 3.0. */
+/**
+ * Incompleta se manca il significato (italiano) o il pinyin. Il livello HSK non conta: una parola senza livello
+ * (nomi propri, parole fuori lista) è completa e sta nella cartella «Senza livello HSK».
+ */
 export function draftReasons(
   lemma: Pick<Lemma, 'meaningsIt' | 'pinyin' | 'hskState'>,
 ): DraftReason[] {
   const reasons: DraftReason[] = [];
   if (!lemma.meaningsIt.some((m) => m.trim())) reasons.push('noMeaning');
   if (!lemma.pinyin.trim()) reasons.push('noPinyin');
-  if (lemma.hskState === 'fuori lista') reasons.push('outOfList');
   return reasons;
+}
+
+/** Parole complete senza livello HSK: la cartella «Senza livello HSK». */
+export function listWithoutLevel(lemmas: readonly Lemma[]): Lemma[] {
+  return lemmas
+    .filter((l) => !l.archived && l.hskLevel === null && draftReasons(l).length === 0)
+    .sort((a, b) => a.simplified.localeCompare(b.simplified));
 }
 
 /** Le bozze: lemmi non archiviati con almeno un motivo, dai più recenti aggiunti. */
