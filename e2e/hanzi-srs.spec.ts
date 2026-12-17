@@ -42,6 +42,10 @@ test('importa la fixture: anteprima, conferma, Archivio, Statistiche e nessun du
 
   // Anteprima: nessuna scrittura, conteggi e problemi.
   await expect(page.getByTestId('legacy-lemmas-new')).toHaveText('16');
+  // Modello HSK 3.0: livello assegnato, solo tag 2.0, senza livello.
+  await expect(page.getByTestId('legacy-with-level')).toHaveText('3');
+  await expect(page.getByTestId('legacy-only-hsk2')).toHaveText('1');
+  await expect(page.getByTestId('legacy-without-level')).toHaveText('12');
   await expect(page.getByTestId('legacy-lemmas-existing')).toHaveText('0');
   await expect(page.getByTestId('legacy-lemmas-incomplete')).toHaveText('2');
   await expect(page.getByTestId('legacy-examples')).toHaveText('7 nuove, 0 già presenti');
@@ -100,7 +104,7 @@ test('importa la fixture: anteprima, conferma, Archivio, Statistiche e nessun du
   // Statistiche della fase 3: lemmi e stati importati.
   await page.goto('/statistiche');
   await expect(page.getByTestId('lemmas-total')).toHaveText('16');
-  await expect(page.getByTestId('hsk-none')).toContainText('7 appresi su 16');
+  await expect(page.getByTestId('hsk-none')).toContainText('appresi su 13');
   const overdue = Number(await page.getByTestId('due-overdue').innerText());
   const next7 = Number(await page.getByTestId('due-next7').innerText());
   expect(overdue + next7).toBe(7);

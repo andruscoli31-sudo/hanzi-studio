@@ -329,7 +329,7 @@
       "invalidSimplified": "Characters missing or not Chinese",
       "invalidPinyin": "Pinyin missing or invalid",
       "missingMeaning": "Italian meaning missing",
-      "invalidHsk": "Invalid HSK level (1-6)",
+      "invalidHsk": "Invalid HSK 3.0 level (1-9)",
       "invalidPartOfSpeech": "Unknown part of speech",
       "invalidId": "Invalid identifier"
     },
@@ -411,21 +411,24 @@
       "recall": "Recall",
       "listening": "Listening",
       "pinyin": "Pinyin",
-      "cloze": "Fill in the blank"
+      "cloze": "Fill in the blank",
+      "writing": "Writing"
     },
     "competencyHint": {
       "recognition": "character → meaning",
       "recall": "meaning → character",
       "listening": "audio → word",
       "pinyin": "word → pinyin with tones",
-      "cloze": "use in a sentence"
+      "cloze": "use in a sentence",
+      "writing": "handwriting, stroke by stroke"
     },
     "prompt": {
       "recognition": "What does it mean?",
       "recall": "Which word means this?",
       "listening": "Listen and choose the word.",
       "pinyin": "What is the pinyin, with tones?",
-      "cloze": "Complete the sentence with the right word."
+      "cloze": "Complete the sentence with the right word.",
+      "writing": "Write the character with the strokes in the right order."
     },
     "reveal": "Show the answer",
     "answer": "Answer",
@@ -608,7 +611,10 @@
       "reviews": "History answers",
       "longTexts": "Long texts (counted, not imported)",
       "grades": "Grades converted",
-      "unknownKind": "Reviews with an unknown review type (saved as they are)"
+      "unknownKind": "Reviews with an unknown review type (saved as they are)",
+      "withLevel": "Lemmas with an HSK 3.0 level (from the «HSK 3.0/n» categories)",
+      "onlyHsk2Tag": "Lemmas with only an HSK 2.0 tag (hsk2.0-n), no level",
+      "withoutLevel": "Lemmas without an HSK level (gaps to fill later)"
     },
     "newAndExisting_one": "{{count}} new, {{existing}} already present",
     "newAndExisting_other": "{{count}} new, {{existing}} already present",
@@ -659,7 +665,9 @@
       "reviewInvalidTime": "Answers without a valid date (not imported)",
       "reviewOkMismatch": "Answers whose result and grade disagree (imported with the grade)",
       "unknownKind": "Unknown review types (k), saved as they are in the legacy field",
-      "reviewEmptyGrade": "Reviews without a grade (excluded)"
+      "reviewEmptyGrade": "Reviews without a grade (excluded)",
+      "hskConflict": "Cards with two different HSK 3.0 levels (level not set)",
+      "hskOutOfRange": "HSK 3.0 categories outside 1–9 (level rejected, category kept)"
     },
     "safetyHint": "On confirmation the app saves and downloads a safety copy of the current archive, then imports everything in a single operation: all or nothing.",
     "confirm": "Confirm import",
@@ -671,5 +679,35 @@
     "unknownKindCases_one": "Type “{{kind}}”: {{count}} case, saved as it is",
     "unknownKindCases_other": "Type “{{kind}}”: {{count}} cases, saved as they are",
     "competencyNote": "All imported review states and reviews go to the recognition skill. The other skills start as new."
+  },
+  "writing": {
+    "areaLabel": "Writing area: draw the strokes with your finger or the mouse",
+    "charOf": "Character {{n}} of {{total}}",
+    "strokes": "strokes {{done}} of {{total}}",
+    "strokeOk": "Stroke {{n}} of {{total}} correct",
+    "undoStroke": "Clear last stroke",
+    "clear": "Clear all",
+    "fullScreen": "Full screen",
+    "halfScreen": "Half screen",
+    "giveUp": "I don’t know",
+    "undone": "Last stroke cleared",
+    "cleared": "Writing area cleared",
+    "mistake": {
+      "order": "Stroke {{n}}: this stroke comes later (order error)",
+      "direction": "Stroke {{n}}: wrong direction",
+      "shape": "Stroke {{n}}: shape not recognised, try again"
+    },
+    "correct": "Correct",
+    "wrong": "Wrong",
+    "graphicError": "graphic error (stroke order or direction)",
+    "counts": "order {{order}}, direction {{direction}}, shape {{shape}}, hints {{hints}}",
+    "reference": "Correct character: {{char}} ({{pinyin}})",
+    "showOrder": "Show stroke order",
+    "candidates": "On-device recognition reads these candidates: pick one to compare it.",
+    "matches": "{{char}} ({{pinyin}}) is the expected character.",
+    "differs": "{{char}} ({{pinyin}}) is not the expected character: it was {{expected}} ({{expectedPinyin}}).",
+    "recognitionTime": "Recognition: {{ms}} ms",
+    "noData": "Stroke data not available for this character (needed once online).",
+    "feedbackWrong": "Wrong. The correct character is {{word}} ({{pinyin}})."
   }
 }

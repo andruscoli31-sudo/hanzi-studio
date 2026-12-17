@@ -59,6 +59,18 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
+        // Dati dei tratti (un file per carattere, 47 MB in tutto): non nella precache, ma tenuti alla prima
+        // lettura, così i caratteri già usati restano disponibili offline.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/strokes/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'hanzi-strokes',
+              expiration: { maxEntries: 12000 },
+            },
+          },
+        ],
       },
     }),
   ],

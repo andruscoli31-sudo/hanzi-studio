@@ -142,6 +142,9 @@ export function buildExercise(input: BuildExerciseInput): Exercise {
   if (competency === 'recognition' || (competency === 'cloze' && !cloze)) {
     return { competency, lemma, kind: 'reveal', options: [], cloze };
   }
+  // Scrittura: nessuna opzione, si scrive il carattere (verifica tratto per tratto nell'area di scrittura).
+  if (competency === 'writing')
+    return { competency, lemma, kind: 'reveal', options: [], cloze };
   const wrong = pickDistractors(lemma, pool, competency, rng);
   // Con meno di una alternativa non c'è scelta: si ripiega sulla rivelazione.
   if (wrong.length < 1) return { competency, lemma, kind: 'reveal', options: [], cloze };

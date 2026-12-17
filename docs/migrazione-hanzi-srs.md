@@ -82,10 +82,20 @@ Conseguenza: lo stato di ripasso di una scheda di frase non si importa, perché 
   - Se manca o non è riconosciuto, il lemma viene importato comunque **incompleto**. Il pinyin originale non valido resta nelle note.
 - **Significato**: `it` della voce, altrimenti della scheda, come un solo significato. Non si divide su separatori che non conosciamo. Se manca, il lemma è **incompleto**.
 - **Incompleti**: hanno il tag `da-completare`, così si filtrano in Archivio, e sono elencati nell'anteprima.
-- **Categoria e tag**: un lemma ha una sola categoria, quindi il primo elemento di `cats` diventa la categoria (creata se manca). Gli altri elementi di `cats` e i `tags` diventano tag, scritti in minuscolo come nella nuova app.
+- **Livello HSK** (modello HSK 3.0, regole complete in `docs/modello-hsk.md`): l'app usa solo l'HSK 3.0, a nove livelli. Dalle `cats` della scheda:
+  - **«HSK 3.0/n»** con n da 1 a 9 → `hskLevel = n` con `hskLevelSource = backup`. Il confronto ignora maiuscole e spazi (`hsk 3.0 / 4` vale). La voce non diventa una categoria.
+  - **«HSK1»…«HSK6»** sono livelli dell'HSK 2.0: diventano il tag **`hsk2.0-n`**, senza livello. Non diventano categorie. Se la scheda ha anche un «HSK 3.0/n», il lemma ha il livello 3.0 e tiene il tag 2.0.
+  - **Nessuna categoria HSK** → il lemma resta senza livello: è una lacuna da completare in seguito (non la riempie l'import).
+  - **Fuori scala** (per esempio «HSK 3.0/0» o «HSK 3.0/10») → nessun livello; la voce resta una categoria com'era ed è segnalata come «Categorie HSK 3.0 fuori scala». «HSK7» non è un livello in nessuna delle due scale e resta una categoria qualsiasi.
+  - **Due livelli 3.0 diversi** nella stessa scheda → nessun livello, caso segnalato come «Schede con due livelli HSK 3.0 diversi».
+  - Se la voce del dizionario ha più schede, il livello viene dalla prima scheda, come per la categoria. Un lemma già presente nell'archivio non cambia.
+  - L'anteprima conta i tre casi: **livello 3.0 assegnato**, **solo tag 2.0**, **senza livello**.
+- **Categoria e tag**: un lemma ha una sola categoria. Dalle `cats` si tolgono le voci HSK riconosciute; il primo elemento rimasto diventa la categoria (creata se manca), gli altri diventano tag, scritti in minuscolo come nella nuova app.
+  - Esempio inventato: `cats: ["HSK 3.0/3", "Natura"]` → livello 3 (fonte backup), categoria «Natura»; `cats: ["HSK2", "Cibo"]` → nessun livello, tag `hsk2.0-2`, categoria «Cibo»; `cats: ["Cibo"]` → senza livello.
+  - Nella fixture sintetica: 3 lemmi con livello 3.0, 1 con solo il tag 2.0, 12 senza livello.
 - **Note**: «Fonte: `src`» della scheda e «Testo: `tit`» della voce.
 - **Data di creazione**: `added` della scheda o `ts` della voce, se sono millisecondi plausibili; altrimenti il momento dell'import.
-- **Livello HSK, parte del discorso, significati in inglese**: vuoti, perché il backup non li contiene.
+- **Parte del discorso, significati in inglese**: vuoti, perché il backup non li contiene.
 
 ### Deduplica
 
@@ -182,9 +192,10 @@ L'anteprima permette di scaricare il riepilogo completo in JSON. Resta sul dispo
 
 1. **Scala dei voti**: la conversione fissa (0 → 1, 5 → 4) è una decisione dell'utente. Se il file reale usa altre scale, i conteggi «voto 0 → 1» e «voto 5 → 4» nell'anteprima lo mostrano; in quel caso va rivista la regola prima di confermare.
 2. **Tipi di ripasso sconosciuti**: restano nel campo `legacy.k` senza interpretazione. Il loro significato va chiarito con l'autore della vecchia app prima di dar loro un valore nella nuova.
-3. **Stato già presente nella nuova app**: se la competenza riconoscimento di quel lemma ha già uno stato creato nella nuova app, lo stato importato non lo sovrascrive e il conflitto è segnalato.
-4. **`exPy` senza caratteri**: il backup ha solo `exIt` ed `exPy`. Se `exPy` contiene caratteri cinesi è la frase; altrimenti la frase viene salvata con il solo pinyin e segnalata.
-5. **`it` con più significati in una stringa**: resta un solo significato, che si può dividere a mano dalla scheda.
-6. **Più schede sulla stessa voce**: si importa solo lo stato della prima. Lo storico di tutte le schede finisce sullo stesso lemma.
-7. **Fase FSRS**: gli stati importati sono sempre in fase Review, anche se la vecchia app era a metà di un riapprendimento. Il primo ripasso nella nuova app li ricalcola da S e D.
-8. **Testi lunghi, note, scritture, prompt, frasi della vecchia app, elementi cancellati**: fuori da questa fase.
+3. **Livelli HSK non attesi**: solo «HSK 3.0/1»…«HSK 3.0/9» diventano un livello e solo «HSK1»…«HSK6» un tag 2.0. Altre forme restano categorie: se il tuo backup scrive i livelli in un altro modo, va aggiunto alla regola prima di confermare. L'anteprima mostra i tre conteggi (livello 3.0, solo tag 2.0, senza livello).
+4. **Stato già presente nella nuova app**: se la competenza riconoscimento di quel lemma ha già uno stato creato nella nuova app, lo stato importato non lo sovrascrive e il conflitto è segnalato.
+5. **`exPy` senza caratteri**: il backup ha solo `exIt` ed `exPy`. Se `exPy` contiene caratteri cinesi è la frase; altrimenti la frase viene salvata con il solo pinyin e segnalata.
+6. **`it` con più significati in una stringa**: resta un solo significato, che si può dividere a mano dalla scheda.
+7. **Più schede sulla stessa voce**: si importa solo lo stato della prima. Lo storico di tutte le schede finisce sullo stesso lemma.
+8. **Fase FSRS**: gli stati importati sono sempre in fase Review, anche se la vecchia app era a metà di un riapprendimento. Il primo ripasso nella nuova app li ricalcola da S e D.
+9. **Testi lunghi, note, scritture, prompt, frasi della vecchia app, elementi cancellati**: fuori da questa fase.

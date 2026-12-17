@@ -1,7 +1,7 @@
 // Database locale IndexedDB gestito con Dexie: tabelle, indici e versione dello schema.
 import Dexie from 'dexie';
 import type { Table } from 'dexie';
-import { upgradeV3toV4 } from './migrations';
+import { upgradeV3toV4, upgradeV4toV5 } from './migrations';
 import type {
   ArchiveEvent,
   Category,
@@ -19,7 +19,7 @@ import type {
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -64,6 +64,12 @@ export const SCHEMA_V4 = {
   reviews: `${SCHEMA_V3.reviews}, legacyId`,
 } as const;
 
+/**
+ * Schema versione 5 (fase 5): stessi indici della 4. La versione esiste per la migrazione dei dati al
+ * modello HSK 3.0 (livelli 2.0 → tag `hsk2.0-n`, vedi upgradeV4toV5 e docs/modello-hsk.md).
+ */
+export const SCHEMA_V5 = SCHEMA_V4;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -83,5 +89,6 @@ export class HanziDb extends Dexie {
     this.version(2).stores(SCHEMA_V1);
     this.version(3).stores(SCHEMA_V3);
     this.version(4).stores(SCHEMA_V4).upgrade(upgradeV3toV4);
+    this.version(5).stores(SCHEMA_V5).upgrade(upgradeV4toV5);
   }
 }

@@ -1,4 +1,5 @@
 // Interfaccia unica di accesso all'archivio: i componenti React usano solo questa, mai Dexie o Supabase.
+import type { WritingOutcome } from '../core/handwriting';
 import type { ImportPlan } from '../core/archiveCsv';
 import type { HanziSrsBackup, HanziSrsPlan } from '../core/hanziSrs';
 import type {
@@ -60,6 +61,8 @@ export interface ReviewInput {
   rating: Rating;
   responseMs: number;
   sessionId: string | null;
+  /** Esito della scrittura a mano, solo per la competenza `writing`. */
+  writing?: WritingOutcome;
 }
 
 export interface ReviewResult {

@@ -2,6 +2,23 @@
 
 # Changelog
 
+## 0.6.0 — Fase 5: modello HSK 3.0 e scrittura a mano
+
+- **Modello HSK 3.0** (`docs/modello-hsk.md`):
+  - il livello va da 1 a 9 (HSK 3.0) oppure è vuoto, con la provenienza `hskLevelSource` (`backup`, `manual`, `ai`);
+  - i livelli HSK 2.0 non sono più livelli: diventano il tag `hsk2.0-n`;
+  - schema Dexie versione 5: i livelli salvati finora (HSK 2.0) diventano vuoti con il tag `hsk2.0-n`, con un evento per ogni lemma; il ripristino di un backup precedente fa la stessa conversione;
+  - Statistiche con le righe HSK 1–9.
+- **Import da Hanzi SRS**: «HSK 3.0/n» diventa il livello (fonte `backup`), «HSK1»…«HSK6» il tag `hsk2.0-n`; valori fuori scala e conflitti segnalati; l'anteprima conta livello 3.0, solo tag 2.0 e lemmi senza livello.
+- **Scrittura a mano** (`docs/scrittura-a-mano.md`):
+  - nuova competenza **Scrittura**, con il proprio stato di ripasso per lemma;
+  - area di scrittura a metà o a schermo intero, con dito o mouse, «Cancella ultimo tratto», «Cancella tutto», «Non lo so»;
+  - verifica tratto per tratto con hanzi-writer (MIT): ordine e direzione sbagliati sono errori grafici;
+  - feedback con il carattere corretto e il pinyin nel riquadro di riferimento, animazione dell'ordine dei tratti (disattivata con «riduci movimento»);
+  - 3 candidati dal riconoscimento sul dispositivo, da confrontare con il carattere atteso; tempo di riconoscimento mostrato (pochi millisecondi);
+  - nessun tratto salvato: solo l'esito nella risposta, senza nuova versione Dexie.
+- **Dati dei tratti**: hanzi-writer-data (Arphic Public License, accettata e aggiunta alle licenze ammesse), copiati in `public/strokes/` da `npm run strokes`, serviti dallo stesso sito e tenuti offline dal service worker dopo il primo uso.
+
 ## 0.5.0 — Fase 4: import da Hanzi SRS
 
 - Nuova pagina **Importa da Hanzi SRS** (Archivio → Importa ed esporta), in tre passi:
@@ -12,8 +29,10 @@
   - i Vocaboli diventano lemmi, arricchiti dalla loro scheda;
   - le Frasi e gli esempi delle schede diventano frasi d'esempio;
   - `cats` e `tags` diventano categoria e tag;
-  - lo stato SRS diventa uno stato ts-fsrs nella competenza dedotta da `set.faces` (modificabile nell'anteprima);
-  - il `log` diventa lo storico delle risposte, con `k`, `g`, `ok` e `n` originali salvati come sono.
+  - lo stato SRS diventa uno stato ts-fsrs nella competenza riconoscimento (regola fissa, non dedotta né scelta);
+  - il `log` diventa lo storico delle risposte, con `k`, `g`, `ok` e `n` originali salvati come sono;
+  - voti fissi: 0 → 1 (Ancora), 1–4 invariati, 5 → 4 (Facile); il voto vuoto viene escluso e segnalato;
+  - tipi di ripasso sconosciuti (per esempio e, i, t, c): importati senza interpretazione, con il numero di casi nel riepilogo.
 
   Nessun valore inventato: i campi non interpretabili lasciano la competenza nuova e vengono segnalati.
 

@@ -21,6 +21,7 @@ Vite + React + TypeScript, React Router, react-i18next (it predefinito, en), vit
 
 Aggiunte in fase 1: Dexie (IndexedDB), @supabase/supabase-js (backup e login), Playwright (test end-to-end).
 Aggiunta in fase 2: ts-fsrs (MIT) per la programmazione dei ripassi.
+Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-data (dati dei tratti, Arphic Public License) per i tratti dei caratteri.
 
 **Non cambiarlo senza chiedere conferma.** Motivo: lo stack è stato scelto per restare leggero, offline-first, senza server e compatibile con Capacitor (app mobile in una fase successiva). Un cambio di libreria può rompere queste garanzie.
 
@@ -39,7 +40,7 @@ Aggiunta in fase 2: ts-fsrs (MIT) per la programmazione dei ripassi.
 
 ## Decisioni della fase 2 (da rispettare)
 
-- **SRS per competenza**: uno stato per ogni coppia lemma-competenza (`srsStates`, indice univoco `[lemmaId+competency]`), che esiste solo dopo la prima risposta. Cinque competenze: riconoscimento, recupero, ascolto, pinyin, frase con lacuna. Nessuna aggregazione in un solo "stato del lemma".
+- **SRS per competenza**: uno stato per ogni coppia lemma-competenza (`srsStates`, indice univoco `[lemmaId+competency]`), che esiste solo dopo la prima risposta. Cinque competenze: riconoscimento, recupero, ascolto, pinyin, frase con lacuna (dalla fase 5 anche scrittura). Nessuna aggregazione in un solo "stato del lemma".
 - **Parametri**: `ts-fsrs` con i pesi di default e senza casualità sugli intervalli (`enable_fuzz: false`), uguali per tutte le competenze finché non ci sono dati per differenziarli. La versione è in `SRS_PARAMS_VERSION` (`src/core/srs.ts`) e va salvata in ogni stato; se cambia qualcosa, cambiarla. Il calcolo accetta l'orologio (`now`) per i test.
 - **Scrittura atomica**: ogni risposta scrive stato, riga in `reviews` (con `previousState`), contatore della sessione ed evento `review.answered` nella stessa transazione (`recordReview`). L'annullamento (`undoReview`) ripristina `previousState`, cancella la riga e scrive `review.undone`: il log degli eventi non perde mai nulla. Si annulla solo l'ultima risposta della coppia.
 - **Schema Dexie v3**: la v2 è vuota (identica alla v1) solo per allineare il numero a quello della specifica della fase; le migrazioni v1→v3 e v2→v3 sono testate. Lo schema vive in `src/data/db.ts` (`SCHEMA_V3`; dalla fase 4 `SCHEMA_V4`).
@@ -54,16 +55,27 @@ Aggiunta in fase 2: ts-fsrs (MIT) per la programmazione dei ripassi.
 
 - **Import da Hanzi SRS** (`src/core/hanziSrs.ts`, pagina `/archivio/import-hanzi-srs`): parser e piano puri, tutto nel browser; mappatura e casi ambigui in `docs/migrazione-hanzi-srs.md`. Anteprima senza scritture; conferma = copia di sicurezza locale (`src/app/safetyCopy.ts`) + una sola transazione Dexie (`applyHanziSrsImport`, che ricalcola il piano dentro la transazione).
 - **legacyId**: ogni elemento importato conserva l'id originale con prefisso `hanzisrs:` (lemmi, frasi, stati, risposte). Schema Dexie v4 (`SCHEMA_V4`) con indice `legacyId`; migrazione v3→v4 in `src/data/migrations.ts`, testata. Il `legacyId` sopravvive alla modifica del lemma e ai ripassi successivi (passato da `modifyLemma` e `recordReview`, senza toccare il calcolo di `scheduleReview`). La seconda importazione non duplica nulla.
-- **Niente valori inventati**: un campo SRS non interpretabile lascia la competenza nuova; un voto fuori da 1–4 o una data non valida scartano la risposta; un `k` sconosciuto si salva com'è in `review.legacy`. La competenza dedotta da `set.faces` si può cambiare nell'anteprima; senza competenza non si importano né stati né storico.
+- **Competenza fissa**: tutti gli stati e tutti i ripassi importati vanno alla competenza **riconoscimento** (`LEGACY_COMPETENCY` in `src/core/hanziSrs.ts`). Nessuna deduzione da `set.faces`, nessuna scelta nell'anteprima. Le altre competenze partono come nuove.
+- **Voti fissi**: 0 → 1 (Ancora); 1, 2, 3, 4 invariati; 5 → 4 (Facile). Il voto vuoto (assente, `null` o testo vuoto) viene escluso e segnalato. Altri valori non interpretabili scartano la risposta e vengono segnalati (`legacyGrade`).
+- **Niente valori inventati**: un campo SRS non interpretabile lascia la competenza nuova; una data non valida scarta la risposta; un `k` sconosciuto (per esempio e, i, t, c) importa la risposta com'è in `review.legacy`, senza interpretarlo, e il riepilogo conta i casi.
 - `ret` e `rate` della vecchia app sono registrati in `settings` (`import.hanziSrs.settings`) ma **non applicati**: il ripasso resta quello della fase 2.
 - **Dati reali mai nel repository**: solo la fixture sintetica `src/test/fixtures/hanzi-srs-sintetico.json`; il `.gitignore` esclude `*backup*.json` e `*hanzisrs*.json` (senza distinguere maiuscole e minuscole).
+- Dalla fase 5 le categorie HSK del backup seguono il modello HSK 3.0 (vedi sotto e `docs/migrazione-hanzi-srs.md`).
+
+## Decisioni della fase 5 (da rispettare)
+
+- **Solo HSK 3.0** (`docs/modello-hsk.md`): `hskLevel` da 1 a 9 o `null` (`HSK_LEVELS`), con `hskLevelSource` = `backup`, `manual` o `ai`, presente solo se c'è un livello. I livelli HSK 2.0 non sono livelli: diventano il tag `hsk2.0-n`. Schema Dexie v5 (`SCHEMA_V5`, stessi indici della v4) con migrazione `upgradeV4toV5` (livelli salvati → `null` + tag, con eventi); anche il ripristino di backup con `schemaVersion < 5` converte allo stesso modo. Nessun codice riempie i livelli mancanti: sarà uno strumento di una fase successiva.
+- **Import da Hanzi SRS**: «HSK 3.0/n» (1–9) → livello con fonte `backup`; «HSK1»…«HSK6» → tag `hsk2.0-n`; fuori scala o conflitti segnalati; l'anteprima conta livello 3.0, solo tag 2.0, senza livello.
+- **Scrittura a mano** (`docs/scrittura-a-mano.md`): competenza `writing` (sesta), con il proprio stato SRS come le altre. Motore: hanzi-writer in modalità quiz, verifica tratto per tratto con ordine e direzione (specifica, sezione Caratteri). Errori di ordine e direzione = errore grafico. Funzioni pure in `src/core/handwriting.ts` (classificazione degli errori, 3 candidati in locale, esito). Corretto = tutti i caratteri completati, senza errori di ordine o direzione e senza suggerimenti; sbagliato = Again registrato subito.
+- **Nessun tratto salvato**: l'esito va nel campo facoltativo `review.writing` (conteggi, candidati, tempo), non indicizzato; nessuna nuova versione Dexie per la scrittura.
+- **Dati dei tratti**: `npm run strokes` copia `hanzi-writer-data` in `public/strokes/` (escluso dal repository, servito dallo stesso sito, mai da server esterni); la licenza Arphic PL è in `licenses/ARPHICPL.TXT` e accanto ai dati. Il service worker li tiene alla prima lettura (non sono nella precache).
 
 ## Regole di lavoro
 
 1. Leggere `docs/specifica.md` prima di lavorare. Se una scelta la contraddice, fermarsi e chiedere conferma.
 2. Non lavorare direttamente su `main`: usare un ramo di lavoro. Il merge su `main` lo decide l'utente.
 3. Commit piccoli e frequenti, messaggi in italiano nel formato `tipo: descrizione` (es. `feat: aggiunge shell di navigazione`, `chore: configura eslint`).
-4. Nessuna dipendenza a pagamento né servizio esterno. Solo librerie open source con licenza permissiva (MIT, Apache 2.0, ISC, BSD) o OFL per i font.
+4. Nessuna dipendenza a pagamento né servizio esterno. Solo librerie open source con licenza permissiva (MIT, Apache 2.0, ISC, BSD), OFL per i font o Arphic Public License per i dati dei tratti dei caratteri (accettata dall'utente in fase 5: la licenza va tenuta inalterata accanto ai dati).
 5. Nessuna chiave API, nessun Supabase, nessuna chiamata a modelli di intelligenza artificiale finché la specifica non lo prevede (backend e AI non esistono in fase 0).
 6. Ogni file nuovo inizia con un commento di una riga che dice a cosa serve (per i file JSON, che non ammettono commenti, vale una chiave `_commento` dove è possibile).
 7. Le route devono funzionare anche da file statici; i font non si caricano da servizi esterni.

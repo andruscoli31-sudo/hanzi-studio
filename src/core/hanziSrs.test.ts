@@ -5,6 +5,7 @@ import {
   LEGACY_PARAMS_VERSION,
   convertSrsEntry,
   LEGACY_COMPETENCY,
+  hskFromCats,
   issueCounts,
   legacyGrade,
   legacyIds,
@@ -268,6 +269,10 @@ describe('planHanziSrsImport sulla fixture', () => {
       gradesZeroToOne: 1, // c2, 22 feb: voto 0 → 1
       gradesFiveToFour: 0,
       reviewsUnknownKind: 2, // due risposte con k = "x", salvate come sono
+      // Fixture: c1, c2 «HSK 3.0/n»; c11 «HSK 3.0/3» e «HSK3»; c5 solo «HSK2»; le altre senza HSK.
+      lemmasWithLevel: 3,
+      lemmasOnlyHsk2Tag: 1,
+      lemmasWithoutLevel: 12,
       longTexts: 2,
       phrases: 4,
     });
@@ -600,5 +605,151 @@ describe('regole fisse: competenza, voti e tipi di ripasso', () => {
     const p = plan(r.backup);
     expect(p.counts.lemmasNew).toBe(0);
     expect(p.issues).toEqual([]);
+  });
+});
+
+describe('livello HSK 3.0 dalle categorie della scheda', () => {
+  const CHARS = [
+    '一',
+    '二',
+    '三',
+    '四',
+    '五',
+    '六',
+    '七',
+    '八',
+    '九',
+    '十',
+    '百',
+    '千',
+    '万',
+  ];
+  /** Una scheda senza voce nel dizionario, con le categorie indicate. */
+  const card = (i: number, cats: string[]) => ({
+    id: `h${i}`,
+    zh: CHARS[i],
+    py: `yi${(i % 5) + 1}`,
+    it: `parola ${i}`,
+    dictId: null,
+    cats,
+  });
+  const backupWith = (cards: Record<string, unknown>[]) => {
+    const r = parseHanziSrsBackup(minimal({ cards }));
+    if (!r.ok) throw new Error('backup di prova non valido');
+    return r.backup;
+  };
+
+  it('«HSK 3.0/1»…«HSK 3.0/9» diventano il livello 1–9 con fonte backup, non categorie', () => {
+    const cards = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((n, i) => card(i, [`HSK 3.0/${n}`]));
+    const p = plan(backupWith(cards));
+    expect(p.lemmas.map((l) => l.lemma.hskLevel)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9]);
+    expect(p.lemmas.every((l) => l.lemma.hskLevelSource === 'backup')).toBe(true);
+    expect(p.lemmas.every((l) => l.categoryName === null)).toBe(true);
+    expect(p.lemmas.every((l) => l.tags.length === 0)).toBe(true);
+    expect(p.counts).toMatchObject({
+      lemmasWithLevel: 9,
+      lemmasOnlyHsk2Tag: 0,
+      lemmasWithoutLevel: 0,
+    });
+  });
+
+  it('HSK1…HSK6 sono livelli 2.0: diventano il tag hsk2.0-n, senza livello', () => {
+    const cards = [1, 2, 3, 4, 5, 6].map((n, i) => card(i, [`HSK${n}`]));
+    const p = plan(backupWith(cards));
+    expect(p.lemmas.map((l) => l.lemma.hskLevel)).toEqual([
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+    ]);
+    expect(p.lemmas.map((l) => l.tags)).toEqual(
+      [1, 2, 3, 4, 5, 6].map((n) => [`hsk2.0-${n}`]),
+    );
+    expect(p.lemmas.every((l) => l.lemma.hskLevelSource === undefined)).toBe(true);
+    expect(p.lemmas.every((l) => l.categoryName === null)).toBe(true);
+    expect(p.counts).toMatchObject({ lemmasWithLevel: 0, lemmasOnlyHsk2Tag: 6 });
+  });
+
+  it('un caso per tipo: livello 3.0, solo tag 2.0, entrambi, senza livello', () => {
+    const p = plan(
+      backupWith([
+        card(0, ['HSK 3.0/2', 'Scuola']),
+        card(1, ['hsk 3.0 / 4']), // spazi e maiuscole indifferenti
+        card(2, ['HSK 3']), // 2.0 con spazio
+        card(3, ['HSK2', 'HSK 3.0/1', 'Cibo']),
+        card(4, ['Natura']),
+        card(5, []),
+      ]),
+    );
+    const byChar = Object.fromEntries(p.lemmas.map((l) => [l.lemma.simplified, l]));
+    expect(byChar['一'].lemma.hskLevel).toBe(2);
+    expect(byChar['一'].categoryName).toBe('Scuola');
+    expect(byChar['二'].lemma.hskLevel).toBe(4);
+    expect(byChar['三'].lemma.hskLevel).toBeNull();
+    expect(byChar['三'].tags).toEqual(['hsk2.0-3']);
+    expect(byChar['四'].lemma.hskLevel).toBe(1);
+    expect(byChar['四'].tags).toEqual(['hsk2.0-2']);
+    expect(byChar['四'].categoryName).toBe('Cibo');
+    expect(byChar['五'].lemma.hskLevel).toBeNull();
+    expect(byChar['五'].categoryName).toBe('Natura');
+    expect(byChar['六'].lemma.hskLevel).toBeNull();
+    expect(p.counts).toMatchObject({
+      lemmasWithLevel: 3,
+      lemmasOnlyHsk2Tag: 1,
+      lemmasWithoutLevel: 2,
+    });
+    expect(issueCounts(p.issues)).toEqual({});
+  });
+
+  it('valori fuori scala rifiutati: nessun livello, categoria tenuta, caso segnalato', () => {
+    const p = plan(
+      backupWith([card(0, ['HSK 3.0/10']), card(1, ['HSK 3.0/0']), card(2, ['HSK7'])]),
+    );
+    expect(p.lemmas.map((l) => l.lemma.hskLevel)).toEqual([null, null, null]);
+    expect(p.lemmas.map((l) => l.categoryName)).toEqual([
+      'HSK 3.0/10',
+      'HSK 3.0/0',
+      'HSK7',
+    ]);
+    // «HSK7» non è un livello 2.0 (che arriva a 6): resta una categoria qualsiasi, senza segnalazione.
+    expect(p.lemmas[2].tags).toEqual([]);
+    expect(issueCounts(p.issues)).toEqual({ hskOutOfRange: 2 });
+    expect(p.counts.lemmasWithoutLevel).toBe(3);
+  });
+
+  it('due livelli 3.0 diversi nella stessa scheda: nessun livello, caso segnalato', () => {
+    const p = plan(backupWith([card(0, ['HSK 3.0/1', 'HSK 3.0/2', 'Cibo'])]));
+    expect(p.lemmas[0].lemma.hskLevel).toBeNull();
+    expect(p.lemmas[0].categoryName).toBe('Cibo');
+    expect(p.issues).toEqual([
+      {
+        kind: 'hskConflict',
+        legacyId: 'hanzisrs:card:h0',
+        zh: '一',
+        py: 'yi1',
+        detail: 'HSK 3.0/1, HSK 3.0/2',
+      },
+    ]);
+  });
+
+  it('hskFromCats separa livello 3.0, tag 2.0 e resto', () => {
+    expect(hskFromCats(['HSK 3.0/3', 'HSK3', 'Natura'])).toEqual({
+      level: 3,
+      hsk2Tags: ['hsk2.0-3'],
+      rest: ['Natura'],
+      conflict: false,
+      levels: [3],
+      outOfRange: [],
+    });
+    expect(hskFromCats(['HSK 3.0/12'])).toEqual({
+      level: null,
+      hsk2Tags: [],
+      rest: ['HSK 3.0/12'],
+      conflict: false,
+      levels: [],
+      outOfRange: ['HSK 3.0/12'],
+    });
   });
 });

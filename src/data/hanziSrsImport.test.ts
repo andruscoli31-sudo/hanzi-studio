@@ -2,6 +2,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SETTING_LEGACY_SETTINGS, parseHanziSrsBackup } from '../core/hanziSrs';
+import { computeStats } from '../core/stats';
 import type { HanziSrsBackup } from '../core/hanziSrs';
 import fixtureJson from '../test/fixtures/hanzi-srs-sintetico.json';
 import { HanziDb } from './db';
@@ -62,7 +63,7 @@ describe('applyHanziSrsImport', () => {
       states: 7,
       reviews: 28,
       categories: 5, // Scuola, Cibo, Natura, Persone, Animali
-      tags: 3, // base, elementi, da-completare
+      tags: 5, // base, elementi, da-completare
     });
     expect(plan.counts.statesNew).toBe(7);
 
@@ -169,5 +170,59 @@ describe('applyHanziSrsImport', () => {
     expect(data.lemmas).toHaveLength(16);
     expect(data.states).toHaveLength(7);
     expect(data.reviewTimestamps).toHaveLength(28);
+  });
+
+  it('fixture: livello 3.0 con fonte backup, tag hsk2.0-n senza livello, lacune senza livello', async () => {
+    await repo.applyHanziSrsImport(backup());
+    // Le schede c1, c5, c11, c12 hanno una voce nel dizionario (d1, d5, d11, d12): il lemma nasce da lì.
+    const byDict = (id: string) =>
+      repo.db.lemmas.where('legacyId').equals(`hanzisrs:dict:${id}`).first();
+    const c1 = await byDict('d1');
+    const c5 = await byDict('d5');
+    const c11 = await byDict('d11');
+    const c12 = await byDict('d12');
+    expect(c1).toMatchObject({ hskLevel: 1, hskLevelSource: 'backup' });
+    expect(c11).toMatchObject({ hskLevel: 3, hskLevelSource: 'backup' });
+    expect(c5?.hskLevel).toBeNull();
+    expect(c5?.hskLevelSource).toBeUndefined();
+    expect(c12?.hskLevel).toBeNull();
+    expect((await repo.getLemma(c5!.id))?.tags.map((t) => t.name)).toContain('hsk2.0-2');
+    expect((await repo.getLemma(c11!.id))?.tags.map((t) => t.name)).toContain('hsk2.0-3');
+    expect((await repo.getLemma(c1!.id))?.category?.name).toBe('Scuola');
+    const cats = (await repo.db.categories.toArray()).map((c) => c.name);
+    expect(cats.some((n) => /HSK/i.test(n))).toBe(false);
+    // Lo stesso livello si vede nelle statistiche.
+    const stats = computeStats(await repo.loadStatsData(NOW), NOW);
+    expect(stats.hsk.levels.slice(0, 3).map((r) => r.total)).toEqual([1, 1, 1]);
+    expect(stats.hsk.noLevel.total).toBe(13);
+  });
+
+  it('modificare un lemma importato senza cambiare livello tiene la fonte; cambiarlo la porta a manual', async () => {
+    await repo.applyHanziSrsImport(backup());
+    const c1 = (await repo.db.lemmas
+      .where('legacyId')
+      .equals('hanzisrs:dict:d1')
+      .first())!;
+    const detail = (await repo.getLemma(c1.id))!;
+    const input = {
+      simplified: c1.simplified,
+      pinyin: c1.pinyin,
+      meaningsIt: c1.meaningsIt,
+      meaningsEn: c1.meaningsEn,
+      partOfSpeech: c1.partOfSpeech,
+      hskLevel: c1.hskLevel,
+      notes: 'nota',
+      categoryId: c1.categoryId,
+      tags: detail.tags.map((t) => t.name),
+    };
+    await repo.updateLemma(c1.id, input);
+    expect((await repo.db.lemmas.get(c1.id))?.hskLevelSource).toBe('backup');
+    await repo.updateLemma(c1.id, { ...input, hskLevel: 7 });
+    expect(await repo.db.lemmas.get(c1.id)).toMatchObject({
+      hskLevel: 7,
+      hskLevelSource: 'manual',
+    });
+    await repo.updateLemma(c1.id, { ...input, hskLevel: null });
+    expect((await repo.db.lemmas.get(c1.id))?.hskLevelSource).toBeUndefined();
   });
 });

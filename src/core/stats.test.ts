@@ -131,8 +131,8 @@ describe('hskBreakdown', () => {
       state('d', { state: 2 }), // archiviato: fuori dal conteggio
     ];
     const { levels, noLevel } = hskBreakdown(lemmas, states);
-    expect(levels.map((r) => r.total)).toEqual([2, 0, 1, 0, 0, 0]);
-    expect(levels.map((r) => r.learned)).toEqual([1, 0, 1, 0, 0, 0]);
+    expect(levels.map((r) => r.total)).toEqual([2, 0, 1, 0, 0, 0, 0, 0, 0]);
+    expect(levels.map((r) => r.learned)).toEqual([1, 0, 1, 0, 0, 0, 0, 0, 0]);
     expect(noLevel).toEqual({ level: null, total: 1, learned: 0 });
   });
   it('un lemma con più modalità conta una volta sola', () => {

@@ -220,7 +220,7 @@ describe('piano di import CSV', () => {
       ',hello,ni3,x,,',
       ',好,xyz,buono,,',
       ',好,hao3,,,',
-      ',好,hao3,buono,9,',
+      ',好,hao3,buono,10,',
       'non-uuid,好,hao3,buono,,',
     ].join('\n');
     const plan = planCsvImport(parseCsv(csv), existing, id);

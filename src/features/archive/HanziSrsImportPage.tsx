@@ -162,6 +162,12 @@ export function HanziSrsImportPage() {
       </dd>
       <dt>{t('legacy.count.unknownKind')}</dt>
       <dd data-testid="legacy-unknown-kind">{p.counts.reviewsUnknownKind}</dd>
+      <dt>{t('legacy.count.withLevel')}</dt>
+      <dd data-testid="legacy-with-level">{p.counts.lemmasWithLevel}</dd>
+      <dt>{t('legacy.count.onlyHsk2Tag')}</dt>
+      <dd data-testid="legacy-only-hsk2">{p.counts.lemmasOnlyHsk2Tag}</dd>
+      <dt>{t('legacy.count.withoutLevel')}</dt>
+      <dd data-testid="legacy-without-level">{p.counts.lemmasWithoutLevel}</dd>
       <dt>{t('legacy.count.longTexts')}</dt>
       <dd data-testid="legacy-long-texts">{p.counts.longTexts}</dd>
     </dl>
