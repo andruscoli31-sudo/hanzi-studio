@@ -308,6 +308,8 @@ test('R1: swipe diagonale (destra-basso = Bene) e tastiera (Z annulla, Invio gir
   await openRecognition(page);
   await page.locator('.exercise__prompt').click();
   await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
+  // Lo swipe parte solo quando i gestori sulla carta sono di nuovo attivi dopo il giro.
+  await page.waitForTimeout(150);
   const box = (await page.locator('.session__card').boundingBox())!;
   const x = box.x + box.width / 2;
   const y = box.y + 20;
