@@ -1912,14 +1912,31 @@
     "label": "Apri il documento d'analisi",
     "hint": "Tocca il buco nero per creare l'analisi da mandare all'IA."
   },
-  "analysis": {
-    "title": "Documento d'analisi",
-    "soon": "Qui si creerà il documento d'analisi da mandare all'IA. Arriva in una fase successiva."
-  },
   "noLevel": {
     "title": "Senza livello HSK",
     "intro": "Parole complete ma senza livello HSK: nomi propri e parole fuori lista.",
     "empty": "Nessuna parola senza livello.",
     "link": "Senza livello HSK"
+  },
+  "brain": {
+    "title": "Brain",
+    "intro": "Scegli interessi, aree e periodo: Brain raccoglie i dati di studio e prepara il prompt per l'IA.",
+    "areas": "Aree",
+    "period": "Periodo",
+    "window": {
+      "1": "Oggi",
+      "7": "7 giorni",
+      "30": "30 giorni"
+    },
+    "categories": "Categorie",
+    "noCategories": "Nessuna categoria: l'analisi usa tutto l'archivio.",
+    "interests": "Interessi",
+    "interestsHint": "es. viaggi, cucina, lavoro",
+    "collected": "Dati raccolti",
+    "summary": "{{lemmas}} parole nel filtro: {{notStarted}} non avviate, {{learning}} in apprendimento, {{diamonds}} diamanti. In ritardo: {{overdue}}. Risposte caricate nel periodo: {{reviews}}.",
+    "noReviews": "nessuna risposta",
+    "readPrompt": "Leggi il prompt",
+    "export": "Esporta il file per l'IA",
+    "exportHint": "Il file contiene il prompt e i dati. Mandalo all'IA e poi riportaci la risposta (funzione in arrivo)."
   }
 }

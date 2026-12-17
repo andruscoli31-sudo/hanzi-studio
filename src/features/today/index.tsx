@@ -126,6 +126,7 @@ export function TodayPage() {
   return (
     <section>
       <h1>{greeting}</h1>
+      <BlackHole />
 
       {home && data && (
         <HomeOverview
@@ -237,7 +238,6 @@ export function TodayPage() {
           <dd data-testid="sessions-done">{stats.sessionsCompleted}</dd>
         </dl>
       </div>
-      <BlackHole />
     </section>
   );
 }
