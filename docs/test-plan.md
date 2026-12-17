@@ -1,4 +1,4 @@
-<!-- Elenco delle prove manuali da fare sul telefono a ogni rilascio (fasi 1, 2 e 3). -->
+<!-- Elenco delle prove manuali da fare sul telefono a ogni rilascio (fasi 1–4). -->
 
 # Piano di prove manuali sul telefono
 
@@ -104,3 +104,41 @@ Prima: servono almeno 5 lemmi con livelli HSK diversi (di cui uno senza livello)
 10. **Lingua e tema**: passa a English in Impostazioni: tutti i testi della pagina cambiano; con il tema scuro i quadrati della griglia restano distinguibili e il testo leggibile.
 11. **Rapidità e offline**: con almeno qualche migliaio di risposte (o dopo mesi di uso) la pagina si apre senza attese percepibili; in modalità aereo funziona uguale.
 12. **Tono**: nessuna schermata usa colori di allarme, punteggi o confronti: i numeri sono neutri.
+
+## 13. Import da Hanzi SRS (fase 4)
+
+**Da fare sul telefono con il tuo backup personale di Hanzi SRS. Il file resta sul telefono: non va mai caricato nel repository, allegato a una issue o inviato a qualcuno.** L'import avviene tutto nel browser.
+
+Prima:
+
+- esporta il backup dalla vecchia app e tienilo nella memoria del telefono;
+- in Hanzi Studio fai Importa ed esporta → **Esporta JSON completo**, per avere una copia tua oltre a quella automatica;
+- se puoi, prova prima su un'installazione con l'archivio vuoto (per esempio un altro browser) e poi su quella di tutti i giorni.
+
+1. **Ingresso**: Archivio → Importa ed esporta → **Importa da Hanzi SRS** apre la pagina in tre passi. Scegliendo un file che non è il backup (per esempio un CSV o l'export JSON di Hanzi Studio) compare un messaggio chiaro e nessuna anteprima.
+2. **Anteprima**: con il backup reale compaiono i conteggi: lemmi nuovi, frasi, stati di ripasso, risposte, testi lunghi. Annota questi valori:
+   - i **tipi di risposta (k)** e i **voti (g)**;
+   - la **competenza dedotta** e il motivo;
+   - i numeri dei **problemi**.
+
+   Controlla che le risposte importate più quelle segnalate (schede di frasi, voti non validi, schede inesistenti) siano circa 4.300 e che gli stati più i problemi sugli stati siano circa 1.629.
+
+3. **Casi da controllare nell'anteprima**:
+   - se tra i voti compare `0`, **non confermare** e segnalalo: la scala potrebbe essere 0–3;
+   - se tra i tipi k compaiono valori diversi da `s`, annotali;
+   - le chiavi `d_` sono nell'elenco dei problemi;
+   - in ogni esempio di problema i caratteri cinesi sono accompagnati dal pinyin, o da «(senza pinyin)».
+4. **Nessuna scrittura prima della conferma**: torna all'Archivio senza confermare; il numero di lemmi è quello di prima.
+5. **Conferma**: premi **Conferma l'import**.
+   - Parte il download della copia di sicurezza `hanzi-studio_copia-sicurezza_….json`.
+   - Compare «Import da Hanzi SRS completato» con gli stessi numeri dell'anteprima.
+   - L'operazione dura al massimo qualche secondo e l'app non si blocca.
+6. **Archivio**: il numero di lemmi è cresciuto dei «lemmi nuovi».
+   - Apri tre lemmi che conosci: caratteri, pinyin, significato, categoria, tag e frase d'esempio corrispondono alla vecchia app.
+   - Filtra per tag `da-completare`: compaiono i lemmi senza pinyin o traduzione.
+7. **Ripasso e Statistiche**:
+   - Oggi mostra ripassi in scadenza nella competenza scelta, senza consumare il limite dei nuovi lemmi.
+   - Statistiche: «appresi» per livello (senza livello) è circa il numero di stati importati, e lo storico recente compare nella griglia di costanza.
+   - Fai un ripasso di un lemma importato: l'intervallo proposto è coerente con quello della vecchia app, non riparte da zero.
+8. **Seconda importazione**: importa di nuovo lo stesso file. L'anteprima mostra 0 lemmi nuovi e tutto «già presente»; dopo la conferma i conteggi dell'Archivio non cambiano.
+9. **Offline**: con la modalità aereo l'intero import funziona uguale.
