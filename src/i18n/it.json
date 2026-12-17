@@ -524,5 +524,57 @@
     "categoryNone": "Nessuna preferenza",
     "categoryHelp": "Vale solo per i nuovi lemmi; i ripassi in scadenza non cambiano.",
     "start": "Inizia allenamento"
+  },
+  "stats": {
+    "intro": "Numeri calcolati sul tuo dispositivo, senza giudizi: servono a capire dove sei, non a fare punteggio.",
+    "summary": {
+      "title": "Riepilogo",
+      "total": "Lemmi totali",
+      "active": "Lemmi attivi",
+      "archived": "Lemmi archiviati"
+    },
+    "hsk": {
+      "title": "Per livello HSK",
+      "hint": "Appresi: lemmi con almeno una modalità già provata nel ripasso. Contano solo i lemmi attivi.",
+      "noLevel": "Senza livello",
+      "learnedOf": "{{learned}} appresi su {{total}}"
+    },
+    "review": {
+      "title": "Ripasso",
+      "today": "Risposte di oggi",
+      "last7": "Ultimi 7 giorni",
+      "last30": "Ultimi 30 giorni",
+      "accuracy": "Risposte corrette (Bene o Facile, 30 giorni)",
+      "accuracyValue": "{{percent}}% su {{count}} risposte",
+      "insufficient": "dati insufficienti ({{count}} risposte finora)",
+      "overdue": "Carte già scadute",
+      "next7": "Carte in scadenza nei prossimi 7 giorni",
+      "hint": "Una carta è un lemma in una modalità di ripasso. La percentuale compare dopo almeno 20 risposte."
+    },
+    "consistency": {
+      "title": "Costanza",
+      "streak": "Giorni consecutivi",
+      "days_one": "{{count}} giorno",
+      "days_other": "{{count}} giorni",
+      "active": "Giorni di studio negli ultimi 30",
+      "activeOf": "{{count}} su {{total}}",
+      "gridLabel": "Ultimi 30 giorni, dal più vecchio a oggi",
+      "answers_one": "{{count}} risposta",
+      "answers_other": "{{count}} risposte",
+      "legend": "Ogni quadrato è un giorno, dal più vecchio (in alto a sinistra) a oggi (ultimo, con bordo). Più è scuro, più risposte."
+    },
+    "time": {
+      "title": "Tempo",
+      "last7": "Studio negli ultimi 7 giorni",
+      "minutes_one": "{{count}} minuto",
+      "minutes_other": "{{count}} minuti",
+      "hint": "Dalle sessioni concluse. Il tempo è un'informazione di contesto, non un indicatore di progresso."
+    },
+    "errors": {
+      "title": "Errori ricorrenti",
+      "empty": "Nessun errore negli ultimi 30 giorni.",
+      "again_one": "Di nuovo: {{count}} volta",
+      "again_other": "Di nuovo: {{count}} volte"
+    }
   }
 }
