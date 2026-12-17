@@ -8,7 +8,7 @@ import { baseName } from './audio';
 export const SETTING_AUDIO_RATE = 'audio.rate';
 
 /** Velocità di riproduzione ammesse. */
-export const PLAYBACK_RATE = { min: 0.7, max: 1.2, step: 0.1, default: 1 } as const;
+export const PLAYBACK_RATE = { min: 0.5, max: 1.2, step: 0.1, default: 1 } as const;
 
 export function clampRate(rate: number): number {
   const r = Math.round(rate * 10) / 10;

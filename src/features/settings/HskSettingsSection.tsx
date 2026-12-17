@@ -1,4 +1,4 @@
-// Impostazioni HSK: aggiunta automatica delle parole (acceso/spento, soglia) ed elenco delle copie di sicurezza prima degli aggiornamenti.
+// Impostazioni HSK: soglia dell'aggiunta automatica (acceso/spento è nel registro) ed elenco delle copie di sicurezza prima degli aggiornamenti.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
@@ -13,20 +13,17 @@ import type { PreMigrationBackupInfo } from '../../data/preMigrationBackup';
 export function HskSettingsSection() {
   const { t, i18n } = useTranslation();
   const { repo } = useData();
-  const [enabled, setEnabled] = useState(true);
   const [threshold, setThreshold] = useState(String(HSK_AUTO_THRESHOLD.default));
   const [backups, setBackups] = useState<PreMigrationBackupInfo[]>([]);
 
   useEffect(() => {
     let alive = true;
     void (async () => {
-      const [on, th, list] = await Promise.all([
-        repo.getSetting<boolean>('hsk.autoAdd'),
+      const [th, list] = await Promise.all([
         repo.getSetting<number>('hsk.autoAddThreshold'),
         listPreMigrationBackups().catch(() => []),
       ]);
       if (!alive) return;
-      setEnabled(on !== false);
       if (typeof th === 'number') setThreshold(String(th));
       setBackups(list);
     })();
@@ -56,18 +53,6 @@ export function HskSettingsSection() {
   return (
     <fieldset className="card">
       <legend>{t('hsk.autoAdd.title')}</legend>
-      <label className="check">
-        <input
-          type="checkbox"
-          checked={enabled}
-          onChange={(e) => {
-            setEnabled(e.target.checked);
-            void repo.setSetting('hsk.autoAdd', e.target.checked);
-          }}
-        />{' '}
-        {t('hsk.autoAdd.enabled')}
-      </label>
-      {!enabled && <p className="muted">{t('hsk.autoAdd.off')}</p>}
       <label className="field__label" htmlFor="hsk-threshold">
         {t('hsk.autoAdd.threshold')}
       </label>
@@ -79,7 +64,6 @@ export function HskSettingsSection() {
         min={HSK_AUTO_THRESHOLD.min}
         max={HSK_AUTO_THRESHOLD.max}
         value={threshold}
-        disabled={!enabled}
         onChange={(e) => changeThreshold(e.target.value)}
       />
       <p className="field__hint">{t('hsk.autoAdd.thresholdHint')}</p>

@@ -4,6 +4,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './ThemeProvider';
 import { PreferencesProvider } from './PreferencesProvider';
 import { DataProvider } from './DataContext';
+import { SettingsValuesProvider } from './SettingsValuesProvider';
 import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
 import { WritingTrainPage } from '../features/train/WritingTrainPage';
@@ -44,32 +45,34 @@ export function App() {
     <ThemeProvider>
       <PreferencesProvider>
         <DataProvider services={services}>
-          <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
-            <Routes>
-              <Route element={<Layout />}>
-                <Route index element={<TodayPage />} />
-                <Route path="allenamento" element={<TrainPage />} />
-                <Route path="allenamento/sessione" element={<StudySessionPage />} />
-                <Route path="allenamento/ascolto" element={<ListeningPage />} />
-                <Route path="allenamento/scrittura" element={<WritingTrainPage />} />
-                <Route path="allenamento/grammatica" element={<GrammarTrainPage />} />
-                <Route
-                  path="allenamento/grammatica/:id"
-                  element={<GrammarPracticePage />}
-                />
-                <Route path="immersione/*" element={<ImmersionPage />} />
-                <Route path="bozze" element={<DraftsPage />} />
-                <Route path="archivio/*" element={<ArchiveRoutes />} />
-                <Route path="statistiche" element={<StatsPage />} />
-                <Route
-                  path="statistiche/approfondimento"
-                  element={<ApprofondimentoPage />}
-                />
-                <Route path="impostazioni" element={<SettingsPage />} />
-                <Route path="*" element={<Navigate to="/" replace />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
+          <SettingsValuesProvider>
+            <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
+              <Routes>
+                <Route element={<Layout />}>
+                  <Route index element={<TodayPage />} />
+                  <Route path="allenamento" element={<TrainPage />} />
+                  <Route path="allenamento/sessione" element={<StudySessionPage />} />
+                  <Route path="allenamento/ascolto" element={<ListeningPage />} />
+                  <Route path="allenamento/scrittura" element={<WritingTrainPage />} />
+                  <Route path="allenamento/grammatica" element={<GrammarTrainPage />} />
+                  <Route
+                    path="allenamento/grammatica/:id"
+                    element={<GrammarPracticePage />}
+                  />
+                  <Route path="immersione/*" element={<ImmersionPage />} />
+                  <Route path="bozze" element={<DraftsPage />} />
+                  <Route path="archivio/*" element={<ArchiveRoutes />} />
+                  <Route path="statistiche" element={<StatsPage />} />
+                  <Route
+                    path="statistiche/approfondimento"
+                    element={<ApprofondimentoPage />}
+                  />
+                  <Route path="impostazioni" element={<SettingsPage />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+              </Routes>
+            </BrowserRouter>
+          </SettingsValuesProvider>
         </DataProvider>
       </PreferencesProvider>
     </ThemeProvider>

@@ -120,6 +120,402 @@
       "break": "pausa ogni {{minutes}} min",
       "retention": "Ritenzione obiettivo {{percent}}%",
       "notApplied": "La ritenzione obiettivo non è ancora applicata: il ripasso usa il valore predefinito. Il ripasso extra non cambia lo stato SRS."
+    },
+    "reg": {
+      "newPerDay": {
+        "l": "Nuove carte al giorno",
+        "h": "Quante carte nuove (parole nuove o versioni nuove) al massimo ogni giorno."
+      },
+      "revPerDay": {
+        "l": "Ripassi al giorno",
+        "h": "Tetto dei ripassi giornalieri. Se lo raggiungi spesso, i ripassi arretrati si accumulano."
+      },
+      "ret": {
+        "l": "Ritenzione desiderata",
+        "h": "Probabilità di ricordare una carta quando torna. Più alta vuol dire ripassi più frequenti."
+      },
+      "wrMax": {
+        "l": "Parole da esercitare",
+        "h": "Quante parole deboli al massimo mettere nel messaggio della sezione Scrittura."
+      },
+      "wrLen": {
+        "l": "Lunghezza del testo",
+        "h": "Quante frasi chiedere all'AI."
+      },
+      "wrMix": {
+        "l": "Peso delle parole da esercitare",
+        "h": "Quota delle parole del testo che devono essere tra quelle da esercitare; il resto sono parole di collante."
+      },
+      "wrGram": {
+        "l": "Vocaboli ↔ grammatica",
+        "h": "0 = il testo serve solo per i vocaboli, 100 = solo per la grammatica. Cambia le istruzioni del messaggio, non le parole scelte."
+      },
+      "wrPanel": {
+        "l": "Attiva pannello di scrittura",
+        "h": "Pannello per disegnare i toni del pinyin, sotto la carta sul telefono e accanto su tablet o in orizzontale. Spento, la sezione è come prima."
+      },
+      "tnMode": {
+        "l": "Modalità del pannello",
+        "h": "Solo tono: disegni il tono delle sillabe mostrate. Lettere + tono: scrivi le lettere con la tastiera, poi disegni il tono. Si cambia anche con lo swipe sulla barra del pannello."
+      },
+      "rvDraw": {
+        "l": "Disegna i toni",
+        "h": "Pannello dentro la carta, nel ripasso e nel Ripasso infinito (si accende anche dall'interruttore sulla carta): disegni i toni o scrivi il pinyin, e sulle carte Produzione e Ascolto prima il carattere. «Verifica» suggerisce una valutazione e la confermi tu. Nel Ripasso infinito gli esiti vanno solo nelle statistiche."
+      },
+      "rvWrite": {
+        "l": "Scrittura obbligatoria",
+        "h": "Nel ripasso il pannello «Disegna i toni» è aperto su ogni carta (l'interruttore sulla carta lo chiude solo per quella). Vedi la traduzione (o senti l'audio): scrivi il carattere, poi i toni. Vedi il carattere: scrivi pinyin e toni. L'esito suggerisce una valutazione e la confermi tu."
+      },
+      "pyReq": {
+        "l": "Richiedi il pinyin negli esercizi di produzione",
+        "h": "Acceso: dove scegli qui sotto devi scrivere anche il pinyin con i toni, con le lettere nel pannello dei toni. Nel ripasso (carte Ascolto) il pannello si apre da solo: prima il carattere, poi pinyin e toni."
+      },
+      "pyReqT": {
+        "l": "Pinyin richiesto in",
+        "h": "Esercizi in cui vale «Richiedi il pinyin». Di solito tutti insieme."
+      },
+      "infMode": {
+        "l": "Ripasso infinito: selezione delle carte",
+        "h": "Personalizzata: prima le parole difficili, poi le più vecchie e gli errori recenti, secondo le statistiche. Casuale: carte a caso tra quelle dei filtri. Non cambia mai il ripasso classico."
+      },
+      "flt": {
+        "l": "Barra dei filtri",
+        "h": "Filtro comune di Statistiche, ripasso, Ripasso infinito e Scrittura: si cambia dalla barra, non da qui."
+      },
+      "hskAuto": {
+        "l": "Parole nuove automatiche dalla lista HSK",
+        "h": "Quando finiscono le parole nuove, l'app aggiunge le successive della lista HSK 3.0 (prima tutto HSK 1, poi HSK 2…), entro il limite di nuove carte al giorno. Le parole che hai già vengono saltate. Traduzioni in inglese."
+      },
+      "mixEvery": {
+        "l": "Una carta nuova ogni quanti ripassi",
+        "h": "Nella sessione le carte nuove si alternano ai ripassi."
+      },
+      "spacing": {
+        "l": "Distanza tra versioni della stessa parola",
+        "h": "Quante carte almeno tra due versioni della stessa parola nella stessa sessione. 0 = nessun vincolo."
+      },
+      "skillOrder": {
+        "l": "Ordine di sblocco delle versioni",
+        "h": "Una versione si sblocca dopo la precedente, in questo ordine."
+      },
+      "skillGap": {
+        "l": "Giorni minimi tra una versione e la successiva",
+        "h": "Una versione nuova non arriva mai lo stesso giorno della precedente."
+      },
+      "dayStart": {
+        "l": "Il giorno di studio inizia alle",
+        "h": "Ora in cui ripartono i conteggi del giorno: chi studia dopo mezzanotte resta nel giorno precedente."
+      },
+      "sessionMax": {
+        "l": "Durata massima della sessione (minuti)",
+        "h": "Dopo questo tempo di studio continuo l'app propone una pausa. 0 = nessun limite."
+      },
+      "excl": {
+        "l": "Categorie escluse dalle sessioni",
+        "h": "Le parole di queste categorie non entrano nel ripasso né negli esercizi."
+      },
+      "skills": {
+        "l": "Versioni attive",
+        "h": "Ogni parola si studia in più versioni, ognuna con il proprio ripasso. I limiti giornalieri contano le carte-versione: la stessa parola in Riconoscimento e in Produzione vale due carte."
+      },
+      "faces_recognition": {
+        "l": "Carta «Riconoscimento»: fronte e retro",
+        "h": "Cosa mostrare oltre a carattere sul fronte e al carattere sul retro."
+      },
+      "faces_production": {
+        "l": "Carta «Produzione»: fronte e retro",
+        "h": "Cosa mostrare oltre a traduzione sul fronte e al carattere sul retro."
+      },
+      "faces_pinyin": {
+        "l": "Carta «Pinyin»: fronte e retro",
+        "h": "Cosa mostrare oltre a carattere sul fronte e al carattere sul retro."
+      },
+      "faces_listening": {
+        "l": "Carta «Ascolto»: fronte e retro",
+        "h": "Cosa mostrare oltre a solo audio sul fronte e al carattere sul retro."
+      },
+      "imgAuto": {
+        "l": "Immagini automatiche",
+        "h": "Sul retro, nell'approfondimento e nella scheda compare una foto da Wikimedia Commons. Le immagini restano solo su questo dispositivo e non vanno nel cloud."
+      },
+      "imgOffline": {
+        "l": "Immagini da preparare offline",
+        "h": "Più immagini restano pronte offline, ma occupano più spazio e più dati sulla prima sincronizzazione."
+      },
+      "types": {
+        "l": "Tipi di esercizio attivi",
+        "h": "Gli esercizi a scelta usano solo i tipi spuntati."
+      },
+      "hskZoom": {
+        "l": "Griglia HSK: dimensione dei riquadri",
+        "h": "Nelle Statistiche, Parole HSK. Riquadri grandi mostrano anche il pinyin."
+      },
+      "sounds": {
+        "l": "Suoni",
+        "h": "Un breve suono per la risposta giusta e uno per quella sbagliata, in Speedy match e nel Quiz."
+      },
+      "choices": {
+        "l": "Risposte sbagliate nelle domande a scelta",
+        "h": "Quante alternative sbagliate (esche) accanto a quella giusta."
+      },
+      "exTime": {
+        "l": "Tempo per rispondere (secondi)",
+        "h": "Nelle domande a scelta, allo scadere la risposta conta come sbagliata. 0 = senza tempo."
+      },
+      "flashMs": {
+        "l": "Durata del riscontro in Accoppia (millisecondi)",
+        "h": "Per quanto restano colorate le due tessere dopo un tentativo."
+      },
+      "ro_max": {
+        "l": "Riordina: parole al massimo",
+        "h": "Frasi più lunghe sono più difficili."
+      },
+      "ro_decoys": {
+        "l": "Riordina: tessere-esca",
+        "h": "Parole in più che non fanno parte della frase."
+      },
+      "ro_py": {
+        "l": "Riordina: pinyin sulle tessere",
+        "h": "Aiuta a leggere le parole che non conosci ancora."
+      },
+      "ro_it": {
+        "l": "Riordina: traduzione italiana come aiuto",
+        "h": "Mostra il significato della frase da ricomporre."
+      },
+      "theme": {
+        "l": "Tema",
+        "h": "Chiaro, scuro, oppure come il sistema."
+      },
+      "accent": {
+        "l": "Colore di accento",
+        "h": "Colore dei pulsanti attivi e delle evidenziazioni."
+      },
+      "zhSize": {
+        "l": "Dimensione dei caratteri cinesi sulla carta",
+        "h": "Ingrandisci se i tratti sono difficili da distinguere."
+      },
+      "density": {
+        "l": "Densità",
+        "h": "Compatta mostra più elementi sullo schermo."
+      },
+      "motion": {
+        "l": "Animazioni",
+        "h": "Ridotte toglie le transizioni (utile se danno fastidio). Automatico segue l'impostazione del sistema."
+      },
+      "tones": {
+        "l": "Colori dei toni nel pinyin",
+        "h": "Ogni tono ha il suo colore: aiuta a ricordarlo."
+      },
+      "voice": {
+        "l": "Voce cinese",
+        "h": "Le voci disponibili dipendono dal dispositivo."
+      },
+      "rate": {
+        "l": "Velocità della voce",
+        "h": "Più lenta aiuta a distinguere i toni."
+      },
+      "autoplay": {
+        "l": "Riproduzione automatica",
+        "h": "Pronuncia la parola da sola quando compare la faccia scelta. La versione Ascolto parla sempre sul fronte."
+      },
+      "gest_lb": {
+        "l": "Gesto: trascina verso sinistra in basso",
+        "h": "Valutazione data da questo gesto."
+      },
+      "gest_lt": {
+        "l": "Gesto: trascina verso sinistra in alto",
+        "h": "Valutazione data da questo gesto."
+      },
+      "gest_rb": {
+        "l": "Gesto: trascina verso destra in basso",
+        "h": "Valutazione data da questo gesto."
+      },
+      "gest_rt": {
+        "l": "Gesto: trascina verso destra in alto",
+        "h": "Valutazione data da questo gesto."
+      },
+      "swipe": {
+        "l": "Sensibilità dei gesti",
+        "h": "Quanto trascinare la carta perché valga come valutazione: meno pixel = più sensibile."
+      },
+      "keys_1": {
+        "l": "Tasto: Valutazione 1 (non la so)",
+        "h": "Tocca il riquadro e premi il tasto da usare."
+      },
+      "keys_2": {
+        "l": "Tasto: Valutazione 2 (la so poco)",
+        "h": "Tocca il riquadro e premi il tasto da usare."
+      },
+      "keys_3": {
+        "l": "Tasto: Valutazione 3 (abbastanza bene)",
+        "h": "Tocca il riquadro e premi il tasto da usare."
+      },
+      "keys_4": {
+        "l": "Tasto: Valutazione 4 (facile)",
+        "h": "Tocca il riquadro e premi il tasto da usare."
+      },
+      "keys_flip": {
+        "l": "Tasto: Gira la carta",
+        "h": "Tocca il riquadro e premi il tasto da usare."
+      },
+      "keys_undo": {
+        "l": "Tasto: Annulla l'ultima risposta",
+        "h": "Tocca il riquadro e premi il tasto da usare."
+      },
+      "vibrate": {
+        "l": "Vibrazione",
+        "h": "Breve vibrazione a ogni valutazione, sui telefoni che la supportano."
+      },
+      "prompt": {
+        "l": "Testo del prompt per l'AI",
+        "h": "Il testo che precede l'elenco delle bozze quando premi «Copia tutto per l'AI». Quello consigliato produce il formato che l'app sa leggere."
+      },
+      "aiFmt": {
+        "l": "Formato dell'elenco copiato",
+        "h": "Cosa copiare di ogni bozza."
+      }
+    },
+    "opt": {
+      "tnMode": {
+        "solo": "Solo tono",
+        "lettere": "Lettere + tono"
+      },
+      "pyReqT": {
+        "listening": "Ripasso: carte Ascolto",
+        "pinyin": "Scrittura: testo da pinyin"
+      },
+      "infMode": {
+        "cal": "Personalizzata (segue le statistiche)",
+        "rnd": "Casuale"
+      },
+      "dayStart": {
+        "0": "0:00",
+        "1": "1:00",
+        "2": "2:00",
+        "3": "3:00",
+        "4": "4:00",
+        "5": "5:00",
+        "6": "6:00"
+      },
+      "types": {
+        "match": "Accoppia le parole",
+        "py": "Pinyin",
+        "tone": "Toni",
+        "tr": "Caratteri → traduzione",
+        "sent": "Traduzione → frase cinese"
+      },
+      "hskZoom": {
+        "s": "Piccoli",
+        "m": "Medi",
+        "l": "Grandi"
+      },
+      "theme": {
+        "auto": "Automatico",
+        "light": "Chiaro",
+        "dark": "Scuro"
+      },
+      "accent": {
+        "rosso": "Rosso",
+        "blu": "Blu",
+        "verde": "Verde",
+        "viola": "Viola",
+        "arancio": "Arancio",
+        "ardesia": "Ardesia"
+      },
+      "density": {
+        "comoda": "Comoda",
+        "compatta": "Compatta"
+      },
+      "motion": {
+        "auto": "Automatico",
+        "ridotte": "Ridotte"
+      },
+      "tones": {
+        "std": "Standard",
+        "alto": "Contrasto alto",
+        "off": "Disattivati"
+      },
+      "autoplay": {
+        "off": "No",
+        "front": "Sul fronte",
+        "back": "Sul retro"
+      },
+      "gest_lb": {
+        "1": "1 · Non la so",
+        "2": "2 · La so poco",
+        "3": "3 · Abbastanza bene",
+        "4": "4 · Facile"
+      },
+      "gest_lt": {
+        "1": "1 · Non la so",
+        "2": "2 · La so poco",
+        "3": "3 · Abbastanza bene",
+        "4": "4 · Facile"
+      },
+      "gest_rb": {
+        "1": "1 · Non la so",
+        "2": "2 · La so poco",
+        "3": "3 · Abbastanza bene",
+        "4": "4 · Facile"
+      },
+      "gest_rt": {
+        "1": "1 · Non la so",
+        "2": "2 · La so poco",
+        "3": "3 · Abbastanza bene",
+        "4": "4 · Facile"
+      },
+      "aiFmt": {
+        "full": "Carattere ; pinyin ; traduzione (quello che c'è)",
+        "zh": "Solo i caratteri"
+      }
+    },
+    "sec": {
+      "cat": "Gestione categorie",
+      "rip": "Ripasso",
+      "ver": "Versioni delle carte",
+      "es": "Esercizi",
+      "scr": "Scrittura",
+      "asp": "Aspetto",
+      "aud": "Audio",
+      "ges": "Gesti e tastiera",
+      "dati": "Dati e sincronizzazione",
+      "ai": "Bozze e AI",
+      "adv": "Avanzate"
+    },
+    "v": {
+      "active": "attivo",
+      "automatic": "automatico",
+      "backOf": "Dorso",
+      "frontOf": "Fronte: {{main}}",
+      "cancel": "Annulla",
+      "changed": "modificato",
+      "filterBarNote": "La barra dei filtri della sessione è nella pagina Allenamento.",
+      "loading": "Caricamento delle impostazioni…",
+      "moveUp": "Sposta su: {{name}}",
+      "no": "no",
+      "yes": "sì",
+      "noCategories": "Nessuna categoria.",
+      "noResults": "Nessuna voce corrisponde alla ricerca.",
+      "noVoice": "Nessuna voce cinese installata su questo dispositivo.",
+      "nothingMore": "Niente altro da mostrare.",
+      "pressKey": "Premi un tasto…",
+      "profile": "Profilo",
+      "recommended": "consigliato: {{value}}",
+      "resetSection": "Ripristina consigliato",
+      "search": "Cerca nelle impostazioni…",
+      "tryVoice": "Prova la voce",
+      "voiceLabel": "Voce del dispositivo",
+      "profiles": {
+        "custom": "personalizzato",
+        "hint": {
+          "consigliato": "Valori consigliati per la maggior parte degli studenti.",
+          "intensivo": "Più nuovi lemmi e più ripasso al giorno.",
+          "rilassato": "Meno carico, sessioni più brevi.",
+          "ripasso": "Solo ripasso, nessun nuovo lemma.",
+          "custom": "Valori personalizzati: differiscono da un profilo."
+        }
+      },
+      "continue": "Continua"
     }
   },
   "update": {
