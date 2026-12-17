@@ -348,6 +348,15 @@ Da fare sul telefono.
 8. In fondo ad Allenamento: «Altri esercizi» (accoppia veloce, quiz con scelta del pinyin, traduzione, frasi) sono «in arrivo».
 9. In Immersione → **Esporta CSV** scarica i testi; **Importa CSV** li riporta. Le righe senza titolo, fonte o testo vengono saltate e numerate.
 
+## 29. Risposte a sezioni numerate: accoppiamento per numero (PR H)
+
+Da fare sul telefono.
+
+1. In Allenamento → **Scrittura dei caratteri**, crea l'esercizio e incolla una risposta con le sezioni numerate: `TESTO:` poi `1. …`, `2. …`; `PINYIN:` con gli stessi numeri; `TRADUZIONE:` con gli stessi numeri.
+2. Se il pinyin ha numeri diversi dal testo (per esempio manca il 2), compare «frase 2: manca il pinyin 2 in PINYIN». Non si applica nulla e nessuna frase viene accoppiata in ordine.
+3. Se una riga non ha il numero, compare «la riga … non ha il numero».
+4. Con i numeri giusti l'esercizio parte e ogni pinyin è quello della sua frase, anche se nella risposta arriva in un altro ordine.
+
 ## 30. Impostazioni: gruppi apribili e profili di studio (PR I)
 
 Da fare sul telefono.
@@ -358,11 +367,12 @@ Da fare sul telefono.
 4. Cambia a mano un numero (per esempio i nuovi lemmi al giorno): il profilo diventa «Personalizzato».
 5. La ritenzione obiettivo (90, 92, 85%) è indicata ma non ancora applicata.
 
-## 29. Risposte a sezioni numerate: accoppiamento per numero (PR H)
+## 31. Approfondimento, griglia di costanza, voce sintetica (PR J)
 
 Da fare sul telefono.
 
-1. In Allenamento → **Scrittura dei caratteri**, crea l'esercizio e incolla una risposta con le sezioni numerate: `TESTO:` poi `1. …`, `2. …`; `PINYIN:` con gli stessi numeri; `TRADUZIONE:` con gli stessi numeri.
-2. Se il pinyin ha numeri diversi dal testo (per esempio manca il 2), compare «frase 2: manca il pinyin 2 in PINYIN». Non si applica nulla e nessuna frase viene accoppiata in ordine.
-3. Se una riga non ha il numero, compare «la riga … non ha il numero».
-4. Con i numeri giusti l'esercizio parte e ogni pinyin è quello della sua frase, anche se nella risposta arriva in un altro ordine.
+1. Apri **Statistiche** e tocca «Approfondimento». Il primo grafico mostra una barra per giorno negli ultimi 30 giorni; la barra più a destra è oggi. Tocca una barra per la data e il numero.
+2. «Esiti per competenza» mostra una barra per ogni competenza: la percentuale di risposte Bene o Facile.
+3. «Perché la griglia può sembrare vuota» spiega la griglia di costanza.
+4. Un giorno in cui hai fatto solo ripasso infinito ora compare nella griglia e non interrompe la serie. Prima non compariva.
+5. Apri una parola senza audio importato: sotto c'è «Ascolta (voce sintetica)». La scritta accanto dice che è la voce del dispositivo, non una registrazione. Se il telefono non ha la voce, il pulsante non c'è.

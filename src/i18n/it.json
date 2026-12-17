@@ -742,6 +742,23 @@
       "overTime": "Consolidate per settimana del primo incontro",
       "overTimeLabel": "Consolidate per settimana, dalla più vecchia: {{weeks}}",
       "overTimeHint": "Ogni colonna conta le parole consolidate oggi, raggruppate per la settimana in cui le hai incontrate per la prima volta. Ultima colonna: questa settimana."
+    },
+    "backToStats": "Torna alle statistiche",
+    "deep": {
+      "open": "Approfondimento: grafici e esiti per competenza",
+      "title": "Approfondimento",
+      "intro": "Grafici disegnati direttamente nella pagina, senza librerie esterne.",
+      "perDay": "Risposte per giorno (ultimi 30 giorni)",
+      "perDayLabel": "Risposte per giorno negli ultimi 30 giorni: {{total}} in totale",
+      "perDayHint": "Ogni barra è un giorno. Passa il dito o il mouse su una barra per vedere data e numero.",
+      "today": "oggi",
+      "accuracy": "Esiti per competenza (ultimi 30 giorni)",
+      "none": "Nessuna risposta negli ultimi 30 giorni.",
+      "barLabel": "{{percent}}% corrette su {{total}} risposte",
+      "barValue": "{{percent}}% ({{total}})",
+      "accuracyHint": "Corretta = Bene o Facile.",
+      "gridTitle": "Perché la griglia può sembrare vuota",
+      "gridText": "La griglia di costanza conta i giorni in cui hai risposto, sia nel ripasso normale sia nel ripasso infinito. Un giorno con solo ripasso infinito compare, e non interrompe la serie."
     }
   },
   "legacy": {
@@ -1335,5 +1352,9 @@
       "limit": "Le parole nuove sono i caratteri senza corrispondenza nell'archivio: una parola sconosciuta di più caratteri compare come singoli caratteri; aggiungila da Bozze.",
       "save": "Salva testo"
     }
+  },
+  "voice": {
+    "listen": "Ascolta (voce sintetica)",
+    "disclaimer": "Voce sintetica del dispositivo: non è una registrazione."
   }
 }

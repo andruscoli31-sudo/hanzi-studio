@@ -1,5 +1,6 @@
-// Audio del lemma: lettore dell'audio importato (niente sintesi vocale), elenco con fonte e licenza, nuova importazione.
+// Audio del lemma: lettore dell'audio importato, elenco con fonte e licenza, nuova importazione; senza audio, voce sintetica dichiarata.
 import { useState } from 'react';
+import { SyntheticVoiceButton } from '../../app/SyntheticVoiceButton';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Trash2 } from 'lucide-react';
@@ -21,17 +22,20 @@ import { AudioMetaFields } from '../listening/AudioMetaFields';
 import { EMPTY_META, draftToMeta } from '../listening/metaDraft';
 import type { MetaDraft } from '../listening/metaDraft';
 
-function ListenButton({ lemmaId }: { lemmaId: string; text?: string }) {
+function ListenButton({ lemmaId, text }: { lemmaId: string; text?: string }) {
   const { t } = useTranslation();
   const { data: audio } = useRepoQuery((r) => r.listAudio(lemmaId), [lemmaId]);
   if (!audio) return null;
   const asset = wordAudio(audio);
   if (!asset) {
     return (
-      <p className="muted" data-testid="no-audio">
-        {t('listening.noAudio')}{' '}
-        <Link to="/allenamento/ascolto">{t('listening.importLink')}</Link>
-      </p>
+      <>
+        <p className="muted" data-testid="no-audio">
+          {t('listening.noAudio')}{' '}
+          <Link to="/allenamento/ascolto">{t('listening.importLink')}</Link>
+        </p>
+        {text && <SyntheticVoiceButton text={text} />}
+      </>
     );
   }
   return <AudioPlayer blob={asset.blob} label={asset.name} />;

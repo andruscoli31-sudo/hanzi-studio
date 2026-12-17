@@ -1724,7 +1724,12 @@ export class DexieArchiveRepository implements ArchiveRepository {
 
   async getStreakDays(now: Date = this.now()): Promise<number> {
     const keys = await this.db.reviews.orderBy('answeredAt').keys();
-    return streakDays(keys.map(String), now);
+    return streakDays([...keys.map(String), ...(await this.extraTimestamps())], now);
+  }
+
+  /** Momenti delle risposte del ripasso infinito (eventi non annullati): contano per costanza e serie. */
+  private async extraTimestamps(): Promise<string[]> {
+    return (await this.extraSince('')).map((e) => e.createdAt);
   }
 
   async loadStatsData(now: Date = this.now()): Promise<StatsData> {
@@ -1742,7 +1747,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
       lemmas: cache.indexed.map((i) => i.lemma),
       states,
       reviews,
-      reviewTimestamps: keys.map(String),
+      // Le risposte regolari (indice) più quelle del ripasso infinito: un giorno di sola revisione extra conta.
+      reviewTimestamps: [...keys.map(String), ...(await this.extraTimestamps())],
       sessions,
       extra: (await this.extraSince(monthStart)).map((e) => ({
         at: e.createdAt,

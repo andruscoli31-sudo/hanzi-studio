@@ -316,6 +316,9 @@ export function StatsPage() {
     <section className="stats">
       <h1>{t('nav.stats')}</h1>
       <p className="muted">{t('stats.intro')}</p>
+      <p>
+        <Link to="/statistiche/approfondimento">{t('stats.deep.open')}</Link>
+      </p>
 
       <div className="stats__grid">
         <div className="card" aria-labelledby="stats-summary">
