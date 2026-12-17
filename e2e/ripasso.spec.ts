@@ -322,9 +322,13 @@ test('R1: swipe diagonale (destra-basso = Bene) e tastiera (Z annulla, Invio gir
 
   await page.keyboard.press('z');
   await expect(progress(page)).toContainText('0/');
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
-  await page.waitForTimeout(100);
+  // Dopo l'annullamento la carta può essere ancora in aggiornamento: Invio si ripete finché gira.
+  await expect(async () => {
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible({
+      timeout: 500,
+    });
+  }).toPass();
   await page.keyboard.press('1');
   await expect(progress(page)).toContainText('1/');
   await page.keyboard.press('Backspace');

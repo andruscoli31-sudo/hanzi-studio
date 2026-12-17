@@ -485,3 +485,13 @@ Da provare dal telefono:
 3. Sopra il grafico «Ripassi per giorno» c'è il menu «Periodo»: Mese (predefinito), ultimi 14 o 7 giorni.
 
 Fuori da questa PR: riquadri «corrette SRS %», «corrette esercizi %», «giorni di serie» e «saltate per ora» (non hanno un elenco di parole); il periodo non cambia i riquadri del riepilogo, solo il grafico dei ripassi per giorno.
+
+## 41. Foglio della parola: ripasso per versione e note (PR N2)
+
+Automatici: `e2e/foglio-parola.spec.ts` esteso (scheda «Ripasso per versione» con «non ancora studiata»; «Nessuna nota.»).
+
+Da provare dal telefono:
+
+1. Pressione prolungata sulla carta: nel foglio c'è «Ripasso per versione» con una riga per competenza.
+2. Una competenza non ancora studiata dice «non ancora studiata»; una studiata mostra fase, prossimo ripasso, ripassi ed errori.
+3. «Note» mostra il testo della nota del lemma, o «Nessuna nota.».

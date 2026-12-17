@@ -28,6 +28,12 @@ test('pressione prolungata sulla carta apre il foglio; preferita e archivia dall
   await expect(sheet).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Modifica' })).toBeVisible();
   await expect(sheet.getByRole('link', { name: 'Approfondisci' })).toBeVisible();
+  // Ripasso per versione: parola non ancora studiata; note vuote.
+  await expect(
+    sheet.getByRole('heading', { name: 'Ripasso per versione' }),
+  ).toBeVisible();
+  await expect(sheet.getByText('non ancora studiata').first()).toBeVisible();
+  await expect(sheet.getByText('Nessuna nota.')).toBeVisible();
 
   // Preferita: il pulsante si segna come attivo.
   await sheet.getByRole('button', { name: 'Preferita', exact: true }).click();
