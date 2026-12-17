@@ -18,6 +18,9 @@ import { copyText } from '../../app/clipboard';
 import { averageHskLevel, fillPrompt, selectionText } from '../../core/drafts';
 import type { HskLevel } from '../../core/model';
 import { LemmaGrid } from './LemmaGrid';
+import { masteryOf } from '../../core/mastery';
+import type { Mastery } from '../../core/mastery';
+import type { SrsState } from '../../core/model';
 import { categoryLabel, categoryTree } from './labels';
 
 const SORTS: SortKey[] = ['createdAt', 'updatedAt', 'pinyin', 'simplified'];
@@ -55,6 +58,17 @@ export function ArchiveListPage() {
   const params = useMemo(() => readParams(sp), [sp]);
   const { data: items } = useRepoQuery((r) => r.search(params), [params]);
   const { data: categories = [] } = useRepoQuery((r) => r.listCategories(), []);
+  // Stati di memoria di tutte le competenze, per il colore di padronanza delle carte.
+  const { data: study } = useRepoQuery((r) => r.loadStudyData(), []);
+  const masteryById = useMemo(() => {
+    const byLemma = new Map<string, SrsState[]>();
+    for (const s of study?.states ?? []) {
+      const list = byLemma.get(s.lemmaId) ?? [];
+      list.push(s);
+      byLemma.set(s.lemmaId, list);
+    }
+    return (id: string): Mastery => masteryOf(byLemma.get(id) ?? []);
+  }, [study]);
   const { data: tags = [] } = useRepoQuery((r) => r.listTags(), []);
   const cats = categories.map((c) => c.category);
   const activeFilters = [
@@ -351,6 +365,7 @@ export function ArchiveListPage() {
           categoryName={categoryName}
           selected={selected}
           onToggle={toggleCard}
+          masteryOf={masteryById}
         />
       )}
     </section>

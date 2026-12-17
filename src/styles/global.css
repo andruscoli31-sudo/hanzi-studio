@@ -2439,7 +2439,7 @@ select.input {
 .lemma-grid {
   --card-w: 9rem;
   display: grid;
-  grid-template-rows: repeat(3, auto);
+  grid-template-rows: repeat(var(--rows, 3), auto);
   grid-auto-flow: column;
   grid-auto-columns: var(--card-w);
   gap: 0.6rem;
@@ -2526,4 +2526,29 @@ select.input {
 .lemma-grid-zoom input[type='range'] {
   width: min(60vw, 14rem);
   accent-color: var(--accent, #e07a6b);
+}
+
+/* Carta non avviata: fondo neutro. Diamante: riflesso lucido e leggero movimento (rispetta la riduzione animazioni). */
+.vcard {
+  background: var(--surface-2, #262626);
+}
+.vcard--diamond {
+  background: linear-gradient(135deg, #eaf6ff 0%, #9fd0f5 35%, #fbfdff 55%, #8fb9e0 100%);
+  color: #0f2236;
+  background-size: 200% 200%;
+  animation: diamond-shine 6s ease-in-out infinite;
+}
+@keyframes diamond-shine {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vcard--diamond {
+    animation: none;
+  }
 }

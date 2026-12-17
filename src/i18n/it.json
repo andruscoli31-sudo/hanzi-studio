@@ -600,9 +600,13 @@
     "grid": {
       "zoom": "Zoom",
       "columns": "{{count}} colonne",
-      "hint": "Scorri in orizzontale o pizzica per ingrandire e rimpicciolire. {{rows}} righe.",
+      "hint": "Scorri in orizzontale o pizzica per cambiare il numero di righe.",
       "select": "Seleziona {{zh}}",
-      "noCategory": "Senza categoria"
+      "noCategory": "Senza categoria",
+      "zoomIn": "Zoom avanti (carte più grandi)",
+      "zoomOut": "Zoom indietro (più righe)",
+      "rows": "{{count}} righe",
+      "scroll": "Scorri la griglia"
     }
   },
   "lemma": {
