@@ -348,6 +348,16 @@ Da fare sul telefono.
 8. In fondo ad Allenamento: «Altri esercizi» (accoppia veloce, quiz con scelta del pinyin, traduzione, frasi) sono «in arrivo».
 9. In Immersione → **Esporta CSV** scarica i testi; **Importa CSV** li riporta. Le righe senza titolo, fonte o testo vengono saltate e numerate.
 
+## 30. Impostazioni: gruppi apribili e profili di studio (PR I)
+
+Da fare sul telefono.
+
+1. Apri **Impostazioni**. Le sezioni sono gruppi che si aprono e chiudono: «Aspetto e visualizzazione», «Ripasso e obiettivi», «Dati e backup».
+2. In «Ripasso e obiettivi» ci sono i **Profili di studio**: Consigliato, Intensivo, Rilassato, Solo ripasso. Tocca un profilo: diventa quello attivo e cambiano i nuovi lemmi al giorno e i ripassi extra.
+3. Rilassato imposta anche la pausa ogni 20 minuti.
+4. Cambia a mano un numero (per esempio i nuovi lemmi al giorno): il profilo diventa «Personalizzato».
+5. La ritenzione obiettivo (90, 92, 85%) è indicata ma non ancora applicata.
+
 ## 29. Risposte a sezioni numerate: accoppiamento per numero (PR H)
 
 Da fare sul telefono.

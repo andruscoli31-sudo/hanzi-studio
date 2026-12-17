@@ -41,6 +41,9 @@ export async function loadStudySettings(repo: ArchiveRepository): Promise<StudyS
   return readStudySettings((k) => values.get(k), isPhone());
 }
 
+/** Evento della finestra: le impostazioni del ripasso sono cambiate (le altre schermate le rileggono). */
+export const STUDY_SETTINGS_EVENT = 'hanzi-study-settings';
+
 export async function saveStudySettings(
   repo: ArchiveRepository,
   patch: Partial<StudySettings>,
@@ -73,11 +76,16 @@ export function useStudySettings(): {
 
   useEffect(() => {
     let alive = true;
-    void loadStudySettings(repo).then((s) => {
-      if (alive) setSettings(s);
-    });
+    const load = () =>
+      void loadStudySettings(repo).then((s) => {
+        if (alive) setSettings(s);
+      });
+    load();
+    // Più schermate mostrano le stesse impostazioni (per esempio profili e campi): si ricaricano insieme.
+    window.addEventListener(STUDY_SETTINGS_EVENT, load);
     return () => {
       alive = false;
+      window.removeEventListener(STUDY_SETTINGS_EVENT, load);
     };
   }, [repo]);
 
@@ -87,6 +95,7 @@ export function useStudySettings(): {
       setSettings((prev) => (prev ? { ...prev, ...patch } : prev));
       await saveStudySettings(repo, patch);
       setSettings(await loadStudySettings(repo));
+      window.dispatchEvent(new Event(STUDY_SETTINGS_EVENT));
     },
     [repo],
   );
