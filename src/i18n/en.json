@@ -411,21 +411,24 @@
       "recall": "Recall",
       "listening": "Listening",
       "pinyin": "Pinyin",
-      "cloze": "Fill in the blank"
+      "cloze": "Fill in the blank",
+      "writing": "Writing"
     },
     "competencyHint": {
       "recognition": "character → meaning",
       "recall": "meaning → character",
       "listening": "audio → word",
       "pinyin": "word → pinyin with tones",
-      "cloze": "use in a sentence"
+      "cloze": "use in a sentence",
+      "writing": "handwriting, stroke by stroke"
     },
     "prompt": {
       "recognition": "What does it mean?",
       "recall": "Which word means this?",
       "listening": "Listen and choose the word.",
       "pinyin": "What is the pinyin, with tones?",
-      "cloze": "Complete the sentence with the right word."
+      "cloze": "Complete the sentence with the right word.",
+      "writing": "Write the character with the strokes in the right order."
     },
     "reveal": "Show the answer",
     "answer": "Answer",
@@ -676,5 +679,35 @@
     "unknownKindCases_one": "Type “{{kind}}”: {{count}} case, saved as it is",
     "unknownKindCases_other": "Type “{{kind}}”: {{count}} cases, saved as they are",
     "competencyNote": "All imported review states and reviews go to the recognition skill. The other skills start as new."
+  },
+  "writing": {
+    "areaLabel": "Writing area: draw the strokes with your finger or the mouse",
+    "charOf": "Character {{n}} of {{total}}",
+    "strokes": "strokes {{done}} of {{total}}",
+    "strokeOk": "Stroke {{n}} of {{total}} correct",
+    "undoStroke": "Clear last stroke",
+    "clear": "Clear all",
+    "fullScreen": "Full screen",
+    "halfScreen": "Half screen",
+    "giveUp": "I don’t know",
+    "undone": "Last stroke cleared",
+    "cleared": "Writing area cleared",
+    "mistake": {
+      "order": "Stroke {{n}}: this stroke comes later (order error)",
+      "direction": "Stroke {{n}}: wrong direction",
+      "shape": "Stroke {{n}}: shape not recognised, try again"
+    },
+    "correct": "Correct",
+    "wrong": "Wrong",
+    "graphicError": "graphic error (stroke order or direction)",
+    "counts": "order {{order}}, direction {{direction}}, shape {{shape}}, hints {{hints}}",
+    "reference": "Correct character: {{char}} ({{pinyin}})",
+    "showOrder": "Show stroke order",
+    "candidates": "On-device recognition reads these candidates: pick one to compare it.",
+    "matches": "{{char}} ({{pinyin}}) is the expected character.",
+    "differs": "{{char}} ({{pinyin}}) is not the expected character: it was {{expected}} ({{expectedPinyin}}).",
+    "recognitionTime": "Recognition: {{ms}} ms",
+    "noData": "Stroke data not available for this character (needed once online).",
+    "feedbackWrong": "Wrong. The correct character is {{word}} ({{pinyin}})."
   }
 }

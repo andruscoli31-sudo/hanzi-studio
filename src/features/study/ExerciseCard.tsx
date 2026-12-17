@@ -1,15 +1,18 @@
-// Scheda di un esercizio: domanda, opzioni, risposta rivelata e spiegazione, per ciascuna delle cinque modalità.
+// Scheda di un esercizio: domanda, opzioni, risposta rivelata e spiegazione, per ciascuna delle sei modalità.
 import { Check, Volume2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Pinyin } from '../../app/Pinyin';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
+import type { WritingOutcome } from '../../core/handwriting';
 import type { Lemma } from '../../core/model';
+import { WritingPad } from './WritingPad';
 
 /** Fase dell'esercizio: domanda, risposta rivelata (voto libero), scelta fatta (giusta o sbagliata). */
 export type Phase =
   | { kind: 'question' }
   | { kind: 'revealed' }
-  | { kind: 'chosen'; optionId: string; correct: boolean };
+  | { kind: 'chosen'; optionId: string; correct: boolean }
+  | { kind: 'written'; outcome: WritingOutcome };
 
 interface Props {
   exercise: Exercise;
@@ -18,7 +21,15 @@ interface Props {
   onChoose: (option: ExerciseOption) => void;
   onPlay: () => void;
   audioProblem: boolean;
+  /** Scrittura a mano: esito dell'area di scrittura. */
+  onWritten?: (outcome: WritingOutcome) => void;
+  /** Caratteri dell'archivio tra cui cercare i candidati della scrittura. */
+  writingPool?: readonly string[];
+  pinyinOf?: ReadonlyMap<string, string>;
 }
+
+const NO_CHARS: readonly string[] = [];
+const NO_PINYIN: ReadonlyMap<string, string> = new Map();
 
 const meaning = (l: Lemma) => l.meaningsIt.join('; ');
 
@@ -46,6 +57,9 @@ export function ExerciseCard({
   onChoose,
   onPlay,
   audioProblem,
+  onWritten,
+  writingPool = NO_CHARS,
+  pinyinOf = NO_PINYIN,
 }: Props) {
   const { t } = useTranslation();
   const { competency, lemma, kind, options, cloze } = exercise;
@@ -65,7 +79,7 @@ export function ExerciseCard({
           {lemma.simplified}
         </div>
       )}
-      {competency === 'recall' && (
+      {(competency === 'recall' || competency === 'writing') && (
         <>
           <p className="exercise__meaning exercise__meaning--big">{meaning(lemma)}</p>
           {lemma.partOfSpeech && (
@@ -109,6 +123,17 @@ export function ExerciseCard({
       )}
       {competency === 'cloze' && cloze && (
         <p className="exercise__translation">{cloze.example.translationIt}</p>
+      )}
+
+      {competency === 'writing' && (
+        <WritingPad
+          key={lemma.id}
+          word={lemma.simplified}
+          wordPinyin={lemma.pinyin}
+          poolChars={writingPool}
+          pinyinOf={pinyinOf}
+          onDone={(o) => onWritten?.(o)}
+        />
       )}
 
       {/* Opzioni */}
@@ -159,7 +184,7 @@ export function ExerciseCard({
         </ul>
       )}
 
-      {!answered && (
+      {!answered && competency !== 'writing' && (
         <button
           type="button"
           className="button button--secondary exercise__reveal"
@@ -173,7 +198,7 @@ export function ExerciseCard({
       {/* Risposta */}
       {answered && (
         <div className="exercise__back" role="group" aria-label={t('study.answer')}>
-          {competency !== 'cloze' && (
+          {competency !== 'cloze' && competency !== 'writing' && (
             <AnswerBlock lemma={lemma} pinyinAlways={competency === 'pinyin'} />
           )}
           {competency === 'cloze' && cloze && (

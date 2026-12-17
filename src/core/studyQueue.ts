@@ -1,4 +1,5 @@
 // Costruzione della coda di ripasso: ordine lessicografico (scadenze, errori, debolezze, nuovi) con vincoli di varietà.
+import { charsToWrite } from './handwriting';
 import { COMPETENCIES } from './model';
 import type { Competency, Lemma, ReviewRecord, SrsState } from './model';
 
@@ -91,6 +92,9 @@ export function maxItemsFor(sessionMinutes: number, avgMs: number): number {
   );
 }
 
+const isWritable = (s: string) =>
+  s.length > 0 && charsToWrite(s).length === [...s].length;
+
 const COMP_INDEX = new Map(COMPETENCIES.map((c, i) => [c, i]));
 
 /** Modalità in cui si può proporre il lemma. */
@@ -102,6 +106,8 @@ function isEligible(
 ): boolean {
   if (!opts.enabled.includes(competency)) return false;
   if (competency === 'cloze') return data.clozeLemmaIds.has(lemma.id);
+  // Scrittura: solo lemmi fatti tutti di caratteri cinesi (i dati dei tratti esistono solo per quelli).
+  if (competency === 'writing') return isWritable(lemma.simplified);
   if (competency === 'listening')
     return opts.speechAvailable || data.audioLemmaIds.has(lemma.id);
   return true;

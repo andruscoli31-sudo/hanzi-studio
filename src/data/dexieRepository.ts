@@ -1065,6 +1065,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
           responseMs: Math.max(0, Math.round(input.responseMs)),
           sessionId: input.sessionId,
           previousState: previous,
+          ...(input.writing && input.competency === 'writing'
+            ? { writing: input.writing }
+            : {}),
         };
         await db.srsStates.put(state);
         await db.reviews.add(review);
@@ -1082,6 +1085,14 @@ export class DexieArchiveRepository implements ArchiveRepository {
           rating: input.rating,
           responseMs: review.responseMs,
           sessionId: input.sessionId,
+          ...(review.writing
+            ? {
+                writing: {
+                  correct: review.writing.correct,
+                  graphicError: review.writing.graphicError,
+                },
+              }
+            : {}),
           due: state.due,
           first: previous === null,
         });

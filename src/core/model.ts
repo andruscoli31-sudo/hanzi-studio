@@ -1,4 +1,5 @@
 // Tipi del modello dati: lemma, frase d'esempio, categoria, tag, audio, ripasso SRS, evento, istantanea dell'archivio.
+import type { WritingOutcome } from './handwriting';
 
 export const PARTS_OF_SPEECH = [
   'noun',
@@ -141,6 +142,7 @@ export const COMPETENCIES = [
   'listening', // audio → parola
   'pinyin', // parola → pinyin con toni
   'cloze', // frase con lacuna
+  'writing', // significato → scrittura a mano, tratto per tratto (fase 5)
 ] as const;
 export type Competency = (typeof COMPETENCIES)[number];
 
@@ -199,6 +201,8 @@ export interface ReviewRecord {
   legacyId?: string;
   /** Campi originali del log della vecchia app (tipo k, voto g, esito ok, n). */
   legacy?: LegacyReviewData;
+  /** Esito della scrittura a mano (solo conteggi e candidati, mai i tratti). Non indicizzato. */
+  writing?: WritingOutcome;
 }
 
 export type SessionMode = 'today' | 'train';

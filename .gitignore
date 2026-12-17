@@ -14,3 +14,6 @@ playwright-report
 # Stessi controlli senza distinguere maiuscole e minuscole (per esempio HanziSRS-Backup.json).
 *[Bb][Aa][Cc][Kk][Uu][Pp]*.json
 *[Hh][Aa][Nn][Zz][Ii][Ss][Rr][Ss]*.json
+
+# Dati dei tratti copiati da node_modules/hanzi-writer-data (npm run strokes): non nel repository.
+public/strokes/

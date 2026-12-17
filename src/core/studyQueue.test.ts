@@ -155,7 +155,18 @@ describe('ordine lessicografico dei gruppi', () => {
       listening: 0,
       pinyin: 0,
       cloze: 0,
+      writing: 0,
     });
+  });
+
+  it('scrittura: solo per i lemmi fatti tutti di caratteri cinesi', () => {
+    const lemmas = [lemma(0, { simplified: '字' }), lemma(1, { simplified: 'T恤' })];
+    const states = [state('l0', 'writing'), state('l1', 'writing')];
+    const plan = buildSessionPlan(
+      data({ lemmas, states }),
+      opts({ enabled: ['writing'], speechAvailable: false }),
+    );
+    expect(plan.dueByCompetency.writing).toBe(1);
   });
 });
 

@@ -411,21 +411,24 @@
       "recall": "Recupero",
       "listening": "Ascolto",
       "pinyin": "Pinyin",
-      "cloze": "Frase con lacuna"
+      "cloze": "Frase con lacuna",
+      "writing": "Scrittura"
     },
     "competencyHint": {
       "recognition": "carattere → significato",
       "recall": "significato → carattere",
       "listening": "audio → parola",
       "pinyin": "parola → pinyin con toni",
-      "cloze": "uso in una frase"
+      "cloze": "uso in una frase",
+      "writing": "scrittura a mano, tratto per tratto"
     },
     "prompt": {
       "recognition": "Che cosa significa?",
       "recall": "Quale parola significa questo?",
       "listening": "Ascolta e scegli la parola.",
       "pinyin": "Qual è il pinyin, con i toni?",
-      "cloze": "Completa la frase con la parola giusta."
+      "cloze": "Completa la frase con la parola giusta.",
+      "writing": "Scrivi il carattere con i tratti nell’ordine giusto."
     },
     "reveal": "Mostra la risposta",
     "answer": "Risposta",
@@ -676,5 +679,35 @@
     "unknownKindCases_one": "Tipo «{{kind}}»: {{count}} caso, salvato com’è",
     "unknownKindCases_other": "Tipo «{{kind}}»: {{count}} casi, salvati come sono",
     "competencyNote": "Tutti gli stati e i ripassi importati vanno alla competenza riconoscimento. Le altre competenze partono come nuove."
+  },
+  "writing": {
+    "areaLabel": "Area di scrittura: disegna i tratti con il dito o con il mouse",
+    "charOf": "Carattere {{n}} di {{total}}",
+    "strokes": "tratti {{done}} di {{total}}",
+    "strokeOk": "Tratto {{n}} di {{total}} giusto",
+    "undoStroke": "Cancella ultimo tratto",
+    "clear": "Cancella tutto",
+    "fullScreen": "Schermo intero",
+    "halfScreen": "Metà schermo",
+    "giveUp": "Non lo so",
+    "undone": "Ultimo tratto cancellato",
+    "cleared": "Area di scrittura vuota",
+    "mistake": {
+      "order": "Tratto {{n}}: questo tratto viene dopo (errore di ordine)",
+      "direction": "Tratto {{n}}: direzione sbagliata",
+      "shape": "Tratto {{n}}: forma non riconosciuta, riprova"
+    },
+    "correct": "Corretto",
+    "wrong": "Sbagliato",
+    "graphicError": "errore grafico (ordine o direzione dei tratti)",
+    "counts": "ordine {{order}}, direzione {{direction}}, forma {{shape}}, suggerimenti {{hints}}",
+    "reference": "Carattere corretto: {{char}} ({{pinyin}})",
+    "showOrder": "Mostra l’ordine dei tratti",
+    "candidates": "Il riconoscimento sul dispositivo legge questi candidati: scegline uno per confrontarlo.",
+    "matches": "{{char}} ({{pinyin}}) è il carattere atteso.",
+    "differs": "{{char}} ({{pinyin}}) non è il carattere atteso: era {{expected}} ({{expectedPinyin}}).",
+    "recognitionTime": "Riconoscimento: {{ms}} ms",
+    "noData": "Dati dei tratti non disponibili per questo carattere (servono una volta in linea).",
+    "feedbackWrong": "Sbagliato. Il carattere corretto è {{word}} ({{pinyin}})."
   }
 }

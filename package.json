@@ -1,23 +1,28 @@
 {
   "name": "hanzi-studio",
   "private": true,
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "description": "App per lo studio del cinese mandarino (PWA, offline-first)",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build && node scripts/copia-404.mjs",
+    "build": "npm run typecheck && node scripts/copia-tratti.mjs && vite build && node scripts/copia-404.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "strokes": "node scripts/copia-tratti.mjs",
+    "predev": "npm run strokes",
+    "pretest:e2e": "npm run strokes"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
     "dexie": "^4.4.7",
+    "hanzi-writer": "^3.7.3",
+    "hanzi-writer-data": "^2.0.1",
     "i18next": "^27.2.13",
     "lucide-react": "^1.93.0",
     "react": "^19.3.1",

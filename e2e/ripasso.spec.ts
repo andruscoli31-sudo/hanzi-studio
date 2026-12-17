@@ -11,6 +11,12 @@ async function answerCurrent(
   rating: 'Di nuovo' | 'Difficile' | 'Bene' | 'Facile',
 ) {
   const options = page.locator('.exercise__option');
+  // Scrittura a mano: qui non si disegna (c'è un test dedicato), si risponde «Non lo so» e si prosegue.
+  if ((await page.locator('.exercise').getAttribute('data-competency')) === 'writing') {
+    await page.getByRole('button', { name: 'Non lo so' }).click();
+    await page.getByRole('button', { name: 'Avanti' }).click();
+    return;
+  }
   if (await options.count()) {
     await options.first().click();
     // Se la scelta era sbagliata viene registrato "Di nuovo" e compare "Avanti"; altrimenti si valuta.
@@ -201,7 +207,7 @@ test('Allenamento: una sola modalità, e le risposte contano per quella competen
     withStates: { count: 8, competencies: ['recognition'] },
   });
   await page.goto('/allenamento');
-  for (const name of ['Recupero', 'Ascolto', 'Pinyin', 'Frase con lacuna']) {
+  for (const name of ['Recupero', 'Ascolto', 'Pinyin', 'Frase con lacuna', 'Scrittura']) {
     await page.getByRole('checkbox', { name: new RegExp(`^${name}`) }).uncheck();
   }
   await page.getByRole('checkbox', { name: /^Riconoscimento/ }).check();
