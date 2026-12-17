@@ -596,7 +596,14 @@
     "unfavorite": "Togli dai preferiti",
     "favoritesOnly": "Solo preferiti",
     "seeProgress": "Vedi progressi HSK",
-    "hskCount": "{{count}} con livello HSK"
+    "hskCount": "{{count}} con livello HSK",
+    "grid": {
+      "zoom": "Zoom",
+      "columns": "{{count}} colonne",
+      "hint": "Scorri in orizzontale o pizzica per ingrandire e rimpicciolire. {{rows}} righe.",
+      "select": "Seleziona {{zh}}",
+      "noCategory": "Senza categoria"
+    }
   },
   "lemma": {
     "simplified": "Caratteri semplificati",

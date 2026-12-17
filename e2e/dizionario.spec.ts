@@ -10,5 +10,5 @@ test('la stella segna un preferito e il filtro mostra solo quelli', async ({ pag
   await expect(page.getByRole('button', { name: 'Togli dai preferiti' })).toHaveCount(1);
   await page.getByRole('button', { name: 'Solo preferiti' }).click();
   await expect(page.getByRole('status').first()).toBeVisible();
-  await expect(page.locator('.lemma-row-wrap')).toHaveCount(1);
+  await expect(page.locator('.vcard')).toHaveCount(1);
 });
