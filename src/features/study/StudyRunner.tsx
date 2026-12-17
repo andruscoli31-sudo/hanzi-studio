@@ -2,7 +2,8 @@
 import { meaningText } from '../../core/lemmaText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent } from 'react';
-import { SkipForward, Square, Undo2 } from 'lucide-react';
+import { SkipForward, Square, Star, Undo2, X } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { buildExercise, hashString, seededRandom } from '../../core/exercises';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
@@ -188,6 +189,19 @@ export function StudyRunner({
     ? `${following.lemmaId}|${following.competency}|${presentation + 1}`
     : '';
   const exercise = loadedMap[key]?.exercise ?? null;
+
+  /** Preferite cambiate in questa sessione (la parola in carta resta quella del lemma). */
+  const [favOverride, setFavOverride] = useState<Record<string, boolean>>({});
+  const favorite = exercise
+    ? (favOverride[exercise.lemma.id] ?? Boolean(exercise.lemma.favorite))
+    : false;
+  const toggleFavorite = async () => {
+    if (!exercise) return;
+    const id = exercise.lemma.id;
+    const next = !favorite;
+    setFavOverride((o) => ({ ...o, [id]: next }));
+    await repo.setFavorite(id, next);
+  };
   const wordAudioAsset = loadedMap[key]?.wordAudio ?? null;
   const phase = useMemo<Phase>(
     () =>
@@ -671,17 +685,45 @@ export function StudyRunner({
       // Un gesto che si è mosso non deve girare anche la carta (il «click» che segue).
       if (!isTapMove(dx, dy)) suppressClick.current = true;
       const rating = swipeRating(dx, dy, settings.swipeThreshold, settings.swipeMap);
-      if (rating) rate(rating);
+      if (rating) {
+        // Esce nella direzione del gesto, poi il voto.
+        el.style.transition = 'transform 180ms ease-out';
+        el.style.transform = `translate(${dx * 4}px, ${dy * 4}px) rotate(${dx / 10}deg)`;
+        window.setTimeout(() => {
+          el.style.transition = '';
+          el.style.transform = '';
+        }, 200);
+        rate(rating);
+      } else {
+        // Torna al centro.
+        el.style.transition = 'transform 180ms ease-out';
+        el.style.transform = '';
+      }
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      if (!isTapMove(dx, dy)) {
+        cancelLongPress();
+        // La carta segue il dito e ruota un po' (come nella vecchia app).
+        el.style.transition = 'none';
+        el.style.transform = `translate(${dx}px, ${dy}px) rotate(${dx / 20}deg)`;
+      }
     };
     const onCancel = () => {
       cancelLongPress();
       start = null;
+      el.style.transition = '';
+      el.style.transform = '';
     };
     el.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onCancel);
     return () => {
       el.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointermove', onMove);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onCancel);
     };
@@ -743,9 +785,18 @@ export function StudyRunner({
         {t('study.title')}
       </h1>
       <div className="session__bar">
-        <p className="session__progress" aria-live="off">
-          {t('study.progress', { done: stats.seen, total })}
-        </p>
+        <div className="session__top">
+          <Link
+            to="/allenamento"
+            className="session__close"
+            aria-label={t('study.close')}
+          >
+            <X aria-hidden="true" />
+          </Link>
+          <p className="session__progress" aria-live="off">
+            {t('study.progress', { done: stats.seen, total })}
+          </p>
+        </div>
         {exercise && (
           <p className="session__mode">
             <span className="session__pill">
@@ -767,23 +818,6 @@ export function StudyRunner({
           aria-label={t('study.progressLabel')}
         />
         <div className="toolbar">
-          <button
-            type="button"
-            className="button button--secondary"
-            onClick={() => void undo()}
-            disabled={historyCount === 0 || busy}
-            aria-keyshortcuts="Control+Z Meta+Z Backspace Z"
-          >
-            <Undo2 aria-hidden="true" /> {t('study.undo')}
-          </button>
-          <button
-            type="button"
-            className="button button--secondary"
-            onClick={skip}
-            disabled={queue.length < 2 || busy}
-          >
-            <SkipForward aria-hidden="true" /> {t('study.skip')}
-          </button>
           <button
             type="button"
             className="button button--secondary"
@@ -877,6 +911,68 @@ export function StudyRunner({
         />
       )}
       {canRate && <RatingBar onRate={rate} disabled={busy} />}
+      {exercise && (
+        <div className="session__actions" data-testid="session-actions">
+          <div className="session__row">
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={reveal}
+              disabled={phase.kind !== 'question' || busy}
+            >
+              {t('study.sessionActions.flip')}
+            </button>
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={skip}
+              disabled={queue.length < 2 || busy}
+            >
+              <SkipForward aria-hidden="true" /> {t('study.skip')}
+            </button>
+            <Link
+              className="button button--secondary"
+              to={`/archivio/lemma/${exercise.lemma.id}`}
+            >
+              {t('study.sessionActions.card')}
+            </Link>
+          </div>
+          <div className="session__row">
+            <Link
+              className="button button--secondary"
+              to={`/archivio/lemma/${exercise.lemma.id}/modifica`}
+            >
+              {t('study.sessionActions.note')}
+            </Link>
+            <button
+              type="button"
+              className="button button--secondary"
+              aria-pressed={favorite}
+              onClick={() => void toggleFavorite()}
+            >
+              <Star aria-hidden="true" fill={favorite ? 'currentColor' : 'none'} />{' '}
+              {t('study.sheet.favorite')}
+            </button>
+            <Link
+              className="button button--secondary"
+              to={`/archivio/lemma/${exercise.lemma.id}`}
+            >
+              {t('study.sheet.deepen')}
+            </Link>
+          </div>
+          <div className="session__row">
+            <button
+              type="button"
+              className="button button--secondary"
+              onClick={() => void undo()}
+              disabled={historyCount === 0 || busy}
+              aria-keyshortcuts="Control+Z Meta+Z Backspace Z"
+            >
+              <Undo2 aria-hidden="true" /> {t('study.undo')}
+            </button>
+          </div>
+        </div>
+      )}
       {(wrong || writtenWrong) && (
         <button
           type="button"

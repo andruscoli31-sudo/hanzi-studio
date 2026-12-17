@@ -1,3 +1,8 @@
+## Non rilasciato — PR L2: carta della sessione
+
+- X quadrata in alto, avanzamento «N/M»; azioni sotto la carta (Gira, Salta, Scheda, Nota, Preferita, Approfondisci, Annulla).
+- La carta segue il dito durante il trascinamento e ruota un poco; esce nella direzione del voto.
+
 ## Non rilasciato — PR O2: livelli HSK come pulsanti
 
 - Griglia HSK: livelli 1–6 e fascia 7–9 scelti con pulsanti, al posto delle sezioni a fisarmonica.

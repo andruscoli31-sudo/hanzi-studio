@@ -571,6 +571,12 @@
       "learning": "learning",
       "consolidated": "consolidated",
       "versionLine": "{{phase}} · next {{due}} · {{reps}} reviews, {{lapses}} errors"
+    },
+    "close": "Close the session",
+    "sessionActions": {
+      "flip": "Flip",
+      "card": "Card",
+      "note": "Note"
     }
   },
   "today": {

@@ -571,6 +571,12 @@
       "learning": "in apprendimento",
       "consolidated": "consolidata",
       "versionLine": "{{phase}} · prossimo {{due}} · {{reps}} ripassi, {{lapses}} errori"
+    },
+    "close": "Chiudi la sessione",
+    "sessionActions": {
+      "flip": "Gira",
+      "card": "Scheda",
+      "note": "Nota"
     }
   },
   "today": {
