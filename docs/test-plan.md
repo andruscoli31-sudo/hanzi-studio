@@ -517,3 +517,15 @@ Da provare dal telefono:
 3. Sotto la carta: Gira, Salta per ora, Scheda; poi Nota, Preferita, Approfondisci; poi Annulla.
 
 Fuori da questa PR: i filtri a chip (HSK, Stato, Contenuto, Apprendimento) e il checkbox «Disegna i toni», che richiedono una decisione di prodotto e un cambio di costruzione della coda (vedi descrizione).
+
+## 44. Carta della sessione: filtri a chip (PR L3)
+
+Automatici: `src/core/studyScope.test.ts` (filtro per livello, fascia 7–9 e stato; gli stati restano solo per le parole rimaste); `e2e/sessione-chip.spec.ts` (chip HSK e stato nell'URL, stato attivo, ritorno a «Tutti»).
+
+Da provare dal telefono:
+
+1. Sotto la barra in alto ci sono due righe di chip che scorrono in orizzontale: «Tutti», «HSK 1»…«HSK 6», «HSK 7–9»; poi «Tutti», «Nuove», «In apprendimento», «Consolidate».
+2. Toccando un chip la sessione si ricostruisce con le sole parole che passano il filtro; il chip attivo ha il bordo rosso.
+3. «Tutti» riporta alla sessione completa.
+
+Fuori da questa PR: il chip «Contenuto» (categoria) e «Apprendimento» (modalità), e la checkbox «Disegna i toni» (vedi descrizione).

@@ -1,7 +1,7 @@
 // Sessione di ripasso: coda, esercizio corrente, voto con carta successiva immediata, salvataggio in sottofondo, annullamento, tastiera e swipe.
 import { meaningText } from '../../core/lemmaText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { MouseEvent as ReactMouseEvent } from 'react';
+import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { SkipForward, Square, Star, Undo2, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -32,6 +32,8 @@ import { RatingBar } from './RatingBar';
 import { SessionSummary } from './SessionSummary';
 
 interface Props {
+  /** Barra dei filtri a chip, sotto la barra in alto (solo nella sessione). */
+  header?: ReactNode;
   repo: ArchiveRepository;
   data: StudyData;
   settings: StudySettings;
@@ -127,6 +129,7 @@ function SaveIssue({
 }
 
 export function StudyRunner({
+  header = null,
   repo,
   data,
   settings,
@@ -797,6 +800,7 @@ export function StudyRunner({
             {t('study.progress', { done: stats.seen, total })}
           </p>
         </div>
+        {header}
         {exercise && (
           <p className="session__mode">
             <span className="session__pill">

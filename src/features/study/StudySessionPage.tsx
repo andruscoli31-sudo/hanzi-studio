@@ -10,6 +10,8 @@ import { buildExtraQueue, buildSessionPlan } from '../../core/studyQueue';
 import type { QueueItem, SessionPlan, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import { StudyRunner } from './StudyRunner';
+import { parseHskChip, parseStateChip, scopeStudyData } from '../../core/studyScope';
+import type { HskChip, StateChip } from '../../core/studyScope';
 
 type Boot =
   | { kind: 'empty'; plan: SessionPlan | null; extraLimitReached?: boolean }
@@ -41,7 +43,7 @@ export function StudySessionPage() {
 function SessionLoader({ onRestart }: { onRestart: () => void }) {
   const { t } = useTranslation();
   const { repo } = useData();
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const [boot, setBoot] = useState<Boot | null>(null);
   // La stessa preparazione serve ai due avvii del controllo rigoroso di React: una sola sessione creata.
   const pending = useRef<Promise<Boot> | null>(null);
@@ -52,6 +54,12 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
   const competenciesParam = params.get('c');
   const categoryId = params.get('cat');
   const includeNew = params.get('nuovi') !== '0';
+  const scope = {
+    hsk: parseHskChip(params.get('hsk')),
+    state: parseStateChip(params.get('estato')),
+  };
+  const hskParam = params.get('hsk');
+  const stateParam = params.get('estato');
 
   useEffect(() => {
     pending.current ??= (async (): Promise<Boot> => {
@@ -62,8 +70,13 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
             ? COMPETENCIES.filter((c) => competenciesParam.split(',').includes(c))
             : settings.competencies;
         const t0 = performance.now();
-        const data = await repo.loadStudyData();
+        const loaded = await repo.loadStudyData();
         measure('hanzi:study-load', t0);
+        // I filtri a chip restringono i dati prima della coda; le risposte restano intere.
+        const data = scopeStudyData(loaded, {
+          hsk: parseHskChip(hskParam),
+          state: parseStateChip(stateParam),
+        });
         if (mode === 'extra') {
           // Ripasso infinito: carte non scadute, nel limite giornaliero delle revisioni extra.
           const left = Math.max(0, settings.extraPerDay - (await repo.countExtraToday()));
@@ -105,7 +118,7 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
     return () => {
       alive = false;
     };
-  }, [repo, mode, competenciesParam, categoryId, includeNew]);
+  }, [repo, mode, competenciesParam, categoryId, includeNew, hskParam, stateParam]);
 
   if (!boot) return <p>{t('study.preparing')}</p>;
   if (boot.kind === 'error') {
@@ -141,8 +154,23 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
       </section>
     );
   }
+  const setChip = (key: 'hsk' | 'estato', value: string) => {
+    const next = new URLSearchParams(params);
+    if (value === 'all') next.delete(key);
+    else next.set(key, value);
+    setParams(next, { replace: true });
+  };
   return (
     <StudyRunner
+      key={boot.session.id}
+      header={
+        <ScopeChips
+          hsk={scope.hsk}
+          state={scope.state}
+          onHsk={(v) => setChip('hsk', String(v))}
+          onState={(v) => setChip('estato', v)}
+        />
+      }
       repo={repo}
       data={boot.data}
       settings={boot.settings}
@@ -151,5 +179,54 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
       onRestart={onRestart}
       extra={mode === 'extra' ? { updatesState: boot.settings.extraUpdatesState } : null}
     />
+  );
+}
+
+/** Chip della sessione: livello HSK (tutti, 1–9, 7–9) e stato. Scorrono in orizzontale. */
+function ScopeChips({
+  hsk,
+  state,
+  onHsk,
+  onState,
+}: {
+  hsk: HskChip;
+  state: StateChip;
+  onHsk: (v: HskChip) => void;
+  onState: (v: StateChip) => void;
+}) {
+  const { t } = useTranslation();
+  const hskOptions: HskChip[] = ['all', 1, 2, 3, 4, 5, 6, 'band'];
+  const stateOptions: StateChip[] = ['all', 'new', 'learning', 'known'];
+  const hskLabel = (v: HskChip) =>
+    v === 'all' ? t('study.chips.all') : v === 'band' ? t('hsk.band') : `HSK ${v}`;
+  return (
+    <div className="session__chips">
+      <div className="chips" role="group" aria-label={t('study.chips.hsk')}>
+        {hskOptions.map((v) => (
+          <button
+            key={String(v)}
+            type="button"
+            className="chip"
+            aria-pressed={hsk === v}
+            onClick={() => onHsk(v)}
+          >
+            {hskLabel(v)}
+          </button>
+        ))}
+      </div>
+      <div className="chips" role="group" aria-label={t('study.chips.state')}>
+        {stateOptions.map((v) => (
+          <button
+            key={v}
+            type="button"
+            className="chip"
+            aria-pressed={state === v}
+            onClick={() => onState(v)}
+          >
+            {v === 'all' ? t('study.chips.all') : t(`study.chips.state_${v}`)}
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }
