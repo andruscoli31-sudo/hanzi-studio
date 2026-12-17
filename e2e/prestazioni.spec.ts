@@ -49,7 +49,7 @@ test('5.000 lemmi: la coda si costruisce in meno di 100 ms e i pulsanti rispondo
     document.addEventListener(
       'click',
       (e) => {
-        if ((e.target as HTMLElement).closest('button')) {
+        if ((e.target as HTMLElement).closest('button, .session__card')) {
           w.__t0 = performance.now();
           w.__sig = signature();
         }
@@ -71,7 +71,7 @@ test('5.000 lemmi: la coda si costruisce in meno di 100 ms e i pulsanti rispondo
     );
     const options = page.locator('.exercise__option');
     if (await options.count()) await options.first().click();
-    else await page.getByRole('button', { name: 'Mostra la risposta' }).click();
+    else await page.locator('.exercise__prompt').click();
     await expect
       .poll(() =>
         page.evaluate(() => (window as unknown as { __rt: unknown[] }).__rt.length),

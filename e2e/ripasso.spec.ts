@@ -27,7 +27,7 @@ async function answerCurrent(
     if (await next.isVisible()) await next.click();
     else await bar.getByRole('button', { name: new RegExp(rating) }).click();
   } else {
-    await page.getByRole('button', { name: 'Mostra la risposta' }).click();
+    await page.locator('.exercise__prompt').click();
     await page
       .getByRole('group', { name: 'Come è andata?' })
       .getByRole('button', { name: new RegExp(rating) })
@@ -112,7 +112,7 @@ test('il pinyin è nascosto nella domanda e compare dopo la rivelazione (e segue
   await page.goto('/allenamento/sessione?modo=allenamento&c=recognition&nuovi=0');
   await expect(page.locator('.exercise[data-competency="recognition"]')).toBeVisible();
   await expect(page.locator('.exercise__pinyin')).toHaveCount(0);
-  await page.getByRole('button', { name: 'Mostra la risposta' }).click();
+  await page.locator('.exercise__prompt').click();
   await expect(page.locator('.exercise__pinyin')).toBeVisible();
 
   // Il pulsante «Pinyin» in alto nasconde il pinyin anche dopo la rivelazione.
@@ -128,13 +128,13 @@ test('tastiera: Spazio rivela, 1-4 valutano', async ({ page }) => {
   await page.goto('/allenamento/sessione?modo=allenamento&c=recognition&nuovi=0');
   await expect(progress(page)).toContainText('0 di');
   // La scheda si costruisce dopo il conteggio: si aspetta che ci sia prima di premere Spazio.
-  await expect(page.getByRole('button', { name: 'Mostra la risposta' })).toBeVisible();
+  await expect(page.locator('.exercise__hint')).toBeVisible();
   await page.keyboard.press('Space');
   await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
   await page.waitForTimeout(350); // il blocco anti doppio tasto
   await page.keyboard.press('3');
   await expect(progress(page)).toContainText('1 di');
-  await expect(page.getByRole('button', { name: 'Mostra la risposta' })).toBeVisible();
+  await expect(page.locator('.exercise__hint')).toBeVisible();
   await page.keyboard.press('Space');
   await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
   await page.waitForTimeout(350);
@@ -166,7 +166,7 @@ test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
   await expect(page.getByText("Per ora non c'è niente da ripassare.")).toBeVisible();
 });
 
-test('impostazioni del ripasso: swipe spento di default; il reset chiede due conferme e lascia l’archivio', async ({
+test('impostazioni del ripasso: swipe acceso di default e modificabile; il reset chiede due conferme e lascia l’archivio', async ({
   page,
 }) => {
   await seed(page, {
@@ -174,10 +174,14 @@ test('impostazioni del ripasso: swipe spento di default; il reset chiede due con
     withStates: { count: 5, competencies: ['recognition', 'recall'] },
   });
   await page.goto('/impostazioni');
+  await expect(page.getByLabel('Attiva lo swipe sul telefono')).toBeChecked();
+  await expect(page.getByLabel('Destra-alto')).toHaveValue('4');
+  await page.getByLabel('Destra-alto').selectOption('2');
+  await page.getByLabel('Attiva lo swipe sul telefono').uncheck();
+  await page.reload();
   await expect(page.getByLabel('Attiva lo swipe sul telefono')).not.toBeChecked();
   await page.getByLabel('Attiva lo swipe sul telefono').check();
-  await page.reload();
-  await expect(page.getByLabel('Attiva lo swipe sul telefono')).toBeChecked();
+  await expect(page.getByLabel('Destra-alto')).toHaveValue('2');
 
   await page.getByRole('button', { name: 'Reimposta il ripasso…' }).click();
   await page.getByRole('button', { name: 'Continua' }).click();
@@ -227,4 +231,83 @@ test('Allenamento: una sola modalità, e le risposte contano per quella competen
     await answerCurrent(page, 'Bene');
   }
   await expect(page.locator('.exercise[data-competency="recognition"]')).toBeVisible();
+});
+
+/** Apre una sessione di riconoscimento con carte già studiate (scadute). */
+async function openRecognition(page: Page, lemmas = 6) {
+  await seed(page, {
+    lemmas,
+    withStates: { count: lemmas, competencies: ['recognition'] },
+  });
+  await page.goto('/allenamento/sessione?modo=allenamento&c=recognition&nuovi=0');
+  await expect(page.locator('.exercise__hint')).toBeVisible();
+}
+
+test('R1: giro, voto e carta successiva in meno di 200 ms dal tocco', async ({
+  page,
+}) => {
+  await openRecognition(page, 8);
+  // Il tempo parte al tocco di voto e finisce quando la carta successiva è sullo schermo.
+  await page.evaluate(() => {
+    const w = window as unknown as { __r1: number[]; __t0: number; __from: string };
+    w.__r1 = [];
+    new MutationObserver(() => {
+      const now = document.querySelector('.exercise')?.getAttribute('data-lemma') ?? '';
+      if (w.__t0 && now && now !== w.__from) {
+        w.__r1.push(performance.now() - w.__t0);
+        w.__t0 = 0;
+      }
+    }).observe(document.body, { childList: true, subtree: true, attributes: true });
+  });
+  for (let i = 0; i < 5; i++) {
+    const from = await page.locator('.exercise').getAttribute('data-lemma');
+    await page.locator('.exercise__prompt').click(); // un tocco gira la carta
+    const bar = page.getByRole('group', { name: 'Come è andata?' });
+    await expect(bar).toBeVisible();
+    await page.evaluate((f) => {
+      const w = window as unknown as { __t0: number; __from: string };
+      w.__from = f ?? '';
+      w.__t0 = performance.now();
+    }, from);
+    await bar.getByRole('button', { name: /Bene/ }).click();
+    await expect
+      .poll(() =>
+        page.evaluate(() => (window as never as { __r1: number[] }).__r1.length),
+      )
+      .toBe(i + 1);
+  }
+  const times = await page.evaluate(() => (window as never as { __r1: number[] }).__r1);
+  console.info(
+    `R1: voto → carta successiva: ${times.map((t) => t.toFixed(0)).join(', ')} ms`,
+  );
+  for (const t of times) expect(t).toBeLessThan(200);
+});
+
+test('R1: swipe diagonale (destra-basso = Bene) e tastiera (Z annulla, Invio gira)', async ({
+  page,
+}) => {
+  await openRecognition(page);
+  await page.locator('.exercise__prompt').click();
+  await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
+  const box = (await page.locator('.session__card').boundingBox())!;
+  const x = box.x + box.width / 2;
+  const y = box.y + 20;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x + 60, y + 40, { steps: 3 });
+  await page.mouse.move(x + 120, y + 80, { steps: 3 });
+  await page.mouse.up();
+  await expect(progress(page)).toContainText('1 di');
+  // Dopo lo swipe col mouse la carta nuova non si gira da sola.
+  await expect(page.getByRole('group', { name: 'Come è andata?' })).toHaveCount(0);
+
+  await page.keyboard.press('z');
+  await expect(progress(page)).toContainText('0 di');
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
+  await page.waitForTimeout(100);
+  await page.keyboard.press('1');
+  await expect(progress(page)).toContainText('1 di');
+  await page.keyboard.press('Backspace');
+  await expect(progress(page)).toContainText('0 di');
 });
