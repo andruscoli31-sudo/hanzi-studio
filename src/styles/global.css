@@ -1039,3 +1039,17 @@ fieldset.field {
   color: var(--color-text-muted);
   font-size: var(--text-sm);
 }
+
+/* ---- Import da Hanzi SRS ---- */
+.legacy-counts {
+  /* Le etichette vanno a capo, i numeri restano su una riga. */
+  grid-template-columns: minmax(0, 1fr) max-content;
+  margin-bottom: var(--space-4);
+}
+.legacy-issues > li {
+  margin-bottom: var(--space-3);
+}
+.legacy-issues ul {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-5);
+}

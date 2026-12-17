@@ -576,5 +576,109 @@
       "again_one": "Again: {{count}} time",
       "again_other": "Again: {{count}} times"
     }
+  },
+  "legacy": {
+    "title": "Import from Hanzi SRS",
+    "entry": "Import from Hanzi SRS",
+    "entryHint": "Bring the JSON backup of the old Hanzi SRS app into this app: words, sentences, review state and history. You will see a preview first.",
+    "step1": "1. Choose the backup",
+    "intro": "Choose the JSON file exported from Hanzi SRS. Words and sentences become lemmas and example sentences; review state and answer history are kept.",
+    "privacy": "The file is read only on this device: it is not sent to any server.",
+    "chooseFile": "Choose the Hanzi SRS JSON backup",
+    "step2": "2. Preview of {{file}}",
+    "previewHint": "Nothing has been written yet. Check the numbers and the issues, then confirm.",
+    "noPinyin": "(no pinyin)",
+    "error": {
+      "notJson": "The file is not valid JSON.",
+      "notObject": "The file does not have the structure of a Hanzi SRS backup.",
+      "hanziStudioBackup": "This is a Hanzi Studio backup, not a Hanzi SRS one: restore it from Settings → Backup.",
+      "missingKeys": "This does not look like a Hanzi SRS backup: the sections {{keys}} are missing.",
+      "wrongType": "The backup is damaged: the sections {{keys}} do not have the expected format.",
+      "read": "Could not read the file: {{message}}",
+      "apply": "Import failed, no data was changed: {{message}}"
+    },
+    "competency": {
+      "title": "Skill trained by the old app",
+      "reason": {
+        "facesFrontHanzi": "From the old app's settings: the question showed the characters, so it is recognition.",
+        "facesFrontMeaning": "From the old app's settings: the question showed the meaning, so it is recall.",
+        "facesMissing": "The backup does not say which side of the card was the question: please choose. Without a choice, review state and history are not imported.",
+        "facesAmbiguous": "The old app's card sides are not unambiguous: please choose. Without a choice, review state and history are not imported."
+      },
+      "choice": {
+        "recognition": "Recognition (character → meaning)",
+        "recall": "Recall (meaning → character)",
+        "none": "Do not import review state and history"
+      }
+    },
+    "summary": "What will be imported",
+    "count": {
+      "lemmasNew": "New lemmas",
+      "lemmasExisting": "Lemmas already imported before",
+      "lemmasMatchedByForm": "Lemmas already present with the same characters and pinyin",
+      "lemmasIncomplete": "Incomplete lemmas (tag “da-completare”)",
+      "examples": "Example sentences",
+      "states": "Review states",
+      "reviews": "History answers",
+      "longTexts": "Long texts (counted, not imported)"
+    },
+    "newAndExisting_one": "{{count}} new, {{existing}} already present",
+    "newAndExisting_other": "{{count}} new, {{existing}} already present",
+    "notMigrated": {
+      "title": "Not migrated",
+      "section": {
+        "notes": "Notes",
+        "writes": "Written texts",
+        "prompts": "Prompts",
+        "sents": "Old app sentences",
+        "del": "Deleted items"
+      },
+      "longTexts": "Long texts (postponed to a later phase)",
+      "settings": "Settings with no equivalent",
+      "recorded": "Recorded but not applied (review scheduling stays as it is): {{keys}}",
+      "malformed": "Unreadable items"
+    },
+    "log": {
+      "title": "Old app history",
+      "kinds": "Answer types (k)",
+      "grades": "Grades (g)"
+    },
+    "issues": {
+      "title": "Issues found",
+      "none": "No issues.",
+      "more_one": "… and {{count}} more",
+      "more_other": "… and {{count}} more"
+    },
+    "issue": {
+      "missingTranslation": "Entries without a translation (imported as incomplete)",
+      "missingPinyin": "Entries without pinyin (imported as incomplete)",
+      "invalidPinyin": "Unrecognised pinyin (imported as incomplete, original kept in notes)",
+      "invalidSimplified": "Missing or non-Chinese characters (not imported)",
+      "duplicateInFile": "Repeated entries in the file (merged into the first)",
+      "cardMissingDict": "Cards linked to a dictionary entry that does not exist (imported from the card)",
+      "cardOfText": "Cards of long texts (not imported)",
+      "extraCard": "Several cards for the same entry (state imported from the first only)",
+      "exampleWithoutChinese": "Example sentences without Chinese characters (imported with pinyin only)",
+      "phraseWithoutLemma": "Sentences that contain no lemma of the archive",
+      "srsDKey": "States with a d_ key that match no card (not imported)",
+      "srsUnknownCard": "States of cards that do not exist (not imported)",
+      "srsInvalid": "States with values that cannot be interpreted (the skill stays new)",
+      "srsOfPhrase": "States of sentence cards (sentences have no review: not imported)",
+      "srsConflict": "States already present in the new app for the same lemma (the current one is kept)",
+      "srsNoCompetency": "States not imported because no skill was chosen",
+      "reviewUnknownCard": "Answers of cards that do not exist (not imported)",
+      "reviewOfPhrase": "Answers of sentence cards (not imported)",
+      "reviewInvalidGrade": "Answers with a grade that cannot be interpreted (not imported)",
+      "reviewInvalidTime": "Answers without a valid date (not imported)",
+      "reviewOkMismatch": "Answers whose result and grade disagree (imported with the grade)",
+      "reviewNoCompetency": "Answers not imported because no skill was chosen",
+      "unknownKind": "Unknown answer types (k), saved as they are"
+    },
+    "safetyHint": "On confirmation the app saves and downloads a safety copy of the current archive, then imports everything in a single operation: all or nothing.",
+    "confirm": "Confirm import",
+    "downloadReport": "Download the report",
+    "done": "Hanzi SRS import completed",
+    "doneIssues_one": "{{count}} issue reported: see the downloadable report.",
+    "doneIssues_other": "{{count}} issues reported: see the downloadable report."
   }
 }

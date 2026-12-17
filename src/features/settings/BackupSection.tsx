@@ -4,11 +4,9 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
 import { errorMessage } from '../../core/errorMessage';
-import { downloadText, fileStamp } from '../../app/download';
+import { makeSafetyCopy } from '../../app/safetyCopy';
 import type { BackupStatus } from '../../data/backup/scheduler';
 import type { RemoteBackupInfo, RemoteUser } from '../../data/backup/remote';
-
-export const SETTING_SAFETY_COPY = 'backup.safetyCopy';
 
 export function BackupSection() {
   const { t, i18n } = useTranslation();
@@ -98,16 +96,7 @@ export function BackupSection() {
     setMessage('');
     try {
       // Copia di sicurezza locale prima di sostituire l'archivio.
-      const safety = await repo.snapshot({ includeMedia: true });
-      await repo.setSetting(SETTING_SAFETY_COPY, {
-        createdAt: safety.exportedAt,
-        snapshot: safety,
-      });
-      downloadText(
-        `hanzi-studio_copia-sicurezza_${fileStamp()}.json`,
-        JSON.stringify(safety),
-        'application/json',
-      );
+      await makeSafetyCopy(repo);
       const snapshot = await remote.fetch(info.id);
       await repo.restoreSnapshot(snapshot, `remote:${info.id}`);
       setMessage(t('backup.restored'));

@@ -200,6 +200,14 @@ export function ImportExportPage() {
           </div>
         )}
       </section>
+
+      <section className="card" aria-labelledby="legacy-title">
+        <h2 id="legacy-title">{t('legacy.title')}</h2>
+        <p>{t('legacy.entryHint')}</p>
+        <Link className="button button--secondary" to="/archivio/import-hanzi-srs">
+          <Upload aria-hidden="true" size={18} /> {t('legacy.entry')}
+        </Link>
+      </section>
     </section>
   );
 }
