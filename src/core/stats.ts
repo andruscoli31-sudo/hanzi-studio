@@ -378,7 +378,9 @@ export interface StatsSummary {
 export function computeStats(input: StatsInput, now: Date): StatsSummary {
   const grid = activityGrid(input.reviewTimestamps, now);
   return {
-    toRecoverIds: [...new Set(input.reviews.filter((r) => r.rating === 1).map((r) => r.lemmaId))],
+    toRecoverIds: [
+      ...new Set(input.reviews.filter((r) => r.rating === 1).map((r) => r.lemmaId)),
+    ],
     lemmas: lemmaSummary(input.lemmas),
     hsk: hskBreakdown(input.lemmas, input.states),
     counts: reviewCounts(input.reviews, now),
