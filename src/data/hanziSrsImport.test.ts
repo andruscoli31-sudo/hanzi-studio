@@ -2,6 +2,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SETTING_LEGACY_SETTINGS, parseHanziSrsBackup } from '../core/hanziSrs';
+import { computeStats } from '../core/stats';
 import type { HanziSrsBackup } from '../core/hanziSrs';
 import fixtureJson from '../test/fixtures/hanzi-srs-sintetico.json';
 import { HanziDb } from './db';
@@ -169,5 +170,46 @@ describe('applyHanziSrsImport', () => {
     expect(data.lemmas).toHaveLength(16);
     expect(data.states).toHaveLength(7);
     expect(data.reviewTimestamps).toHaveLength(28);
+  });
+
+  it('il livello HSK dalle categorie finisce nel lemma; «HSK 3.0/1» diventa una categoria senza livello', async () => {
+    const r = parseHanziSrsBackup(
+      JSON.stringify({
+        dict: [],
+        cards: [
+          {
+            id: 'h1',
+            zh: '一',
+            py: 'yi1',
+            it: 'uno',
+            dictId: null,
+            cats: ['HSK1', 'Scuola'],
+          },
+          { id: 'h2', zh: '二', py: 'er4', it: 'due', dictId: null, cats: ['HSK 3.0/1'] },
+          { id: 'h3', zh: '三', py: 'san1', it: 'tre', dictId: null, cats: ['HSK3'] },
+        ],
+        srs: {},
+        log: [],
+      }),
+    );
+    if (!r.ok) throw new Error('backup di prova non valido');
+    await repo.applyHanziSrsImport(r.backup);
+    const one = await repo.db.lemmas.where('legacyId').equals('hanzisrs:card:h1').first();
+    const two = await repo.db.lemmas.where('legacyId').equals('hanzisrs:card:h2').first();
+    const three = await repo.db.lemmas
+      .where('legacyId')
+      .equals('hanzisrs:card:h3')
+      .first();
+    expect(one?.hskLevel).toBe(1);
+    expect(two?.hskLevel).toBeNull();
+    expect(three?.hskLevel).toBe(3);
+    const cats = await repo.db.categories.toArray();
+    expect(cats.map((c) => c.name).sort()).toEqual(['HSK 3.0/1', 'Scuola']);
+    expect((await repo.getLemma(two!.id))?.category?.name).toBe('HSK 3.0/1');
+    // Lo stesso livello si vede nelle statistiche.
+    const stats = computeStats(await repo.loadStatsData(NOW), NOW);
+    expect(stats.hsk.levels[0]).toMatchObject({ level: 1, total: 1 });
+    expect(stats.hsk.levels[2]).toMatchObject({ level: 3, total: 1 });
+    expect(stats.hsk.noLevel.total).toBe(1);
   });
 });

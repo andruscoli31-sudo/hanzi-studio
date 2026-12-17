@@ -608,7 +608,8 @@
       "reviews": "History answers",
       "longTexts": "Long texts (counted, not imported)",
       "grades": "Grades converted",
-      "unknownKind": "Reviews with an unknown review type (saved as they are)"
+      "unknownKind": "Reviews with an unknown review type (saved as they are)",
+      "withLevel": "Lemmas with HSK level 1–6 (from the card categories)"
     },
     "newAndExisting_one": "{{count}} new, {{existing}} already present",
     "newAndExisting_other": "{{count}} new, {{existing}} already present",
@@ -659,7 +660,8 @@
       "reviewInvalidTime": "Answers without a valid date (not imported)",
       "reviewOkMismatch": "Answers whose result and grade disagree (imported with the grade)",
       "unknownKind": "Unknown review types (k), saved as they are in the legacy field",
-      "reviewEmptyGrade": "Reviews without a grade (excluded)"
+      "reviewEmptyGrade": "Reviews without a grade (excluded)",
+      "hskConflict": "Cards with two different HSK levels (level not set, all categories kept)"
     },
     "safetyHint": "On confirmation the app saves and downloads a safety copy of the current archive, then imports everything in a single operation: all or nothing.",
     "confirm": "Confirm import",
