@@ -244,14 +244,20 @@ export function ExerciseCard({
         competency !== 'writing' &&
         competency !== 'production' &&
         exercise.listening?.kind !== 'dictation' && (
-          <button
-            type="button"
-            className="button button--secondary exercise__reveal"
-            onClick={onReveal}
-            aria-keyshortcuts="Space"
-          >
-            {t('study.reveal')}
-          </button>
+          <>
+            {/* Un tocco sulla carta la gira: niente pulsante visibile. Resta un pulsante solo per i lettori di schermo. */}
+            <p className="exercise__hint muted small" aria-hidden="true">
+              {t('study.flipHint')}
+            </p>
+            <button
+              type="button"
+              className="sr-only"
+              onClick={onReveal}
+              aria-keyshortcuts="Space Enter"
+            >
+              {t('study.reveal')}
+            </button>
+          </>
         )}
 
       {/* Risposta */}
