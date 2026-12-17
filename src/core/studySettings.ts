@@ -1,10 +1,15 @@
 // Impostazioni del ripasso (nuovi lemmi al giorno, durata, modalità attive, swipe): valori predefiniti e limiti.
 import { COMPETENCIES } from './model';
 import type { Competency } from './model';
+import { SWIPE_THRESHOLD, cleanSwipeMap } from './gesture';
+import type { SwipeMap } from './gesture';
 
 export const SETTING_NEW_PER_DAY = 'srs.newCardsPerDay';
 export const SETTING_SESSION_MINUTES = 'srs.sessionMinutes';
 export const SETTING_SWIPE = 'srs.enableSwipe';
+/** Swipe (R1): soglia in pixel e voto di ciascuna delle quattro direzioni diagonali. */
+export const SETTING_SWIPE_THRESHOLD = 'srs.swipeThreshold';
+export const SETTING_SWIPE_MAP = 'srs.swipeGestures';
 export const SETTING_COMPETENCIES = 'srs.competencies';
 /** Ripasso infinito (fase 6): revisioni extra al giorno e se aggiornano lo stato SRS (decisione A: no). */
 export const SETTING_EXTRA_PER_DAY = 'srs.extraPerDay';
@@ -17,7 +22,12 @@ export const EXTRA_PER_DAY = { min: 0, max: 500, default: 50 } as const;
 export interface StudySettings {
   newCardsPerDay: number;
   sessionMinutes: number;
+  /** Swipe sulla scheda: acceso di default (spento solo se l'utente lo ha spento). */
   enableSwipe: boolean;
+  /** Spostamento orizzontale minimo dello swipe, in pixel (quello verticale è i 2/3). */
+  swipeThreshold: number;
+  /** Voto di ogni direzione dello swipe. */
+  swipeMap: SwipeMap;
   /** Modalità attive. */
   competencies: Competency[];
   /** Revisioni extra (ripasso infinito) al giorno. */
@@ -66,7 +76,14 @@ export function readStudySettings(
       SESSION_MINUTES.max,
       defaultSessionMinutes(isPhone),
     ),
-    enableSwipe: get(SETTING_SWIPE) === true,
+    enableSwipe: get(SETTING_SWIPE) !== false,
+    swipeThreshold: clampInt(
+      get(SETTING_SWIPE_THRESHOLD),
+      SWIPE_THRESHOLD.min,
+      SWIPE_THRESHOLD.max,
+      SWIPE_THRESHOLD.default,
+    ),
+    swipeMap: cleanSwipeMap(get(SETTING_SWIPE_MAP)),
     competencies: cleanCompetencies(get(SETTING_COMPETENCIES)),
     extraPerDay: clampInt(
       get(SETTING_EXTRA_PER_DAY),
