@@ -8,6 +8,7 @@ import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
 import { TrainPage } from '../features/train';
 import { StudySessionPage } from '../features/study/StudySessionPage';
+import { ListeningPage } from '../features/listening/ListeningPage';
 import { ImmersionPage } from '../features/immersion';
 import { ArchiveRoutes } from '../features/archive';
 import { StatsPage } from '../features/stats';
@@ -44,6 +45,7 @@ export function App() {
                 <Route index element={<TodayPage />} />
                 <Route path="allenamento" element={<TrainPage />} />
                 <Route path="allenamento/sessione" element={<StudySessionPage />} />
+                <Route path="allenamento/ascolto" element={<ListeningPage />} />
                 <Route path="immersione/*" element={<ImmersionPage />} />
                 <Route path="archivio/*" element={<ArchiveRoutes />} />
                 <Route path="statistiche" element={<StatsPage />} />

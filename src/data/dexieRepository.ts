@@ -41,6 +41,14 @@ import { indexLemma, searchLemmas } from '../core/search';
 import type { IndexedLemma, SearchParams } from '../core/search';
 import { suggestReading, buildWordIndex, groupStates } from '../core/reader';
 import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
+import type { AudioMeta } from '../core/audio';
+import {
+  AUDIO_SPACE_MB,
+  fitsAudioQuota,
+  hasAudioMeta,
+  validateAudioFile,
+  validateAudioMeta,
+} from '../core/audio';
 import { HanziDb, SCHEMA_VERSION } from './db';
 import type {
   ArchiveRepository,
@@ -56,11 +64,14 @@ import type {
   TagWithCount,
   StatsData,
   TodayStats,
+  AudioUsage,
 } from './repository';
+import { AudioQuotaError } from './repository';
 
 export const SETTING_DEVICE_ID = 'deviceId';
 export const SETTING_FIRST_USE = 'firstUseAt';
 export const SETTING_LAST_EXPORT = 'export.lastAt';
+import { SETTING_AUDIO_MAX_MB } from './settingKeys';
 
 interface Cache {
   indexed: IndexedLemma[];
@@ -440,6 +451,10 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return list.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   }
 
+  async listAllExamples(): Promise<Example[]> {
+    return this.db.examples.orderBy('createdAt').toArray();
+  }
+
   async addExample(input: NewExample): Promise<Example> {
     await this.getDeviceId();
     const example: Example = {
@@ -460,12 +475,28 @@ export class DexieArchiveRepository implements ArchiveRepository {
 
   async deleteExample(id: string): Promise<void> {
     await this.getDeviceId();
-    await this.db.transaction('rw', this.db.examples, this.db.events, async () => {
-      const ex = await this.db.examples.get(id);
-      if (!ex) return;
-      await this.db.examples.delete(id);
-      await this.log('purge', 'example', id, ex);
-    });
+    await this.db.transaction(
+      'rw',
+      this.db.examples,
+      this.db.events,
+      this.db.mediaAssets,
+      async () => {
+        const ex = await this.db.examples.get(id);
+        if (!ex) return;
+        await this.db.examples.delete(id);
+        await this.log('purge', 'example', id, ex);
+        // L'audio della frase non ha più senso senza la frase (fase 7b).
+        const audio = await this.db.mediaAssets.where('exampleId').equals(id).toArray();
+        for (const a of audio) {
+          await this.db.mediaAssets.delete(a.id);
+          await this.log('purge', 'media', a.id, {
+            lemmaId: a.lemmaId,
+            name: a.name,
+            exampleId: id,
+          });
+        }
+      },
+    );
     this.changed();
   }
 
@@ -752,8 +783,29 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return list.sort((a, b) => a.createdAt.localeCompare(b.createdAt));
   }
 
+  async listAllAudio(): Promise<MediaAsset[]> {
+    return this.db.mediaAssets.orderBy('createdAt').toArray();
+  }
+
+  async audioUsage(): Promise<AudioUsage> {
+    const limitMb =
+      (await this.getSetting<number>(SETTING_AUDIO_MAX_MB)) ?? AUDIO_SPACE_MB.default;
+    let usedBytes = 0;
+    let count = 0;
+    await this.db.mediaAssets.each((a) => {
+      usedBytes += a.size;
+      count += 1;
+    });
+    return { count, usedBytes, limitMb };
+  }
+
   async addAudio(lemmaId: string, file: AudioFile): Promise<MediaAsset> {
     await this.getDeviceId();
+    const fileProblem = validateAudioFile(file);
+    if (fileProblem) throw new Error(fileProblem);
+    const metaProblem = validateAudioMeta(file.meta);
+    if (metaProblem) throw new Error(metaProblem);
+    const meta = file.meta;
     const asset: MediaAsset = {
       id: newId(),
       lemmaId,
@@ -763,15 +815,64 @@ export class DexieArchiveRepository implements ArchiveRepository {
       size: file.size,
       blob: file.blob,
       createdAt: this.iso(),
+      source: meta.source.trim(),
+      license: meta.license,
+      ...(meta.license === 'other' ? { licenseText: meta.licenseText?.trim() } : {}),
+      ...(meta.speaker?.trim() ? { speaker: meta.speaker.trim() } : {}),
+      ...(file.exampleId ? { exampleId: file.exampleId } : {}),
     };
-    await this.db.transaction('rw', this.db.mediaAssets, this.db.events, async () => {
-      await this.db.mediaAssets.add(asset);
-      const { blob: _blob, ...meta } = asset;
-      void _blob;
-      await this.log('create', 'media', asset.id, meta);
-    });
+    await this.db.transaction(
+      'rw',
+      this.db.mediaAssets,
+      this.db.events,
+      this.db.examples,
+      this.db.settings,
+      async () => {
+        if (file.exampleId) {
+          const ex = await this.db.examples.get(file.exampleId);
+          if (!ex || !ex.lemmaIds.includes(lemmaId)) throw new Error('Frase non trovata');
+        }
+        const usage = await this.audioUsage();
+        if (!fitsAudioQuota(usage.usedBytes, file.size, usage.limitMb))
+          throw new AudioQuotaError(usage.usedBytes, usage.limitMb);
+        await this.db.mediaAssets.add(asset);
+        const { blob: _blob, ...meta } = asset;
+        void _blob;
+        await this.log('create', 'media', asset.id, meta);
+      },
+    );
     this.changed();
     return asset;
+  }
+
+  async updateAudioMeta(id: string, meta: AudioMeta): Promise<void> {
+    const problem = validateAudioMeta(meta);
+    if (problem) throw new Error(problem);
+    await this.getDeviceId();
+    await this.db.transaction('rw', this.db.mediaAssets, this.db.events, async () => {
+      const before = await this.db.mediaAssets.get(id);
+      if (!before) throw new Error('Audio non trovato');
+      const after: MediaAsset = {
+        ...before,
+        source: meta.source.trim(),
+        license: meta.license,
+      };
+      delete after.licenseText;
+      delete after.speaker;
+      delete after.needsMetadata;
+      if (meta.license === 'other') after.licenseText = meta.licenseText?.trim();
+      if (meta.speaker?.trim()) after.speaker = meta.speaker.trim();
+      await this.db.mediaAssets.put(after);
+      const pick = (a: MediaAsset) => ({
+        source: a.source,
+        license: a.license,
+        licenseText: a.licenseText,
+        speaker: a.speaker,
+        needsMetadata: a.needsMetadata,
+      });
+      await this.log('update', 'media', id, { from: pick(before), to: pick(after) });
+    });
+    this.changed();
   }
 
   async deleteAudio(id: string): Promise<void> {
@@ -823,7 +924,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
   }
 
   async exportJson(): Promise<ArchiveSnapshot> {
-    const snapshot = await this.snapshot({ includeMedia: true });
+    // Fase 7b: nessun file audio nei backup, solo i metadati.
+    const snapshot = await this.snapshot({ includeMedia: false });
     await this.recordExport('json', snapshot.data.lemmas.length);
     return snapshot;
   }
@@ -1140,8 +1242,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
       this.db.reviews.where('answeredAt').aboveOrEqual(cutoff).toArray(),
       this.db.reviews.orderBy('answeredAt').reverse().limit(200).toArray(),
       this.db.examples.toArray(),
-      // Solo le chiavi dell'indice: non si caricano i file audio.
-      this.db.mediaAssets.orderBy('lemmaId').uniqueKeys(),
+      // Ascolto (fase 7b): solo gli audio con fonte e licenza.
+      this.db.mediaAssets.filter((a) => hasAudioMeta(a)).toArray(),
     ]);
     const reviews = [...new Map([...recent, ...last].map((r) => [r.id, r])).values()];
     const clozeLemmaIds = new Set<string>();
@@ -1156,7 +1258,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
       states,
       reviews,
       clozeLemmaIds,
-      audioLemmaIds: new Set(audioIds.map(String)),
+      audioLemmaIds: new Set(audioIds.map((a) => a.lemmaId)),
     };
   }
 
@@ -1199,6 +1301,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
           ...(input.production && input.competency === 'production'
             ? { production: input.production }
             : {}),
+          ...(input.listening && input.competency === 'listening'
+            ? { listening: input.listening }
+            : {}),
         };
         await db.srsStates.put(state);
         await db.reviews.add(review);
@@ -1231,6 +1336,17 @@ export class DexieArchiveRepository implements ArchiveRepository {
                   verdict: review.production.verdict,
                   errorKind: review.production.errorKind ?? null,
                   contested: review.production.contested === true,
+                },
+              }
+            : {}),
+          ...(review.listening
+            ? {
+                listening: {
+                  kind: review.listening.kind,
+                  target: review.listening.target,
+                  correct: review.listening.correct,
+                  errorKind: review.listening.errorKind ?? null,
+                  rate: review.listening.rate,
                 },
               }
             : {}),
@@ -1325,6 +1441,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
           sessionId: input.sessionId,
           updatesState: false,
           ...(input.production ? { production: input.production } : {}),
+          ...(input.listening ? { listening: input.listening } : {}),
         });
         return ev.id;
       },

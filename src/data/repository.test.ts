@@ -134,6 +134,7 @@ describe('audio', () => {
       type: 'audio/mpeg',
       size: 3,
       blob,
+      meta: { source: 'mia registrazione', license: 'own' },
     });
     const list = await repo.listAudio(l.id);
     expect(list).toHaveLength(1);
@@ -176,13 +177,21 @@ describe('import ed export', () => {
     expect(importEvents).toHaveLength(4);
   });
 
-  it('esporta JSON completo con eventi e audio, e lo ripristina', async () => {
+  it('esporta JSON con eventi e metadati degli audio (senza i file) e lo ripristina', async () => {
     const l = await repo.createLemma(input());
     const blob = new Blob([new Uint8Array([9, 8, 7])], { type: 'audio/ogg' });
-    await repo.addAudio(l.id, { name: 'x.ogg', type: 'audio/ogg', size: 3, blob });
+    await repo.addAudio(l.id, {
+      name: 'x.ogg',
+      type: 'audio/ogg',
+      size: 3,
+      blob,
+      meta: { source: 'mia registrazione', license: 'own' },
+    });
     const snap = await repo.exportJson();
     expect(snap.data.events.length).toBeGreaterThanOrEqual(3);
-    expect(snap.data.mediaAssets[0].dataBase64).toBe('CQgH');
+    // Fase 7b: nessun file audio nei backup, solo i metadati con fonte e licenza.
+    expect(snap.data.mediaAssets[0].dataBase64).toBeUndefined();
+    expect(snap.data.mediaAssets[0].license).toBe('own');
 
     const other = new DexieArchiveRepository(
       new HanziDb(`test-restore-${dbCount}`),
@@ -193,10 +202,8 @@ describe('import ed export', () => {
     await other.restoreSnapshot(JSON.parse(JSON.stringify(snap)), 'test');
     const items = await other.search(DEFAULT_SEARCH);
     expect(items.map((i) => i.lemma.id)).toEqual([l.id]);
-    const audio = await other.listAudio(l.id);
-    expect(new Uint8Array(await audio[0].blob.arrayBuffer())).toEqual(
-      new Uint8Array([9, 8, 7]),
-    );
+    // Il file non era nel backup: sull'altro dispositivo va reimportato.
+    expect(await other.listAudio(l.id)).toEqual([]);
     const restoreEvents = await other.db.events.where('type').equals('restore').toArray();
     expect(restoreEvents).toHaveLength(1);
     // Gli eventi locali precedenti restano (log immutabile).

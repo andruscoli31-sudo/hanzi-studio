@@ -421,7 +421,7 @@
     "competencyHint": {
       "recognition": "character → meaning",
       "recall": "meaning → character",
-      "listening": "audio → word",
+      "listening": "imported audio → word or dictation",
       "pinyin": "word → pinyin with tones",
       "cloze": "use in a sentence",
       "writing": "handwriting, stroke by stroke",
@@ -430,7 +430,7 @@
     "prompt": {
       "recognition": "What does it mean?",
       "recall": "Which word means this?",
-      "listening": "Listen and choose the word.",
+      "listening": "Listen and answer.",
       "pinyin": "What is the pinyin, with tones?",
       "cloze": "Complete the sentence with the right word.",
       "writing": "Write the character with the strokes in the right order.",
@@ -546,6 +546,11 @@
       "title": "Writing",
       "text": "Translations, sentences to complete and words from meaning, typed on the keyboard, only for lemmas already studied.",
       "start": "Start writing"
+    },
+    "listening": {
+      "title": "Listening",
+      "text": "Import your audio files, link them to lemmas and sentences, and practise listening and dictation.",
+      "open": "Open the Listening area"
     }
   },
   "stats": {
@@ -859,6 +864,86 @@
       "text": "A short text reuses {{count}} lemmas you just reviewed.",
       "examples": "Read the example sentences of the lemmas you just reviewed.",
       "read": "Read"
+    }
+  },
+  "listening": {
+    "title": "Listening",
+    "intro": "Import your own audio files or files from a dataset you downloaded, and link them to lemmas or sentences. Files stay only on this device: they are not in backups and the app never redistributes them.",
+    "usage": "{{count}} audio files, {{used}} used of {{limit}} MB",
+    "limit": "Space limit for audio (MB)",
+    "saveLimit": "Save limit",
+    "start": "Start listening",
+    "importTitle": "Import audio files",
+    "importHint": "Source and licence are required: without them, files are not imported. The file name suggests the link (lemma characters or numeric pinyin, or the sentence text).",
+    "files": "Audio files (mp3, m4a, ogg, wav)",
+    "rows": "Chosen files",
+    "matchLabel": "Link “{{name}}” to (lemma characters or sentence text)",
+    "matchLemma": "→ lemma {{label}}",
+    "matchExample": "→ sentence {{label}}",
+    "noMatch": "No match: the file will not be imported.",
+    "importAll": "Import",
+    "importOne": "Import audio",
+    "report": "Imported {{ok}} files; skipped {{skipped}} {{names}}",
+    "listTitle": "Imported audio ({{count}})",
+    "listEmpty": "No imported audio.",
+    "sentenceAudio": "sentence",
+    "withoutAudio": "Lemmas without audio: {{count}}",
+    "withoutAudioHint": "These lemmas don't appear in listening exercises until you import an audio file.",
+    "more": "…and {{count}} more",
+    "noAudio": "This lemma has no audio.",
+    "importLink": "Import an audio file",
+    "uploadHint": "mp3, m4a, ogg or wav, at most 5 MB. Source and licence required.",
+    "missingMeta": "Source and licence missing: complete them to use it in exercises",
+    "editMeta": "Source and licence",
+    "saveMeta": "Save source and licence",
+    "metaLine": "Source: {{source}} · licence: {{license}}",
+    "speakerLine": "speaker: {{speaker}}",
+    "meta": {
+      "source": "Source",
+      "sourceHint": "For example “Common Voice 17, zh-CN”, an address, or “my recording”.",
+      "license": "Licence",
+      "choose": "Choose…",
+      "licenseText": "Which licence",
+      "speaker": "Speaker (optional)",
+      "speakerRequired": "Speaker or author (required by the licence)"
+    },
+    "license": {
+      "cc0": "CC0 (public domain)",
+      "cc-by": "CC BY",
+      "cc-by-sa": "CC BY-SA",
+      "cc-by-nc": "CC BY-NC",
+      "own": "My recording",
+      "other": "Other licence"
+    },
+    "errors": {
+      "source": "Give the source of the audio.",
+      "license": "Choose the licence.",
+      "licenseText": "Write which licence.",
+      "speaker": "This licence requires the name of the speaker or author.",
+      "file": "Choose at least one audio file.",
+      "quota": "Audio space full (limit {{limit}} MB). Raise the limit or delete some files.",
+      "limit": "The limit goes from {{min}} to {{max}} MB."
+    },
+    "player": {
+      "label": "Audio {{name}}",
+      "play": "Play",
+      "pause": "Pause",
+      "again": "From the start",
+      "loop": "Repeat continuously",
+      "rate": "Speed {{rate}}×",
+      "blocked": "The browser didn't start the audio: press “Play”."
+    },
+    "dictation": {
+      "word": "Write the word you hear (pinyin with tones or characters)",
+      "sentence": "Write the sentence you hear (pinyin with tones or characters)",
+      "hint": "Pinyin can be written with tone numbers (ni3 hao3) or with accents.",
+      "check": "Check"
+    },
+    "errorKind": {
+      "empty": "No answer.",
+      "tone": "Tone confusion: the syllables are right, the tones are not.",
+      "syllable": "Syllable not recognised.",
+      "lexical": "Lexical retrieval failure: not the word you heard."
     }
   }
 }

@@ -2,7 +2,6 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
-import { isChineseVoiceAvailable } from '../../app/speech';
 import { useStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import { buildSessionPlan } from '../../core/studyQueue';
@@ -21,17 +20,15 @@ async function loadToday(
   settings: StudySettings,
 ): Promise<TodayData> {
   const now = new Date();
-  const [data, stats, speechAvailable] = await Promise.all([
+  const [data, stats] = await Promise.all([
     repo.loadStudyData(now),
     repo.getTodayStats(now),
-    settings.competencies.includes('listening') ? isChineseVoiceAvailable() : false,
   ]);
   const plan = buildSessionPlan(data, {
     now,
     newPerDay: settings.newCardsPerDay,
     sessionMinutes: settings.sessionMinutes,
     enabled: settings.competencies,
-    speechAvailable,
   });
   return { plan, stats, lemmaCount: data.lemmas.length };
 }

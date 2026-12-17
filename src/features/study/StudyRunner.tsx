@@ -8,7 +8,9 @@ import { charPinyinMap } from '../../core/handwriting';
 import type { WritingOutcome } from '../../core/handwriting';
 import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
 import { classifyGesture } from '../../core/gesture';
-import type { Rating, ReviewRecord, StudySession } from '../../core/model';
+import type { MediaAsset, Rating, ReviewRecord, StudySession } from '../../core/model';
+import type { ListeningOutcome } from '../../core/listening';
+import { wordAudio } from '../../core/audio';
 import type { QueueItem, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import { errorMessage } from '../../core/errorMessage';
@@ -17,7 +19,6 @@ import { ExerciseCard } from './ExerciseCard';
 import type { Phase } from './ExerciseCard';
 import { RatingBar } from './RatingBar';
 import { SessionSummary } from './SessionSummary';
-import { useLemmaAudio } from './useLemmaAudio';
 
 interface Props {
   repo: ArchiveRepository;
@@ -64,11 +65,14 @@ export function StudyRunner({
   const [historyCount, setHistoryCount] = useState(0);
   /** Cambia a ogni modifica della coda, così la scheda e la fase si azzerano da sole. */
   const [presentation, setPresentation] = useState(0);
-  const [loaded, setLoaded] = useState<{ key: string; exercise: Exercise } | null>(null);
+  const [loaded, setLoaded] = useState<{
+    key: string;
+    exercise: Exercise;
+    wordAudio: MediaAsset | null;
+  } | null>(null);
   const [phaseState, setPhaseState] = useState<{ key: string; phase: Phase } | null>(
     null,
   );
-  const [audioProblem, setAudioProblem] = useState<string | null>(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [startedAt] = useState(() => Date.now());
@@ -83,6 +87,7 @@ export function StudyRunner({
   const head = queue[0];
   const key = head ? `${head.lemmaId}|${head.competency}|${presentation}` : '';
   const exercise = loaded && loaded.key === key ? loaded.exercise : null;
+  const wordAudioAsset = loaded && loaded.key === key ? loaded.wordAudio : null;
   const phase = useMemo<Phase>(
     () =>
       phaseState && phaseState.key === key ? phaseState.phase : { kind: 'question' },
@@ -92,7 +97,6 @@ export function StudyRunner({
     () => new Map(data.lemmas.map((l) => [l.id, l])),
     [data.lemmas],
   );
-  const lemma = head ? lemmaById.get(head.lemmaId) : undefined;
   // Scrittura: caratteri dell'archivio per i candidati (quelli della sessione per primi) e loro pinyin.
   const writingPool = useMemo(() => {
     const first = queue.map((q) => lemmaById.get(q.lemmaId)?.simplified ?? '');
@@ -103,7 +107,8 @@ export function StudyRunner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data.lemmas, lemmaById]);
   const pinyinOf = useMemo(() => charPinyinMap(data.lemmas), [data.lemmas]);
-  const play = useLemmaAudio(repo, head?.lemmaId ?? '', lemma?.simplified ?? '');
+  // Ascolto (fase 7b): velocità e numero di ascolti della scheda corrente.
+  const playback = useRef({ key: '', rate: 1, plays: 0 });
 
   // Costruisce l'esercizio della testa della coda (le frasi d'esempio si leggono solo per la lacuna).
   useEffect(() => {
@@ -112,10 +117,14 @@ export function StudyRunner({
     void (async () => {
       const target = lemmaById.get(head.lemmaId);
       if (!target) return;
-      const examples =
-        head.competency === 'cloze' || head.competency === 'production'
-          ? await repo.listExamples(target.id)
-          : [];
+      const [examples, audio] = await Promise.all([
+        head.competency === 'cloze' ||
+        head.competency === 'production' ||
+        head.competency === 'listening'
+          ? repo.listExamples(target.id)
+          : Promise.resolve([]),
+        repo.listAudio(target.id),
+      ]);
       const reps =
         data.states.find(
           (s) => s.lemmaId === target.id && s.competency === head.competency,
@@ -127,28 +136,17 @@ export function StudyRunner({
         examples,
         rng: seededRandom(hashString(`${session.id}|${key}`)),
         rotation: reps,
+        audio,
       });
       if (!alive) return;
       shownAt.current = performance.now();
-      setLoaded({ key, exercise: built });
+      playback.current = { key, rate: 1, plays: 0 };
+      setLoaded({ key, exercise: built, wordAudio: wordAudio(audio) ?? null });
     })();
     return () => {
       alive = false;
     };
   }, [head, key, done, data, lemmaById, repo, session.id]);
-
-  // Ascolto: si prova a riprodurre da soli; se il browser lo impedisce resta il pulsante.
-  useEffect(() => {
-    if (!exercise || exercise.competency !== 'listening') return;
-    let alive = true;
-    void play().then((result) => {
-      if (alive && (result === 'noVoice' || result === 'unsupported'))
-        setAudioProblem(key);
-    });
-    return () => {
-      alive = false;
-    };
-  }, [exercise, key, play]);
 
   const setPhase = useCallback((p: Phase) => setPhaseState({ key, phase: p }), [key]);
 
@@ -170,6 +168,7 @@ export function StudyRunner({
       responseMs: number,
       writing?: WritingOutcome,
       production?: ProductionOutcome,
+      listening?: ListeningOutcome,
     ): Promise<boolean> => {
       try {
         const input = {
@@ -180,6 +179,7 @@ export function StudyRunner({
           sessionId: session.id,
           ...(writing ? { writing } : {}),
           ...(production ? { production } : {}),
+          ...(listening ? { listening } : {}),
         };
         const base = { item, rating, responseMs, extra: !!extra };
         // Decisione A: nel ripasso infinito, di default solo un evento extra (stato e scadenza invariati).
@@ -225,12 +225,31 @@ export function StudyRunner({
       !exercise ||
       phase.kind !== 'question' ||
       exercise.competency === 'writing' ||
-      exercise.competency === 'production'
+      exercise.competency === 'production' ||
+      exercise.listening?.kind === 'dictation'
     )
       return;
     answerMs.current = performance.now() - shownAt.current;
     setPhase({ kind: 'revealed' });
   }, [exercise, phase.kind, setPhase]);
+
+  /** Esito dell'ascolto a scelta per l'opzione scelta (fase 7b). */
+  const chosenOutcome = useCallback(
+    (optionId: string): ListeningOutcome | undefined => {
+      const option = exercise?.options.find((o) => o.lemmaId === optionId);
+      if (!exercise?.listening || !option) return undefined;
+      return {
+        kind: 'choice',
+        target: 'word',
+        answer: option.label,
+        correct: option.correct,
+        ...(option.correct ? {} : { errorKind: 'lexical' as const }),
+        rate: playback.current.rate,
+        plays: playback.current.plays,
+      };
+    },
+    [exercise],
+  );
 
   const rate = useCallback(
     async (rating: Rating) => {
@@ -239,6 +258,7 @@ export function StudyRunner({
         phase.kind === 'revealed' ||
         (phase.kind === 'chosen' && phase.correct) ||
         (phase.kind === 'written' && phase.outcome.correct) ||
+        (phase.kind === 'dictated' && phase.outcome.correct) ||
         (phase.kind === 'produced' &&
           (phase.verdict.verdict === 'correct' || phase.settled === 'contested'));
       if (!canRate) return;
@@ -250,11 +270,16 @@ export function StudyRunner({
         answerMs.current,
         phase.kind === 'written' ? phase.outcome : undefined,
         phase.kind === 'produced' ? phase.outcome : undefined,
+        phase.kind === 'dictated'
+          ? phase.outcome
+          : phase.kind === 'chosen'
+            ? chosenOutcome(phase.optionId)
+            : undefined,
       );
       setBusy(false);
       if (ok) advance();
     },
-    [head, busy, phase, commit, advance],
+    [head, busy, phase, commit, advance, chosenOutcome],
   );
 
   const choose = useCallback(
@@ -266,11 +291,34 @@ export function StudyRunner({
       if (!option.correct) {
         // Una scelta sbagliata è un "Again": si registra subito, senza chiedere il voto.
         setBusy(true);
-        await commit(head, 1, answerMs.current);
+        await commit(
+          head,
+          1,
+          answerMs.current,
+          undefined,
+          undefined,
+          chosenOutcome(option.lemmaId),
+        );
         setBusy(false);
       }
     },
-    [head, exercise, busy, phase.kind, commit, setPhase],
+    [head, exercise, busy, phase.kind, commit, setPhase, chosenOutcome],
+  );
+
+  /** Dettato verificato: sbagliato vale «Again» subito, giusto si valuta. */
+  const dictated = useCallback(
+    async (outcome: ListeningOutcome) => {
+      if (!head || phase.kind !== 'question') return;
+      answerMs.current = performance.now() - shownAt.current;
+      setPhase({ kind: 'dictated', outcome });
+      lockUntil.current = Date.now() + KEY_LOCK_MS;
+      if (!outcome.correct) {
+        setBusy(true);
+        await commit(head, 1, answerMs.current, undefined, undefined, outcome);
+        setBusy(false);
+      }
+    },
+    [head, phase.kind, commit, setPhase],
   );
 
   /** Scrittura finita: se è sbagliata vale «Again» e si registra subito, come una scelta sbagliata. */
@@ -343,6 +391,7 @@ export function StudyRunner({
     const wrongNow =
       (phase.kind === 'chosen' && !phase.correct) ||
       (phase.kind === 'written' && !phase.outcome.correct) ||
+      (phase.kind === 'dictated' && !phase.outcome.correct) ||
       (phase.kind === 'produced' &&
         (phase.verdict.verdict === 'wrong' || phase.settled === 'admitted'));
     if (busy || !wrongNow) return;
@@ -421,7 +470,10 @@ export function StudyRunner({
     let start: { x: number; y: number; t: number } | null = null;
     const onStart = (e: TouchEvent) => {
       // Nell'area di scrittura il dito disegna: niente swipe.
-      if (e.target instanceof Element && e.target.closest('.writing, .production')) {
+      if (
+        e.target instanceof Element &&
+        e.target.closest('.writing, .production, .dictation, .player')
+      ) {
         start = null;
         return;
       }
@@ -471,12 +523,14 @@ export function StudyRunner({
     phase.kind === 'revealed' ||
     (phase.kind === 'chosen' && phase.correct) ||
     (phase.kind === 'written' && phase.outcome.correct) ||
+    (phase.kind === 'dictated' && phase.outcome.correct) ||
     (phase.kind === 'produced' &&
       (phase.verdict.verdict === 'correct' || phase.settled === 'contested'));
   const wrong = phase.kind === 'chosen' && !phase.correct;
   const handWrong = phase.kind === 'written' && !phase.outcome.correct;
   const writtenWrong =
     handWrong ||
+    (phase.kind === 'dictated' && !phase.outcome.correct) ||
     (phase.kind === 'produced' &&
       (phase.verdict.verdict === 'wrong' || phase.settled === 'admitted'));
   const chosen =
@@ -534,8 +588,18 @@ export function StudyRunner({
             phase={phase}
             onReveal={reveal}
             onChoose={(o) => void choose(o)}
-            onPlay={() => void play()}
-            audioProblem={audioProblem === key}
+            wordAudio={wordAudioAsset}
+            onPlayed={(rate) => {
+              if (playback.current.key !== key)
+                playback.current = { key, rate, plays: 0 };
+              playback.current.rate = rate;
+              playback.current.plays += 1;
+            }}
+            playback={() => ({
+              rate: playback.current.rate,
+              plays: playback.current.plays,
+            })}
+            onDictated={(o) => void dictated(o)}
             onWritten={(o) => void written(o)}
             writingPool={writingPool}
             pinyinOf={pinyinOf}

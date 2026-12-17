@@ -127,6 +127,8 @@ test('tastiera: Spazio rivela, 1-4 valutano', async ({ page }) => {
   });
   await page.goto('/allenamento/sessione?modo=allenamento&c=recognition&nuovi=0');
   await expect(progress(page)).toContainText('0 di');
+  // La scheda si costruisce dopo il conteggio: si aspetta che ci sia prima di premere Spazio.
+  await expect(page.getByRole('button', { name: 'Mostra la risposta' })).toBeVisible();
   await page.keyboard.press('Space');
   await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
   await page.waitForTimeout(350); // il blocco anti doppio tasto

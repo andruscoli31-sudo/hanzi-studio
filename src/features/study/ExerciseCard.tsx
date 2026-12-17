@@ -1,5 +1,9 @@
-// Scheda di un esercizio: domanda, opzioni, risposta rivelata e spiegazione, per ciascuna delle sei modalità.
-import { Check, Volume2, X } from 'lucide-react';
+// Scheda di un esercizio: domanda, opzioni, risposta rivelata e spiegazione, per ciascuna delle modalità.
+import { Check, X } from 'lucide-react';
+import { AudioPlayer } from '../../app/AudioPlayer';
+import { DictationCard } from './DictationCard';
+import type { ListeningOutcome } from '../../core/listening';
+import type { MediaAsset } from '../../core/model';
 import { useTranslation } from 'react-i18next';
 import { Pinyin } from '../../app/Pinyin';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
@@ -15,6 +19,8 @@ export type Phase =
   | { kind: 'revealed' }
   | { kind: 'chosen'; optionId: string; correct: boolean }
   | { kind: 'written'; outcome: WritingOutcome }
+  /** Dettato (fase 7b): esito della verifica. */
+  | { kind: 'dictated'; outcome: ListeningOutcome }
   | {
       kind: 'produced';
       outcome: ProductionOutcome;
@@ -28,8 +34,13 @@ interface Props {
   phase: Phase;
   onReveal: () => void;
   onChoose: (option: ExerciseOption) => void;
-  onPlay: () => void;
-  audioProblem: boolean;
+  /** Audio importato della parola (per riascoltarla dopo la risposta); null = il lemma non ha audio. */
+  wordAudio?: MediaAsset | null;
+  /** Ascolto: ogni riproduzione, con la velocità. */
+  onPlayed?: (rate: number) => void;
+  /** Ascolto e dettato: velocità e ascolti fatti. */
+  playback?: () => { rate: number; plays: number };
+  onDictated?: (outcome: ListeningOutcome) => void;
   /** Scrittura a mano: esito dell'area di scrittura. */
   onWritten?: (outcome: WritingOutcome) => void;
   /** Caratteri dell'archivio tra cui cercare i candidati della scrittura. */
@@ -71,8 +82,10 @@ export function ExerciseCard({
   phase,
   onReveal,
   onChoose,
-  onPlay,
-  audioProblem,
+  wordAudio = null,
+  onPlayed,
+  playback = () => ({ rate: 1, plays: 0 }),
+  onDictated,
   onWritten,
   writingPool = NO_CHARS,
   pinyinOf = NO_PINYIN,
@@ -120,18 +133,28 @@ export function ExerciseCard({
           )}
         </>
       )}
-      {competency === 'listening' && (
-        <div>
-          <button type="button" className="button exercise__play" onClick={onPlay}>
-            <Volume2 aria-hidden="true" /> {t('study.play')}
-          </button>
-          {audioProblem && (
-            <p className="muted" role="status">
-              {t('study.audioUnavailable')}
-            </p>
-          )}
-        </div>
-      )}
+      {competency === 'listening' &&
+        (exercise.listening ? (
+          <div data-listening={exercise.listening.kind}>
+            <AudioPlayer
+              key={exercise.listening.asset.id}
+              blob={exercise.listening.asset.blob}
+              label={exercise.listening.asset.name}
+              autoPlay
+              onPlayed={onPlayed}
+            />
+            {exercise.listening.kind === 'dictation' && (
+              <DictationCard
+                key={lemma.id}
+                exercise={exercise.listening}
+                playback={playback}
+                onDone={(o) => onDictated?.(o)}
+              />
+            )}
+          </div>
+        ) : (
+          <p role="status">{t('listening.noAudio')}</p>
+        ))}
       {competency === 'pinyin' && (
         <div className="exercise__hanzi hanzi" lang="zh-Hans">
           {lemma.simplified}
@@ -217,16 +240,19 @@ export function ExerciseCard({
         </ul>
       )}
 
-      {!answered && competency !== 'writing' && competency !== 'production' && (
-        <button
-          type="button"
-          className="button button--secondary exercise__reveal"
-          onClick={onReveal}
-          aria-keyshortcuts="Space"
-        >
-          {t('study.reveal')}
-        </button>
-      )}
+      {!answered &&
+        competency !== 'writing' &&
+        competency !== 'production' &&
+        exercise.listening?.kind !== 'dictation' && (
+          <button
+            type="button"
+            className="button button--secondary exercise__reveal"
+            onClick={onReveal}
+            aria-keyshortcuts="Space"
+          >
+            {t('study.reveal')}
+          </button>
+        )}
 
       {/* Risposta */}
       {answered && (
@@ -250,9 +276,18 @@ export function ExerciseCard({
           {competency === 'cloze' && !cloze && (
             <AnswerBlock lemma={lemma} pinyinAlways={false} />
           )}
-          <button type="button" className="button button--secondary" onClick={onPlay}>
-            <Volume2 aria-hidden="true" /> {t('study.replay')}
-          </button>
+          {competency !== 'listening' &&
+            (wordAudio ? (
+              <AudioPlayer
+                key={wordAudio.id}
+                blob={wordAudio.blob}
+                label={wordAudio.name}
+              />
+            ) : (
+              <p className="muted small" data-testid="no-audio">
+                {t('listening.noAudio')}
+              </p>
+            ))}
         </div>
       )}
     </div>

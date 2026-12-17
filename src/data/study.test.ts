@@ -132,7 +132,6 @@ describe('undoReview', () => {
       newPerDay: 10,
       sessionMinutes: 15,
       enabled: ['recognition'],
-      speechAvailable: false,
     });
     expect(plan.items.map((i) => i.bucket)).toEqual(['new']);
     expect(plan.introducedToday).toBe(0);
@@ -198,6 +197,7 @@ describe('loadStudyData', () => {
       type: 'audio/mpeg',
       size: 3,
       blob: new Blob(['abc']),
+      meta: { source: 'mia registrazione', license: 'own' },
     });
     const data = await repo.loadStudyData(clock);
     expect([...data.clozeLemmaIds]).toEqual([a.id]); // la frase di "书" non contiene la parola

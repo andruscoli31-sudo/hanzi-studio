@@ -1,5 +1,8 @@
 // Costruzione degli esercizi: opzioni sbagliate tratte da lemmi reali dello stesso gruppo e frase con lacuna.
-import type { Competency, Example, Lemma } from './model';
+import type { Competency, Example, Lemma, MediaAsset } from './model';
+import { hasAudioMeta } from './audio';
+import { listeningKind } from './listening';
+import type { DictationTarget, ListeningKind } from './listening';
 import { buildProductionExercise } from './production';
 import type { ProductionExercise } from './production';
 
@@ -21,6 +24,54 @@ export interface Exercise {
   cloze: { segments: string[]; example: Example } | null;
   /** Produzione scritta (fase 6): esercizio testuale da digitare. */
   production?: ProductionExercise | null;
+  /** Ascolto (fase 7b): audio da ascoltare e, per il dettato, il testo atteso. */
+  listening?: ListeningExercise | null;
+}
+
+export interface ListeningExercise {
+  kind: ListeningKind;
+  asset: MediaAsset;
+  /** true = audio di una frase d'esempio (dettato della frase). */
+  sentence: boolean;
+  example: Example | null;
+  target: DictationTarget;
+}
+
+/**
+ * Esercizio di ascolto: alterna scelta (serve l'audio della parola) e dettato (frase con audio, se c'è,
+ * altrimenti la parola). Solo audio con fonte e licenza. Null se il lemma non ha audio utilizzabile.
+ */
+export function buildListening(
+  lemma: Lemma,
+  audio: readonly MediaAsset[],
+  examples: readonly Example[],
+  rotation: number,
+): ListeningExercise | null {
+  const usable = audio.filter((a) => hasAudioMeta(a) && !a.needsMetadata);
+  const word = usable.filter((a) => !a.exampleId);
+  const sentences = usable
+    .map((a) => ({ a, ex: examples.find((e) => e.id === a.exampleId) }))
+    .filter((x): x is { a: MediaAsset; ex: Example } => !!x.ex);
+  let kind = listeningKind(rotation);
+  if (kind === 'choice' && !word.length) kind = 'dictation';
+  if (kind === 'dictation' && sentences.length) {
+    const { a, ex } = sentences[Math.floor(rotation / 2) % sentences.length];
+    return {
+      kind,
+      asset: a,
+      sentence: true,
+      example: ex,
+      target: { chinese: ex.chinese, pinyin: ex.pinyin },
+    };
+  }
+  if (!word.length) return null;
+  return {
+    kind,
+    asset: word[word.length - 1],
+    sentence: false,
+    example: null,
+    target: { chinese: lemma.simplified, pinyin: lemma.pinyin },
+  };
 }
 
 export const OPTION_COUNT = 4;
@@ -133,6 +184,8 @@ export interface BuildExerciseInput {
   rng: () => number;
   /** Per ruotare le frasi tra una risposta e l'altra. */
   rotation?: number;
+  /** Audio del lemma (fase 7b), per l'ascolto. */
+  audio?: readonly MediaAsset[];
 }
 
 export function buildExercise(input: BuildExerciseInput): Exercise {
@@ -158,9 +211,24 @@ export function buildExercise(input: BuildExerciseInput): Exercise {
     );
     return { competency, lemma, kind: 'reveal', options: [], cloze, production };
   }
+  let listening: ListeningExercise | null = null;
+  if (competency === 'listening') {
+    listening = buildListening(
+      lemma,
+      input.audio ?? [],
+      input.examples ?? [],
+      input.rotation ?? 0,
+    );
+    if (!listening || listening.kind === 'dictation')
+      return { competency, lemma, kind: 'reveal', options: [], cloze, listening };
+  }
   const wrong = pickDistractors(lemma, pool, competency, rng);
   // Con meno di una alternativa non c'è scelta: si ripiega sulla rivelazione.
-  if (wrong.length < 1) return { competency, lemma, kind: 'reveal', options: [], cloze };
+  if (wrong.length < 1) {
+    // Ascolto senza alternative: si passa al dettato della parola.
+    if (listening) listening = { ...listening, kind: 'dictation' };
+    return { competency, lemma, kind: 'reveal', options: [], cloze, listening };
+  }
   const options = shuffle(
     [
       { lemmaId: lemma.id, label: optionLabel(competency, lemma), correct: true, lemma },
@@ -173,5 +241,5 @@ export function buildExercise(input: BuildExerciseInput): Exercise {
     ],
     rng,
   );
-  return { competency, lemma, kind: 'choice', options, cloze };
+  return { competency, lemma, kind: 'choice', options, cloze, listening };
 }
