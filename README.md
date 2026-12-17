@@ -94,14 +94,19 @@ Nelle modalità a scelta, una scelta sbagliata vale **Di nuovo** e viene registr
 
 **Annullare.** Se tocchi per sbaglio, **Annulla ultima risposta** (o Ctrl+Z / Cmd+Z) rimette lo stato com'era e cancella quella risposta. Si può ripetere per tornare indietro di più risposte. Funziona anche subito dopo l'ultima carta.
 
-**Scorciatoie da tastiera.** Spazio mostra la risposta (e prosegue dopo un errore), i tasti 1–4 scelgono un'opzione o danno il voto, Ctrl+Z / Cmd+Z annulla.
-**Swipe sul telefono** (spento di default, si attiva in Impostazioni): destra = Bene, sinistra = Di nuovo, tocco = mostra la risposta.
+**Girare la carta e votare in fretta.** Un tocco sulla carta la gira (non c'è un pulsante «Mostra»). Poi si vota in uno di questi modi, con lo stesso risultato:
+
+- **Swipe in diagonale** (acceso di default): in basso a sinistra = Di nuovo, in alto a sinistra = Difficile, in basso a destra = Bene, in alto a destra = Facile. Direzioni e sensibilità si cambiano in Impostazioni → Ripasso.
+- **Pulsanti** sotto la carta.
+- **Tastiera**: Spazio o Invio girano la carta, 1–4 scelgono un'opzione o danno il voto, Backspace o Z annullano l'ultimo voto (anche Ctrl+Z / Cmd+Z).
+
+La carta successiva compare subito dopo il voto; il salvataggio sul dispositivo avviene in sottofondo e, se fallisce, l'app avvisa e riprova. Vale anche per il ripasso infinito.
 
 **Cosa contiene la sessione.** In quest'ordine: ripassi scaduti, errori recenti non ancora corretti (ultime 24 ore), stati fragili e modalità poco esercitate, nuovi lemmi (fino al limite giornaliero; si parte dalla categoria scelta o dai livelli HSK più bassi). Mai lo stesso lemma due volte di seguito, modalità alternate, nessuna modalità oltre il 40%. Le altre modalità di un lemma appena introdotto compaiono dal giorno dopo. La durata massima e il tempo di risposta medio limitano il numero di carte. Puoi **Saltare** una carta (torna in fondo) o **Terminare** quando vuoi; a fine sessione vedi solo conteggi, mai un punteggio.
 
 **Allenamento** apre la stessa sessione scegliendo le modalità da esercitare (anche una sola); le risposte contano per lo stato di quella modalità.
 
-**Impostazioni → Ripasso**: nuovi lemmi al giorno (1–50), durata della sessione (5–60 minuti; predefinita 15 sul telefono e 30 altrove), modalità attive, swipe, e **Reimposta lo stato di ripasso** (doppia conferma: azzera stati e storico delle risposte, non l'archivio).
+**Impostazioni → Ripasso**: nuovi lemmi al giorno (1–50), durata della sessione (5–60 minuti; predefinita 15 sul telefono e 30 altrove), modalità attive (scrittura a mano, scrittura con la tastiera e dettato compaiono solo se attivi), swipe (acceso, sensibilità e voto di ogni direzione), e **Reimposta lo stato di ripasso** (doppia conferma: azzera stati e storico delle risposte, non l'archivio).
 
 ## Come esportare (e importare)
 

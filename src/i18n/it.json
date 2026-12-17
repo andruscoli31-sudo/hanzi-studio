@@ -68,7 +68,17 @@
       "minutesHint": "Se non la cambi: 15 minuti sul telefono, 30 altrove.",
       "modes": "Modalità attive",
       "swipe": "Attiva lo swipe sul telefono",
-      "swipeHint": "Con lo swipe: destra = Bene, sinistra = Di nuovo, tocco = mostra la risposta. È disattivato di default.",
+      "swipeHint": "Un tocco sulla carta la gira. Con la carta girata, trascina il dito in diagonale: ogni direzione è un voto. È acceso di default.",
+      "swipeThreshold": "Sensibilità dello swipe (pixel)",
+      "swipeThresholdHint": "Quanto trascinare: meno pixel = più sensibile. Da {{min}} a {{max}}, predefinito {{default}}.",
+      "swipeDirections": "Voto di ogni direzione",
+      "swipeDirection": {
+        "lb": "Sinistra-basso",
+        "lt": "Sinistra-alto",
+        "rb": "Destra-basso",
+        "rt": "Destra-alto"
+      },
+      "swipeDirectionsReset": "Ripristina le direzioni predefinite",
       "pinyinHint": "Il pinyin predefinito è quello della sezione «Pinyin» qui sopra: resta nascosto durante la domanda e compare dopo la risposta.",
       "reset": {
         "title": "Reimposta lo stato di ripasso",
@@ -477,7 +487,11 @@
     "end": "Termina",
     "progress": "{{done}} di {{total}}",
     "progressLabel": "Avanzamento della sessione",
-    "shortcuts": "Scorciatoie: Spazio mostra la risposta, 1–4 scelgono o valutano, Ctrl+Z (Cmd+Z) annulla l'ultima risposta.",
+    "flipHint": "Tocca la carta per girarla",
+    "shortcuts": "Scorciatoie: Spazio o Invio girano la carta, 1–4 scelgono o danno il voto, Backspace o Z annullano l'ultimo voto.",
+    "saveRetry": "Il salvataggio dell'ultima risposta non è riuscito: riprovo da solo…",
+    "saveFailed": "Non sono riuscito a salvare una risposta: {{message}}",
+    "saveRetryNow": "Riprova a salvare",
     "errorSave": "Non è stato possibile salvare la risposta: {{message}}",
     "errorStart": "Non è stato possibile preparare la sessione: {{message}}",
     "empty": {

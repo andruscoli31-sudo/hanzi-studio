@@ -18,7 +18,7 @@ async function answerOnce(page: Page): Promise<boolean> {
     await bar.getByRole('button', { name: /Bene/ }).click();
     return false;
   }
-  await page.getByRole('button', { name: 'Mostra la risposta' }).click();
+  await page.locator('.exercise__prompt').click();
   await page
     .getByRole('group', { name: 'Come è andata?' })
     .getByRole('button', { name: /Bene/ })

@@ -11,6 +11,15 @@
 - Bozze: parole incomplete, «Copia per l'AI» con prompt modificabile, lettura della risposta JSON con la riga degli errori, anteprima e conferma.
 - Archivio: «Seleziona», «Copia selezionate», «Copia prompt impaginazione», filtro e segno «fuori lista».
 
+## Non rilasciato — R1: ripasso veloce
+
+- Un tocco sulla carta la gira: tolto il pulsante «Mostra» (resta un pulsante solo per i lettori di schermo).
+- Swipe acceso di default, in diagonale a quattro direzioni (una per voto); direzioni e sensibilità (soglia in pixel, come nella vecchia app) modificabili in Impostazioni → Ripasso (`srs.swipeThreshold`, `srs.swipeGestures`).
+- Tastiera: 1–4 votano, Spazio o Invio girano, Backspace o Z annullano (Ctrl/Cmd+Z come prima).
+- Tolto il blocco di 300 ms dopo il voto: resta solo un blocco anti doppio tocco di 80 ms.
+- La carta successiva compare appena il voto è in memoria (e viene preparata prima del voto); il salvataggio su IndexedDB avviene in sottofondo, in coda, con nuovi tentativi, un avviso e il pulsante «Riprova a salvare». L'annullamento aspetta la scrittura in corso.
+- Vale per il ripasso normale e per il ripasso infinito. Nessuna modifica allo schema Dexie.
+
 ## 0.7.3 — Fase 7c: grammatica
 
 - 12 schede di grammatica (A1–B2) in italiano e inglese, con pinyin, esempi contrastivi, interferenze per chi parla italiano e lemmi collegati; tutte «da verificare», con un riferimento bibliografico per la verifica (`docs/fase-7c-grammatica.md`).
