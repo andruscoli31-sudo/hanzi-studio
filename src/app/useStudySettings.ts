@@ -7,6 +7,8 @@ import {
   SETTING_NEW_PER_DAY,
   SETTING_SESSION_MINUTES,
   SETTING_SWIPE,
+  SETTING_SWIPE_MAP,
+  SETTING_SWIPE_THRESHOLD,
   readStudySettings,
 } from '../core/studySettings';
 import type { StudySettings } from '../core/studySettings';
@@ -26,6 +28,8 @@ const KEYS = [
   SETTING_NEW_PER_DAY,
   SETTING_SESSION_MINUTES,
   SETTING_SWIPE,
+  SETTING_SWIPE_MAP,
+  SETTING_SWIPE_THRESHOLD,
   SETTING_COMPETENCIES,
   SETTING_EXTRA_PER_DAY,
   SETTING_EXTRA_UPDATES_STATE,
@@ -47,6 +51,10 @@ export async function saveStudySettings(
     await repo.setSetting(SETTING_SESSION_MINUTES, patch.sessionMinutes);
   if (patch.enableSwipe !== undefined)
     await repo.setSetting(SETTING_SWIPE, patch.enableSwipe);
+  if (patch.swipeThreshold !== undefined)
+    await repo.setSetting(SETTING_SWIPE_THRESHOLD, patch.swipeThreshold);
+  if (patch.swipeMap !== undefined)
+    await repo.setSetting(SETTING_SWIPE_MAP, patch.swipeMap);
   if (patch.competencies !== undefined)
     await repo.setSetting(SETTING_COMPETENCIES, patch.competencies);
   if (patch.extraPerDay !== undefined)

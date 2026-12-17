@@ -778,6 +778,10 @@ fieldset.field {
   margin-bottom: var(--space-3);
   touch-action: pan-y;
 }
+/* Carta girata con lo swipe acceso: il dito non fa scorrere la pagina, così le diagonali non si perdono. */
+.session__card[data-swipe='on'] {
+  touch-action: none;
+}
 .session__feedback {
   min-height: 3.25rem;
   margin-bottom: var(--space-2);
@@ -842,8 +846,9 @@ fieldset.field {
   padding: 0 var(--space-5);
   font-size: var(--text-lg);
 }
-.exercise__reveal {
+.exercise__hint {
   justify-self: center;
+  margin: var(--space-2) 0 0;
 }
 .exercise__answer {
   display: grid;

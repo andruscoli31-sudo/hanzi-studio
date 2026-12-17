@@ -18,7 +18,7 @@ async function answerAny(page: Page) {
     if (await next.isVisible()) await next.click();
     else await bar.getByRole('button', { name: /Bene/ }).click();
   } else {
-    await page.getByRole('button', { name: 'Mostra la risposta' }).click();
+    await page.locator('.exercise__prompt').click();
     await bar.getByRole('button', { name: /Bene/ }).click();
   }
 }

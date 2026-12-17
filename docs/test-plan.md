@@ -1,4 +1,4 @@
-<!-- Elenco delle prove manuali da fare sul telefono a ogni rilascio (fasi 1–4). -->
+<!-- Elenco delle prove manuali da fare sul telefono a ogni rilascio (fasi 1–7 e blocchi R1–R2). -->
 
 # Piano di prove manuali sul telefono
 
@@ -214,3 +214,24 @@ Da fare sul telefono, con l'app installata (PWA). Usa solo file audio tuoi o di 
 7. **Cronologia**: dopo aver registrato, la scheda mostra data, voto e categorie d'errore; Allenamento → Grammatica non propone più la struttura fino alla scadenza.
 8. **Backup**: dopo un export e un ripristino, stati e cronologia della grammatica ci sono ancora.
 9. **Tastiera cinese**: la traduzione e la produzione funzionano con l'input pinyin del telefono.
+
+## 19. Ripasso veloce (R1)
+
+Da fare sul telefono, con l'app installata. Servono almeno 10 parole già studiate che scadono oggi (o usa «Allenamento» con «Riconoscimento»).
+
+1. **Un tocco gira la carta**: apri un ripasso. Non c'è nessun pulsante «Mostra la risposta»: sotto la carta c'è solo la scritta «Tocca la carta per girarla». Tocca la carta: si gira e compaiono i quattro voti.
+2. **Swipe in diagonale** (carta girata): trascina il dito in diagonale, senza alzarlo fino alla fine.
+   - in basso a sinistra = **Di nuovo** (voto 1, «Non la so»);
+   - in alto a sinistra = **Difficile** (2);
+   - in basso a destra = **Bene** (3);
+   - in alto a destra = **Facile** (4).
+     Controlla che la carta successiva compaia subito e che il contatore in alto salga di uno.
+3. **Swipe sbagliato**: trascina in orizzontale o in verticale senza diagonale, o troppo poco: non succede niente. Con la carta ancora da girare, uno swipe non vota.
+4. **Nessuna attesa**: dopo il voto la carta nuova compare subito (nessuna pausa, nessun «Caricamento»). Dai 5 voti di fila più in fretta che puoi: nessuno viene perso (il contatore sale ogni volta).
+5. **Annulla**: premi «Annulla ultima risposta». Torna la stessa carta e il contatore scende. Prova anche a premere Annulla subito dopo un voto veloce.
+6. **Tastiera** (con una tastiera Bluetooth o sul computer): Spazio o Invio girano la carta; 1, 2, 3, 4 votano come lo swipe; Backspace o Z annullano l'ultimo voto.
+7. **Impostazioni → Ripasso**: lo swipe è acceso. Sposta la «Sensibilità dello swipe»: con un valore alto serve trascinare di più. Cambia una direzione (per esempio «Destra-alto» = Difficile), torna al ripasso e controlla che la diagonale dia il nuovo voto. «Ripristina le direzioni predefinite» rimette le quattro di sopra. Spegnendo lo swipe, restano il tocco per girare e i pulsanti.
+8. **Ripasso infinito**: ripeti i punti 1–5 in Allenamento → «Ripassa ancora». Vale lo stesso.
+9. **Esercizi scritti**: in Impostazioni → Ripasso → Modalità attive togli «Scrittura —» (a mano) e «Scrittura (produzione)»: nel ripasso di Oggi non compaiono più né la scrittura a mano né la scrittura con la tastiera. Toglila anche dall'Ascolto per non avere il dettato. Rimettili e tornano.
+10. **Salvataggio**: metti il telefono in modalità aereo e vota 3 carte: tutto funziona (l'archivio è sul telefono). Chiudi la sessione con «Termina», apri Oggi: le carte viste sono 3.
+11. **Se qualcosa non si salva** (raro): sotto la carta compare un avviso rosso. L'app riprova da sola; se non ci riesce c'è il pulsante «Riprova a salvare». Annota il testo dell'avviso.

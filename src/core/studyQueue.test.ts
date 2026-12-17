@@ -551,3 +551,44 @@ describe('coda del ripasso infinito (fase 6)', () => {
     expect(states).toEqual(copy);
   });
 });
+
+describe('esercizi a risposta scritta: solo per le modalità attivate (R1)', () => {
+  const WRITTEN: Competency[] = ['writing', 'production', 'listening'];
+  const all = () => {
+    const lemmas = ['书', '水', '山'].map((c, i) => lemma(i + 1, { simplified: c }));
+    const states = lemmas.flatMap((l) =>
+      COMPETENCIES.map((c) => state(l.id, c, { due: iso(-H) })),
+    );
+    return data({
+      lemmas,
+      states,
+      clozeLemmaIds: new Set(lemmas.map((l) => l.id)),
+      audioLemmaIds: new Set(lemmas.map((l) => l.id)),
+    });
+  };
+
+  it('con solo il riconoscimento attivo non entrano scrittura, produzione né ascolto/dettato', () => {
+    const plan = buildSessionPlan(all(), opts({ enabled: ['recognition'] }));
+    expect(plan.items.length).toBeGreaterThan(0);
+    for (const item of plan.items) expect(WRITTEN).not.toContain(item.competency);
+  });
+
+  it('se la scrittura è attiva compare, se è spenta no', () => {
+    const on = buildSessionPlan(all(), opts({ enabled: ['recognition', 'writing'] }));
+    expect(on.items.some((i) => i.competency === 'writing')).toBe(true);
+    const off = buildSessionPlan(all(), opts({ enabled: ['recognition', 'recall'] }));
+    expect(off.items.some((i) => i.competency === 'writing')).toBe(false);
+  });
+
+  it('vale anche per il ripasso infinito', () => {
+    const d = all();
+    const future = d.states.map((s) => ({ ...s, due: iso(3 * D) }));
+    const plan = buildExtraQueue(
+      { ...d, states: future },
+      { now: NOW, sessionMinutes: 30, enabled: ['recall', 'pinyin'] },
+      50,
+    );
+    expect(plan.items.length).toBeGreaterThan(0);
+    for (const item of plan.items) expect(WRITTEN).not.toContain(item.competency);
+  });
+});

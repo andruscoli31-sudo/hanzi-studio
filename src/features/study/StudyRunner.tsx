@@ -1,5 +1,6 @@
-// Sessione di ripasso: coda, esercizio corrente, valutazione, annullamento, scorciatoie da tastiera e swipe.
+// Sessione di ripasso: coda, esercizio corrente, voto con carta successiva immediata, salvataggio in sottofondo, annullamento, tastiera e swipe.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
 import { SkipForward, Square, Undo2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { buildExercise, hashString, seededRandom } from '../../core/exercises';
@@ -7,14 +8,15 @@ import type { Exercise, ExerciseOption } from '../../core/exercises';
 import { charPinyinMap } from '../../core/handwriting';
 import type { WritingOutcome } from '../../core/handwriting';
 import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
-import { classifyGesture } from '../../core/gesture';
+import { isTapMove, swipeRating } from '../../core/gesture';
+import { isFlipKey, isUndoKey, ratingFromKey } from '../../core/studyKeys';
 import type { MediaAsset, Rating, ReviewRecord, StudySession } from '../../core/model';
 import type { ListeningOutcome } from '../../core/listening';
 import { wordAudio } from '../../core/audio';
 import type { QueueItem, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import { errorMessage } from '../../core/errorMessage';
-import type { ArchiveRepository } from '../../data/repository';
+import type { ArchiveRepository, ReviewInput } from '../../data/repository';
 import { ExerciseCard } from './ExerciseCard';
 import type { Phase } from './ExerciseCard';
 import { RatingBar } from './RatingBar';
@@ -29,7 +31,12 @@ interface Props {
   onRestart: () => void;
   /** Ripasso infinito (fase 6): risposte extra; lo stato cambia solo se l'impostazione lo prevede. */
   extra?: { updatesState: boolean } | null;
+  /** Attese (ms) tra i tentativi quando il salvataggio fallisce; dopo l'ultima si avvisa. Prova: `[0, 0]`. */
+  saveRetryDelaysMs?: readonly number[];
 }
+
+/** Stato del salvataggio di una risposta: la carta successiva compare subito, la scrittura segue in sottofondo. */
+type SaveStatus = 'pending' | 'saved' | 'failed';
 
 interface HistoryEntry {
   review: ReviewRecord | null;
@@ -38,15 +45,74 @@ interface HistoryEntry {
   rating: Rating;
   responseMs: number;
   extra: boolean;
+  /** Dati da scrivere: servono per riprovare. */
+  input: ReviewInput;
+  status: SaveStatus;
+  /** Si risolve quando la scrittura è finita, riuscita o fallita per sempre (non rifiuta mai). */
+  settled: Promise<void>;
 }
 
-/** Tempo minimo tra due risposte da tastiera: evita che un tasto premuto due volte valuti subito la risposta. */
-const KEY_LOCK_MS = 300;
+interface Loaded {
+  exercise: Exercise;
+  wordAudio: MediaAsset | null;
+}
+
+/** Solo un blocco anti doppio tocco: un tasto o un tocco ripetuto non vota due volte (nessuna attesa dopo il voto). */
+const DOUBLE_TAP_LOCK_MS = 80;
+/** Tentativi di salvataggio dopo un errore: attese in ms (poi si avvisa e si offre «Riprova»). */
+const SAVE_RETRY_DELAYS_MS: readonly number[] = [500, 1000, 2000, 4000, 8000];
+/** Esercizi già costruiti tenuti in memoria (corrente, successivo e qualche precedente). */
+const LOAD_CACHE_SIZE = 6;
+/** Aree in cui il dito disegna o scrive: né swipe né giro con un tocco. */
+const DRAWING_AREA =
+  '.writing, .production, .dictation, .player, input, textarea, select';
+const NO_FLIP_AREA = `button, a, summary, audio, ${DRAWING_AREA}`;
 
 const isTextTarget = (el: EventTarget | null) =>
   el instanceof HTMLElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName);
 const isButtonTarget = (el: EventTarget | null) =>
   el instanceof HTMLElement && el.closest('button, a, summary') !== null;
+const inArea = (el: EventTarget | null, selector: string) =>
+  el instanceof Element && el.closest(selector) !== null;
+
+const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
+
+/** Si può dare il voto: risposta rivelata, scelta giusta, scrittura/dettato/produzione corretti o contestati. */
+function canRatePhase(phase: Phase): boolean {
+  return (
+    phase.kind === 'revealed' ||
+    (phase.kind === 'chosen' && phase.correct) ||
+    (phase.kind === 'written' && phase.outcome.correct) ||
+    (phase.kind === 'dictated' && phase.outcome.correct) ||
+    (phase.kind === 'produced' &&
+      (phase.verdict.verdict === 'correct' || phase.settled === 'contested'))
+  );
+}
+
+/** Avviso di salvataggio: si riprova da soli; se non riesce, si dice e si può riprovare a mano. */
+function SaveIssue({
+  issue,
+  onRetry,
+}: {
+  issue: { kind: 'retry' | 'failed'; message: string };
+  onRetry: () => void;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div className="alert" role="alert" data-testid="save-issue">
+      <p>
+        {issue.kind === 'retry'
+          ? t('study.saveRetry')
+          : t('study.saveFailed', { message: issue.message })}
+      </p>
+      {issue.kind === 'failed' && (
+        <button type="button" className="button button--secondary" onClick={onRetry}>
+          {t('study.saveRetryNow')}
+        </button>
+      )}
+    </div>
+  );
+}
 
 export function StudyRunner({
   repo,
@@ -56,6 +122,7 @@ export function StudyRunner({
   initialQueue,
   onRestart,
   extra = null,
+  saveRetryDelaysMs = SAVE_RETRY_DELAYS_MS,
 }: Props) {
   const { t } = useTranslation();
   const [queue, setQueue] = useState<QueueItem[]>(initialQueue);
@@ -65,16 +132,18 @@ export function StudyRunner({
   const [historyCount, setHistoryCount] = useState(0);
   /** Cambia a ogni modifica della coda, così la scheda e la fase si azzerano da sole. */
   const [presentation, setPresentation] = useState(0);
-  const [loaded, setLoaded] = useState<{
-    key: string;
-    exercise: Exercise;
-    wordAudio: MediaAsset | null;
-  } | null>(null);
+  /** Esercizi costruiti, per chiave: quello corrente e il successivo (già pronto prima del voto). */
+  const [loadedMap, setLoadedMap] = useState<Record<string, Loaded>>({});
   const [phaseState, setPhaseState] = useState<{ key: string; phase: Phase } | null>(
     null,
   );
   const [message, setMessage] = useState('');
+  /** Occupato solo durante l'annullamento o la contestazione: il voto non aspetta più la scrittura. */
   const [busy, setBusy] = useState(false);
+  const [saveIssue, setSaveIssue] = useState<{
+    kind: 'retry' | 'failed';
+    message: string;
+  } | null>(null);
   const [startedAt] = useState(() => Date.now());
   const [elapsedMs, setElapsedMs] = useState(0);
 
@@ -83,11 +152,25 @@ export function StudyRunner({
   const answerMs = useRef(0);
   const lockUntil = useRef(0);
   const cardRef = useRef<HTMLDivElement>(null);
+  /** Le scritture si accodano una dopo l'altra: l'ordine delle risposte resta quello dato. */
+  const writeChain = useRef<Promise<void>>(Promise.resolve());
+  /** Chiavi di esercizi già richiesti (non si costruiscono due volte). */
+  const requested = useRef(new Set<string>());
+  /** Chiave della scheda già votata: una scheda si vota una sola volta. */
+  const committedFor = useRef('');
+  const keyRef = useRef('');
+  /** Dopo uno swipe col mouse arriva anche un «click»: non deve girare la carta successiva. */
+  const suppressClick = useRef(false);
 
   const head = queue[0];
+  const following = queue[1];
   const key = head ? `${head.lemmaId}|${head.competency}|${presentation}` : '';
-  const exercise = loaded && loaded.key === key ? loaded.exercise : null;
-  const wordAudioAsset = loaded && loaded.key === key ? loaded.wordAudio : null;
+  /** Chiave che avrà la carta successiva dopo un voto (la presentazione sale di uno). */
+  const nextKey = following
+    ? `${following.lemmaId}|${following.competency}|${presentation + 1}`
+    : '';
+  const exercise = loadedMap[key]?.exercise ?? null;
+  const wordAudioAsset = loadedMap[key]?.wordAudio ?? null;
   const phase = useMemo<Phase>(
     () =>
       phaseState && phaseState.key === key ? phaseState.phase : { kind: 'question' },
@@ -110,49 +193,80 @@ export function StudyRunner({
   // Ascolto (fase 7b): velocità e numero di ascolti della scheda corrente.
   const playback = useRef({ key: '', rate: 1, plays: 0 });
 
-  // Costruisce l'esercizio della testa della coda (le frasi d'esempio si leggono solo per la lacuna).
   useEffect(() => {
-    if (!head || done) return;
-    let alive = true;
-    void (async () => {
-      const target = lemmaById.get(head.lemmaId);
+    keyRef.current = key;
+  }, [key]);
+
+  /** Costruisce un esercizio (le frasi d'esempio si leggono solo per la lacuna) e lo tiene per chiave. */
+  const loadOne = useCallback(
+    async (item: QueueItem, k: string) => {
+      const target = lemmaById.get(item.lemmaId);
       if (!target) return;
       const [examples, audio] = await Promise.all([
-        head.competency === 'cloze' ||
-        head.competency === 'production' ||
-        head.competency === 'listening'
+        item.competency === 'cloze' ||
+        item.competency === 'production' ||
+        item.competency === 'listening'
           ? repo.listExamples(target.id)
           : Promise.resolve([]),
         repo.listAudio(target.id),
       ]);
       const reps =
         data.states.find(
-          (s) => s.lemmaId === target.id && s.competency === head.competency,
+          (s) => s.lemmaId === target.id && s.competency === item.competency,
         )?.reps ?? 0;
       const built = buildExercise({
-        competency: head.competency,
+        competency: item.competency,
         lemma: target,
         pool: data.lemmas,
         examples,
-        rng: seededRandom(hashString(`${session.id}|${key}`)),
+        rng: seededRandom(hashString(`${session.id}|${k}`)),
         rotation: reps,
         audio,
       });
-      if (!alive) return;
-      shownAt.current = performance.now();
-      playback.current = { key, rate: 1, plays: 0 };
-      setLoaded({ key, exercise: built, wordAudio: wordAudio(audio) ?? null });
-    })();
-    return () => {
-      alive = false;
-    };
-  }, [head, key, done, data, lemmaById, repo, session.id]);
+      setLoadedMap((m) => {
+        const next = {
+          ...m,
+          [k]: { exercise: built, wordAudio: wordAudio(audio) ?? null },
+        };
+        const keys = Object.keys(next);
+        for (const old of keys.slice(0, Math.max(0, keys.length - LOAD_CACHE_SIZE)))
+          delete next[old];
+        return next;
+      });
+    },
+    [data, lemmaById, repo, session.id],
+  );
+
+  // Prepara la carta corrente e, già prima del voto, la successiva: così compare subito dopo il voto.
+  useEffect(() => {
+    if (done) return;
+    const wanted: [QueueItem, string][] = [];
+    if (head) wanted.push([head, key]);
+    if (following) wanted.push([following, nextKey]);
+    for (const [item, k] of wanted) {
+      if (requested.current.has(k)) continue;
+      requested.current.add(k);
+      loadOne(item, k).catch((e: unknown) => {
+        requested.current.delete(k);
+        setMessage(t('study.errorSave', { message: errorMessage(e) }));
+      });
+    }
+  }, [done, head, following, key, nextKey, loadOne, t]);
+
+  // Il tempo di risposta parte da quando la carta è sul schermo.
+  useEffect(() => {
+    if (!exercise) return;
+    shownAt.current = performance.now();
+    playback.current = { key, rate: 1, plays: 0 };
+  }, [exercise, key]);
 
   const setPhase = useCallback((p: Phase) => setPhaseState({ key, phase: p }), [key]);
 
   const finish = useCallback(async () => {
     setElapsedMs(Date.now() - startedAt);
     setDone(true);
+    // Prima di chiudere la sessione si aspettano le scritture ancora in corso.
+    await writeChain.current;
     try {
       await repo.finishSession(session.id);
     } catch (e) {
@@ -160,18 +274,77 @@ export function StudyRunner({
     }
   }, [repo, session.id, startedAt, t]);
 
-  /** Registra la risposta nello stato SRS; restituisce false se la scrittura è fallita. */
+  /** Scrive una risposta in sottofondo; se fallisce riprova, poi avvisa. Non rifiuta mai. */
+  const startWrite = useCallback(
+    (entry: HistoryEntry) => {
+      entry.status = 'pending';
+      const run = async () => {
+        for (let attempt = 0; ; attempt++) {
+          try {
+            // Decisione A: nel ripasso infinito, di default solo un evento extra (stato e scadenza invariati).
+            if (extra && !extra.updatesState) {
+              const { eventId } = await repo.recordExtraReview(entry.input);
+              entry.extraEventId = eventId;
+            } else {
+              const { review } = await repo.recordReview({
+                ...entry.input,
+                extra: !!extra,
+              });
+              entry.review = review;
+            }
+            entry.status = 'saved';
+            setSaveIssue((prev) =>
+              history.current.some((h) => h.status === 'failed') ? prev : null,
+            );
+            return;
+          } catch (e) {
+            const delay = saveRetryDelaysMs[attempt];
+            if (delay === undefined) {
+              entry.status = 'failed';
+              setSaveIssue({ kind: 'failed', message: errorMessage(e) });
+              return;
+            }
+            setSaveIssue({ kind: 'retry', message: errorMessage(e) });
+            await sleep(delay);
+          }
+        }
+      };
+      entry.settled = writeChain.current = writeChain.current.then(run);
+    },
+    [repo, extra, saveRetryDelaysMs],
+  );
+
+  /** Riprova le risposte che non si sono salvate. */
+  const retryFailed = useCallback(() => {
+    setSaveIssue(null);
+    for (const entry of history.current) if (entry.status === 'failed') startWrite(entry);
+  }, [startWrite]);
+
+  /**
+   * Registra la risposta: contatori e cronologia subito (la carta successiva non aspetta), scrittura in
+   * sottofondo. Una scheda si vota una sola volta.
+   */
   const commit = useCallback(
-    async (
+    (
       item: QueueItem,
       rating: Rating,
       responseMs: number,
       writing?: WritingOutcome,
       production?: ProductionOutcome,
       listening?: ListeningOutcome,
-    ): Promise<boolean> => {
-      try {
-        const input = {
+    ): void => {
+      if (committedFor.current === keyRef.current) return;
+      committedFor.current = keyRef.current;
+      const entry: HistoryEntry = {
+        item,
+        rating,
+        responseMs,
+        extra: !!extra,
+        review: null,
+        extraEventId: null,
+        status: 'pending',
+        settled: Promise.resolve(),
+        input: {
           lemmaId: item.lemmaId,
           competency: item.competency,
           rating,
@@ -180,31 +353,20 @@ export function StudyRunner({
           ...(writing ? { writing } : {}),
           ...(production ? { production } : {}),
           ...(listening ? { listening } : {}),
-        };
-        const base = { item, rating, responseMs, extra: !!extra };
-        // Decisione A: nel ripasso infinito, di default solo un evento extra (stato e scadenza invariati).
-        if (extra && !extra.updatesState) {
-          const { eventId } = await repo.recordExtraReview(input);
-          history.current.push({ ...base, review: null, extraEventId: eventId });
-        } else {
-          const { review } = await repo.recordReview({ ...input, extra: !!extra });
-          history.current.push({ ...base, review, extraEventId: null });
-        }
-        setHistoryCount(history.current.length);
-        setReviewed(history.current.map((h) => h.item.lemmaId));
-        setStats((s) => ({
-          seen: s.seen + 1,
-          correct: s.correct + (rating >= 2 ? 1 : 0),
-          ms: s.ms + responseMs,
-          extra: s.extra + (extra ? 1 : 0),
-        }));
-        return true;
-      } catch (e) {
-        setMessage(t('study.errorSave', { message: errorMessage(e) }));
-        return false;
-      }
+        },
+      };
+      history.current.push(entry);
+      setHistoryCount(history.current.length);
+      setReviewed(history.current.map((h) => h.item.lemmaId));
+      setStats((s) => ({
+        seen: s.seen + 1,
+        correct: s.correct + (rating >= 2 ? 1 : 0),
+        ms: s.ms + responseMs,
+        extra: s.extra + (extra ? 1 : 0),
+      }));
+      startWrite(entry);
     },
-    [repo, session.id, t, extra],
+    [session.id, extra, startWrite],
   );
 
   /** Passa all'elemento successivo, o chiude la sessione se la coda è finita o il tempo è scaduto. */
@@ -251,20 +413,13 @@ export function StudyRunner({
     [exercise],
   );
 
+  /** Voto: registrato in memoria e la carta successiva compare subito; la scrittura segue in sottofondo. */
   const rate = useCallback(
-    async (rating: Rating) => {
-      if (!head || busy) return;
-      const canRate =
-        phase.kind === 'revealed' ||
-        (phase.kind === 'chosen' && phase.correct) ||
-        (phase.kind === 'written' && phase.outcome.correct) ||
-        (phase.kind === 'dictated' && phase.outcome.correct) ||
-        (phase.kind === 'produced' &&
-          (phase.verdict.verdict === 'correct' || phase.settled === 'contested'));
-      if (!canRate) return;
-      setBusy(true);
-      lockUntil.current = Date.now() + KEY_LOCK_MS;
-      const ok = await commit(
+    (rating: Rating) => {
+      // Il doppio voto sulla stessa scheda lo evita `commit`; il blocco di 80 ms vale solo per i tasti.
+      if (!head || busy || !canRatePhase(phase)) return;
+      lockUntil.current = Date.now() + DOUBLE_TAP_LOCK_MS;
+      commit(
         head,
         rating,
         answerMs.current,
@@ -276,22 +431,20 @@ export function StudyRunner({
             ? chosenOutcome(phase.optionId)
             : undefined,
       );
-      setBusy(false);
-      if (ok) advance();
+      advance();
     },
     [head, busy, phase, commit, advance, chosenOutcome],
   );
 
   const choose = useCallback(
-    async (option: ExerciseOption) => {
+    (option: ExerciseOption) => {
       if (!head || !exercise || busy || phase.kind !== 'question') return;
       answerMs.current = performance.now() - shownAt.current;
       setPhase({ kind: 'chosen', optionId: option.lemmaId, correct: option.correct });
-      lockUntil.current = Date.now() + KEY_LOCK_MS;
-      if (!option.correct) {
-        // Una scelta sbagliata è un "Again": si registra subito, senza chiedere il voto.
-        setBusy(true);
-        await commit(
+      lockUntil.current = Date.now() + DOUBLE_TAP_LOCK_MS;
+      // Una scelta sbagliata è un "Again": si registra subito, senza chiedere il voto.
+      if (!option.correct)
+        commit(
           head,
           1,
           answerMs.current,
@@ -299,56 +452,44 @@ export function StudyRunner({
           undefined,
           chosenOutcome(option.lemmaId),
         );
-        setBusy(false);
-      }
     },
     [head, exercise, busy, phase.kind, commit, setPhase, chosenOutcome],
   );
 
   /** Dettato verificato: sbagliato vale «Again» subito, giusto si valuta. */
   const dictated = useCallback(
-    async (outcome: ListeningOutcome) => {
+    (outcome: ListeningOutcome) => {
       if (!head || phase.kind !== 'question') return;
       answerMs.current = performance.now() - shownAt.current;
       setPhase({ kind: 'dictated', outcome });
-      lockUntil.current = Date.now() + KEY_LOCK_MS;
-      if (!outcome.correct) {
-        setBusy(true);
-        await commit(head, 1, answerMs.current, undefined, undefined, outcome);
-        setBusy(false);
-      }
+      lockUntil.current = Date.now() + DOUBLE_TAP_LOCK_MS;
+      if (!outcome.correct)
+        commit(head, 1, answerMs.current, undefined, undefined, outcome);
     },
     [head, phase.kind, commit, setPhase],
   );
 
   /** Scrittura finita: se è sbagliata vale «Again» e si registra subito, come una scelta sbagliata. */
   const written = useCallback(
-    async (outcome: WritingOutcome) => {
+    (outcome: WritingOutcome) => {
       if (!head || phase.kind !== 'question') return;
       answerMs.current = performance.now() - shownAt.current;
       setPhase({ kind: 'written', outcome });
-      lockUntil.current = Date.now() + KEY_LOCK_MS;
-      if (!outcome.correct) {
-        setBusy(true);
-        await commit(head, 1, answerMs.current, outcome);
-        setBusy(false);
-      }
+      lockUntil.current = Date.now() + DOUBLE_TAP_LOCK_MS;
+      if (!outcome.correct) commit(head, 1, answerMs.current, outcome);
     },
     [head, phase.kind, commit, setPhase],
   );
 
   /** Produzione valutata: sbagliata vale «Again» subito; «da verificare» aspetta la scelta dello studente. */
   const produced = useCallback(
-    async (outcome: ProductionOutcome, verdict: ProductionVerdict) => {
+    (outcome: ProductionOutcome, verdict: ProductionVerdict) => {
       if (!head || phase.kind !== 'question') return;
       answerMs.current = performance.now() - shownAt.current;
       setPhase({ kind: 'produced', outcome, verdict, settled: null });
-      lockUntil.current = Date.now() + KEY_LOCK_MS;
-      if (verdict.verdict === 'wrong') {
-        setBusy(true);
-        await commit(head, 1, answerMs.current, undefined, outcome);
-        setBusy(false);
-      }
+      lockUntil.current = Date.now() + DOUBLE_TAP_LOCK_MS;
+      if (verdict.verdict === 'wrong')
+        commit(head, 1, answerMs.current, undefined, outcome);
     },
     [head, phase.kind, commit, setPhase],
   );
@@ -379,12 +520,10 @@ export function StudyRunner({
   }, [head, exercise, phase, busy, repo, setPhase, t]);
 
   /** «Era sbagliata»: vale «Again». */
-  const admitWrong = useCallback(async () => {
+  const admitWrong = useCallback(() => {
     if (!head || phase.kind !== 'produced' || busy || phase.settled) return;
     setPhase({ ...phase, settled: 'admitted' });
-    setBusy(true);
-    await commit(head, 1, answerMs.current, undefined, phase.outcome);
-    setBusy(false);
+    commit(head, 1, answerMs.current, undefined, phase.outcome);
   }, [head, phase, busy, commit, setPhase]);
 
   const next = useCallback(() => {
@@ -405,16 +544,24 @@ export function StudyRunner({
     setMessage('');
   }, [busy, queue]);
 
+  /** Annulla l'ultima risposta; se la scrittura è ancora in corso, prima la aspetta. */
   const undo = useCallback(async () => {
     const last = history.current[history.current.length - 1];
     if (!last || busy) return;
     setBusy(true);
     try {
-      if (last.extraEventId) await repo.undoExtraReview(last.extraEventId);
-      else if (last.review) await repo.undoReview(last.review.id);
-      history.current.pop();
+      await last.settled;
+      // Una risposta mai salvata (scrittura fallita) non ha niente da annullare nell'archivio.
+      if (last.status === 'saved') {
+        if (last.extraEventId) await repo.undoExtraReview(last.extraEventId);
+        else if (last.review) await repo.undoReview(last.review.id);
+      }
+      history.current.splice(history.current.indexOf(last), 1);
       setHistoryCount(history.current.length);
       setReviewed(history.current.map((h) => h.item.lemmaId));
+      setSaveIssue((prev) =>
+        history.current.some((h) => h.status === 'failed') ? prev : null,
+      );
       setStats((s) => ({
         seen: Math.max(0, s.seen - 1),
         correct: Math.max(0, s.correct - (last.rating >= 2 ? 1 : 0)),
@@ -433,29 +580,29 @@ export function StudyRunner({
     }
   }, [repo, busy, t]);
 
-  // Scorciatoie: Spazio rivela o prosegue, 1-4 scelgono o valutano, Ctrl/Cmd+Z annulla.
+  // Tastiera: Spazio o Invio girano (o proseguono), 1-4 scelgono o votano, Backspace, Z o Ctrl/Cmd+Z annullano.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (isTextTarget(e.target) || e.altKey) return;
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey) {
+      if (isUndoKey(e)) {
         e.preventDefault();
         void undo();
         return;
       }
       if (e.ctrlKey || e.metaKey || done || !exercise) return;
-      // Il blocco anti doppio tasto vale per i voti e per «Avanti», non per rivelare la risposta.
+      // Il blocco anti doppio tasto vale per i voti e per «Avanti», non per girare la carta.
       const locked = Date.now() < lockUntil.current;
-      if (e.key === ' ' && !isButtonTarget(e.target)) {
+      const rating = ratingFromKey(e.key);
+      if (isFlipKey(e) && !isButtonTarget(e.target)) {
         e.preventDefault();
         if (phase.kind === 'question') reveal();
         else if (!locked) next();
-      } else if (e.key >= '1' && e.key <= '4' && !locked) {
-        const n = Number(e.key);
+      } else if (rating && !locked) {
         if (phase.kind === 'question' && exercise.kind === 'choice') {
-          const option = exercise.options[n - 1];
-          if (option) void choose(option);
+          const option = exercise.options[rating - 1];
+          if (option) choose(option);
         } else {
-          void rate(n as Rating);
+          rate(rating);
         }
       }
     };
@@ -463,69 +610,79 @@ export function StudyRunner({
     return () => window.removeEventListener('keydown', onKey);
   }, [undo, done, exercise, phase.kind, reveal, next, choose, rate]);
 
-  // Swipe (solo se attivo in Impostazioni): destra = Good, sinistra = Again, tocco = rivela.
+  // Swipe diagonale (acceso di default): una direzione per voto; vale quando la carta è girata.
   useEffect(() => {
     const el = cardRef.current;
     if (!settings.enableSwipe || !el) return;
-    let start: { x: number; y: number; t: number } | null = null;
-    const onStart = (e: TouchEvent) => {
+    let start: { x: number; y: number } | null = null;
+    const onDown = (e: PointerEvent) => {
+      suppressClick.current = false;
       // Nell'area di scrittura il dito disegna: niente swipe.
       if (
-        e.target instanceof Element &&
-        e.target.closest('.writing, .production, .dictation, .player')
+        (e.pointerType === 'mouse' && e.button !== 0) ||
+        inArea(e.target, DRAWING_AREA)
       ) {
         start = null;
         return;
       }
-      const p = e.changedTouches[0];
-      start = { x: p.clientX, y: p.clientY, t: Date.now() };
+      start = { x: e.clientX, y: e.clientY };
     };
-    const onEnd = (e: TouchEvent) => {
-      if (!start || isButtonTarget(e.target)) return;
-      const p = e.changedTouches[0];
-      const gesture = classifyGesture(
-        p.clientX - start.x,
-        p.clientY - start.y,
-        Date.now() - start.t,
-      );
+    const onUp = (e: PointerEvent) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
       start = null;
-      if (gesture === 'tap' && phase.kind === 'question') reveal();
-      else if (gesture === 'right') void rate(3);
-      else if (gesture === 'left') void rate(1);
+      // Un gesto che si è mosso non deve girare anche la carta (il «click» che segue).
+      if (!isTapMove(dx, dy)) suppressClick.current = true;
+      const rating = swipeRating(dx, dy, settings.swipeThreshold, settings.swipeMap);
+      if (rating) rate(rating);
     };
-    el.addEventListener('touchstart', onStart, { passive: true });
-    el.addEventListener('touchend', onEnd, { passive: true });
+    const onCancel = () => {
+      start = null;
+    };
+    el.addEventListener('pointerdown', onDown);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
     return () => {
-      el.removeEventListener('touchstart', onStart);
-      el.removeEventListener('touchend', onEnd);
+      el.removeEventListener('pointerdown', onDown);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onCancel);
     };
-  }, [settings.enableSwipe, phase.kind, reveal, rate, exercise]);
+  }, [settings.enableSwipe, settings.swipeThreshold, settings.swipeMap, rate, exercise]);
+
+  /** Un tocco sulla carta la gira (non sui pulsanti, sul lettore audio e sulle aree di scrittura). */
+  const onCardClick = (e: ReactMouseEvent) => {
+    if (suppressClick.current) {
+      suppressClick.current = false;
+      return;
+    }
+    if (inArea(e.target, NO_FLIP_AREA)) return;
+    reveal();
+  };
 
   if (done) {
     return (
-      <SessionSummary
-        stats={{
-          seen: stats.seen,
-          correct: stats.correct,
-          elapsedMs,
-          extra: stats.extra,
-        }}
-        canUndo={historyCount > 0}
-        onUndo={() => void undo()}
-        onAgain={onRestart}
-        message={message}
-        reviewedLemmaIds={reviewed}
-      />
+      <>
+        {saveIssue && <SaveIssue issue={saveIssue} onRetry={retryFailed} />}
+        <SessionSummary
+          stats={{
+            seen: stats.seen,
+            correct: stats.correct,
+            elapsedMs,
+            extra: stats.extra,
+          }}
+          canUndo={historyCount > 0}
+          onUndo={() => void undo()}
+          // Si riparte dopo che le ultime risposte sono state scritte: la nuova coda le vede.
+          onAgain={() => void writeChain.current.then(onRestart)}
+          message={message}
+          reviewedLemmaIds={reviewed}
+        />
+      </>
     );
   }
 
-  const canRate =
-    phase.kind === 'revealed' ||
-    (phase.kind === 'chosen' && phase.correct) ||
-    (phase.kind === 'written' && phase.outcome.correct) ||
-    (phase.kind === 'dictated' && phase.outcome.correct) ||
-    (phase.kind === 'produced' &&
-      (phase.verdict.verdict === 'correct' || phase.settled === 'contested'));
+  const canRate = canRatePhase(phase);
   const wrong = phase.kind === 'chosen' && !phase.correct;
   const handWrong = phase.kind === 'written' && !phase.outcome.correct;
   const writtenWrong =
@@ -559,7 +716,7 @@ export function StudyRunner({
             className="button button--secondary"
             onClick={() => void undo()}
             disabled={historyCount === 0 || busy}
-            aria-keyshortcuts="Control+Z Meta+Z"
+            aria-keyshortcuts="Control+Z Meta+Z Backspace Z"
           >
             <Undo2 aria-hidden="true" /> {t('study.undo')}
           </button>
@@ -581,13 +738,19 @@ export function StudyRunner({
         </div>
       </div>
 
-      <div ref={cardRef} className="card session__card" tabIndex={-1}>
+      <div
+        ref={cardRef}
+        className="card session__card"
+        tabIndex={-1}
+        data-swipe={settings.enableSwipe && canRate ? 'on' : 'off'}
+        onClick={onCardClick}
+      >
         {exercise ? (
           <ExerciseCard
             exercise={exercise}
             phase={phase}
             onReveal={reveal}
-            onChoose={(o) => void choose(o)}
+            onChoose={choose}
             wordAudio={wordAudioAsset}
             onPlayed={(rate) => {
               if (playback.current.key !== key)
@@ -599,14 +762,14 @@ export function StudyRunner({
               rate: playback.current.rate,
               plays: playback.current.plays,
             })}
-            onDictated={(o) => void dictated(o)}
-            onWritten={(o) => void written(o)}
+            onDictated={dictated}
+            onWritten={written}
             writingPool={writingPool}
             pinyinOf={pinyinOf}
             archive={data.lemmas}
-            onProduced={(o, v) => void produced(o, v)}
+            onProduced={produced}
             onContest={() => void contest()}
-            onAdmitWrong={() => void admitWrong()}
+            onAdmitWrong={admitWrong}
             busy={busy}
           />
         ) : (
@@ -641,15 +804,16 @@ export function StudyRunner({
         )}
         {message && <p>{message}</p>}
       </div>
+      {saveIssue && <SaveIssue issue={saveIssue} onRetry={retryFailed} />}
 
-      {canRate && <RatingBar onRate={(r) => void rate(r)} disabled={busy} />}
+      {canRate && <RatingBar onRate={rate} disabled={busy} />}
       {(wrong || writtenWrong) && (
         <button
           type="button"
           className="button"
           onClick={next}
           disabled={busy}
-          aria-keyshortcuts="Space"
+          aria-keyshortcuts="Space Enter"
         >
           {t('study.next')}
         </button>

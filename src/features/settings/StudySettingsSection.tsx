@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
 import { useStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
-import type { Competency } from '../../core/model';
+import type { Competency, Rating } from '../../core/model';
+import { DEFAULT_SWIPE_MAP, SWIPE_DIRECTIONS, SWIPE_THRESHOLD } from '../../core/gesture';
 import {
   EXTRA_PER_DAY,
   NEW_PER_DAY,
@@ -180,6 +181,72 @@ export function StudySettingsSection() {
           {t('settings.study.swipe')}
         </label>
         <p className="field__hint">{t('settings.study.swipeHint')}</p>
+
+        {settings.enableSwipe && (
+          <>
+            <div className="field">
+              <label className="field__label" htmlFor="set-swipe-threshold">
+                {t('settings.study.swipeThreshold')}: {settings.swipeThreshold}
+              </label>
+              <input
+                id="set-swipe-threshold"
+                className="input"
+                type="range"
+                min={SWIPE_THRESHOLD.min}
+                max={SWIPE_THRESHOLD.max}
+                step={SWIPE_THRESHOLD.step}
+                value={settings.swipeThreshold}
+                onChange={(e) => void update({ swipeThreshold: Number(e.target.value) })}
+              />
+              <p className="field__hint">
+                {t('settings.study.swipeThresholdHint', {
+                  min: SWIPE_THRESHOLD.min,
+                  max: SWIPE_THRESHOLD.max,
+                  default: SWIPE_THRESHOLD.default,
+                })}
+              </p>
+            </div>
+
+            <fieldset className="field">
+              <legend className="field__label">
+                {t('settings.study.swipeDirections')}
+              </legend>
+              {SWIPE_DIRECTIONS.map((d) => (
+                <div className="field" key={d}>
+                  <label className="field__label" htmlFor={`set-swipe-${d}`}>
+                    {t(`settings.study.swipeDirection.${d}`)}
+                  </label>
+                  <select
+                    id={`set-swipe-${d}`}
+                    className="input"
+                    value={settings.swipeMap[d]}
+                    onChange={(e) =>
+                      void update({
+                        swipeMap: {
+                          ...settings.swipeMap,
+                          [d]: Number(e.target.value) as Rating,
+                        },
+                      })
+                    }
+                  >
+                    {([1, 2, 3, 4] as const).map((r) => (
+                      <option key={r} value={r}>
+                        {t(`study.rating.${r}`)}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="button button--secondary"
+                onClick={() => void update({ swipeMap: { ...DEFAULT_SWIPE_MAP } })}
+              >
+                {t('settings.study.swipeDirectionsReset')}
+              </button>
+            </fieldset>
+          </>
+        )}
         <p className="field__hint">{t('settings.study.pinyinHint')}</p>
       </section>
 

@@ -68,7 +68,17 @@
       "minutesHint": "If you leave it alone: 15 minutes on a phone, 30 elsewhere.",
       "modes": "Active modes",
       "swipe": "Turn on swipe on the phone",
-      "swipeHint": "With swipe: right = Good, left = Again, tap = show the answer. It is off by default.",
+      "swipeHint": "A tap on the card flips it. With the card flipped, drag your finger diagonally: each direction is a rating. It is on by default.",
+      "swipeThreshold": "Swipe sensitivity (pixels)",
+      "swipeThresholdHint": "How far to drag: fewer pixels = more sensitive. From {{min}} to {{max}}, default {{default}}.",
+      "swipeDirections": "Rating of each direction",
+      "swipeDirection": {
+        "lb": "Left-down",
+        "lt": "Left-up",
+        "rb": "Right-down",
+        "rt": "Right-up"
+      },
+      "swipeDirectionsReset": "Restore the default directions",
       "pinyinHint": "The default pinyin is the “Pinyin” setting above: it stays hidden during the question and appears after the answer.",
       "reset": {
         "title": "Reset the review state",
@@ -463,7 +473,11 @@
     "end": "Finish",
     "progress": "{{done}} of {{total}}",
     "progressLabel": "Session progress",
-    "shortcuts": "Shortcuts: Space shows the answer, 1–4 choose or rate, Ctrl+Z (Cmd+Z) undoes the last answer.",
+    "flipHint": "Tap the card to flip it",
+    "shortcuts": "Shortcuts: Space or Enter flip the card, 1–4 choose or rate, Backspace or Z undo the last rating.",
+    "saveRetry": "The last answer could not be saved: trying again on my own…",
+    "saveFailed": "I could not save an answer: {{message}}",
+    "saveRetryNow": "Try saving again",
     "errorSave": "The answer could not be saved: {{message}}",
     "errorStart": "The session could not be prepared: {{message}}",
     "empty": {
