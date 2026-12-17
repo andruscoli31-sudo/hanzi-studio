@@ -600,9 +600,13 @@
     "grid": {
       "zoom": "Zoom",
       "columns": "{{count}} columns",
-      "hint": "Scroll sideways or pinch to zoom in and out. {{rows}} rows.",
+      "hint": "Scroll sideways or pinch to change the number of rows.",
       "select": "Select {{zh}}",
-      "noCategory": "No category"
+      "noCategory": "No category",
+      "zoomIn": "Zoom in (bigger cards)",
+      "zoomOut": "Zoom out (more rows)",
+      "rows": "{{count}} rows",
+      "scroll": "Scroll the grid"
     }
   },
   "lemma": {

@@ -1,34 +1,35 @@
-// Test della griglia dell'archivio: colonne, limiti dello zoom, pizzico e colore stabile.
+// Test della griglia dell'archivio: righe, colonne, dimensione delle carte e pizzico.
 import { describe, expect, it } from 'vitest';
 import {
-  cardTint,
-  clampCardRem,
+  cardRemForRows,
+  clampRows,
   columnCount,
-  pinchCardRem,
-  CARD_REM_MAX,
-  CARD_REM_MIN,
+  rowsForPinch,
+  ROWS_MAX,
+  ROWS_MIN,
 } from './archiveGrid';
 
 describe('archiveGrid', () => {
-  it('conta le colonne a 3 righe', () => {
-    expect(columnCount(0)).toBe(0);
-    expect(columnCount(1)).toBe(1);
-    expect(columnCount(1939)).toBe(647);
+  it('conta le colonne in base alle righe scelte', () => {
+    expect(columnCount(0, 3)).toBe(0);
+    expect(columnCount(1939, 3)).toBe(647);
+    expect(columnCount(1939, 10)).toBe(194);
   });
 
-  it('lo zoom resta nei limiti', () => {
-    expect(clampCardRem(1)).toBe(CARD_REM_MIN);
-    expect(clampCardRem(99)).toBe(CARD_REM_MAX);
+  it('le righe restano intere e nei limiti', () => {
+    expect(clampRows(1)).toBe(ROWS_MIN);
+    expect(clampRows(42)).toBe(ROWS_MAX);
+    expect(clampRows(3.6)).toBe(4);
   });
 
-  it('il pizzico ingrandisce con le dita che si allontanano', () => {
-    expect(pinchCardRem(9, 100, 200)).toBe(CARD_REM_MAX);
-    expect(pinchCardRem(9, 100, 50)).toBe(CARD_REM_MIN);
-    expect(pinchCardRem(9, 100, 110)).toBeCloseTo(9.9);
-    expect(pinchCardRem(9, 0, 50)).toBe(9);
+  it('meno righe = carte più grandi', () => {
+    expect(cardRemForRows(2)).toBeGreaterThan(cardRemForRows(3));
+    expect(cardRemForRows(3)).toBeGreaterThan(cardRemForRows(10));
   });
 
-  it('lo stesso id ha sempre lo stesso colore', () => {
-    expect(cardTint('abc')).toBe(cardTint('abc'));
+  it('il pizzico in uscita riduce le righe, in entrata le aumenta', () => {
+    expect(rowsForPinch(3, 100, 200)).toBe(2);
+    expect(rowsForPinch(3, 100, 50)).toBe(6);
+    expect(rowsForPinch(3, 0, 50)).toBe(3);
   });
 });
