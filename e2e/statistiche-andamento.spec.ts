@@ -53,7 +53,9 @@ test('Statistiche: schede Andamento e Parole HSK; 13 riquadri in ordine; riga di
     await expect(page.getByRole('heading', { name: title })).toBeVisible();
   }
   await expect(page.getByRole('img', { name: /Ripassi per giorno/ })).toBeVisible();
-  await expect(page.getByRole('list', { name: 'Ritenzione per competenza' })).toBeVisible();
+  await expect(
+    page.getByRole('list', { name: 'Ritenzione per competenza' }),
+  ).toBeVisible();
   await expect(page.locator('.hbars__row').first()).toBeVisible();
 
   await hsk.click();

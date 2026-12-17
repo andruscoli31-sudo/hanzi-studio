@@ -466,6 +466,7 @@ Fuori da questa PR: il menu «Mese», i grafici SVG (PR P2), i riquadri cliccabi
 Automatici: `src/core/statsCharts.test.ts` (ripassi per giorno, giorno locale, esiti, finestra di 14 giorni); `e2e/statistiche-andamento.spec.ts` (sei grafici con titolo, grafico SVG con testo alternativo, ritenzione per competenza come lista).
 
 Da provare dal telefono:
+
 1. Statistiche → Andamento: sotto i riquadri ci sono i grafici in quest'ordine: ripassi per giorno, ritenzione per competenza, ripasso infinito, avanzamento HSK, parole per stato, parole consolidate nel tempo.
 2. Ripassi per giorno: barre verdi (ricordate) e rosse (non ricordate) per gli ultimi 14 giorni, con le date sotto.
 3. Ritenzione: una barra per competenza con la percentuale; «–» dove non ci sono risposte.
