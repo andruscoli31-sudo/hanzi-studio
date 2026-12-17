@@ -170,7 +170,9 @@
     "filterList": "HSK 3.0 list",
     "hskGrid": "HSK grid",
     "drafts": "Drafts",
-    "outOfList": "out of list"
+    "outOfList": "out of list",
+    "linkAdd": "Add",
+    "linkRead": "Read a text"
   },
   "lemma": {
     "simplified": "Simplified characters",
@@ -1222,6 +1224,30 @@
       "learned_other": "Today you learned {{count}} words",
       "consolidated_one": "Today you consolidated {{count}} word",
       "consolidated_other": "Today you consolidated {{count}} words"
+    }
+  },
+  "archiveTools": {
+    "add": {
+      "title": "Add a text",
+      "intro": "Paste a Chinese text or attach a .txt, .md, .csv or .xlsx file. The text stays on this device.",
+      "titleField": "Title (optional, otherwise from the file)",
+      "paste": "Chinese text",
+      "attach": "Attach a file",
+      "attachHint": "Formats: .txt, .md, .csv, .xlsx. For a spreadsheet every row of every sheet is read.",
+      "fileKind": "Unsupported format: use .txt, .md, .csv or .xlsx.",
+      "fileLoaded": "File read: {{name}}",
+      "fileError": "Could not read the file.",
+      "copyPrompt": "Copy layout prompt",
+      "save": "Save as text"
+    },
+    "read": {
+      "title": "Read a text",
+      "check": "Check the text",
+      "preview": "Preview",
+      "newWordHint": "Word not yet in the archive: open Drafts to add it",
+      "newCount": "New words: {{count}}",
+      "limit": "New words are characters with no match in the archive: an unknown word of several characters appears as single characters; add it from Drafts.",
+      "save": "Save text"
     }
   }
 }

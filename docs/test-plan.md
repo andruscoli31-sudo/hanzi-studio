@@ -263,6 +263,7 @@ Da fare sul telefono.
 5. **Obiettivi**: nuove parole, ripassi e scrittura, con «X / Y» e quanto manca.
 6. **Impostazioni → Obiettivi del giorno**: il target di scrittura è 10 di default. Cambialo (per esempio in 25) e torna in Home: il totale dell'anello cambia.
 7. **Progressi**: «Oggi hai imparato N parole» e «Oggi hai consolidato N parole», che si aggiornano dopo un ripasso.
+
 ## 22. Barra in basso con cinque sezioni (PR B)
 
 Da fare sul telefono.
@@ -284,6 +285,23 @@ Dipende da PR B (la pagina Bozze è in barra in basso). Da fare sul telefono.
 5. **Riga giusta**: incolla `学生;xuésheng;HSK1;studente (人). 我是学生。` e tocca «Leggi la risposta…». Compare l'anteprima con «nuova» o «esistente» per ogni campo.
 6. **Conferma**: tocca «Conferma e aggiungi 1 voce». Compare «Fatto»; la parola è in archivio con la frase d'esempio.
 7. **Lista**: ogni voce mostra parola, pinyin, data di aggiunta, la matita (modifica) e il cestino. Il cestino chiede conferma e toglie la parola dalle Bozze (resta nel registro).
+
+## 25. Archivio: Aggiungi, Leggi un testo (PR E)
+
+Dipende da PR B (barra in basso) e PR D (Bozze, a cui rimandano le parole nuove). Da fare sul telefono.
+
+1. **Aggiungi**: in Archivio tocca «Aggiungi». Incolla un testo cinese, scrivi la fonte, tocca «Salva come testo»: si apre il testo nel lettore.
+2. **File .txt**: tocca «Allega un file» e scegli un .txt. Il testo compare nella casella e il titolo prende il nome del file.
+3. **File .xlsx**: allega un foglio di calcolo. Ogni riga di ogni foglio diventa una riga di testo, con le celle separate da tab.
+4. **Formato sbagliato**: allega un .pdf. Compare «Formato non supportato» e nulla cambia.
+5. **Prompt**: tocca «Copia prompt di impaginazione». Compare «Copiato».
+6. **Leggi un testo**: in Archivio tocca «Leggi un testo». Incolla una frase, tocca «Controlla il testo».
+7. **Parole nuove**: le parole che non sono in archivio sono sottolineate. Il conteggio «Parole nuove» è sotto il testo. Tocca una parola sottolineata: si apre Bozze.
+8. **Salva testo**: scrivi la fonte e tocca «Salva testo». Il testo è in Immersione, con il titolo scelto.
+9. **Ricerca e selezione** (già presenti): in Archivio cerca una parola, poi «Seleziona», «Seleziona tutte», «Copia selezionate».
+
+Limiti dichiarati: le parole sconosciute di più caratteri compaiono come singoli caratteri (la divisione usa solo l'archivio). Non ci sono ancora stella dei preferiti, icona audio nella lista, filtro dedicato e collegamento «Vedi progressi» dal dizionario: sono nella lista di PR E da completare.
+
 ## 21. Colori per sezione e per competenza (PR A)
 
 Da fare sul telefono, con l'app aperta.
