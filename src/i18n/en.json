@@ -1391,7 +1391,34 @@
     "empty_value": "(empty)",
     "apply": "Confirm and add {{count}} entries",
     "applied_one": "Done: {{count}} entry updated.",
-    "applied_other": "Done: {{count}} entries updated."
+    "applied_other": "Done: {{count}} entries updated.",
+    "v": {
+      "addPlaceholder": "Add a Chinese word",
+      "addButton": "+ Add to drafts",
+      "copyWhat": "What to copy",
+      "modeAll": "all",
+      "modeSel": "only the selected ones",
+      "modeNew": "only not yet copied",
+      "noneSelected": "No draft selected",
+      "noneToCopy": "No draft to copy",
+      "copied": "{{count}} drafts copied",
+      "unsentAll": "Mark all as not sent",
+      "unsentOne": "Undo sent mark",
+      "select": "Select",
+      "noPinyin": "pinyin missing",
+      "noMeaning": "translation missing",
+      "createdOn": "created on {{date}}",
+      "sent": "sent {{date}}",
+      "needChinese": "At least one Chinese character is needed",
+      "alreadyThere": "«{{zh}}» is already in the archive",
+      "added": "Added to drafts: {{zh}}",
+      "previewCounts": "{{changes}} to update or create · {{unchanged}} already present (skipped)",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "intro": "Words you added that still lack pinyin or a translation. Copy them for the AI, then paste the answer here: they become cards.",
+      "empty": "No drafts. New words without pinyin or a translation appear here.",
+      "read": "Read the answer"
+    }
   },
   "layoutPrompt": {
     "defaultText": "Prepare a study sheet with these Chinese words for an Italian student (about HSK level {{level}}). Use simplified characters and always write pinyin with tone marks.\nAnswer with these sections, one under the other:\nTITOLO: a short title\nTESTO: a short Chinese text that uses the words\nPINYIN: the pinyin of the text\nTRADUZIONE: the Italian translation\nPAROLE DA ESERCITARE: the list of words with one example sentence each\n\nWords:\n{{words}}"
