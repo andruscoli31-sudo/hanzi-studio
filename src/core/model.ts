@@ -1,6 +1,7 @@
 // Tipi del modello dati: lemma, frase d'esempio, categoria, tag, audio, ripasso SRS, evento, istantanea dell'archivio.
 import type { WritingOutcome } from './handwriting';
 import type { ProductionOutcome } from './production';
+import type { ReadingText } from './reader';
 
 export const PARTS_OF_SPEECH = [
   'noun',
@@ -133,7 +134,15 @@ export type EventType =
   | 'production.contest';
 
 export type EntityType =
-  'lemma' | 'example' | 'category' | 'tag' | 'media' | 'archive' | 'review';
+  | 'lemma'
+  | 'example'
+  | 'category'
+  | 'tag'
+  | 'media'
+  | 'archive'
+  | 'review'
+  /** Testi del lettore (fase 7a). */
+  | 'text';
 
 export interface ArchiveEvent {
   id: string;
@@ -256,6 +265,8 @@ export interface ArchiveSnapshot {
     srsStates?: SrsState[];
     reviews?: ReviewRecord[];
     sessions?: StudySession[];
+    /** Testi del lettore (fase 7a): assenti nei backup delle versioni precedenti. */
+    texts?: ReadingText[];
   };
 }
 

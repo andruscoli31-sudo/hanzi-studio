@@ -44,7 +44,7 @@ export function App() {
                 <Route index element={<TodayPage />} />
                 <Route path="allenamento" element={<TrainPage />} />
                 <Route path="allenamento/sessione" element={<StudySessionPage />} />
-                <Route path="immersione" element={<ImmersionPage />} />
+                <Route path="immersione/*" element={<ImmersionPage />} />
                 <Route path="archivio/*" element={<ArchiveRoutes />} />
                 <Route path="statistiche" element={<StatsPage />} />
                 <Route path="impostazioni" element={<SettingsPage />} />

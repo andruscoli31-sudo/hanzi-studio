@@ -39,6 +39,8 @@ import { clozeSegments } from '../core/exercises';
 import { pinyinNormalize, pinyinPlain, pinyinToNumeric } from '../core/pinyin';
 import { indexLemma, searchLemmas } from '../core/search';
 import type { IndexedLemma, SearchParams } from '../core/search';
+import { suggestReading, buildWordIndex, groupStates } from '../core/reader';
+import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
 import { HanziDb, SCHEMA_VERSION } from './db';
 import type {
   ArchiveRepository,
@@ -467,6 +469,118 @@ export class DexieArchiveRepository implements ArchiveRepository {
     this.changed();
   }
 
+  // ---------- testi del lettore (fase 7a) ----------
+
+  async listTexts(): Promise<ReadingText[]> {
+    const all = await this.db.texts.orderBy('updatedAt').reverse().toArray();
+    return all.filter((t) => !t.archived);
+  }
+
+  async getText(id: string): Promise<ReadingText | null> {
+    return (await this.db.texts.get(id)) ?? null;
+  }
+
+  async createText(input: TextInput): Promise<ReadingText> {
+    await this.getDeviceId();
+    const now = this.iso();
+    const text: ReadingText = {
+      id: newId(),
+      title: input.title.trim(),
+      body: input.body.trim(),
+      source: input.source.trim(),
+      customWords: [],
+      splitWords: [],
+      createdAt: now,
+      updatedAt: now,
+      archived: false,
+    };
+    await this.db.transaction('rw', this.db.texts, this.db.events, async () => {
+      await this.db.texts.add(text);
+      await this.log('create', 'text', text.id, {
+        title: text.title,
+        source: text.source,
+        length: text.body.length,
+      });
+    });
+    this.notify();
+    return text;
+  }
+
+  async updateText(
+    id: string,
+    patch: Partial<TextInput & Pick<ReadingText, 'customWords' | 'splitWords'>>,
+  ): Promise<ReadingText> {
+    await this.getDeviceId();
+    const updated = await this.db.transaction(
+      'rw',
+      this.db.texts,
+      this.db.events,
+      async () => {
+        const before = await this.db.texts.get(id);
+        if (!before) throw new Error('Testo non trovato');
+        const after: ReadingText = {
+          ...before,
+          ...(patch.title !== undefined ? { title: patch.title.trim() } : {}),
+          ...(patch.body !== undefined ? { body: patch.body.trim() } : {}),
+          ...(patch.source !== undefined ? { source: patch.source.trim() } : {}),
+          ...(patch.customWords ? { customWords: [...new Set(patch.customWords)] } : {}),
+          ...(patch.splitWords ? { splitWords: [...new Set(patch.splitWords)] } : {}),
+          updatedAt: this.iso(),
+        };
+        const changes: Record<string, { from: unknown; to: unknown }> = {};
+        for (const key of [
+          'title',
+          'body',
+          'source',
+          'customWords',
+          'splitWords',
+        ] as const) {
+          if (JSON.stringify(before[key]) !== JSON.stringify(after[key])) {
+            changes[key] =
+              key === 'body'
+                ? { from: before.body.length, to: after.body.length }
+                : { from: before[key], to: after[key] };
+          }
+        }
+        await this.db.texts.put(after);
+        await this.log('update', 'text', id, { changes });
+        return after;
+      },
+    );
+    this.notify();
+    return updated;
+  }
+
+  async archiveText(id: string): Promise<void> {
+    await this.getDeviceId();
+    await this.db.transaction('rw', this.db.texts, this.db.events, async () => {
+      const text = await this.db.texts.get(id);
+      if (!text || text.archived) return;
+      await this.db.texts.put({ ...text, archived: true, updatedAt: this.iso() });
+      await this.log('archive', 'text', id, { title: text.title });
+    });
+    this.notify();
+  }
+
+  async readingSuggestion(reviewedLemmaIds: string[]): Promise<ReadingSuggestion> {
+    if (!reviewedLemmaIds.length) return null;
+    const cache = await this.load();
+    const lemmas = [...cache.byId.values()];
+    const [texts, states, examples] = await Promise.all([
+      this.listTexts(),
+      this.db.srsStates.toArray(),
+      this.db.examples.where('lemmaIds').anyOf(reviewedLemmaIds).toArray(),
+    ]);
+    const withExamples = new Set(examples.flatMap((e) => e.lemmaIds));
+    return suggestReading(
+      texts,
+      reviewedLemmaIds,
+      buildWordIndex(lemmas),
+      groupStates(states),
+      withExamples,
+    );
+  }
+
   // ---------- categorie e tag ----------
 
   async listCategories(): Promise<CategoryWithCount[]> {
@@ -730,6 +844,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.srsStates,
         db.reviews,
         db.sessions,
+        db.texts,
       ],
       async () => {
         const media = await db.mediaAssets.toArray();
@@ -756,6 +871,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
             srsStates: await db.srsStates.toArray(),
             reviews: await db.reviews.orderBy('answeredAt').toArray(),
             sessions: await db.sessions.toArray(),
+            texts: await db.texts.toArray(),
           },
         };
       },
@@ -947,6 +1063,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.srsStates,
         db.reviews,
         db.sessions,
+        db.texts,
       ],
       async () => {
         // Gli audio senza dati nel backup restano quelli locali, se il lemma esiste ancora.
@@ -992,6 +1109,11 @@ export class DexieArchiveRepository implements ArchiveRepository {
           await db.srsStates.bulkAdd(d.srsStates);
           await db.reviews.bulkAdd(d.reviews ?? []);
           await db.sessions.bulkAdd(d.sessions ?? []);
+        }
+        // Testi del lettore: i backup delle versioni precedenti non li contengono e lasciano quelli locali.
+        if (d.texts) {
+          await db.texts.clear();
+          await db.texts.bulkAdd(d.texts);
         }
         // Il log è immutabile: si aggiungono gli eventi del backup che mancano, senza cancellarne.
         await db.events.bulkPut(d.events);

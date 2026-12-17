@@ -19,6 +19,7 @@ import type {
   StudySession,
   Tag,
 } from '../core/model';
+import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
 import type { SearchParams } from '../core/search';
 import type { StudyData } from '../core/studyQueue';
 
@@ -196,6 +197,20 @@ export interface ArchiveRepository {
   loadStatsData(now?: Date): Promise<StatsData>;
   /** Azzera stati e storico del ripasso (non l'archivio); lascia un evento "srs.reset". */
   resetSrs(): Promise<{ states: number; reviews: number }>;
+
+  // Lettore di testi (fase 7a)
+  listTexts(): Promise<ReadingText[]>;
+  getText(id: string): Promise<ReadingText | null>;
+  createText(input: TextInput): Promise<ReadingText>;
+  /** Modifica titolo, testo, fonte o la divisione a mano delle parole; scrive un evento `update`. */
+  updateText(
+    id: string,
+    patch: Partial<TextInput & Pick<ReadingText, 'customWords' | 'splitWords'>>,
+  ): Promise<ReadingText>;
+  /** Cancellazione logica del testo (resta nel log). */
+  archiveText(id: string): Promise<void>;
+  /** Testo (o frasi d'esempio) da proporre dopo il ripasso dei lemmi indicati. */
+  readingSuggestion(reviewedLemmaIds: string[]): Promise<ReadingSuggestion>;
 
   // Impostazioni locali
   getSetting<T>(key: string): Promise<T | undefined>;

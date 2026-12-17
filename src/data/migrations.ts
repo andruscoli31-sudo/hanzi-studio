@@ -8,7 +8,7 @@ import type { Lemma, LemmaTag, Tag } from '../core/model';
  * e reviews. Migrazione esplicita ma senza riscrittura: `legacyId` esiste solo per gli elementi importati
  * dalla vecchia app, quindi le righe già presenti restano identiche (IndexedDB non indicizza i valori assenti).
  * Qui si verifica soltanto che nessuna riga abbia un `legacyId` vuoto, che finirebbe nell'indice per sbaglio.
- * (Storia: 1 = fase 1, 2 = vuota, 3 = ripasso SRS della fase 2, 4 = legacyId, 5 = HSK 3.0.)
+ * (Storia: 1 = fase 1, 2 = vuota, 3 = ripasso SRS della fase 2, 4 = legacyId, 5 = HSK 3.0, 6 = testi.)
  */
 export async function upgradeV3toV4(tx: Transaction): Promise<void> {
   for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
@@ -67,4 +67,13 @@ export async function upgradeV4toV5(tx: Transaction): Promise<void> {
       deviceId,
     })),
   ]);
+}
+
+/**
+ * Versione 5 → 6 (fase 7a, lettore): aggiunge la tabella `texts`, vuota. Nessun dato esistente cambia;
+ * la funzione esiste per rendere esplicita la migrazione e controlla solo che la tabella nuova sia vuota.
+ */
+export async function upgradeV5toV6(tx: Transaction): Promise<void> {
+  const count = await tx.table('texts').count();
+  if (count !== 0) throw new Error('Migrazione v6: la tabella dei testi non è vuota');
 }

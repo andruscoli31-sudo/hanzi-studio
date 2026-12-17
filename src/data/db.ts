@@ -1,7 +1,8 @@
 // Database locale IndexedDB gestito con Dexie: tabelle, indici e versione dello schema.
 import Dexie from 'dexie';
 import type { Table } from 'dexie';
-import { upgradeV3toV4, upgradeV4toV5 } from './migrations';
+import { upgradeV3toV4, upgradeV4toV5, upgradeV5toV6 } from './migrations';
+import type { ReadingText } from '../core/reader';
 import type {
   ArchiveEvent,
   Category,
@@ -19,7 +20,7 @@ import type {
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 5;
+export const SCHEMA_VERSION = 6;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -70,6 +71,14 @@ export const SCHEMA_V4 = {
  */
 export const SCHEMA_V5 = SCHEMA_V4;
 
+/**
+ * Schema versione 6 (fase 7a): tabella `texts` per i testi del lettore (indice sulla data di modifica).
+ */
+export const SCHEMA_V6 = {
+  ...SCHEMA_V5,
+  texts: 'id, updatedAt',
+} as const;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -82,6 +91,7 @@ export class HanziDb extends Dexie {
   srsStates!: Table<SrsState, string>;
   reviews!: Table<ReviewRecord, string>;
   sessions!: Table<StudySession, string>;
+  texts!: Table<ReadingText, string>;
 
   constructor(name = DB_NAME) {
     super(name);
@@ -90,5 +100,6 @@ export class HanziDb extends Dexie {
     this.version(3).stores(SCHEMA_V3);
     this.version(4).stores(SCHEMA_V4).upgrade(upgradeV3toV4);
     this.version(5).stores(SCHEMA_V5).upgrade(upgradeV4toV5);
+    this.version(6).stores(SCHEMA_V6).upgrade(upgradeV5toV6);
   }
 }
