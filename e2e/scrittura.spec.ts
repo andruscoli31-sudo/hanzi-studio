@@ -13,7 +13,10 @@ const medians = (char: string): number[][][] =>
 
 /** Disegna i tratti indicati col mouse, convertendo le coordinate del carattere in quelle dello schermo. */
 async function draw(page: Page, strokes: number[][][]) {
-  const box = (await page.getByTestId('writing-area').locator('svg').boundingBox())!;
+  // Il riquadro può finire sotto la piega (con la barra dei filtri): si porta in vista prima di misurarlo.
+  const area = page.getByTestId('writing-area').locator('svg');
+  await area.scrollIntoViewIfNeeded();
+  const box = (await area.boundingBox())!;
   const eff = SIZE - 2 * PADDING;
   const scale = eff / 1024;
   const xOffset = PADDING;
