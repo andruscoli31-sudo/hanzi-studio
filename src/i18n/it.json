@@ -799,6 +799,12 @@
       "learned30": "apprese 30 giorni",
       "streak": "giorni di serie",
       "skipped": "saltate per ora"
+    },
+    "charts": {
+      "daily": {
+        "title": "Ripassi per giorno",
+        "legend": "Verde: ricordate · Rosso: non ricordate"
+      }
     }
   },
   "legacy": {

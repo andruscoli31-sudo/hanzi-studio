@@ -799,6 +799,12 @@
       "learned30": "learned 30 days",
       "streak": "day streak",
       "skipped": "skipped for now"
+    },
+    "charts": {
+      "daily": {
+        "title": "Reviews per day",
+        "legend": "Green: remembered · Red: not remembered"
+      }
     }
   },
   "legacy": {

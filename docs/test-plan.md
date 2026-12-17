@@ -453,6 +453,7 @@ Da provare dal telefono:
 Automatici: `src/core/statsTiles.test.ts` (13 riquadri nell'ordine, percentuali, «–» senza dati); `src/core/statsBoxes.test.ts` (apprese in 7 e 30 giorni); `e2e/statistiche-andamento.spec.ts` (due schede, 13 riquadri, riga di riepilogo, passaggio a Parole HSK); `e2e/statistiche.spec.ts` e `statistiche-riquadri.spec.ts` aggiornati alla scheda.
 
 Da provare dal telefono:
+
 1. Apri Statistiche: in alto ci sono due schede, Andamento (attiva) e Parole HSK.
 2. In Andamento: 13 riquadri in tre colonne, nell'ordine totali, nuove, in apprendimento, consolidate, da ripassare, da recuperare, corrette SRS, corrette esercizi, dimenticate, apprese 7 giorni, apprese 30 giorni, giorni di serie, saltate per ora.
 3. Sotto i riquadri: «Tempo di studio (ultimi 7 giorni): N min · risposte negli ultimi 30 giorni: N».
