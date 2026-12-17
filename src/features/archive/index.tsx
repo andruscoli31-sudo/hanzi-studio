@@ -8,6 +8,8 @@ import { ImportExportPage } from './ImportExportPage';
 import { HanziSrsImportPage } from './HanziSrsImportPage';
 import { HskGridPage } from './HskGridPage';
 import { DraftsPage } from './DraftsPage';
+import { AddPage } from './AddPage';
+import { ReadPage } from './ReadPage';
 import { GrammarListPage } from '../grammar/GrammarListPage';
 import { GrammarCardPage } from '../grammar/GrammarCardPage';
 
@@ -23,6 +25,8 @@ export function ArchiveRoutes() {
       <Route path="import-hanzi-srs" element={<HanziSrsImportPage />} />
       <Route path="hsk" element={<HskGridPage />} />
       <Route path="bozze" element={<DraftsPage />} />
+      <Route path="aggiungi" element={<AddPage />} />
+      <Route path="leggi" element={<ReadPage />} />
       <Route path="grammatica" element={<GrammarListPage />} />
       <Route path="grammatica/:id" element={<GrammarCardPage />} />
     </Routes>

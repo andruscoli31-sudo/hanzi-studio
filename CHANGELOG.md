@@ -2,6 +2,12 @@
 
 # Changelog
 
+## Non rilasciato — PR E: Archivio, Aggiungi e Leggi un testo
+
+- Archivio → «Aggiungi»: testo incollato o allegato (.txt, .md, .csv, .xlsx) e prompt di impaginazione copiabile; salvataggio come testo.
+- Archivio → «Leggi un testo»: parole non in archivio evidenziate, con conteggio e collegamento a Bozze.
+- Nuova dipendenza: `xlsx` 0.18.5 (licenza Apache-2.0, già usata dalla vecchia app).
+
 ## Non rilasciato — PR D: Bozze
 
 - Bozze: «+» per aggiungere parola, frase o testo; «Copia tutto per l'AI» copia il prompt modificabile; lista con data, matita e cestino.

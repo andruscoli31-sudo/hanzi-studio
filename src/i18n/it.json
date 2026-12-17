@@ -163,7 +163,9 @@
     "filterList": "Lista HSK 3.0",
     "hskGrid": "Griglia HSK",
     "drafts": "Bozze",
-    "outOfList": "fuori lista"
+    "outOfList": "fuori lista",
+    "linkAdd": "Aggiungi",
+    "linkRead": "Leggi un testo"
   },
   "lemma": {
     "simplified": "Caratteri semplificati",
@@ -1177,5 +1179,29 @@
   },
   "layoutPrompt": {
     "defaultText": "Prepara una scheda di studio con queste parole cinesi per uno studente italiano (livello HSK circa {{level}}). Usa i caratteri semplificati e scrivi sempre il pinyin con i toni.\nRispondi con queste sezioni, una sotto l'altra:\nTITOLO: un titolo breve\nTESTO: un breve testo in cinese che usa le parole\nPINYIN: il pinyin del testo\nTRADUZIONE: la traduzione in italiano\nPAROLE DA ESERCITARE: l'elenco delle parole con una frase d'esempio per ciascuna\n\nParole:\n{{words}}"
+  },
+  "archiveTools": {
+    "add": {
+      "title": "Aggiungi un testo",
+      "intro": "Incolla un testo cinese oppure allega un file .txt, .md, .csv o .xlsx. Il testo resta sul dispositivo.",
+      "titleField": "Titolo (facoltativo, altrimenti dal file)",
+      "paste": "Testo cinese",
+      "attach": "Allega un file",
+      "attachHint": "Formati: .txt, .md, .csv, .xlsx. Per un foglio di calcolo si legge ogni riga di ogni foglio.",
+      "fileKind": "Formato non supportato: usa .txt, .md, .csv o .xlsx.",
+      "fileLoaded": "File letto: {{name}}",
+      "fileError": "Non sono riuscito a leggere il file.",
+      "copyPrompt": "Copia prompt di impaginazione",
+      "save": "Salva come testo"
+    },
+    "read": {
+      "title": "Leggi un testo",
+      "check": "Controlla il testo",
+      "preview": "Anteprima",
+      "newWordHint": "Parola non ancora in archivio: apri Bozze per aggiungerla",
+      "newCount": "Parole nuove: {{count}}",
+      "limit": "Le parole nuove sono i caratteri senza corrispondenza nell'archivio: una parola sconosciuta di più caratteri compare come singoli caratteri; aggiungila da Bozze.",
+      "save": "Salva testo"
+    }
   }
 }

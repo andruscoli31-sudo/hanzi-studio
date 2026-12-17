@@ -142,6 +142,12 @@ export function ArchiveListPage() {
           <Link to="/archivio/hsk" className="button button--secondary">
             <Grid3x3 aria-hidden="true" size={18} /> {t('archive.hskGrid')}
           </Link>
+          <Link to="/archivio/aggiungi" className="button button--secondary">
+            {t('archive.linkAdd')}
+          </Link>
+          <Link to="/archivio/leggi" className="button button--secondary">
+            {t('archive.linkRead')}
+          </Link>
           <Link to="/archivio/bozze" className="button button--secondary">
             <ClipboardList aria-hidden="true" size={18} /> {t('archive.drafts')}
           </Link>
