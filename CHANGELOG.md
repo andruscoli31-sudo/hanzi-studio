@@ -2,6 +2,15 @@
 
 # Changelog
 
+## Non rilasciato — R2: livello HSK su ogni parola e Bozze
+
+- Lista ufficiale HSK 3.0 (10.969 voci, `src/data/hsk30/`, licenza accanto ai dati) caricata solo quando serve; ogni parola riceve `hskState` («in lista» / «fuori lista») e, se manca, il livello 1–9 (fonte `list`). I livelli già presenti non si toccano.
+- Schema Dexie v9 con migrazione `upgradeV8toV9`, preceduta da una copia di sicurezza automatica in IndexedDB (`hanzi-studio-backup`, ultime 3, scaricabile da Impostazioni); se la copia fallisce la migrazione non parte.
+- Griglia HSK 3.0 (Archivio → Griglia HSK) con parole iniziate, aggiunte e mancanti; «Studia» aggiunge la parola e la manda alle Bozze.
+- Aggiunta automatica: sotto la soglia di parole nuove (10 di base) si aggiunge la decina successiva; riepilogo in Oggi; spegnibile in Impostazioni.
+- Bozze: parole incomplete, «Copia per l'AI» con prompt modificabile, lettura della risposta JSON con la riga degli errori, anteprima e conferma.
+- Archivio: «Seleziona», «Copia selezionate», «Copia prompt impaginazione», filtro e segno «fuori lista».
+
 ## 0.7.3 — Fase 7c: grammatica
 
 - 12 schede di grammatica (A1–B2) in italiano e inglese, con pinyin, esempi contrastivi, interferenze per chi parla italiano e lemmi collegati; tutte «da verificare», con un riferimento bibliografico per la verifica (`docs/fase-7c-grammatica.md`).

@@ -1,4 +1,5 @@
 // Scheda di un esercizio: domanda, opzioni, risposta rivelata e spiegazione, per ciascuna delle modalità.
+import { meaningText } from '../../core/lemmaText';
 import { Check, X } from 'lucide-react';
 import { AudioPlayer } from '../../app/AudioPlayer';
 import { DictationCard } from './DictationCard';
@@ -58,7 +59,7 @@ const NO_CHARS: readonly string[] = [];
 const NO_PINYIN: ReadonlyMap<string, string> = new Map();
 const NO_LEMMAS: readonly Lemma[] = [];
 
-const meaning = (l: Lemma) => l.meaningsIt.join('; ');
+const meaning = (l: Lemma) => meaningText(l);
 
 /** Caratteri, pinyin e significato della risposta (il pinyin segue il pulsante globale). */
 function AnswerBlock({ lemma, pinyinAlways }: { lemma: Lemma; pinyinAlways: boolean }) {

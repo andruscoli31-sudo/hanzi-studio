@@ -138,7 +138,21 @@
     "archived": "Archiviato",
     "filters": "Filtri e ordinamento",
     "activeFilters_one": "{{count}} attivo",
-    "activeFilters_other": "{{count}} attivi"
+    "activeFilters_other": "{{count}} attivi",
+    "selectMode": "Seleziona",
+    "selectDone": "Fine selezione",
+    "selectAll": "Seleziona tutte",
+    "selectedCount_one": "{{count}} selezionata",
+    "selectedCount_other": "{{count}} selezionate",
+    "copySelected": "Copia selezionate",
+    "copyLayoutPrompt": "Copia prompt impaginazione",
+    "copied": "Copiato.",
+    "copyFailed": "Non sono riuscito a copiare.",
+    "pickFirst": "Seleziona almeno una parola.",
+    "filterList": "Lista HSK 3.0",
+    "hskGrid": "Griglia HSK",
+    "drafts": "Bozze",
+    "outOfList": "fuori lista"
   },
   "lemma": {
     "simplified": "Caratteri semplificati",
@@ -1027,5 +1041,111 @@
     "nothingDue": "Nessuna struttura da ripassare ora.",
     "start": "Inizia ({{count}})",
     "allCards": "Tutte le schede"
+  },
+  "hsk": {
+    "title": "Griglia HSK 3.0",
+    "intro": "Ogni quadratino è una parola della lista ufficiale HSK 3.0. Tocca una parola grigia per aggiungerla.",
+    "loading": "Carico la lista…",
+    "legend": {
+      "title": "Legenda",
+      "started": "Iniziata (almeno un ripasso)",
+      "added": "Aggiunta, non ancora studiata",
+      "missing": "Non nell'archivio"
+    },
+    "level": "HSK {{level}}",
+    "band": "HSK 7–9",
+    "bandNote": "La lista ufficiale usata non distingue i livelli 7, 8 e 9: le loro parole stanno insieme.",
+    "progress": "{{started}} iniziate · {{added}} aggiunte · {{total}} in lista",
+    "cellStarted": "{{zh}}: iniziata",
+    "cellAdded": "{{zh}}: aggiunta, non ancora studiata",
+    "cellMissing": "{{zh}}: non nell'archivio",
+    "study": "Studia",
+    "studied": "Aggiunta. La trovi nelle Bozze, da completare.",
+    "studyHint": "Aggiunge la parola all'archivio con il significato inglese della lista. Va nelle Bozze finché non aggiungi il significato in italiano.",
+    "openLemma": "Apri la scheda",
+    "close": "Chiudi",
+    "state": {
+      "inList": "in lista",
+      "outOfList": "fuori lista"
+    },
+    "outOfListHint": "Parola che non è nella lista HSK 3.0.",
+    "autoAdd": {
+      "title": "Parole HSK aggiunte da sole",
+      "enabled": "Aggiungi in automatico le parole HSK successive",
+      "threshold": "Soglia di parole nuove",
+      "thresholdHint": "Quando le parole nuove (senza nessun ripasso) scendono sotto questo numero, l'app ne aggiunge altre 10 in ordine di livello e frequenza.",
+      "off": "Spenta: l'archivio cresce solo quando aggiungi tu le parole."
+    },
+    "today": {
+      "title": "Parole HSK aggiunte",
+      "summary_one": "Ho aggiunto {{count}} parola HSK ({{levels}}) il {{date}}.",
+      "summary_other": "Ho aggiunto {{count}} parole HSK ({{levels}}) il {{date}}.",
+      "levelOne": "livello {{level}}",
+      "levelRange": "dal livello {{from}} al {{to}}",
+      "levelBand": "livello 7–9",
+      "link": "Guarda la griglia",
+      "drafts": "Completa nelle Bozze"
+    },
+    "backups": {
+      "title": "Copie di sicurezza prima degli aggiornamenti",
+      "intro": "Prima di aggiornare la struttura dei dati l'app salva da sola una copia sul dispositivo (ne tiene le ultime 3). Gli audio non sono inclusi.",
+      "none": "Nessuna copia ancora: si crea al primo aggiornamento della struttura dei dati.",
+      "row": "{{date}} — dalla versione {{from}} alla {{to}}, {{count}} parole",
+      "download": "Scarica"
+    }
+  },
+  "drafts": {
+    "title": "Bozze",
+    "intro": "Parole da completare: senza significato in italiano, senza pinyin o fuori dalla lista HSK 3.0.",
+    "count_one": "{{count}} parola da completare",
+    "count_other": "{{count}} parole da completare",
+    "empty": "Niente da completare. Bene così.",
+    "loading": "Carico le bozze…",
+    "reason": {
+      "noMeaning": "manca il significato",
+      "noPinyin": "manca il pinyin",
+      "outOfList": "fuori lista"
+    },
+    "copyPrompt": "Copia per l'AI",
+    "copied": "Copiato. Incollalo nell'AI che preferisci.",
+    "copyFailed": "Non sono riuscito a copiare: seleziona il testo e copialo a mano.",
+    "promptTitle": "Testo del prompt",
+    "promptHint": "Puoi modificarlo: si salva da solo. {{words}} è il punto dove va l'elenco delle parole.",
+    "promptReset": "Ripristina il testo originale",
+    "defaultPrompt": "Completa i dati di queste parole cinesi (caratteri semplificati) per uno studente italiano.\nRispondi SOLO con un elenco JSON, senza altro testo. Ogni elemento ha questi campi:\n- zh: i caratteri, uguali a quelli che ti do\n- py: il pinyin con i toni (per esempio \"xièxie\")\n- en: significati in inglese, separati da punto e virgola\n- it: significati in italiano, separati da punto e virgola\n- note: una nota breve d'uso (facoltativa)\n\nEsempio: [{\"zh\":\"谢谢\",\"py\":\"xièxie\",\"en\":\"thanks\",\"it\":\"grazie\",\"note\":\"\"}]\n\nParole:\n{{words}}",
+    "pasteTitle": "Risposta dell'AI",
+    "pasteHint": "Incolla qui la risposta (anche con le righe ```json).",
+    "check": "Controlla",
+    "previewTitle": "Anteprima: cosa cambierebbe",
+    "unchanged_one": "{{count}} parola è già uguale.",
+    "unchanged_other": "{{count}} parole sono già uguali.",
+    "nothing": "Nessuna modifica da applicare.",
+    "apply": "Applica a {{count}} parole",
+    "applyAgain": "Conferma: applica le modifiche",
+    "applied_one": "Modificata {{count}} parola.",
+    "applied_other": "Modificate {{count}} parole.",
+    "field": {
+      "pinyin": "Pinyin",
+      "meaningsIt": "Significato (italiano)",
+      "meaningsEn": "Significato (inglese)",
+      "notes": "Note"
+    },
+    "empty_value": "(vuoto)",
+    "lineN": "riga {{line}}",
+    "lineUnknown": "riga non individuata",
+    "issuesTitle": "Da correggere",
+    "issue": {
+      "syntax": "Il JSON non è valido ({{where}}): {{detail}}",
+      "empty": "Non hai incollato niente.",
+      "notArray": "La risposta deve essere un elenco di parole.",
+      "notObject": "{{where}}: l'elemento non è una parola (serve un oggetto con zh, py, en, it, note).",
+      "noZh": "{{where}}: manca il campo zh (i caratteri).",
+      "badField": "{{where}}: campo non valido ({{detail}}).",
+      "badPinyin": "{{where}}: pinyin non valido ({{detail}}). La parola non verrà cambiata.",
+      "unknownWord": "{{where}}: «{{detail}}» non è nell'archivio. Viene ignorata."
+    }
+  },
+  "layoutPrompt": {
+    "defaultText": "Prepara una scheda di studio con queste parole cinesi per uno studente italiano (livello HSK circa {{level}}). Usa i caratteri semplificati e scrivi sempre il pinyin con i toni.\nRispondi con queste sezioni, una sotto l'altra:\nTITOLO: un titolo breve\nTESTO: un breve testo in cinese che usa le parole\nPINYIN: il pinyin del testo\nTRADUZIONE: la traduzione in italiano\nPAROLE DA ESERCITARE: l'elenco delle parole con una frase d'esempio per ciascuna\n\nParole:\n{{words}}"
   }
 }

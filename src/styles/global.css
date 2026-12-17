@@ -1388,3 +1388,93 @@ fieldset.field {
   display: block;
   margin: 0.35rem 0;
 }
+
+/* Griglia HSK 3.0 (R2): una casella per parola; piena = iniziata, puntino = aggiunta, grigia = mancante. */
+.hsk-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-5);
+  font-size: var(--text-sm);
+}
+.hsk-group > summary {
+  cursor: pointer;
+}
+.hsk-grid {
+  list-style: none;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.6rem, 1fr));
+  gap: var(--space-1);
+}
+.hsk-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  width: 100%;
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-base);
+  text-decoration: none;
+  cursor: pointer;
+}
+.hsk-cell--started {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+.hsk-cell--added {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+.hsk-cell--added::after {
+  content: '';
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent);
+}
+.hsk-cell--missing {
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+  border-style: dashed;
+}
+.hsk-cell--sample {
+  display: inline-flex;
+  width: 1.25rem;
+  min-height: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+  cursor: default;
+}
+.hsk-panel__hanzi {
+  font-size: var(--text-2xl);
+  margin: 0;
+}
+.select-row {
+  position: relative;
+  cursor: pointer;
+}
+.select-row[data-selected='true'] {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: var(--radius-sm);
+}
+.draft-preview td,
+.draft-preview th {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-1) var(--space-2);
+}
+.draft-prompt {
+  width: 100%;
+  min-height: 10rem;
+  font-family: var(--font-mono);
+}

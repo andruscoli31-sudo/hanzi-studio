@@ -1,4 +1,5 @@
 // Sessione di ripasso: coda, esercizio corrente, valutazione, annullamento, scorciatoie da tastiera e swipe.
+import { meaningText } from '../../core/lemmaText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SkipForward, Square, Undo2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -632,10 +633,10 @@ export function StudyRunner({
             {t('study.feedback.wrong', {
               chosen: chosen?.lemma.simplified ?? '',
               pinyin: chosen?.lemma.pinyin ?? '',
-              meaning: chosen?.lemma.meaningsIt.join('; ') ?? '',
+              meaning: chosen ? meaningText(chosen.lemma) : '',
               word: exercise.lemma.simplified,
               answerPinyin: exercise.lemma.pinyin,
-              answerMeaning: exercise.lemma.meaningsIt.join('; '),
+              answerMeaning: meaningText(exercise.lemma),
             })}
           </p>
         )}

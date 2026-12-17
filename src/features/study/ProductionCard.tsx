@@ -1,4 +1,5 @@
 // Produzione scritta: domanda (traduzione, completamento, dal significato), risposta digitata, valutazione e contestazione.
+import { meaningText } from '../../core/lemmaText';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pinyin } from '../../app/Pinyin';
@@ -24,7 +25,7 @@ interface Props {
   busy: boolean;
 }
 
-const meaning = (l: Lemma) => l.meaningsIt.join('; ');
+const meaning = (l: Lemma) => meaningText(l);
 
 /** Spiegazione dell'errore, con la distinzione tra significato, carattere e pinyin. */
 function Explanation({

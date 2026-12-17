@@ -1,4 +1,5 @@
 // Voce della lista dell'archivio: caratteri, pinyin, primo significato, livello HSK e tag.
+import { meaningList } from '../../core/lemmaText';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Pinyin } from '../../app/Pinyin';
@@ -18,11 +19,14 @@ export function LemmaRow({ item }: { item: LemmaListItem }) {
         <span className="lemma-row__line">
           <Pinyin text={lemma.pinyin} />
           {lemma.hskLevel && <span className="badge">HSK {lemma.hskLevel}</span>}
+          {lemma.hskState === 'fuori lista' && (
+            <span className="badge badge--muted">{t('archive.outOfList')}</span>
+          )}
           {lemma.archived && (
             <span className="badge badge--muted">{t('archive.archived')}</span>
           )}
         </span>
-        <span className="lemma-row__meaning">{lemma.meaningsIt[0]}</span>
+        <span className="lemma-row__meaning">{meaningList(lemma)[0]}</span>
         {tags.length > 0 && (
           <span className="lemma-row__tags">
             {tags.map((tag) => (
