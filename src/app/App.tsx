@@ -6,6 +6,7 @@ import { PreferencesProvider } from './PreferencesProvider';
 import { DataProvider } from './DataContext';
 import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
+import { WritingTrainPage } from '../features/train/WritingTrainPage';
 import { TrainPage } from '../features/train';
 import { StudySessionPage } from '../features/study/StudySessionPage';
 import { ListeningPage } from '../features/listening/ListeningPage';
@@ -49,6 +50,7 @@ export function App() {
                 <Route path="allenamento" element={<TrainPage />} />
                 <Route path="allenamento/sessione" element={<StudySessionPage />} />
                 <Route path="allenamento/ascolto" element={<ListeningPage />} />
+                <Route path="allenamento/scrittura" element={<WritingTrainPage />} />
                 <Route path="allenamento/grammatica" element={<GrammarTrainPage />} />
                 <Route
                   path="allenamento/grammatica/:id"

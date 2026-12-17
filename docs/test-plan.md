@@ -333,3 +333,17 @@ Da fare sul telefono.
 4. Sotto c'è una colonna per settimana: quante parole consolidate hai incontrato per la prima volta in ogni settimana. L'ultima colonna è questa settimana.
 5. Nel riquadro «Per livello HSK» tocca una scheda (per esempio HSK 1): si apre l'elenco delle sue parole con lo stato.
 6. Scrivi nel campo «Filtra» un pezzo di parola, di pinyin o di significato: l'elenco si restringe. Senza corrispondenze compare «Nessuna parola corrisponde».
+
+## 28. Allenamento: scrittura dei caratteri, altri esercizi in arrivo, CSV dei testi (PR G)
+
+Da fare sul telefono.
+
+1. Apri **Allenamento**. Trovi la card «Scrittura dei caratteri». Tocca «Apri la scrittura».
+2. Scegli quante parole (5, 10, 15), il livello HSK e, se vuoi, la categoria. Tocca «Crea l'esercizio».
+3. Tocca «Copia il prompt per l'AI» e incollalo nell'app dell'AI. Incolla la sua risposta nella casella e tocca «Controlla la risposta».
+4. Se la risposta manca di un blocco o di un ID, compare l'elenco degli errori e non si salva nulla. Tocca «Torna a incollare la risposta» e correggi.
+5. Con una risposta giusta compaiono le frasi. Tocca «Salva in archivio» (il testo va in Immersione, con la fonte «Generato con AI: da verificare») oppure «Inizia esercizio», oppure «Non salvare».
+6. Nell'esercizio la parola è sostituita da ＿＿. Scrivi la parola nel riquadro. Dopo la scrittura compare il pinyin della frase.
+7. Alla fine c'è il confronto: quante corrette, quali sbagliate. Questo esercizio non cambia i ripassi.
+8. In fondo ad Allenamento: «Altri esercizi» (accoppia veloce, quiz con scelta del pinyin, traduzione, frasi) sono «in arrivo».
+9. In Immersione → **Esporta CSV** scarica i testi; **Importa CSV** li riporta. Le righe senza titolo, fonte o testo vengono saltate e numerate.
