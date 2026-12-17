@@ -159,3 +159,16 @@ Da fare sul telefono, con l'app installata (PWA) e l'archivio reale.
 8. **Ordine dei tratti**: «Mostra l'ordine dei tratti» anima il carattere. Con «riduci movimento» attivo nel telefono, il carattere compare senza animazione.
 9. **Offline**: con la modalità aereo, i caratteri già scritti una volta funzionano. Un carattere mai usato mostra «Dati dei tratti non disponibili» e si può rispondere «Non lo so».
 10. **Stato di ripasso**: in Oggi compare «Scrittura» tra le competenze in scadenza il giorno dopo per i lemmi scritti; il riconoscimento degli stessi lemmi non cambia.
+
+## 15. Ripasso infinito e scrittura (fase 6)
+
+Da fare sul telefono, con l'app installata (PWA) e l'archivio reale.
+
+1. **Ripassa ancora**: dopo aver finito il ripasso di Oggi, in Allenamento premi «Ripassa ancora». Compaiono carte già studiate e non scadute; rispondi a 5 carte e premi «Termina». Il riepilogo mostra «Revisioni regolari: 0» e «Revisioni extra: 5».
+2. **Scadenze invariate**: torna a Oggi. Il numero di ripassi in scadenza è lo stesso di prima della sessione extra.
+3. **Statistiche**: il riquadro «Revisioni extra» mostra 5 oggi; le statistiche di ripasso regolare non cambiano.
+4. **Limite giornaliero**: in Impostazioni metti «Revisioni extra al giorno» a 5 e riapri «Ripassa ancora»: compare il messaggio del limite raggiunto.
+5. **Scrittura, risposta giusta**: in Allenamento premi «Inizia la scrittura». Con la tastiera cinese scrivi la parola richiesta e premi «Verifica»: compare «Giusto!» con la parola e il pinyin (se attivo); scegli «Bene».
+6. **Scrittura, errore**: scrivi il pinyin invece dei caratteri, o un'altra parola dell'archivio. Compare «Sbagliato» con il tipo di errore (pinyin o significato) e «Avanti»; la risposta vale «Di nuovo».
+7. **Da verificare e contestazione**: in una traduzione scrivi una frase corretta ma diversa dall'esempio. Compare «Da verificare»; premi «Contesto: è giusta» e scegli il voto. Ripeti più avanti la stessa frase: ora è «Giusto!». In Statistiche «Contestazioni» vale 1.
+8. **Tastiera e swipe**: mentre scrivi nella casella, lo spazio e i numeri non attivano le scorciatoie e lo swipe non scatta. Con la modalità aereo tutto funziona uguale.
