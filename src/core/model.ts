@@ -62,6 +62,8 @@ export interface Lemma {
   updatedAt: string;
   /** Cancellazione logica. */
   archived: boolean;
+  /** Preferito dello studente: segnalazione personale, non entra negli stati SRS. Assente se non impostato. */
+  favorite?: boolean;
   /** Id nella vecchia app (Hanzi SRS), per non duplicare a una seconda importazione. Assente per i lemmi nati qui. */
   legacyId?: string;
 }

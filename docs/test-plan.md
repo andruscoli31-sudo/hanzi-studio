@@ -310,3 +310,15 @@ Da fare sul telefono, con l'app aperta.
 2. **Tema scuro**: in Impostazioni → Tema scegli «Scuro». I colori restano leggibili e le voci attive si distinguono dalle altre.
 3. **Contrasto**: le scritte grigie della barra si leggono anche con il sole. Se una scritta non si legge, scrivilo nella PR.
 4. **Competenze**: la scelta dei colori per competenza è pronta nel codice, ma non ancora visibile nelle schermate: la userà la PR Home.
+
+## 26. Dizionario personale: preferiti, audio, conteggio HSK (PR E2)
+
+Da fare sul telefono.
+
+1. In Archivio ogni parola ha una stella a destra. Toccala: diventa piena. Toccala ancora: si svuota.
+2. Il preferito resta anche se modifichi la parola (scheda → modifica → salva).
+3. Tocca **Solo preferiti** in alto: la lista mostra solo le stelle piene. Tocca di nuovo per tornare a tutte.
+4. Le parole con un audio importato hanno l'icona dell'altoparlante nella riga.
+5. Sotto il conteggio c'è «con livello HSK»: quante parole della lista hanno un livello.
+6. **Vedi progressi HSK** apre la griglia HSK.
+7. Con **Seleziona** attivo la stella scompare: lì un tocco seleziona la parola.
