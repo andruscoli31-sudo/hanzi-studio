@@ -322,3 +322,14 @@ Da fare sul telefono.
 5. Sotto il conteggio c'è «con livello HSK»: quante parole della lista hanno un livello.
 6. **Vedi progressi HSK** apre la griglia HSK.
 7. Con **Seleziona** attivo la stella scompare: lì un tocco seleziona la parola.
+
+## 27. Statistiche: riquadri, schede HSK cliccabili (PR F)
+
+Da fare sul telefono.
+
+1. Apri **Statistiche**. Il riquadro «Riquadri» mostra quattro numeri: da iniziare, in apprendimento, consolidate, più difficili.
+2. Tocca «Consolidate»: sotto compare l'elenco delle parole consolidate. Tocca di nuovo per chiudere.
+3. Tocca «Più difficili»: compare l'elenco delle parole con errori recenti.
+4. Sotto c'è una colonna per settimana: quante parole consolidate hai incontrato per la prima volta in ogni settimana. L'ultima colonna è questa settimana.
+5. Nel riquadro «Per livello HSK» tocca una scheda (per esempio HSK 1): si apre l'elenco delle sue parole con lo stato.
+6. Scrivi nel campo «Filtra» un pezzo di parola, di pinyin o di significato: l'elenco si restringe. Senza corrispondenze compare «Nessuna parola corrisponde».
