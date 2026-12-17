@@ -597,20 +597,6 @@
       "read": "Impossibile leggere il file: {{message}}",
       "apply": "Import non riuscito, nessun dato è stato modificato: {{message}}"
     },
-    "competency": {
-      "title": "Competenza allenata dalla vecchia app",
-      "reason": {
-        "facesFrontHanzi": "Dalle impostazioni della vecchia app: la domanda mostrava i caratteri, quindi è il riconoscimento.",
-        "facesFrontMeaning": "Dalle impostazioni della vecchia app: la domanda mostrava il significato, quindi è il recupero.",
-        "facesMissing": "Il backup non dice quale lato della scheda era la domanda: scegli tu. Senza scelta, stato e storico non vengono importati.",
-        "facesAmbiguous": "La configurazione dei lati della vecchia app non è univoca: scegli tu. Senza scelta, stato e storico non vengono importati."
-      },
-      "choice": {
-        "recognition": "Riconoscimento (carattere → significato)",
-        "recall": "Recupero (significato → carattere)",
-        "none": "Non importare stato e storico del ripasso"
-      }
-    },
     "summary": "Cosa verrà importato",
     "count": {
       "lemmasNew": "Lemmi nuovi",
@@ -620,7 +606,9 @@
       "examples": "Frasi d'esempio",
       "states": "Stati di ripasso",
       "reviews": "Risposte dello storico",
-      "longTexts": "Testi lunghi (contati, non importati)"
+      "longTexts": "Testi lunghi (contati, non importati)",
+      "grades": "Voti convertiti",
+      "unknownKind": "Risposte con tipo di ripasso sconosciuto (salvate come sono)"
     },
     "newAndExisting_one": "{{count}} nuova, {{existing}} già presenti",
     "newAndExisting_other": "{{count}} nuove, {{existing}} già presenti",
@@ -665,20 +653,23 @@
       "srsInvalid": "Stati con valori non interpretabili (la competenza resta nuova)",
       "srsOfPhrase": "Stati di schede di frasi (le frasi non hanno ripasso: non importati)",
       "srsConflict": "Stati già presenti nella nuova app per lo stesso lemma (si tiene quello attuale)",
-      "srsNoCompetency": "Stati non importati perché non è stata scelta la competenza",
       "reviewUnknownCard": "Risposte di schede che non esistono (non importate)",
       "reviewOfPhrase": "Risposte di schede di frasi (non importate)",
       "reviewInvalidGrade": "Risposte con un voto non interpretabile (non importate)",
       "reviewInvalidTime": "Risposte senza una data valida (non importate)",
       "reviewOkMismatch": "Risposte in cui esito e voto non concordano (importate con il voto)",
-      "reviewNoCompetency": "Risposte non importate perché non è stata scelta la competenza",
-      "unknownKind": "Tipi di risposta (k) sconosciuti, salvati come sono"
+      "unknownKind": "Tipi di ripasso sconosciuti (k), salvati come sono nel campo legacy",
+      "reviewEmptyGrade": "Risposte senza voto (escluse)"
     },
     "safetyHint": "Alla conferma l'app salva e scarica una copia di sicurezza dell'archivio attuale, poi importa tutto in un'unica operazione: o tutto o niente.",
     "confirm": "Conferma l'import",
     "downloadReport": "Scarica il riepilogo",
     "done": "Import da Hanzi SRS completato",
     "doneIssues_one": "{{count}} problema segnalato: lo trovi nel riepilogo scaricabile.",
-    "doneIssues_other": "{{count}} problemi segnalati: li trovi nel riepilogo scaricabile."
+    "doneIssues_other": "{{count}} problemi segnalati: li trovi nel riepilogo scaricabile.",
+    "gradesMapped": "Voto 0 → 1 (Ancora): {{zero}}; voto 5 → 4 (Facile): {{five}}",
+    "unknownKindCases_one": "Tipo «{{kind}}»: {{count}} caso, salvato com’è",
+    "unknownKindCases_other": "Tipo «{{kind}}»: {{count}} casi, salvati come sono",
+    "competencyNote": "Tutti gli stati e i ripassi importati vanno alla competenza riconoscimento. Le altre competenze partono come nuove."
   }
 }

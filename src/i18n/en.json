@@ -597,20 +597,6 @@
       "read": "Could not read the file: {{message}}",
       "apply": "Import failed, no data was changed: {{message}}"
     },
-    "competency": {
-      "title": "Skill trained by the old app",
-      "reason": {
-        "facesFrontHanzi": "From the old app's settings: the question showed the characters, so it is recognition.",
-        "facesFrontMeaning": "From the old app's settings: the question showed the meaning, so it is recall.",
-        "facesMissing": "The backup does not say which side of the card was the question: please choose. Without a choice, review state and history are not imported.",
-        "facesAmbiguous": "The old app's card sides are not unambiguous: please choose. Without a choice, review state and history are not imported."
-      },
-      "choice": {
-        "recognition": "Recognition (character → meaning)",
-        "recall": "Recall (meaning → character)",
-        "none": "Do not import review state and history"
-      }
-    },
     "summary": "What will be imported",
     "count": {
       "lemmasNew": "New lemmas",
@@ -620,7 +606,9 @@
       "examples": "Example sentences",
       "states": "Review states",
       "reviews": "History answers",
-      "longTexts": "Long texts (counted, not imported)"
+      "longTexts": "Long texts (counted, not imported)",
+      "grades": "Grades converted",
+      "unknownKind": "Reviews with an unknown review type (saved as they are)"
     },
     "newAndExisting_one": "{{count}} new, {{existing}} already present",
     "newAndExisting_other": "{{count}} new, {{existing}} already present",
@@ -665,20 +653,23 @@
       "srsInvalid": "States with values that cannot be interpreted (the skill stays new)",
       "srsOfPhrase": "States of sentence cards (sentences have no review: not imported)",
       "srsConflict": "States already present in the new app for the same lemma (the current one is kept)",
-      "srsNoCompetency": "States not imported because no skill was chosen",
       "reviewUnknownCard": "Answers of cards that do not exist (not imported)",
       "reviewOfPhrase": "Answers of sentence cards (not imported)",
       "reviewInvalidGrade": "Answers with a grade that cannot be interpreted (not imported)",
       "reviewInvalidTime": "Answers without a valid date (not imported)",
       "reviewOkMismatch": "Answers whose result and grade disagree (imported with the grade)",
-      "reviewNoCompetency": "Answers not imported because no skill was chosen",
-      "unknownKind": "Unknown answer types (k), saved as they are"
+      "unknownKind": "Unknown review types (k), saved as they are in the legacy field",
+      "reviewEmptyGrade": "Reviews without a grade (excluded)"
     },
     "safetyHint": "On confirmation the app saves and downloads a safety copy of the current archive, then imports everything in a single operation: all or nothing.",
     "confirm": "Confirm import",
     "downloadReport": "Download the report",
     "done": "Hanzi SRS import completed",
     "doneIssues_one": "{{count}} issue reported: see the downloadable report.",
-    "doneIssues_other": "{{count}} issues reported: see the downloadable report."
+    "doneIssues_other": "{{count}} issues reported: see the downloadable report.",
+    "gradesMapped": "Grade 0 → 1 (Again): {{zero}}; grade 5 → 4 (Easy): {{five}}",
+    "unknownKindCases_one": "Type “{{kind}}”: {{count}} case, saved as it is",
+    "unknownKindCases_other": "Type “{{kind}}”: {{count}} cases, saved as they are",
+    "competencyNote": "All imported review states and reviews go to the recognition skill. The other skills start as new."
   }
 }

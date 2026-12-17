@@ -16,19 +16,21 @@ import type {
   IssueKind,
   ParseError,
 } from '../../core/hanziSrs';
-import type { Competency } from '../../core/model';
 
 /** Esempi mostrati per ogni tipo di problema (l'elenco completo è nel riepilogo scaricabile). */
 const SAMPLES = 8;
-const CHOICES = ['recognition', 'recall', 'none'] as const;
-type Choice = (typeof CHOICES)[number];
-
-function choiceOf(c: Competency | null): Choice {
-  return c === 'recognition' || c === 'recall' ? c : 'none';
-}
-
 function IssueSample({ issue }: { issue: ImportIssue }) {
   const { t } = useTranslation();
+  if (issue.kind === 'unknownKind') {
+    return (
+      <li data-testid="legacy-unknown-kind-case">
+        {t('legacy.unknownKindCases', {
+          kind: issue.legacyId,
+          count: Number(issue.detail ?? 0),
+        })}
+      </li>
+    );
+  }
   return (
     <li>
       {issue.zh ? (
@@ -54,7 +56,6 @@ export function HanziSrsImportPage() {
   const [fileName, setFileName] = useState('');
   const [backup, setBackup] = useState<HanziSrsBackup | null>(null);
   const [plan, setPlan] = useState<HanziSrsPlan | null>(null);
-  const [choice, setChoice] = useState<Choice>('none');
   const [done, setDone] = useState<HanziSrsPlan | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -78,19 +79,11 @@ export function HanziSrsImportPage() {
         setError(parseErrorText(parsed.error));
         return;
       }
-      const preview = await repo.previewHanziSrsImport(parsed.backup);
       setBackup(parsed.backup);
-      setChoice(choiceOf(preview.competency.used));
-      setPlan(preview);
+      setPlan(await repo.previewHanziSrsImport(parsed.backup));
     } catch (e) {
       setError(t('legacy.error.read', { message: errorMessage(e) }));
     }
-  };
-
-  const changeChoice = async (next: Choice) => {
-    if (!backup) return;
-    setChoice(next);
-    setPlan(await repo.previewHanziSrsImport(backup, next === 'none' ? null : next));
   };
 
   const confirm = async () => {
@@ -99,10 +92,7 @@ export function HanziSrsImportPage() {
     setError('');
     try {
       await makeSafetyCopy(repo);
-      const result = await repo.applyHanziSrsImport(
-        backup,
-        choice === 'none' ? null : choice,
-      );
+      const result = await repo.applyHanziSrsImport(backup);
       if (result.theme) setTheme(result.theme);
       setDone(result);
       setPlan(null);
@@ -120,7 +110,6 @@ export function HanziSrsImportPage() {
       JSON.stringify(
         {
           counts: p.counts,
-          competency: p.competency,
           kinds: p.kinds,
           grades: p.grades,
           settings: p.settings,
@@ -164,6 +153,15 @@ export function HanziSrsImportPage() {
           existing: p.counts.reviewsExisting,
         })}
       </dd>
+      <dt>{t('legacy.count.grades')}</dt>
+      <dd data-testid="legacy-grades">
+        {t('legacy.gradesMapped', {
+          zero: p.counts.gradesZeroToOne,
+          five: p.counts.gradesFiveToFour,
+        })}
+      </dd>
+      <dt>{t('legacy.count.unknownKind')}</dt>
+      <dd data-testid="legacy-unknown-kind">{p.counts.reviewsUnknownKind}</dd>
       <dt>{t('legacy.count.longTexts')}</dt>
       <dd data-testid="legacy-long-texts">{p.counts.longTexts}</dd>
     </dl>
@@ -213,26 +211,10 @@ export function HanziSrsImportPage() {
           <h2 id="legacy-preview-title">{t('legacy.step2', { file: fileName })}</h2>
           <p className="muted">{t('legacy.previewHint')}</p>
 
-          <fieldset className="field">
-            <legend className="field__label">{t('legacy.competency.title')}</legend>
-            <p className="muted small" data-testid="legacy-competency-reason">
-              {t(`legacy.competency.reason.${plan.competency.reason}`)}
-            </p>
-            {CHOICES.map((c) => (
-              <label key={c} className="checkbox">
-                <input
-                  type="radio"
-                  name="legacy-competency"
-                  value={c}
-                  checked={choice === c}
-                  onChange={() => void changeChoice(c)}
-                />{' '}
-                {t(`legacy.competency.choice.${c}`)}
-              </label>
-            ))}
-          </fieldset>
-
           <h3>{t('legacy.summary')}</h3>
+          <p className="muted small" data-testid="legacy-competency">
+            {t('legacy.competencyNote')}
+          </p>
           {countsList(plan)}
 
           <h3>{t('legacy.notMigrated.title')}</h3>

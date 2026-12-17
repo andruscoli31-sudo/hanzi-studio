@@ -60,7 +60,7 @@ describe('applyHanziSrsImport', () => {
       lemmas: 16,
       examples: 7,
       states: 7,
-      reviews: 27,
+      reviews: 28,
       categories: 5, // Scuola, Cibo, Natura, Persone, Animali
       tags: 3, // base, elementi, da-completare
     });
@@ -101,7 +101,7 @@ describe('applyHanziSrsImport', () => {
       statesNew: 0,
       statesExisting: 7,
       reviewsNew: 0,
-      reviewsExisting: 27,
+      reviewsExisting: 28,
     });
     await repo.applyHanziSrsImport(backup());
     expect(await counts()).toEqual(after1);
@@ -160,7 +160,7 @@ describe('applyHanziSrsImport', () => {
     const snap = await repo.snapshot({ includeMedia: false });
     expect(snap.data.lemmas.every((l) => l.legacyId?.startsWith('hanzisrs:'))).toBe(true);
     await repo.restoreSnapshot(snap, 'test');
-    expect(await repo.db.reviews.where('legacyId').above('').count()).toBe(27);
+    expect(await repo.db.reviews.where('legacyId').above('').count()).toBe(28);
   });
 
   it('le statistiche vedono i lemmi e gli stati importati', async () => {
@@ -168,6 +168,6 @@ describe('applyHanziSrsImport', () => {
     const data = await repo.loadStatsData(NOW);
     expect(data.lemmas).toHaveLength(16);
     expect(data.states).toHaveLength(7);
-    expect(data.reviewTimestamps).toHaveLength(27);
+    expect(data.reviewTimestamps).toHaveLength(28);
   });
 });
