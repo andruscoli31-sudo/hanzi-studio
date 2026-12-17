@@ -17,11 +17,9 @@ import { HSK_LEVELS } from '../../core/model';
 import { copyText } from '../../app/clipboard';
 import { averageHskLevel, fillPrompt, selectionText } from '../../core/drafts';
 import type { HskLevel } from '../../core/model';
-import { VirtualList } from './VirtualList';
-import { LemmaRow, ROW_HEIGHT_REM } from './LemmaRow';
+import { LemmaGrid } from './LemmaGrid';
 import { categoryLabel, categoryTree } from './labels';
 
-export const VIRTUALIZE_ABOVE = 200;
 const SORTS: SortKey[] = ['createdAt', 'updatedAt', 'pinyin', 'simplified'];
 
 function readParams(sp: URLSearchParams): SearchParams {
@@ -58,8 +56,6 @@ export function ArchiveListPage() {
   const { data: items } = useRepoQuery((r) => r.search(params), [params]);
   const { data: categories = [] } = useRepoQuery((r) => r.listCategories(), []);
   const { data: tags = [] } = useRepoQuery((r) => r.listTags(), []);
-  const { data: audio = [] } = useRepoQuery((r) => r.listAllAudio(), []);
-  const withAudio = useMemo(() => new Set(audio.map((a) => a.lemmaId)), [audio]);
   const cats = categories.map((c) => c.category);
   const activeFilters = [
     params.categoryId,
@@ -103,24 +99,13 @@ export function ArchiveListPage() {
           );
     setCopyMsg((await copyText(text)) ? t('archive.copied') : t('archive.copyFailed'));
   };
-  const selectable = (item: NonNullable<typeof items>[number]) => (
-    <div
-      className="select-row"
-      data-selected={selected.has(item.lemma.id)}
-      onClickCapture={(e) => {
-        if (!selecting) return;
-        e.preventDefault();
-        e.stopPropagation();
-        toggle(item.lemma.id);
-      }}
-    >
-      <LemmaRow
-        item={item}
-        hasAudio={withAudio.has(item.lemma.id)}
-        showFavorite={!selecting}
-      />
-    </div>
-  );
+  const categoryName = (id: string | null) =>
+    id ? (categories.find((c) => c.category.id === id)?.category.name ?? null) : null;
+  // Toccare una carta seleziona anche la parola per la copia.
+  const toggleCard = (id: string) => {
+    setSelecting(true);
+    toggle(id);
+  };
 
   const set = (key: string, value: string) => {
     const next = new URLSearchParams(sp);
@@ -309,7 +294,7 @@ export function ArchiveListPage() {
         >
           {t('archive.favoritesOnly')}
         </button>
-        <Link to="/archivio/hsk" className="button button--secondary">
+        <Link to="/statistiche" className="button button--secondary">
           {t('archive.seeProgress')}
         </Link>
         <button
@@ -360,23 +345,13 @@ export function ArchiveListPage() {
         </div>
       )}
 
-      {items && items.length > VIRTUALIZE_ABOVE && (
-        <VirtualList
+      {items && items.length > 0 && (
+        <LemmaGrid
           items={items}
-          rowHeightRem={ROW_HEIGHT_REM}
-          getKey={(i) => i.lemma.id}
-          renderRow={(i) => selectable(i)}
-          label={t('archive.listLabel')}
+          categoryName={categoryName}
+          selected={selected}
+          onToggle={toggleCard}
         />
-      )}
-      {items && items.length > 0 && items.length <= VIRTUALIZE_ABOVE && (
-        <ul className="lemma-list" aria-label={t('archive.listLabel')}>
-          {items.map((i) => (
-            <li key={i.lemma.id} style={{ height: `${ROW_HEIGHT_REM}rem` }}>
-              {selectable(i)}
-            </li>
-          ))}
-        </ul>
       )}
     </section>
   );
