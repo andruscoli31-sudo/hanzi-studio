@@ -178,6 +178,25 @@ test('impostazioni del ripasso: swipe acceso di default e modificabile; il reset
   await expect(page.getByLabel('Destra-alto')).toHaveValue('4');
   await page.getByLabel('Destra-alto').selectOption('2');
   await page.getByLabel('Attiva lo swipe sul telefono').uncheck();
+  // Il cambio è mostrato subito e salvato in sottofondo: si aspetta che sia scritto prima di ricaricare.
+  await page.waitForFunction(
+    () =>
+      new Promise<boolean>((resolve) => {
+        const req = indexedDB.open('hanzi-studio');
+        req.onsuccess = () => {
+          const get = req.result
+            .transaction('settings')
+            .objectStore('settings')
+            .get('srs.enableSwipe');
+          get.onsuccess = () => {
+            req.result.close();
+            resolve(get.result?.value === false);
+          };
+          get.onerror = () => resolve(false);
+        };
+        req.onerror = () => resolve(false);
+      }),
+  );
   await page.reload();
   await expect(page.getByLabel('Attiva lo swipe sul telefono')).not.toBeChecked();
   await page.getByLabel('Attiva lo swipe sul telefono').check();
