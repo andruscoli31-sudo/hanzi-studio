@@ -25,6 +25,8 @@ import type { ListeningOutcome } from '../core/listening';
 import type { AudioMeta } from '../core/audio';
 import type { GrammarOutcome, GrammarReview, GrammarState } from '../core/grammar';
 import type { StudyData } from '../core/studyQueue';
+import type { HskAutoAddSummary } from '../core/hskAuto';
+import type { DraftChange } from '../core/drafts';
 
 export interface GrammarReviewInput {
   structureId: string;
@@ -148,6 +150,13 @@ export interface StatsData {
   contests: string[];
 }
 
+/** Una parola dell'archivio per la griglia HSK: `started` se ha almeno una risposta. */
+export interface HskProgressItem {
+  zh: string;
+  lemmaId: string;
+  started: boolean;
+}
+
 export interface ArchiveRepository {
   /** Avvisa quando i dati dell'archivio cambiano (non le impostazioni). Restituisce la disiscrizione. */
   subscribe(listener: () => void): () => void;
@@ -259,6 +268,18 @@ export interface ArchiveRepository {
   listGrammarReviews(structureId?: string): Promise<GrammarReview[]>;
   /** Stato, riga di cronologia ed evento `grammar.answered` nella stessa transazione. */
   recordGrammarReview(input: GrammarReviewInput): Promise<GrammarState>;
+
+  // Lista HSK 3.0 (R2)
+  /** Completa stato e livello dei lemmi che non li hanno (ripristini, backup vecchi). Restituisce quanti ne ha cambiati. */
+  ensureHskStates(): Promise<number>;
+  /** Parole presenti nell'archivio (non archiviate), con l'indicazione se sono già iniziate. */
+  listHskProgress(): Promise<HskProgressItem[]>;
+  /** «Studia»: aggiunge la parola della lista (o la riattiva) con il tag `da-completare`; null se non è in lista. */
+  studyHskWord(zh: string): Promise<Lemma | null>;
+  /** Se le parole nuove sono sotto la soglia aggiunge la decina successiva; restituisce il riepilogo o null. */
+  autoAddHskWords(): Promise<HskAutoAddSummary | null>;
+  /** Applica le modifiche confermate dall'anteprima delle Bozze; restituisce quante parole ha cambiato. */
+  applyDraftChanges(changes: readonly DraftChange[]): Promise<number>;
 
   // Impostazioni locali
   getSetting<T>(key: string): Promise<T | undefined>;

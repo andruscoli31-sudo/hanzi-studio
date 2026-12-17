@@ -10,7 +10,7 @@ import {
   SCHEMA_V5,
   SCHEMA_V6,
   SCHEMA_V7,
-  SCHEMA_V8,
+  SCHEMA_V9,
   SCHEMA_VERSION,
 } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
@@ -64,13 +64,25 @@ async function populate(name: string, version: 1 | 2) {
   old.close();
 }
 
+/** Il lemma com'era prima della v9: senza lo stato e il livello che la lista HSK aggiunge (provato a parte). */
+const intact = <T extends object | undefined>(row: T): T => {
+  if (!row) return row;
+  const r = { ...row } as Record<string, unknown>;
+  delete r.hskState;
+  if (r.hskLevelSource === 'list') {
+    r.hskLevel = null;
+    delete r.hskLevelSource;
+  }
+  return r as T;
+};
+
 describe('migrazioni dello schema', () => {
-  it('lo schema attuale ha ripasso, legacyId, testi (v6), audio delle frasi (v7) e grammatica (v8)', async () => {
+  it('lo schema attuale ha ripasso, legacyId, testi (v6), audio delle frasi (v7), grammatica (v8) e lista HSK (v9)', async () => {
     const db = new HanziDb('test-migr-v4-now');
     await db.open();
-    expect(SCHEMA_VERSION).toBe(8);
+    expect(SCHEMA_VERSION).toBe(9);
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V8).sort());
+    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V9).sort());
     for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
       expect(db.table(table).schema.idxByName.legacyId).toBeDefined();
     }
@@ -94,7 +106,7 @@ describe('migrazioni dello schema', () => {
         '书',
         '你好',
       ]);
-      expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书'));
+      expect(intact(await db.lemmas.get('l1'))).toEqual(lemma('l1', '书'));
       expect((await db.categories.get('c1'))?.name).toBe('Scuola');
       expect(await db.lemmaTags.count()).toBe(1);
       expect((await db.examples.get('e1'))?.chinese).toBe('我有一本书');
@@ -212,9 +224,9 @@ describe('migrazioni dello schema', () => {
     const db = new HanziDb(name);
     await db.open();
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书'));
+    expect(intact(await db.lemmas.get('l1'))).toEqual(lemma('l1', '书'));
     // Un legacyId vuoto (mai scritto dall'app, ma possibile) viene tolto invece di finire nell'indice.
-    expect(await db.lemmas.get('l2')).toEqual(lemma('l2', '水'));
+    expect(intact(await db.lemmas.get('l2'))).toEqual(lemma('l2', '水'));
     expect(await db.srsStates.get('s1')).toEqual(state);
     expect(await db.reviews.get('r1')).toEqual(review);
     expect(await db.sessions.count()).toBe(1);
@@ -259,9 +271,9 @@ describe('migrazioni dello schema', () => {
     const db = new HanziDb(name);
     await db.open();
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书', null));
-    expect(await db.lemmas.get('l2')).toEqual(lemma('l2', '水', null));
-    expect((await db.lemmas.get('l3'))?.hskLevel).toBeNull();
+    expect(intact(await db.lemmas.get('l1'))).toEqual(lemma('l1', '书', null));
+    expect(intact(await db.lemmas.get('l2'))).toEqual(lemma('l2', '水', null));
+    expect(intact(await db.lemmas.get('l3'))?.hskLevel).toBeNull();
     const tagsOf = async (id: string) => {
       const links = await db.lemmaTags.where('lemmaId').equals(id).toArray();
       const tags = await db.tags.bulkGet(links.map((l) => l.tagId));
@@ -274,7 +286,12 @@ describe('migrazioni dello schema', () => {
     // Il log tiene traccia: un evento per lemma cambiato con il livello di prima, uno per il tag creato.
     const events = await db.events.toArray();
     expect(events.find((e) => e.id === 'ev1')).toBeDefined();
-    const updates = events.filter((e) => e.type === 'update' && e.entityType === 'lemma');
+    const updates = events.filter(
+      (e) =>
+        e.type === 'update' &&
+        e.entityType === 'lemma' &&
+        (e.payload as { reason?: string }).reason === 'migration.hsk3',
+    );
     expect(updates.map((e) => e.entityId).sort()).toEqual(['l1', 'l3']);
     expect(updates.find((e) => e.entityId === 'l1')?.payload).toMatchObject({
       reason: 'migration.hsk3',
@@ -296,8 +313,12 @@ describe('migrazioni dello schema', () => {
     v4.close();
     const db = new HanziDb(name);
     await db.open();
-    expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书', null));
-    expect(await db.events.count()).toBe(0);
+    expect(intact(await db.lemmas.get('l1'))).toEqual(lemma('l1', '书', null));
+    // Nessuna modifica dei livelli 2.0 e nessun tag; l'unico evento è l'assegnazione della lista (v9).
+    const events = await db.events.toArray();
+    expect(events.map((e) => (e.payload as { reason: string }).reason)).toEqual([
+      'migration.hsk-list',
+    ]);
     expect(await db.tags.count()).toBe(0);
     db.close();
   });
@@ -312,9 +333,13 @@ describe('migrazioni dello schema', () => {
       data: { ...snap.data, lemmas: [lemma('l1', '书', 2), lemma('l2', '水', null)] },
     };
     await repo.restoreSnapshot(old as never, 'file');
-    expect((await repo.db.lemmas.get('l1'))?.hskLevel).toBeNull();
+    // Il livello 2.0 non è un livello: sparisce e, se la parola è nella lista 3.0, lo dà la lista (fonte `list`).
+    expect(await repo.db.lemmas.get('l1')).toMatchObject({
+      hskLevelSource: 'list',
+      hskState: 'in lista',
+    });
     expect((await repo.getLemma('l1'))?.tags.map((t) => t.name)).toEqual(['hsk2.0-2']);
-    expect(await repo.db.lemmas.get('l2')).toEqual(lemma('l2', '水', null));
+    expect(intact(await repo.db.lemmas.get('l2'))).toEqual(lemma('l2', '水', null));
     // Un backup della v5 resta com'è: lì il livello è già HSK 3.0.
     await repo.restoreSnapshot(
       { ...snap, data: { ...snap.data, lemmas: [lemma('l1', '书', 2)] } } as never,
@@ -338,7 +363,7 @@ describe('migrazioni dello schema', () => {
     const db = new HanziDb(name);
     await db.open();
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(await db.lemmas.get('l1')).toEqual(lemma('l1', '书', 2));
+    expect(intact(await db.lemmas.get('l1'))).toEqual(lemma('l1', '书', 2));
     expect(await db.texts.count()).toBe(0);
     db.close();
 
@@ -421,7 +446,7 @@ describe('migrazioni dello schema', () => {
 
     const db = new HanziDb(name);
     await db.open();
-    expect(db.verno).toBe(8);
+    expect(db.verno).toBe(SCHEMA_VERSION);
     expect((await db.lemmas.get('l1'))?.simplified).toBe('把');
     expect(await db.grammarStates.count()).toBe(0);
     expect(await db.grammarReviews.count()).toBe(0);

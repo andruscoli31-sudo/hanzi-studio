@@ -1,5 +1,5 @@
 // Ricerca, filtri e ordinamento dei lemmi in memoria (funzioni pure, veloci su migliaia di voci).
-import type { HskLevel, Lemma } from './model';
+import type { HskLevel, HskState, Lemma } from './model';
 import { pinyinMatcher } from './pinyin';
 import { foldText } from './text';
 
@@ -11,6 +11,8 @@ export interface SearchParams {
   categoryId: string | null;
   tagId: string | null;
   hskLevel: HskLevel | 'none' | null;
+  /** Presenza nella lista HSK 3.0: solo «in lista», solo «fuori lista», o tutti (null). */
+  hskState?: HskState | null;
   /** 'active' = solo non archiviati, 'archived' = solo archiviati, 'all' = tutti. */
   archived: 'active' | 'archived' | 'all';
   sort: SortKey;
@@ -75,6 +77,7 @@ export function searchLemmas(
     if (params.tagId && !it.tagIds.includes(params.tagId)) continue;
     if (params.hskLevel === 'none' && l.hskLevel !== null) continue;
     if (typeof params.hskLevel === 'number' && l.hskLevel !== params.hskLevel) continue;
+    if (params.hskState && l.hskState !== params.hskState) continue;
     if (q && !it.text.includes(q) && !(pinyin && pinyin(l.pinyinNumeric, l.pinyinPlain)))
       continue;
     result.push(l);

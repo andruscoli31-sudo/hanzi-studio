@@ -183,9 +183,17 @@ describe('applyHanziSrsImport', () => {
     const c12 = await byDict('d12');
     expect(c1).toMatchObject({ hskLevel: 1, hskLevelSource: 'backup' });
     expect(c11).toMatchObject({ hskLevel: 3, hskLevelSource: 'backup' });
-    expect(c5?.hskLevel).toBeNull();
-    expect(c5?.hskLevelSource).toBeUndefined();
-    expect(c12?.hskLevel).toBeNull();
+    // Il livello HSK 3.0 mancante lo completa la lista ufficiale (R2): fonte `list`, mai sopra uno esistente.
+    expect(c5).toMatchObject({
+      hskLevel: 1,
+      hskLevelSource: 'list',
+      hskState: 'in lista',
+    });
+    expect(c12).toMatchObject({
+      hskLevel: 1,
+      hskLevelSource: 'list',
+      hskState: 'in lista',
+    });
     expect((await repo.getLemma(c5!.id))?.tags.map((t) => t.name)).toContain('hsk2.0-2');
     expect((await repo.getLemma(c11!.id))?.tags.map((t) => t.name)).toContain('hsk2.0-3');
     expect((await repo.getLemma(c1!.id))?.category?.name).toBe('Scuola');
@@ -193,8 +201,8 @@ describe('applyHanziSrsImport', () => {
     expect(cats.some((n) => /HSK/i.test(n))).toBe(false);
     // Lo stesso livello si vede nelle statistiche.
     const stats = computeStats(await repo.loadStatsData(NOW), NOW);
-    expect(stats.hsk.levels.slice(0, 3).map((r) => r.total)).toEqual([1, 1, 1]);
-    expect(stats.hsk.noLevel.total).toBe(13);
+    expect(stats.hsk.levels.slice(0, 3).map((r) => r.total)).toEqual([9, 3, 4]);
+    expect(stats.hsk.noLevel.total).toBe(0);
   });
 
   it('modificare un lemma importato senza cambiare livello tiene la fonte; cambiarlo la porta a manual', async () => {
@@ -222,7 +230,8 @@ describe('applyHanziSrsImport', () => {
       hskLevel: 7,
       hskLevelSource: 'manual',
     });
+    // Senza livello inserito a mano, la lista ufficiale (R2) lo assegna di nuovo con fonte `list`.
     await repo.updateLemma(c1.id, { ...input, hskLevel: null });
-    expect((await repo.db.lemmas.get(c1.id))?.hskLevelSource).toBeUndefined();
+    expect((await repo.db.lemmas.get(c1.id))?.hskLevelSource).toBe('list');
   });
 });

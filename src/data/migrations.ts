@@ -1,7 +1,9 @@
 // Migrazioni dello schema Dexie: funzioni di aggiornamento dei dati per ogni versione (lo schema è in db.ts).
 import type { Transaction } from 'dexie';
 import { convertHsk2Levels } from '../core/hskModel';
+import { assignHskToLemmas } from '../core/hskList';
 import type { Lemma, LemmaTag, Tag } from '../core/model';
+import { getLoadedHskIndex } from './hskList';
 
 /**
  * Versione 3 → 4 (fase 4, import da Hanzi SRS): aggiunge l'indice `legacyId` a lemmas, examples, srsStates
@@ -123,4 +125,63 @@ export async function upgradeV7toV8(tx: Transaction): Promise<void> {
   const reviews = await tx.table('grammarReviews').count();
   if (states || reviews)
     throw new Error('Migrazione v8: le tabelle della grammatica non sono vuote');
+}
+
+/** Chiave della tabella settings con l'esito dell'assegnazione dei livelli della lista HSK 3.0. */
+export const SETTING_HSK_MIGRATION = 'hsk.migration';
+
+/**
+ * Versione 8 → 9 (R2, lista HSK 3.0): ogni lemma riceve `hskState` («in lista» o «fuori lista», abbinando i
+ * caratteri semplificati) e, se non ha un livello, quello della lista (`hskLevelSource: 'list'`). Un
+ * livello già presente non si cambia. Ogni lemma cambiato scrive un evento `update` nella stessa
+ * transazione e l'esito resta in `settings` (`hsk.migration`). Gli indici non cambiano.
+ *
+ * La lista si carica prima di aprire il database (vedi `HanziDb.open`): una migrazione non può aspettare
+ * un'importazione dinamica senza perdere la transazione. Se per qualche motivo la lista non c'è, non si
+ * scrive niente e `ensureHskStates` del repository la applica al primo avvio.
+ */
+export async function upgradeV8toV9(tx: Transaction): Promise<void> {
+  const index = getLoadedHskIndex();
+  if (!index) return;
+  const lemmas = (await tx.table('lemmas').toArray()) as Lemma[];
+  const result = assignHskToLemmas(lemmas, index);
+  const device = (await tx.table('settings').get('deviceId')) as
+    { value?: unknown } | undefined;
+  const deviceId = typeof device?.value === 'string' ? device.value : 'migrazione';
+  const now = new Date().toISOString();
+  if (result.lemmas.length) {
+    await tx.table('lemmas').bulkPut(result.lemmas);
+    await tx.table('events').bulkAdd(
+      result.changes.map((c) => ({
+        id: crypto.randomUUID(),
+        type: 'update',
+        entityType: 'lemma',
+        entityId: c.lemmaId,
+        payload: {
+          reason: 'migration.hsk-list',
+          changes: {
+            hskState: c.hskState,
+            ...(c.hskLevel
+              ? {
+                  hskLevel: c.hskLevel,
+                  hskLevelSource: { from: undefined, to: 'list' },
+                }
+              : {}),
+          },
+        },
+        createdAt: now,
+        deviceId,
+      })),
+    );
+  }
+  await tx.table('settings').put({
+    key: SETTING_HSK_MIGRATION,
+    value: {
+      at: now,
+      lemmas: lemmas.length,
+      inList: result.inList,
+      outOfList: result.outOfList,
+      levelsAssigned: result.changes.filter((c) => c.hskLevel).length,
+    },
+  });
 }
