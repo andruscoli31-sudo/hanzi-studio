@@ -117,6 +117,30 @@ describe('StudyRunner: giro, voto, carta successiva', () => {
     await waitFor(() => expect(document.querySelector('.exercise__back')).not.toBeNull());
   });
 
+  it('mostra il modo con il colore della competenza e il livello HSK', async () => {
+    await setup();
+    const section = document.querySelector('section.session') as HTMLElement;
+    const mode = section.dataset.mode;
+    expect([
+      'recognition',
+      'production',
+      'pinyin',
+      'listening',
+      'recall',
+      'cloze',
+      'writing',
+    ]).toContain(mode);
+    const pill = await waitFor(() => {
+      const el = document.querySelector('.session__pill');
+      expect(el).toBeTruthy();
+      return el as HTMLElement;
+    });
+    expect(pill.textContent?.length).toBeGreaterThan(0);
+    expect(document.querySelector('.session__mode')?.textContent).toMatch(
+      /HSK[1-9]|senza livello/,
+    );
+  });
+
   it('il voto 3 da tastiera mostra subito la carta successiva e scrive in sottofondo', async () => {
     const { lemmas } = await setup();
     const first = currentLemma();
@@ -124,7 +148,7 @@ describe('StudyRunner: giro, voto, carta successiva', () => {
     await screen.findByRole('group', { name: 'Come è andata?' });
     fireEvent.keyDown(window, { key: '3' });
     // Subito dopo il voto (stesso tick): avanzamento e carta nuova senza aspettare IndexedDB.
-    await waitFor(() => expect(progress()).toContain('1 di'));
+    await waitFor(() => expect(progress()).toContain('1/'));
     expect(currentLemma()).not.toBe(first);
     expect(lemmas.map((l) => l.id)).toContain(currentLemma());
     await waitFor(async () => expect(await ratings()).toEqual([3]));
@@ -151,12 +175,12 @@ describe('StudyRunner: tastiera uguale allo swipe', () => {
       fireEvent.keyDown(window, { key: ' ' });
       await screen.findByRole('group', { name: 'Come è andata?' });
       fireEvent.keyDown(window, { key: String(rating) });
-      await waitFor(() => expect(progress()).toContain('1 di'));
+      await waitFor(() => expect(progress()).toContain('1/'));
       await new Promise((r) => setTimeout(r, 100)); // oltre il blocco anti doppio tocco (80 ms)
       fireEvent.click(document.querySelector('.exercise__prompt')!);
       await screen.findByRole('group', { name: 'Come è andata?' });
       await swipe(dx, dy);
-      await waitFor(() => expect(progress()).toContain('2 di'));
+      await waitFor(() => expect(progress()).toContain('2/'));
       await waitFor(async () => expect(await ratings()).toEqual([rating, rating]));
       expect(DEFAULT_SWIPE_MAP).toEqual({ lb: 1, lt: 2, rb: 3, rt: 4 });
     });
@@ -165,7 +189,7 @@ describe('StudyRunner: tastiera uguale allo swipe', () => {
   it('uno swipe sulla carta non girata non vota e non gira la carta dopo', async () => {
     await setup();
     await swipe(120, 100);
-    expect(progress()).toContain('0 di');
+    expect(progress()).toContain('0/');
     expect(await ratings()).toEqual([]);
   });
 
@@ -174,7 +198,7 @@ describe('StudyRunner: tastiera uguale allo swipe', () => {
     fireEvent.keyDown(window, { key: ' ' });
     await screen.findByRole('group', { name: 'Come è andata?' });
     await swipe(40, 30);
-    expect(progress()).toContain('0 di');
+    expect(progress()).toContain('0/');
   });
 });
 
@@ -185,9 +209,9 @@ describe('StudyRunner: annullamento', () => {
     fireEvent.keyDown(window, { key: ' ' });
     await screen.findByRole('group', { name: 'Come è andata?' });
     fireEvent.keyDown(window, { key: '4' });
-    await waitFor(() => expect(progress()).toContain('1 di'));
+    await waitFor(() => expect(progress()).toContain('1/'));
     fireEvent.keyDown(window, { key: 'Backspace' });
-    await waitFor(() => expect(progress()).toContain('0 di'));
+    await waitFor(() => expect(progress()).toContain('0/'));
     await waitFor(() => expect(currentLemma()).toBe(first));
     await waitFor(async () => expect(await repo.db.reviews.count()).toBe(0));
     expect(await repo.db.srsStates.count()).toBe(0);
@@ -202,7 +226,7 @@ describe('StudyRunner: annullamento', () => {
     await screen.findByRole('group', { name: 'Come è andata?' });
     fireEvent.keyDown(window, { key: '2' });
     fireEvent.keyDown(window, { key: 'z' });
-    await waitFor(() => expect(progress()).toContain('0 di'));
+    await waitFor(() => expect(progress()).toContain('0/'));
     // La carta annullata si ricostruisce: compare dopo un attimo.
     await waitFor(() => expect(currentLemma()).toBe(first));
     await waitFor(async () => expect(await repo.db.reviews.count()).toBe(0));
@@ -214,9 +238,9 @@ describe('StudyRunner: annullamento', () => {
     fireEvent.keyDown(window, { key: ' ' });
     await screen.findByRole('group', { name: 'Come è andata?' });
     fireEvent.keyDown(window, { key: '3' });
-    await waitFor(() => expect(progress()).toContain('1 di'));
+    await waitFor(() => expect(progress()).toContain('1/'));
     fireEvent.keyDown(window, { key: 'z', ctrlKey: true });
-    await waitFor(() => expect(progress()).toContain('0 di'));
+    await waitFor(() => expect(progress()).toContain('0/'));
   });
 });
 
@@ -237,7 +261,7 @@ describe('StudyRunner: salvataggio in sottofondo', () => {
     await screen.findByRole('group', { name: 'Come è andata?' });
     fireEvent.keyDown(window, { key: '3' });
     // La carta successiva c'è subito, anche se la scrittura è fallita.
-    await waitFor(() => expect(progress()).toContain('1 di'));
+    await waitFor(() => expect(progress()).toContain('1/'));
     // Alla fine i tentativi riescono e l'avviso sparisce.
     await waitFor(async () => expect(await ratings()).toEqual([3]));
     await waitFor(() => expect(screen.queryByTestId('save-issue')).toBeNull());

@@ -60,7 +60,7 @@ test('Oggi mostra il piano e una sessione completa aggiorna le carte viste', asy
   const ratings = ['Bene', 'Facile', 'Difficile', 'Di nuovo', 'Bene', 'Bene'] as const;
   const modes = new Set<string>();
   for (let i = 0; i < ratings.length; i++) {
-    await expect(progress(page)).toContainText(`${i} di`);
+    await expect(progress(page)).toContainText(`${i}/`);
     modes.add((await page.locator('.exercise').getAttribute('data-competency')) ?? '');
     await answerCurrent(page, ratings[i]);
   }
@@ -82,24 +82,24 @@ test('annulla l’ultima risposta con il pulsante e con Ctrl+Z', async ({ page }
     withStates: { count: 6, competencies: ['recognition'] },
   });
   await page.goto('/allenamento/sessione?modo=oggi');
-  await expect(progress(page)).toContainText('0 di');
+  await expect(progress(page)).toContainText('0/');
   const undo = page.getByRole('button', { name: 'Annulla ultima risposta' });
   await expect(undo).toBeDisabled();
 
   const first = await page.locator('.exercise__hanzi').first().innerText();
   await answerCurrent(page, 'Bene');
-  await expect(progress(page)).toContainText('1 di');
+  await expect(progress(page)).toContainText('1/');
   await expect(undo).toBeEnabled();
   await undo.click();
-  await expect(progress(page)).toContainText('0 di');
+  await expect(progress(page)).toContainText('0/');
   await expect(page.getByText('Ultima risposta annullata.')).toBeVisible();
   // Lo stesso lemma torna in testa e lo stato è come prima della risposta.
   await expect(page.locator('.exercise__hanzi').first()).toHaveText(first);
 
   await answerCurrent(page, 'Facile');
-  await expect(progress(page)).toContainText('1 di');
+  await expect(progress(page)).toContainText('1/');
   await page.keyboard.press('Control+z');
-  await expect(progress(page)).toContainText('0 di');
+  await expect(progress(page)).toContainText('0/');
 });
 
 test('il pinyin è nascosto nella domanda e compare dopo la rivelazione (e segue il pulsante)', async ({
@@ -126,20 +126,20 @@ test('tastiera: Spazio rivela, 1-4 valutano', async ({ page }) => {
     withStates: { count: 5, competencies: ['recognition'] },
   });
   await page.goto('/allenamento/sessione?modo=allenamento&c=recognition&nuovi=0');
-  await expect(progress(page)).toContainText('0 di');
+  await expect(progress(page)).toContainText('0/');
   // La scheda si costruisce dopo il conteggio: si aspetta che ci sia prima di premere Spazio.
   await expect(page.locator('.exercise__hint')).toBeVisible();
   await page.keyboard.press('Space');
   await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
   await page.waitForTimeout(350); // il blocco anti doppio tasto
   await page.keyboard.press('3');
-  await expect(progress(page)).toContainText('1 di');
+  await expect(progress(page)).toContainText('1/');
   await expect(page.locator('.exercise__hint')).toBeVisible();
   await page.keyboard.press('Space');
   await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
   await page.waitForTimeout(350);
   await page.keyboard.press('4');
-  await expect(progress(page)).toContainText('2 di');
+  await expect(progress(page)).toContainText('2/');
 });
 
 test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
@@ -155,7 +155,7 @@ test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
 
   await page.getByRole('link', { name: 'Inizia ripasso' }).click();
   for (let i = 0; i < 3; i++) {
-    await expect(progress(page)).toContainText(`${i} di 3`);
+    await expect(progress(page)).toContainText(`${i}/3`);
     await answerCurrent(page, 'Bene');
   }
   await expect(
@@ -297,17 +297,17 @@ test('R1: swipe diagonale (destra-basso = Bene) e tastiera (Z annulla, Invio gir
   await page.mouse.move(x + 60, y + 40, { steps: 3 });
   await page.mouse.move(x + 120, y + 80, { steps: 3 });
   await page.mouse.up();
-  await expect(progress(page)).toContainText('1 di');
+  await expect(progress(page)).toContainText('1/');
   // Dopo lo swipe col mouse la carta nuova non si gira da sola.
   await expect(page.getByRole('group', { name: 'Come è andata?' })).toHaveCount(0);
 
   await page.keyboard.press('z');
-  await expect(progress(page)).toContainText('0 di');
+  await expect(progress(page)).toContainText('0/');
   await page.keyboard.press('Enter');
   await expect(page.getByRole('group', { name: 'Come è andata?' })).toBeVisible();
   await page.waitForTimeout(100);
   await page.keyboard.press('1');
-  await expect(progress(page)).toContainText('1 di');
+  await expect(progress(page)).toContainText('1/');
   await page.keyboard.press('Backspace');
-  await expect(progress(page)).toContainText('0 di');
+  await expect(progress(page)).toContainText('0/');
 });

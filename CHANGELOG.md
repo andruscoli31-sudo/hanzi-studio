@@ -1,3 +1,8 @@
+## Non rilasciato — PR L: flashcard con colore per modo
+
+- Pillola del modo con il nome della competenza e la riga «· HSK n»; il bordo della carta prende il colore del modo.
+- Contatore «N/M»; pulsanti di voto con sottotitolo e colore (di nuovo, la so poco, abbastanza, subito).
+
 ## Non rilasciato — PR K: stile della vecchia app
 
 - Palette, colori di sezione e di competenza presi dalla vecchia app (chiaro e scuro); il contrasto resta verificato.

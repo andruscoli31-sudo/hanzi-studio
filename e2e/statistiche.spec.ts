@@ -63,10 +63,10 @@ test('importa 3 lemmi, fa 2 ripassi e le statistiche tornano', async ({ page }) 
   const progress = page.locator('.session__progress');
   let again = 0;
   for (let i = 0; i < 2; i++) {
-    await expect(progress).toContainText(`${i} di`);
+    await expect(progress).toContainText(`${i}/`);
     if (await answerOnce(page)) again += 1;
   }
-  await expect(progress).toContainText('2 di');
+  await expect(progress).toContainText('2/');
   await page.getByRole('button', { name: 'Termina' }).click();
   await expect(
     page.getByRole('heading', { level: 1, name: 'Sessione terminata' }),

@@ -53,7 +53,7 @@ test('scrittura: tratti giusti → corretto e voto; ordine sbagliato → errore 
   // 一 si scrive giusto (corretto, si sceglie il voto); 丁 con il secondo tratto per primo (errore di ordine).
   // L'ordine della coda non è fisso: si guarda quale carattere è in testa.
   for (let i = 0; i < 2; i++) {
-    await expect(page.locator('.session__progress')).toContainText(`${i} di`);
+    await expect(page.locator('.session__progress')).toContainText(`${i}/`);
     const char = await currentChar(page);
     const m = medians(char);
     if (m.length === 1) {
