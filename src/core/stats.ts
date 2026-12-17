@@ -358,6 +358,8 @@ export function productionSummary(
 }
 
 export interface StatsSummary {
+  /** Lemmi con almeno un «Di nuovo» negli ultimi 30 giorni (senza tetto: il riquadro «da recuperare» li conta tutti). */
+  toRecoverIds: string[];
   lemmas: LemmaSummary;
   hsk: ReturnType<typeof hskBreakdown>;
   counts: ReviewCounts;
@@ -376,6 +378,7 @@ export interface StatsSummary {
 export function computeStats(input: StatsInput, now: Date): StatsSummary {
   const grid = activityGrid(input.reviewTimestamps, now);
   return {
+    toRecoverIds: [...new Set(input.reviews.filter((r) => r.rating === 1).map((r) => r.lemmaId))],
     lemmas: lemmaSummary(input.lemmas),
     hsk: hskBreakdown(input.lemmas, input.states),
     counts: reviewCounts(input.reviews, now),

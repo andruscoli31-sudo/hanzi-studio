@@ -4,7 +4,8 @@ import { PageHeading } from '../../app/PageHeading';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
 import { computeStats } from '../../core/stats';
-import { summaryTiles } from '../../core/statsTiles';
+import { isListable, lemmasForTile, summaryTiles } from '../../core/statsTiles';
+import { meaningText } from '../../core/lemmaText';
 import {
   CONSOLIDATED_DAYS,
   consolidatedByWeek,
@@ -341,7 +342,7 @@ function stateRows(
     row(t('stats.charts.byState.new'), c.new, 'var(--color-text-muted)'),
     row(t('stats.charts.byState.learning'), c.learning, 'var(--comp-pinyin)'),
     row(t('stats.charts.byState.known'), c.known, 'var(--sec-stats)'),
-    row(t('stats.charts.byState.toRecover'), s.errors.length, 'var(--sec-train)'),
+    row(t('stats.charts.byState.toRecover'), s.toRecoverIds.length, 'var(--sec-train)'),
   ];
 }
 
@@ -376,6 +377,8 @@ export function StatsPage() {
   const { data } = useRepoQuery(loadStats, []);
   const [openLevel, setOpenLevel] = useState<number | 'none' | undefined>(undefined);
   const [tab, setTab] = useState<'andamento' | 'hsk'>('andamento');
+  const [period, setPeriod] = useState<7 | 14 | 30>(30);
+  const [tileKey, setTileKey] = useState<string | null>(null);
 
   if (!data) {
     return (
@@ -419,13 +422,65 @@ export function StatsPage() {
       {tab === 'andamento' && (
         <>
           <ul className="stat-tiles" aria-label={t('stats.tiles.label')}>
-            {summaryTiles(s, lemmas, states, now).map((tile) => (
-              <li key={tile.key} className="stat-tile" data-tile={tile.key}>
-                <span className="stat-tile__value">{tile.value}</span>
-                <span className="stat-tile__label">{t(`stats.tiles.${tile.key}`)}</span>
-              </li>
-            ))}
+            {summaryTiles(s, lemmas, states, now).map((tile) => {
+              const body = (
+                <>
+                  <span className="stat-tile__value">{tile.value}</span>
+                  <span className="stat-tile__label">{t(`stats.tiles.${tile.key}`)}</span>
+                </>
+              );
+              return (
+                <li key={tile.key} className="stat-tile" data-tile={tile.key}>
+                  {isListable(tile.key) ? (
+                    <button
+                      type="button"
+                      className="stat-tile__button"
+                      aria-pressed={tileKey === tile.key}
+                      onClick={() => setTileKey(tileKey === tile.key ? null : tile.key)}
+                    >
+                      {body}
+                    </button>
+                  ) : (
+                    body
+                  )}
+                </li>
+              );
+            })}
           </ul>
+          {tileKey && isListable(tileKey) && (
+            <section
+              className="card"
+              data-testid="tile-words"
+              aria-labelledby="tile-words-title"
+            >
+              <h2 id="tile-words-title">
+                {t(`stats.tiles.${tileKey}`)} ·{' '}
+                {
+                  lemmasForTile(tileKey, {
+                    lemmas,
+                    states,
+                    toRecoverIds: s.toRecoverIds,
+                    now,
+                  }).length
+                }
+              </h2>
+              <ul className="plain-list">
+                {lemmasForTile(tileKey, {
+                  lemmas,
+                  states,
+                  toRecoverIds: s.toRecoverIds,
+                  now,
+                }).map((l) => (
+                  <li key={l.id}>
+                    <Link to={`/archivio/lemma/${l.id}`} className="hanzi" lang="zh-Hans">
+                      {l.simplified}
+                    </Link>{' '}
+                    <span className="muted small">{meaningText(l)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <p className="muted small" data-testid="stats-summary-line">
             {t('stats.tiles.summaryLine', {
               minutes: s.minutes7,
@@ -435,7 +490,19 @@ export function StatsPage() {
           <div className="stats__charts">
             <section className="card" aria-labelledby="chart-daily">
               <h2 id="chart-daily">{t('stats.charts.daily.title')}</h2>
-              <DailyOutcomesChart rows={dailyOutcomes(reviews, now, 14)} />
+              <label className="field">
+                <span className="field__label">{t('stats.period.label')}</span>
+                <select
+                  className="input"
+                  value={period}
+                  onChange={(e) => setPeriod(Number(e.target.value) as 7 | 14 | 30)}
+                >
+                  <option value={7}>{t('stats.period.week')}</option>
+                  <option value={14}>{t('stats.period.twoWeeks')}</option>
+                  <option value={30}>{t('stats.period.month')}</option>
+                </select>
+              </label>
+              <DailyOutcomesChart rows={dailyOutcomes(reviews, now, period)} />
             </section>
 
             <section className="card" aria-labelledby="chart-retention">

@@ -829,6 +829,12 @@
         "title": "Words consolidated over time",
         "week": "{{count}} wk ago"
       }
+    },
+    "period": {
+      "label": "Period",
+      "week": "Last 7 days",
+      "twoWeeks": "Last 14 days",
+      "month": "Month"
     }
   },
   "legacy": {

@@ -1,3 +1,8 @@
+## Non rilasciato — PR P3: riquadri cliccabili e periodo
+
+- I riquadri con parole aprono l'elenco; il menu «Periodo» (7, 14, 30 giorni) regola il grafico dei ripassi per giorno.
+- Correzione: «da recuperare» conta tutti i lemmi con un «Di nuovo» negli ultimi 30 giorni, senza il tetto dell'elenco.
+
 ## Non rilasciato — PR P2: grafici di Statistiche
 
 - Ripassi per giorno (verde/rosso), ritenzione per competenza, ripasso infinito, avanzamento HSK, parole per stato e consolidate nel tempo.

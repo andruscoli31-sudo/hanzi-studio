@@ -829,6 +829,12 @@
         "title": "Parole consolidate nel tempo",
         "week": "{{count}} sett. fa"
       }
+    },
+    "period": {
+      "label": "Periodo",
+      "week": "Ultimi 7 giorni",
+      "twoWeeks": "Ultimi 14 giorni",
+      "month": "Mese"
     }
   },
   "legacy": {

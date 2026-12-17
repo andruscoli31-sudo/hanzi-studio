@@ -473,3 +473,14 @@ Da provare dal telefono:
 4. Avanzamento HSK: barre verdi per i livelli 1–6 e la fascia 7–9, con «iniziate/totale».
 
 Fuori da questa PR: il menu «Mese» (periodo), le giuste % e le parole del ripasso infinito (non ancora calcolate), i riquadri cliccabili con l'elenco filtrato (P3).
+
+## 40. Statistiche: riquadri cliccabili e periodo (PR P3)
+
+Automatici: `src/core/statsTiles.test.ts` (ogni elenco ha lo stesso numero del riquadro; le archiviate restano fuori; «da recuperare» conta tutti i lemmi, senza tetto); `e2e/statistiche-filtro.spec.ts` (riquadro che apre l'elenco, chiusura, periodo di 7 giorni nel grafico).
+
+Da provare dal telefono:
+1. In Andamento tocca un riquadro numerico (totali, nuove, in apprendimento, consolidate, da ripassare, da recuperare, dimenticate, apprese 7 o 30 giorni): sotto compare l'elenco delle parole, con lo stesso numero del riquadro.
+2. Tocca di nuovo il riquadro per chiudere l'elenco.
+3. Sopra il grafico «Ripassi per giorno» c'è il menu «Periodo»: Mese (predefinito), ultimi 14 o 7 giorni.
+
+Fuori da questa PR: riquadri «corrette SRS %», «corrette esercizi %», «giorni di serie» e «saltate per ora» (non hanno un elenco di parole); il periodo non cambia i riquadri del riepilogo, solo il grafico dei ripassi per giorno.
