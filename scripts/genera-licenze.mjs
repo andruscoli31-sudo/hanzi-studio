@@ -1,0 +1,68 @@
+// Genera src/data/licenses.generated.json: licenze delle dipendenze dirette e dei dati usati (lette da node_modules e dalla lista manuale).
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const root = resolve('.');
+const pkg = JSON.parse(readFileSync(resolve(root, 'package.json'), 'utf8'));
+// Solo le dipendenze che entrano nell'app: strumenti di sviluppo e test non sono distribuiti.
+const names = Object.keys(pkg.dependencies ?? {}).sort();
+
+const fromPackages = names.map((name) => {
+  const p = resolve(root, 'node_modules', name, 'package.json');
+  if (!existsSync(p))
+    return { name, version: '?', license: 'da verificare', kind: 'pacchetto' };
+  const j = JSON.parse(readFileSync(p, 'utf8'));
+  const license =
+    typeof j.license === 'string' ? j.license : (j.license?.type ?? 'da verificare');
+  const raw =
+    typeof j.repository === 'string'
+      ? j.repository
+      : (j.repository?.url ?? j.homepage ?? '');
+  const url = raw
+    .replace(/^git\+/, '')
+    .replace(/^git@github\.com:/, 'github.com/')
+    .replace(/\.git$/, '')
+    .replace(/^https?:\/\//, '');
+  const licenseText = /SEE LICENSE IN ARPHICPL/i.test(license)
+    ? 'Arphic Public License'
+    : license;
+  return { name, version: j.version, license: licenseText, url, kind: 'pacchetto' };
+});
+
+// Dati e fonti non pacchetti npm: dichiarati a mano, da aggiornare quando cambiano.
+const manual = [
+  {
+    name: 'Make Me a Hanzi (dictionary.txt)',
+    version: 'master',
+    license: 'Unicode License, LGPL (da verificare nel file COPYING)',
+    url: 'https://github.com/skishore/makemeahanzi',
+    kind: 'dato',
+  },
+  {
+    name: 'Arphic PL (dati dei tratti)',
+    version: '—',
+    license: 'Arphic Public License',
+    url: 'licenses/ARPHICPL.TXT',
+    kind: 'dato',
+  },
+  {
+    name: 'Wikimedia Commons (immagini delle parole)',
+    version: '—',
+    license: 'licenza e autore mostrati per ogni immagine',
+    url: 'https://commons.wikimedia.org',
+    kind: 'servizio',
+  },
+];
+
+writeFileSync(
+  resolve(root, 'src/data/licenses.generated.json'),
+  JSON.stringify(
+    {
+      _fonte: 'generato da scripts/genera-licenze.mjs',
+      items: [...manual, ...fromPackages],
+    },
+    null,
+    1,
+  ),
+);
+console.log(`Licenze: ${manual.length + fromPackages.length}`);

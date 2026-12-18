@@ -13,6 +13,7 @@ import { BackupSection } from './BackupSection';
 import { DangerZone } from './DangerZone';
 import { HskSettingsSection } from './HskSettingsSection';
 import { WritingModeSection } from './WritingModeSection';
+import { LicensesSection } from './LicensesSection';
 import { GoalsSettingsSection } from './GoalsSettingsSection';
 
 /** Blocco con titolo dentro una sezione: separa i gruppi di impostazioni che stavano tutti insieme. */
@@ -139,6 +140,8 @@ export function SettingsPage() {
           </div>
         </div>
       </details>
+
+      <LicensesSection />
 
       <DangerZone />
     </section>

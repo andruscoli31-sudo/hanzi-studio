@@ -1,10 +1,14 @@
-// Anatomia del carattere nell'approfondimento: componenti (semantico e fonetico) con il loro suono, tipo di composizione e fonte.
-import { useEffect, useState } from 'react';
+// Anatomia del carattere nell'approfondimento: una casella per carattere della parola; toccandola si vedono componenti e significato.
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import * as OpenCC from 'opencc-js';
+import { TonedPinyin } from '../../app/Pinyin';
 
-/** [tipo, fonetico, semantico, indizio, decomposizione, pinyin del fonetico] dal dizionario Make Me a Hanzi. */
+/** [tipo, fonetico, semantico, indizio, decomposizione, pinyin, significato] per carattere (Make Me a Hanzi). */
 type Entry = [
-  string,
+  string | null,
+  string | null,
   string | null,
   string | null,
   string | null,
@@ -16,7 +20,7 @@ type Index = Record<string, Entry | string>;
 let cache: Index | null = null;
 let loading: Promise<Index> | null = null;
 
-/** Carica l'indice una sola volta (circa 600 KB, separato dal resto dell'app). */
+/** L'indice (circa 1 MB) si carica una sola volta, quando si apre la sezione. */
 function loadIndex(): Promise<Index> {
   if (cache) return Promise.resolve(cache);
   loading ??= import('../../data/etymology.generated.json').then((m) => {
@@ -26,77 +30,188 @@ function loadIndex(): Promise<Index> {
   return loading;
 }
 
-/** Caratteri di descrizione della struttura (IDS, U+2FF0–U+2FFF) da togliere. */
-const isOperator = (ch: string) => /[\u2FF0-\u2FFF]/.test(ch) || ch === '？';
+const toTraditional = OpenCC.Converter({ from: 'cn', to: 't' });
+/** Caratteri di descrizione della struttura (IDS, U+2FF0–U+2FFF) e segnaposto da togliere. */
+const isStructure = (ch: string) => /[\u2FF0-\u2FFF]/.test(ch) || ch === '？';
 
-function Tile({ ch, label, sub }: { ch: string; label: string; sub?: string | null }) {
+function Casella({
+  ch,
+  active,
+  onPick,
+}: {
+  ch: string;
+  active: boolean;
+  onPick: () => void;
+}) {
   return (
-    <figure className="anatomy__tile">
-      <span className="anatomy__char hanzi" lang="zh-CN">
-        {ch}
-      </span>
-      <figcaption>
-        <span className="anatomy__label">{label}</span>
-        {sub && <span className="anatomy__sub">{sub}</span>}
-      </figcaption>
-    </figure>
+    <button
+      type="button"
+      className={`anatomy__box hanzi${active ? ' anatomy__box--on' : ''}`}
+      lang="zh-CN"
+      aria-pressed={active}
+      onClick={onPick}
+    >
+      {ch}
+    </button>
   );
 }
 
-export function EtymologyPanel({ character }: { character: string }) {
+/** Un componente con il suo carattere, il pinyin e il significato dall'indice. */
+function Parte({
+  ch,
+  index,
+  role,
+  explain,
+}: {
+  ch: string;
+  index: Index;
+  role: string;
+  explain: string;
+}) {
+  const e = index[ch];
+  const entry = Array.isArray(e) ? e : null;
+  return (
+    <div className="anatomy__part">
+      <span className="anatomy__part-char hanzi" lang="zh-CN">
+        {ch}
+      </span>
+      <div className="anatomy__part-text">
+        <span className="anatomy__label">{role}</span>
+        {entry?.[5] && <span className="anatomy__sub">{entry[5]}</span>}
+        {entry?.[6] && <span className="anatomy__def">{entry[6]}</span>}
+        <span className="anatomy__explain muted small">{explain}</span>
+      </div>
+    </div>
+  );
+}
+
+export function EtymologyPanel({ word }: { word: string }) {
   const { t } = useTranslation();
-  const [entry, setEntry] = useState<Entry | null | undefined>(undefined);
+  const [index, setIndex] = useState<Index | null>(cache);
+  const [script, setScript] = useState<'simp' | 'trad'>('simp');
+  const [picked, setPicked] = useState(0);
+  const chars = useMemo(() => [...word].filter((c) => /\p{Script=Han}/u.test(c)), [word]);
 
   useEffect(() => {
     let alive = true;
     void loadIndex().then((idx) => {
-      const e = idx[character];
-      if (alive) setEntry(Array.isArray(e) ? e : null);
+      if (alive) setIndex(idx);
     });
     return () => {
       alive = false;
     };
-  }, [character]);
+  }, []);
 
-  if (entry === undefined) return <p className="muted small">{t('common.loading')}</p>;
-  if (entry === null) return <p className="muted">{t('deepen.anatomy.none')}</p>;
+  if (chars.length === 0) return null;
+  if (!index) return <p className="muted small">{t('common.loading')}</p>;
 
-  const [type, phonetic, semantic, hint, decomposition, phoneticPinyin] = entry;
+  const i = Math.min(picked, chars.length - 1);
+  const current = chars[i];
+  const shown = (c: string) => (script === 'trad' ? toTraditional(c) : c);
+  const e = index[current];
+  const entry = Array.isArray(e) ? e : null;
+  const [type, phonetic, semantic, hint, decomposition, pinyin, definition] = entry ?? [];
+
+  const parts =
+    type === 'ideographic' && decomposition
+      ? [...decomposition].filter((c) => !isStructure(c) && /\p{Script=Han}/u.test(c))
+      : [];
 
   return (
     <div className="anatomy" data-testid="anatomy">
-      <div className="anatomy__composition">
-        {type === 'pictophonetic' && semantic && phonetic ? (
+      <div className="anatomy__toolbar">
+        <div
+          className="anatomy__boxes"
+          role="group"
+          aria-label={t('deepen.anatomy.boxes')}
+        >
+          {chars.map((c, k) => (
+            <Casella
+              key={`${c}-${k}`}
+              ch={shown(c)}
+              active={k === i}
+              onPick={() => setPicked(k)}
+            />
+          ))}
+        </div>
+        <div
+          className="anatomy__script"
+          role="group"
+          aria-label={t('deepen.anatomy.script')}
+        >
+          <button
+            type="button"
+            aria-pressed={script === 'simp'}
+            onClick={() => setScript('simp')}
+          >
+            {t('deepen.anatomy.simplified')}
+          </button>
+          <button
+            type="button"
+            aria-pressed={script === 'trad'}
+            onClick={() => setScript('trad')}
+          >
+            {t('deepen.anatomy.traditional')}
+          </button>
+        </div>
+      </div>
+
+      <div className="anatomy__head">
+        <span className="anatomy__big hanzi" lang="zh-CN">
+          {shown(current)}
+        </span>
+        <div>
+          {pinyin && <TonedPinyin text={pinyin} />}
+          {definition && <p className="anatomy__def">{definition}</p>}
+        </div>
+      </div>
+
+      <h3 className="anatomy__h">{t('deepen.anatomy.components')}</h3>
+      <div className="anatomy__parts">
+        {type === 'pictophonetic' && semantic && phonetic && (
           <>
-            <Tile ch={semantic} label={t('deepen.anatomy.semantic')} />
-            <span className="anatomy__op" aria-hidden="true">
-              +
-            </span>
-            <Tile
+            <Parte
+              ch={semantic}
+              index={index}
+              role={t('deepen.anatomy.semantic')}
+              explain={t('deepen.anatomy.semanticExplain')}
+            />
+            <Parte
               ch={phonetic}
-              label={t('deepen.anatomy.phonetic')}
-              sub={phoneticPinyin}
+              index={index}
+              role={t('deepen.anatomy.phonetic')}
+              explain={t('deepen.anatomy.phoneticExplain')}
             />
           </>
-        ) : type === 'ideographic' && decomposition ? (
-          [...decomposition]
-            .filter((c) => !isOperator(c))
-            .map((c, i) => (
-              <Tile key={`${c}-${i}`} ch={c} label={t('deepen.anatomy.part')} />
-            ))
-        ) : (
-          <Tile ch={character} label={t('deepen.anatomy.pictogram')} />
+        )}
+        {parts.map((c, k) => (
+          <Parte
+            key={`${c}-${k}`}
+            ch={c}
+            index={index}
+            role={t('deepen.anatomy.part')}
+            explain={t('deepen.anatomy.partExplain')}
+          />
+        ))}
+        {!type && <p className="muted">{t('deepen.anatomy.none')}</p>}
+        {type === 'pictographic' && (
+          <p className="muted">{t('deepen.anatomy.pictographic')}</p>
         )}
       </div>
 
-      <p className="anatomy__type">
-        <span className="anatomy__chip">{t(`deepen.anatomy.types.${type}`)}</span>
-        {hint && (
-          <span className="anatomy__hint">{t('deepen.anatomy.hint', { hint })}</span>
-        )}
-      </p>
+      {type && (
+        <p className="anatomy__type">
+          <span className="anatomy__chip">{t(`deepen.anatomy.types.${type}`)}</span>
+          {hint && (
+            <span className="anatomy__hint">{t('deepen.anatomy.hint', { hint })}</span>
+          )}
+        </p>
+      )}
 
-      <p className="anatomy__source small muted">{t('deepen.anatomy.source')}</p>
+      <p className="anatomy__source small muted">
+        {t('deepen.anatomy.source')}{' '}
+        <Link to="/impostazioni#licenze">{t('deepen.anatomy.readLicenses')}</Link>
+      </p>
     </div>
   );
 }
