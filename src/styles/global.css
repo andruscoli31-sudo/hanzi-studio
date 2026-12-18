@@ -3945,3 +3945,62 @@ main,
   color: var(--color-accent);
   font-weight: 600;
 }
+
+/* Etimologia: equazione visiva del carattere, semantico + fonetico = carattere. */
+.anatomy__equation {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-3);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(230, 184, 46, 0.18), transparent 70%),
+    var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.anatomy__eq-part,
+.anatomy__eq-result {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  flex: 0 1 auto;
+  padding: var(--space-2) var(--space-2) var(--space-2);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+}
+.anatomy__eq-part .hanzi,
+.anatomy__eq-result .hanzi {
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+  line-height: 1;
+}
+.anatomy__eq-part figcaption {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+.anatomy__eq-part em {
+  font-style: normal;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-transform: none;
+}
+.anatomy__eq-part--sem {
+  border-top: 3px solid #4a7fc1;
+}
+.anatomy__eq-part--pho {
+  border-top: 3px solid #e6b82e;
+}
+.anatomy__eq-result {
+  border-top: 3px solid var(--color-accent);
+}
+.anatomy__eq-op {
+  font-size: 1.6rem;
+  color: var(--color-text-muted);
+}
