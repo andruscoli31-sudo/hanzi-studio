@@ -2383,7 +2383,7 @@ select.input {
   box-shadow: 0 4px 16px rgb(0 0 0 / 0.18);
 }
 
-/* Buco nero al centro di Oggi: alone che pulsa, dischi che ruotano, particelle che cadono, scossa e lampo al tocco. */
+/* Buco nero sotto il riepilogo di Oggi: disco realistico che ruota; al tocco tutto viene risucchiato verso il centro. */
 .blackhole {
   display: flex;
   flex-direction: column;
@@ -2396,7 +2396,7 @@ select.input {
   border: 0;
   padding: 0;
   cursor: pointer;
-  width: min(72vw, 300px);
+  width: min(70vw, 280px);
   position: relative;
 }
 .blackhole__stage {
@@ -2405,42 +2405,42 @@ select.input {
   display: block;
   overflow: visible;
 }
-.bh-halo {
-  transform-origin: 120px 120px;
-  animation: bh-pulse 4s ease-in-out infinite;
+.blackhole__hint {
+  text-align: center;
+  max-width: 24rem;
 }
 .bh-disk {
   transform-origin: 120px 120px;
-  transform: rotate(-16deg);
-  animation: bh-spin 9s linear infinite;
+  transform: rotate(-14deg);
+  animation: bh-spin 7s linear infinite;
 }
 .bh-disk--back {
-  animation-duration: 14s;
+  animation-duration: 11s;
   animation-direction: reverse;
 }
-.bh-spin {
+.bh-particles {
   transform-origin: 120px 120px;
-  animation: bh-spin 20s linear infinite;
 }
 .bh-orbit {
   transform-origin: 120px 120px;
   animation: bh-spin linear infinite;
 }
-.bh-particle {
-  filter: drop-shadow(0 0 3px #ffd9a0);
-}
 .bh-particle--0 {
-  fill: #ffe7b0;
+  fill: #ffe2a8;
 }
 .bh-particle--1 {
-  fill: #ff7aa8;
+  fill: #ff8a3d;
 }
 .bh-particle--2 {
-  fill: #8fe3ff;
+  fill: #cfe3ff;
 }
-.bh-lens {
+.bh-photon {
   transform-origin: 120px 120px;
-  animation: bh-lens 2.4s ease-in-out infinite;
+  animation: bh-photon 3.2s ease-in-out infinite;
+}
+.bh-body {
+  transform-origin: 120px 120px;
+  transition: transform 0.4s ease;
 }
 .blackhole__flash {
   position: absolute;
@@ -2450,97 +2450,173 @@ select.input {
   opacity: 0;
   background: radial-gradient(
     circle,
-    #fff 0%,
-    rgb(255 230 180 / 0.9) 25%,
-    transparent 60%
+    #000 0%,
+    #000 30%,
+    rgb(255 210 150 / 0.5) 45%,
+    transparent 62%
   );
 }
+/* Risucchio: il disegno si restringe nel centro, accelera e gira; il contorno si scurisce. */
 .blackhole--enter {
-  animation: bh-shake 0.12s linear infinite;
+  animation: bh-shake 0.18s linear infinite;
 }
-.blackhole--enter .blackhole__stage {
-  transform: scale(9) rotate(60deg);
-  opacity: 0;
+.blackhole--enter .bh-body {
+  transform: scale(0.015) rotate(720deg);
+  opacity: 0.2;
   transition:
-    transform 1.8s cubic-bezier(0.55, 0, 0.9, 0.35),
-    opacity 1.8s ease-in;
+    transform 2.2s cubic-bezier(0.7, 0, 0.95, 0.35),
+    opacity 2.2s ease-in;
 }
-.blackhole--enter .bh-spin,
-.blackhole--enter .bh-orbit,
-.blackhole--enter .bh-disk {
-  animation-duration: 0.5s;
+.blackhole--enter .bh-disk,
+.blackhole--enter .bh-orbit {
+  animation-duration: 0.35s;
 }
 .blackhole--enter .blackhole__flash {
-  animation: bh-flash 1.8s ease-in forwards;
+  animation: bh-darken 2.2s ease-in forwards;
 }
-.blackhole__hint {
-  text-align: center;
-  max-width: 24rem;
+/* Ritorno da Brain: l'energia esce dal centro al contrario. */
+.blackhole--spit .bh-body {
+  animation: bh-unsuck 1.2s cubic-bezier(0.1, 0.6, 0.3, 1) both;
+}
+.blackhole__spit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 60%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.05);
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    rgb(255 236 200 / 0.9) 0%,
+    rgb(255 140 60 / 0.5) 35%,
+    transparent 65%
+  );
+  animation: bh-spit 1.4s ease-out forwards;
+}
+/* Brain: si apre dal centro e si chiude verso il centro per tornare a Oggi. */
+.brain {
+  transform-origin: 50% 40%;
+}
+.brain--open {
+  animation: brain-open 0.9s cubic-bezier(0.1, 0.6, 0.3, 1) both;
+}
+.brain--close {
+  animation: brain-close 0.9s cubic-bezier(0.7, 0, 0.95, 0.35) both;
+}
+.brain-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.5rem;
+  vertical-align: -0.2rem;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: bh-spin 0.8s linear infinite;
+}
+.brain-ready {
+  color: var(--accent, #4f7a2e);
+  font-weight: 600;
 }
 @keyframes bh-spin {
   to {
     transform: rotate(360deg);
   }
 }
-@keyframes bh-pulse {
+@keyframes bh-photon {
   0%,
   100% {
-    transform: scale(1);
-    opacity: 0.9;
+    opacity: 0.55;
   }
   50% {
-    transform: scale(1.06);
     opacity: 1;
-  }
-}
-@keyframes bh-lens {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.9;
-    transform: scale(1.04);
   }
 }
 @keyframes bh-shake {
   0% {
-    transform: translate(0, 0) rotate(0);
+    transform: translate(0, 0);
   }
   25% {
-    transform: translate(-3px, 2px) rotate(-0.4deg);
+    transform: translate(-2px, 1px);
   }
   50% {
-    transform: translate(3px, -2px) rotate(0.4deg);
+    transform: translate(2px, -1px);
   }
   75% {
-    transform: translate(-2px, -3px) rotate(-0.2deg);
+    transform: translate(-1px, -2px);
   }
   100% {
-    transform: translate(2px, 3px) rotate(0.2deg);
+    transform: translate(1px, 2px);
   }
 }
-@keyframes bh-flash {
+@keyframes bh-darken {
   0% {
     opacity: 0;
   }
-  85% {
-    opacity: 0;
+  60% {
+    opacity: 0.2;
   }
   100% {
     opacity: 1;
   }
 }
+@keyframes bh-unsuck {
+  0% {
+    transform: scale(0.015) rotate(-720deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes bh-spit {
+  0% {
+    transform: translate(-50%, -50%) scale(0.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.2);
+    opacity: 0;
+  }
+}
+@keyframes brain-open {
+  0% {
+    transform: scale(0.02);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes brain-close {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.02) rotate(540deg);
+    opacity: 0;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
-  .bh-halo,
   .bh-disk,
-  .bh-spin,
   .bh-orbit,
-  .bh-lens {
+  .bh-photon,
+  .brain-spinner {
     animation: none;
   }
-  .blackhole--enter {
+  .blackhole--enter,
+  .blackhole--spit .bh-body,
+  .blackhole__spit,
+  .brain--open,
+  .brain--close {
     animation: none;
+  }
+  .blackhole--enter .bh-body {
+    transition: none;
   }
 }

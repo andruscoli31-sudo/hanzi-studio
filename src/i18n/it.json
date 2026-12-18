@@ -1937,6 +1937,27 @@
     "noReviews": "nessuna risposta",
     "readPrompt": "Leggi il prompt",
     "export": "Esporta il file per l'IA",
-    "exportHint": "Il file contiene il prompt e i dati. Mandalo all'IA e poi riportaci la risposta (funzione in arrivo)."
+    "exportHint": "Il file contiene il prompt e i dati. Mandalo all'IA e poi riportaci la risposta (funzione in arrivo).",
+    "intensity": "Intensità",
+    "intensityLevel": {
+      "light": "Leggera",
+      "medium": "Media",
+      "intense": "Intensa",
+      "maximum": "Massima"
+    },
+    "materials": "Materiali da creare",
+    "material": {
+      "texts": "Testi di lettura",
+      "sentences": "Frasi",
+      "multipleChoice": "Scelta multipla",
+      "matching": "Abbinamento",
+      "writing": "Scrittura",
+      "listening": "Ascolto",
+      "grammarCards": "Schede di grammatica",
+      "etymology": "Etimologia dei caratteri"
+    },
+    "preparing": "Preparo il documento…",
+    "ready": "Tutto pronto.",
+    "backHome": "Torna alla home"
   }
 }

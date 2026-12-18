@@ -1,4 +1,4 @@
-// Brain: raccolta dei dati di studio per il documento d'analisi, filtrati per interessi, aree e periodo; poi il prompt.
+// Brain: raccolta dei dati di studio, scelte dello studente (intensità, materiali) e prompt per l'IA.
 import { COMPETENCIES } from './model';
 import type { Competency, Lemma, ReviewRecord, SrsState } from './model';
 import { masteryOf } from './mastery';
@@ -8,11 +8,54 @@ export const BRAIN_IMPORT_SCHEMA = 'hanzi-studio/import@1';
 export const BRAIN_WINDOWS = [1, 7, 30] as const;
 export type BrainWindow = (typeof BRAIN_WINDOWS)[number];
 
+export const BRAIN_INTENSITIES = ['light', 'medium', 'intense', 'maximum'] as const;
+export type BrainIntensity = (typeof BRAIN_INTENSITIES)[number];
+const INTENSITY_FACTOR: Record<BrainIntensity, number> = {
+  light: 0.5,
+  medium: 1,
+  intense: 2,
+  maximum: 4,
+};
+
+/** Tipi di materiale che l'IA può creare; il numero base vale per l'intensità «media». */
+export const BRAIN_MATERIALS = {
+  texts: { base: 1, kind: 'text' },
+  sentences: { base: 10, kind: 'sentence' },
+  multipleChoice: { base: 8, kind: 'exercise' },
+  matching: { base: 3, kind: 'exercise' },
+  writing: { base: 4, kind: 'exercise' },
+  listening: { base: 2, kind: 'exercise' },
+  grammarCards: { base: 1, kind: 'grammarCard' },
+  etymology: { base: 3, kind: 'info' },
+} as const;
+export type BrainMaterial = keyof typeof BRAIN_MATERIALS;
+export const BRAIN_MATERIAL_LIST = Object.keys(BRAIN_MATERIALS) as BrainMaterial[];
+
 export interface BrainOptions {
   competencies: readonly Competency[];
   windowDays: BrainWindow;
   /** Vuoto = tutte le categorie. */
   categoryIds: readonly string[];
+}
+
+export interface BrainPlan {
+  intensity: BrainIntensity;
+  /** Materiali scelti e quanti (già moltiplicati per l'intensità). */
+  materials: Partial<Record<BrainMaterial, number>>;
+}
+
+/** Quanti elementi per tipo, dati i materiali attivi e l'intensità scelta. */
+export function materialCounts(
+  intensity: BrainIntensity,
+  enabled: readonly BrainMaterial[],
+): BrainPlan['materials'] {
+  const f = INTENSITY_FACTOR[intensity];
+  const out: BrainPlan['materials'] = {};
+  for (const m of BRAIN_MATERIAL_LIST) {
+    if (!enabled.includes(m)) continue;
+    out[m] = Math.max(1, Math.round(BRAIN_MATERIALS[m].base * f));
+  }
+  return out;
 }
 
 export interface BrainData {
@@ -31,7 +74,7 @@ export interface BrainAnalysis {
     string,
     { reviews: number; accuracy: number | null; avgSeconds: number | null }
   >;
-  /** Parole da rafforzare: stabilità bassa o risposte sbagliate nel periodo. */
+  /** Parole da rafforzare: risposte sbagliate nel periodo o stabilità bassa. */
   weakest: {
     id: string;
     simplified: string;
@@ -42,7 +85,7 @@ export interface BrainAnalysis {
     wrongInPeriod: number;
   }[];
   overdue: number;
-  /** Mai in ritardo: il periodo è limitato a quanto caricato dall'app. */
+  /** Risposte caricate nell'app per il periodo (può essere parziale per periodi lunghi). */
   reviewsLoaded: number;
 }
 
@@ -146,23 +189,47 @@ export function buildBrainAnalysis(
   };
 }
 
-/** Il prompt: regole fisse, schema di ritorno e, sotto, i dati dell'analisi. Stesso testo che si legge in app. */
-export function buildBrainPrompt(analysis: BrainAnalysis, interests: string): string {
+const MATERIAL_LABEL: Record<BrainMaterial, string> = {
+  texts: 'testi di lettura con commento e domande di comprensione',
+  sentences: 'frasi d’esempio con pinyin, traduzione e parole collegate',
+  multipleChoice:
+    'esercizi a scelta multipla (una sola risposta giusta, distrattori plausibili)',
+  matching: 'esercizi di abbinamento parola–significato',
+  writing: 'esercizi di scrittura (traduzione o completamento da produrre a mano)',
+  listening: 'esercizi di ascolto (frasi con pinyin da dettare o riconoscere)',
+  grammarCards: 'schede di grammatica con regola, esempi ed errori tipici',
+  etymology: 'schede informative sull’etimologia dei caratteri previsti per il giorno',
+};
+
+/** Il prompt: scelte dello studente, regole, schema di ritorno e dati. È lo stesso testo che si legge in app. */
+export function buildBrainPrompt(
+  analysis: BrainAnalysis,
+  interests: string,
+  plan: BrainPlan,
+): string {
   const data = JSON.stringify(analysis, null, 2);
+  const wanted = BRAIN_MATERIAL_LIST.filter((m) => plan.materials[m] !== undefined).map(
+    (m) =>
+      `- ${plan.materials[m]} × ${MATERIAL_LABEL[m]} (kind: ${BRAIN_MATERIALS[m].kind})`,
+  );
   return [
     `Sei un tutor di cinese mandarino per uno studente italiano (caratteri semplificati, pinyin con i toni).`,
-    `Ti invio l'analisi del suo studio. Crea materiale di studio mirato alle sue carenze e restituiscilo in UN SOLO blocco JSON con schema "${BRAIN_IMPORT_SCHEMA}".`,
+    `Ti invio l'analisi del suo studio e le sue scelte. Crea materiale di studio ricco e mirato alle sue carenze, e restituiscilo in UN SOLO blocco JSON con schema "${BRAIN_IMPORT_SCHEMA}".`,
+    ``,
+    `Intensità scelta: ${plan.intensity}.`,
+    `Materiali da creare (quantità esatte):`,
+    ...wanted,
     ``,
     `Regole obbligatorie:`,
     `- Rispondi solo con il blocco JSON, senza testo fuori dal blocco.`,
-    `- Ogni elemento ha "kind" (grammarCard, lemma, sentence, exercise, text, info), "id" stabile e, dove serve, "targets" con gli id delle strutture o delle parole collegate.`,
+    `- Ogni elemento ha "kind", "id" stabile e, dove serve, "targets" con gli id delle strutture o delle parole collegate.`,
     `- Ogni testo cinese ha il pinyin con i toni. Le spiegazioni sono in italiano e in inglese, in campi separati.`,
     `- Non inventare livelli HSK: se non sei sicuro, usa null e una nota.`,
     `- Tutto il materiale generato ha "status": "toVerify".`,
     `- Non ripetere parole già presenti nei dati; concentrati sulle parole più deboli e sulle aree con accuratezza bassa.`,
-    `- Massimo 10 frasi, 2 testi e 3 esercizi per richiesta.`,
+    `- Rispetta le quantità elencate sopra.`,
     ``,
-    `Interessi e aree scelti dallo studente: ${interests || 'nessuna preferenza specifica'}.`,
+    `Interessi scelti dallo studente: ${interests || 'nessuna preferenza specifica'}.`,
     ``,
     `Dati dell'analisi:`,
     '```json',
