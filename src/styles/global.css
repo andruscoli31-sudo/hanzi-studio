@@ -3679,3 +3679,19 @@ main,
 .deepen__etym {
   margin: 0;
 }
+
+/* Retro della carta: il valore principale è grande, senza ripetere ciò che sta sul fronte. */
+.exercise__pinyin--big {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+}
+.exercise__example {
+  margin: var(--space-2) 0 0;
+  font-size: var(--text-lg);
+  text-align: center;
+}
+.exercise__example-tr {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

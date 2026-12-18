@@ -10,7 +10,7 @@ import { Pinyin } from '../../app/Pinyin';
 import { SyntheticVoiceButton } from '../../app/SyntheticVoiceButton';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
 import type { WritingOutcome } from '../../core/handwriting';
-import type { Lemma } from '../../core/model';
+import type { Example, Lemma } from '../../core/model';
 import { WritingArea } from './WritingArea';
 import { ProductionCard } from './ProductionCard';
 import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
@@ -64,18 +64,46 @@ const NO_LEMMAS: readonly Lemma[] = [];
 const meaning = (l: Lemma) => meaningText(l);
 
 /** Caratteri, pinyin e significato della risposta (il pinyin segue il pulsante globale). */
-function AnswerBlock({ lemma, pinyinAlways }: { lemma: Lemma; pinyinAlways: boolean }) {
+/**
+ * Retro della carta: solo ciò che sul fronte non c'è. `hanzi` e `pinyin` decidono cosa mostrare.
+ * Riconoscimento: pinyin e significato. Pinyin: il pinyin giusto. Recupero: carattere e frase d'esempio.
+ */
+function AnswerBlock({
+  lemma,
+  face,
+  example,
+}: {
+  lemma: Lemma;
+  face: 'reading' | 'pinyin' | 'recall';
+  example?: Example | null;
+}) {
+  if (face === 'pinyin') {
+    return (
+      <div className="exercise__answer">
+        <Pinyin text={lemma.pinyin} className="exercise__pinyin exercise__pinyin--big" />
+      </div>
+    );
+  }
+  if (face === 'recall') {
+    return (
+      <div className="exercise__answer">
+        <div className="exercise__hanzi hanzi" lang="zh-Hans">
+          {lemma.simplified}
+        </div>
+        <Pinyin text={lemma.pinyin} className="exercise__pinyin" />
+        {example && (
+          <p className="exercise__example hanzi" lang="zh-Hans">
+            {example.chinese}
+            <span className="exercise__example-tr">{example.translationIt}</span>
+          </p>
+        )}
+      </div>
+    );
+  }
   return (
     <div className="exercise__answer">
-      <div className="exercise__hanzi hanzi" lang="zh-Hans">
-        {lemma.simplified}
-      </div>
-      {pinyinAlways ? (
-        <div className="pinyin exercise__pinyin">{lemma.pinyin}</div>
-      ) : (
-        <Pinyin text={lemma.pinyin} className="exercise__pinyin" />
-      )}
-      <p className="exercise__meaning">{meaning(lemma)}</p>
+      <Pinyin text={lemma.pinyin} className="exercise__pinyin exercise__pinyin--big" />
+      <p className="exercise__meaning exercise__meaning--big">{meaning(lemma)}</p>
     </div>
   );
 }
@@ -131,12 +159,12 @@ export function ExerciseCard({
       <p className="exercise__prompt">{t(`study.prompt.${competency}`)}</p>
 
       {/* Domanda */}
-      {competency === 'recognition' && (
+      {competency === 'recognition' && !answered && (
         <>
           <div className="exercise__hanzi hanzi" lang="zh-Hans">
             {lemma.simplified}
           </div>
-          {!answered && <FrontAudio audio={wordAudio} text={lemma.simplified} />}
+          <FrontAudio audio={wordAudio} text={lemma.simplified} />
         </>
       )}
       {competency === 'production' && exercise.production && (
@@ -151,7 +179,7 @@ export function ExerciseCard({
           busy={busy}
         />
       )}
-      {(competency === 'recall' || competency === 'writing') && (
+      {(competency === 'recall' || competency === 'writing') && !answered && (
         <>
           <p className="exercise__meaning exercise__meaning--big">{meaning(lemma)}</p>
           {lemma.partOfSpeech && (
@@ -289,14 +317,36 @@ export function ExerciseCard({
           </>
         )}
 
-      {/* Risposta */}
+      {/* Risposta: il retro mostra solo ciò che non è sul fronte. */}
       {answered && (
         <div className="exercise__back" role="group" aria-label={t('study.answer')}>
-          {competency !== 'cloze' &&
-            competency !== 'writing' &&
-            competency !== 'production' && (
-              <AnswerBlock lemma={lemma} pinyinAlways={competency === 'pinyin'} />
-            )}
+          {competency === 'recognition' && <AnswerBlock lemma={lemma} face="reading" />}
+          {competency === 'pinyin' && <AnswerBlock lemma={lemma} face="pinyin" />}
+          {competency === 'recall' && (
+            <AnswerBlock lemma={lemma} face="recall" example={cloze?.example ?? null} />
+          )}
+          {competency === 'writing' && (
+            <div className="exercise__answer">
+              <div className="exercise__hanzi hanzi" lang="zh-Hans">
+                {lemma.simplified}
+              </div>
+              <Pinyin text={lemma.pinyin} className="exercise__pinyin" />
+            </div>
+          )}
+          {competency === 'listening' && exercise.listening?.kind !== 'dictation' && (
+            <Pinyin text={lemma.pinyin} className="exercise__pinyin" />
+          )}
+          {competency === 'listening' && exercise.listening?.kind === 'dictation' && (
+            <div className="exercise__answer">
+              <div className="exercise__hanzi hanzi" lang="zh-Hans">
+                {exercise.listening.target.chinese}
+              </div>
+              <Pinyin
+                text={exercise.listening.target.pinyin}
+                className="exercise__pinyin"
+              />
+            </div>
+          )}
           {competency === 'cloze' && cloze && (
             <>
               <Pinyin text={cloze.example.pinyin} className="exercise__pinyin" />
@@ -309,9 +359,10 @@ export function ExerciseCard({
             </>
           )}
           {competency === 'cloze' && !cloze && (
-            <AnswerBlock lemma={lemma} pinyinAlways={false} />
+            <AnswerBlock lemma={lemma} face="reading" />
           )}
           {competency !== 'listening' &&
+            competency !== 'production' &&
             (wordAudio ? (
               <AudioPlayer
                 key={wordAudio.id}
