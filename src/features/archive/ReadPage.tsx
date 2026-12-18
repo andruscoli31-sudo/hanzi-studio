@@ -1,3 +1,4 @@
+import { useWordSplitter } from '../../app/useWordSplitter';
 // Leggi un testo: incolla un testo, vedi le parole non ancora in archivio evidenziate e salvalo come testo da leggere.
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -22,9 +23,10 @@ export function ReadPage() {
     [checked],
   );
 
+  const splitter = useWordSplitter();
   const sentences = useMemo(
-    () => (checked && index ? segmentText(checked, index) : []),
-    [checked, index],
+    () => (checked && index ? segmentText(checked, index, {}, splitter) : []),
+    [checked, index, splitter],
   );
   const newWords = useMemo(() => newWordsOf(sentences), [sentences]);
 

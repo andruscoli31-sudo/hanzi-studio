@@ -62,6 +62,15 @@ export default defineConfig({
         // Dati dei tratti (un file per carattere, 47 MB in tutto): non nella precache, ma tenuti alla prima
         // lettura, così i caratteri già usati restano disponibili offline.
         runtimeCaching: [
+          // Dizionario di jieba (WebAssembly, circa 4 MB): alla prima lettura, poi offline.
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith('.wasm'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'hanzi-jieba',
+              expiration: { maxEntries: 4 },
+            },
+          },
           {
             urlPattern: ({ url }) => url.pathname.includes('/strokes/'),
             handler: 'CacheFirst',

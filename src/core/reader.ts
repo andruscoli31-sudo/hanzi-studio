@@ -59,10 +59,28 @@ export function segmentText(
   body: string,
   index: ReadonlyMap<string, Lemma>,
   custom: { customWords?: readonly string[]; splitWords?: readonly string[] } = {},
+  splitter: ((han: string) => string[]) | null = null,
 ): Sentence[] {
   const extra = new Set(custom.customWords ?? []);
   const banned = new Set(custom.splitWords ?? []);
   const chars = [...body];
+  // Con jieba: per ogni blocco di caratteri cinesi, la fine della parola che jieba propone per ogni posizione.
+  const pieceEndCache = new Map<number, number>();
+  const pieceEndAt = (start: number): number => {
+    const hit = pieceEndCache.get(start);
+    if (hit !== undefined) return hit;
+    if (!splitter) return start + 1;
+    let end = start;
+    while (end < chars.length && HAN.test(chars[end])) end++;
+    const run = chars.slice(start, end).join('');
+    let pos = start;
+    for (const w of splitter(run)) {
+      const n = [...w].length;
+      for (let k = 0; k < n; k++) pieceEndCache.set(pos + k, pos + n);
+      pos += n;
+    }
+    return pieceEndCache.get(start) ?? start + 1;
+  };
   const sentences: Sentence[] = [];
   let tokens: Token[] = [];
   let offset = 0;
@@ -98,8 +116,13 @@ export function segmentText(
       }
       continue;
     }
-    let len = 1;
+    // Non si supera la parola proposta da jieba (senza jieba: la divisione precedente, due caratteri al massimo).
+    const limit = splitter
+      ? Math.min(MAX_WORD_LENGTH, pieceEndAt(i) - i)
+      : MAX_WORD_LENGTH;
+    let len = 0;
     for (let n = Math.min(MAX_WORD_LENGTH, chars.length - i); n >= 1; n--) {
+      if (n > limit) continue;
       const word = chars.slice(i, i + n).join('');
       if (n > 1 && [...word].some((x) => !HAN.test(x))) continue;
       if (banned.has(word)) continue;
@@ -108,6 +131,21 @@ export function segmentText(
         break;
       }
     }
+    if (len === 0 && splitter) {
+      // Nessuna parola dell'archivio all'inizio: il pezzo di jieba si spezza prima della prima parola dell'archivio che c'è dentro.
+      len = limit;
+      for (let j = i + 1; j < i + limit; j++) {
+        const hit = Array.from(
+          { length: Math.min(MAX_WORD_LENGTH, i + limit - j) },
+          (_, k) => chars.slice(j, j + k + 1).join(''),
+        ).some((w) => (index.has(w) || extra.has(w)) && !banned.has(w));
+        if (hit) {
+          len = j - i;
+          break;
+        }
+      }
+    }
+    if (len === 0) len = 1;
     const text = chars.slice(i, i + len).join('');
     tokens.push({
       kind: 'word',

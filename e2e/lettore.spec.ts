@@ -43,7 +43,8 @@ test('lettore: testo, metadati, scheda, pinyin per frase, aggiunta e proposta do
   await expect(page.getByRole('heading', { level: 1, name: 'Prova' })).toBeVisible();
   await expect(page.getByTestId('meta-length')).toHaveText('6 caratteri');
   await expect(page.getByTestId('meta-known')).toHaveText('67%');
-  await expect(page.getByTestId('meta-new')).toHaveText('2');
+  // 上下 è una sola parola per jieba: una parola nuova, non due caratteri.
+  await expect(page.getByTestId('meta-new')).toHaveText('1');
   await expect(page.getByTestId('meta-level')).toHaveText('HSK 4');
 
   const word = (w: string) => page.locator('.reader__text .word', { hasText: w }).first();
