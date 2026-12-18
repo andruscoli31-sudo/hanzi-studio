@@ -3544,3 +3544,138 @@ main,
   border-radius: 2px;
   background: var(--sec-title, var(--color-accent));
 }
+
+/* Approfondimento: tendina dal basso, trascinando in alto diventa schermo intero. */
+.deepen-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: flex-end;
+}
+.deepen {
+  position: relative;
+  width: 100%;
+  height: 78vh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-radius: 1.25rem 1.25rem 0 0;
+  padding: 0 var(--space-4) var(--space-5);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.25);
+  transition: height 0.2s ease;
+}
+.deepen--full {
+  height: 100vh;
+  border-radius: 0;
+}
+.deepen__grip {
+  width: 3rem;
+  height: 0.3rem;
+  margin: 0.6rem auto 0.4rem;
+  border-radius: 999px;
+  background: var(--color-border);
+  cursor: grab;
+  touch-action: none;
+}
+.deepen__top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.deepen__back {
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  cursor: pointer;
+}
+.deepen__search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0 var(--space-3);
+}
+.deepen__search input {
+  flex: 1;
+  min-height: 2.5rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+.deepen__results {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-2) 0 0;
+}
+.deepen__results button {
+  width: 100%;
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  padding: var(--space-2);
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.deepen__hero {
+  text-align: center;
+  margin: var(--space-4) 0;
+}
+.deepen__hanzi {
+  font-size: clamp(5rem, 22vw, 9rem);
+  line-height: 1.05;
+  margin: 0;
+}
+.deepen__pinyin {
+  font-size: var(--text-lg);
+  margin: 0.2rem 0;
+}
+.deepen__meaning {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.deepen__h {
+  font-size: var(--text-lg);
+  margin: var(--space-4) 0 var(--space-2);
+  padding-left: var(--space-3);
+  border-left: 4px solid var(--color-accent);
+}
+.deepen__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-3);
+}
+.deepen__list li {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+.deepen__list mark {
+  background: #e6b82e;
+  color: #1d1600;
+  border-radius: 0.2rem;
+  padding: 0 0.1rem;
+}
+.deepen__tr {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+}
+.deepen__etym {
+  margin: 0;
+}
