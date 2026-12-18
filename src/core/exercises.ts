@@ -191,7 +191,7 @@ export interface BuildExerciseInput {
 export function buildExercise(input: BuildExerciseInput): Exercise {
   const { competency, lemma, pool, rng } = input;
   let cloze: Exercise['cloze'] = null;
-  if (competency === 'cloze') {
+  if (competency === 'cloze' || competency === 'recall') {
     const example = pickClozeExample(input.examples ?? [], lemma, input.rotation ?? 0);
     const segments = example ? clozeSegments(example.chinese, lemma.simplified) : null;
     if (example && segments) cloze = { segments, example };
