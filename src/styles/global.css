@@ -3208,3 +3208,24 @@ select.input {
 .writing-switch--on .writing-switch__knob::after {
   transform: translateX(1rem);
 }
+
+/* Zoom bloccato: niente pizzico né doppio tocco sul testo; l'impaginazione resta quella disegnata. */
+html,
+body {
+  touch-action: manipulation;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+#root,
+main,
+.lemma-grid-wrap,
+.archive-actions,
+.archive-tools,
+.archive-filters {
+  min-width: 0;
+  max-width: 100%;
+}
+.lemma-grid {
+  touch-action: pan-x pan-y;
+}
