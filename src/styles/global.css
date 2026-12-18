@@ -398,7 +398,7 @@ html[data-font-size='large'] {
   white-space: pre-wrap;
 }
 .pinyin {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   color: var(--color-text-muted);
 }
 
@@ -782,10 +782,11 @@ fieldset.field {
   margin: 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
 }
 .session progress {
   width: 100%;
-  height: 0.5rem;
+  height: 0.375rem;
   accent-color: var(--color-accent);
 }
 .session__card {
@@ -911,13 +912,20 @@ fieldset.field {
 .exercise__option:disabled {
   cursor: default;
 }
+/* Esito con colore e segno (✓ / ✕), così non dipende dal solo colore. */
 .exercise__option--correct {
   border-color: var(--color-ok);
   color: var(--color-ok);
 }
+.exercise__option--correct::after {
+  content: ' ✓';
+}
 .exercise__option--wrong {
   border-color: var(--color-error);
   color: var(--color-error);
+}
+.exercise__option--wrong::after {
+  content: ' ✕';
 }
 .exercise__key {
   display: inline-grid;
@@ -943,11 +951,10 @@ fieldset.field {
   background: var(--color-surface);
   color: var(--color-accent);
 }
-.rating__button--1 {
-  border-style: dashed;
-}
 .today__reason {
-  font-weight: 600;
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
 }
 @media (max-width: 30rem) {
   .rating {
@@ -1612,7 +1619,7 @@ fieldset.field {
 .home-ring__track,
 .home-ring__value {
   fill: none;
-  stroke-width: 12;
+  stroke-width: 10;
 }
 .home-ring__track {
   stroke: var(--color-surface-2);
@@ -1633,7 +1640,9 @@ fieldset.field {
   font-size: var(--text-sm);
 }
 .home-ring__label strong {
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 .home-streak {
   display: flex;
@@ -1641,12 +1650,32 @@ fieldset.field {
 }
 .home-streak strong {
   font-size: var(--text-2xl);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
   color: var(--sec-stats);
 }
+.home-streak span {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+/* Un solo punto d'ingresso dominante (ripasso di oggi), gli altri due sotto, più piccoli. */
 .home-actions {
+  display: grid;
+  gap: var(--space-3);
+}
+.home-actions__primary {
+  min-height: 3.5rem;
+  font-size: var(--text-lg);
+  justify-content: center;
+}
+.home-actions__secondary {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+.home-actions__secondary .button {
+  min-height: 2.75rem;
+  font-size: var(--text-sm);
 }
 .visually-hidden {
   position: absolute;
@@ -1943,6 +1972,8 @@ select.input {
 }
 .session__card {
   border-top: 4px solid var(--mode);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 .rating__text {
   display: grid;
@@ -1957,18 +1988,22 @@ select.input {
   color: var(--color-text-muted);
   font-weight: 400;
 }
+/* Quattro voti, quattro colori di stato: Ancora = errore, le altre tre distinguono Difficile, Buono, Facile. */
 .rating__button--1 {
-  border: 2px dashed var(--sec-train);
-  color: var(--sec-train);
+  border: 2px dashed var(--color-danger);
+  color: var(--color-danger);
 }
 .rating__button--2 {
   border: 2px solid var(--sec-drafts);
+  color: var(--sec-drafts-text);
 }
 .rating__button--3 {
   border: 2px solid var(--sec-stats);
+  color: var(--sec-stats);
 }
 .rating__button--4 {
   border: 2px solid var(--sec-dict);
+  color: var(--sec-dict);
 }
 
 /* PR M: toni del pinyin colorati come nella vecchia app (1 rosso, 2 arancio, 3 verde, 4 blu, neutro grigio). */
@@ -2575,4 +2610,29 @@ select.input {
     grid-column: 1;
     grid-row: auto;
   }
+}
+
+/* ---- Home e Allenamento (redesign): azioni della sessione neutre, obiettivi in righe ---- */
+/* Le azioni sotto la carta sono neutre: l'accento resta su una sola azione per schermata. */
+.session__actions .button {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.session__actions .button:hover:not(:disabled) {
+  border-color: var(--color-accent);
+}
+[data-testid='home-goals'] > li,
+[data-testid='home-progress'] > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  font-variant-numeric: tabular-nums;
+}
+[data-testid='home-goals'] > li:first-child,
+[data-testid='home-progress'] > li:first-child {
+  border-top: 0;
 }
