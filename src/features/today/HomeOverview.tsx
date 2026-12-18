@@ -65,21 +65,29 @@ export function HomeOverview({ canStart, goals, progress, streak, categories }: 
 
       <div className="home-actions">
         {canStart ? (
-          <Link className="button" to={`/allenamento/sessione?${todayQuery.toString()}`}>
+          <Link
+            className="button home-actions__primary"
+            to={`/allenamento/sessione?${todayQuery.toString()}`}
+          >
             {t('home.actions.review')}
           </Link>
         ) : (
           <p className="muted">{t('home.actions.nothing')}</p>
         )}
-        <Link className="button button--secondary" to="/allenamento/sessione?modo=extra">
-          {t('home.actions.infinite')}
-        </Link>
-        <Link
-          className="button button--secondary"
-          to="/allenamento/sessione?modo=allenamento&c=writing&nuovi=0"
-        >
-          {t('home.actions.writing')}
-        </Link>
+        <div className="home-actions__secondary">
+          <Link
+            className="button button--secondary"
+            to="/allenamento/sessione?modo=extra"
+          >
+            {t('home.actions.infinite')}
+          </Link>
+          <Link
+            className="button button--secondary"
+            to="/allenamento/sessione?modo=allenamento&c=writing&nuovi=0"
+          >
+            {t('home.actions.writing')}
+          </Link>
+        </div>
       </div>
 
       <div className="home-filter">

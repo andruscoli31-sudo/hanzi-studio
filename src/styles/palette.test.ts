@@ -1,4 +1,4 @@
-// Test: i token di colore e di sezione corrispondono alla vecchia app Hanzi SRS (2026.12.16.5, index.html).
+// Test: i token di colore chiave corrispondono alla palette rinnovata (decisione registrata in docs/decisioni-porting.md).
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -10,13 +10,15 @@ const value = (name: string, block = lightBlock) => {
   return m?.[1]?.toLowerCase();
 };
 
-describe('palette della vecchia app', () => {
+describe('palette rinnovata', () => {
   it.each([
-    ['--color-bg', '#f5f4f1'],
+    ['--color-bg', '#f6f5f2'],
     ['--color-surface', '#ffffff'],
-    ['--color-text', '#1b1a19'],
-    ['--color-border', '#dedbd4'],
-    ['--color-accent', '#b4332b'],
+    ['--color-text', '#1c1b19'],
+    ['--color-border', '#d6d2c9'],
+    ['--color-accent', '#0f6b63'],
+    ['--color-danger', '#b42318'],
+    ['--sec-train', '#0f6b63'],
     ['--sec-dict', '#2b5b84'],
     ['--sec-stats', '#2e7d4f'],
     ['--sec-settings', '#5a626a'],
@@ -26,5 +28,9 @@ describe('palette della vecchia app', () => {
     ['--comp-listening', '#0d7470'],
   ])('%s = %s', (name, hex) => {
     expect(value(name)).toBe(hex);
+  });
+
+  it('il rosso dell’azione distruttiva non è il colore dell’accento', () => {
+    expect(value('--color-danger')).not.toBe(value('--color-accent'));
   });
 });

@@ -63,6 +63,9 @@ export function formatValue(
     case 'key':
       return keyLabel(String(value));
     case 'face':
+    case 'flt':
+    case 'cats':
+      // Valori strutturati: non hanno un testo breve, la riga mostra il loro controllo.
       return '';
     default:
       return typeof value === 'string' && value === '' ? '' : String(value ?? '');

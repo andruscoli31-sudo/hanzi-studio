@@ -26,3 +26,12 @@ Da aggiungere con i blocchi successivi, con la motivazione nel blocco che li usa
 ## Eccezioni alle regole
 
 Nessuna al momento.
+
+## Redesign: palette rinnovata (decisione dell'utente)
+
+- La palette della vecchia app non è più il riferimento per i colori. `src/styles/palette.test.ts` (ex `vecchiaApp.test.ts`) controlla i valori nuovi.
+- Accento primario: teal profondo `#0f6b63` (tema scuro `#5fd0c4`). Il commento precedente in `tokens.css` parlava di teal con un valore rosso: ora il codice e il commento coincidono.
+- Rosso solo per le azioni distruttive: `--color-danger` (reset, eliminazione definitiva, card di pericolo). `--color-error` resta per i messaggi d'errore.
+- Sezioni: Allenamento usa l'accento; Archivio/Immersione blu, Bozze ocra, Statistiche verde, Impostazioni ardesia. Restano le otto competenze della vecchia app.
+- Tema scuro: superfici più chiare di un passo, bordo più visibile, ombra sostituita da un bordo.
+- Ogni coppia testo/sfondo nuova è in `contrasto.test.ts` (almeno 4,5:1).
