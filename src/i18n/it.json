@@ -1458,6 +1458,11 @@
         "no": "✗ errato",
         "na": "– senza modello, controlla tu"
       }
+    },
+    "modeSwitch": {
+      "label": "Modalità di scrittura",
+      "classic": "Classica (vecchia app)",
+      "strokes": "Tratti (hanzi-writer)"
     }
   },
   "production": {

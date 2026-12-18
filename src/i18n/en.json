@@ -1458,6 +1458,11 @@
         "no": "✗ wrong",
         "na": "– no model, check it yourself"
       }
+    },
+    "modeSwitch": {
+      "label": "Writing mode",
+      "classic": "Classic (old app)",
+      "strokes": "Strokes (hanzi-writer)"
     }
   },
   "production": {

@@ -45,6 +45,8 @@ async function currentChar(page: Page): Promise<string> {
 test('scrittura: tratti giusti → corretto e voto; ordine sbagliato → errore grafico, riferimento e Again', async ({
   page,
 }) => {
+  // Questi test coprono la modalità a tratti (hanzi-writer); la classica ha i suoi test.
+  await page.addInitScript(() => window.localStorage.setItem('writing.mode', 'strokes'));
   // 一 (un tratto) e 丁 (due tratti), con lo stato di scrittura già scaduto.
   await seed(page, { lemmas: 2, withStates: { count: 2, competencies: ['writing'] } });
   await page.goto('/allenamento/sessione?modo=allenamento&c=writing&nuovi=0');
@@ -109,6 +111,7 @@ test('scrittura: tratti giusti → corretto e voto; ordine sbagliato → errore 
 test('tempi: riconoscimento con CPU rallentata 4× (come un telefono di fascia media)', async ({
   page,
 }) => {
+  await page.addInitScript(() => window.localStorage.setItem('writing.mode', 'strokes'));
   await seed(page, { lemmas: 2, withStates: { count: 2, competencies: ['writing'] } });
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
