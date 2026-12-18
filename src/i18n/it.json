@@ -1457,7 +1457,11 @@
         "inc": "? incerto",
         "no": "✗ errato",
         "na": "– senza modello, controlla tu"
-      }
+      },
+      "prev": "Carattere precedente",
+      "next": "Carattere successivo",
+      "accept": "Era giusto",
+      "confirm": "Conferma"
     },
     "modeSwitch": {
       "label": "Modalità di scrittura",
