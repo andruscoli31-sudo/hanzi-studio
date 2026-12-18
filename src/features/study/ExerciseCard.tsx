@@ -153,10 +153,9 @@ export function ExerciseCard({
   return (
     <div className="exercise" data-competency={competency} data-lemma={lemma.id}>
       <p className="exercise__chip">
-        {t(`study.competency.${competency}`)}{' '}
-        <span className="muted">· {t(`study.competencyHint.${competency}`)}</span>
+        <span className="session__pill">{t(`study.competency.${competency}`)}</span>
+        <span className="exercise__prompt">{t(`study.prompt.${competency}`)}</span>
       </p>
-      <p className="exercise__prompt">{t(`study.prompt.${competency}`)}</p>
 
       {/* Domanda */}
       {competency === 'recognition' && !answered && (

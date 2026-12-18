@@ -819,12 +819,16 @@ fieldset.field {
 }
 .exercise__chip {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
   font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-accent-soft-text);
 }
 .exercise__prompt {
   margin: 0;
+  font-size: var(--text-lg);
   color: var(--color-text-muted);
 }
 .exercise__hanzi {

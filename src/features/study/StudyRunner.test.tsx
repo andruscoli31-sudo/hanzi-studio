@@ -117,7 +117,7 @@ describe('StudyRunner: giro, voto, carta successiva', () => {
     await waitFor(() => expect(document.querySelector('.exercise__back')).not.toBeNull());
   });
 
-  it('mostra il modo con il colore della competenza e il livello HSK', async () => {
+  it('mostra la pillola della competenza dentro la carta, senza riga sopra', async () => {
     await setup();
     const section = document.querySelector('section.session') as HTMLElement;
     const mode = section.dataset.mode;
@@ -136,9 +136,9 @@ describe('StudyRunner: giro, voto, carta successiva', () => {
       return el as HTMLElement;
     });
     expect(pill.textContent?.length).toBeGreaterThan(0);
-    expect(document.querySelector('.session__mode')?.textContent).toMatch(
-      /HSK[1-9]|senza livello/,
-    );
+    // La domanda sta dentro la carta, accanto alla pillola: niente riga sopra.
+    expect(document.querySelector('.session__mode')).toBeNull();
+    expect(pill.closest('.exercise')).toBeTruthy();
   });
 
   it('il voto 3 da tastiera mostra subito la carta successiva e scrive in sottofondo', async () => {

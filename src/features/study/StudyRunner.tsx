@@ -840,21 +840,6 @@ export function StudyRunner({
           </p>
         </div>
         {header}
-        {exercise && (
-          <p className="session__mode">
-            <span className="session__pill">
-              {t(`study.competency.${exercise.competency}`)}
-            </span>{' '}
-            <span className="muted small">
-              {t('study.modeLine', {
-                name: t(`study.competencyHint.${exercise.competency}`),
-                meta: exercise.lemma.hskLevel
-                  ? `HSK${exercise.lemma.hskLevel}`
-                  : t('study.noLevel'),
-              })}
-            </span>
-          </p>
-        )}
         <progress
           value={stats.seen}
           max={Math.max(1, total)}
