@@ -3,6 +3,12 @@ import type { CharStrokes, Point } from './handwriting';
 
 /** Punti per tratto dopo il ricampionamento a distanza uguale (come nella vecchia app). */
 export const CLASSIC_SAMPLES = 5;
+/**
+ * I dati di hanzi-writer hanno l'asse y verso l'alto; sullo schermo è verso il basso.
+ * La vecchia app lo rovesciava (y' = 900 - y) quando costruiva i modelli: senza, i tratti verticali o obliqui si leggono al contrario.
+ */
+export const MODEL_Y_FLIP = 900;
+
 /** Costo di un tratto in più o in meno nell'allineamento. */
 const GAP = 0.35;
 /** Scarto massimo rispetto al primo candidato perché un esito sia «incerto» e non «errato». */
@@ -117,7 +123,11 @@ export function classicRank(
     if (seen.has(c.char)) continue;
     seen.add(c.char);
     if (Math.abs(c.medians.length - n) > tol && c.char !== target) continue;
-    const model = normalizeStrokes(c.medians.map((m) => resampleStroke(m)));
+    const model = normalizeStrokes(
+      c.medians.map((m) =>
+        resampleStroke(m.map((p) => ({ x: p.x, y: MODEL_Y_FLIP - p.y }))),
+      ),
+    );
     scored.push({ char: c.char, score: alignCost(shape, model) });
   }
   scored.sort((a, b) => a.score - b.score);
