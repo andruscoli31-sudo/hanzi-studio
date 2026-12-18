@@ -32,12 +32,41 @@ export function masteryOf(states: readonly Slice[]): Mastery {
   return { kind: 'learning', ratio: sum / COMPETENCIES.length };
 }
 
-const RED: [number, number, number] = [90, 20, 20];
-const LAUREL: [number, number, number] = [79, 122, 46];
+/** Tappe del colore graduale: rosso scuro → terracotta → ocra → verde alloro → oro (con più varietà che un semplice rosso-verde). */
+const STOPS: [number, [number, number, number]][] = [
+  [0, [122, 36, 36]],
+  [0.3, [184, 92, 44]],
+  [0.55, [196, 160, 58]],
+  [0.8, [79, 136, 70]],
+  [1, [212, 175, 55]],
+];
 
-/** Colore graduale da rosso scuro (0) a verde alloro (1). */
-export function learningColor(ratio: number): string {
+function stopColor(ratio: number): [number, number, number] {
   const r = Math.min(1, Math.max(0, ratio));
-  const mix = RED.map((v, i) => Math.round(v + (LAUREL[i] - v) * r));
-  return `rgb(${mix[0]}, ${mix[1]}, ${mix[2]})`;
+  for (let i = 1; i < STOPS.length; i++) {
+    const [b, cb] = STOPS[i];
+    const [a, ca] = STOPS[i - 1];
+    if (r <= b) {
+      const f = (r - a) / (b - a);
+      return [0, 1, 2].map((k) => Math.round(ca[k] + (cb[k] - ca[k]) * f)) as [
+        number,
+        number,
+        number,
+      ];
+    }
+  }
+  return STOPS[STOPS.length - 1][1];
+}
+
+/** Colore graduale della carta da rosso scuro (0) a oro (1), passando per verde alloro. */
+export function learningColor(ratio: number): string {
+  const [r, g, b] = stopColor(ratio);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+/** Colore del testo sulla carta: scuro sulle tinte chiare (ocra, verde alloro alto, oro). */
+export function learningInk(ratio: number): string {
+  const [r, g, b] = stopColor(ratio);
+  const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return lum > 0.55 ? '#1b1a19' : '#ffffff';
 }
