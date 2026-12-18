@@ -23,7 +23,7 @@ L'app resta offline-first: lo studio funziona senza rete in ogni dispositivo. La
 
 - Tabella `sync_events`: `seq` (identità generata), `user_id`, `event_id` (unico per utente), `device_id`, `payload` (JSON dell'evento), `created_at`. Nessun aggiornamento, nessuna cancellazione dal client.
 - Politiche RLS: ogni utente vede e scrive solo le proprie righe. Solo la chiave `anon` dal client, mai `service_role`.
-- Login con Supabase Auth. Senza login l'app funziona come oggi, senza sincronizzare.
+- Login con Supabase Auth, con Google come provider. Senza login l'app funziona come oggi, senza sincronizzare.
 
 ## Non incluso in questa fase
 
@@ -38,7 +38,7 @@ L'app resta offline-first: lo studio funziona senza rete in ogni dispositivo. La
 - Cambio di primario: richiede copia di sicurezza prima; test di ripristino.
 - Test: unità sulla coda e sull'applicazione ordinata degli eventi; end-to-end con due profili (primario e secondario).
 
-## Da decidere (bloccanti)
+## Decisioni prese
 
-1. Metodo di login: email con link magico, o Google? Le decisioni del porting dicevano «niente login email»: va aggiornata la decisione, se si sceglie l'email.
-2. Quale dispositivo è primario alla prima attivazione: quello in cui c'è l'archivio attuale.
+1. Login con Google (Supabase Auth). Le decisioni del documento di porting sono superate per questo tema e non le consideriamo.
+2. Primario: il dispositivo in cui si trova l'archivio al momento dell'attivazione. Cambiarlo richiede una copia di sicurezza e un'azione esplicita in Impostazioni.
