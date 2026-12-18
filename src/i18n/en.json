@@ -522,6 +522,15 @@
       "tratti": "Strokes (step-by-step guide, hanzi-writer)",
       "classica": "Classic (draw and check, stroke recognition)",
       "hint": "You can change it at any time; the next exercise uses the chosen mode."
+    },
+    "blocks": {
+      "look": "Look",
+      "study": "Review",
+      "goals": "Goals and HSK",
+      "writing": "Handwriting",
+      "reset": "Reset",
+      "storage": "Storage",
+      "backup": "Backup"
     }
   },
   "update": {

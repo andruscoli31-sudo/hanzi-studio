@@ -1,6 +1,8 @@
 // Schermata Impostazioni come nella vecchia app: registro con ricerca, profili e sezioni; in coda dati, backup, informazioni ed eliminazione.
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ChevronDown } from 'lucide-react';
 import { getAppInfo } from '../../app/appInfo';
 import { useOnlineStatus } from '../../app/useOnlineStatus';
 import { eseguiDiagnosticaStorage } from '../../data';
@@ -12,6 +14,16 @@ import { DangerZone } from './DangerZone';
 import { HskSettingsSection } from './HskSettingsSection';
 import { WritingModeSection } from './WritingModeSection';
 import { GoalsSettingsSection } from './GoalsSettingsSection';
+
+/** Blocco con titolo dentro una sezione: separa i gruppi di impostazioni che stavano tutti insieme. */
+function Block({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="settings-block">
+      <h4 className="settings-block__title">{title}</h4>
+      {children}
+    </div>
+  );
+}
 
 type StorageState = 'idle' | 'running' | 'ok' | 'error';
 
@@ -34,64 +46,99 @@ export function SettingsPage() {
 
       <RegistrySettings
         extras={{
-          asp: <LookExtras />,
+          asp: (
+            <Block title={t('settings.blocks.look')}>
+              <LookExtras />
+            </Block>
+          ),
           rip: (
             <>
-              <StudyExtras />
-              <SwipeExtra />
-              <GoalsSettingsSection />
-              <HskSettingsSection />
-              <WritingModeSection />
-              <SrsReset />
+              <Block title={t('settings.blocks.study')}>
+                <StudyExtras />
+                <SwipeExtra />
+              </Block>
+              <Block title={t('settings.blocks.goals')}>
+                <GoalsSettingsSection />
+                <HskSettingsSection />
+              </Block>
+              <Block title={t('settings.blocks.writing')}>
+                <WritingModeSection />
+              </Block>
+              <Block title={t('settings.blocks.reset')}>
+                <SrsReset />
+              </Block>
             </>
           ),
         }}
       />
 
-      <details className="settings-group">
-        <summary className="settings-group__summary">
-          <h2>{t('settings.groups.data')}</h2>
+      <details className="settings-section settings-group">
+        <summary className="settings-section__summary">
+          <span className="settings-section__title">{t('settings.groups.data')}</span>
+          <ChevronDown
+            aria-hidden="true"
+            size={20}
+            className="settings-section__chevron"
+          />
         </summary>
-        <StorageSection />
-        <BackupSection />
+        <div className="settings-section__body">
+          <Block title={t('settings.blocks.storage')}>
+            <StorageSection />
+          </Block>
+          <Block title={t('settings.blocks.backup')}>
+            <BackupSection />
+          </Block>
+        </div>
       </details>
 
-      <div className="card">
-        <h2>{t('settings.about.title')}</h2>
-        <dl className="info-list">
-          <dt>{t('settings.about.version')}</dt>
-          <dd className="mono">{info.version}</dd>
-          <dt>{t('settings.about.buildDate')}</dt>
-          <dd className="mono">{buildDate}</dd>
-          <dt>{t('settings.about.commit')}</dt>
-          <dd className="mono">{info.commit}</dd>
-          <dt>{t('settings.about.connection')}</dt>
-          <dd>{online ? t('settings.about.online') : t('settings.about.offline')}</dd>
-        </dl>
-      </div>
+      <details className="settings-section settings-group">
+        <summary className="settings-section__summary">
+          <span className="settings-section__title">{t('settings.about.title')}</span>
+          <ChevronDown
+            aria-hidden="true"
+            size={20}
+            className="settings-section__chevron"
+          />
+        </summary>
+        <div className="settings-section__body">
+          <div className="card">
+            <h2>{t('settings.about.title')}</h2>
+            <dl className="info-list">
+              <dt>{t('settings.about.version')}</dt>
+              <dd className="mono">{info.version}</dd>
+              <dt>{t('settings.about.buildDate')}</dt>
+              <dd className="mono">{buildDate}</dd>
+              <dt>{t('settings.about.commit')}</dt>
+              <dd className="mono">{info.commit}</dd>
+              <dt>{t('settings.about.connection')}</dt>
+              <dd>{online ? t('settings.about.online') : t('settings.about.offline')}</dd>
+            </dl>
+          </div>
 
-      <div className="card">
-        <h2>{t('settings.storage.title')}</h2>
-        <p>{t('settings.storage.description')}</p>
-        <button
-          type="button"
-          className="button"
-          onClick={() => void provaStorage()}
-          disabled={storage === 'running'}
-        >
-          {storage === 'running'
-            ? t('settings.storage.running')
-            : t('settings.storage.run')}
-        </button>{' '}
-        <span role="status" aria-live="polite">
-          {storage === 'ok' && (
-            <span className="status--ok">{t('settings.storage.ok')}</span>
-          )}
-          {storage === 'error' && (
-            <span className="status--error">{t('settings.storage.error')}</span>
-          )}
-        </span>
-      </div>
+          <div className="card">
+            <h2>{t('settings.storage.title')}</h2>
+            <p>{t('settings.storage.description')}</p>
+            <button
+              type="button"
+              className="button"
+              onClick={() => void provaStorage()}
+              disabled={storage === 'running'}
+            >
+              {storage === 'running'
+                ? t('settings.storage.running')
+                : t('settings.storage.run')}
+            </button>{' '}
+            <span role="status" aria-live="polite">
+              {storage === 'ok' && (
+                <span className="status--ok">{t('settings.storage.ok')}</span>
+              )}
+              {storage === 'error' && (
+                <span className="status--error">{t('settings.storage.error')}</span>
+              )}
+            </span>
+          </div>
+        </div>
+      </details>
 
       <DangerZone />
     </section>
