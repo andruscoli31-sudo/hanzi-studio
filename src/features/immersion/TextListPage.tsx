@@ -65,7 +65,7 @@ export function TextListPage() {
 
   return (
     <section>
-      <h1>{t('nav.immersion')}</h1>
+      <h1 className="sr-only">{t('nav.immersion')}</h1>
       <p>{t('reader.intro')}</p>
       <p>
         <Link className="button" to="/immersione/nuovo">
