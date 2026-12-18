@@ -24,6 +24,7 @@ class FakeRemote implements RemoteBackupService {
     return () => {};
   }
   async signIn() {}
+  async signInWithGoogle() {}
   async signOut() {
     this.user = null;
   }

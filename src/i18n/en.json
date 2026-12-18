@@ -919,7 +919,8 @@
     "lemmaCount_other": "{{count}} lemmas",
     "restore": "Restore from this backup",
     "queuedOffline": "Offline: the backup is queued and will be sent when the connection returns.",
-    "queuedChanges": "Backup sent; there are newer changes, which will be sent shortly."
+    "queuedChanges": "Backup sent; there are newer changes, which will be sent shortly.",
+    "googleSignIn": "Sign in with Google"
   },
   "danger": {
     "title": "Permanent deletion",

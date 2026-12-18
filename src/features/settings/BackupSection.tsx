@@ -111,6 +111,26 @@ export function BackupSection() {
     <section className="card" aria-labelledby="backup-title">
       <h2 id="backup-title">{t('backup.title')}</h2>
       {!user ? (
+        <>
+          <button
+            type="button"
+            className="button button--google"
+            disabled={busy}
+            onClick={() => {
+              setBusy(true);
+              setMessage('');
+              const redirect = `${window.location.origin}${import.meta.env.BASE_URL}impostazioni`;
+              remote
+                .signInWithGoogle(redirect)
+                .catch((e: unknown) => setMessage(`${t('backup.signInError')} ${errorMessage(e)}`))
+                .finally(() => setBusy(false));
+            }}
+          >
+            {t('backup.googleSignIn')}
+          </button>
+        </>
+      ) : null}
+      {!user ? (
         <form className="form form--compact" onSubmit={(e) => void signIn(e)} noValidate>
           <p>{t('backup.signInHelp')}</p>
           <div className="field">
