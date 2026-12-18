@@ -1,3 +1,4 @@
+import { useWordSplitter } from '../../app/useWordSplitter';
 // Lettore: testo diviso in parole colorate per conoscenza, pinyin per frase, scheda laterale e aggiunta con pressione prolungata.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -68,9 +69,10 @@ export function ReaderView({
   const index = useMemo(() => buildWordIndex(lemmas), [lemmas]);
   const lemmaById = useMemo(() => new Map(lemmas.map((l) => [l.id, l])), [lemmas]);
   const statesByLemma = useMemo(() => groupStates(data?.states ?? []), [data]);
+  const splitter = useWordSplitter();
   const sentences = useMemo(
-    () => segmentText(body, index, { customWords, splitWords }),
-    [body, index, customWords, splitWords],
+    () => segmentText(body, index, { customWords, splitWords }, splitter),
+    [body, index, customWords, splitWords, splitter],
   );
   const meta = useMemo(
     () => textMetadata(sentences, lemmaById, statesByLemma, threshold),
