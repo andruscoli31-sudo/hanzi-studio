@@ -2116,6 +2116,22 @@
     "sentences": "Sentences and texts",
     "noSentences": "No sentence or text with this word",
     "etymology": "Etymology and curiosities",
-    "noEtymology": "No notes yet."
+    "noEtymology": "No notes yet.",
+    "anatomy": {
+      "none": "Anatomy not available for this character.",
+      "semantic": "Semantic",
+      "phonetic": "Phonetic",
+      "part": "Component",
+      "pictographic": "Pictographic character: no decomposition.",
+      "types": {
+        "pictophonetic": "Phonetic-semantic",
+        "ideographic": "Ideographic",
+        "pictographic": "Pictographic"
+      },
+      "hint": "Hint: {{hint}}",
+      "source": "Source: Make Me a Hanzi (see Sources and licences)",
+      "title": "Character anatomy",
+      "pictogram": "Pictogram"
+    }
   }
 }

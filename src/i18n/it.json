@@ -2116,6 +2116,22 @@
     "sentences": "Frasi e testi",
     "noSentences": "Nessuna frase o testo con questa parola",
     "etymology": "Etimologia e curiosità",
-    "noEtymology": "Nessuna nota ancora."
+    "noEtymology": "Nessuna nota ancora.",
+    "anatomy": {
+      "none": "Anatomia non disponibile per questo carattere.",
+      "semantic": "Semantico",
+      "phonetic": "Fonetico",
+      "part": "Componente",
+      "pictographic": "Carattere pittografico: nessuna scomposizione.",
+      "types": {
+        "pictophonetic": "Fonetico-semantico",
+        "ideographic": "Ideografico",
+        "pictographic": "Pittografico"
+      },
+      "hint": "Indizio: {{hint}}",
+      "source": "Fonte: Make Me a Hanzi (vedi Fonti e licenze)",
+      "title": "Anatomia del carattere",
+      "pictogram": "Pittogramma"
+    }
   }
 }
