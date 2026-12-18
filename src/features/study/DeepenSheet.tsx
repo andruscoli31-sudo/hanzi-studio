@@ -10,6 +10,7 @@ import type { Lemma } from '../../core/model';
 import type { ReadingText } from '../../core/reader';
 import { TonedPinyin } from '../../app/Pinyin';
 import { EtymologyPanel } from './EtymologyPanel';
+import { EvolutionPanel } from './EvolutionPanel';
 
 interface Props {
   lemma: Lemma;
@@ -181,6 +182,9 @@ export function DeepenSheet({ lemma: initial, onClose }: Props) {
             </li>
           ))}
         </ul>
+
+        <h2 className="deepen__h">{t('deepen.evolution.title')}</h2>
+        <EvolutionPanel word={current.simplified} />
 
         <h2 className="deepen__h">{t('deepen.anatomy.title')}</h2>
         <EtymologyPanel word={current.simplified} />

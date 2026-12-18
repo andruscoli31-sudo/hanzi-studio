@@ -2147,6 +2147,19 @@
       "phoneticExplain": "Hints at the pronunciation.",
       "partExplain": "Component of the character.",
       "readLicenses": "Read the licences"
+    },
+    "evolution": {
+      "timeline": "Timeline",
+      "pending": "Ancient forms for this period will arrive with the historical data source.",
+      "eras": {
+        "oracle": "Oracle bone",
+        "bronze": "Bronze",
+        "warring": "Warring States",
+        "seal": "Small seal",
+        "clerical": "Clerical",
+        "regular": "Regular"
+      },
+      "title": "Evolution over the centuries"
     }
   }
 }
