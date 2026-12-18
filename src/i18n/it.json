@@ -516,6 +516,12 @@
         }
       },
       "continue": "Continua"
+    },
+    "writingMode": {
+      "title": "Modalità di scrittura a mano",
+      "tratti": "Tratti (guida passo per passo, hanzi-writer)",
+      "classica": "Classica (disegna e controlla, riconoscimento dei tratti)",
+      "hint": "Puoi cambiarla in qualsiasi momento; l'esercizio successivo usa la modalità scelta."
     }
   },
   "update": {
@@ -1393,7 +1399,18 @@
     "differs": "{{char}} ({{pinyin}}) non è il carattere atteso: era {{expected}} ({{expectedPinyin}}).",
     "recognitionTime": "Riconoscimento: {{ms}} ms",
     "noData": "Dati dei tratti non disponibili per questo carattere (servono una volta in linea).",
-    "feedbackWrong": "Sbagliato. Il carattere corretto è {{word}} ({{pinyin}})."
+    "feedbackWrong": "Sbagliato. Il carattere corretto è {{word}} ({{pinyin}}).",
+    "classic": {
+      "charOf": "Carattere {{n}} di {{total}}",
+      "check": "Controlla",
+      "read": "Il riconoscitore ha letto",
+      "verdict": {
+        "ok": "✓ corretto",
+        "inc": "? incerto",
+        "no": "✗ errato",
+        "na": "– senza modello, controlla tu"
+      }
+    }
   },
   "production": {
     "prompt": {

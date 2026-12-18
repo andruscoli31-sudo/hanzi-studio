@@ -17,7 +17,7 @@ import type {
   WritingSentence,
   WritingWord,
 } from '../../core/writingExercise';
-import { WritingPad } from '../study/WritingPad';
+import { WritingArea } from '../study/WritingArea';
 
 type Step =
   | { kind: 'prepare' }
@@ -396,7 +396,7 @@ function ExerciseView({
           {sentence.pinyin}
         </p>
       )}
-      <WritingPad
+      <WritingArea
         word={sentence.word.zh}
         wordPinyin={sentence.word.pinyin}
         poolChars={[...new Set(pool.join('').split(''))]}

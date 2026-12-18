@@ -516,6 +516,12 @@
         }
       },
       "continue": "Continue"
+    },
+    "writingMode": {
+      "title": "Handwriting mode",
+      "tratti": "Strokes (step-by-step guide, hanzi-writer)",
+      "classica": "Classic (draw and check, stroke recognition)",
+      "hint": "You can change it at any time; the next exercise uses the chosen mode."
     }
   },
   "update": {
@@ -1393,7 +1399,18 @@
     "differs": "{{char}} ({{pinyin}}) is not the expected character: it was {{expected}} ({{expectedPinyin}}).",
     "recognitionTime": "Recognition: {{ms}} ms",
     "noData": "Stroke data not available for this character (needed once online).",
-    "feedbackWrong": "Wrong. The correct character is {{word}} ({{pinyin}})."
+    "feedbackWrong": "Wrong. The correct character is {{word}} ({{pinyin}}).",
+    "classic": {
+      "charOf": "Character {{n}} of {{total}}",
+      "check": "Check",
+      "read": "The recogniser read",
+      "verdict": {
+        "ok": "✓ correct",
+        "inc": "? uncertain",
+        "no": "✗ wrong",
+        "na": "– no model, check it yourself"
+      }
+    }
   },
   "production": {
     "prompt": {
