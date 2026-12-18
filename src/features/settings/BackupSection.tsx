@@ -122,7 +122,9 @@ export function BackupSection() {
               const redirect = `${window.location.origin}${import.meta.env.BASE_URL}impostazioni`;
               remote
                 .signInWithGoogle(redirect)
-                .catch((e: unknown) => setMessage(`${t('backup.signInError')} ${errorMessage(e)}`))
+                .catch((e: unknown) =>
+                  setMessage(`${t('backup.signInError')} ${errorMessage(e)}`),
+                )
                 .finally(() => setBusy(false));
             }}
           >
