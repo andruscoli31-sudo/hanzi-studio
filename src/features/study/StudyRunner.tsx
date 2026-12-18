@@ -27,6 +27,7 @@ import { errorMessage } from '../../core/errorMessage';
 import type { ArchiveRepository, ReviewInput } from '../../data/repository';
 import { ExerciseCard } from './ExerciseCard';
 import { LemmaSheet } from './LemmaSheet';
+import { DeepenSheet } from './DeepenSheet';
 import type { Phase } from './ExerciseCard';
 import { RatingBar } from './RatingBar';
 import { SessionSummary } from './SessionSummary';
@@ -191,6 +192,7 @@ export function StudyRunner({
   const suppressClick = useRef(false);
   /** Pressione prolungata sulla carta: foglio con le informazioni della parola. */
   const [sheetLemma, setSheetLemma] = useState<Lemma | null>(null);
+  const [deepenLemma, setDeepenLemma] = useState<Lemma | null>(null);
   const longPress = useRef<number | null>(null);
   const cancelLongPress = () => {
     if (longPress.current !== null) window.clearTimeout(longPress.current);
@@ -924,6 +926,13 @@ export function StudyRunner({
       </div>
       {saveIssue && <SaveIssue issue={saveIssue} onRetry={retryFailed} />}
 
+      {deepenLemma && (
+        <DeepenSheet
+          key={deepenLemma.id}
+          lemma={deepenLemma}
+          onClose={() => setDeepenLemma(null)}
+        />
+      )}
       {sheetLemma && (
         <LemmaSheet
           lemma={sheetLemma}
@@ -944,7 +953,7 @@ export function StudyRunner({
           <button
             type="button"
             className="session__deepen"
-            onClick={() => setSheetLemma(exercise.lemma)}
+            onClick={() => setDeepenLemma(exercise.lemma)}
           >
             {t('study.sheet.deepen')}
           </button>
