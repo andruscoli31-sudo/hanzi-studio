@@ -86,6 +86,7 @@ export function ArchiveListPage() {
 
   // Selezione di parole da copiare (testo semplice o prompt di impaginazione).
   const [selecting, setSelecting] = useState(false);
+  const [showProgress, setShowProgress] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [copyMsg, setCopyMsg] = useState('');
   const toggle = (id: string) =>
@@ -322,9 +323,14 @@ export function ArchiveListPage() {
         >
           {t('archive.favoritesOnly')}
         </button>
-        <Link to="/statistiche" className="button button--secondary button--stats">
+        <button
+          type="button"
+          className="button button--secondary button--stats"
+          aria-pressed={showProgress}
+          onClick={() => setShowProgress((v) => !v)}
+        >
           {t('archive.seeProgress')}
-        </Link>
+        </button>
         <button
           type="button"
           className="button button--secondary"
@@ -380,6 +386,7 @@ export function ArchiveListPage() {
           selected={selected}
           onToggle={toggleCard}
           masteryOf={masteryById}
+          showProgress={showProgress}
         />
       )}
     </section>
