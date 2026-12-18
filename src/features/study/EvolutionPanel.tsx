@@ -2,15 +2,11 @@
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-/** Epoche della scrittura cinese, in ordine cronologico. Le date seguono la divisione usata in letteratura. */
-export const ERAS = [
-  { key: 'oracle', date: '≈1300 a.C.' },
-  { key: 'bronze', date: '≈1000 a.C.' },
-  { key: 'warring', date: '≈476 a.C.' },
-  { key: 'seal', date: '≈221 a.C.' },
-  { key: 'clerical', date: '≈202 a.C.' },
-  { key: 'regular', date: '≈220 d.C.' },
-] as const;
+import sources from '../../data/evolution-sources.json';
+
+/** Fasi della fonte attiva. Una fonte alla volta: le date non si mescolano tra fonti diverse. */
+const SOURCE = sources.sources[0];
+const ERAS = SOURCE.eras;
 
 export function EvolutionPanel({ word }: { word: string }) {
   const { t } = useTranslation();
@@ -67,7 +63,7 @@ export function EvolutionPanel({ word }: { word: string }) {
             >
               <span className="evo__dot" aria-hidden="true" />
               <span className="evo__date">{e.date}</span>
-              <span className="evo__name">{t(`deepen.evolution.eras.${e.key}`)}</span>
+              <span className="evo__name">{e.label}</span>
             </button>
           );
         })}
@@ -78,8 +74,11 @@ export function EvolutionPanel({ word }: { word: string }) {
           {current}
         </span>
         <figcaption>
-          <strong>{t(`deepen.evolution.eras.${ERAS[era].key}`)}</strong>
+          <strong>{ERAS[era].label}</strong>
           <span className="muted small"> · {ERAS[era].date}</span>
+          <span className="evo__source muted small">
+            {t('deepen.evolution.source', { name: SOURCE.name })}
+          </span>
           <p className="evo__pending muted small">{t('deepen.evolution.pending')}</p>
         </figcaption>
       </figure>

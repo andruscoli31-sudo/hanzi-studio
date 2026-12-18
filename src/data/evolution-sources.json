@@ -1,0 +1,19 @@
+{
+  "_commento": "Fonti per la linea del tempo dell'evoluzione. Ogni fonte dichiara le proprie fasi; la linea mostra una fonte alla volta. Forme e immagini non ancora integrate.",
+  "sources": [
+    {
+      "id": "periodizzazione-standard",
+      "name": "Periodizzazione della scrittura cinese (riferimento usato in letteratura)",
+      "license": "da verificare per ogni fonte aggiunta",
+      "forms": false,
+      "eras": [
+        { "key": "oracle", "label": "Oracolare", "date": "≈1300 a.C." },
+        { "key": "bronze", "label": "Bronzo", "date": "≈1000 a.C." },
+        { "key": "warring", "label": "Stati combattenti", "date": "≈476 a.C." },
+        { "key": "seal", "label": "Sigillo piccolo", "date": "≈221 a.C." },
+        { "key": "clerical", "label": "Clerico", "date": "≈202 a.C." },
+        { "key": "regular", "label": "Regolare", "date": "≈220 d.C." }
+      ]
+    }
+  ]
+}
