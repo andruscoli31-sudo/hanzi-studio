@@ -2139,7 +2139,6 @@
       "title": "Character anatomy",
       "pictogram": "Pictogram",
       "boxes": "Characters of the word",
-      "script": "Choose the form",
       "script": "Script",
       "simplified": "Simplified",
       "traditional": "Traditional",
@@ -2163,5 +2162,15 @@
       "title": "Evolution over the centuries",
       "source": "Source: {{name}}"
     }
+  },
+  "radical": {
+    "title": "Radical",
+    "close": "Close",
+    "chars": "Characters with this radical",
+    "empty": "No data for this radical.",
+    "save": "Save to archive",
+    "alreadySaved": "Already in archive",
+    "words": "Words in your archive",
+    "noWords": "No word in your archive contains this radical."
   }
 }
