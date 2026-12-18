@@ -2373,3 +2373,206 @@ select.input {
 .bozze-vecchia__preview {
   width: 100%;
 }
+
+/* ---- Impostazioni (redesign): sezioni a schede, righe a due colonne, controlli a 44 px ---- */
+.settings-registry {
+  display: grid;
+  gap: var(--space-4);
+  font-variant-numeric: tabular-nums;
+}
+.settings-registry > .input[type='search'] {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 5;
+  min-height: 2.75rem;
+  width: 100%;
+}
+.settings-profiles {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+.settings-profiles__buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  width: fit-content;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.settings-profiles__buttons .button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 500;
+}
+.settings-profiles__buttons .button + .button {
+  border-left: 1px solid var(--color-border);
+}
+.settings-profiles__buttons .button[aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-text);
+  font-weight: 600;
+}
+
+.settings-section {
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+.settings-section > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 3.25rem;
+  padding: var(--space-3) var(--space-5);
+  cursor: pointer;
+  list-style: none;
+}
+.settings-section > summary::-webkit-details-marker {
+  display: none;
+}
+.settings-section > summary::after {
+  content: '▾';
+  color: var(--color-text-muted);
+  transition: transform 150ms ease;
+}
+.settings-section[open] > summary::after {
+  transform: rotate(180deg);
+}
+.settings-section > summary h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.settings-section > :not(summary) {
+  padding-inline: var(--space-5);
+}
+.settings-section__reset {
+  padding-block: var(--space-2) var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.settings-section > .settings-row:last-child {
+  padding-bottom: var(--space-5);
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, 18rem);
+  align-items: center;
+  column-gap: var(--space-5);
+  row-gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.settings-row > .settings-row__label,
+.settings-row > b {
+  grid-column: 1;
+  grid-row: 1;
+  font-weight: 600;
+}
+.settings-row
+  > :not(.settings-row__label):not(b):not(.field__hint):not(.settings-row__changed) {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  justify-self: end;
+  width: 100%;
+  max-width: 18rem;
+}
+.settings-row > .field__hint {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0;
+}
+.settings-row > .settings-row__changed {
+  grid-column: 1;
+  grid-row: 3;
+  justify-self: start;
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-text);
+  font-size: var(--text-xs);
+}
+.settings-row .input {
+  min-height: 2.75rem;
+  width: 100%;
+}
+.settings-row input[type='range'] {
+  accent-color: var(--color-accent);
+  width: 100%;
+}
+.settings-check {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+.settings-check input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  flex: none;
+  accent-color: var(--color-accent);
+}
+.settings-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+.settings-faces {
+  display: grid;
+  gap: var(--space-4);
+}
+.settings-order {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.settings-order li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.settings-order .button {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  justify-content: center;
+}
+
+/* Telefono: etichetta, aiuto e controllo uno sotto l'altro */
+@media (max-width: 47.99rem) {
+  .settings-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .settings-row
+    > :not(.settings-row__label):not(b):not(.field__hint):not(.settings-row__changed) {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+    max-width: none;
+  }
+  .settings-row > .field__hint,
+  .settings-row > .settings-row__changed {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
