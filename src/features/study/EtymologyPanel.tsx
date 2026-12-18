@@ -166,6 +166,37 @@ export function EtymologyPanel({ word }: { word: string }) {
         </div>
       </div>
 
+      {type === 'pictophonetic' && semantic && phonetic && (
+        <div className="anatomy__equation" aria-label={t('deepen.anatomy.equation')}>
+          <figure className="anatomy__eq-part anatomy__eq-part--sem">
+            <span className="hanzi" lang="zh-CN">
+              {semantic}
+            </span>
+            <figcaption>{t('deepen.anatomy.semantic')}</figcaption>
+          </figure>
+          <span className="anatomy__eq-op">+</span>
+          <figure className="anatomy__eq-part anatomy__eq-part--pho">
+            <span className="hanzi" lang="zh-CN">
+              {phonetic}
+            </span>
+            <figcaption>
+              {t('deepen.anatomy.phonetic')}
+              {index[phonetic] &&
+                Array.isArray(index[phonetic]) &&
+                (index[phonetic] as Entry)[5] && (
+                  <em> {(index[phonetic] as Entry)[5]}</em>
+                )}
+            </figcaption>
+          </figure>
+          <span className="anatomy__eq-op">=</span>
+          <figure className="anatomy__eq-result">
+            <span className="hanzi" lang="zh-CN">
+              {shown(current)}
+            </span>
+          </figure>
+        </div>
+      )}
+
       <h3 className="anatomy__h">{t('deepen.anatomy.components')}</h3>
       <div className="anatomy__parts">
         {type === 'pictophonetic' && semantic && phonetic && (
