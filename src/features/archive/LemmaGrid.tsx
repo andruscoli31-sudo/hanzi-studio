@@ -1,21 +1,13 @@
-// Griglia dell'archivio: zoom cambia le righe (zoom out = più righe); cursore in basso per scorrere in orizzontale.
+// Griglia dell'archivio: tre righe fisse che scorrono in orizzontale con il cursore; i colori di avanzamento si attivano con «Vedi i progressi».
 import { useMemo, useRef, useState } from 'react';
-import type { CSSProperties, PointerEvent, WheelEvent, UIEvent } from 'react';
+import type { UIEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Minus, Plus, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { useData } from '../../app/DataContext';
 import { Pinyin } from '../../app/Pinyin';
 import { SyntheticVoiceButton } from '../../app/SyntheticVoiceButton';
-import {
-  cardRemForRows,
-  clampRows,
-  columnCount,
-  ROWS_DEFAULT,
-  ROWS_MAX,
-  ROWS_MIN,
-  rowsForPinch,
-} from '../../core/archiveGrid';
+import { cardRemForRows, columnCount, ROWS_DEFAULT } from '../../core/archiveGrid';
 import { learningColor, learningInk } from '../../core/mastery';
 import type { Mastery } from '../../core/mastery';
 import { meaningList } from '../../core/lemmaText';
@@ -26,9 +18,13 @@ interface LemmaGridProps {
   categoryName: (categoryId: string | null) => string | null;
   selected: Set<string>;
   onToggle: (id: string) => void;
-  /** Padronanza di ogni parola: decide il colore della carta. */
+  /** Padronanza di ogni parola: usata solo se «Vedi i progressi» è attivo. */
   masteryOf: (id: string) => Mastery;
+  /** Se falso, tutte le carte restano neutre. */
+  showProgress: boolean;
 }
+
+const ROWS = ROWS_DEFAULT;
 
 export function LemmaGrid({
   items,
@@ -36,39 +32,12 @@ export function LemmaGrid({
   selected,
   onToggle,
   masteryOf,
+  showProgress,
 }: LemmaGridProps) {
   const { t } = useTranslation();
   const { repo } = useData();
-  const [rows, setRows] = useState(ROWS_DEFAULT);
   const [scroll, setScroll] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const pointers = useRef(new Map<number, { x: number; y: number }>());
-  const pinch = useRef<{ startRows: number; startDist: number } | null>(null);
-
-  const dist = () => {
-    const [a, b] = [...pointers.current.values()];
-    return Math.hypot(a.x - b.x, a.y - b.y);
-  };
-  const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.current.size === 2)
-      pinch.current = { startRows: rows, startDist: dist() };
-  };
-  const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!pointers.current.has(e.pointerId)) return;
-    pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.current.size === 2 && pinch.current)
-      setRows(rowsForPinch(pinch.current.startRows, pinch.current.startDist, dist()));
-  };
-  const onUp = (e: PointerEvent<HTMLDivElement>) => {
-    pointers.current.delete(e.pointerId);
-    if (pointers.current.size < 2) pinch.current = null;
-  };
-  const onWheel = (e: WheelEvent<HTMLDivElement>) => {
-    if (!e.ctrlKey) return;
-    e.preventDefault();
-    setRows((r) => clampRows(r + (e.deltaY < 0 ? -1 : 1)));
-  };
 
   const onScroll = (e: UIEvent<HTMLDivElement>) => {
     const el = e.currentTarget;
@@ -82,44 +51,18 @@ export function LemmaGrid({
     setScroll(value);
   };
 
-  const cols = useMemo(() => columnCount(items.length, rows), [items.length, rows]);
-  const cardRem = cardRemForRows(rows);
+  const cols = useMemo(() => columnCount(items.length, ROWS), [items.length]);
+  const cardRem = cardRemForRows(ROWS);
 
   return (
     <div className="lemma-grid-wrap">
-      <div className="lemma-grid-zoom muted small">
-        <button
-          type="button"
-          className="icon-button"
-          aria-label={t('archive.grid.zoomOut')}
-          disabled={rows >= ROWS_MAX}
-          onClick={() => setRows((r) => clampRows(r + 1))}
-        >
-          <Minus aria-hidden="true" size={16} />
-        </button>
-        <span>{t('archive.grid.rows', { count: rows })}</span>
-        <button
-          type="button"
-          className="icon-button"
-          aria-label={t('archive.grid.zoomIn')}
-          disabled={rows <= ROWS_MIN}
-          onClick={() => setRows((r) => clampRows(r - 1))}
-        >
-          <Plus aria-hidden="true" size={16} />
-        </button>
-        <span>· {t('archive.grid.columns', { count: cols })}</span>
-      </div>
+      <p className="muted small">{t('archive.grid.columns', { count: cols })}</p>
       <div
         ref={scrollRef}
         className="lemma-grid"
         role="list"
         aria-label={t('archive.listLabel')}
-        style={{ ['--card-w' as string]: `${cardRem}rem`, ['--rows' as string]: rows }}
-        onPointerDown={onDown}
-        onPointerMove={onMove}
-        onPointerUp={onUp}
-        onPointerCancel={onUp}
-        onWheel={onWheel}
+        style={{ ['--card-w' as string]: `${cardRem}rem`, ['--rows' as string]: ROWS }}
         onScroll={onScroll}
       >
         {items.map((item) => {
@@ -127,8 +70,7 @@ export function LemmaGrid({
           const favorite = Boolean(lemma.favorite);
           const isSelected = selected.has(lemma.id);
           const cat = categoryName(lemma.categoryId);
-          const mastery = masteryOf(lemma.id);
-          const cardClass = `vcard vcard--${mastery.kind}`;
+          const mastery: Mastery = showProgress ? masteryOf(lemma.id) : { kind: 'none' };
           const background =
             mastery.kind === 'learning' ? learningColor(mastery.ratio) : undefined;
           const ink =
@@ -137,12 +79,12 @@ export function LemmaGrid({
             <div
               key={lemma.id}
               role="listitem"
-              className={cardClass}
+              className={`vcard vcard--${mastery.kind}`}
               data-selected={isSelected}
               data-mastery={mastery.kind}
               style={
                 background
-                  ? ({ background, ['--ink' as string]: ink } as CSSProperties)
+                  ? ({ background, ['--ink' as string]: ink } as React.CSSProperties)
                   : undefined
               }
             >
