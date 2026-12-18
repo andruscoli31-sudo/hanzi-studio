@@ -3699,3 +3699,51 @@ main,
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
+
+/* Confronto della scrittura: sopra il tuo disegno identico, sotto il carattere digitale (verde = simile, rosso = sbagliato). */
+.writing__compare {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  overflow-x: auto;
+}
+.writing__pair {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  flex: none;
+}
+.writing__compare--single .writing__pair {
+  flex-direction: row;
+  gap: var(--space-3);
+}
+.writing__mine {
+  width: 4.5rem;
+  height: 4.5rem;
+  color: var(--color-text);
+  border: 1px dashed var(--color-border);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+}
+.writing__compare--single .writing__mine {
+  width: 7rem;
+  height: 7rem;
+}
+.writing__digital {
+  font-size: 2.6rem;
+  line-height: 1.1;
+  font-weight: 600;
+}
+.writing__compare--single .writing__digital {
+  font-size: 4.5rem;
+}
+.writing__pair[data-tone='good'] .writing__digital {
+  color: #2e9d5b;
+}
+.writing__pair[data-tone='bad'] .writing__digital {
+  color: #d64545;
+}

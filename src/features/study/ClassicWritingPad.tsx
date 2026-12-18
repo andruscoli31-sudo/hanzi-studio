@@ -33,6 +33,8 @@ interface CharResult {
   rank: ClassicRank | null;
   /** Dato per buono dallo studente con «Era giusto». */
   accepted: boolean;
+  /** Tratti disegnati, copiati com'erano al controllo (per il confronto visivo). */
+  drawn: Point[][];
 }
 
 export function ClassicWritingPad({
@@ -142,7 +144,11 @@ export function ClassicWritingPad({
     const hasModel = pool.some((p) => p.char === ch);
     const verdict: Verdict = hasModel ? classicVerdict(rank) : 'na';
     setResults((prev) =>
-      prev.map((r, i) => (i === index ? { verdict, rank, accepted: false } : r)),
+      prev.map((r, i) =>
+        i === index
+          ? { verdict, rank, accepted: false, drawn: current().map((st) => st.slice()) }
+          : r,
+      ),
     );
     // Dopo il controllo si passa al carattere successivo, se c'è.
     if (index + 1 < chars.length) goTo(index + 1);
@@ -254,32 +260,42 @@ export function ClassicWritingPad({
       )}
 
       {results.some((r) => r !== undefined) && (
-        <div className="writing__result" role="status">
-          {results.map((r, i) =>
-            r ? (
-              <p key={i}>
-                <span lang="zh-CN" style={{ fontSize: 28 }}>
+        <div
+          className={`writing__compare${chars.length === 1 ? ' writing__compare--single' : ''}`}
+          role="status"
+          aria-label={t('writing.classic.compareLabel')}
+        >
+          {results.map((r, i) => {
+            if (!r) return null;
+            const good = r.accepted || r.verdict === 'ok';
+            const bad = !good && (r.verdict === 'inc' || r.verdict === 'no');
+            const tone = good ? 'good' : bad ? 'bad' : 'neutral';
+            return (
+              <div key={i} className="writing__pair" data-tone={tone}>
+                <svg
+                  className="writing__mine"
+                  viewBox={`0 0 ${size} ${size}`}
+                  role="img"
+                  aria-label={t('writing.classic.mine')}
+                >
+                  {r.drawn.map((stroke, k) => (
+                    <polyline
+                      key={k}
+                      points={stroke.map((p) => `${p.x},${p.y}`).join(' ')}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={size / 22}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  ))}
+                </svg>
+                <span className="writing__digital hanzi" lang="zh-CN">
                   {chars[i]}
-                </span>{' '}
-                {t(`writing.classic.verdict.${r.accepted ? 'ok' : r.verdict}`)}
-                {!r.accepted &&
-                  r.verdict !== 'ok' &&
-                  r.rank &&
-                  r.rank.ranked.length > 0 && (
-                    <>
-                      {' · '}
-                      {t('writing.classic.read')}:{' '}
-                      <span lang="zh-CN">
-                        {r.rank.ranked
-                          .slice(0, 3)
-                          .map((c) => c.char)
-                          .join(' ')}
-                      </span>
-                    </>
-                  )}
-              </p>
-            ) : null,
-          )}
+                </span>
+              </div>
+            );
+          })}
         </div>
       )}
 
