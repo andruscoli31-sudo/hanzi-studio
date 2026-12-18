@@ -2,6 +2,7 @@
 import { COMPETENCIES } from './model';
 import type { Competency, Lemma, ReviewRecord, SrsState } from './model';
 import { masteryOf } from './mastery';
+import { AI_PATTERN } from './aiImport';
 
 export const BRAIN_SCHEMA = 'hanzi-studio/analysis@1';
 export const BRAIN_IMPORT_SCHEMA = 'hanzi-studio/import@1';
@@ -214,7 +215,8 @@ export function buildBrainPrompt(
   );
   return [
     `Sei un tutor di cinese mandarino per uno studente italiano (caratteri semplificati, pinyin con i toni).`,
-    `Ti invio l'analisi del suo studio e le sue scelte. Crea materiale di studio ricco e mirato alle sue carenze, e restituiscilo in UN SOLO blocco JSON con schema "${BRAIN_IMPORT_SCHEMA}".`,
+    `Ti invio l'analisi del suo studio e le sue scelte. Crea materiale di studio ricco e mirato alle sue carenze, seguendo ESATTAMENTE questo pattern di risposta:`,
+    AI_PATTERN,
     ``,
     `Intensità scelta: ${plan.intensity}.`,
     `Materiali da creare (quantità esatte):`,

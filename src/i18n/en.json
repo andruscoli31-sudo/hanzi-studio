@@ -1958,6 +1958,56 @@
     },
     "preparing": "Preparing the document…",
     "ready": "All set.",
-    "backHome": "Back to home"
+    "backHome": "Back to home",
+    "import": "Import the AI answer"
+  },
+  "aiImport": {
+    "title": "Import the AI answer",
+    "intro": "Paste the AI answer here. We check every item before saving; invalid ones stay out, with the reason.",
+    "pattern": "Pattern for the AI",
+    "copyPattern": "Copy the pattern",
+    "paste": "AI answer",
+    "check": "Check",
+    "preview": "Preview",
+    "rejected": "Not imported ({{count}})",
+    "save": "Save to sections",
+    "saved": "Saved {{count}} items.",
+    "skipped": "Already in the archive, not changed: {{words}}.",
+    "backToBrain": "Back to Brain",
+    "error": {
+      "noJson": "No JSON found in the text.",
+      "badJson": "The JSON cannot be read: check commas and brackets.",
+      "badSchema": "The schema is not hanzi-studio/import@1.",
+      "noItems": "The items list is missing."
+    },
+    "reason": {
+      "notObject": "not an object",
+      "unknownKind": "unknown item type",
+      "badId": "invalid id",
+      "missingText": "incomplete text",
+      "missingSentence": "incomplete sentence",
+      "missingExercise": "incomplete exercise",
+      "badExerciseType": "unknown exercise type",
+      "badOptions": "multiple choice without at least two options",
+      "answerNotInOptions": "the answer is not among the options",
+      "missingGrammar": "incomplete grammar card",
+      "missingEtymology": "incomplete etymology",
+      "missingCuriosity": "incomplete curiosity",
+      "missingLemma": "incomplete word",
+      "missingGreeting": "incomplete greeting"
+    }
+  },
+  "materials": {
+    "unknown": "Section not found.",
+    "empty": "No material yet. When you import an AI answer, it appears here.",
+    "section": {
+      "texts": "Texts",
+      "sentences": "Sentences",
+      "exercises": "Exercises",
+      "grammar": "Grammar",
+      "etymology": "Etymology",
+      "curiosities": "Curiosities",
+      "words": "Words"
+    }
   }
 }

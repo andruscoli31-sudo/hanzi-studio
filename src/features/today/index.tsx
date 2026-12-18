@@ -58,6 +58,14 @@ export function TodayPage() {
   useEffect(() => {
     void repo.autoAddHskWords();
   }, [repo]);
+  // Frase di benvenuto personalizzata dall'IA, se importata.
+  const { data: greetingSetting } = useRepoQuery(
+    (r) =>
+      r.getSetting<Record<string, { zh: string; pinyin: string; it: string }>>(
+        'home.greeting',
+      ),
+    [],
+  );
   const { data: autoAdded } = useRepoQuery(
     (r) => r.getSetting<HskAutoAddSummary>('hsk.autoAdd.last'),
     [],
@@ -128,6 +136,16 @@ export function TodayPage() {
   return (
     <section>
       <h1>{greeting}</h1>
+      {greetingSetting && (
+        <p className="greeting-line" data-testid="greeting-line">
+          <span lang="zh-CN">
+            {greetingSetting[greetingKey(new Date().getHours())]?.zh}
+          </span>{' '}
+          <span className="muted">
+            {greetingSetting[greetingKey(new Date().getHours())]?.it}
+          </span>
+        </p>
+      )}
 
       {home && data && (
         <HomeOverview

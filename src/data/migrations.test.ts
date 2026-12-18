@@ -10,7 +10,7 @@ import {
   SCHEMA_V5,
   SCHEMA_V6,
   SCHEMA_V7,
-  SCHEMA_V9,
+  SCHEMA_V10,
   SCHEMA_VERSION,
 } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
@@ -80,9 +80,9 @@ describe('migrazioni dello schema', () => {
   it('lo schema attuale ha ripasso, legacyId, testi (v6), audio delle frasi (v7), grammatica (v8) e lista HSK (v9)', async () => {
     const db = new HanziDb('test-migr-v4-now');
     await db.open();
-    expect(SCHEMA_VERSION).toBe(9);
+    expect(SCHEMA_VERSION).toBe(10);
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V9).sort());
+    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V10).sort());
     for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
       expect(db.table(table).schema.idxByName.legacyId).toBeDefined();
     }

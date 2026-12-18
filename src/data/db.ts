@@ -1,4 +1,5 @@
 // Database locale IndexedDB gestito con Dexie: tabelle, indici e versione dello schema.
+import type { AiItemRecord } from '../core/aiImport';
 import Dexie from 'dexie';
 import type { PromiseExtended, Table } from 'dexie';
 import { loadHskIndex } from './hskList';
@@ -30,7 +31,7 @@ import type {
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 9;
+export const SCHEMA_VERSION = 10;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -111,6 +112,12 @@ export const SCHEMA_V8 = {
  */
 export const SCHEMA_V9 = SCHEMA_V8;
 
+/** Schema versione 10: materiale creato dall'IA (testi, frasi, esercizi, grammatica, etimologia, curiosità). Tabella nuova, nessuna migrazione. */
+export const SCHEMA_V10 = {
+  ...SCHEMA_V9,
+  aiItems: 'id, section, importedAt',
+} as const;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -126,6 +133,7 @@ export class HanziDb extends Dexie {
   texts!: Table<ReadingText, string>;
   grammarStates!: Table<GrammarState, string>;
   grammarReviews!: Table<GrammarReview, string>;
+  aiItems!: Table<AiItemRecord, string>;
 
   constructor(name = DB_NAME) {
     super(name);
@@ -138,6 +146,7 @@ export class HanziDb extends Dexie {
     this.version(7).stores(SCHEMA_V7).upgrade(upgradeV6toV7);
     this.version(8).stores(SCHEMA_V8).upgrade(upgradeV7toV8);
     this.version(9).stores(SCHEMA_V9).upgrade(upgradeV8toV9);
+    this.version(10).stores(SCHEMA_V10);
   }
 
   private prepared: Promise<void> | null = null;

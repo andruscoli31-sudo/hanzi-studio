@@ -52,12 +52,12 @@ describe('migrazione v8 → v9 (lista HSK 3.0)', () => {
     const { inList, index } = await populateV8(name);
     const db = new HanziDb(name);
     await db.open();
-    expect(db.verno).toBe(9);
+    expect(db.verno).toBe(10);
 
     // Copia di sicurezza fatta prima di migrare, con tutte le 1.244 parole com'erano.
     const backups = await listPreMigrationBackups();
     expect(backups).toHaveLength(1);
-    expect(backups[0]).toMatchObject({ fromVersion: 8, toVersion: 9 });
+    expect(backups[0]).toMatchObject({ fromVersion: 8, toVersion: 10 });
     expect(backups[0].counts.lemmas).toBe(1244);
 
     const lemmas = await db.lemmas.toArray();
