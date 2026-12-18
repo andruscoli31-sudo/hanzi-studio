@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BLACK_HOLE_MS, SPIT_MS } from './blackHoleTiming';
+import { SPIT_MS } from './blackHoleTiming';
+import { createBlackHoleExperience } from './blackHoleExperience';
+import type { BlackHoleHandle } from './blackHoleExperience';
 
 const BRAIN_PATH = '/brain';
 
@@ -22,9 +24,9 @@ export function BlackHole({ spit = false }: { spit?: boolean }) {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const [entering, setEntering] = useState(false);
-  const timer = useRef<number | undefined>(undefined);
+  const experience = useRef<BlackHoleHandle | null>(null);
 
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => () => experience.current?.destroy(), []);
 
   const reduceMotion = () =>
     window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
@@ -32,10 +34,13 @@ export function BlackHole({ spit = false }: { spit?: boolean }) {
   const enter = () => {
     if (entering) return;
     if (reduceMotion()) return navigate(BRAIN_PATH);
-    // Vibrazione a turbolenze mentre tutto viene risucchiato.
-    navigator.vibrate?.([50, 30, 90, 40, 140, 30, 220, 60, 320]);
     setEntering(true);
-    timer.current = window.setTimeout(() => navigate(BRAIN_PATH), BLACK_HOLE_MS);
+    // Lo schermo viene fotografato, frammentato e risucchiato nel buco nero; poi si va a Brain.
+    experience.current = createBlackHoleExperience({
+      root: document.getElementById('root') ?? document.body,
+      onComplete: () => navigate(BRAIN_PATH),
+    });
+    experience.current.start();
   };
 
   return (
