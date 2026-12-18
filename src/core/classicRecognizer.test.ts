@@ -40,4 +40,14 @@ describe('riconoscitore classico', () => {
   it('nessun tratto: nessun candidato', () => {
     expect(classicRank([], pool, '十').ranked).toHaveLength(0);
   });
+
+  it('legge i tratti obliqui nel verso giusto (asse y dei dati rovesciato come nella vecchia app)', () => {
+    const slash: CharStrokes = { char: '丿', medians: [line(0, 0, 1000, 1000)] };
+    const backslash: CharStrokes = { char: '丶', medians: [line(0, 1000, 1000, 0)] };
+    // Sullo schermo (y verso il basso) un tratto che sale da sinistra a destra: «/».
+    const drawn = [line(0, 1000, 1000, 0)];
+    const r = classicRank(drawn, [backslash, slash], '丿');
+    expect(r.ranked[0].char).toBe('丿');
+    expect(classicVerdict(r)).toBe('ok');
+  });
 });

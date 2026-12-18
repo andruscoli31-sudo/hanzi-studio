@@ -71,6 +71,7 @@ test('ripasso infinito: revisioni extra contate a parte, senza toccare lo stato'
 test('scrittura (produzione): giusta, sbagliata, da verificare e contestata', async ({
   page,
 }) => {
+  await page.addInitScript(() => window.localStorage.setItem('writing.mode', 'strokes'));
   await seed(page, {
     lemmas: 4,
     withStates: { count: 4, competencies: ['recognition'], dueOffsetMs: 5 * 86_400_000 },
