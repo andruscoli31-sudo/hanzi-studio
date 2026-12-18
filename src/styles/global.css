@@ -4096,3 +4096,19 @@ main,
   margin: 0.4rem 0 0;
   max-width: 28ch;
 }
+
+/* Doppia analisi: semplificato e tradizionale, una sotto l'altra, con etichetta. */
+.anatomy__forma {
+  display: grid;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+}
+.anatomy__forma-label {
+  justify-self: start;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}

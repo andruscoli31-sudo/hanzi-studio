@@ -1,4 +1,4 @@
-// Anatomia del carattere nell'approfondimento: una casella per carattere della parola; toccandola si vedono componenti e significato.
+// Anatomia del carattere nell'approfondimento: caselle per carattere della parola; per ciascuno si vedono la scomposizione semplificata e, se esiste, quella tradizionale.
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -33,6 +33,10 @@ function loadIndex(): Promise<Index> {
 const toTraditional = OpenCC.Converter({ from: 'cn', to: 't' });
 /** Caratteri di descrizione della struttura (IDS, U+2FF0–U+2FFF) e segnaposto da togliere. */
 const isStructure = (ch: string) => /[\u2FF0-\u2FFF]/.test(ch) || ch === '？';
+const entryOf = (index: Index, ch: string): Entry | null => {
+  const e = index[ch];
+  return Array.isArray(e) ? e : null;
+};
 
 function Casella({
   ch,
@@ -68,8 +72,7 @@ function Parte({
   role: string;
   explain: string;
 }) {
-  const e = index[ch];
-  const entry = Array.isArray(e) ? e : null;
+  const entry = entryOf(index, ch);
   return (
     <div className="anatomy__part">
       <span className="anatomy__part-char hanzi" lang="zh-CN">
@@ -85,89 +88,31 @@ function Parte({
   );
 }
 
-export function EtymologyPanel({ word }: { word: string }) {
+/** Scomposizione di una singola forma (semplificata o tradizionale). */
+function Forma({
+  label,
+  ch,
+  entry,
+  index,
+}: {
+  label: string;
+  ch: string;
+  entry: Entry;
+  index: Index;
+}) {
   const { t } = useTranslation();
-  const [index, setIndex] = useState<Index | null>(cache);
-  const [script, setScript] = useState<'simp' | 'trad'>('simp');
-  const [picked, setPicked] = useState(0);
-  const chars = useMemo(() => [...word].filter((c) => /\p{Script=Han}/u.test(c)), [word]);
-
-  useEffect(() => {
-    let alive = true;
-    void loadIndex().then((idx) => {
-      if (alive) setIndex(idx);
-    });
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  if (chars.length === 0) return null;
-  if (!index) return <p className="muted small">{t('common.loading')}</p>;
-  // Niente sezione se il carattere non ha dati: nessuna schermata vuota.
-  const probe = chars[Math.min(picked, chars.length - 1)];
-  if (!Array.isArray(index[toTraditional(probe)]) && !Array.isArray(index[probe]))
-    return null;
-
-  const i = Math.min(picked, chars.length - 1);
-  const current = chars[i];
-  const shown = (c: string) => (script === 'trad' ? toTraditional(c) : c);
-  // La storia del carattere sta spesso nella forma tradizionale: se esiste, quella ha la voce.
-  const traditionalForm = toTraditional(current);
-  const e = Array.isArray(index[traditionalForm])
-    ? index[traditionalForm]
-    : index[current];
-  const entry = Array.isArray(e) ? e : null;
-  const [type, phonetic, semantic, hint, decomposition, pinyin, definition] = entry ?? [];
-
+  const [type, phonetic, semantic, hint, decomposition, pinyin, definition] = entry;
   const parts =
     type === 'ideographic' && decomposition
       ? [...decomposition].filter((c) => !isStructure(c) && /\p{Script=Han}/u.test(c))
       : [];
 
   return (
-    <div className="anatomy" data-testid="anatomy">
-      <h2 className="deepen__h">{t('deepen.anatomy.title')}</h2>
-      <div className="anatomy__toolbar">
-        <div
-          className="anatomy__boxes"
-          role="group"
-          aria-label={t('deepen.anatomy.boxes')}
-        >
-          {chars.map((c, k) => (
-            <Casella
-              key={`${c}-${k}`}
-              ch={shown(c)}
-              active={k === i}
-              onPick={() => setPicked(k)}
-            />
-          ))}
-        </div>
-        <div
-          className="anatomy__script"
-          role="group"
-          aria-label={t('deepen.anatomy.script')}
-        >
-          <button
-            type="button"
-            aria-pressed={script === 'simp'}
-            onClick={() => setScript('simp')}
-          >
-            {t('deepen.anatomy.simplified')}
-          </button>
-          <button
-            type="button"
-            aria-pressed={script === 'trad'}
-            onClick={() => setScript('trad')}
-          >
-            {t('deepen.anatomy.traditional')}
-          </button>
-        </div>
-      </div>
-
+    <section className="anatomy__forma" aria-label={label}>
+      <span className="anatomy__forma-label">{label}</span>
       <div className="anatomy__head">
         <span className="anatomy__big hanzi" lang="zh-CN">
-          {shown(current)}
+          {ch}
         </span>
         <div>
           {pinyin && <TonedPinyin text={pinyin} />}
@@ -190,17 +135,13 @@ export function EtymologyPanel({ word }: { word: string }) {
             </span>
             <figcaption>
               {t('deepen.anatomy.phonetic')}
-              {index[phonetic] &&
-                Array.isArray(index[phonetic]) &&
-                (index[phonetic] as Entry)[5] && (
-                  <em> {(index[phonetic] as Entry)[5]}</em>
-                )}
+              {entryOf(index, phonetic)?.[5] && <em> {entryOf(index, phonetic)?.[5]}</em>}
             </figcaption>
           </figure>
           <span className="anatomy__eq-op">=</span>
           <figure className="anatomy__eq-result">
             <span className="hanzi" lang="zh-CN">
-              {shown(current)}
+              {ch}
             </span>
           </figure>
         </div>
@@ -245,6 +186,66 @@ export function EtymologyPanel({ word }: { word: string }) {
             <span className="anatomy__hint">{t('deepen.anatomy.hint', { hint })}</span>
           )}
         </p>
+      )}
+    </section>
+  );
+}
+
+export function EtymologyPanel({ word }: { word: string }) {
+  const { t } = useTranslation();
+  const [index, setIndex] = useState<Index | null>(cache);
+  const [picked, setPicked] = useState(0);
+  const chars = useMemo(() => [...word].filter((c) => /\p{Script=Han}/u.test(c)), [word]);
+
+  useEffect(() => {
+    let alive = true;
+    void loadIndex().then((idx) => {
+      if (alive) setIndex(idx);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  if (chars.length === 0) return null;
+  if (!index) return <p className="muted small">{t('common.loading')}</p>;
+  const i = Math.min(picked, chars.length - 1);
+  const current = chars[i];
+  const trad = toTraditional(current);
+  const simpEntry = entryOf(index, current);
+  const tradEntry = trad !== current ? entryOf(index, trad) : null;
+  // Niente sezione se il carattere non ha dati in nessuna delle due forme.
+  if (!simpEntry && !tradEntry) return null;
+
+  return (
+    <div className="anatomy" data-testid="anatomy">
+      <h2 className="deepen__h">{t('deepen.anatomy.title')}</h2>
+      <div className="anatomy__boxes" role="group" aria-label={t('deepen.anatomy.boxes')}>
+        {chars.map((c, k) => (
+          <Casella
+            key={`${c}-${k}`}
+            ch={c}
+            active={k === i}
+            onPick={() => setPicked(k)}
+          />
+        ))}
+      </div>
+
+      {simpEntry && (
+        <Forma
+          label={t('deepen.anatomy.simplified')}
+          ch={current}
+          entry={simpEntry}
+          index={index}
+        />
+      )}
+      {tradEntry && (
+        <Forma
+          label={t('deepen.anatomy.traditional')}
+          ch={trad}
+          entry={tradEntry}
+          index={index}
+        />
       )}
 
       <p className="anatomy__source small muted">
