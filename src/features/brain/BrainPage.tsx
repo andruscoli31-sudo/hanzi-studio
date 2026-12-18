@@ -1,6 +1,6 @@
 // Brain: scelte (aree, periodo, categorie, interessi, intensità, materiali), preparazione del documento e ritorno a Oggi.
 import { useEffect, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
 import { downloadText, fileStamp } from '../../app/download';
@@ -81,6 +81,9 @@ export function BrainPage() {
     <section className={`brain${closing ? ' brain--close' : ' brain--open'}`}>
       <h1>{t('brain.title')}</h1>
       <p className="muted">{t('brain.intro')}</p>
+      <p>
+        <Link to="/brain/importa">{t('brain.import')}</Link>
+      </p>
 
       <div className="card">
         <h2>{t('brain.areas')}</h2>
@@ -227,6 +230,22 @@ export function BrainPage() {
           </button>
         </div>
         <p className="muted small">{t('brain.exportHint')}</p>
+        <ul className="plain-list">
+          {(
+            [
+              'texts',
+              'sentences',
+              'exercises',
+              'grammar',
+              'etymology',
+              'curiosities',
+            ] as const
+          ).map((sec) => (
+            <li key={sec}>
+              <Link to={`/materiale/${sec}`}>{t(`materials.section.${sec}`)}</Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

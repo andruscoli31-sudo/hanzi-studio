@@ -1,4 +1,6 @@
 // Implementazione del repository dell'archivio su IndexedDB (Dexie), con log immutabile degli eventi.
+import { SECTION_OF } from '../core/aiImport';
+import type { AiImportItem, AiItemRecord } from '../core/aiImport';
 import { contestedForm } from '../core/production';
 import { convertHsk2Levels } from '../core/hskModel';
 import { archiveToCsv, planCsvImport } from '../core/archiveCsv';
@@ -2009,6 +2011,59 @@ export class DexieArchiveRepository implements ArchiveRepository {
   async getSetting<T>(key: string): Promise<T | undefined> {
     const entry = await this.db.settings.get(key);
     return entry?.value as T | undefined;
+  }
+
+  async importAiItems(
+    items: readonly AiImportItem[],
+  ): Promise<{ saved: number; skippedWords: string[] }> {
+    const now = new Date().toISOString();
+    let saved = 0;
+    const skippedWords: string[] = [];
+    const existing = new Set(
+      (await this.load()).indexed
+        .filter((i) => !i.lemma.archived)
+        .map((i) => i.lemma.simplified),
+    );
+    for (const item of items) {
+      if (item.kind === 'lemma') {
+        const word = String(item.data.simplified);
+        if (existing.has(word)) {
+          skippedWords.push(word);
+          continue;
+        }
+        await this.createLemma({
+          simplified: word,
+          pinyin: String(item.data.pinyin),
+          meaningsIt: item.data.meaningsIt as string[],
+          meaningsEn: [],
+          partOfSpeech: null,
+          hskLevel: null,
+          notes: '',
+          categoryId: null,
+          tags: [],
+        });
+        existing.add(word);
+        saved++;
+      } else if (item.kind === 'greeting') {
+        await this.setSetting('home.greeting', item.data);
+        saved++;
+      } else {
+        await this.db.aiItems.put({
+          id: `${item.kind}:${item.id}`,
+          kind: item.kind,
+          section: SECTION_OF[item.kind],
+          data: item.data,
+          importedAt: now,
+        });
+        saved++;
+      }
+    }
+    this.changed();
+    return { saved, skippedWords };
+  }
+
+  async listAiItems(section: string): Promise<AiItemRecord[]> {
+    return this.db.aiItems.where('section').equals(section).sortBy('importedAt');
   }
 
   async setSetting(key: string, value: unknown): Promise<void> {

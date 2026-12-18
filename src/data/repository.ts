@@ -1,4 +1,5 @@
 // Interfaccia unica di accesso all'archivio: i componenti React usano solo questa, mai Dexie o Supabase.
+import type { AiImportItem, AiItemRecord } from '../core/aiImport';
 import type { WritingOutcome } from '../core/handwriting';
 import type { ProductionKind, ProductionOutcome } from '../core/production';
 import type { ImportPlan } from '../core/archiveCsv';
@@ -292,6 +293,11 @@ export interface ArchiveRepository {
   applyDraftChanges(changes: readonly DraftChange[]): Promise<number>;
 
   // Impostazioni locali
+  /** Salva gli elementi dell'IA nelle sezioni e aggiorna la frase iniziale; le parole già presenti non cambiano. */
+  importAiItems(
+    items: readonly AiImportItem[],
+  ): Promise<{ saved: number; skippedWords: string[] }>;
+  listAiItems(section: string): Promise<AiItemRecord[]>;
   getSetting<T>(key: string): Promise<T | undefined>;
   setSetting(key: string, value: unknown): Promise<void>;
 }

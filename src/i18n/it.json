@@ -1958,6 +1958,56 @@
     },
     "preparing": "Preparo il documento…",
     "ready": "Tutto pronto.",
-    "backHome": "Torna alla home"
+    "backHome": "Torna alla home",
+    "import": "Importa la risposta dell'IA"
+  },
+  "aiImport": {
+    "title": "Importa la risposta dell'IA",
+    "intro": "Incolla qui la risposta dell'IA. Controlliamo ogni elemento prima di salvarlo: quelli non validi restano fuori, con il motivo.",
+    "pattern": "Pattern per l'IA",
+    "copyPattern": "Copia il pattern",
+    "paste": "Risposta dell'IA",
+    "check": "Controlla",
+    "preview": "Anteprima",
+    "rejected": "Non importati ({{count}})",
+    "save": "Salva nelle sezioni",
+    "saved": "Salvati {{count}} elementi.",
+    "skipped": "Già presenti nell'archivio, non modificati: {{words}}.",
+    "backToBrain": "Torna a Brain",
+    "error": {
+      "noJson": "Nel testo non trovo un JSON.",
+      "badJson": "Il JSON non è leggibile: controlla virgole e parentesi.",
+      "badSchema": "Lo schema non è hanzi-studio/import@1.",
+      "noItems": "Manca la lista items."
+    },
+    "reason": {
+      "notObject": "non è un oggetto",
+      "unknownKind": "tipo di elemento sconosciuto",
+      "badId": "id non valido",
+      "missingText": "testo incompleto (serve titolo, cinese con pinyin e traduzione)",
+      "missingSentence": "frase incompleta (serve cinese con pinyin e traduzione)",
+      "missingExercise": "esercizio incompleto",
+      "badExerciseType": "tipo di esercizio sconosciuto",
+      "badOptions": "scelta multipla senza almeno due opzioni",
+      "answerNotInOptions": "la risposta non è tra le opzioni",
+      "missingGrammar": "scheda grammaticale incompleta",
+      "missingEtymology": "etimologia incompleta",
+      "missingCuriosity": "curiosità incompleta",
+      "missingLemma": "parola incompleta (serve cinese, pinyin e significato)",
+      "missingGreeting": "frase iniziale incompleta (servono mattina, pomeriggio e sera)"
+    }
+  },
+  "materials": {
+    "unknown": "Sezione non trovata.",
+    "empty": "Ancora nessun materiale. Quando importi una risposta dell'IA, compare qui.",
+    "section": {
+      "texts": "Testi",
+      "sentences": "Frasi",
+      "exercises": "Esercizi",
+      "grammar": "Grammatica",
+      "etymology": "Etimologia",
+      "curiosities": "Curiosità",
+      "words": "Parole"
+    }
   }
 }

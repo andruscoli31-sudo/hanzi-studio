@@ -8,6 +8,8 @@ import { SettingsValuesProvider } from './SettingsValuesProvider';
 import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
 import { BrainPage } from '../features/brain/BrainPage';
+import { ImportPage } from '../features/brain/ImportPage';
+import { MaterialsPage } from '../features/materials/MaterialsPage';
 import { WritingTrainPage } from '../features/train/WritingTrainPage';
 import { TrainPage } from '../features/train';
 import { StudySessionPage } from '../features/study/StudySessionPage';
@@ -63,6 +65,8 @@ export function App() {
                   <Route path="immersione/*" element={<ImmersionPage />} />
                   <Route path="bozze" element={<DraftsPage />} />
                   <Route path="brain" element={<BrainPage />} />
+                  <Route path="brain/importa" element={<ImportPage />} />
+                  <Route path="materiale/:section" element={<MaterialsPage />} />
                   <Route path="archivio/*" element={<ArchiveRoutes />} />
                   <Route path="statistiche" element={<StatsPage />} />
                   <Route
