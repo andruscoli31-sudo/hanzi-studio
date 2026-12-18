@@ -260,8 +260,14 @@ p {
   gap: var(--space-2);
   text-decoration: none;
 }
+/* Azione secondaria: neutra, con l'accento solo al passaggio del cursore. */
 .button--secondary {
-  background: transparent;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+}
+.button--secondary:hover:not(:disabled) {
+  border-color: var(--color-accent);
   color: var(--color-accent);
 }
 
@@ -2108,7 +2114,7 @@ select.input {
   margin: var(--space-3) 0 var(--space-2);
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
   gap: var(--space-2);
 }
 .stat-tile {
@@ -2123,9 +2129,11 @@ select.input {
   text-align: center;
 }
 .stat-tile__value {
-  font-size: var(--text-xl);
+  font-size: var(--text-2xl);
   font-weight: 700;
-  color: var(--sec-stats);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
 }
 .stat-tile__label {
   font-size: var(--text-xs);
@@ -2834,10 +2842,10 @@ select.input {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Il pulsante audio sta in fondo alla scheda, nel flusso: non copre la categoria. */
 .vcard__voice {
-  position: absolute;
-  bottom: 0.25rem;
-  right: 0.25rem;
+  align-self: flex-end;
+  margin-top: 0.1rem;
 }
 
 /* Pulsanti della sezione Archivio: ogni gruppo ha il suo colore della sezione. */
@@ -2867,23 +2875,17 @@ select.input {
 .toolbar .button--secondary.button--settings {
   --tint: var(--sec-settings);
 }
+/* Il colore di sezione è solo nel testo e nel bordo: lo sfondo resta neutro (vedi decisioni di redesign). */
 .toolbar .button--secondary[class*='button--'] {
   color: var(--tint, var(--color-accent));
-  border-color: var(--tint, var(--color-border));
-  background: color-mix(
-    in srgb,
-    var(--tint, var(--color-accent)) 7%,
-    var(--color-surface)
-  );
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
   border-radius: 999px;
   font-weight: 600;
 }
 .toolbar .button--secondary[class*='button--']:hover {
-  background: color-mix(
-    in srgb,
-    var(--tint, var(--color-accent)) 16%,
-    var(--color-surface)
-  );
+  background: var(--color-surface-2);
+  border-color: var(--tint, var(--color-accent));
 }
 .toolbar .button--secondary[aria-pressed='true'] {
   background: var(--tint, var(--color-accent));
