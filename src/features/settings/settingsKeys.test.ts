@@ -13,7 +13,8 @@ function flatKeys(obj: Record<string, unknown>, prefisso = ''): Set<string> {
   for (const [k, v] of Object.entries(obj)) {
     if (k.startsWith('_')) continue;
     if (typeof v === 'object' && v !== null) {
-      for (const sub of flatKeys(v as Record<string, unknown>, `${prefisso}${k}.`)) out.add(sub);
+      for (const sub of flatKeys(v as Record<string, unknown>, `${prefisso}${k}.`))
+        out.add(sub);
     } else {
       out.add(`${prefisso}${k}`);
     }
@@ -26,12 +27,17 @@ function chiaviUsate(): string[] {
   const keys: string[] = [];
   for (const e of SETTINGS) {
     keys.push(`settings.reg.${SAFE(e.k)}.l`, `settings.reg.${SAFE(e.k)}.h`);
-    if (e.t === 'sel') for (const o of e.o ?? []) keys.push(`settings.opt.${SAFE(e.k)}.${o}`);
+    if (e.t === 'sel')
+      for (const o of e.o ?? []) keys.push(`settings.opt.${SAFE(e.k)}.${o}`);
     if (e.t === 'order' || e.t === 'skills')
       for (const sk of SKILLS) keys.push(`settings.opt.${SAFE(e.k)}.${sk}`);
   }
   for (const sk of SKILLS) {
-    keys.push(`settings.v.skill.${sk}`, `settings.v.skillDesc.${sk}`, `settings.v.main.${sk}`);
+    keys.push(
+      `settings.v.skill.${sk}`,
+      `settings.v.skillDesc.${sk}`,
+      `settings.v.main.${sk}`,
+    );
   }
   for (const f of FACE_FIELDS) keys.push(`settings.v.face.${f}`);
   for (const p of ['consigliato', 'intensivo', 'rilassato', 'ripasso'])

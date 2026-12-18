@@ -252,6 +252,10 @@ p {
   color: var(--color-accent-contrast);
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
 }
 .button--secondary {
   background: transparent;
@@ -395,12 +399,6 @@ html[data-font-size='large'] {
   color: var(--color-text-muted);
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  text-decoration: none;
-}
 .button:disabled {
   opacity: 0.55;
   cursor: not-allowed;
