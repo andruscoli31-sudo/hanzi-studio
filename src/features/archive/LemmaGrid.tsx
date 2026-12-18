@@ -1,6 +1,6 @@
 // Griglia dell'archivio: zoom cambia le righe (zoom out = più righe); cursore in basso per scorrere in orizzontale.
 import { useMemo, useRef, useState } from 'react';
-import type { PointerEvent, WheelEvent, UIEvent } from 'react';
+import type { CSSProperties, PointerEvent, WheelEvent, UIEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Minus, Plus, Star } from 'lucide-react';
@@ -16,7 +16,7 @@ import {
   ROWS_MIN,
   rowsForPinch,
 } from '../../core/archiveGrid';
-import { learningColor } from '../../core/mastery';
+import { learningColor, learningInk } from '../../core/mastery';
 import type { Mastery } from '../../core/mastery';
 import { meaningList } from '../../core/lemmaText';
 import type { LemmaListItem } from '../../data/repository';
@@ -128,9 +128,11 @@ export function LemmaGrid({
           const isSelected = selected.has(lemma.id);
           const cat = categoryName(lemma.categoryId);
           const mastery = masteryOf(lemma.id);
-          const cardClass = mastery.kind === 'diamond' ? 'vcard vcard--diamond' : 'vcard';
+          const cardClass = `vcard vcard--${mastery.kind}`;
           const background =
             mastery.kind === 'learning' ? learningColor(mastery.ratio) : undefined;
+          const ink =
+            mastery.kind === 'learning' ? learningInk(mastery.ratio) : undefined;
           return (
             <div
               key={lemma.id}
@@ -138,7 +140,11 @@ export function LemmaGrid({
               className={cardClass}
               data-selected={isSelected}
               data-mastery={mastery.kind}
-              style={background ? { background } : undefined}
+              style={
+                background
+                  ? ({ background, ['--ink' as string]: ink } as CSSProperties)
+                  : undefined
+              }
             >
               <input
                 type="checkbox"

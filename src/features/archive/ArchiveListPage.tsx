@@ -132,33 +132,47 @@ export function ArchiveListPage() {
     <section>
       <div className="page-head">
         <h1>{t('nav.archive')}</h1>
-        <div className="toolbar">
+        <div className="archive-actions">
           <Link to="/archivio/nuovo" className="button">
             <Plus aria-hidden="true" size={18} /> {t('archive.new')}
           </Link>
-          <Link to="/archivio/gestione" className="button button--secondary">
-            <FolderTree aria-hidden="true" size={18} /> {t('archive.manage')}
-          </Link>
-          <Link to="/archivio/import-export" className="button button--secondary">
-            <ArrowDownUp aria-hidden="true" size={18} /> {t('archive.importExport')}
-          </Link>
-          <Link to="/archivio/grammatica" className="button button--secondary">
-            <BookOpen aria-hidden="true" size={18} /> {t('grammar.title')}
-          </Link>
-          <Link to="/archivio/senza-livello" className="button button--secondary">
-            {t('noLevel.link')}
-          </Link>
-          <Link to="/archivio/hsk" className="button button--secondary">
-            <Grid3x3 aria-hidden="true" size={18} /> {t('archive.hskGrid')}
-          </Link>
-          <Link to="/archivio/aggiungi" className="button button--secondary">
+          <Link to="/archivio/aggiungi" className="button button--secondary button--dict">
             {t('archive.linkAdd')}
           </Link>
-          <Link to="/archivio/leggi" className="button button--secondary">
+          <Link to="/archivio/leggi" className="button button--secondary button--dict">
             {t('archive.linkRead')}
           </Link>
-          <Link to="/archivio/bozze" className="button button--secondary">
+          <Link to="/archivio/bozze" className="button button--secondary button--drafts">
             <ClipboardList aria-hidden="true" size={18} /> {t('archive.drafts')}
+          </Link>
+        </div>
+        <div className="archive-tools" aria-label={t('archive.toolsLabel')}>
+          <Link to="/archivio/hsk" className="button button--secondary button--train">
+            <Grid3x3 aria-hidden="true" size={18} /> {t('archive.hskGrid')}
+          </Link>
+          <Link
+            to="/archivio/grammatica"
+            className="button button--secondary button--stats"
+          >
+            <BookOpen aria-hidden="true" size={18} /> {t('grammar.title')}
+          </Link>
+          <Link
+            to="/archivio/senza-livello"
+            className="button button--secondary button--drafts"
+          >
+            {t('noLevel.link')}
+          </Link>
+          <Link
+            to="/archivio/gestione"
+            className="button button--secondary button--settings"
+          >
+            <FolderTree aria-hidden="true" size={18} /> {t('archive.manage')}
+          </Link>
+          <Link
+            to="/archivio/import-export"
+            className="button button--secondary button--settings"
+          >
+            <ArrowDownUp aria-hidden="true" size={18} /> {t('archive.importExport')}
           </Link>
         </div>
       </div>
@@ -299,7 +313,7 @@ export function ArchiveListPage() {
           ` · ${t('archive.hskCount', { count: items.filter((i) => i.lemma.hskLevel !== null).length })}`}
       </p>
 
-      <div className="toolbar" aria-label={t('archive.selectMode')}>
+      <div className="toolbar archive-filters" aria-label={t('archive.selectMode')}>
         <button
           type="button"
           className="button button--secondary"
@@ -308,7 +322,7 @@ export function ArchiveListPage() {
         >
           {t('archive.favoritesOnly')}
         </button>
-        <Link to="/statistiche" className="button button--secondary">
+        <Link to="/statistiche" className="button button--secondary button--stats">
           {t('archive.seeProgress')}
         </Link>
         <button

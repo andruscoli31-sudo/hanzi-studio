@@ -31,8 +31,8 @@ describe('masteryOf', () => {
 
 describe('learningColor', () => {
   it('va dal rosso scuro al verde alloro', () => {
-    expect(learningColor(0)).toBe('rgb(90, 20, 20)');
-    expect(learningColor(1)).toBe('rgb(79, 122, 46)');
-    expect(learningColor(7)).toBe('rgb(79, 122, 46)');
+    expect(learningColor(0)).toBe('rgb(122, 36, 36)');
+    expect(learningColor(1)).toBe('rgb(212, 175, 55)');
+    expect(learningColor(7)).toBe('rgb(212, 175, 55)');
   });
 });
