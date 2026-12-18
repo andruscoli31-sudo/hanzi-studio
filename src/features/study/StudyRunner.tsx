@@ -452,6 +452,12 @@ export function StudyRunner({
     setPhase({ kind: 'revealed' });
   }, [exercise, phase.kind, setPhase]);
 
+  /** Gira avanti e indietro la carta già rivelata: il voto resta quello del retro. */
+  const toggleFace = useCallback(() => {
+    if (phase.kind !== 'revealed') return;
+    setPhase({ kind: 'revealed', front: phase.front !== true });
+  }, [phase, setPhase]);
+
   /** Esito dell'ascolto a scelta per l'opzione scelta (fase 7b). */
   const chosenOutcome = useCallback(
     (optionId: string): ListeningOutcome | undefined => {
@@ -655,6 +661,7 @@ export function StudyRunner({
       if (isFlipKey(e) && !isButtonTarget(e.target)) {
         e.preventDefault();
         if (phase.kind === 'question') reveal();
+        else if (phase.kind === 'revealed') toggleFace();
         else if (!locked) next();
       } else if (rating && !locked) {
         if (phase.kind === 'question' && exercise.kind === 'choice') {
@@ -667,7 +674,7 @@ export function StudyRunner({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [undo, done, exercise, phase.kind, reveal, next, choose, rate]);
+  }, [undo, done, exercise, phase, toggleFace, reveal, next, choose, rate]);
 
   // Swipe diagonale (acceso di default): una direzione per voto; vale quando la carta è girata.
   useEffect(() => {
@@ -770,7 +777,8 @@ export function StudyRunner({
       return;
     }
     if (inArea(e.target, NO_FLIP_AREA)) return;
-    reveal();
+    if (phase.kind === 'revealed') toggleFace();
+    else reveal();
   };
 
   if (done) {

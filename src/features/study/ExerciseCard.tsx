@@ -18,7 +18,8 @@ import type { ProductionOutcome, ProductionVerdict } from '../../core/production
 /** Fase dell'esercizio: domanda, risposta rivelata (voto libero), scelta fatta (giusta o sbagliata). */
 export type Phase =
   | { kind: 'question' }
-  | { kind: 'revealed' }
+  /** Carta girata: `front` true = di nuovo il fronte (si può girare avanti e indietro senza cambiare il voto). */
+  | { kind: 'revealed'; front?: boolean }
   | { kind: 'chosen'; optionId: string; correct: boolean }
   | { kind: 'written'; outcome: WritingOutcome }
   /** Dettato (fase 7b): esito della verifica. */
@@ -118,7 +119,8 @@ export function ExerciseCard({
 }: Props) {
   const { t } = useTranslation();
   const { competency, lemma, kind, options, cloze } = exercise;
-  const answered = phase.kind !== 'question';
+  const showFront = phase.kind === 'revealed' && phase.front === true;
+  const answered = phase.kind !== 'question' && !showFront;
 
   return (
     <div className="exercise" data-competency={competency} data-lemma={lemma.id}>
