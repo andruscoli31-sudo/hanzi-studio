@@ -1,143 +1,247 @@
-// Parte alta della Home: anello con l'avanzamento, serie di giorni, pulsanti di avvio, filtro, obiettivi e progressi di oggi.
+// Home come nella foto di riferimento: intestazione, hero con «Continua ripasso» e buco nero, filtri a chip, striscia dei numeri, piano di oggi e progressi.
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { BookOpen, Flame, Pencil, History, Sparkles } from 'lucide-react';
 import type { Goal, HomeProgress } from '../../core/homeProgress';
 import { ringFraction } from '../../core/homeProgress';
-import type { CategoryWithCount } from '../../data/repository';
+import type { SessionPlan } from '../../core/studyQueue';
+import type { CategoryWithCount, TodayStats } from '../../data/repository';
 import { categoryLabel, categoryTree } from '../archive/labels';
+import { COMPETENCIES } from '../../core/model';
+import { useStudySettings } from '../../app/useStudySettings';
 
 interface Props {
-  /** Se il piano di oggi ha elementi: solo allora si può avviare il ripasso. */
   canStart: boolean;
   goals: Goal[];
   progress: HomeProgress;
   streak: number;
   categories: CategoryWithCount[];
+  plan: SessionPlan;
+  stats: TodayStats;
+  newLimit: number;
+  reasonLine: string;
+  /** Il buco nero, mostrato in alto a destra nella hero. */
+  blackHole: ReactNode;
+  writingTarget: number;
 }
 
-const RING_RADIUS = 54;
+const RING_RADIUS = 20;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
-export function HomeOverview({ canStart, goals, progress, streak, categories }: Props) {
+export function HomeOverview({
+  canStart,
+  goals,
+  progress,
+  streak,
+  categories,
+  plan,
+  stats,
+  newLimit,
+  reasonLine,
+  blackHole,
+}: Props) {
   const { t } = useTranslation();
+  const { settings } = useStudySettings();
   const [categoryId, setCategoryId] = useState('');
   const fraction = ringFraction(goals);
   const done = goals.reduce((sum, g) => sum + Math.min(g.done, g.target), 0);
   const total = goals.reduce((sum, g) => sum + g.target, 0);
-  // La categoria dà precedenza alle parole nuove di quella categoria (vedi la coda); i ripassi non cambiano.
+  const newGoal = goals.find((g) => g.key === 'new') ?? { done: 0, target: newLimit };
   const todayQuery = new URLSearchParams({ modo: 'oggi' });
   if (categoryId) todayQuery.set('cat', categoryId);
   const cats = categories.map((c) => c.category);
+  const due = plan.dueTotal;
+  const writingDue = plan.dueByCompetency.writing ?? 0;
+  const writingGoal = goals.find((g) => g.key === 'writing') ?? { done: 0, target: 0 };
 
   return (
-    <section className="home-overview" aria-labelledby="home-overview-title">
+    <section className="home" aria-labelledby="home-overview-title">
       <h2 id="home-overview-title" className="visually-hidden">
         {t('home.overview.title')}
       </h2>
-      <div className="home-overview__top">
-        <figure className="home-ring">
-          <svg
-            viewBox="0 0 120 120"
-            role="img"
-            aria-label={t('home.ring.alt', { done, total })}
+
+      <div className="home-hero">
+        <div className="home-hero__top">
+          {canStart ? (
+            <Link
+              className="home-hero__cta"
+              to={`/allenamento/sessione?${todayQuery.toString()}`}
+            >
+              {t('home.actions.review')}
+            </Link>
+          ) : (
+            <p className="muted">{t('home.actions.nothing')}</p>
+          )}
+          <div className="home-hero__bh">{blackHole}</div>
+        </div>
+        <p className="home-hero__meta">
+          {t('home.hero.due', { count: due })}
+          {plan.estimatedMinutes > 0 && (
+            <>
+              {' • '}
+              {t('today.plan.minutes', { count: plan.estimatedMinutes })}
+            </>
+          )}
+        </p>
+        {reasonLine && (
+          <p className="home-hero__reason muted small" data-testid="reason">
+            {reasonLine}
+          </p>
+        )}
+
+        <div className="home-chips">
+          <label className="home-chip home-chip--select">
+            <span className="visually-hidden">{t('home.filter.label')}</span>
+            <select
+              id="home-filter"
+              value={categoryId}
+              onChange={(e) => setCategoryId(e.target.value)}
+            >
+              <option value="">{t('home.filter.all')}</option>
+              {categoryTree(categories).map(({ category }) => (
+                <option key={category.id} value={category.id}>
+                  {categoryLabel(cats, category.id)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <Link
+            className="home-chip"
+            to="/allenamento/sessione?modo=allenamento&c=writing&nuovi=0"
           >
-            <circle cx="60" cy="60" r={RING_RADIUS} className="home-ring__track" />
+            {t('home.actions.writing')} ({writingDue})
+          </Link>
+          <Link className="home-chip" to="/allenamento/sessione?modo=extra">
+            <Sparkles aria-hidden="true" size={14} /> {t('home.actions.infinite')}
+          </Link>
+        </div>
+      </div>
+
+      <div className="home-numbers card">
+        <div className="home-numbers__cell">
+          <Flame aria-hidden="true" className="home-numbers__flame" size={26} />
+          <div data-testid="home-streak">
+            <strong>{t('home.streakValue', { count: streak })}</strong>
+            <span className="muted small">{t('home.streakLabel')}</span>
+          </div>
+        </div>
+        <div className="home-numbers__cell">
+          <svg viewBox="0 0 48 48" className="home-numbers__ring" aria-hidden="true">
+            <circle cx="24" cy="24" r={RING_RADIUS} className="home-ring__track" />
             <circle
-              cx="60"
-              cy="60"
+              cx="24"
+              cy="24"
               r={RING_RADIUS}
               className="home-ring__value"
               strokeDasharray={`${RING_LENGTH * fraction} ${RING_LENGTH}`}
-              transform="rotate(-90 60 60)"
+              transform="rotate(-90 24 24)"
             />
           </svg>
-          <figcaption className="home-ring__label">
+          <div>
             <strong>{Math.round(fraction * 100)}%</strong>
-            <span className="muted">{t('home.ring.done', { done, total })}</span>
-          </figcaption>
-        </figure>
-        <div className="home-streak" data-testid="home-streak">
-          <strong>{streak}</strong>
-          <span>{t('home.streak', { count: streak })}</span>
+            <span className="muted small">{t('home.ring.done', { done, total })}</span>
+          </div>
+        </div>
+        <div className="home-numbers__cell home-numbers__cell--end">
+          <span className="muted small">{t('home.newWords')}</span>
+          <strong>
+            {newGoal.done} / {newGoal.target}
+          </strong>
         </div>
       </div>
 
-      <div className="home-actions">
-        {canStart ? (
-          <Link
-            className="button home-actions__primary"
-            to={`/allenamento/sessione?${todayQuery.toString()}`}
-          >
-            {t('home.actions.review')}
-          </Link>
-        ) : (
-          <p className="muted">{t('home.actions.nothing')}</p>
-        )}
-        <div className="home-actions__secondary">
-          <Link
-            className="button button--secondary"
-            to="/allenamento/sessione?modo=extra"
-          >
-            {t('home.actions.infinite')}
-          </Link>
-          <Link
-            className="button button--secondary"
-            to="/allenamento/sessione?modo=allenamento&c=writing&nuovi=0"
-          >
-            {t('home.actions.writing')}
+      <div className="card home-plan" aria-labelledby="plan-title">
+        <div className="home-plan__head">
+          <h2 id="plan-title">{t('home.plan.title')}</h2>
+          <Link to="/allenamento" className="muted small">
+            {t('home.plan.detail')}
           </Link>
         </div>
-      </div>
-
-      <div className="home-filter">
-        <label className="field__label" htmlFor="home-filter">
-          {t('home.filter.label')}
-        </label>
-        <select
-          id="home-filter"
-          className="input"
-          value={categoryId}
-          onChange={(e) => setCategoryId(e.target.value)}
-        >
-          <option value="">{t('home.filter.all')}</option>
-          {categoryTree(categories).map(({ category }) => (
-            <option key={category.id} value={category.id}>
-              {categoryLabel(cats, category.id)}
-            </option>
-          ))}
-        </select>
-        <p className="field__hint">{t('home.filter.hint')}</p>
-      </div>
-
-      <div className="card" aria-labelledby="home-goals-title">
-        <h2 id="home-goals-title">{t('home.goals.title')}</h2>
-        <ul className="plain-list" data-testid="home-goals">
-          {goals.map((g) => {
-            const missing = Math.max(0, g.target - g.done);
-            return (
-              <li key={g.key}>
-                <strong>{t(`home.goals.${g.key}`)}</strong>: {g.done} / {g.target}{' '}
-                <span className="muted">
-                  {missing > 0
-                    ? t('home.goals.missing', { count: missing })
-                    : t('home.goals.reached')}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="field__hint">{t('home.goals.hint')}</p>
-      </div>
-
-      <div className="card" aria-labelledby="home-progress-title">
-        <h2 id="home-progress-title">{t('home.progress.title')}</h2>
-        <ul className="plain-list" data-testid="home-progress">
-          <li>{t('home.progress.learned', { count: progress.learnedToday })}</li>
-          <li>
-            {t('home.progress.consolidated', { count: progress.consolidatedToday })}
+        <ul className="home-plan__list" data-testid="home-goals">
+          <li className="home-plan__row">
+            <span className="home-plan__icon">
+              <History aria-hidden="true" size={20} />
+            </span>
+            <span className="home-plan__text">
+              <strong>{t('home.plan.due')}</strong>
+              <span className="muted small" data-testid="due-total">
+                {plan.dueTotal === 0
+                  ? t('today.plan.dueNone')
+                  : COMPETENCIES.filter(
+                      (c) =>
+                        settings?.competencies.includes(c) && plan.dueByCompetency[c] > 0,
+                    )
+                      .map(
+                        (c) =>
+                          `${t(`study.competency.${c}`)}: ${plan.dueByCompetency[c]}`,
+                      )
+                      .join(' · ')}
+              </span>
+            </span>
+            {plan.errorLemmas > 0 && (
+              <span className="home-plan__badge">
+                {t('home.plan.critical', { count: plan.errorLemmas })}
+              </span>
+            )}
+          </li>
+          <li className="home-plan__row">
+            <span className="home-plan__icon">
+              <BookOpen aria-hidden="true" size={20} />
+            </span>
+            <span className="home-plan__text">
+              <strong>{t('home.plan.newWords')}</strong>
+              <span className="muted small" data-testid="new-available">
+                {t('today.plan.newValue', { count: plan.newAvailable, limit: newLimit })}
+              </span>
+            </span>
+            <span className="home-plan__progress">
+              <span className="muted small">
+                {newGoal.done} / {newGoal.target}
+              </span>
+              <span className="home-plan__bar" aria-hidden="true">
+                <span
+                  style={{
+                    width: `${newGoal.target ? Math.min(100, (newGoal.done / newGoal.target) * 100) : 0}%`,
+                  }}
+                />
+              </span>
+            </span>
+          </li>
+          <li className="home-plan__row">
+            <span className="home-plan__icon">
+              <Pencil aria-hidden="true" size={20} />
+            </span>
+            <span className="home-plan__text">
+              <strong>{t('home.plan.writing')}</strong>
+              <span className="muted small">
+                {t('home.plan.writingPending', { count: writingDue })}
+              </span>
+            </span>
+            <span className="home-plan__progress">
+              <span className="muted small" data-testid="writing-goal">
+                {writingGoal.done} / {writingGoal.target}
+              </span>
+            </span>
           </li>
         </ul>
+        {!canStart && <p className="muted small">{t('today.nothing')}</p>}
+      </div>
+
+      <div className="card home-today" aria-labelledby="home-progress-title">
+        <h2 id="home-progress-title">{t('home.today.title')}</h2>
+        <p className="muted">
+          {t('home.today.cards')}:{' '}
+          <strong data-testid="cards-seen">{stats.cardsSeen}</strong>
+          {' • '}
+          {t('home.today.sessions')}:{' '}
+          <strong data-testid="sessions-done">{stats.sessionsCompleted}</strong>
+        </p>
+        <p className="muted small">
+          {t('home.progress.learned', { count: progress.learnedToday })} ·{' '}
+          {t('home.progress.consolidated', { count: progress.consolidatedToday })}
+        </p>
       </div>
     </section>
   );

@@ -1914,8 +1914,8 @@
     "streak_one": "day in a row",
     "streak_other": "days in a row",
     "actions": {
-      "review": "Start review",
-      "infinite": "Endless review",
+      "review": "Continue review",
+      "infinite": "Free",
       "writing": "Writing",
       "nothing": "Nothing is due today: you can do endless review or writing."
     },
@@ -1940,6 +1940,29 @@
       "learned_other": "Today you learned {{count}} words",
       "consolidated_one": "Today you consolidated {{count}} word",
       "consolidated_other": "Today you consolidated {{count}} words"
+    },
+    "hero": {
+      "due": "{{count}} to review"
+    },
+    "streakValue": "{{count}} days",
+    "streakLabel": "Streak",
+    "newWords": "New words",
+    "plan": {
+      "title": "Today's plan",
+      "detail": "Details",
+      "due": "Reviews due",
+      "dueItems": "{{count}} items",
+      "critical": "{{count}} critical",
+      "newWords": "New words",
+      "toIntroduce": "{{count}} to introduce",
+      "writing": "Writing exercises",
+      "writingPending": "{{count}} pending",
+      "none": "Nothing to do today: open Training for more exercises."
+    },
+    "today": {
+      "title": "So far today",
+      "cards": "Cards seen",
+      "sessions": "Sessions completed"
     }
   },
   "archiveTools": {
