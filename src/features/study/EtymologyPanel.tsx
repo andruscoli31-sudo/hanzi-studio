@@ -104,11 +104,19 @@ export function EtymologyPanel({ word }: { word: string }) {
 
   if (chars.length === 0) return null;
   if (!index) return <p className="muted small">{t('common.loading')}</p>;
+  // Niente sezione se il carattere non ha dati: nessuna schermata vuota.
+  const probe = chars[Math.min(picked, chars.length - 1)];
+  if (!Array.isArray(index[toTraditional(probe)]) && !Array.isArray(index[probe]))
+    return null;
 
   const i = Math.min(picked, chars.length - 1);
   const current = chars[i];
   const shown = (c: string) => (script === 'trad' ? toTraditional(c) : c);
-  const e = index[current];
+  // La storia del carattere sta spesso nella forma tradizionale: se esiste, quella ha la voce.
+  const traditionalForm = toTraditional(current);
+  const e = Array.isArray(index[traditionalForm])
+    ? index[traditionalForm]
+    : index[current];
   const entry = Array.isArray(e) ? e : null;
   const [type, phonetic, semantic, hint, decomposition, pinyin, definition] = entry ?? [];
 
@@ -119,6 +127,7 @@ export function EtymologyPanel({ word }: { word: string }) {
 
   return (
     <div className="anatomy" data-testid="anatomy">
+      <h2 className="deepen__h">{t('deepen.anatomy.title')}</h2>
       <div className="anatomy__toolbar">
         <div
           className="anatomy__boxes"
@@ -224,7 +233,6 @@ export function EtymologyPanel({ word }: { word: string }) {
             explain={t('deepen.anatomy.partExplain')}
           />
         ))}
-        {!type && <p className="muted">{t('deepen.anatomy.none')}</p>}
         {type === 'pictographic' && (
           <p className="muted">{t('deepen.anatomy.pictographic')}</p>
         )}

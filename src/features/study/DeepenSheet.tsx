@@ -183,10 +183,8 @@ export function DeepenSheet({ lemma: initial, onClose }: Props) {
           ))}
         </ul>
 
-        <h2 className="deepen__h">{t('deepen.evolution.title')}</h2>
         <EvolutionPanel word={current.simplified} />
 
-        <h2 className="deepen__h">{t('deepen.anatomy.title')}</h2>
         <EtymologyPanel word={current.simplified} />
 
         {current.notes.trim() && (
