@@ -1457,7 +1457,11 @@
         "inc": "? uncertain",
         "no": "✗ wrong",
         "na": "– no model, check it yourself"
-      }
+      },
+      "prev": "Previous character",
+      "next": "Next character",
+      "accept": "It was right",
+      "confirm": "Confirm"
     },
     "modeSwitch": {
       "label": "Writing mode",
