@@ -4135,3 +4135,191 @@ main,
   background: var(--accent, #d4a017);
   color: #fff;
 }
+
+/* Scheda del radicale: sovraimpressione dal basso, il radicale è colorato in modo stabile. */
+.radical-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.radical {
+  width: 100%;
+  max-width: 720px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 1.25rem 1.25rem 0 0;
+  border-top: 5px solid var(--rad);
+  padding: 1.25rem 1.25rem 2rem;
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.18);
+}
+.radical__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.radical__glyph {
+  font-size: 3.5rem;
+  line-height: 1;
+  color: var(--rad);
+  background: var(--rad-tint);
+  border-radius: 1rem;
+  padding: 0.5rem 0.75rem;
+}
+.radical__meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.radical__label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rad);
+  font-weight: 600;
+}
+.radical__def {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.radical__close {
+  border: 0;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border-radius: 999px;
+  width: 2.25rem;
+  height: 2.25rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.radical__h {
+  margin: 1.25rem 0 0.6rem;
+  font-size: 0.95rem;
+}
+.radical__count {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--rad-tint);
+  color: var(--rad);
+  font-size: 0.8rem;
+}
+.radical__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 0.5rem;
+}
+.radical__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.6rem 0.4rem;
+  border: 1px solid var(--color-surface-3);
+  border-radius: 0.9rem;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+}
+.radical__tile-char {
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+.radical__tile-py {
+  font-size: 0.8rem;
+  color: var(--rad);
+}
+.radical__tile-def {
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  line-height: 1.2;
+}
+.radical__tile--known {
+  box-shadow: inset 0 -3px 0 var(--rad);
+}
+.radical__tile--on {
+  background: var(--rad-tint);
+  border-color: var(--rad);
+}
+.radical__detail {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem;
+  border-radius: 1rem;
+  background: var(--rad-tint);
+}
+.radical__detail-char {
+  font-size: 2.6rem;
+  color: var(--rad);
+}
+.radical__detail-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.radical__save {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.55rem 1rem;
+  background: var(--rad);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.radical__save:disabled {
+  opacity: 0.6;
+}
+.radical__saved {
+  font-size: 0.85rem;
+  color: var(--rad);
+  font-weight: 600;
+}
+.radical__words {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.radical__word {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.7rem;
+  background: var(--color-surface-2);
+}
+.radical__word-py {
+  color: var(--rad);
+  font-size: 0.85rem;
+}
+.radical__word-def {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+.anatomy__part--link {
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+}
+.anatomy__part--link:hover .anatomy__part-char {
+  transform: scale(1.06);
+}

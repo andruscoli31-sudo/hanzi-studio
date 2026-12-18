@@ -4,6 +4,8 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import * as OpenCC from 'opencc-js';
 import { TonedPinyin } from '../../app/Pinyin';
+import { radicalColor } from '../../core/radicals';
+import { RadicalSheet } from './RadicalSheet';
 
 /** [tipo, fonetico, semantico, indizio, decomposizione, pinyin, significato] per carattere (Make Me a Hanzi). */
 type Entry = [
@@ -66,16 +68,22 @@ function Parte({
   index,
   role,
   explain,
+  onOpen,
 }: {
   ch: string;
   index: Index;
   role: string;
   explain: string;
+  onOpen?: (ch: string) => void;
 }) {
   const entry = entryOf(index, ch);
-  return (
-    <div className="anatomy__part">
-      <span className="anatomy__part-char hanzi" lang="zh-CN">
+  const inner = (
+    <>
+      <span
+        className="anatomy__part-char hanzi"
+        lang="zh-CN"
+        style={{ color: radicalColor(ch) }}
+      >
         {ch}
       </span>
       <div className="anatomy__part-text">
@@ -84,7 +92,18 @@ function Parte({
         {entry?.[6] && <span className="anatomy__def">{entry[6]}</span>}
         <span className="anatomy__explain muted small">{explain}</span>
       </div>
-    </div>
+    </>
+  );
+  if (!onOpen) return <div className="anatomy__part">{inner}</div>;
+  return (
+    <button
+      type="button"
+      className="anatomy__part anatomy__part--link"
+      onClick={() => onOpen(ch)}
+      aria-label={`${role} ${ch}`}
+    >
+      {inner}
+    </button>
   );
 }
 
@@ -94,11 +113,13 @@ function Forma({
   ch,
   entry,
   index,
+  onOpenRadical,
 }: {
   label: string;
   ch: string;
   entry: Entry;
   index: Index;
+  onOpenRadical: (ch: string) => void;
 }) {
   const { t } = useTranslation();
   const [type, phonetic, semantic, hint, decomposition, pinyin, definition] = entry;
@@ -123,7 +144,11 @@ function Forma({
       {type === 'pictophonetic' && semantic && phonetic && (
         <div className="anatomy__equation" aria-label={t('deepen.anatomy.equation')}>
           <figure className="anatomy__eq-part anatomy__eq-part--sem">
-            <span className="hanzi" lang="zh-CN">
+            <span
+              className="hanzi"
+              lang="zh-CN"
+              style={{ color: radicalColor(semantic) }}
+            >
               {semantic}
             </span>
             <figcaption>{t('deepen.anatomy.semantic')}</figcaption>
@@ -156,6 +181,7 @@ function Forma({
               index={index}
               role={t('deepen.anatomy.semantic')}
               explain={t('deepen.anatomy.semanticExplain')}
+              onOpen={onOpenRadical}
             />
             <Parte
               ch={phonetic}
@@ -172,6 +198,7 @@ function Forma({
             index={index}
             role={t('deepen.anatomy.part')}
             explain={t('deepen.anatomy.partExplain')}
+            onOpen={onOpenRadical}
           />
         ))}
         {type === 'pictographic' && (
@@ -196,6 +223,7 @@ export function EtymologyPanel({ word }: { word: string }) {
   const [index, setIndex] = useState<Index | null>(cache);
   const [picked, setPicked] = useState(0);
   const [script, setScript] = useState<'simp' | 'trad'>('simp');
+  const [openRadical, setOpenRadical] = useState<string | null>(null);
   const chars = useMemo(() => [...word].filter((c) => /\p{Script=Han}/u.test(c)), [word]);
 
   useEffect(() => {
@@ -262,6 +290,7 @@ export function EtymologyPanel({ word }: { word: string }) {
           ch={trad}
           entry={tradEntry}
           index={index}
+          onOpenRadical={setOpenRadical}
         />
       ) : (
         simpEntry && (
@@ -270,8 +299,12 @@ export function EtymologyPanel({ word }: { word: string }) {
             ch={current}
             entry={simpEntry}
             index={index}
+            onOpenRadical={setOpenRadical}
           />
         )
+      )}
+      {openRadical && (
+        <RadicalSheet radical={openRadical} onClose={() => setOpenRadical(null)} />
       )}
 
       <p className="anatomy__source small muted">

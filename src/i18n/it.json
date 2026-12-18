@@ -2139,7 +2139,6 @@
       "title": "Anatomia del carattere",
       "pictogram": "Pittogramma",
       "boxes": "Caratteri della parola",
-      "script": "Scegli la forma",
       "script": "Scrittura",
       "simplified": "Semplificato",
       "traditional": "Tradizionale",
@@ -2163,5 +2162,15 @@
       "title": "Evoluzione nei secoli",
       "source": "Fonte: {{name}}"
     }
+  },
+  "radical": {
+    "title": "Radicale",
+    "close": "Chiudi",
+    "chars": "Caratteri con questo radicale",
+    "empty": "Nessun dato per questo radicale.",
+    "save": "Salva nell'archivio",
+    "alreadySaved": "Già nell'archivio",
+    "words": "Parole del tuo archivio",
+    "noWords": "Nessuna parola del tuo archivio contiene questo radicale."
   }
 }
