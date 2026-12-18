@@ -828,7 +828,7 @@ fieldset.field {
   color: var(--color-text-muted);
 }
 .exercise__hanzi {
-  font-size: clamp(3.5rem, 18vw, 6rem);
+  font-size: clamp(5rem, 28vw, 9rem);
   line-height: 1.1;
 }
 .exercise__pinyin {
@@ -3457,4 +3457,68 @@ main,
 .writing__arrow:disabled {
   opacity: 0.35;
   cursor: not-allowed;
+}
+
+/* RIPASSO, layout minimale: Termina in alto, Approfondisci, tre tasti colorati senza testo, Annulla in basso. */
+.session__end {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  border-radius: 999px;
+  background: rgba(63, 207, 166, 0.14);
+  border: 1px solid #3fcfa6;
+  color: #3fcfa6;
+  font-weight: 700;
+}
+.session__deepen {
+  display: block;
+  margin: var(--space-2) auto;
+  min-height: 2.75rem;
+  padding: 0 var(--space-5);
+  border: 0;
+  border-radius: 999px;
+  background: #e6b82e;
+  color: #1d1600;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.session__orbs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-4);
+  margin: var(--space-2) 0;
+}
+.session__orb {
+  width: 3.4rem;
+  height: 3.4rem;
+  border-radius: 50%;
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.session__orb:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.session__orb--edit {
+  background: #2f8fb8;
+}
+.session__orb--fav {
+  background: #d9a21b;
+}
+.session__orb--fav[aria-pressed='true'] {
+  background: #f0c030;
+  color: #3a2a00;
+}
+.session__orb--skip {
+  background: #d9534f;
+}
+.session__undo {
+  width: 100%;
 }
