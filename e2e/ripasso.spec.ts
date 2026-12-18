@@ -66,12 +66,7 @@ test('Oggi mostra il piano e una sessione completa aggiorna le carte viste', asy
   }
   expect(modes.size).toBeGreaterThan(1); // le modalità si alternano
   await page.getByRole('button', { name: 'Termina' }).click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Sessione terminata' }),
-  ).toBeVisible();
-  await expect(page.getByTestId('summary-seen')).toHaveText('6');
-
-  await page.getByRole('link', { name: 'Torna a Oggi' }).click();
+  await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId('cards-seen')).toHaveText('6');
   await expect(page.getByTestId('sessions-done')).toHaveText('1');
 });

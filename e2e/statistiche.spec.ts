@@ -69,10 +69,7 @@ test('importa 3 lemmi, fa 2 ripassi e le statistiche tornano', async ({ page }) 
   }
   await expect(progress).toContainText('2/');
   await page.getByRole('button', { name: 'Termina' }).click();
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Sessione terminata' }),
-  ).toBeVisible();
-  await page.getByRole('link', { name: 'Torna a Oggi' }).click();
+  await expect(page).toHaveURL(/\/$/);
 
   await page
     .getByRole('navigation', { name: 'Navigazione principale' })
