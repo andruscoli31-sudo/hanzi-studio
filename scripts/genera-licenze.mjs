@@ -34,7 +34,7 @@ const manual = [
   {
     name: 'Make Me a Hanzi (dictionary.txt)',
     version: 'master',
-    license: 'Unicode License, LGPL (da verificare nel file COPYING)',
+    license: 'GNU LGPL v3 o successiva (dictionary.txt, verificato nel file COPYING)',
     url: 'https://github.com/skishore/makemeahanzi',
     kind: 'dato',
   },
