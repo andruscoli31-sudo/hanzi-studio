@@ -15,12 +15,14 @@ export function EvolutionPanel({ word }: { word: string }) {
   const [era, setEra] = useState(ERAS.length - 1);
   const trackRef = useRef<HTMLDivElement>(null);
 
-  if (chars.length === 0) return null;
+  // Niente sezione se la fonte non ha forme: nessuna schermata vuota.
+  if (!SOURCE.forms || chars.length === 0) return null;
   const i = Math.min(picked, chars.length - 1);
   const current = chars[i];
 
   return (
     <div className="evo" data-testid="evolution">
+      <h2 className="deepen__h">{t('deepen.evolution.title')}</h2>
       <div className="anatomy__boxes" role="group" aria-label={t('deepen.anatomy.boxes')}>
         {chars.map((c, k) => (
           <button
@@ -79,7 +81,6 @@ export function EvolutionPanel({ word }: { word: string }) {
           <span className="evo__source muted small">
             {t('deepen.evolution.source', { name: SOURCE.name })}
           </span>
-          <p className="evo__pending muted small">{t('deepen.evolution.pending')}</p>
         </figcaption>
       </figure>
     </div>
