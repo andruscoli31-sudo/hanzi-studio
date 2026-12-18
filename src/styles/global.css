@@ -3522,3 +3522,25 @@ main,
 .session__undo {
   width: 100%;
 }
+
+/* Intestazione: titolo della sezione con barra verticale del suo colore (sostituisce «Hanzi Studio»). */
+.shell__title {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.shell__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.shell__bar {
+  width: 4px;
+  height: 1.6em;
+  border-radius: 2px;
+  background: var(--sec-title, var(--color-accent));
+}

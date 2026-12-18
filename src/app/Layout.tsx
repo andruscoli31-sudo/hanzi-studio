@@ -2,6 +2,7 @@
 import { NavLink, Link, Outlet, useMatch } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Settings, Languages } from 'lucide-react';
+import type { CSSProperties } from 'react';
 import { AREAS } from './areas';
 import { UpdatePrompt } from './UpdatePrompt';
 import { BackupReminder } from './BackupReminder';
@@ -19,6 +20,7 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
   const inSession = useMatch('/allenamento/sessione') !== null;
   const immersive = forced || inSession;
   const { showPinyin, setShowPinyin } = usePreferences();
+  const section = useSectionTitle();
   return (
     <div className={`shell${immersive ? ' shell--immersive' : ''}`}>
       <SelectionDraft />
@@ -26,9 +28,12 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
         {t('app.skipToContent')}
       </a>
       <header className="shell__header">
-        <Link to="/" className="shell__brand">
-          {t('app.name')}
-        </Link>
+        <div className="shell__title" style={section.style}>
+          <Link to="/" className="shell__brand">
+            <span className="shell__bar" aria-hidden="true" />
+            {section.title}
+          </Link>
+        </div>
         <div className="shell__tools">
           <button
             type="button"
@@ -75,4 +80,32 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
       <UpdatePrompt />
     </div>
   );
+}
+
+/** Titolo della sezione corrente nell'intestazione, con la barra del colore della sezione. */
+function useSectionTitle(): { title: string; style: CSSProperties } {
+  const { t } = useTranslation();
+  const home = useMatch('/');
+  const train = useMatch('/allenamento/*');
+  const archive = useMatch('/archivio/*');
+  const stats = useMatch('/statistiche/*');
+  const settings = useMatch('/impostazioni');
+  const drafts = useMatch('/bozze');
+  const immersion = useMatch('/immersione/*');
+  const brainDeep = useMatch('/brain/*');
+  const brainHome = useMatch('/brain');
+  const brain = brainDeep ?? brainHome;
+  const make = (title: string, color: string) => ({
+    title,
+    style: { '--sec-title': color } as CSSProperties,
+  });
+  if (home) return make(t('nav.home'), 'var(--color-accent)');
+  if (train) return make(t('nav.train'), 'var(--sec-train)');
+  if (archive) return make(t('nav.archive'), 'var(--sec-dict)');
+  if (stats) return make(t('nav.stats'), 'var(--sec-stats)');
+  if (settings) return make(t('nav.settings'), 'var(--sec-settings)');
+  if (drafts) return make(t('nav.drafts'), 'var(--sec-drafts)');
+  if (immersion) return make(t('nav.immersion'), 'var(--sec-dict)');
+  if (brain) return make('Brain', 'var(--color-accent)');
+  return make(t('app.name'), 'var(--color-accent)');
 }
