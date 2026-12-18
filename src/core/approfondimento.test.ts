@@ -1,6 +1,6 @@
-// Test dei dati di Approfondimento: esiti per competenza e altezze delle barre.
+// Test degli esiti per competenza usati dal grafico di ritenzione in Statistiche.
 import { describe, expect, it } from 'vitest';
-import { accuracyByCompetency, barHeights } from './approfondimento';
+import { accuracyByCompetency } from './approfondimento';
 
 describe('accuracyByCompetency', () => {
   it('conta Bene e Facile come corrette, nell ordine delle competenze', () => {
@@ -18,12 +18,5 @@ describe('accuracyByCompetency', () => {
 
   it('senza risposte non ci sono righe', () => {
     expect(accuracyByCompetency([])).toEqual([]);
-  });
-});
-
-describe('barHeights', () => {
-  it('scala al massimo e lascia visibile ogni valore positivo', () => {
-    expect(barHeights([0, 1, 4], 40)).toEqual([0, 10, 40]);
-    expect(barHeights([0, 0], 40)).toEqual([0, 0]);
   });
 });

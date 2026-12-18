@@ -395,9 +395,6 @@ export function StatsPage() {
     <section className="stats">
       <h1 className="sr-only">{t('nav.stats')}</h1>
       <p className="muted">{t('stats.intro')}</p>
-      <p>
-        <Link to="/statistiche/approfondimento">{t('stats.deep.open')}</Link>
-      </p>
 
       <div className="pill-tabs" role="group" aria-label={t('stats.tabs.label')}>
         <button

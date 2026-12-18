@@ -1,4 +1,4 @@
-// Dati dei grafici di Approfondimento: esiti per competenza e geometria delle barre SVG (funzioni pure, senza librerie).
+// Esiti per competenza, usati dal grafico di ritenzione in Statistiche (funzione pura).
 import { COMPETENCIES } from './model';
 import type { Competency, ReviewRecord } from './model';
 
@@ -30,10 +30,4 @@ export function accuracyByCompetency(
       percent: Math.round((row.good * 100) / row.total),
     };
   });
-}
-
-/** Barre verticali: altezza proporzionale al massimo, con un minimo visibile per i valori positivi. */
-export function barHeights(values: readonly number[], maxHeight: number): number[] {
-  const max = Math.max(1, ...values);
-  return values.map((v) => (v > 0 ? Math.max(2, Math.round((v / max) * maxHeight)) : 0));
 }

@@ -1244,22 +1244,6 @@
       "overTimeHint": "Each column counts today's consolidated words, grouped by the week you first met them. Last column: this week."
     },
     "backToStats": "Back to statistics",
-    "deep": {
-      "open": "Deep dive: charts and accuracy by competency",
-      "title": "Deep dive",
-      "intro": "Charts drawn directly on the page, without external libraries.",
-      "perDay": "Answers per day (last 30 days)",
-      "perDayLabel": "Answers per day over the last 30 days: {{total}} in total",
-      "perDayHint": "Each bar is a day. Hover or tap a bar to see the date and the number.",
-      "today": "today",
-      "accuracy": "Accuracy by competency (last 30 days)",
-      "none": "No answers in the last 30 days.",
-      "barLabel": "{{percent}}% correct out of {{total}} answers",
-      "barValue": "{{percent}}% ({{total}})",
-      "accuracyHint": "Correct = Good or Easy.",
-      "gridTitle": "Why the grid can look empty",
-      "gridText": "The consistency grid counts the days you answered, both in normal review and in extra review. A day with only extra review shows up and does not break the streak."
-    },
     "tabs": {
       "label": "Statistics view",
       "progress": "Progress",
