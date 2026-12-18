@@ -569,6 +569,12 @@
       "reset": "Reset",
       "storage": "Storage",
       "backup": "Backup"
+    },
+    "licenses": {
+      "title": "Licences",
+      "dataTitle": "Data and sources",
+      "servicesTitle": "Services",
+      "packagesTitle": "Libraries"
     }
   },
   "update": {
@@ -2131,7 +2137,16 @@
       "hint": "Hint: {{hint}}",
       "source": "Source: Make Me a Hanzi (see Sources and licences)",
       "title": "Character anatomy",
-      "pictogram": "Pictogram"
+      "pictogram": "Pictogram",
+      "boxes": "Characters of the word",
+      "script": "Script",
+      "simplified": "Simplified",
+      "traditional": "Traditional",
+      "components": "Components and radicals",
+      "semanticExplain": "Carries the idea of the meaning.",
+      "phoneticExplain": "Hints at the pronunciation.",
+      "partExplain": "Component of the character.",
+      "readLicenses": "Read the licences"
     }
   }
 }

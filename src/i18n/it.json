@@ -569,6 +569,12 @@
       "reset": "Ripristino",
       "storage": "Archiviazione",
       "backup": "Backup"
+    },
+    "licenses": {
+      "title": "Licenze",
+      "dataTitle": "Dati e fonti",
+      "servicesTitle": "Servizi",
+      "packagesTitle": "Librerie"
     }
   },
   "update": {
@@ -2131,7 +2137,16 @@
       "hint": "Indizio: {{hint}}",
       "source": "Fonte: Make Me a Hanzi (vedi Fonti e licenze)",
       "title": "Anatomia del carattere",
-      "pictogram": "Pittogramma"
+      "pictogram": "Pittogramma",
+      "boxes": "Caratteri della parola",
+      "script": "Scrittura",
+      "simplified": "Semplificato",
+      "traditional": "Tradizionale",
+      "components": "Componenti e radicali",
+      "semanticExplain": "Porta l'idea del significato.",
+      "phoneticExplain": "Suggerisce la pronuncia.",
+      "partExplain": "Componente del carattere.",
+      "readLicenses": "Leggi le licenze"
     }
   }
 }
