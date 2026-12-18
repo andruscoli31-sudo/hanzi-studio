@@ -391,7 +391,8 @@ function SettingRow({
       )}
       {control}
       <small className="field__hint">
-        {help} {t('settings.v.recommended', { value: consigliato })}
+        {help}
+        {consigliato && ` ${t('settings.v.recommended', { value: consigliato })}`}
       </small>
       {changed && entry.t !== 'flt' && (
         <small className="settings-row__changed">{t('settings.v.changed')}</small>

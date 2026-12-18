@@ -467,6 +467,18 @@
       "aiFmt": {
         "full": "Carattere ; pinyin ; traduzione (quello che c'è)",
         "zh": "Solo i caratteri"
+      },
+      "skillOrder": {
+        "recognition": "Riconoscimento",
+        "production": "Produzione",
+        "pinyin": "Pinyin",
+        "listening": "Ascolto"
+      },
+      "skills": {
+        "recognition": "Riconoscimento",
+        "production": "Produzione",
+        "pinyin": "Pinyin",
+        "listening": "Ascolto"
       }
     },
     "sec": {
@@ -515,7 +527,33 @@
           "custom": "Valori personalizzati: differiscono da un profilo."
         }
       },
-      "continue": "Continua"
+      "continue": "Continua",
+      "skill": {
+        "recognition": "Riconoscimento",
+        "production": "Produzione",
+        "pinyin": "Pinyin",
+        "listening": "Ascolto"
+      },
+      "skillDesc": {
+        "recognition": "Riconosci il significato di un carattere o di una parola.",
+        "production": "Scrivi la parola a partire dal significato.",
+        "pinyin": "Scrivi il pinyin con i toni.",
+        "listening": "Riconosci la parola dall’ascolto."
+      },
+      "main": {
+        "recognition": "carattere",
+        "production": "significato",
+        "pinyin": "carattere",
+        "listening": "audio"
+      },
+      "face": {
+        "snd": "audio",
+        "py": "pinyin",
+        "it": "traduzione italiana",
+        "ex": "esempio",
+        "img": "immagine",
+        "note": "nota"
+      }
     }
   },
   "update": {
@@ -904,11 +942,11 @@
     "replay": "Riascolta",
     "audioUnavailable": "Questo dispositivo non ha una voce cinese e il lemma non ha un audio personale: usa «Mostra la risposta».",
     "rating": {
-      "label": "Come è andata?",
       "1": "Di nuovo",
       "2": "Difficile",
       "3": "Bene",
-      "4": "Facile"
+      "4": "Facile",
+      "label": "Come è andata?"
     },
     "ratingHint": {
       "1": "di nuovo",

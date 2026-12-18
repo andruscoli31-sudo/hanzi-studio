@@ -467,6 +467,18 @@
       "aiFmt": {
         "full": "Character ; pinyin ; translation (what there is)",
         "zh": "Characters only"
+      },
+      "skillOrder": {
+        "recognition": "Recognition",
+        "production": "Production",
+        "pinyin": "Pinyin",
+        "listening": "Listening"
+      },
+      "skills": {
+        "recognition": "Recognition",
+        "production": "Production",
+        "pinyin": "Pinyin",
+        "listening": "Listening"
       }
     },
     "sec": {
@@ -515,7 +527,33 @@
           "custom": "Custom values: they differ from a profile."
         }
       },
-      "continue": "Continue"
+      "continue": "Continue",
+      "skill": {
+        "recognition": "Recognition",
+        "production": "Production",
+        "pinyin": "Pinyin",
+        "listening": "Listening"
+      },
+      "skillDesc": {
+        "recognition": "Recognise the meaning of a character or word.",
+        "production": "Write the word from its meaning.",
+        "pinyin": "Write the pinyin with tones.",
+        "listening": "Recognise the word by ear."
+      },
+      "main": {
+        "recognition": "character",
+        "production": "meaning",
+        "pinyin": "character",
+        "listening": "audio"
+      },
+      "face": {
+        "snd": "audio",
+        "py": "pinyin",
+        "it": "Italian translation",
+        "ex": "example",
+        "img": "image",
+        "note": "note"
+      }
     }
   },
   "update": {
@@ -904,11 +942,11 @@
     "replay": "Listen again",
     "audioUnavailable": "This device has no Chinese voice and the lemma has no personal audio: use “Show the answer”.",
     "rating": {
-      "label": "How did it go?",
       "1": "Again",
       "2": "Hard",
       "3": "Good",
-      "4": "Easy"
+      "4": "Easy",
+      "label": "How did it go?"
     },
     "ratingHint": {
       "1": "again",
