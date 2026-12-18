@@ -3155,3 +3155,56 @@ select.input {
 [data-testid='home-progress'] > li:first-child {
   border-top: 0;
 }
+
+/* Scrittura: interruttore della modalità dentro ogni esercizio di scrittura. */
+.writing-area {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.writing-area__switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.writing-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0.3rem 0.9rem 0.3rem 0.3rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.writing-switch__knob {
+  position: relative;
+  width: 2.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: #b9b5ad;
+  transition: background 0.2s ease;
+}
+.writing-switch__knob::after {
+  content: '';
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+.writing-switch--on .writing-switch__knob {
+  background: var(--sec-stats);
+}
+.writing-switch--on .writing-switch__knob::after {
+  transform: translateX(1rem);
+}

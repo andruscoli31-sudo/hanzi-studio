@@ -1,9 +1,9 @@
-// Modalità di scrittura scelta in Impostazioni: «tratti» (hanzi-writer, guida tratto per tratto) o «classica» (pad con riconoscimento, dalla vecchia app).
+// Modalità di scrittura scelta in Impostazioni: «classica» (pad con riconoscimento, dalla vecchia app, predefinita) o «tratti» (hanzi-writer, guida tratto per tratto).
 export type WritingMode = 'strokes' | 'classic';
 
 export const WRITING_MODE_KEY = 'writing.mode';
 export const WRITING_MODE_EVENT = 'hanzi:writing-mode';
-export const DEFAULT_WRITING_MODE: WritingMode = 'strokes';
+export const DEFAULT_WRITING_MODE: WritingMode = 'classic';
 
 export function readWritingMode(): WritingMode {
   try {
