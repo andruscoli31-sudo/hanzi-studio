@@ -32,7 +32,7 @@ export function TrainPage() {
 
   return (
     <section>
-      <h1>{t('train.title')}</h1>
+      <h1 className="sr-only">{t('train.title')}</h1>
       <p>{t('train.intro')}</p>
 
       <fieldset className="card">

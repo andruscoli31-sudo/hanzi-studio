@@ -42,7 +42,7 @@ export function SettingsPage() {
 
   return (
     <section>
-      <h1>{t('settings.title')}</h1>
+      <h1 className="sr-only">{t('settings.title')}</h1>
 
       <RegistrySettings
         extras={{

@@ -132,7 +132,7 @@ export function ArchiveListPage() {
   return (
     <section>
       <div className="page-head">
-        <h1>{t('nav.archive')}</h1>
+        <h1 className="sr-only">{t('nav.archive')}</h1>
         <div className="archive-actions">
           <Link to="/archivio/nuovo" className="button">
             <Plus aria-hidden="true" size={18} /> {t('archive.new')}

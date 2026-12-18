@@ -175,9 +175,10 @@ export function DraftsPage() {
 
   return (
     <section className="bozze-vecchia">
-      <h1 className="page-title">
-        {t('drafts.title')} <small>{drafts.length}</small>
+      <h1 className="sr-only">
+        {t('drafts.title')} {drafts.length}
       </h1>
+      <p className="muted bozze-count">{drafts.length}</p>
       <p className="muted">{t('drafts.v.intro')}</p>
 
       <div className="box">

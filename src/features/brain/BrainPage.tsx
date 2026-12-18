@@ -79,7 +79,7 @@ export function BrainPage() {
 
   return (
     <section className={`brain${closing ? ' brain--close' : ' brain--open'}`}>
-      <h1>{t('brain.title')}</h1>
+      <h1 className="sr-only">{t('brain.title')}</h1>
       <p className="muted">{t('brain.intro')}</p>
       <p>
         <Link to="/brain/importa">{t('brain.import')}</Link>
