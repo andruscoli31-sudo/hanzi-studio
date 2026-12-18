@@ -1,34 +1,45 @@
 /* Token di design: colori, spaziature, raggi e scala tipografica (temi chiaro e scuro).
 
-   Scelta dell'accento: verde-acqua profondo (teal). È un colore calmo, non legato
-   a nessun esito (né "giusto" né "sbagliato"), così non si confonde con il feedback
-   delle risposte. Con testo bianco su #0f766e il contrasto è 5,5:1 (WCAG AA);
-   nel tema scuro l'accento schiarisce a #2dd4bf (circa 9:1 su sfondo scuro).
-   La palette di base è neutra (grigi caldi "stone") per un aspetto editoriale. */
+   Palette rinnovata (redesign, decisione dell'utente): base neutra calda a quattro passi di superficie,
+   accento teal profondo per l'azione primaria, rosso riservato alle azioni distruttive (--color-danger).
+   Il contrasto del testo è verificato da contrasto.test.ts (almeno 4,5:1). Le decisioni sono in docs/decisioni-porting.md. */
 
 :root {
   color-scheme: light;
 
-  /* Colori - tema chiaro */
-  --color-bg: #f5f4f1;
+  /* Superfici e testo: scala neutra */
+  --color-bg: #f6f5f2;
   --color-surface: #ffffff;
-  --color-surface-2: #ecebe6;
-  --color-text: #1b1a19;
-  --color-text-muted: #615e58;
-  --color-border: #dedbd4;
-  --color-accent: #b4332b;
+  --color-surface-2: #eeece7;
+  --color-surface-3: #e4e1da;
+  --color-text: #1c1b19;
+  --color-text-muted: #5f5b54;
+  --color-border: #d6d2c9;
+  --color-border-strong: #b9b4a9;
+
+  /* Azione primaria (teal profondo) */
+  --color-accent: #0f6b63;
   --color-accent-contrast: #ffffff;
-  --color-accent-soft: #f6dcd9;
-  --color-accent-soft-text: #8a2620;
-  --color-focus: #b4332b;
+  --color-accent-soft: #d9efeb;
+  --color-accent-soft-text: #0b4f49;
+  --color-focus: #0f6b63;
+
+  /* Azione distruttiva: solo reset ed eliminazioni */
+  --color-danger: #b42318;
+  --color-danger-contrast: #ffffff;
+  --color-danger-soft: #fbe4e1;
+  --color-danger-soft-text: #8f1d14;
+
+  /* Stati di esito (non azioni) */
   --color-ok: #2b7a4b;
-  --color-error: #b4332b;
-  /* Colori per sezione (come nella vecchia app): Allenamento rosso, Immersione e Archivio blu, Bozze ocra, Statistiche verde, Impostazioni ardesia */
-  --sec-train: #b4332b;
+  --color-error: #b42318;
+
+  /* Colori per sezione: una sola funzione visiva (filo laterale e icona) */
+  --sec-train: #0f6b63;
   --sec-dict: #2b5b84;
-  --sec-drafts: #b7791f;
-  /* Testo ocra: l'ocra della vecchia app (icone e barre) sta sotto 4,5:1 su bianco, quindi per il testo se ne usa una più scura. */
-  --sec-drafts-text: #8a5a12;
+  --sec-drafts: #9a6410;
+  /* Testo ocra più scuro: l'ocra per le icone non regge il contrasto del testo */
+  --sec-drafts-text: #7d4f0c;
   --sec-stats: #2e7d4f;
   --sec-settings: #5a626a;
 
@@ -88,19 +99,25 @@
   :root:not([data-theme]) {
     color-scheme: dark;
     --color-bg: #121211;
-    --color-surface: #1e1d1c;
-    --color-surface-2: #1c1b1a;
+    --color-surface: #24231f;
+    --color-surface-2: #1c1b19;
+    --color-surface-3: #2e2d29;
     --color-text: #efede9;
     --color-text-muted: #a9a59e;
-    --color-border: #363431;
-    --color-accent: #f07a70;
-    --color-accent-contrast: #121211;
-    --color-accent-soft: #4a2320;
-    --color-accent-soft-text: #ffd0cb;
-    --color-focus: #f07a70;
+    --color-border: #45423d;
+    --color-border-strong: #5e5a53;
+    --color-accent: #5fd0c4;
+    --color-accent-contrast: #0d1f1d;
+    --color-accent-soft: #1d3b38;
+    --color-accent-soft-text: #bdf0e9;
+    --color-focus: #5fd0c4;
+    --color-danger: #f47d72;
+    --color-danger-contrast: #121211;
+    --color-danger-soft: #4a2320;
+    --color-danger-soft-text: #ffd0cb;
     --color-ok: #5cc28a;
-    --color-error: #f07a70;
-    --sec-train: #f07a70;
+    --color-error: #f47d72;
+    --sec-train: #5fd0c4;
     --sec-dict: #7fb0dc;
     --sec-drafts: #e0a64a;
     --sec-drafts-text: #e0a64a;
@@ -120,7 +137,8 @@
     --tone-3: #6fcf75;
     --tone-4: #6fb0ff;
     --tone-5: #b0b0b0;
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
+    /* Nel tema scuro l'ombra non si vede: il bordo più chiaro fa da separatore */
+    --shadow-card: 0 0 0 1px var(--color-border);
   }
 }
 
@@ -128,19 +146,25 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
   --color-bg: #121211;
-  --color-surface: #1e1d1c;
-  --color-surface-2: #1c1b1a;
+  --color-surface: #24231f;
+  --color-surface-2: #1c1b19;
+  --color-surface-3: #2e2d29;
   --color-text: #efede9;
   --color-text-muted: #a9a59e;
-  --color-border: #363431;
-  --color-accent: #f07a70;
-  --color-accent-contrast: #121211;
-  --color-accent-soft: #4a2320;
-  --color-accent-soft-text: #ffd0cb;
-  --color-focus: #f07a70;
+  --color-border: #45423d;
+  --color-border-strong: #5e5a53;
+  --color-accent: #5fd0c4;
+  --color-accent-contrast: #0d1f1d;
+  --color-accent-soft: #1d3b38;
+  --color-accent-soft-text: #bdf0e9;
+  --color-focus: #5fd0c4;
+  --color-danger: #f47d72;
+  --color-danger-contrast: #121211;
+  --color-danger-soft: #4a2320;
+  --color-danger-soft-text: #ffd0cb;
   --color-ok: #5cc28a;
-  --color-error: #f07a70;
-  --sec-train: #f07a70;
+  --color-error: #f47d72;
+  --sec-train: #5fd0c4;
   --sec-dict: #7fb0dc;
   --sec-drafts: #e0a64a;
   --sec-drafts-text: #e0a64a;
@@ -160,5 +184,5 @@
   --tone-3: #6fcf75;
   --tone-4: #6fb0ff;
   --tone-5: #b0b0b0;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.5);
+  --shadow-card: 0 0 0 1px var(--color-border);
 }
