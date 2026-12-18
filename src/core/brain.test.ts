@@ -1,6 +1,6 @@
-// Test di Brain: filtri per area, categoria e periodo; conteggi di padronanza; prompt con i dati.
+// Test di Brain: filtri, conteggi di padronanza, intensità e materiali, prompt con le scelte.
 import { describe, expect, it } from 'vitest';
-import { buildBrainAnalysis, buildBrainPrompt } from './brain';
+import { buildBrainAnalysis, buildBrainPrompt, materialCounts } from './brain';
 import type { Lemma, ReviewRecord, SrsState } from './model';
 
 const now = new Date('2026-12-18T10:00:00Z');
@@ -67,7 +67,7 @@ describe('buildBrainAnalysis', () => {
     expect(r.byCompetency.recall.reviews).toBe(0);
   });
 
-  it('conta le parole non avviate, in apprendimento e diamante', () => {
+  it('conta parole non avviate, in apprendimento e diamante', () => {
     const r = buildBrainAnalysis(
       data,
       { competencies: ['recognition', 'recall'], windowDays: 30, categoryIds: [] },
@@ -78,16 +78,33 @@ describe('buildBrainAnalysis', () => {
   });
 });
 
+describe('materialCounts', () => {
+  it('l’intensità scala le quantità e solo i materiali scelti compaiono', () => {
+    expect(materialCounts('medium', ['texts', 'sentences'])).toEqual({
+      texts: 1,
+      sentences: 10,
+    });
+    expect(materialCounts('maximum', ['sentences'])).toEqual({ sentences: 40 });
+    expect(materialCounts('light', ['texts'])).toEqual({ texts: 1 });
+  });
+});
+
 describe('buildBrainPrompt', () => {
-  it('contiene le regole, gli interessi e i dati', () => {
+  it('contiene regole, interessi, quantità scelte e dati', () => {
     const a = buildBrainAnalysis(
       data,
       { competencies: ['recognition'], windowDays: 7, categoryIds: [] },
       now,
     );
-    const p = buildBrainPrompt(a, 'viaggi, cucina');
+    const p = buildBrainPrompt(a, 'viaggi, cucina', {
+      intensity: 'intense',
+      materials: { texts: 2, multipleChoice: 16 },
+    });
     expect(p).toContain('hanzi-studio/import@1');
     expect(p).toContain('viaggi, cucina');
+    expect(p).toContain('2 × testi di lettura');
+    expect(p).toContain('16 × esercizi a scelta multipla');
+    expect(p).not.toContain('frasi d’esempio');
     expect(p).toContain('"schema": "hanzi-studio/analysis@1"');
   });
 });

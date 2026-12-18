@@ -1,6 +1,6 @@
 // Schermata Oggi: saluto, piano del giorno (ripassi in scadenza, nuovi lemmi, tempo), motivo della selezione e avvio.
 import { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import type { HskAutoAddSummary } from '../../core/hskAuto';
@@ -49,6 +49,8 @@ function greetingKey(hour: number): 'morning' | 'afternoon' | 'evening' {
 }
 
 export function TodayPage() {
+  // Tornando da Brain il buco nero «sputa» l'energia verso Oggi.
+  const spit = Boolean((useLocation().state as { spit?: boolean } | null)?.spit);
   const { t, i18n } = useTranslation();
   const { settings } = useStudySettings();
   const { repo } = useData();
@@ -126,7 +128,6 @@ export function TodayPage() {
   return (
     <section>
       <h1>{greeting}</h1>
-      <BlackHole />
 
       {home && data && (
         <HomeOverview
@@ -147,6 +148,8 @@ export function TodayPage() {
           )}
         />
       )}
+
+      <BlackHole spit={spit} />
 
       {autoAdded && autoAdded.count > 0 && (
         <div

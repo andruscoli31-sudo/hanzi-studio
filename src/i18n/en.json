@@ -1937,6 +1937,27 @@
     "noReviews": "no answers",
     "readPrompt": "Read the prompt",
     "export": "Export the file for the AI",
-    "exportHint": "The file contains the prompt and the data. Send it to the AI; importing the answer comes later."
+    "exportHint": "The file contains the prompt and the data. Send it to the AI; importing the answer comes later.",
+    "intensity": "Intensity",
+    "intensityLevel": {
+      "light": "Light",
+      "medium": "Medium",
+      "intense": "Intense",
+      "maximum": "Maximum"
+    },
+    "materials": "Materials to create",
+    "material": {
+      "texts": "Reading texts",
+      "sentences": "Sentences",
+      "multipleChoice": "Multiple choice",
+      "matching": "Matching",
+      "writing": "Writing",
+      "listening": "Listening",
+      "grammarCards": "Grammar cards",
+      "etymology": "Character etymology"
+    },
+    "preparing": "Preparing the document…",
+    "ready": "All set.",
+    "backHome": "Back to home"
   }
 }
