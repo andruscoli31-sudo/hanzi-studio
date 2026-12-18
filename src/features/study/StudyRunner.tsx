@@ -2,8 +2,8 @@
 import { meaningText } from '../../core/lemmaText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
-import { SkipForward, Square, Star, Undo2, X } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Pencil, SkipForward, Square, Star, Undo2 } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { buildExercise, hashString, seededRandom } from '../../core/exercises';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
@@ -321,6 +321,13 @@ export function StudyRunner({
       setMessage(t('study.errorSave', { message: errorMessage(e) }));
     }
   }, [repo, session.id, startedAt, t]);
+
+  const navigate = useNavigate();
+  /** Termina: chiude la sessione e torna alla Home. */
+  const endAndHome = useCallback(async () => {
+    await finish();
+    navigate('/');
+  }, [finish, navigate]);
 
   /** Scrive una risposta in sottofondo; se fallisce riprova, poi avvisa. Non rifiuta mai. */
   const startWrite = useCallback(
@@ -811,13 +818,13 @@ export function StudyRunner({
       </h1>
       <div className="session__bar">
         <div className="session__top">
-          <Link
-            to="/allenamento"
-            className="session__close"
-            aria-label={t('study.close')}
+          <button
+            type="button"
+            className="button session__end"
+            onClick={() => void endAndHome()}
           >
-            <X aria-hidden="true" />
-          </Link>
+            <Square aria-hidden="true" /> {t('study.end')}
+          </button>
           <p className="session__progress" aria-live="off">
             {t('study.progress', { done: stats.seen, total })}
           </p>
@@ -843,15 +850,6 @@ export function StudyRunner({
           max={Math.max(1, total)}
           aria-label={t('study.progressLabel')}
         />
-        <div className="toolbar">
-          <button
-            type="button"
-            className="button button--secondary"
-            onClick={() => void finish()}
-          >
-            <Square aria-hidden="true" /> {t('study.end')}
-          </button>
-        </div>
       </div>
 
       <div
@@ -943,64 +941,49 @@ export function StudyRunner({
       {canRate && <RatingBar onRate={(r) => rate(r)} disabled={busy} />}
       {exercise && (
         <div className="session__actions" data-testid="session-actions">
-          <div className="session__row">
-            <button
-              type="button"
-              className="button button--secondary"
-              onClick={reveal}
-              disabled={phase.kind !== 'question' || busy}
-            >
-              {t('study.sessionActions.flip')}
-            </button>
-            <button
-              type="button"
-              className="button button--secondary"
-              onClick={skip}
-              disabled={queue.length < 2 || busy}
-            >
-              <SkipForward aria-hidden="true" /> {t('study.skip')}
-            </button>
+          <button
+            type="button"
+            className="session__deepen"
+            onClick={() => setSheetLemma(exercise.lemma)}
+          >
+            {t('study.sheet.deepen')}
+          </button>
+          <div className="session__orbs">
             <Link
-              className="button button--secondary"
-              to={`/archivio/lemma/${exercise.lemma.id}`}
-            >
-              {t('study.sessionActions.card')}
-            </Link>
-          </div>
-          <div className="session__row">
-            <Link
-              className="button button--secondary"
+              className="session__orb session__orb--edit"
               to={`/archivio/lemma/${exercise.lemma.id}/modifica`}
+              aria-label={t('study.sessionActions.note')}
             >
-              {t('study.sessionActions.note')}
+              <Pencil aria-hidden="true" />
             </Link>
             <button
               type="button"
-              className="button button--secondary"
+              className="session__orb session__orb--fav"
               aria-pressed={favorite}
+              aria-label={t('study.sheet.favorite')}
               onClick={() => void toggleFavorite()}
             >
-              <Star aria-hidden="true" fill={favorite ? 'currentColor' : 'none'} />{' '}
-              {t('study.sheet.favorite')}
+              <Star aria-hidden="true" fill={favorite ? 'currentColor' : 'none'} />
             </button>
-            <Link
-              className="button button--secondary"
-              to={`/archivio/lemma/${exercise.lemma.id}`}
-            >
-              {t('study.sheet.deepen')}
-            </Link>
-          </div>
-          <div className="session__row">
             <button
               type="button"
-              className="button button--secondary"
-              onClick={() => void undo()}
-              disabled={historyCount === 0 || busy}
-              aria-keyshortcuts="Control+Z Meta+Z Backspace Z"
+              className="session__orb session__orb--skip"
+              onClick={skip}
+              disabled={queue.length < 2 || busy}
+              aria-label={t('study.skip')}
             >
-              <Undo2 aria-hidden="true" /> {t('study.undo')}
+              <SkipForward aria-hidden="true" />
             </button>
           </div>
+          <button
+            type="button"
+            className="button button--secondary session__undo"
+            onClick={() => void undo()}
+            disabled={historyCount === 0 || busy}
+            aria-keyshortcuts="Control+Z Meta+Z Backspace Z"
+          >
+            <Undo2 aria-hidden="true" /> {t('study.undo')}
+          </button>
         </div>
       )}
       {(wrong || writtenWrong) && (
