@@ -4112,3 +4112,26 @@ main,
   font-size: var(--text-sm);
   color: var(--color-text-muted);
 }
+
+/* Scelta tra forma semplificata e tradizionale nell'anatomia: una alla volta. */
+.anatomy__switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin: 8px 0 12px;
+  border-radius: 999px;
+  background: var(--surface-2, rgba(0, 0, 0, 0.05));
+}
+.anatomy__switch-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.anatomy__switch-btn--on {
+  background: var(--accent, #d4a017);
+  color: #fff;
+}

@@ -195,6 +195,7 @@ export function EtymologyPanel({ word }: { word: string }) {
   const { t } = useTranslation();
   const [index, setIndex] = useState<Index | null>(cache);
   const [picked, setPicked] = useState(0);
+  const [script, setScript] = useState<'simp' | 'trad'>('simp');
   const chars = useMemo(() => [...word].filter((c) => /\p{Script=Han}/u.test(c)), [word]);
 
   useEffect(() => {
@@ -231,21 +232,46 @@ export function EtymologyPanel({ word }: { word: string }) {
         ))}
       </div>
 
-      {simpEntry && (
-        <Forma
-          label={t('deepen.anatomy.simplified')}
-          ch={current}
-          entry={simpEntry}
-          index={index}
-        />
-      )}
       {tradEntry && (
+        <div
+          className="anatomy__switch"
+          role="group"
+          aria-label={t('deepen.anatomy.script')}
+        >
+          <button
+            type="button"
+            className={`anatomy__switch-btn${script === 'simp' ? ' anatomy__switch-btn--on' : ''}`}
+            aria-pressed={script === 'simp'}
+            onClick={() => setScript('simp')}
+          >
+            {t('deepen.anatomy.simplified')}
+          </button>
+          <button
+            type="button"
+            className={`anatomy__switch-btn${script === 'trad' ? ' anatomy__switch-btn--on' : ''}`}
+            aria-pressed={script === 'trad'}
+            onClick={() => setScript('trad')}
+          >
+            {t('deepen.anatomy.traditional')}
+          </button>
+        </div>
+      )}
+      {script === 'trad' && tradEntry ? (
         <Forma
           label={t('deepen.anatomy.traditional')}
           ch={trad}
           entry={tradEntry}
           index={index}
         />
+      ) : (
+        simpEntry && (
+          <Forma
+            label={t('deepen.anatomy.simplified')}
+            ch={current}
+            entry={simpEntry}
+            index={index}
+          />
+        )
       )}
 
       <p className="anatomy__source small muted">
