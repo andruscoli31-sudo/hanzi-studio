@@ -12,7 +12,6 @@ import {
 import { HomeOverview } from './HomeOverview';
 import { BlackHole } from './BlackHole';
 import { useStudySettings } from '../../app/useStudySettings';
-import { COMPETENCIES } from '../../core/model';
 import { buildSessionPlan } from '../../core/studyQueue';
 import type { SessionPlan } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
@@ -153,6 +152,11 @@ export function TodayPage() {
           categories={home.categories}
           progress={home.progress}
           streak={home.streak}
+          plan={plan}
+          stats={stats}
+          newLimit={settings.newCardsPerDay}
+          reasonLine={reason}
+          writingTarget={home.writingTarget}
           goals={dailyGoals(
             {
               newTarget: settings.newCardsPerDay,
@@ -164,10 +168,9 @@ export function TodayPage() {
             },
             home.progress,
           )}
+          blackHole={<BlackHole spit={spit} />}
         />
       )}
-
-      <BlackHole spit={spit} />
 
       {autoAdded && autoAdded.count > 0 && (
         <div
@@ -201,64 +204,6 @@ export function TodayPage() {
           </div>
         </div>
       )}
-
-      <div className="card" aria-labelledby="plan-title">
-        <h2 id="plan-title">{t('today.plan.title')}</h2>
-        <dl className="info-list">
-          <dt>{t('today.plan.due')}</dt>
-          <dd data-testid="due-total">
-            {plan.dueTotal === 0 ? (
-              t('today.plan.dueNone')
-            ) : (
-              <ul className="plain-list">
-                {COMPETENCIES.filter(
-                  (c) => settings.competencies.includes(c) && plan.dueByCompetency[c] > 0,
-                ).map((c) => (
-                  <li key={c}>
-                    {t(`study.competency.${c}`)}: {plan.dueByCompetency[c]}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </dd>
-          <dt>{t('today.plan.new')}</dt>
-          <dd data-testid="new-available">
-            {t('today.plan.newValue', {
-              count: plan.newAvailable,
-              limit: settings.newCardsPerDay,
-            })}
-          </dd>
-          <dt>{t('today.plan.time')}</dt>
-          <dd>
-            {plan.items.length
-              ? t('today.plan.minutes', { count: plan.estimatedMinutes })
-              : '—'}
-          </dd>
-        </dl>
-        {reason && (
-          <p className="today__reason" data-testid="reason">
-            {reason}
-          </p>
-        )}
-        {plan.items.length === 0 && (
-          <>
-            <p>{t('today.nothing')}</p>
-            <Link className="button button--secondary" to="/allenamento">
-              {t('nav.train')}
-            </Link>
-          </>
-        )}
-      </div>
-
-      <div className="card" aria-labelledby="status-title">
-        <h2 id="status-title">{t('today.status.title')}</h2>
-        <dl className="info-list">
-          <dt>{t('today.status.cardsSeen')}</dt>
-          <dd data-testid="cards-seen">{stats.cardsSeen}</dd>
-          <dt>{t('today.status.sessions')}</dt>
-          <dd data-testid="sessions-done">{stats.sessionsCompleted}</dd>
-        </dl>
-      </div>
     </section>
   );
 }

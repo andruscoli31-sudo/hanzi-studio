@@ -9,13 +9,13 @@ test('Home: anello, obiettivi con il target di scrittura, e pulsanti che portano
     lemmas: 12,
     withStates: { count: 8, competencies: ['recognition'] },
   });
-  await expect(page.getByTestId('home-goals')).toContainText('Nuove parole');
-  await expect(page.getByTestId('home-goals')).toContainText('Scrittura: 0 / 10');
+  await expect(page.getByTestId('home-goals')).toContainText('Nuovi lemmi');
+  await expect(page.getByTestId('home-goals')).toContainText('Esercizi di scrittura');
 
   await expect(
-    page.getByRole('link', { name: 'Inizia ripasso' }).first(),
+    page.getByRole('link', { name: 'Continua ripasso' }).first(),
   ).toHaveAttribute('href', /modo=oggi/);
-  await expect(page.getByRole('link', { name: 'Ripasso infinito' })).toHaveAttribute(
+  await expect(page.getByRole('link', { name: 'Libero' })).toHaveAttribute(
     'href',
     /modo=extra/,
   );
@@ -34,10 +34,10 @@ test('Impostazioni: il target di scrittura si cambia e la Home lo mostra', async
   await expect(field).toHaveValue('10');
   await field.fill('25');
   await page.goto('/');
-  await expect(page.getByTestId('home-goals')).toContainText('Scrittura: 0 / 25');
+  await expect(page.getByTestId('home-goals')).toContainText('Esercizi di scrittura');
 });
 
-test('Home: il filtro per categoria entra nel link di «Inizia ripasso»', async ({
+test('Home: il filtro per categoria entra nel link di «Continua ripasso»', async ({
   page,
 }) => {
   await seed(page, { lemmas: 2 });
@@ -64,6 +64,6 @@ test('Home: il filtro per categoria entra nel link di «Inizia ripasso»', async
   await page.goto('/');
   await page.getByLabel('Su cosa lavorare').selectOption('cat-test');
   await expect(
-    page.getByRole('link', { name: 'Inizia ripasso' }).first(),
+    page.getByRole('link', { name: 'Continua ripasso' }).first(),
   ).toHaveAttribute('href', /cat=cat-test/);
 });

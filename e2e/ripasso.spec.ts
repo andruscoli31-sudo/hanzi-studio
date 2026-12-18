@@ -50,7 +50,7 @@ test('Oggi mostra il piano e una sessione completa aggiorna le carte viste', asy
   await expect(page.getByTestId('new-available')).toContainText('4 da introdurre');
   await expect(page.getByTestId('cards-seen')).toHaveText('0');
 
-  await page.getByRole('link', { name: 'Inizia ripasso' }).click();
+  await page.getByRole('link', { name: 'Continua ripasso' }).click();
   await expect(page).toHaveURL(/\/allenamento\/sessione/);
   // Modalità immersiva: niente barra di navigazione durante gli esercizi.
   await expect(
@@ -153,7 +153,7 @@ test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
     '3 da introdurre (limite giornaliero: 3)',
   );
 
-  await page.getByRole('link', { name: 'Inizia ripasso' }).click();
+  await page.getByRole('link', { name: 'Continua ripasso' }).click();
   for (let i = 0; i < 3; i++) {
     await expect(progress(page)).toContainText(`${i}/3`);
     await answerCurrent(page, 'Bene');

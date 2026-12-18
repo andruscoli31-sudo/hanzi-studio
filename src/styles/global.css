@@ -3229,3 +3229,207 @@ main,
 .lemma-grid {
   touch-action: pan-x pan-y;
 }
+
+/* HOME (come nella foto di riferimento): hero con buco nero, chip, striscia dei numeri, piano di oggi. */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.home-hero {
+  position: relative;
+  padding: var(--space-5);
+  border-radius: 22px;
+  background: var(--color-surface);
+  border: 1px solid rgba(232, 108, 58, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(232, 108, 58, 0.15),
+    0 10px 30px rgba(232, 108, 58, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.home-hero__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.home-hero__cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.6rem;
+  padding: 0 var(--space-5);
+  border-radius: 16px;
+  background: #3fcfa6;
+  color: #062018;
+  font-weight: 700;
+  font-size: 1.15rem;
+  text-decoration: none;
+}
+.home-hero__bh {
+  width: 5.5rem;
+  height: 5.5rem;
+  flex-shrink: 0;
+  margin: -0.5rem -0.5rem 0 0;
+}
+.home-hero__bh .blackhole,
+.home-hero__bh .blackhole__button {
+  width: 100%;
+  height: 100%;
+}
+.home-hero__bh .blackhole__hint {
+  display: none;
+}
+.home-hero__meta {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+.home-hero__reason {
+  margin: 0;
+}
+.home-chips {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  padding-bottom: var(--space-1);
+  scrollbar-width: none;
+}
+.home-chips::-webkit-scrollbar {
+  display: none;
+}
+.home-chip {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 2.4rem;
+  padding: 0 var(--space-4);
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.92rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.home-chip--select select {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  padding-right: var(--space-2);
+}
+.home-numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  align-items: center;
+}
+.home-numbers__cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.home-numbers__cell--end {
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+.home-numbers__cell strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.home-numbers__flame {
+  color: #ff7a3d;
+}
+.home-numbers__ring {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.home-numbers__ring .home-ring__track {
+  fill: none;
+  stroke: var(--color-surface-2);
+  stroke-width: 5;
+}
+.home-numbers__ring .home-ring__value {
+  fill: none;
+  stroke: #3fcfa6;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.home-plan__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+}
+.home-plan__head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.home-plan__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-plan__row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+.home-plan__row:first-child {
+  border-top: 0;
+}
+.home-plan__icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface-2);
+  color: var(--color-text-muted);
+}
+.home-plan__text {
+  display: flex;
+  flex-direction: column;
+}
+.home-plan__badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(232, 108, 58, 0.2);
+  color: #ff8a5c;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.home-plan__progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  min-width: 6rem;
+}
+.home-plan__bar {
+  width: 6rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--color-surface-2);
+  overflow: hidden;
+}
+.home-plan__bar > span {
+  display: block;
+  height: 100%;
+  background: #3fcfa6;
+}
+.home-today h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.05rem;
+}

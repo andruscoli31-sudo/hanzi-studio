@@ -1914,8 +1914,8 @@
     "streak_one": "giorno di fila",
     "streak_other": "giorni di fila",
     "actions": {
-      "review": "Inizia ripasso",
-      "infinite": "Ripasso infinito",
+      "review": "Continua ripasso",
+      "infinite": "Libero",
       "writing": "Scrittura",
       "nothing": "Oggi non c'è nulla in scadenza: puoi fare il ripasso infinito o la scrittura."
     },
@@ -1940,6 +1940,29 @@
       "learned_other": "Oggi hai imparato {{count}} parole",
       "consolidated_one": "Oggi hai consolidato {{count}} parola",
       "consolidated_other": "Oggi hai consolidato {{count}} parole"
+    },
+    "hero": {
+      "due": "{{count}} da ripassare"
+    },
+    "streakValue": "{{count}} giorni",
+    "streakLabel": "Streak",
+    "newWords": "Nuovi lemmi",
+    "plan": {
+      "title": "Piano di oggi",
+      "detail": "Dettaglio",
+      "due": "Ripassi in scadenza",
+      "dueItems": "{{count}} items",
+      "critical": "{{count}} critici",
+      "newWords": "Nuovi lemmi",
+      "toIntroduce": "{{count}} da introdurre",
+      "writing": "Esercizi di scrittura",
+      "writingPending": "{{count}} in sospeso",
+      "none": "Niente da fare oggi: apri Allenamento per altri esercizi."
+    },
+    "today": {
+      "title": "Oggi finora",
+      "cards": "Carte viste",
+      "sessions": "Sessioni completate"
     }
   },
   "archiveTools": {

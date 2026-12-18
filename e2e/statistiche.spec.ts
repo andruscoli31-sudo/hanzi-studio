@@ -59,7 +59,7 @@ test('importa 3 lemmi, fa 2 ripassi e le statistiche tornano', async ({ page }) 
 
   // Due ripassi, poi si termina la sessione (il terzo lemma resta nuovo).
   await page.goto('/');
-  await page.getByRole('link', { name: 'Inizia ripasso' }).click();
+  await page.getByRole('link', { name: 'Continua ripasso' }).click();
   await expect(page).toHaveURL(/\/allenamento\/sessione/);
   const progress = page.locator('.session__progress');
   let again = 0;

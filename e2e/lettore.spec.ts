@@ -91,7 +91,7 @@ test('lettore: testo, metadati, scheda, pinyin per frase, aggiunta e proposta do
 
   // Dopo un ripasso, si propone il testo.
   await page.goto('/');
-  await page.getByRole('link', { name: 'Inizia ripasso' }).click();
+  await page.getByRole('link', { name: 'Continua ripasso' }).click();
   await answerAny(page);
   await page.getByRole('button', { name: 'Termina' }).click();
   const suggestion = page.getByTestId('reading-suggestion');
