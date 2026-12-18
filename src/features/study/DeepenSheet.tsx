@@ -9,6 +9,7 @@ import { meaningText } from '../../core/lemmaText';
 import type { Lemma } from '../../core/model';
 import type { ReadingText } from '../../core/reader';
 import { TonedPinyin } from '../../app/Pinyin';
+import { EtymologyPanel } from './EtymologyPanel';
 
 interface Props {
   lemma: Lemma;
@@ -181,8 +182,15 @@ export function DeepenSheet({ lemma: initial, onClose }: Props) {
           ))}
         </ul>
 
-        <h2 className="deepen__h">{t('deepen.etymology')}</h2>
-        <p className="deepen__etym">{current.notes.trim() || t('deepen.noEtymology')}</p>
+        <h2 className="deepen__h">{t('deepen.anatomy.title')}</h2>
+        <EtymologyPanel character={current.simplified} />
+
+        {current.notes.trim() && (
+          <>
+            <h2 className="deepen__h">{t('deepen.etymology')}</h2>
+            <p className="deepen__etym">{current.notes.trim()}</p>
+          </>
+        )}
       </section>
     </div>
   );

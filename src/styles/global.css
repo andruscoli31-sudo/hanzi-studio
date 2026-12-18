@@ -3747,3 +3747,85 @@ main,
 .writing__pair[data-tone='bad'] .writing__digital {
   color: #d64545;
 }
+
+/* Anatomia del carattere: componenti in tessere affiancate, con il suono del fonetico e l'indizio di significato. */
+.anatomy {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: linear-gradient(
+    180deg,
+    var(--color-surface),
+    var(--color-surface-alt, var(--color-surface))
+  );
+}
+.anatomy__composition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+.anatomy__tile {
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  min-width: 6.5rem;
+  padding: var(--space-3) var(--space-3) var(--space-2);
+  border-radius: 0.9rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.anatomy__char {
+  font-size: 3.2rem;
+  line-height: 1.1;
+}
+.anatomy__tile figcaption {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  text-align: center;
+}
+.anatomy__label {
+  font-size: var(--text-xs, 0.75rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.anatomy__sub {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-accent);
+}
+.anatomy__op {
+  font-size: 1.8rem;
+  color: var(--color-text-muted);
+}
+.anatomy__type {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+.anatomy__chip {
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: #e6b82e;
+  color: #1d1600;
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+.anatomy__hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.anatomy__source {
+  margin: 0;
+  text-align: center;
+}
