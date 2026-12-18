@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ChevronDown } from 'lucide-react';
 import { useSettingsValues } from '../../app/useSettingsValues';
 import { canSpeak, speakSynthetic } from '../../app/speech';
 import { SETTINGS, SETTING_SECTIONS } from '../../core/settingsRegistry';
@@ -101,41 +102,48 @@ export function RegistrySettings({
             data-sec={s}
             open={searching || s === 'cat' || s === 'rip'}
           >
-            <summary>
-              <h3>{t(`settings.sec.${s}`)}</h3>
-            </summary>
-            {SETTINGS.some((e) => e.s === s) && (
-              <div className="settings-section__reset">
-                <button
-                  type="button"
-                  className="button button--secondary"
-                  onClick={() => void resetSection(s)}
-                >
-                  {t('settings.v.resetSection')}
-                </button>
-              </div>
-            )}
-            {entries.map((e) => (
-              <SettingRow
-                key={e.k}
-                entry={e}
-                value={values[e.k]}
-                label={label(e)}
-                help={help(e)}
-                consigliato={formatValue(
-                  e,
-                  e.def,
-                  optionLabel(e),
-                  t('settings.v.yes'),
-                  t('settings.v.no'),
-                )}
-                changed={!isDefault(e, values[e.k])}
-                onChange={(v) => void set(e.k, v)}
-                optionLabel={optionLabel(e)}
-                shown={shown(e)}
+            <summary className="settings-section__summary">
+              <span className="settings-section__title">{t(`settings.sec.${s}`)}</span>
+              <ChevronDown
+                aria-hidden="true"
+                size={20}
+                className="settings-section__chevron"
               />
-            ))}
-            {extra}
+            </summary>
+            <div className="settings-section__body">
+              {SETTINGS.some((e) => e.s === s) && (
+                <div className="settings-section__reset">
+                  <button
+                    type="button"
+                    className="button button--secondary"
+                    onClick={() => void resetSection(s)}
+                  >
+                    {t('settings.v.resetSection')}
+                  </button>
+                </div>
+              )}
+              {entries.map((e) => (
+                <SettingRow
+                  key={e.k}
+                  entry={e}
+                  value={values[e.k]}
+                  label={label(e)}
+                  help={help(e)}
+                  consigliato={formatValue(
+                    e,
+                    e.def,
+                    optionLabel(e),
+                    t('settings.v.yes'),
+                    t('settings.v.no'),
+                  )}
+                  changed={!isDefault(e, values[e.k])}
+                  onChange={(v) => void set(e.k, v)}
+                  optionLabel={optionLabel(e)}
+                  shown={shown(e)}
+                />
+              ))}
+              {extra}
+            </div>
           </details>
         );
       })}
