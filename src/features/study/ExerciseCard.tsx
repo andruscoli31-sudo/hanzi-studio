@@ -11,7 +11,7 @@ import { SyntheticVoiceButton } from '../../app/SyntheticVoiceButton';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
 import type { WritingOutcome } from '../../core/handwriting';
 import type { Lemma } from '../../core/model';
-import { WritingPad } from './WritingPad';
+import { WritingArea } from './WritingArea';
 import { ProductionCard } from './ProductionCard';
 import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
 
@@ -209,7 +209,7 @@ export function ExerciseCard({
       )}
 
       {competency === 'writing' && (
-        <WritingPad
+        <WritingArea
           key={lemma.id}
           word={lemma.simplified}
           wordPinyin={lemma.pinyin}

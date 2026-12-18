@@ -10,6 +10,7 @@ import { StorageSection } from './StorageSection';
 import { BackupSection } from './BackupSection';
 import { DangerZone } from './DangerZone';
 import { HskSettingsSection } from './HskSettingsSection';
+import { WritingModeSection } from './WritingModeSection';
 import { GoalsSettingsSection } from './GoalsSettingsSection';
 
 type StorageState = 'idle' | 'running' | 'ok' | 'error';
@@ -40,6 +41,7 @@ export function SettingsPage() {
               <SwipeExtra />
               <GoalsSettingsSection />
               <HskSettingsSection />
+              <WritingModeSection />
               <SrsReset />
             </>
           ),
