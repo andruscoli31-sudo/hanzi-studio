@@ -2147,6 +2147,19 @@
       "phoneticExplain": "Suggerisce la pronuncia.",
       "partExplain": "Componente del carattere.",
       "readLicenses": "Leggi le licenze"
+    },
+    "evolution": {
+      "timeline": "Linea del tempo",
+      "pending": "Le forme antiche per questa epoca arriveranno con la fonte dei dati storici.",
+      "eras": {
+        "oracle": "Oracolare",
+        "bronze": "Bronzo",
+        "warring": "Stati combattenti",
+        "seal": "Sigillo piccolo",
+        "clerical": "Clerico",
+        "regular": "Regolare"
+      },
+      "title": "Evoluzione nei secoli"
     }
   }
 }
