@@ -17,6 +17,8 @@ export interface RemoteBackupService {
   onAuthChange(listener: (user: RemoteUser | null) => void): () => void;
   /** Invia il link magico all'indirizzo email. */
   signIn(email: string, redirectTo: string): Promise<void>;
+  /** Accesso con Google: il browser va sulla pagina di Google e torna all'indirizzo indicato. */
+  signInWithGoogle(redirectTo: string): Promise<void>;
   signOut(): Promise<void>;
   upload(snapshot: ArchiveSnapshot): Promise<RemoteBackupInfo>;
   list(): Promise<RemoteBackupInfo[]>;

@@ -73,6 +73,16 @@ export class SupabaseBackupService implements RemoteBackupService {
     if (error) throw new Error(errorMessage(error));
   }
 
+  async signInWithGoogle(redirectTo: string): Promise<void> {
+    const { error } = await (
+      await this.client()
+    ).auth.signInWithOAuth({
+      provider: 'google',
+      options: { redirectTo },
+    });
+    if (error) throw new Error(errorMessage(error));
+  }
+
   async signOut(): Promise<void> {
     await (await this.client()).auth.signOut();
   }

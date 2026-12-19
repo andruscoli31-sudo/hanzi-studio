@@ -919,7 +919,8 @@
     "lemmaCount_other": "{{count}} lemmi",
     "restore": "Ripristina da questo backup",
     "queuedOffline": "Senza rete: il backup è in coda e partirà al ritorno della connessione.",
-    "queuedChanges": "Backup inviato; ci sono modifiche più recenti, che partiranno tra poco."
+    "queuedChanges": "Backup inviato; ci sono modifiche più recenti, che partiranno tra poco.",
+    "googleSignIn": "Accedi con Google"
   },
   "danger": {
     "title": "Eliminazione definitiva",
