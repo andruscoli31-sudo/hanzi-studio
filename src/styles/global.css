@@ -4323,3 +4323,127 @@ main,
 .anatomy__part--link:hover .anatomy__part-char {
   transform: scale(1.06);
 }
+
+/* ---- Impostazioni (v2): intestazioni colorate per gruppo, blocchi ordinati, righe leggibili, interruttori chiari ---- */
+.settings-registry,
+.settings-section {
+  border-radius: var(--radius-lg);
+}
+.settings-section {
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  background: var(--color-surface);
+}
+.settings-section__summary {
+  position: relative;
+  min-height: 3.75rem;
+  padding: var(--space-4) var(--space-5) var(--space-4) calc(var(--space-5) + 0.35rem);
+}
+.settings-section__summary::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.3rem;
+  background: var(--sec-settings);
+}
+.settings-section[open] > .settings-section__summary {
+  background: var(--color-surface-2);
+}
+.settings-section__title {
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--color-text);
+}
+.settings-section__body {
+  gap: var(--space-5);
+  padding: var(--space-5);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.settings-block {
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  border-top: 1px solid var(--color-border);
+}
+.settings-block:first-child {
+  padding-top: var(--space-4);
+}
+.settings-block__title {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 0.25rem 0.7rem;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-text);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.settings-section__body .settings-row {
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--color-border);
+  gap: var(--space-2);
+}
+.settings-row > .settings-row__label,
+.settings-row > b {
+  font-weight: 600;
+  color: var(--color-text);
+}
+.settings-row > .field__hint,
+.settings-row .field__hint {
+  color: var(--color-text-muted);
+  line-height: 1.45;
+}
+.settings-registry > .input[type='search'] {
+  border-radius: var(--radius-full);
+  padding-inline: var(--space-4);
+  min-height: 2.75rem;
+  box-shadow: var(--shadow-card);
+}
+.settings-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  transition: background 0.15s ease;
+}
+.settings-check:hover {
+  background: var(--color-surface-2);
+}
+.settings-check input[type='checkbox'] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--color-accent);
+}
+.settings-section .button--secondary,
+.settings-block .button--secondary {
+  border-radius: var(--radius-full);
+  min-height: 2.75rem;
+}
+.settings-about-notes {
+  margin: var(--space-3) 0 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-text);
+}
+.settings-about-notes h3 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.settings-about-notes ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: var(--space-2);
+  line-height: 1.5;
+}
