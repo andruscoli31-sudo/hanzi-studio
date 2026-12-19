@@ -1,4 +1,5 @@
 // Pagina della sessione di ripasso: legge i dati, costruisce la coda, crea la sessione e avvia l'esercizio.
+import { planMatchingRounds, staleLemmaIds } from '../../core/matchingPlan';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -105,8 +106,13 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
         });
         measure('hanzi:queue-build', t1);
         if (!plan.items.length) return { kind: 'empty', plan };
-        const session = await repo.startSession(mode, plan.items.length);
-        return { kind: 'ready', session, queue: plan.items, data, settings };
+        // Accoppiamenti elastici: più giri quante più parole sono ferme da oltre 14 giorni.
+        const queueItems = planMatchingRounds(
+          plan.items,
+          staleLemmaIds(data.lemmas, data.states, new Date()),
+        );
+        const session = await repo.startSession(mode, queueItems.length);
+        return { kind: 'ready', session, queue: queueItems, data, settings };
       } catch (e) {
         return { kind: 'error', message: e instanceof Error ? e.message : String(e) };
       }

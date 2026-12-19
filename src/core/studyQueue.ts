@@ -12,6 +12,8 @@ export interface QueueItem {
   lemmaId: string;
   competency: Competency;
   bucket: Bucket;
+  /** Giro di accoppiamento: sei parole, una risposta per coppia. Assente per le carte normali. */
+  matching?: { variant: 'meaning' | 'pinyin'; lemmaIds: string[] };
 }
 
 /** Dati letti dall'archivio per costruire la coda. */

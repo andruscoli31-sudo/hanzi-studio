@@ -1054,6 +1054,19 @@
       "state_new": "New",
       "state_learning": "Learning",
       "state_known": "Consolidated"
+    },
+    "matching": {
+      "title": "Match",
+      "hint": "Tap a word, then its answer. Tap again to undo the pair.",
+      "check": "Check",
+      "next": "Continue",
+      "expected": "It was: {{text}}",
+      "leftLabel": "Words",
+      "rightLabel": "Answers",
+      "variant": {
+        "meaning": "character ↔ meaning",
+        "pinyin": "character ↔ pinyin"
+      }
     }
   },
   "today": {
