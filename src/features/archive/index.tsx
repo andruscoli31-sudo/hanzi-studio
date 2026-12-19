@@ -10,6 +10,7 @@ import { HskGridPage } from './HskGridPage';
 import { DraftsPage } from './DraftsPage';
 import { AddPage } from './AddPage';
 import { NoLevelPage } from './NoLevelPage';
+import { CompletePage } from './CompletePage';
 import { ReadPage } from './ReadPage';
 import { GrammarListPage } from '../grammar/GrammarListPage';
 import { GrammarCardPage } from '../grammar/GrammarCardPage';
@@ -27,6 +28,7 @@ export function ArchiveRoutes() {
       <Route path="hsk" element={<HskGridPage />} />
       <Route path="bozze" element={<DraftsPage />} />
       <Route path="senza-livello" element={<NoLevelPage />} />
+      <Route path="completa" element={<CompletePage />} />
       <Route path="aggiungi" element={<AddPage />} />
       <Route path="leggi" element={<ReadPage />} />
       <Route path="grammatica" element={<GrammarListPage />} />

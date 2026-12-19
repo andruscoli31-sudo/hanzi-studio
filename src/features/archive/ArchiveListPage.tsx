@@ -143,6 +143,9 @@ export function ArchiveListPage() {
           <Link to="/archivio/leggi" className="button button--secondary button--dict">
             {t('archive.linkRead')}
           </Link>
+          <Link to="/archivio/completa" className="button button--secondary">
+            ★ {t('complete.title')}
+          </Link>
           <Link to="/archivio/bozze" className="button button--secondary button--drafts">
             <ClipboardList aria-hidden="true" size={18} /> {t('archive.drafts')}
           </Link>

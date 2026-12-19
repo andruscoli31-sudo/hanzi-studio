@@ -2187,5 +2187,18 @@
     "alreadySaved": "Already in archive",
     "words": "Words in your archive",
     "noWords": "No word in your archive contains this radical."
+  },
+  "complete": {
+    "title": "Complete with AI",
+    "intro": "Incomplete words in the archive: {{count}}. Copy a batch, paste it into the AI you prefer, and paste the answer here.",
+    "size": "How many words in this batch",
+    "copy": "Copy batch for the AI",
+    "copied": "Copied. Paste it into the AI.",
+    "paste": "AI answer",
+    "issue": "Line {{line}} not read: {{text}}",
+    "preview": "Changes to apply: {{count}}",
+    "kept": "already present: {{fields}}",
+    "apply": "Apply changes",
+    "applied": "Applied {{count}} changes."
   }
 }
