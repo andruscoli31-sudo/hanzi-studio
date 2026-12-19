@@ -145,9 +145,9 @@ export function ProductionCard({
           <p className="exercise__translation">{example.translationIt}</p>
         </>
       )}
-      {kind === 'translate' && example && (
+      {kind === 'translate' && (
         <p className="exercise__meaning exercise__meaning--big">
-          {example.translationIt}
+          {example ? example.translationIt : meaning(lemma)}
         </p>
       )}
 
