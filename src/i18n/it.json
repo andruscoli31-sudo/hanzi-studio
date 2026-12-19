@@ -2187,5 +2187,18 @@
     "alreadySaved": "Già nell'archivio",
     "words": "Parole del tuo archivio",
     "noWords": "Nessuna parola del tuo archivio contiene questo radicale."
+  },
+  "complete": {
+    "title": "Completa con AI",
+    "intro": "Parole incomplete nell'archivio: {{count}}. Copia un blocco, incollalo nell'AI che preferisci e incolla qui la risposta.",
+    "size": "Quante parole in questo blocco",
+    "copy": "Copia il blocco per l'AI",
+    "copied": "Copiato. Incollalo nell'AI.",
+    "paste": "Risposta dell'AI",
+    "issue": "Riga {{line}} non letta: {{text}}",
+    "preview": "Modifiche da applicare: {{count}}",
+    "kept": "già presenti: {{fields}}",
+    "apply": "Applica le modifiche",
+    "applied": "Applicate {{count}} modifiche."
   }
 }
