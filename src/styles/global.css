@@ -4548,10 +4548,12 @@ main,
 .matching__item--answer .matching__text {
   font-size: var(--text-lg);
 }
+.matching__popup-slot {
+  min-height: 4.5rem;
+  display: grid;
+  place-items: center;
+}
 .matching__popup {
-  position: sticky;
-  top: var(--space-2);
-  z-index: 2;
   justify-self: center;
   display: grid;
   gap: var(--space-1);

@@ -66,14 +66,6 @@ export function MatchingCard({ round, onDone }: Props) {
     <div className={`matching matching--${variant}`} data-testid="matching-card">
       <p className="matching__variant">{t(`study.matching.variant.${variant}`)}</p>
       <p className="matching__hint">{t('study.matching.hint')}</p>
-      {popup && (
-        <div className="matching__popup" role="status" key={popup.key}>
-          <span className="matching__popup-label">
-            {t(`study.matching.other.${variant === 'meaning' ? 'pinyin' : 'meaning'}`)}
-          </span>
-          <span className="matching__popup-text">{popup.text}</span>
-        </div>
-      )}
       <div className="matching__grid">
         <ul className="matching__col" aria-label={t('study.matching.leftLabel')}>
           {round.left.map((item, i) => {
@@ -136,6 +128,16 @@ export function MatchingCard({ round, onDone }: Props) {
             );
           })}
         </ul>
+      </div>
+      <div className="matching__popup-slot" aria-live="polite">
+        {popup && (
+          <div className="matching__popup" key={popup.key}>
+            <span className="matching__popup-label">
+              {t(`study.matching.other.${variant === 'meaning' ? 'pinyin' : 'meaning'}`)}
+            </span>
+            <span className="matching__popup-text">{popup.text}</span>
+          </div>
+        )}
       </div>
       <div className="matching__actions">
         {!checked ? (
