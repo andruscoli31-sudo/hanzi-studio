@@ -1,3 +1,4 @@
+import { completeMatchingIfShown } from './matching';
 // Test end-to-end delle statistiche: import di 3 lemmi, 2 ripassi, pagina Statistiche con conteggi coerenti.
 import { expect, test } from '@playwright/test';
 import { disableHskAutoAdd } from './seed';
@@ -5,6 +6,8 @@ import type { Page } from '@playwright/test';
 
 /** Risponde alla scheda corrente e dice se la risposta ha valso «Di nuovo» (scelta sbagliata). */
 async function answerOnce(page: Page): Promise<boolean> {
+  // Un giro di accoppiamento non è una scelta sbagliata di una carta singola: non conta come errore.
+  if (await completeMatchingIfShown(page)) return false;
   const options = page.locator('.exercise__option');
   if (await options.count()) {
     await options.first().click();

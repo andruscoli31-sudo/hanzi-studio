@@ -1,3 +1,4 @@
+import { completeMatchingIfShown } from './matching';
 // Test end-to-end del lettore (fase 7a): nuovo testo, metadati, scheda laterale, pinyin per frase, pressione prolungata, testo proposto.
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
@@ -5,6 +6,7 @@ import { seed } from './seed';
 
 /** Risponde alla scheda corrente senza scrivere. */
 async function answerAny(page: Page) {
+  await completeMatchingIfShown(page);
   const options = page.locator('.exercise__option');
   const competency = await page.locator('.exercise').getAttribute('data-competency');
   const bar = page.getByRole('group', { name: 'Come è andata?' });

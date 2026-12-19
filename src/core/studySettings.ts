@@ -14,6 +14,8 @@ export const SETTING_COMPETENCIES = 'srs.competencies';
 /** Ripasso infinito (fase 6): revisioni extra al giorno e se aggiornano lo stato SRS (decisione A: no). */
 export const SETTING_EXTRA_PER_DAY = 'srs.extraPerDay';
 export const SETTING_EXTRA_UPDATES_STATE = 'srs.extraUpdatesState';
+/** Accoppiamenti nel ripasso: acceso di default. */
+export const SETTING_MATCHING = 'srs.matching';
 
 export const NEW_PER_DAY = { min: 0, max: 500, default: 10 } as const;
 export const SESSION_MINUTES = { min: 5, max: 60 } as const;
@@ -34,6 +36,8 @@ export interface StudySettings {
   extraPerDay: number;
   /** Se vero, le revisioni extra aggiornano lo stato SRS come quelle regolari. Predefinito: falso. */
   extraUpdatesState: boolean;
+  /** Giri di accoppiamento nel ripasso (circa il 15% dei passaggi). Predefinito: acceso. */
+  matching: boolean;
 }
 
 /** Durata predefinita: 15 minuti sul telefono, 30 altrove. */
@@ -92,5 +96,6 @@ export function readStudySettings(
       EXTRA_PER_DAY.default,
     ),
     extraUpdatesState: get(SETTING_EXTRA_UPDATES_STATE) === true,
+    matching: get(SETTING_MATCHING) !== false,
   };
 }

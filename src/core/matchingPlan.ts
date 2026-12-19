@@ -1,58 +1,118 @@
-// Inserisce i giri di accoppiamento nella coda del ripasso: quanti dipendono dalle parole ferme da più tempo.
-import type { Competency, Lemma, SrsState } from './model';
+// Giri di accoppiamento nel ripasso: circa il 15% dei passaggi, con una miscela di parole nuove, vecchie e difficili.
+import type { Lemma, SrsState } from './model';
 import type { Bucket, QueueItem } from './studyQueue';
 import { MATCHING_PAIRS, matchingCompetency } from './matching';
 import type { MatchingVariant } from './matching';
 
-/** Una parola è «ferma» se non la ripassi da così tanti giorni, in riconoscimento o in pinyin. */
-export const STALE_DAYS = 14;
-/** Massimo della sessione occupato dagli accoppiamenti. */
-export const MAX_MATCHING_SHARE = 1 / 3;
+/** Quota dei passaggi della sessione che sono accoppiamenti. */
+export const MATCHING_SHARE = 0.15;
 
 export interface MatchingItem extends QueueItem {
   matching: { variant: MatchingVariant; lemmaIds: string[] };
 }
 
-/** Parole ferme (più vecchie per prime) con almeno uno stato in riconoscimento o pinyin. */
-export function staleLemmaIds(
+export type PoolKind = 'new' | 'old' | 'hard';
+
+export interface PoolWord {
+  lemmaId: string;
+  kind: PoolKind;
+}
+
+const MEANING_OR_PINYIN = (s: SrsState) =>
+  s.competency === 'recognition' || s.competency === 'pinyin';
+
+/**
+ * Parole candidate, in tre gruppi: nuove (mai ripassate in riconoscimento o pinyin), vecchie (ripassate
+ * da più tempo) e difficili (con errori o stabilità bassa). Ogni gruppo è ordinato dal più «urgente».
+ */
+export function matchingPool(
   lemmas: readonly Lemma[],
   states: readonly SrsState[],
-  now: Date,
-): string[] {
-  const cutoff = now.getTime() - STALE_DAYS * 86_400_000;
-  const last = new Map<string, number>();
+): { new: PoolWord[]; old: PoolWord[]; hard: PoolWord[] } {
+  const byLemma = new Map<string, SrsState[]>();
   for (const s of states) {
-    if (s.competency !== 'recognition' && s.competency !== 'pinyin') continue;
-    const t = s.lastReview ? Date.parse(s.lastReview) : 0;
-    last.set(s.lemmaId, Math.max(last.get(s.lemmaId) ?? 0, t));
+    if (!MEANING_OR_PINYIN(s)) continue;
+    byLemma.set(s.lemmaId, [...(byLemma.get(s.lemmaId) ?? []), s]);
   }
-  const live = new Set(lemmas.map((l) => l.id));
-  return [...last.entries()]
-    .filter(([id, t]) => live.has(id) && t < cutoff)
-    .sort((a, b) => a[1] - b[1])
-    .map(([id]) => id);
+  const fresh: PoolWord[] = [];
+  const seen: { id: string; last: number }[] = [];
+  const hard: { id: string; lapses: number; stability: number }[] = [];
+  for (const l of lemmas) {
+    if (l.archived) continue;
+    const own = byLemma.get(l.id);
+    if (!own?.length) {
+      fresh.push({ lemmaId: l.id, kind: 'new' });
+      continue;
+    }
+    const last = Math.max(
+      ...own.map((s) => (s.lastReview ? Date.parse(s.lastReview) : 0)),
+    );
+    seen.push({ id: l.id, last });
+    const lapses = Math.max(...own.map((s) => s.lapses));
+    const stability = Math.min(...own.map((s) => s.stability));
+    if (lapses > 0 || stability < 3) hard.push({ id: l.id, lapses, stability });
+  }
+  return {
+    new: fresh,
+    old: seen
+      .sort((a, b) => a.last - b.last)
+      .map((x) => ({ lemmaId: x.id, kind: 'old' as const })),
+    hard: hard
+      .sort((a, b) => b.lapses - a.lapses || a.stability - b.stability)
+      .map((x) => ({ lemmaId: x.id, kind: 'hard' as const })),
+  };
+}
+
+/** Sei parole a rotazione dai tre gruppi: un mix di nuove, vecchie e difficili. */
+function mixWords(
+  pool: { new: PoolWord[]; old: PoolWord[]; hard: PoolWord[] },
+  used: Set<string>,
+): string[] {
+  const queues = [pool.new, pool.old, pool.hard].map((q) =>
+    q.filter((w) => !used.has(w.lemmaId)),
+  );
+  const picked: string[] = [];
+  let guard = 0;
+  while (
+    picked.length < MATCHING_PAIRS &&
+    queues.some((q) => q.length) &&
+    guard++ < 100
+  ) {
+    for (const q of queues) {
+      if (picked.length >= MATCHING_PAIRS) break;
+      const next = q.shift();
+      if (next && !picked.includes(next.lemmaId)) picked.push(next.lemmaId);
+    }
+  }
+  return picked;
 }
 
 /**
- * Sceglie quanti giri inserire e li distribuisce nella coda: uno ogni sei parole ferme,
- * massimo un terzo della sessione, mai due di fila. Le parole dei giri tolgono le loro carte
+ * Inserisce i giri nella coda: circa il 15% dei passaggi (almeno uno se ci sono parole sufficienti),
+ * alternando riconoscimento e pinyin, mai due giri di fila. Le parole di un giro tolgono le loro carte
  * singole della stessa competenza, così nessuna parola compare due volte.
  */
 export function planMatchingRounds(
   items: readonly QueueItem[],
-  stale: readonly string[],
+  poolFor: (variant: MatchingVariant) => {
+    new: PoolWord[];
+    old: PoolWord[];
+    hard: PoolWord[];
+  },
 ): QueueItem[] {
-  const maxRounds = Math.min(
-    Math.floor(stale.length / MATCHING_PAIRS),
-    Math.floor(items.length * MAX_MATCHING_SHARE),
+  const total = items.length;
+  const wanted = Math.min(
+    Math.max(1, Math.round(total * MATCHING_SHARE)),
+    Math.floor(total / 3),
   );
-  if (maxRounds <= 0) return [...items];
+  if (wanted <= 0) return [...items];
 
   const used = new Set<string>();
   const rounds: MatchingItem[] = [];
-  for (let r = 0; r < maxRounds; r++) {
+  for (let r = 0; r < wanted; r++) {
     const variant: MatchingVariant = r % 2 === 0 ? 'meaning' : 'pinyin';
-    const ids = stale.filter((id) => !used.has(id)).slice(0, MATCHING_PAIRS);
+    // Solo parole che hanno il testo di quella variante: altrimenti il giro non si può costruire.
+    const ids = mixWords(poolFor(variant), used);
     if (ids.length < 2) break;
     ids.forEach((id) => used.add(id));
     rounds.push({
@@ -66,7 +126,11 @@ export function planMatchingRounds(
 
   const roundIds = new Set(rounds.flatMap((r) => r.matching.lemmaIds));
   const rest = items.filter(
-    (it) => !(roundIds.has(it.lemmaId) && isMatchingCompetency(it.competency)),
+    (it) =>
+      !(
+        roundIds.has(it.lemmaId) &&
+        (it.competency === 'recognition' || it.competency === 'pinyin')
+      ),
   );
   // Posizioni distribuite, mai due giri di fila.
   const out: QueueItem[] = [];
@@ -82,8 +146,4 @@ export function planMatchingRounds(
   }
   while (pending.length) out.push(pending.shift()!);
   return out;
-}
-
-function isMatchingCompetency(c: Competency): boolean {
-  return c === 'recognition' || c === 'pinyin';
 }

@@ -1,3 +1,4 @@
+import { completeMatchingIfShown } from './matching';
 // Test end-to-end della fase 6: una sessione di ripasso infinito e una di scrittura (produzione), con i conteggi in Statistiche.
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
@@ -11,6 +12,7 @@ const rateGood = (page: Page) =>
 
 /** Risponde senza scrivere: scelta della prima opzione, «Mostra la risposta» o «Non lo so». */
 async function answerAny(page: Page) {
+  await completeMatchingIfShown(page);
   const options = page.locator('.exercise__option');
   const competency = await page.locator('.exercise').getAttribute('data-competency');
   if (competency === 'writing' || competency === 'production') {
