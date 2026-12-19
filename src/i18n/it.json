@@ -1054,6 +1054,19 @@
       "state_new": "Nuove",
       "state_learning": "In apprendimento",
       "state_known": "Consolidate"
+    },
+    "matching": {
+      "title": "Accoppia",
+      "hint": "Tocca una parola, poi la sua risposta. Tocca di nuovo per scioglierla.",
+      "check": "Controlla",
+      "next": "Continua",
+      "expected": "Era: {{text}}",
+      "leftLabel": "Parole",
+      "rightLabel": "Risposte",
+      "variant": {
+        "meaning": "carattere ↔ traduzione",
+        "pinyin": "carattere ↔ pinyin"
+      }
     }
   },
   "today": {

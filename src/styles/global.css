@@ -4447,3 +4447,34 @@ main,
   gap: var(--space-2);
   line-height: 1.5;
 }
+
+/* Accoppiamento nel ripasso: due colonne, coppie verdi se giuste, rosse se sbagliate. */
+.matching { display: grid; gap: var(--space-3); }
+.matching__variant { margin: 0; font-size: var(--text-sm); font-weight: 600; color: var(--color-accent-soft-text); text-transform: uppercase; letter-spacing: 0.04em; }
+.matching--pinyin .matching__variant { color: var(--comp-pinyin); }
+.matching__hint { margin: 0; color: var(--color-text-muted); font-size: var(--text-sm); }
+.matching__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.matching__col { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); align-content: start; }
+.matching__item {
+  width: 100%; display: grid; gap: var(--space-1); text-align: left;
+  padding: var(--space-3); border-radius: var(--radius-md);
+  border: 2px solid var(--color-border); background: var(--color-surface);
+  color: var(--color-text); font: inherit; cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  box-shadow: var(--shadow-card);
+}
+.matching__item:hover:not(:disabled) { border-color: var(--color-accent); }
+.matching__item:active:not(:disabled) { transform: scale(0.98); }
+.matching__item:disabled { cursor: default; }
+.matching__item--char { font-size: var(--text-xl); font-weight: 600; }
+.matching__item--answer { font-size: var(--text-sm); }
+.matching__item--selected { border-color: var(--color-accent); background: var(--color-accent-soft); }
+.matching__item--paired { border-color: var(--color-accent); }
+.matching__item--ok { border-color: var(--color-ok); background: #e2f3e8; color: #174d2c; }
+.matching__item--bad { border-color: var(--color-error); background: #fbe3df; color: #7a1a11; }
+.matching__expected { font-size: var(--text-xs); font-weight: 500; color: var(--color-text-muted); }
+.matching__actions { display: flex; justify-content: flex-end; }
+@media (max-width: 480px) {
+  .matching__grid { gap: var(--space-2); }
+  .matching__item--char { font-size: var(--text-lg); }
+}

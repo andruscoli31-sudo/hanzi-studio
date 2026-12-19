@@ -26,6 +26,12 @@ import type { StudySettings } from '../../core/studySettings';
 import { errorMessage } from '../../core/errorMessage';
 import type { ArchiveRepository, ReviewInput } from '../../data/repository';
 import { ExerciseCard } from './ExerciseCard';
+import { MatchingCard } from './MatchingCard';
+import {
+  buildMatchingRound,
+  matchingCompetency,
+  type MatchingOutcome,
+} from '../../core/matching';
 import { LemmaSheet } from './LemmaSheet';
 import { DeepenSheet } from './DeepenSheet';
 import type { Phase } from './ExerciseCard';
@@ -51,6 +57,8 @@ interface Props {
 type SaveStatus = 'pending' | 'saved' | 'failed';
 
 interface HistoryEntry {
+  /** Giro di accoppiamento: le sue sei risposte condividono lo stesso gruppo e si annullano insieme. */
+  group?: string;
   review: ReviewRecord | null;
   extraEventId: string | null;
   item: QueueItem;
@@ -201,7 +209,11 @@ export function StudyRunner({
 
   const head = queue[0];
   const following = queue[1];
-  const key = head ? `${head.lemmaId}|${head.competency}|${presentation}` : '';
+  const key = head
+    ? head.matching
+      ? `matching|${head.matching.variant}|${head.matching.lemmaIds.join(',')}|${presentation}`
+      : `${head.lemmaId}|${head.competency}|${presentation}`
+    : '';
   /** Chiave che avrà la carta successiva dopo un voto (la presentazione sale di uno). */
   const nextKey = following
     ? `${following.lemmaId}|${following.competency}|${presentation + 1}`
@@ -250,6 +262,7 @@ export function StudyRunner({
   /** Costruisce un esercizio (le frasi d'esempio si leggono solo per la lacuna) e lo tiene per chiave. */
   const loadOne = useCallback(
     async (item: QueueItem, k: string) => {
+      if (item.matching) return;
       const target = lemmaById.get(item.lemmaId);
       if (!target) return;
       const [examples, audio] = await Promise.all([
@@ -427,6 +440,17 @@ export function StudyRunner({
   );
 
   /** Passa all'elemento successivo, o chiude la sessione se la coda è finita o il tempo è scaduto. */
+  /** Giro di accoppiamento in corso: sei parole della coda, costruito una volta per presentazione. */
+  const matchingRound = useMemo(() => {
+    if (!head?.matching) return null;
+    const subset = head.matching.lemmaIds
+      .map((id) => lemmaById.get(id))
+      .filter((l): l is Lemma => Boolean(l));
+    return buildMatchingRound(subset, head.matching.variant, Math.random);
+    // Il giro cambia solo quando cambia la presentazione o la chiave del giro.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, lemmaById]);
+
   const advance = useCallback(() => {
     const timeUp = Date.now() - startedAt >= settings.sessionMinutes * 60_000;
     setMessage('');
@@ -438,6 +462,47 @@ export function StudyRunner({
     setQueue(queue.slice(1));
     setPresentation((p) => p + 1);
   }, [queue, settings.sessionMinutes, startedAt, finish]);
+
+  /** Esito di un giro: sei risposte, ognuna per la sua parola, con un solo gruppo per l'annullamento. */
+  const commitMatching = useCallback(
+    (item: QueueItem, outcomes: MatchingOutcome[], responseMs: number) => {
+      if (committedFor.current === keyRef.current) return;
+      committedFor.current = keyRef.current;
+      const group = `${keyRef.current}|${Date.now()}`;
+      const competency = matchingCompetency(item.matching!.variant);
+      for (const o of outcomes) {
+        const entry: HistoryEntry = {
+          group,
+          item,
+          rating: o.rating,
+          responseMs,
+          extra: !!extra,
+          review: null,
+          extraEventId: null,
+          status: 'pending',
+          settled: Promise.resolve(),
+          input: {
+            lemmaId: o.lemmaId,
+            competency,
+            rating: o.rating,
+            responseMs,
+            sessionId: session.id,
+          },
+        };
+        history.current.push(entry);
+        setStats((s) => ({
+          seen: s.seen + 1,
+          correct: s.correct + (o.rating >= 2 ? 1 : 0),
+          ms: s.ms + responseMs,
+          extra: s.extra + (extra ? 1 : 0),
+        }));
+        startWrite(entry);
+      }
+      setHistoryCount(history.current.length);
+      setReviewed(history.current.map((h) => h.item.lemmaId));
+    },
+    [session.id, extra, startWrite],
+  );
 
   const reveal = useCallback(() => {
     if (
@@ -617,21 +682,26 @@ export function StudyRunner({
     try {
       await last.settled;
       // Una risposta mai salvata (scrittura fallita) non ha niente da annullare nell'archivio.
-      if (last.status === 'saved') {
-        if (last.extraEventId) await repo.undoExtraReview(last.extraEventId);
-        else if (last.review) await repo.undoReview(last.review.id);
+      const batch = last.group
+        ? history.current.filter((h) => h.group === last.group)
+        : [last];
+      for (const e of [...batch].reverse()) {
+        await e.settled;
+        if (e.status !== 'saved') continue;
+        if (e.extraEventId) await repo.undoExtraReview(e.extraEventId);
+        else if (e.review) await repo.undoReview(e.review.id);
       }
-      history.current.splice(history.current.indexOf(last), 1);
+      history.current = history.current.filter((h) => !batch.includes(h));
       setHistoryCount(history.current.length);
       setReviewed(history.current.map((h) => h.item.lemmaId));
       setSaveIssue((prev) =>
         history.current.some((h) => h.status === 'failed') ? prev : null,
       );
       setStats((s) => ({
-        seen: Math.max(0, s.seen - 1),
-        correct: Math.max(0, s.correct - (last.rating >= 2 ? 1 : 0)),
-        ms: Math.max(0, s.ms - last.responseMs),
-        extra: Math.max(0, s.extra - (last.extra ? 1 : 0)),
+        seen: Math.max(0, s.seen - batch.length),
+        correct: Math.max(0, s.correct - batch.filter((e) => e.rating >= 2).length),
+        ms: Math.max(0, s.ms - batch.reduce((n, e) => n + e.responseMs, 0)),
+        extra: Math.max(0, s.extra - batch.filter((e) => e.extra).length),
       }));
       // L'elemento annullato torna in testa e si riprova subito (da fine sessione si riapre).
       setQueue((q) => [last.item, ...q]);
@@ -858,7 +928,24 @@ export function StudyRunner({
         }
         onClick={onCardClick}
       >
-        {exercise ? (
+        {head?.matching && matchingRound ? (
+          <MatchingCard
+            key={key}
+            round={matchingRound}
+            onDone={(outcomes) => {
+              if (!head) return;
+              commitMatching(head, outcomes, performance.now() - shownAt.current);
+              advance();
+            }}
+          />
+        ) : head?.matching ? (
+          // Giro senza due parole utilizzabili: si passa oltre.
+          <div className="matching__actions">
+            <button type="button" className="btn btn--primary" onClick={advance}>
+              {t('study.matching.next')}
+            </button>
+          </div>
+        ) : exercise ? (
           <ExerciseCard
             exercise={exercise}
             phase={phase}
