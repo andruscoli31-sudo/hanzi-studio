@@ -11,7 +11,12 @@ import { buildExtraQueue, buildSessionPlan } from '../../core/studyQueue';
 import type { QueueItem, SessionPlan, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import { StudyRunner } from './StudyRunner';
-import { parseHskChip, parseStateChip, scopeStudyData } from '../../core/studyScope';
+import {
+  parseHskChip,
+  parseModeChip,
+  parseStateChip,
+  scopeStudyData,
+} from '../../core/studyScope';
 import type { HskChip, StateChip } from '../../core/studyScope';
 
 type Boot =
@@ -58,6 +63,7 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
   const scope = {
     hsk: parseHskChip(params.get('hsk')),
     state: parseStateChip(params.get('estato')),
+    mode: parseModeChip(params.get('c')),
   };
   const hskParam = params.get('hsk');
   const stateParam = params.get('estato');
@@ -160,7 +166,7 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
       </section>
     );
   }
-  const setChip = (key: 'hsk' | 'estato', value: string) => {
+  const setChip = (key: 'hsk' | 'estato' | 'c', value: string) => {
     const next = new URLSearchParams(params);
     if (value === 'all') next.delete(key);
     else next.set(key, value);
@@ -173,8 +179,10 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
         <ScopeChips
           hsk={scope.hsk}
           state={scope.state}
+          mode={scope.mode}
           onHsk={(v) => setChip('hsk', String(v))}
           onState={(v) => setChip('estato', v)}
+          onMode={(v) => setChip('c', v)}
         />
       }
       repo={repo}
@@ -188,51 +196,114 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
   );
 }
 
-/** Chip della sessione: livello HSK (tutti, 1–9, 7–9) e stato. Scorrono in orizzontale. */
+/** Filtri della sessione: tre pillole colorate (HSK, Stato, Modalità); toccandone una si aprono le sue sottoopzioni. */
+type ScopeSection = 'hsk' | 'state' | 'mode';
+
 function ScopeChips({
   hsk,
   state,
+  mode,
   onHsk,
   onState,
+  onMode,
 }: {
   hsk: HskChip;
   state: StateChip;
+  mode: Competency | 'all';
   onHsk: (v: HskChip) => void;
   onState: (v: StateChip) => void;
+  onMode: (v: Competency | 'all') => void;
 }) {
   const { t } = useTranslation();
+  const [open, setOpen] = useState<ScopeSection | null>(null);
   const hskOptions: HskChip[] = ['all', 1, 2, 3, 4, 5, 6, 'band'];
   const stateOptions: StateChip[] = ['all', 'new', 'learning', 'known'];
+  const modeOptions: (Competency | 'all')[] = ['all', ...COMPETENCIES];
   const hskLabel = (v: HskChip) =>
     v === 'all' ? t('study.chips.all') : v === 'band' ? t('hsk.band') : `HSK ${v}`;
+  const stateLabel = (v: StateChip) =>
+    v === 'all' ? t('study.chips.all') : t(`study.chips.state_${v}`);
+  const modeLabel = (v: Competency | 'all') =>
+    v === 'all' ? t('study.chips.all') : t(`study.competency.${v}`);
+  const summary: Record<ScopeSection, string> = {
+    hsk: hskLabel(hsk),
+    state: stateLabel(state),
+    mode: modeLabel(mode),
+  };
+  const sections: { key: ScopeSection; label: string; tone: string }[] = [
+    { key: 'hsk', label: t('study.chips.hsk'), tone: 'dict' },
+    { key: 'state', label: t('study.chips.state'), tone: 'stats' },
+    { key: 'mode', label: t('study.chips.mode'), tone: 'train' },
+  ];
+  const pick = (fn: () => void) => {
+    fn();
+    setOpen(null);
+  };
   return (
-    <div className="session__chips">
-      <div className="chips" role="group" aria-label={t('study.chips.hsk')}>
-        {hskOptions.map((v) => (
-          <button
-            key={String(v)}
-            type="button"
-            className="chip"
-            aria-pressed={hsk === v}
-            onClick={() => onHsk(v)}
-          >
-            {hskLabel(v)}
-          </button>
-        ))}
+    <div className="scope">
+      <div className="scope__pills" role="group" aria-label={t('study.chips.filters')}>
+        {sections.map((sec) => {
+          const active = open === sec.key;
+          const filtered = summary[sec.key] !== t('study.chips.all');
+          return (
+            <button
+              key={sec.key}
+              type="button"
+              className={`scope__pill scope__pill--${sec.tone}`}
+              aria-expanded={active}
+              aria-pressed={filtered}
+              onClick={() => setOpen(active ? null : sec.key)}
+            >
+              <span>{sec.label}</span>
+              <small>{summary[sec.key]}</small>
+            </button>
+          );
+        })}
       </div>
-      <div className="chips" role="group" aria-label={t('study.chips.state')}>
-        {stateOptions.map((v) => (
-          <button
-            key={v}
-            type="button"
-            className="chip"
-            aria-pressed={state === v}
-            onClick={() => onState(v)}
-          >
-            {v === 'all' ? t('study.chips.all') : t(`study.chips.state_${v}`)}
-          </button>
-        ))}
-      </div>
+      {open && (
+        <div
+          className={`scope__sub scope__sub--${open === 'hsk' ? 'dict' : open === 'state' ? 'stats' : 'train'}`}
+          role="group"
+          aria-label={sections.find((x) => x.key === open)?.label}
+        >
+          {open === 'hsk' &&
+            hskOptions.map((v) => (
+              <button
+                key={String(v)}
+                type="button"
+                className="scope__opt"
+                aria-pressed={hsk === v}
+                onClick={() => pick(() => onHsk(v))}
+              >
+                {hskLabel(v)}
+              </button>
+            ))}
+          {open === 'state' &&
+            stateOptions.map((v) => (
+              <button
+                key={v}
+                type="button"
+                className="scope__opt"
+                aria-pressed={state === v}
+                onClick={() => pick(() => onState(v))}
+              >
+                {stateLabel(v)}
+              </button>
+            ))}
+          {open === 'mode' &&
+            modeOptions.map((v) => (
+              <button
+                key={v}
+                type="button"
+                className={`scope__opt${v === 'all' ? '' : ` scope__opt--${v}`}`}
+                aria-pressed={mode === v}
+                onClick={() => pick(() => onMode(v))}
+              >
+                {modeLabel(v)}
+              </button>
+            ))}
+        </div>
+      )}
     </div>
   );
 }
