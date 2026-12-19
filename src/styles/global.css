@@ -4542,12 +4542,56 @@ main,
   display: flex;
   justify-content: flex-end;
 }
+.matching__item--char {
+  font-size: var(--text-2xl);
+}
+.matching__item--answer .matching__text {
+  font-size: var(--text-lg);
+}
+.matching__popup {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 2;
+  justify-self: center;
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #fff;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+  animation: matching-popup 0.15s ease-out;
+}
+.matching__popup-label {
+  font-size: var(--text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+.matching__popup-text {
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+@keyframes matching-popup {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (max-width: 480px) {
   .matching__grid {
     gap: var(--space-2);
   }
   .matching__item--char {
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
+  }
+  .matching__item--answer .matching__text {
+    font-size: var(--text-base);
   }
 }
 

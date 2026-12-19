@@ -1,5 +1,5 @@
 // Scheda di accoppiamento: sei parole a sinistra, sei risposte a destra; ogni coppia viene valutata a sé.
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { evaluateMatching } from '../../core/matching';
 import type { MatchingOutcome, MatchingRound } from '../../core/matching';
@@ -18,6 +18,15 @@ export function MatchingCard({ round, onDone }: Props) {
   );
   const [selected, setSelected] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
+  // Terza voce della coppia appena abbinata, visibile per un secondo.
+  const [popup, setPopup] = useState<{ key: number; text: string } | null>(null);
+  const popupSeq = useRef(0);
+
+  useEffect(() => {
+    if (!popup) return;
+    const timer = window.setTimeout(() => setPopup(null), 1000);
+    return () => window.clearTimeout(timer);
+  }, [popup]);
 
   const allPaired = answer.every((a) => a !== null);
   const outcomes = useMemo(
@@ -46,6 +55,8 @@ export function MatchingCard({ round, onDone }: Props) {
       next[selected] = j;
       return next;
     });
+    popupSeq.current += 1;
+    setPopup({ key: popupSeq.current, text: round.left[selected].other });
     setSelected(null);
   };
 
@@ -55,6 +66,14 @@ export function MatchingCard({ round, onDone }: Props) {
     <div className={`matching matching--${variant}`} data-testid="matching-card">
       <p className="matching__variant">{t(`study.matching.variant.${variant}`)}</p>
       <p className="matching__hint">{t('study.matching.hint')}</p>
+      {popup && (
+        <div className="matching__popup" role="status" key={popup.key}>
+          <span className="matching__popup-label">
+            {t(`study.matching.other.${variant === 'meaning' ? 'pinyin' : 'meaning'}`)}
+          </span>
+          <span className="matching__popup-text">{popup.text}</span>
+        </div>
+      )}
       <div className="matching__grid">
         <ul className="matching__col" aria-label={t('study.matching.leftLabel')}>
           {round.left.map((item, i) => {
