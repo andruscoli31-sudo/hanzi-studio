@@ -55,7 +55,8 @@ for (const [r, chars] of Object.entries(byRadical)) {
 writeFileSync(
   resolve('src/data/radicals.generated.json'),
   JSON.stringify({
-    _fonte: 'Make Me a Hanzi (dictionary.txt), campo radical; vedi docs/fonti-etimologia.md',
+    _fonte:
+      'Make Me a Hanzi (dictionary.txt), campo radical; vedi docs/fonti-etimologia.md',
     radicali,
   }),
 );

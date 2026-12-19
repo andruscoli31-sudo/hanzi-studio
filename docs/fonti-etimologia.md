@@ -1,6 +1,7 @@
 # Fonti per l'etimologia
 
 ## Make Me a Hanzi (`dictionary.txt`)
+
 - Autore: skishore, repository github.com/skishore/makemeahanzi.
 - Uso: tipo di composizione, componenti fonetico e semantico, indizio di significato, decomposizione, pinyin del fonetico.
 - Licenza: GNU LGPL versione 3 o successiva per `dictionary.txt` (verificato nel file COPYING del repository, controllato il 18 dicembre 2026). Il file dichiara come fonti Unihan e CJKlib; la licenza Unihan (Unicode) non è stata ancora verificata e va controllata prima di un rilascio.
