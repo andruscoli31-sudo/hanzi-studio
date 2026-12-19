@@ -6,12 +6,12 @@ import { shuffle } from './exercises';
 /** Due varianti: carattere ↔ traduzione (riconoscimento) e carattere ↔ pinyin (pinyin). */
 export type MatchingVariant = 'meaning' | 'pinyin';
 
-export const MATCHING_PAIRS = 6;
+export const MATCHING_PAIRS = 5;
 
 export interface MatchingRound {
   variant: MatchingVariant;
   /** Parole a sinistra (caratteri), nell'ordine in cui compaiono. */
-  left: { lemmaId: string; text: string }[];
+  left: { lemmaId: string; text: string; other: string }[];
   /** Risposte a destra (traduzioni o pinyin), in ordine mescolato. */
   right: { lemmaId: string; text: string }[];
 }
@@ -38,7 +38,12 @@ export function buildMatchingRound(
   const answerText = (l: Lemma) => (variant === 'meaning' ? meaningText(l) : l.pinyin);
   return {
     variant,
-    left: chosen.map((l) => ({ lemmaId: l.id, text: l.simplified })),
+    left: chosen.map((l) => ({
+      lemmaId: l.id,
+      text: l.simplified,
+      // La terza voce (pinyin per la coppia carattere-significato, e viceversa), mostrata per un secondo.
+      other: variant === 'meaning' ? l.pinyin : meaningText(l),
+    })),
     right: shuffle(chosen, rng).map((l) => ({ lemmaId: l.id, text: answerText(l) })),
   };
 }
