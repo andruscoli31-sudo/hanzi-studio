@@ -93,7 +93,8 @@
       },
       "extraPerDay": "Revisioni extra al giorno (ripasso infinito)",
       "extraUpdatesState": "Le revisioni extra aggiornano lo stato delle carte",
-      "extraUpdatesStateHint": "Spento (consigliato): le revisioni extra non cambiano le scadenze."
+      "extraUpdatesStateHint": "Spento (consigliato): le revisioni extra non cambiano le scadenze.",
+      "matching": "Accoppiamenti nel ripasso (circa 1 passaggio su 7)"
     },
     "goals": {
       "title": "Obiettivi del giorno",

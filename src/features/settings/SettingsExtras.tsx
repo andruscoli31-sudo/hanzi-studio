@@ -144,6 +144,14 @@ export function StudyExtras() {
         />
         {t('settings.study.extraUpdatesState')}
       </label>
+      <label className="settings-check">
+        <input
+          type="checkbox"
+          checked={settings.matching}
+          onChange={(e) => void update({ matching: e.target.checked })}
+        />
+        {t('settings.study.matching')}
+      </label>
       <fieldset className="settings-row">
         <legend className="settings-row__label">{t('settings.study.modes')}</legend>
         <div className="settings-checks">

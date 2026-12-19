@@ -16,6 +16,8 @@ export interface SeedOptions {
   examples?: number;
   /** Aggiunta automatica delle parole HSK: spenta di norma, così i conteggi dei test non cambiano da soli. */
   hskAutoAdd?: boolean;
+  /** Accoppiamenti nel ripasso: spenti di norma nei test, così le sequenze di carte restano prevedibili. */
+  matching?: boolean;
 }
 
 /** Apre l'app (crea il database), inserisce i dati e ricarica la pagina. */
@@ -33,6 +35,7 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
       'readwrite',
     );
     tx.objectStore('settings').put({ key: 'hsk.autoAdd', value: o.hskAutoAdd === true });
+    tx.objectStore('settings').put({ key: 'srs.matching', value: o.matching === true });
     const now = Date.now();
     const iso = (ms: number) => new Date(ms).toISOString();
     const pin = ['shū', 'rén', 'dà', 'xiǎo', 'shuǐ', 'huǒ', 'shān', 'mù', 'kǒu', 'rì'];

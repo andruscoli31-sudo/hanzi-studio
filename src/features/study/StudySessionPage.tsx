@@ -139,16 +139,18 @@ function SessionLoader({
         measure('hanzi:queue-build', t1);
         if (!plan.items.length) return { kind: 'empty', plan };
         // Accoppiamenti: circa il 15% dei passaggi, con parole nuove, vecchie e difficili.
-        const queueItems = planMatchingRounds(plan.items, (variant) =>
-          matchingPool(
-            data.lemmas.filter((l) =>
-              variant === 'meaning'
-                ? meaningText(l).trim() !== ''
-                : l.pinyin.trim() !== '',
-            ),
-            data.states,
-          ),
-        );
+        const queueItems = !settings.matching
+          ? plan.items
+          : planMatchingRounds(plan.items, (variant) =>
+              matchingPool(
+                data.lemmas.filter((l) =>
+                  variant === 'meaning'
+                    ? meaningText(l).trim() !== ''
+                    : l.pinyin.trim() !== '',
+                ),
+                data.states,
+              ),
+            );
         const session = await repo.startSession(mode, queueItems.length);
         return { kind: 'ready', session, queue: queueItems, data, settings };
       } catch (e) {

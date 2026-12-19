@@ -93,7 +93,8 @@
       },
       "extraPerDay": "Extra reviews per day (infinite review)",
       "extraUpdatesState": "Extra reviews update card state",
-      "extraUpdatesStateHint": "Off (recommended): extra reviews don't change due dates."
+      "extraUpdatesStateHint": "Off (recommended): extra reviews don't change due dates.",
+      "matching": "Matching pairs in review (about 1 step in 7)"
     },
     "goals": {
       "title": "Daily goals",

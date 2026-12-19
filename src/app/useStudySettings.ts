@@ -4,6 +4,7 @@ import {
   SETTING_COMPETENCIES,
   SETTING_EXTRA_PER_DAY,
   SETTING_EXTRA_UPDATES_STATE,
+  SETTING_MATCHING,
   SETTING_NEW_PER_DAY,
   SETTING_SESSION_MINUTES,
   SETTING_SWIPE,
@@ -33,6 +34,7 @@ const KEYS = [
   SETTING_COMPETENCIES,
   SETTING_EXTRA_PER_DAY,
   SETTING_EXTRA_UPDATES_STATE,
+  SETTING_MATCHING,
 ];
 
 export async function loadStudySettings(repo: ArchiveRepository): Promise<StudySettings> {
@@ -64,6 +66,8 @@ export async function saveStudySettings(
     await repo.setSetting(SETTING_EXTRA_PER_DAY, patch.extraPerDay);
   if (patch.extraUpdatesState !== undefined)
     await repo.setSetting(SETTING_EXTRA_UPDATES_STATE, patch.extraUpdatesState);
+  if (patch.matching !== undefined)
+    await repo.setSetting(SETTING_MATCHING, patch.matching);
 }
 
 /** Impostazioni del ripasso; `undefined` finché non sono state lette. */
