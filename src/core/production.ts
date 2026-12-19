@@ -69,13 +69,23 @@ export function normalizeAnswer(raw: string): string {
   return s.replace(PUNCT, '');
 }
 
+/** Una frase ha una traduzione italiana da mostrare. */
+const hasTranslation = (e: Example) => e.translationIt.trim() !== '';
+
 /** Esercizi possibili per il lemma: con una frase che contiene la parola, anche traduzione e completamento. */
 export function availableKinds(
   lemma: Lemma,
   examples: readonly Example[],
 ): ProductionKind[] {
   const usable = examples.some((e) => clozeSegments(e.chinese, lemma.simplified));
-  return usable ? ['fromMeaning', 'complete', 'translate'] : ['fromMeaning'];
+  // «Traduci» serve una frase con la sua traduzione: senza, la scheda non ha niente da tradurre.
+  const translatable = examples.some(
+    (e) => clozeSegments(e.chinese, lemma.simplified) && hasTranslation(e),
+  );
+  if (!usable) return ['fromMeaning'];
+  return translatable
+    ? ['fromMeaning', 'complete', 'translate']
+    : ['fromMeaning', 'complete'];
 }
 
 /** Costruisce l'esercizio; `rotation` (per esempio il numero di ripassi) fa ruotare tipo e frase. */
@@ -90,7 +100,11 @@ export function buildProductionExercise(
   if (kind === 'fromMeaning') {
     return { kind, lemma, example: null, segments: null, accepted: uniqNorm(word) };
   }
-  const usable = examples.filter((e) => clozeSegments(e.chinese, lemma.simplified));
+  const usable = examples.filter(
+    (e) =>
+      clozeSegments(e.chinese, lemma.simplified) &&
+      (kind !== 'translate' || hasTranslation(e)),
+  );
   const example = usable[Math.floor(rotation / kinds.length) % usable.length];
   if (kind === 'complete') {
     return {
