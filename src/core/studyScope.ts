@@ -1,5 +1,6 @@
 // Filtri a chip della sessione (HSK e stato): restringono i dati prima di costruire la coda. Funzioni pure.
-import type { Lemma, SrsState } from './model';
+import { COMPETENCIES } from './model';
+import type { Competency, Lemma, SrsState } from './model';
 import type { StudyData } from './studyQueue';
 import { groupStates, knowledgeOf } from './reader';
 import { CONSOLIDATED_DAYS } from './statsBoxes';
@@ -18,6 +19,10 @@ export function parseHskChip(value: string | null): HskChip {
   if (value === 'band') return 'band';
   const n = Number(value);
   return Number.isInteger(n) && n >= 1 && n <= 9 ? n : 'all';
+}
+
+export function parseModeChip(value: string | null): Competency | 'all' {
+  return COMPETENCIES.includes(value as Competency) ? (value as Competency) : 'all';
 }
 
 export function parseStateChip(value: string | null): StateChip {
