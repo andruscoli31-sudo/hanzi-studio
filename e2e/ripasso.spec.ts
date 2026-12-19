@@ -327,8 +327,11 @@ test('R1: swipe diagonale (destra-basso = Bene) e tastiera (Z annulla, Invio gir
       timeout: 500,
     });
   }).toPass();
-  await page.keyboard.press('1');
-  await expect(progress(page)).toContainText('1/');
+  // Mentre l'annullamento è in corso la tastiera è occupata: il tasto «1» si ripete finché conta.
+  await expect(async () => {
+    await page.keyboard.press('1');
+    await expect(progress(page)).toContainText('1/', { timeout: 500 });
+  }).toPass();
   await page.keyboard.press('Backspace');
   await expect(progress(page)).toContainText('0/');
 });
