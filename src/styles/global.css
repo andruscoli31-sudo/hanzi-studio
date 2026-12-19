@@ -4663,3 +4663,38 @@ main,
   color: #fff;
   font-weight: 600;
 }
+
+/* Riga dei filtri: pillole più il tondo di ripristino. */
+.scope__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.scope__bar .scope__pills {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.scope__reset {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    transform 0.35s ease,
+    border-color 0.15s ease;
+}
+.scope__reset:hover:not(:disabled) {
+  transform: rotate(-200deg);
+  border-color: var(--sec-train);
+  color: var(--sec-train);
+}
+.scope__reset:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

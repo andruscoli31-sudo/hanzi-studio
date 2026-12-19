@@ -3,6 +3,7 @@ import { planMatchingRounds, staleLemmaIds } from '../../core/matchingPlan';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { RotateCcw } from 'lucide-react';
 import { useData } from '../../app/DataContext';
 import { loadStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
@@ -12,12 +13,20 @@ import type { QueueItem, SessionPlan, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import { StudyRunner } from './StudyRunner';
 import {
-  parseHskChip,
-  parseModeChip,
-  parseStateChip,
+  listParam,
+  parseHskList,
+  parseModeList,
+  parseStateList,
   scopeStudyData,
+  toggleValue,
 } from '../../core/studyScope';
-import type { HskChip, StateChip } from '../../core/studyScope';
+import type {
+  HskChip,
+  HskSel,
+  ModeSel,
+  StateChip,
+  StateSel,
+} from '../../core/studyScope';
 
 type Boot =
   | { kind: 'empty'; plan: SessionPlan | null; extraLimitReached?: boolean }
@@ -43,10 +52,32 @@ function measure(name: string, start: number): number {
 
 export function StudySessionPage() {
   const [run, setRun] = useState(0);
-  return <SessionLoader key={run} onRestart={() => setRun((r) => r + 1)} />;
+  // La sezione aperta dei filtri sta qui, fuori dalla sessione: cambiare filtro la ricostruisce ma la riga resta aperta.
+  const [openScope, setOpenScope] = useState<ScopeSection | null>(null);
+  const [params] = useSearchParams();
+  // Ogni cambio di filtro ricostruisce la sessione: la coda dipende dai filtri.
+  const filterKey = ['modo', 'hsk', 'estato', 'c', 'cat', 'nuovi']
+    .map((k) => `${k}=${params.get(k) ?? ''}`)
+    .join('&');
+  return (
+    <SessionLoader
+      key={`${run}|${filterKey}`}
+      onRestart={() => setRun((r) => r + 1)}
+      openScope={openScope}
+      onOpenScope={setOpenScope}
+    />
+  );
 }
 
-function SessionLoader({ onRestart }: { onRestart: () => void }) {
+function SessionLoader({
+  onRestart,
+  openScope,
+  onOpenScope,
+}: {
+  onRestart: () => void;
+  openScope: ScopeSection | null;
+  onOpenScope: (s: ScopeSection | null) => void;
+}) {
   const { t } = useTranslation();
   const { repo } = useData();
   const [params, setParams] = useSearchParams();
@@ -57,33 +88,27 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
   const modeParam = params.get('modo');
   const mode: SessionMode =
     modeParam === 'allenamento' ? 'train' : modeParam === 'extra' ? 'extra' : 'today';
-  const competenciesParam = params.get('c');
   const categoryId = params.get('cat');
   const includeNew = params.get('nuovi') !== '0';
   const scope = {
-    hsk: parseHskChip(params.get('hsk')),
-    state: parseStateChip(params.get('estato')),
-    mode: parseModeChip(params.get('c')),
+    hsk: parseHskList(params.get('hsk')),
+    state: parseStateList(params.get('estato')),
+    mode: parseModeList(params.get('c')),
   };
-  const hskParam = params.get('hsk');
-  const stateParam = params.get('estato');
 
   useEffect(() => {
     pending.current ??= (async (): Promise<Boot> => {
       try {
         const settings = await loadStudySettings(repo);
-        const enabled: Competency[] =
-          mode === 'train' && competenciesParam
-            ? COMPETENCIES.filter((c) => competenciesParam.split(',').includes(c))
-            : settings.competencies;
+        // La modalità scelta vale in tutte le sessioni; senza scelta valgono le impostazioni.
+        const enabled: Competency[] = scope.mode.length
+          ? scope.mode
+          : settings.competencies;
         const t0 = performance.now();
         const loaded = await repo.loadStudyData();
         measure('hanzi:study-load', t0);
         // I filtri a chip restringono i dati prima della coda; le risposte restano intere.
-        const data = scopeStudyData(loaded, {
-          hsk: parseHskChip(hskParam),
-          state: parseStateChip(stateParam),
-        });
+        const data = scopeStudyData(loaded, { hsk: scope.hsk, state: scope.state });
         if (mode === 'extra') {
           // Ripasso infinito: carte non scadute, nel limite giornaliero delle revisioni extra.
           const left = Math.max(0, settings.extraPerDay - (await repo.countExtraToday()));
@@ -130,8 +155,39 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
     return () => {
       alive = false;
     };
-  }, [repo, mode, competenciesParam, categoryId, includeNew, hskParam, stateParam]);
+    // I filtri cambiano la sessione: la ricostruzione avviene con una nuova chiave (vedi StudySessionPage).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [repo, mode, categoryId, includeNew]);
 
+  /** Imposta la lista di una sezione nell'URL (vuota = tolto). */
+  const setList = (key: 'hsk' | 'estato' | 'c', values: readonly (string | number)[]) => {
+    const next = new URLSearchParams(params);
+    const value = listParam(values);
+    if (value === null) next.delete(key);
+    else next.set(key, value);
+    setParams(next, { replace: true });
+  };
+  const resetFilters = () => {
+    const next = new URLSearchParams(params);
+    next.delete('hsk');
+    next.delete('estato');
+    next.delete('c');
+    setParams(next, { replace: true });
+  };
+  const filterBar = (
+    <ScopeChips
+      open={openScope}
+      onOpen={onOpenScope}
+      hsk={scope.hsk}
+      state={scope.state}
+      mode={scope.mode}
+      onHsk={(v) => setList('hsk', toggleValue(scope.hsk, v))}
+      onState={(v) => setList('estato', toggleValue(scope.state, v))}
+      onMode={(v) => setList('c', toggleValue(scope.mode, v))}
+      onClear={(key) => setList(key, [])}
+      onReset={resetFilters}
+    />
+  );
   if (!boot) return <p>{t('study.preparing')}</p>;
   if (boot.kind === 'error') {
     return (
@@ -145,6 +201,7 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
   if (boot.kind === 'empty') {
     return (
       <section>
+        {filterBar}
         <h1>{t(mode === 'extra' ? 'extra.empty.title' : 'study.empty.title')}</h1>
         <div className="card">
           <p>
@@ -166,25 +223,10 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
       </section>
     );
   }
-  const setChip = (key: 'hsk' | 'estato' | 'c', value: string) => {
-    const next = new URLSearchParams(params);
-    if (value === 'all') next.delete(key);
-    else next.set(key, value);
-    setParams(next, { replace: true });
-  };
   return (
     <StudyRunner
       key={boot.session.id}
-      header={
-        <ScopeChips
-          hsk={scope.hsk}
-          state={scope.state}
-          mode={scope.mode}
-          onHsk={(v) => setChip('hsk', String(v))}
-          onState={(v) => setChip('estato', v)}
-          onMode={(v) => setChip('c', v)}
-        />
-      }
+      header={filterBar}
       repo={repo}
       data={boot.data}
       settings={boot.settings}
@@ -196,69 +238,82 @@ function SessionLoader({ onRestart }: { onRestart: () => void }) {
   );
 }
 
-/** Filtri della sessione: tre pillole colorate (HSK, Stato, Modalità); toccandone una si aprono le sue sottoopzioni. */
+/** Filtri della sessione: tre sezioni colorate (HSK, stato, modalità), ciascuna a scelta multipla; il tondo ripristina tutto. */
 type ScopeSection = 'hsk' | 'state' | 'mode';
 
 function ScopeChips({
+  open,
+  onOpen,
   hsk,
   state,
   mode,
   onHsk,
   onState,
   onMode,
+  onClear,
+  onReset,
 }: {
-  hsk: HskChip;
-  state: StateChip;
-  mode: Competency | 'all';
+  open: ScopeSection | null;
+  onOpen: (s: ScopeSection | null) => void;
+  hsk: HskSel;
+  state: StateSel;
+  mode: ModeSel;
   onHsk: (v: HskChip) => void;
   onState: (v: StateChip) => void;
-  onMode: (v: Competency | 'all') => void;
+  onMode: (v: Competency) => void;
+  onClear: (key: 'hsk' | 'estato' | 'c') => void;
+  onReset: () => void;
 }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState<ScopeSection | null>(null);
-  const hskOptions: HskChip[] = ['all', 1, 2, 3, 4, 5, 6, 'band'];
-  const stateOptions: StateChip[] = ['all', 'new', 'learning', 'known'];
-  const modeOptions: (Competency | 'all')[] = ['all', ...COMPETENCIES];
-  const hskLabel = (v: HskChip) =>
-    v === 'all' ? t('study.chips.all') : v === 'band' ? t('hsk.band') : `HSK ${v}`;
-  const stateLabel = (v: StateChip) =>
-    v === 'all' ? t('study.chips.all') : t(`study.chips.state_${v}`);
-  const modeLabel = (v: Competency | 'all') =>
-    v === 'all' ? t('study.chips.all') : t(`study.competency.${v}`);
+  const hskOptions: HskChip[] = [1, 2, 3, 4, 5, 6, 'band'];
+  const stateOptions: StateChip[] = ['new', 'learning', 'known'];
+  const hskLabel = (v: HskChip) => (v === 'band' ? t('hsk.band') : `HSK ${v}`);
+  const stateLabel = (v: StateChip) => t(`study.chips.state_${v}`);
+  const modeLabel = (v: Competency) => t(`study.competency.${v}`);
+  const anyActive = hsk.length + state.length + mode.length > 0;
   const summary: Record<ScopeSection, string> = {
-    hsk: hskLabel(hsk),
-    state: stateLabel(state),
-    mode: modeLabel(mode),
+    hsk: hsk.length ? hsk.map(hskLabel).join(' + ') : t('study.chips.all'),
+    state: state.length ? state.map(stateLabel).join(' + ') : t('study.chips.all'),
+    mode: mode.length ? mode.map(modeLabel).join(' + ') : t('study.chips.all'),
   };
-  const sections: { key: ScopeSection; label: string; tone: string }[] = [
-    { key: 'hsk', label: t('study.chips.hsk'), tone: 'dict' },
-    { key: 'state', label: t('study.chips.state'), tone: 'stats' },
-    { key: 'mode', label: t('study.chips.mode'), tone: 'train' },
+  const sections: { key: ScopeSection; label: string; tone: string; count: number }[] = [
+    { key: 'hsk', label: t('study.chips.hsk'), tone: 'dict', count: hsk.length },
+    { key: 'state', label: t('study.chips.state'), tone: 'stats', count: state.length },
+    { key: 'mode', label: t('study.chips.mode'), tone: 'train', count: mode.length },
   ];
-  const pick = (fn: () => void) => {
-    fn();
-    setOpen(null);
+  const clearKey: Record<ScopeSection, 'hsk' | 'estato' | 'c'> = {
+    hsk: 'hsk',
+    state: 'estato',
+    mode: 'c',
   };
   return (
     <div className="scope">
-      <div className="scope__pills" role="group" aria-label={t('study.chips.filters')}>
-        {sections.map((sec) => {
-          const active = open === sec.key;
-          const filtered = summary[sec.key] !== t('study.chips.all');
-          return (
+      <div className="scope__bar">
+        <div className="scope__pills" role="group" aria-label={t('study.chips.filters')}>
+          {sections.map((sec) => (
             <button
               key={sec.key}
               type="button"
               className={`scope__pill scope__pill--${sec.tone}`}
-              aria-expanded={active}
-              aria-pressed={filtered}
-              onClick={() => setOpen(active ? null : sec.key)}
+              aria-expanded={open === sec.key}
+              aria-pressed={sec.count > 0}
+              onClick={() => onOpen(open === sec.key ? null : sec.key)}
             >
               <span>{sec.label}</span>
               <small>{summary[sec.key]}</small>
             </button>
-          );
-        })}
+          ))}
+        </div>
+        <button
+          type="button"
+          className="scope__reset"
+          onClick={onReset}
+          disabled={!anyActive}
+          aria-label={t('study.chips.reset')}
+          title={t('study.chips.reset')}
+        >
+          <RotateCcw aria-hidden="true" size={18} />
+        </button>
       </div>
       {open && (
         <div
@@ -266,14 +321,28 @@ function ScopeChips({
           role="group"
           aria-label={sections.find((x) => x.key === open)?.label}
         >
+          <button
+            type="button"
+            className="scope__opt"
+            aria-pressed={
+              open === 'hsk'
+                ? !hsk.length
+                : open === 'state'
+                  ? !state.length
+                  : !mode.length
+            }
+            onClick={() => onClear(clearKey[open])}
+          >
+            {t('study.chips.all')}
+          </button>
           {open === 'hsk' &&
             hskOptions.map((v) => (
               <button
                 key={String(v)}
                 type="button"
                 className="scope__opt"
-                aria-pressed={hsk === v}
-                onClick={() => pick(() => onHsk(v))}
+                aria-pressed={hsk.includes(v)}
+                onClick={() => onHsk(v)}
               >
                 {hskLabel(v)}
               </button>
@@ -284,20 +353,20 @@ function ScopeChips({
                 key={v}
                 type="button"
                 className="scope__opt"
-                aria-pressed={state === v}
-                onClick={() => pick(() => onState(v))}
+                aria-pressed={state.includes(v)}
+                onClick={() => onState(v)}
               >
                 {stateLabel(v)}
               </button>
             ))}
           {open === 'mode' &&
-            modeOptions.map((v) => (
+            COMPETENCIES.map((v) => (
               <button
                 key={v}
                 type="button"
-                className={`scope__opt${v === 'all' ? '' : ` scope__opt--${v}`}`}
-                aria-pressed={mode === v}
-                onClick={() => pick(() => onMode(v))}
+                className={`scope__opt scope__opt--${v}`}
+                aria-pressed={mode.includes(v)}
+                onClick={() => onMode(v)}
               >
                 {modeLabel(v)}
               </button>
