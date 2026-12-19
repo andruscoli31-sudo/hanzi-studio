@@ -24,11 +24,13 @@ const pool = (n: number) => ({
 describe('planMatchingRounds', () => {
   it('nessun giro senza parole', () => {
     const base = items(20);
-    expect(planMatchingRounds(base, { new: [], old: [], hard: [] })).toEqual(base);
+    expect(planMatchingRounds(base, () => ({ new: [], old: [], hard: [] }))).toEqual(
+      base,
+    );
   });
 
   it('circa il 15% dei passaggi, alternando riconoscimento e pinyin', () => {
-    const out = planMatchingRounds(items(40), pool(20));
+    const out = planMatchingRounds(items(40), () => pool(20));
     const rounds = out.filter((q) => q.matching);
     expect(rounds).toHaveLength(6); // 15% di 40
     expect(rounds[0].matching?.variant).toBe('meaning');
@@ -36,7 +38,7 @@ describe('planMatchingRounds', () => {
   });
 
   it('ogni giro mescola nuove, vecchie e difficili', () => {
-    const out = planMatchingRounds(items(40), pool(10));
+    const out = planMatchingRounds(items(40), () => pool(10));
     const first = out.find((q) => q.matching)!.matching!.lemmaIds;
     expect(first.some((id) => id.startsWith('n'))).toBe(true);
     expect(first.some((id) => id.startsWith('o'))).toBe(true);
@@ -44,13 +46,13 @@ describe('planMatchingRounds', () => {
   });
 
   it('mai due giri di fila', () => {
-    const out = planMatchingRounds(items(60), pool(30));
+    const out = planMatchingRounds(items(60), () => pool(30));
     const idx = out.map((q, i) => (q.matching ? i : -1)).filter((i) => i >= 0);
     for (let k = 1; k < idx.length; k++) expect(idx[k] - idx[k - 1]).toBeGreaterThan(1);
   });
 
   it('le parole di un giro non compaiono anche come carte singole della stessa competenza', () => {
-    const out = planMatchingRounds(items(20), pool(10));
+    const out = planMatchingRounds(items(20), () => pool(10));
     const ids = out.find((q) => q.matching)!.matching!.lemmaIds;
     const singles = out.filter(
       (q) => !q.matching && ids.includes(q.lemmaId) && q.competency === 'recognition',

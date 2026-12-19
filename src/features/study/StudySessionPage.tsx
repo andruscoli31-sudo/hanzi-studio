@@ -1,5 +1,6 @@
 // Pagina della sessione di ripasso: legge i dati, costruisce la coda, crea la sessione e avvia l'esercizio.
 import { matchingPool, planMatchingRounds } from '../../core/matchingPlan';
+import { meaningText } from '../../core/lemmaText';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -138,9 +139,15 @@ function SessionLoader({
         measure('hanzi:queue-build', t1);
         if (!plan.items.length) return { kind: 'empty', plan };
         // Accoppiamenti: circa il 15% dei passaggi, con parole nuove, vecchie e difficili.
-        const queueItems = planMatchingRounds(
-          plan.items,
-          matchingPool(data.lemmas, data.states),
+        const queueItems = planMatchingRounds(plan.items, (variant) =>
+          matchingPool(
+            data.lemmas.filter((l) =>
+              variant === 'meaning'
+                ? meaningText(l).trim() !== ''
+                : l.pinyin.trim() !== '',
+            ),
+            data.states,
+          ),
         );
         const session = await repo.startSession(mode, queueItems.length);
         return { kind: 'ready', session, queue: queueItems, data, settings };

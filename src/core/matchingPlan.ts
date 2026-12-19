@@ -94,7 +94,11 @@ function mixWords(
  */
 export function planMatchingRounds(
   items: readonly QueueItem[],
-  pool: { new: PoolWord[]; old: PoolWord[]; hard: PoolWord[] },
+  poolFor: (variant: MatchingVariant) => {
+    new: PoolWord[];
+    old: PoolWord[];
+    hard: PoolWord[];
+  },
 ): QueueItem[] {
   const total = items.length;
   const wanted = Math.min(
@@ -107,7 +111,8 @@ export function planMatchingRounds(
   const rounds: MatchingItem[] = [];
   for (let r = 0; r < wanted; r++) {
     const variant: MatchingVariant = r % 2 === 0 ? 'meaning' : 'pinyin';
-    const ids = mixWords(pool, used);
+    // Solo parole che hanno il testo di quella variante: altrimenti il giro non si può costruire.
+    const ids = mixWords(poolFor(variant), used);
     if (ids.length < 2) break;
     ids.forEach((id) => used.add(id));
     rounds.push({

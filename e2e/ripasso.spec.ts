@@ -1,3 +1,4 @@
+import { completeMatchingIfShown } from './matching';
 // Test end-to-end del ripasso: sessione completa, annullamento, pinyin nascosto, tastiera, limite di nuovi lemmi, reset.
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
@@ -10,6 +11,7 @@ async function answerCurrent(
   page: Page,
   rating: 'Di nuovo' | 'Difficile' | 'Bene' | 'Facile',
 ) {
+  if (await completeMatchingIfShown(page)) return;
   const options = page.locator('.exercise__option');
   // Scrittura a mano e produzione: qui non si scrive (ci sono test dedicati), «Non lo so» e si prosegue.
   const competency = await page.locator('.exercise').getAttribute('data-competency');
