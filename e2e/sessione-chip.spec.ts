@@ -1,31 +1,35 @@
-// Test end-to-end dei filtri della sessione: le pillole aprono le sottoopzioni, il filtro cambia l'URL e resta attivo.
+// Test end-to-end dei filtri della sessione: più valori per sezione, la lista va nell'URL, il tondo ripristina tutto.
 import { expect, test } from '@playwright/test';
 import { seed } from './seed';
 
-test('filtri della sessione: livello HSK e stato, nell’URL e con lo stato attivo', async ({
+test('filtri della sessione: multi-selezione per sezione e ripristino', async ({
   page,
 }) => {
   await seed(page, { lemmas: 3 });
   await page.goto('/allenamento/sessione');
-  const hskPill = page.getByRole('button', { name: /Livello HSK/ });
-  await hskPill.click();
-  const hskGroup = page.getByRole('group', { name: 'Livello HSK' });
-  const hsk1 = hskGroup.getByRole('button', { name: 'HSK 1', exact: true });
-  await expect(hsk1).toHaveAttribute('aria-pressed', 'false');
-  await hsk1.click();
-  await expect(page).toHaveURL(/hsk=1/);
 
   await page.getByRole('button', { name: /Livello HSK/ }).click();
-  const hskTutti = page
-    .getByRole('group', { name: 'Livello HSK' })
-    .getByRole('button', { name: 'Tutti', exact: true });
-  await hskTutti.click();
-  await expect(page).not.toHaveURL(/hsk=/);
+  const hskGroup = page.getByRole('group', { name: 'Livello HSK' });
+  await hskGroup.getByRole('button', { name: 'HSK 1', exact: true }).click();
+  await hskGroup.getByRole('button', { name: 'HSK 2', exact: true }).click();
+  await expect(page).toHaveURL(/hsk=1%2C2|hsk=1,2/);
+  await expect(
+    hskGroup.getByRole('button', { name: 'HSK 1', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
+  await expect(
+    hskGroup.getByRole('button', { name: 'HSK 2', exact: true }),
+  ).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByRole('button', { name: /^Stato/ }).click();
-  const consolidate = page
+  await page
     .getByRole('group', { name: 'Stato' })
-    .getByRole('button', { name: 'Consolidate' });
-  await consolidate.click();
+    .getByRole('button', { name: 'Consolidate' })
+    .click();
   await expect(page).toHaveURL(/estato=known/);
+
+  await page.getByRole('button', { name: 'Ripristina tutti i filtri' }).click();
+  await expect(page).not.toHaveURL(/hsk=|estato=/);
+  await expect(
+    page.getByRole('button', { name: 'Ripristina tutti i filtri' }),
+  ).toBeDisabled();
 });

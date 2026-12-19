@@ -1055,7 +1055,8 @@
       "state_learning": "Learning",
       "state_known": "Consolidated",
       "mode": "Mode",
-      "filters": "Session filters"
+      "filters": "Session filters",
+      "reset": "Reset all filters"
     },
     "matching": {
       "title": "Match",
