@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
 import { getAppInfo } from '../../app/appInfo';
+import { RELEASE_NOTES } from '../../app/releaseNotes';
 import { useOnlineStatus } from '../../app/useOnlineStatus';
 import { eseguiDiagnosticaStorage } from '../../data';
 import { RegistrySettings } from './RegistrySettings';
@@ -114,6 +115,18 @@ export function SettingsPage() {
               <dt>{t('settings.about.connection')}</dt>
               <dd>{online ? t('settings.about.online') : t('settings.about.offline')}</dd>
             </dl>
+            {RELEASE_NOTES.version === info.version && (
+              <section className="settings-about-notes" aria-labelledby="whats-new">
+                <h3 id="whats-new">{t('settings.about.whatsNew')}</h3>
+                <ul>
+                  {(i18n.language === 'en' ? RELEASE_NOTES.en : RELEASE_NOTES.it).map(
+                    (n) => (
+                      <li key={n}>{n}</li>
+                    ),
+                  )}
+                </ul>
+              </section>
+            )}
           </div>
 
           <div className="card">
