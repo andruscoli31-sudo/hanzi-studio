@@ -2414,3 +2414,280 @@ article[aria-labelledby='lemma-title'] .info-list dd {
   background: none;
   color: var(--color-text);
 }
+
+/* ---- Griglia HSK «Quaderno»: livelli 一…六 · 七–九, caselle a 田字格, iniziate in inchiostro ---- */
+.card.hsk-levels,
+.card.hsk-legend,
+.card.hsk-group,
+.card.hsk-panel {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+.card.hsk-levels {
+  margin-top: var(--space-3);
+}
+.hsk-levels__title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-family: var(--font-ui);
+}
+.hsk-levels__row {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  border: 1.5px solid var(--color-rule);
+}
+.hsk-levels .button.hsk-levels__button,
+.hsk-levels .button.hsk-levels__band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  width: auto;
+  min-height: 3.4rem;
+  margin: 0;
+  padding: 0.35rem 0.1rem 0.25rem;
+  border: 0;
+  border-left: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-text);
+}
+.hsk-levels .button.hsk-levels__button:first-child {
+  border-left: 0;
+}
+.hsk-levels .button[aria-pressed='true'] {
+  background: var(--vermilion);
+  color: var(--paper);
+  box-shadow: none;
+}
+.hsk-levels__zh {
+  font-family: var(--font-seal);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.hsk-levels__band .hsk-levels__zh {
+  font-size: 0.75rem;
+  padding-top: 0.3rem;
+}
+.hsk-levels__num {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+}
+.hsk-levels .button[aria-pressed='true'] .hsk-levels__num {
+  color: inherit;
+}
+.hsk-sizes {
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+.hsk-seg {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1.5px solid var(--color-rule);
+}
+.hsk-seg > .muted {
+  display: flex;
+  align-items: center;
+  padding: 0 0.5rem;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-right: 1px solid var(--color-rule);
+}
+.hsk-sizes .hsk-seg .button {
+  min-height: 2.2rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-left: 1px solid var(--color-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+.hsk-sizes .hsk-seg .button:first-child,
+.hsk-sizes .hsk-seg > .muted + .button {
+  border-left: 0;
+}
+.hsk-sizes .hsk-seg .button[aria-pressed='true'] {
+  background: var(--color-rule);
+  color: var(--color-bg);
+  box-shadow: none;
+}
+.card.hsk-legend {
+  gap: var(--space-2) var(--space-4);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin: var(--space-2) 0;
+}
+.hsk-group__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2.5px solid var(--color-rule);
+  margin-top: var(--space-4);
+}
+.hsk-group__bar {
+  display: flex;
+  height: 6px;
+  margin-top: var(--space-2);
+  background: var(--color-border);
+}
+.hsk-group__bar i {
+  display: block;
+  background: var(--color-rule);
+}
+.hsk-group__bar .hsk-group__bar-added {
+  background: var(--vermilion);
+}
+.hsk-group__progress {
+  margin: 0.3rem 0 0;
+}
+/* Caselle: carta a 田字格; iniziata = inchiostro pieno; aggiunta = bordo e angolo vermiglio; mancante = tenue. */
+.hsk-cell {
+  border-radius: 0;
+  border: 1px solid var(--color-border);
+  --tz: color-mix(in srgb, var(--color-border) 55%, transparent);
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      var(--tz) calc(50% - 0.5px),
+      var(--tz) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      var(--tz) calc(50% - 0.5px),
+      var(--tz) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    var(--color-surface);
+  font-weight: 600;
+}
+.hsk-cell--missing {
+  border-style: solid;
+  color: color-mix(in srgb, var(--color-text-muted) 70%, var(--color-bg));
+  font-weight: 400;
+}
+.hsk-cell--started {
+  background: var(--color-rule);
+  border-color: var(--color-rule);
+  color: var(--color-bg);
+}
+.hsk-cell--added {
+  border: 1.5px solid var(--vermilion);
+  color: var(--color-text);
+}
+.hsk-cell--added::after {
+  border-radius: 0;
+  top: 0.2rem;
+  right: 0.2rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  background: var(--vermilion);
+}
+.hsk-cell--picked {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 1px;
+  color: var(--color-text);
+}
+.hsk-cell--sample {
+  width: 0.9rem;
+  height: 0.9rem;
+  min-height: 0.9rem;
+  background: var(--color-surface);
+}
+.hsk-cell--sample.hsk-cell--started {
+  background: var(--color-rule);
+}
+.hsk-cell--sample.hsk-cell--added::after {
+  top: 0.12rem;
+  right: 0.12rem;
+  width: 0.25rem;
+  height: 0.25rem;
+}
+/* Parola toccata: carattere nel 米字格 a sinistra, pinyin serif, inglese in corsivo. */
+.card.hsk-panel {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  column-gap: var(--space-4);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 2.5px solid var(--color-rule);
+}
+.card.hsk-panel > * {
+  grid-column: 2;
+  margin: 0 0 0.35rem;
+}
+.card.hsk-panel > .hsk-panel__hanzi {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  height: 6rem;
+  font-size: 4.2rem;
+  line-height: 1;
+  border: 1.5px solid color-mix(in srgb, var(--vermilion) 40%, transparent);
+  --mz: color-mix(in srgb, var(--vermilion) 22%, transparent);
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      var(--mz) calc(50% - 0.5px),
+      var(--mz) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      var(--mz) calc(50% - 0.5px),
+      var(--mz) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+}
+.hsk-panel__word {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.hsk-panel__dash {
+  display: none;
+}
+.hsk-panel__en {
+  display: block;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.card.hsk-panel .toolbar {
+  margin-top: var(--space-2);
+}
+.card.hsk-panel .button.button--secondary {
+  border-radius: 2px;
+  border: 1.5px solid var(--color-rule);
+  background: none;
+  color: var(--color-text);
+}
