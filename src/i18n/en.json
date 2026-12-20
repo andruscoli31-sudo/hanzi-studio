@@ -1210,7 +1210,9 @@
       "translation": "Translation",
       "sentences": "Sentences",
       "inArrival": "coming soon"
-    }
+    },
+    "more": "More training",
+    "modesCount": "{{count}} of {{total}}"
   },
   "stats": {
     "intro": "Numbers computed on your device, without judgement: they show where you are, not a score to chase.",

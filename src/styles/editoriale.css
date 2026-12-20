@@ -605,7 +605,7 @@ textarea.input {
   text-decoration: none;
 }
 .home-plan__head a::after {
-  content: ' →';
+  content: ' →' / '';
 }
 .home-plan__list {
   display: grid;
@@ -1875,4 +1875,208 @@ main .card--danger {
 }
 main .card--danger h2 {
   color: var(--color-danger);
+}
+
+/* ── ALLENAMENTO: modalità in tessere 2×2, attività come sommario numerato ── */
+.train-zh {
+  font-family: var(--font-seal);
+  font-weight: 700;
+  line-height: 1;
+}
+.train-modes.card {
+  margin-top: var(--space-4);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.train-modes legend {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.train-modes__count {
+  color: var(--color-text-muted);
+}
+.train-modes__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+@media (min-width: 48rem) {
+  .train-modes__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.train-mode {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  min-height: 3.6rem;
+  padding: 0.6rem;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+/* La casella resta vera e raggiungibile da tastiera, trasparente nell'angolo del quadratino rosso: il tocco su tutta la tessera la cambia. */
+.train-mode input {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.train-mode .train-zh {
+  font-size: 1.7rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.train-mode__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+.train-mode__text b {
+  font-size: var(--text-sm);
+}
+.train-mode__text .muted {
+  font-size: 0.68rem;
+}
+.train-mode:has(input:checked) {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.train-mode:has(input:checked) .train-zh {
+  color: var(--color-bg);
+}
+.train-mode:has(input:checked) .muted {
+  color: var(--color-bg);
+  opacity: 0.75;
+}
+.train-mode:has(input:checked)::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 12px;
+  height: 12px;
+  background: var(--vermilion);
+}
+.train-mode:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Opzioni dei nuovi lemmi: niente riquadro. */
+.train-modes + .card {
+  padding: var(--space-3) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* Sommario delle attività: numeri 01–07 vermigli, titolo serif, carattere a destra. */
+.train-toc__title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: var(--space-6) 0 0;
+  padding-bottom: var(--space-2);
+  border-bottom: 2.5px solid var(--color-rule);
+  font-size: var(--text-2xl);
+}
+.train-toc__title .train-zh {
+  font-size: 1.25rem;
+  color: var(--color-accent);
+}
+.train-toc {
+  counter-reset: toc;
+}
+.train-toc > .card {
+  counter-increment: toc;
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.4rem minmax(0, 1fr);
+  column-gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.train-toc > .card::before {
+  content: counter(toc, decimal-leading-zero);
+  grid-row: 1 / span 4;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.1rem;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--color-accent);
+}
+.train-toc > .card > * {
+  grid-column: 2;
+}
+.train-toc > .card h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0 0 0.2rem;
+  font-size: var(--text-lg);
+}
+.train-toc > .card h2 .train-zh {
+  font-size: 1.6rem;
+  color: var(--color-text);
+}
+.train-toc > .card p {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.train-toc > .card .button {
+  justify-self: start;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.75rem;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+  font-size: var(--text-sm);
+}
+.train-toc > .card .button::after {
+  content: ' →' / '';
+}
+.train-toc > .card .plain-list {
+  font-size: var(--text-sm);
+}
+.train-modes + .card + .button {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  margin-top: var(--space-2);
+}
+.train-modes + .card + .button::after {
+  content: ' →' / '';
+  white-space: pre;
 }
