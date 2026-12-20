@@ -26,6 +26,11 @@
   font-display: block;
   src: url(/fonts/liu-jian-mao-cao-ornamenti.woff2) format('woff2');
 }
+@font-face {
+  font-family: 'Zhi Mang Xing Titoli';
+  font-display: swap;
+  src: url(/fonts/zhi-mang-xing-titoli.woff2) format('woff2');
+}
 
 :root {
   /* Sigillo: bordo irregolare e piccole abrasioni, come una pietra incisa (maschera, non immagine). */
@@ -1077,64 +1082,6 @@ textarea.input {
   font-size: var(--text-base);
   color: var(--color-text);
 }
-.stats > .stat-tiles .stat-tile::before,
-.stats > .stat-tiles .stat-tile__button::before {
-  order: 1;
-  font-family: var(--font-seal);
-  font-weight: 700;
-  color: var(--color-accent);
-}
-.stats .stat-tile:has(.stat-tile__button)::before {
-  content: none;
-}
-.stats [data-tile='total']::before,
-.stats [data-tile='total'] .stat-tile__button::before {
-  content: '总';
-}
-.stats [data-tile='new'] .stat-tile__button::before,
-.stats [data-tile='new']::before {
-  content: '新';
-}
-.stats [data-tile='learning'] .stat-tile__button::before,
-.stats [data-tile='learning']::before {
-  content: '学';
-}
-.stats [data-tile='known'] .stat-tile__button::before,
-.stats [data-tile='known']::before {
-  content: '固';
-}
-.stats [data-tile='overdue'] .stat-tile__button::before,
-.stats [data-tile='overdue']::before {
-  content: '复';
-}
-.stats [data-tile='toRecover'] .stat-tile__button::before,
-.stats [data-tile='toRecover']::before {
-  content: '补';
-}
-.stats [data-tile='srsCorrect']::before {
-  content: '对';
-}
-.stats [data-tile='exerciseCorrect']::before {
-  content: '练';
-}
-.stats [data-tile='forgotten'] .stat-tile__button::before,
-.stats [data-tile='forgotten']::before {
-  content: '忘';
-}
-.stats [data-tile='learned7'] .stat-tile__button::before,
-.stats [data-tile='learned7']::before {
-  content: '周';
-}
-.stats [data-tile='learned30'] .stat-tile__button::before,
-.stats [data-tile='learned30']::before {
-  content: '月';
-}
-.stats [data-tile='streak']::before {
-  content: '连';
-}
-.stats [data-tile='skipped']::before {
-  content: '跳';
-}
 .stats [data-tile='overdue'] .stat-tile__value,
 .stats [data-tile='toRecover'] .stat-tile__value {
   color: var(--color-accent);
@@ -1500,4 +1447,34 @@ textarea.input {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-accent-contrast);
+}
+
+/* Parole cinesi in corsivo da pennello accanto alle voci e ai titoli (decorative, aria-hidden). */
+.stats-zh {
+  font-family: 'Zhi Mang Xing Titoli', var(--font-hanzi);
+  font-weight: 400;
+  color: var(--color-accent);
+  line-height: 1;
+  white-space: nowrap;
+}
+.stats > .stat-tiles .stat-tile,
+.stats > .stat-tiles .stat-tile__button {
+  grid-template-columns: 7rem minmax(0, 1fr) auto;
+}
+.stats > .stat-tiles .stats-zh {
+  order: 1;
+  font-size: 1.7rem;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+.stats h2:has(.stats-zh),
+.stats .stats__section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.stats h2 .stats-zh {
+  font-size: 1.6em;
+  transform: rotate(-4deg) translateY(0.08em);
 }

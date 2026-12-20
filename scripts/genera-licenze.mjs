@@ -73,6 +73,13 @@ const manual = [
     url: 'fonts/LICENSE-LiuJianMaoCao.txt',
     kind: 'dato',
   },
+  {
+    name: 'Zhi Mang Xing (corsivo da pennello delle Statistiche, The Zhi Mang Xing Project Authors)',
+    version: '—',
+    license: 'SIL Open Font License 1.1',
+    url: 'fonts/LICENSE-ZhiMangXing.txt',
+    kind: 'dato',
+  },
 ];
 
 writeFileSync(

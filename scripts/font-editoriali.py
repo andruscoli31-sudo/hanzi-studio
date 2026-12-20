@@ -65,3 +65,10 @@ pre.subset(f)
 f = instancer.instantiateVariableFont(f, {'wght': (600, 900)})
 save(f, 'noto-serif-sc-editoriale.woff2', SERIF_ZH + LATIN)
 save(TTFont(find('LiuJianMaoCao')), 'liu-jian-mao-cao-ornamenti.woff2', CAO_ZH)
+
+# Zhi Mang Xing (corsivo da pennello, sempre semplificato): solo le parole decorative delle Statistiche.
+BRUSH_TS = Path(__file__).resolve().parent.parent / 'src/features/stats/statsZh.ts'
+BRUSH_ZH = ''.join(
+    sorted({c for c in BRUSH_TS.read_text(encoding='utf-8') if '\u4e00' <= c <= '\u9fff'})
+)
+save(TTFont(find('ZhiMangXing')), 'zhi-mang-xing-titoli.woff2', BRUSH_ZH)
