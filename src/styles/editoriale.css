@@ -2264,3 +2264,153 @@ article[aria-labelledby='lemma-title'] .info-list dd {
   font-family: var(--font-display);
   font-style: italic;
 }
+
+/* ---- Riepilogo di fine sessione «Sigillo»: timbro 完, conteggi in griglia, azioni impilate ---- */
+.session--summary {
+  gap: 0;
+}
+.summary-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) 0 var(--space-3);
+  border-bottom: 2.5px solid var(--color-rule);
+}
+.summary-head h1 {
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  line-height: 1;
+  margin: 0.3rem 0 0.4rem;
+}
+.summary-head__kick {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.summary-head__kick span {
+  font-family: var(--font-seal);
+}
+.summary-head__date {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.summary-head__seal {
+  width: 5.2rem;
+  height: 5.2rem;
+  font-size: 3.6rem;
+  margin-top: 0.3rem;
+  transform: rotate(-6deg);
+}
+.summary-card.card {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  border-bottom: 1.5px solid var(--color-rule);
+}
+.summary-grid__cell {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: var(--space-4) var(--space-2) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  min-width: 0;
+}
+.summary-grid__cell:nth-child(odd) {
+  border-right: 1px solid var(--color-border);
+}
+.summary-grid__cell:nth-child(even) {
+  padding-left: var(--space-4);
+}
+.summary-grid__cell:nth-child(3),
+.summary-grid__cell:nth-child(4) {
+  border-bottom: 0;
+}
+.summary-grid__cell dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 2.9rem;
+  line-height: 1;
+}
+.summary-grid__cell dt {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.summary-grid__zh {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-2);
+  font-family: var(--font-seal);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.summary-grid__time {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-top: 1.5px solid var(--color-rule);
+}
+.summary-grid__time dt {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.summary-grid__time dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+}
+.summary-card .muted.small {
+  margin: var(--space-3) 0 0;
+}
+.summary-reading.card {
+  background: none;
+  border: 0;
+  border-top: 2.5px solid var(--color-rule);
+  box-shadow: none;
+  border-radius: 0;
+  padding: var(--space-3) 0 0;
+  margin-top: var(--space-5);
+}
+.summary-actions.toolbar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+.summary-actions .button {
+  justify-content: center;
+  width: 100%;
+}
+.summary-actions .summary-actions__home {
+  justify-content: space-between;
+  font-size: 1rem;
+  padding-block: 0.85rem;
+}
+.summary-actions__home::after {
+  content: '→' / '';
+}
+.summary-actions .button.button--secondary {
+  border-radius: 2px;
+  border: 1.5px solid var(--color-rule);
+  background: none;
+  color: var(--color-text);
+}
