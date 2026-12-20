@@ -4,6 +4,8 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { Pinyin } from '../../app/Pinyin';
+import { splitTitle } from '../../core/grammarView';
+import { ErrorTag } from './ErrorTags';
 import { grammarCard, GRAMMAR_CARDS } from '../../core/grammarCards';
 import {
   checkProduction,
@@ -83,10 +85,20 @@ function Practice({ card }: { card: GrammarCard }) {
 
   return (
     <section className="grammar-practice" data-step={step ?? 'done'}>
-      <p>
-        <Link to={`/archivio/grammatica/${card.id}`}>{t('grammar.openCard')}</Link>
-      </p>
-      <h1>{tr(card.title, lang)}</h1>
+      <Link to={`/archivio/grammatica/${card.id}`} className="back-link">
+        {t('grammar.openCard')}
+      </Link>
+      <h1 className="grammar-practice__title">
+        <span className="grammar-head__zh">{splitTitle(tr(card.title, lang)).head}</span>
+        {splitTitle(tr(card.title, lang)).gloss && (
+          <>
+            <span className="sr-only">: </span>
+            <span className="grammar-head__gloss">
+              {splitTitle(tr(card.title, lang)).gloss}
+            </span>
+          </>
+        )}
+      </h1>
       <ol className="grammar-steps" aria-label={t('grammar.stepsLabel')}>
         {GRAMMAR_STEPS.map((s, i) => (
           <li
@@ -116,7 +128,12 @@ function Practice({ card }: { card: GrammarCard }) {
         <div className="card" data-testid="step-result" data-correct={pending.correct}>
           <p role="status">
             {pending.correct ? t('grammar.correct') : t('grammar.wrong')}
-            {pending.category && ` — ${t(`grammar.errors.${pending.category}`)}`}
+            {pending.category && (
+              <>
+                <span className="sr-only"> — </span>{' '}
+                <ErrorTag category={pending.category} />
+              </>
+            )}
           </p>
           <button type="button" className="button" onClick={next}>
             {t('grammar.next')}
@@ -130,8 +147,17 @@ function Practice({ card }: { card: GrammarCard }) {
           <ul className="plain-list">
             {results.map((r) => (
               <li key={r.step}>
-                {r.correct ? '✓' : '✗'} {t(`grammar.steps.${r.step}`)}
-                {r.category && ` — ${t(`grammar.errors.${r.category}`)}`}
+                <span aria-hidden="true">{r.correct ? '✓' : '✗'}</span>
+                <span className="sr-only">
+                  {r.correct ? t('grammar.correct') : t('grammar.wrong')}{' '}
+                </span>
+                {t(`grammar.steps.${r.step}`)}
+                {r.category && (
+                  <>
+                    <span className="sr-only"> — </span>{' '}
+                    <ErrorTag category={r.category} />
+                  </>
+                )}
               </li>
             ))}
           </ul>
@@ -172,9 +198,14 @@ function RatingButtons({
       </>
     );
   return (
-    <div className="toolbar" role="group" aria-label={t('study.rating.label')}>
+    <div className="toolbar rating" role="group" aria-label={t('study.rating.label')}>
       {([1, 2, 3, 4] as Rating[]).map((r) => (
-        <button key={r} type="button" className="button" onClick={() => onRate(r)}>
+        <button
+          key={r}
+          type="button"
+          className={`button rating__button rating__button--${r}`}
+          onClick={() => onRate(r)}
+        >
           {t(`study.rating.${r}`)}
         </button>
       ))}

@@ -23,3 +23,6 @@ export const ERROR_ZH: Record<GrammarErrorCategory, string> = {
   logic: '逻辑',
   classifier: '量词',
 };
+
+/** Livelli HSK in cinese (一级…六级), decorativi. */
+export const LEVEL_ZH = ['一级', '二级', '三级', '四级', '五级', '六级'];

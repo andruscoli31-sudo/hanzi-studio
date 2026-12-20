@@ -1732,6 +1732,19 @@
     }
   },
   "grammar": {
+    "queue": {
+      "inQueue_one": "structure in queue",
+      "inQueue_other": "structures in queue",
+      "split": "{{due}} to review · {{fresh}} never studied"
+    },
+    "sum": {
+      "total": "structures",
+      "due": "to review",
+      "new": "never studied",
+      "toVerify_one": "{{count}} to verify",
+      "toVerify_other": "{{count}} to verify"
+    },
+    "levelGroup": "HSK level {{level}} structures",
     "kicker": "Structure",
     "writtenBy": "Content written by Claude Code.",
     "wrongSentence": "Wrong sentence",
