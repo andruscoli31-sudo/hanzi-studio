@@ -1260,3 +1260,244 @@ textarea.input {
   font-family: var(--font-display);
   font-weight: 800;
 }
+
+/* ── ARCHIVIO: strumenti in elenco a due colonne, ricerca nera, schede «Schedario» ── */
+.archive-actions .button {
+  width: 100%;
+  justify-content: center;
+}
+.archive-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-4);
+  margin: var(--space-4) 0 var(--space-2);
+  border-top: 1.5px solid var(--color-rule);
+}
+@media (min-width: 48rem) {
+  .archive-index {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.archive-index__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.archive-index__link:hover {
+  color: var(--color-accent);
+}
+.archive-index__icon {
+  flex: none;
+  color: var(--color-accent);
+}
+.archive-index__link span {
+  min-width: 0;
+  line-height: 1.2;
+}
+.archive-index__arrow {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+/* Ricerca: barra piena d'inchiostro, i filtri restano sotto. */
+.search-panel.card {
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  padding: var(--space-3);
+}
+.search-panel .field__label {
+  color: #c9c0ae;
+  font-size: var(--text-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.search-panel .input[type='search'] {
+  background: transparent;
+  color: var(--paper);
+  border: 0;
+  border-bottom: 1.5px solid #5e594f;
+  border-radius: 0;
+  padding-left: 0;
+}
+.search-panel .input[type='search']::placeholder {
+  color: #8f877a;
+}
+.search-panel .input[type='search']:focus-visible {
+  border-bottom-color: var(--vermilion);
+  outline: none;
+  box-shadow: none;
+}
+.search-panel .filters-box summary {
+  color: var(--paper);
+}
+.search-panel .filters label {
+  color: #c9c0ae;
+}
+.search-panel .filters .input {
+  background: #211e19;
+  color: var(--paper);
+  border-color: #5e594f;
+}
+
+/* Schede dei lemmi come schede d'archivio: carta, filetto d'inchiostro in alto, linguetta HSK. */
+.lemma-grid {
+  padding-left: 2px;
+}
+.vcard {
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-text);
+  background: var(--color-surface);
+  box-shadow: 2px 2px 0 var(--color-surface-3);
+  align-items: center;
+}
+.vcard:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 4px 0 var(--color-surface-3);
+}
+.vcard[data-selected='true'] {
+  outline: 2px solid var(--color-accent);
+}
+.vcard__check {
+  accent-color: var(--color-accent);
+}
+.vcard__level {
+  position: absolute;
+  left: -1px;
+  top: 1.9rem;
+  padding: 0.3rem 0.2rem;
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  writing-mode: vertical-rl;
+  line-height: 1;
+}
+.vcard__link {
+  align-items: center;
+  width: 100%;
+}
+.vcard {
+  --mi-line: #e6bfb4;
+  --mi-diag: #efd3cb;
+  --mi-frame: #d9a79b;
+}
+.vcard__hanzi {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 0.2rem;
+  font-family: var(--font-hanzi);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  border: 1px solid var(--mi-frame);
+  background:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      var(--mi-line) calc(50% - 0.5px),
+      var(--mi-line) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      var(--mi-line) calc(50% - 0.5px),
+      var(--mi-line) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.5px),
+      var(--mi-diag) calc(50% - 0.5px),
+      var(--mi-diag) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      -45deg,
+      transparent calc(50% - 0.5px),
+      var(--mi-diag) calc(50% - 0.5px),
+      var(--mi-diag) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+}
+/* Parole lunghe: la griglia cede spazio, il testo resta intero. */
+.vcard__hanzi:not(:empty) {
+  min-width: 4rem;
+  width: auto;
+  padding: 0 0.2rem;
+}
+.vcard__pinyin {
+  font-weight: 700;
+  color: var(--color-text);
+}
+.vcard__meaning,
+.vcard__cat {
+  text-align: center;
+}
+.vcard--learning .vcard__hanzi {
+  background: none;
+  border-color: currentColor;
+}
+[data-theme='dark'] .vcard {
+  --mi-line: #4a2a25;
+  --mi-diag: #382320;
+  --mi-frame: #6b3a32;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .vcard {
+    --mi-line: #4a2a25;
+    --mi-diag: #382320;
+    --mi-frame: #6b3a32;
+  }
+}
+.lemma-grid-scroll {
+  accent-color: var(--color-accent);
+}
+[data-theme='dark'] .search-panel.card {
+  background: #2a2620;
+  border: 1px solid var(--color-border);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .search-panel.card {
+    background: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+  }
+}
+
+/* Filtri della griglia: etichette squadrate d'inchiostro, piene quando attive. */
+.toolbar.archive-filters .button {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+  font-size: var(--text-sm);
+}
+.toolbar.archive-filters .button[aria-pressed='true'] {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+.toolbar.archive-filters .button:not(.button--secondary) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
