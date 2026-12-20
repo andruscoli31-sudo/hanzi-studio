@@ -962,3 +962,301 @@ textarea.input {
   border-color: var(--color-text);
   color: var(--color-bg);
 }
+
+/* ── STATISTICHE «Registro»: numero grande, barra composta, tabella a filetti, sezioni tra filetti ── */
+.stats > .muted:first-of-type {
+  margin-top: var(--space-3);
+}
+.stats-hero {
+  margin: var(--space-4) 0 var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 2.5px solid var(--color-rule);
+}
+.stats-hero__head {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin: 0;
+}
+.stats-hero__total {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(4.5rem, 22vw, 6.5rem);
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+.stats-hero__text {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.35rem;
+}
+.stats-hero__text b {
+  font-size: var(--text-lg);
+}
+.stats-hero__text span {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.stats-hero__stack {
+  display: flex;
+  gap: 2px;
+  height: 1rem;
+  margin-top: var(--space-3);
+  background: var(--color-surface-2);
+}
+.stats-hero__part {
+  display: block;
+  min-width: 0;
+}
+.stats-hero__part--new {
+  background: #c08a2e;
+}
+.stats-hero__part--learning {
+  background: #b5532f;
+}
+.stats-hero__part--known {
+  background: var(--color-text);
+}
+.stats-hero__legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.stats-hero__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.stats-hero__dot {
+  width: 10px;
+  height: 10px;
+}
+.stats__section-title {
+  margin: var(--space-4) 0 var(--space-2);
+  font-size: var(--text-2xl);
+}
+
+/* Riquadri → righe di registro, con un carattere vermiglio a sinistra. */
+.stats > .stat-tiles {
+  display: block;
+  margin: 0 0 var(--space-2);
+  border-top: 1.5px solid var(--color-rule);
+}
+.stats > .stat-tiles .stat-tile,
+.stats > .stat-tiles .stat-tile__button {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0;
+  text-align: left;
+}
+.stats > .stat-tiles .stat-tile {
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
+}
+.stats > .stat-tiles .stat-tile:has(.stat-tile__button) {
+  display: block;
+}
+.stats > .stat-tiles .stat-tile__value {
+  order: 3;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: var(--text-2xl);
+}
+.stats > .stat-tiles .stat-tile__label {
+  order: 2;
+  font-size: var(--text-base);
+  color: var(--color-text);
+}
+.stats > .stat-tiles .stat-tile::before,
+.stats > .stat-tiles .stat-tile__button::before {
+  order: 1;
+  font-family: var(--font-seal);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+.stats .stat-tile:has(.stat-tile__button)::before {
+  content: none;
+}
+.stats [data-tile='total']::before,
+.stats [data-tile='total'] .stat-tile__button::before {
+  content: '总';
+}
+.stats [data-tile='new'] .stat-tile__button::before,
+.stats [data-tile='new']::before {
+  content: '新';
+}
+.stats [data-tile='learning'] .stat-tile__button::before,
+.stats [data-tile='learning']::before {
+  content: '学';
+}
+.stats [data-tile='known'] .stat-tile__button::before,
+.stats [data-tile='known']::before {
+  content: '固';
+}
+.stats [data-tile='overdue'] .stat-tile__button::before,
+.stats [data-tile='overdue']::before {
+  content: '复';
+}
+.stats [data-tile='toRecover'] .stat-tile__button::before,
+.stats [data-tile='toRecover']::before {
+  content: '补';
+}
+.stats [data-tile='srsCorrect']::before {
+  content: '对';
+}
+.stats [data-tile='exerciseCorrect']::before {
+  content: '练';
+}
+.stats [data-tile='forgotten'] .stat-tile__button::before,
+.stats [data-tile='forgotten']::before {
+  content: '忘';
+}
+.stats [data-tile='learned7'] .stat-tile__button::before,
+.stats [data-tile='learned7']::before {
+  content: '周';
+}
+.stats [data-tile='learned30'] .stat-tile__button::before,
+.stats [data-tile='learned30']::before {
+  content: '月';
+}
+.stats [data-tile='streak']::before {
+  content: '连';
+}
+.stats [data-tile='skipped']::before {
+  content: '跳';
+}
+.stats [data-tile='overdue'] .stat-tile__value,
+.stats [data-tile='toRecover'] .stat-tile__value {
+  color: var(--color-accent);
+}
+.stats .stat-tile:has(.stat-tile__button[aria-pressed='true']) {
+  border-color: var(--color-border);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+  background: var(--color-surface);
+}
+.stats .stat-tile:has(.stat-tile__button[aria-pressed='true']) .stat-tile__button {
+  padding-left: var(--space-2);
+}
+
+/* Le sezioni della pagina sono tra filetti, non dentro riquadri. */
+.stats .card {
+  background: none;
+  border: 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-3) 0 var(--space-2);
+}
+.stats .card h2 {
+  font-size: var(--text-xl);
+}
+.stats .card .stat-tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+.stats .card .stat-tile {
+  align-items: flex-start;
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+}
+.stats .card .stat-tile + .stat-tile {
+  padding-left: var(--space-2);
+  border-left: 1px solid var(--color-border);
+}
+.stats .card .stat-tile__value {
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+.stats .card .stat-tile__label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+.stats__grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 37.5rem) {
+  .stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.stats .info-list {
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  gap: 0;
+}
+.stats .info-list dt,
+.stats .info-list dd {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.stats .info-list dd {
+  max-width: 11rem;
+  padding-left: var(--space-2);
+  text-align: right;
+}
+
+/* Grafico per giorno: barre d'inchiostro, oggi vermiglio, non ricordate in ocra. */
+.stats-chart__ok {
+  fill: var(--color-text);
+}
+.stats-chart__ok--today {
+  fill: var(--vermilion);
+}
+.stats-chart__no {
+  fill: #c08a2e;
+}
+.stats-chart svg {
+  border-bottom: 1.5px solid var(--color-rule);
+}
+
+/* Barre orizzontali: binario sottile, nessun arrotondamento. */
+.hbars__row {
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+}
+.hbars__track {
+  height: 0.6rem;
+  border-radius: 0;
+}
+.hbars__value {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+/* Griglia di costanza: quadratini d'inchiostro, oggi con il bordo vermiglio. */
+.stats .activity-grid__cell {
+  border-radius: 1px;
+  background: var(--color-surface-2);
+}
+.stats .activity-grid__cell[data-level='1'] {
+  background: var(--color-surface-3);
+}
+.stats .activity-grid__cell[data-level='2'] {
+  background: var(--color-text-muted);
+}
+.stats .activity-grid__cell[data-level='3'] {
+  background: var(--color-text);
+}
+.stats .activity-grid__cell[data-today='true'] {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 1px;
+}
+.stats .info-list dd {
+  font-family: var(--font-display);
+  font-weight: 800;
+}

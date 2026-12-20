@@ -1314,7 +1314,7 @@
     "charts": {
       "daily": {
         "title": "Reviews per day",
-        "legend": "Green: remembered · Red: not remembered"
+        "legend": "Ink: remembered (today in red) · Ochre: forgotten"
       },
       "retention": {
         "title": "Retention by competency"
@@ -1346,6 +1346,12 @@
       "week": "Last 7 days",
       "twoWeeks": "Last 14 days",
       "month": "Month"
+    },
+    "hero": {
+      "total": "total words",
+      "streak_one": "{{count}}-day streak",
+      "streak_other": "{{count}}-day streak",
+      "summary": "Summary"
     }
   },
   "legacy": {

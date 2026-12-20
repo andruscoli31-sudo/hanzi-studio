@@ -2,7 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import type { DayOutcome } from '../../core/statsCharts';
 
-/** Ripassi per giorno: verde = ricordate, rosso = non ricordate. Il testo alternativo riassume i giorni. */
+/** Ripassi per giorno: inchiostro = ricordate (oggi vermiglio), ocra = non ricordate. Il testo alternativo riassume i giorni. */
 export function DailyOutcomesChart({ rows }: { rows: readonly DayOutcome[] }) {
   const { t } = useTranslation();
   const max = Math.max(1, ...rows.map((r) => r.remembered + r.forgotten));
@@ -10,6 +10,8 @@ export function DailyOutcomesChart({ rows }: { rows: readonly DayOutcome[] }) {
   const H = 120;
   const gap = 4;
   const bw = (W - gap * (rows.length - 1)) / rows.length;
+  // Circa sette date sotto l'asse, qualunque sia il periodo: con 30 giorni non si sovrappongono.
+  const step = Math.max(1, Math.ceil(rows.length / 7));
   const label = (date: string) => {
     const [, m, d] = date.split('-');
     return `${d}/${m}`;
@@ -31,20 +33,30 @@ export function DailyOutcomesChart({ rows }: { rows: readonly DayOutcome[] }) {
           const hNo = (r.forgotten / max) * H;
           return (
             <g key={r.date}>
-              <rect x={x} y={H - hOk} width={bw} height={hOk} fill="var(--sec-stats)" />
+              <rect
+                x={x}
+                y={H - hOk}
+                width={bw}
+                height={hOk}
+                className={
+                  i === rows.length - 1
+                    ? 'stats-chart__ok stats-chart__ok--today'
+                    : 'stats-chart__ok'
+                }
+              />
               <rect
                 x={x}
                 y={H - hOk - hNo}
                 width={bw}
                 height={hNo}
-                fill="var(--sec-train)"
+                className="stats-chart__no"
               />
-              {i % 2 === 0 && (
+              {(rows.length - 1 - i) % step === 0 && (
                 <text
-                  x={x + bw / 2}
+                  x={i === rows.length - 1 ? x + bw : x + bw / 2}
                   y={H + 14}
                   fontSize="9"
-                  textAnchor="middle"
+                  textAnchor={i === rows.length - 1 ? 'end' : 'middle'}
                   fill="currentColor"
                 >
                   {label(r.date)}

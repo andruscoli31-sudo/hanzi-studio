@@ -1314,7 +1314,7 @@
     "charts": {
       "daily": {
         "title": "Ripassi per giorno",
-        "legend": "Verde: ricordate · Rosso: non ricordate"
+        "legend": "Inchiostro: ricordate (oggi in rosso) · Ocra: non ricordate"
       },
       "retention": {
         "title": "Ritenzione per competenza"
@@ -1346,6 +1346,12 @@
       "week": "Ultimi 7 giorni",
       "twoWeeks": "Ultimi 14 giorni",
       "month": "Mese"
+    },
+    "hero": {
+      "total": "lemmi totali",
+      "streak_one": "{{count}} giorno di serie",
+      "streak_other": "{{count}} giorni di serie",
+      "summary": "Riepilogo"
     }
   },
   "legacy": {

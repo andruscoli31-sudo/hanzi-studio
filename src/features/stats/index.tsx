@@ -371,6 +371,62 @@ function WeekBars({
   );
 }
 
+/** Apertura editoriale: totale dei lemmi in grande e barra composta nuove / in apprendimento / consolidate. */
+function StatsHero({
+  total,
+  streak,
+  lemmas,
+  states,
+}: {
+  total: number;
+  streak: number;
+  lemmas: readonly Lemma[];
+  states: readonly SrsState[];
+}) {
+  const { t } = useTranslation();
+  const c = wordStateCounts(lemmas, states);
+  const parts = [
+    { key: 'new', value: c.new },
+    { key: 'learning', value: c.learning },
+    { key: 'known', value: c.known },
+  ];
+  const sum = Math.max(1, c.new + c.learning + c.known);
+  return (
+    <div className="stats-hero" data-testid="stats-hero">
+      <p className="stats-hero__head">
+        <span className="stats-hero__total">{total}</span>
+        <span className="stats-hero__text">
+          <b>{t('stats.hero.total')}</b>
+          <span>{t('stats.hero.streak', { count: streak })}</span>
+        </span>
+      </p>
+      <div className="stats-hero__stack" aria-hidden="true">
+        {parts.map((p) => (
+          <i
+            key={p.key}
+            className={`stats-hero__part stats-hero__part--${p.key}`}
+            style={{
+              flexGrow: p.value,
+              flexBasis: p.value > 0 ? `${(p.value * 100) / sum}%` : 0,
+            }}
+          />
+        ))}
+      </div>
+      <ul className="stats-hero__legend">
+        {parts.map((p) => (
+          <li key={p.key}>
+            <i
+              className={`stats-hero__dot stats-hero__part--${p.key}`}
+              aria-hidden="true"
+            />
+            {p.value} {t(`stats.tiles.${p.key}`)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function StatsPage() {
   const { t, i18n } = useTranslation();
   const { data } = useRepoQuery(loadStats, []);
@@ -420,6 +476,13 @@ export function StatsPage() {
 
       {tab === 'andamento' && (
         <>
+          <StatsHero
+            total={s.lemmas.total}
+            streak={s.streak}
+            lemmas={lemmas}
+            states={states}
+          />
+          <h2 className="stats__section-title">{t('stats.hero.summary')}</h2>
           <ul className="stat-tiles" aria-label={t('stats.tiles.label')}>
             {summaryTiles(s, lemmas, states, now).map((tile) => {
               const body = (
