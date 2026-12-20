@@ -1,4 +1,4 @@
-// Test: i token di colore chiave corrispondono alla palette rinnovata (decisione registrata in docs/decisioni-porting.md).
+// Test: i token di colore chiave corrispondono alla palette «Aurora» (docs/design-system.md).
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -12,20 +12,20 @@ const value = (name: string, block = lightBlock) => {
 
 describe('palette rinnovata', () => {
   it.each([
-    ['--color-bg', '#f6f5f2'],
+    ['--color-bg', '#f3f1ff'],
     ['--color-surface', '#ffffff'],
-    ['--color-text', '#1c1b19'],
-    ['--color-border', '#d6d2c9'],
-    ['--color-accent', '#0f6b63'],
-    ['--color-danger', '#b42318'],
-    ['--sec-train', '#0f6b63'],
-    ['--sec-dict', '#2b5b84'],
-    ['--sec-stats', '#2e7d4f'],
-    ['--sec-settings', '#5a626a'],
-    ['--comp-recognition', '#1d5fbf'],
-    ['--comp-production', '#7b2fbe'],
-    ['--comp-pinyin', '#b34700'],
-    ['--comp-listening', '#0d7470'],
+    ['--color-text', '#15133a'],
+    ['--color-border', '#d8d3f3'],
+    ['--color-accent', '#5a3ce0'],
+    ['--color-danger', '#c62839'],
+    ['--sec-train', '#5a3ce0'],
+    ['--sec-dict', '#1556c9'],
+    ['--sec-stats', '#00796b'],
+    ['--sec-settings', '#4c58a0'],
+    ['--comp-recognition', '#1f5fd6'],
+    ['--comp-production', '#b3228a'],
+    ['--comp-pinyin', '#b84700'],
+    ['--comp-listening', '#00718a'],
   ])('%s = %s', (name, hex) => {
     expect(value(name)).toBe(hex);
   });
