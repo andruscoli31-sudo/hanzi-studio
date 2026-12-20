@@ -1851,7 +1851,28 @@ textarea.input {
   text-align: center;
 }
 @media (max-width: 30rem) {
-  .shell__title {
-    font-size: clamp(1rem, 4.6vw, 1.2rem);
+  .shell__brand {
+    gap: var(--space-2);
+    font-size: clamp(1rem, 4.3vw, 1.35rem);
   }
+}
+.shell__brand {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Eliminazione definitiva: sezione tra filetti in terracotta scura, non un riquadro. */
+.settings-registry ~ .card--danger,
+main .card--danger {
+  margin-top: var(--space-5);
+  padding: var(--space-4) 0 0;
+  border: 0;
+  border-top: 2.5px solid var(--color-danger);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+main .card--danger h2 {
+  color: var(--color-danger);
 }
