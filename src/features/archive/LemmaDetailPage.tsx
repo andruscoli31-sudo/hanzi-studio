@@ -8,6 +8,8 @@ import { AudioSection } from './AudioSection';
 import { ExamplesSection } from './ExamplesSection';
 import { HistorySection } from './HistorySection';
 import { categoryLabel } from './labels';
+import { meaningText } from '../../core/lemmaText';
+import { ZhNote } from '../../app/ZhNote';
 
 export function LemmaDetailPage() {
   const { t, i18n } = useTranslation();
@@ -31,13 +33,32 @@ export function LemmaDetailPage() {
   return (
     <article aria-labelledby="lemma-title">
       <p>
-        <Link to="/archivio">← {t('lemma.backToArchive')}</Link>
+        <Link to="/archivio" className="back-link">
+          ← {t('lemma.backToArchive')}
+        </Link>
       </p>
       <header className="card lemma-head">
+        <span className="lemma-head__ghost" aria-hidden="true" lang="zh-CN">
+          {lemma.simplified}
+        </span>
+        {lemma.hskLevel !== null && (
+          <span className="seal lemma-head__seal" aria-hidden="true">
+            HSK
+            <br />
+            {lemma.hskLevel}
+          </span>
+        )}
         <h1 id="lemma-title" className="lemma-head__hanzi hanzi" lang="zh-CN">
           {lemma.simplified}
         </h1>
         <Pinyin text={lemma.pinyin} className="lemma-head__pinyin" />
+        {meaningText(lemma) && (
+          <p
+            className="lemma-head__meaning"
+            data-meaning={meaningText(lemma)}
+            aria-hidden="true"
+          />
+        )}
         {lemma.archived && <p className="badge badge--muted">{t('archive.archived')}</p>}
         <div className="toolbar">
           <AudioSection.ListenButton lemmaId={lemma.id} text={lemma.simplified} />
@@ -66,7 +87,9 @@ export function LemmaDetailPage() {
       </header>
 
       <section className="card" aria-labelledby="fields-title">
-        <h2 id="fields-title">{t('lemma.details')}</h2>
+        <h2 id="fields-title">
+          {t('lemma.details')} <ZhNote text="档案" />
+        </h2>
         <dl className="info-list">
           <dt>{t('lemma.meaningsIt')}</dt>
           <dd>

@@ -1,4 +1,5 @@
 // Audio del lemma: lettore dell'audio importato, elenco con fonte e licenza, nuova importazione; senza audio, voce sintetica dichiarata.
+import { ZhNote } from '../../app/ZhNote';
 import { useState } from 'react';
 import { SyntheticVoiceButton } from '../../app/SyntheticVoiceButton';
 import { Link } from 'react-router-dom';
@@ -146,7 +147,9 @@ export function AudioSection({ lemmaId }: { lemmaId: string }) {
 
   return (
     <section className="card" aria-labelledby="audio-title">
-      <h2 id="audio-title">{t('audio.title')}</h2>
+      <h2 id="audio-title">
+        {t('audio.title')} <ZhNote text="录音" />
+      </h2>
       {audio && audio.length === 0 && <p className="muted">{t('listening.noAudio')}</p>}
       <ul className="plain-list">
         {audio?.map((a) => (

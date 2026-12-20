@@ -9,6 +9,7 @@ import { listPinyin } from '../../core/hskList';
 import type { HskEntry } from '../../core/hskList';
 import { Pinyin } from '../../app/Pinyin';
 import { Check } from 'lucide-react';
+import { ZhNote } from '../../app/ZhNote';
 
 type CellState = 'started' | 'added' | 'missing';
 
@@ -17,6 +18,9 @@ type GridSize = 's' | 'm' | 'l';
 const SIZES: GridSize[] = ['s', 'm', 'l'];
 /** Righe della griglia orizzontale: la lista scorre a destra, come nella vecchia app ma su più righe. */
 const ROWS = [2, 3, 4, 5, 6] as const;
+/** Numeri cinesi decorativi accanto ai livelli (nascosti agli screen reader). */
+const LEVEL_ZH = ['一', '二', '三', '四', '五', '六'];
+const BAND_ZH = '七–九';
 
 /** Le parole di un livello (1–6), o della fascia 7–9. */
 function entriesFor(
@@ -40,9 +44,13 @@ function HskLevelGrid({
   size,
   rows,
   bandNote,
+  zh,
+  pickedZh,
   onPick,
 }: {
   title: string;
+  zh: string;
+  pickedZh: string | null;
   rows: number;
   onPick: (entry: HskEntry) => void;
   entries: HskEntry[];
@@ -62,11 +70,18 @@ function HskLevelGrid({
   return (
     <section className="card hsk-group" aria-label={title}>
       <h2 className="hsk-group__title">
-        {title}{' '}
-        <span className="muted small">
-          {t('hsk.progress', { started, added, total: entries.length })}
-        </span>
+        {title} <ZhNote text={zh} />
       </h2>
+      <div className="hsk-group__bar" aria-hidden="true">
+        <i style={{ width: `${(started / Math.max(entries.length, 1)) * 100}%` }} />
+        <i
+          className="hsk-group__bar-added"
+          style={{ width: `${(added / Math.max(entries.length, 1)) * 100}%` }}
+        />
+      </div>
+      <p className="muted small hsk-group__progress">
+        {t('hsk.progress', { started, added, total: entries.length })}
+      </p>
       {bandNote && <p className="muted">{t('hsk.bandNote')}</p>}
       <div className="hsk-strip">
         <ul
@@ -90,7 +105,7 @@ function HskLevelGrid({
                 {state === 'missing' ? (
                   <button
                     type="button"
-                    className="hsk-cell hsk-cell--missing hanzi"
+                    className={`hsk-cell hsk-cell--missing hanzi${pickedZh === e.zh ? ' hsk-cell--picked' : ''}`}
                     lang="zh-CN"
                     aria-label={label}
                     data-state={state}
@@ -198,30 +213,67 @@ export function HskGridPage() {
       </div>
       <p className="muted">{t('hsk.intro')}</p>
 
+      <div className="card hsk-levels" aria-labelledby="hsk-levels-title">
+        <h2 id="hsk-levels-title" className="hsk-levels__title">
+          {t('hsk.levelsTitle')}
+        </h2>
+        <div className="hsk-levels__row" role="group" aria-label={t('hsk.levelsTitle')}>
+          {[1, 2, 3, 4, 5, 6].map((lv) => (
+            <button
+              key={lv}
+              type="button"
+              className="button button--secondary hsk-levels__button"
+              aria-pressed={chosen === lv}
+              onClick={() => setChosen(chosen === lv ? null : lv)}
+            >
+              <span className="hsk-levels__zh" aria-hidden="true" lang="zh-CN">
+                {LEVEL_ZH[lv - 1]}
+              </span>
+              <span className="hsk-levels__num">{lv}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            className="button button--secondary hsk-levels__band"
+            aria-pressed={chosen === 'band'}
+            onClick={() => setChosen(chosen === 'band' ? null : 'band')}
+          >
+            <span className="hsk-levels__zh" aria-hidden="true" lang="zh-CN">
+              {BAND_ZH}
+            </span>
+            <span className="hsk-levels__num">{t('hsk.band')}</span>
+          </button>
+        </div>
+      </div>
+
       <div className="hsk-sizes" role="group" aria-label={t('hsk.size.label')}>
-        {SIZES.map((sz) => (
-          <button
-            key={sz}
-            type="button"
-            className="button button--secondary"
-            aria-pressed={size === sz}
-            onClick={() => setSize(sz)}
-          >
-            {t(`hsk.size.${sz}`)}
-          </button>
-        ))}
-        <span className="muted small">{t('hsk.rows.label')}</span>
-        {ROWS.map((r) => (
-          <button
-            key={r}
-            type="button"
-            className="button button--secondary"
-            aria-pressed={rows === r}
-            onClick={() => setRows(r)}
-          >
-            {r}
-          </button>
-        ))}
+        <span className="hsk-seg">
+          {SIZES.map((sz) => (
+            <button
+              key={sz}
+              type="button"
+              className="button button--secondary"
+              aria-pressed={size === sz}
+              onClick={() => setSize(sz)}
+            >
+              {t(`hsk.size.${sz}`)}
+            </button>
+          ))}
+        </span>
+        <span className="hsk-seg">
+          <span className="muted small">{t('hsk.rows.label')}</span>
+          {ROWS.map((r) => (
+            <button
+              key={r}
+              type="button"
+              className="button button--secondary"
+              aria-pressed={rows === r}
+              onClick={() => setRows(r)}
+            >
+              {r}
+            </button>
+          ))}
+        </span>
       </div>
 
       <div className="card hsk-legend" aria-label={t('hsk.legend.title')}>
@@ -248,6 +300,25 @@ export function HskGridPage() {
         </span>
       </div>
 
+      {chosen !== null && (
+        <HskLevelGrid
+          key={String(chosen)}
+          title={chosen === 'band' ? t('hsk.band') : t('hsk.level', { level: chosen })}
+          entries={entriesFor(groups, chosen)}
+          stateOf={stateOf}
+          byZh={byZh}
+          size={size}
+          rows={rows}
+          bandNote={chosen === 'band'}
+          zh={chosen === 'band' ? `${BAND_ZH}级` : `${LEVEL_ZH[chosen - 1]}级`}
+          pickedZh={picked?.zh ?? null}
+          onPick={(e) => {
+            setMessage('');
+            setPicked(e);
+          }}
+        />
+      )}
+
       {message && (
         <p className="status--ok" role="status" data-testid="hsk-message">
           {message}
@@ -259,8 +330,10 @@ export function HskGridPage() {
           <p className="hsk-panel__hanzi hanzi" lang="zh-CN">
             {picked.zh}
           </p>
-          <p>
-            <Pinyin text={listPinyin(picked.py)} /> — {picked.en}
+          <p className="hsk-panel__word">
+            <Pinyin text={listPinyin(picked.py)} />{' '}
+            <span className="hsk-panel__dash">—</span>{' '}
+            <span className="hsk-panel__en">{picked.en}</span>
           </p>
           <p className="muted small">{t('hsk.sheetSource', { level: picked.level })}</p>
           <p className="muted">{t('hsk.notInList')}</p>
@@ -278,50 +351,6 @@ export function HskGridPage() {
             </button>
           </div>
         </div>
-      )}
-
-      <div className="card hsk-levels" aria-labelledby="hsk-levels-title">
-        <h2 id="hsk-levels-title" className="hsk-levels__title">
-          {t('hsk.levelsTitle')}
-        </h2>
-        <div className="hsk-levels__row" role="group" aria-label={t('hsk.levelsTitle')}>
-          {[1, 2, 3, 4, 5, 6].map((lv) => (
-            <button
-              key={lv}
-              type="button"
-              className="button button--secondary hsk-levels__button"
-              aria-pressed={chosen === lv}
-              onClick={() => setChosen(chosen === lv ? null : lv)}
-            >
-              {lv}
-            </button>
-          ))}
-        </div>
-        <button
-          type="button"
-          className="button button--secondary hsk-levels__band"
-          aria-pressed={chosen === 'band'}
-          onClick={() => setChosen(chosen === 'band' ? null : 'band')}
-        >
-          {t('hsk.band')}
-        </button>
-      </div>
-
-      {chosen !== null && (
-        <HskLevelGrid
-          key={String(chosen)}
-          title={chosen === 'band' ? t('hsk.band') : t('hsk.level', { level: chosen })}
-          entries={entriesFor(groups, chosen)}
-          stateOf={stateOf}
-          byZh={byZh}
-          size={size}
-          rows={rows}
-          bandNote={chosen === 'band'}
-          onPick={(e) => {
-            setMessage('');
-            setPicked(e);
-          }}
-        />
       )}
     </section>
   );
