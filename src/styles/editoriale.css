@@ -3529,3 +3529,69 @@ a.grammar-lemma:hover {
   padding: 0.4rem 0;
   border-bottom: 1px solid var(--color-border);
 }
+
+/* ---- Moduli e pagine di servizio: stile comune «Modulo» (carte piatte tra filetti, campi squadrati) ---- */
+main .card:has(form),
+main form.card {
+  background: none;
+  border: 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-3) 0 0;
+}
+main .card > h2:first-child {
+  font-size: 1.35rem;
+  margin-top: 0;
+}
+.field__label,
+.field > span:first-child {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+select.input,
+input.input,
+textarea.input {
+  border-radius: 2px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-surface);
+}
+select.input:focus,
+input.input:focus,
+textarea.input:focus {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 1px;
+}
+input[type='file'] {
+  font-size: var(--text-sm);
+  max-width: 100%;
+}
+input[type='file']::file-selector-button {
+  margin-right: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  border: 1.5px solid var(--color-rule);
+  border-radius: 2px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+main > section > .button.button--secondary:not(.rating__button),
+main .card .button.button--secondary:not(.rating__button):not(.hsk-levels__button) {
+  border-radius: 2px;
+}
+main
+  > section
+  > .card:not([class*='-card']):not([class*='plan']):not(.hsk-panel):not(.vcard),
+main > section > form.card {
+  background: none;
+  border: 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-3) 0 0;
+  margin-top: var(--space-4);
+}

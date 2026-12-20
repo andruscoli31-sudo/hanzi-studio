@@ -86,7 +86,9 @@ export function ManagePage() {
   return (
     <section>
       <p>
-        <Link to="/archivio">← {t('lemma.backToArchive')}</Link>
+        <Link className="back-link" to="/archivio">
+          ← {t('lemma.backToArchive')}
+        </Link>
       </p>
       <h1>{t('manage.title')}</h1>
 

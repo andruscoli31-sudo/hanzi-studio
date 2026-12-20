@@ -3,7 +3,7 @@
 Riprogettazione solo estetica, decisa passo per passo con il titolare. Nessuna logica, dato, flusso o impostazione cambia.
 Token in `src/styles/tokens.css`, componenti in `src/styles/editoriale.css` (caricato dopo `global.css`).
 
-## Decisioni prese (step 1–12)
+## Decisioni prese (step 1–14)
 
 - Home: impaginazione «Carta» (grande carattere a pennello, sigillo, numero serif, pulsante vermiglio con ombra piena), numeri a filetti con cerchio ensō, piano con caratteri in riquadro, barra in basso con sigillo sulla voce attiva.
 - Saluto con colonna verticale in cinese; grana della carta leggera (solo sullo sfondo della pagina, tema chiaro); spigoli vivi (2–4 px).
@@ -18,6 +18,8 @@ Token in `src/styles/tokens.css`, componenti in `src/styles/editoriale.css` (car
 - Scheda del lemma: «Poster» (intestazione d'inchiostro a tutta larghezza con il carattere grande, ombra del carattere, sigillo HSK, pinyin serif e significato in corsivo; sezioni tra filetti con una parola cinese accanto al titolo, `ZhNote`; nelle frasi d'esempio la parola è evidenziata in vermiglio).
 - Fine sessione: «Sigillo» (timbro 完 inclinato accanto al titolo, data e durata; i quattro conteggi in una griglia 2×2 con numeri serif e parola cinese; tempo su una riga; azioni impilate a tutta larghezza, «Torna a Oggi» vermiglio). Solo conteggi, nessun punteggio né giudizio.
 - Griglia HSK: «Quaderno» (livelli in una fila di sette celle con numero cinese 一…六 · 七–九, scelta in vermiglio; dimensione e righe come controlli a segmenti; titolo del livello con 一级…, barra d'avanzamento iniziate/aggiunte; caselle a 田字格: iniziate in inchiostro pieno, aggiunte con bordo e angolo vermiglio, mancanti tenui; la parola toccata ha un contorno vermiglio e la sua scheda sta sotto la griglia, con il carattere nel 米字格).
+- Grammatica: scheda «Trattato» (formula a blocchi generata dal campo `pattern`, sezioni 一…八, parole della struttura in vermiglio, coppie sbagliato/giusto con le sole differenze sottolineate, bollo ocra 待核 «da verificare», lemmi come tessere, cronologia con voti e categorie d'errore colorate con sigla cinese); elenco «Indice» per livello; coda con numero grande; esercizi con sequenza a quattro tacche 一…四. Varianti scartate in `docs/design-opzioni.md`.
+- Moduli e pagine di servizio: stile comune «Modulo» (carte piatte tra filetti, etichette in maiuscoletto, campi squadrati, link di ritorno `.back-link`).
 - Caratteri decorativi: sempre elementi reali con `aria-hidden="true"` e `lang="zh-CN"` (o `data-seal` per i sigilli), mai nel nome accessibile; frecce decorative con testo alternativo vuoto (`content: ' →' / ''`).
 
 ## Palette
