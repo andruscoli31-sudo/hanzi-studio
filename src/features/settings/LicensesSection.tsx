@@ -1,8 +1,8 @@
 // Sezione «Licenze»: fonti dei dati, librerie e servizi usati, con licenza e link, in ordine.
+import { SectionNote, SectionSummary } from './SectionSummary';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { ChevronDown } from 'lucide-react';
 import licenses from '../../data/licenses.generated.json';
 
 interface LicenseItem {
@@ -63,11 +63,13 @@ export function LicensesSection() {
       open={open}
       onToggle={(e) => setOpened(e.currentTarget.open)}
     >
-      <summary className="settings-section__summary">
-        <span className="settings-section__title">{t('settings.licenses.title')}</span>
-        <ChevronDown aria-hidden="true" size={20} className="settings-section__chevron" />
-      </summary>
+      <SectionSummary
+        id="licenses"
+        title={t('settings.licenses.title')}
+        desc={t('settings.desc.licenses')}
+      />
       <div className="settings-section__body">
+        <SectionNote id="licenses" />
         <div className="card">
           <h2>{t('settings.licenses.dataTitle')}</h2>
           {renderList(groups.dati)}

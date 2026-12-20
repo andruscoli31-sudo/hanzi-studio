@@ -1644,3 +1644,214 @@ textarea.input {
   background: var(--color-surface);
   padding: var(--space-3);
 }
+
+/* ── IMPOSTAZIONI «Barra nera»: righe a filetti, sezione aperta in inchiostro, nota verticale ── */
+.settings-registry {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+.settings-registry > .input[type='search'] {
+  border: 0;
+  border-bottom: 2px solid var(--color-rule);
+  border-radius: 0;
+  background: var(--color-bg);
+  padding-left: 0;
+}
+.settings-profiles.box {
+  padding: var(--space-3) 0 var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.settings-profiles > b {
+  font-size: var(--text-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 800;
+}
+.settings-profiles__buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  border: 1.5px solid var(--color-text);
+  border-radius: var(--radius-sm);
+}
+.settings-profiles__buttons .button,
+.settings-profiles__buttons .button--secondary {
+  min-height: 2.75rem;
+  padding: 0.4rem 0.25rem;
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.settings-profiles__buttons .button + .button {
+  border-left: 1.5px solid var(--color-text);
+}
+.settings-profiles__buttons .button[aria-pressed='true'],
+.settings-profiles__buttons .button:not(.button--secondary) {
+  background: var(--color-text);
+  color: var(--color-bg);
+}
+
+/* Sezioni: niente riquadri, solo filetti; quella aperta diventa una barra d'inchiostro a tutta larghezza. */
+.settings-section,
+.settings-section.box,
+.settings-section.settings-group {
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+.settings-registry > .settings-section:first-of-type,
+.settings-profiles + .settings-section {
+  border-top: 2.5px solid var(--color-rule);
+}
+.settings-section__summary {
+  min-height: 3.6rem;
+  padding: 0.7rem 0;
+  gap: var(--space-2);
+}
+.settings-section__head {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.settings-section__title {
+  font-size: var(--text-base);
+  font-weight: 800;
+}
+.settings-section__desc {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+.settings-section__zh {
+  font-family: var(--font-seal);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+}
+.settings-section[open] > .settings-section__summary {
+  margin: 0 calc(-1 * var(--space-4));
+  padding: 0.8rem var(--space-4);
+  background: var(--ink);
+  color: var(--paper);
+}
+.settings-section[open] > .settings-section__summary .settings-section__desc {
+  color: #c9c0ae;
+}
+.settings-section[open] > .settings-section__summary .settings-section__zh,
+.settings-section[open] > .settings-section__summary .settings-section__chevron {
+  color: #ee5a4f;
+}
+.settings-section[open] {
+  border-bottom: 1.5px solid var(--color-rule);
+}
+/* Pannello aperto: colonna sinistra con la nota verticale in cinese. */
+.settings-section__body {
+  position: relative;
+  padding: var(--space-3) 0 var(--space-4) 2.25rem;
+  border-top: 0;
+  background: none;
+}
+.settings-section__note {
+  position: absolute;
+  left: 0;
+  top: var(--space-4);
+  bottom: var(--space-4);
+  width: 1.6rem;
+  padding-right: 0.3rem;
+  border-right: 1px solid var(--color-border);
+  writing-mode: vertical-rl;
+  font-family: var(--font-seal);
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
+}
+.settings-section__body .card,
+.settings-group .settings-section__body .card {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.settings-section__reset {
+  justify-content: flex-start;
+}
+.settings-section__reset .button--secondary {
+  min-height: 2rem;
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.settings-section__reset .button--secondary::before {
+  content: '↺ ';
+}
+.settings-block {
+  border-top: 1px solid var(--color-border);
+}
+.settings-block__title {
+  color: var(--color-accent);
+  font-weight: 800;
+}
+.settings-section__summary::before {
+  content: none;
+}
+.settings-section[open] > .settings-section__summary .settings-section__title {
+  color: var(--paper);
+}
+.settings-block {
+  padding: var(--space-3) 0 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
+}
+.settings-block:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+/* Titoli lunghi nella testata (es. «Impostazioni e profilo»): una riga, puntini se non c'è spazio. */
+.shell__title {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* La barra d'inchiostro e il titolo su una riga non devono allargare la pagina oltre lo schermo. */
+.shell__main,
+.shell__header {
+  min-width: 0;
+}
+.shell,
+.shell--immersive {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 48rem) {
+  .shell:not(.shell--immersive) {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+}
+.settings-profiles__buttons .button {
+  justify-content: center;
+  text-align: center;
+}
+@media (max-width: 30rem) {
+  .shell__title {
+    font-size: clamp(1rem, 4.6vw, 1.2rem);
+  }
+}
