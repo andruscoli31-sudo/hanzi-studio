@@ -27,7 +27,7 @@ OUT = Path(__file__).resolve().parent.parent / 'public' / 'fonts'
 SERIF_ZH = (
     '汉字复习新写今日晚上好早中午下拼开始练读书记统计设置档案草稿词库听说写音调'
     '句语法学文永心次一二三四五六七八九十壹贰叁肆伍陆柒捌玖拾月年天周连续完成'
-    '忆认识回听拼音空填产出画库进度存备份关于数据外观声音手势规则高级智能类别'
+    '忆认识回听拼音空填产出画库进度存备份关于数据外观声音手势规则高级智能类别深'
 )
 # Ornamenti in corsivo erbaceo: solo caratteri il cui glifo resta la forma semplificata (verificati a vista).
 CAO_ZH = '学字文书永心记'

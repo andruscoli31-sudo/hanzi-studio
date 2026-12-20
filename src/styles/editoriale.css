@@ -687,3 +687,278 @@ textarea.input {
     transition: none;
   }
 }
+
+/* ============ RIPASSO: carta «Dizionario» ============ */
+.session__top .button.session__end,
+.button.session__end {
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: none;
+}
+.session__progress {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+}
+.session progress {
+  height: 4px;
+  border-radius: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--color-border);
+  border: 0;
+}
+.session progress::-webkit-progress-bar {
+  background: var(--color-border);
+}
+.session progress::-webkit-progress-value {
+  background: var(--vermilion);
+}
+.session progress::-moz-progress-bar {
+  background: var(--vermilion);
+}
+.scope__pill {
+  border-radius: var(--radius-sm);
+}
+/* La carta non è un riquadro: è una voce di dizionario tra due filetti. */
+.card.session__card {
+  padding: var(--space-3) 0 var(--space-4);
+  border: 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-bottom: 1.5px solid var(--color-rule);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.session__card .exercise {
+  text-align: left;
+  gap: var(--space-3);
+}
+.session__card .exercise__chip {
+  justify-content: space-between;
+  align-items: baseline;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.session__card .session__pill {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.session__card .exercise__prompt {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--color-text-muted);
+}
+.exercise__entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--space-3);
+}
+.session__card .exercise__hanzi {
+  margin-left: -0.05em;
+  font-weight: 700;
+  font-size: clamp(5.5rem, 30vw, 9rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+.exercise__meta {
+  display: flex;
+  flex-direction: column;
+  margin: 0 0 var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--color-border);
+}
+.exercise__meta span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-text-muted);
+}
+.exercise__meta b {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.session__card .exercise__meaning--big {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.6rem, 7vw, 2.1rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.session__card .exercise__pinyin {
+  font-weight: 600;
+}
+.session__card .exercise__back {
+  justify-items: start;
+  border-top: 1px solid var(--color-border);
+}
+.session__card .exercise__answer {
+  justify-items: start;
+}
+.session__card .exercise__back .exercise__hanzi {
+  font-size: clamp(4rem, 22vw, 6.5rem);
+}
+.session__card .exercise__hint {
+  justify-self: start;
+}
+/* Opzioni: griglia 2×2, numerate con i numerali cinesi. */
+.session__card .exercise__option {
+  justify-content: flex-start;
+  min-height: 3.6rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  text-align: left;
+  transition:
+    border-color var(--dur-fast),
+    transform var(--dur-fast) var(--ease-out);
+}
+.session__card .exercise__option:hover:not(:disabled) {
+  border-color: var(--color-rule);
+}
+.session__card .exercise__option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.session__card .exercise__key {
+  width: auto;
+  min-width: 1.2em;
+  height: auto;
+  border: 0;
+  background: none;
+  font-size: 0;
+}
+.session__card .exercise__key::before {
+  font-family: var(--font-seal);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-accent);
+}
+.session__card .exercise__options > li:nth-child(1) .exercise__key::before {
+  content: '一';
+}
+.session__card .exercise__options > li:nth-child(2) .exercise__key::before {
+  content: '二';
+}
+.session__card .exercise__options > li:nth-child(3) .exercise__key::before {
+  content: '三';
+}
+.session__card .exercise__options > li:nth-child(4) .exercise__key::before {
+  content: '四';
+}
+.session__card .exercise__option--correct {
+  border-color: var(--color-ok);
+  background: color-mix(in srgb, var(--color-ok) 12%, var(--color-surface));
+}
+.session__card .exercise__option--wrong {
+  border-color: var(--color-error);
+  border-style: dashed;
+}
+/* Voti: quattro colori di terra, pieni. */
+.rating {
+  gap: var(--space-2);
+}
+.button.rating__button {
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: #fff8ec;
+  box-shadow: 0 3px 0 rgb(23 21 18 / 0.35);
+}
+.button.rating__button:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgb(23 21 18 / 0.35);
+}
+.button.rating__button--1 {
+  background: #b8221d;
+}
+.button.rating__button--2 {
+  background: #8c5a10;
+}
+.button.rating__button--3 {
+  background: #3f6b3a;
+}
+.button.rating__button--4 {
+  background: #2f4f6b;
+}
+.button.rating__button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.rating__button .rating__hint {
+  color: rgb(255 248 236 / 0.85);
+}
+.rating__button .exercise__key {
+  border-color: rgb(255 248 236 / 0.6);
+  color: #fff8ec;
+  background: transparent;
+}
+/* Azioni sotto la carta: tondi colorati nelle tinte della palette. */
+.session__deepen {
+  border: 1.5px solid var(--color-rule);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text);
+}
+.session__deepen::before {
+  content: '深';
+  margin-right: var(--space-2);
+  font-family: var(--font-seal);
+  color: var(--color-accent);
+}
+.session__orb {
+  color: #fff8ec;
+  box-shadow: 0 3px 0 rgb(23 21 18 / 0.35);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.session__orb:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgb(23 21 18 / 0.35);
+}
+.session__orb--edit {
+  background: #2f4f6b;
+}
+.session__orb--fav {
+  background: #b07a1e;
+}
+.session__orb--fav[aria-pressed='true'] {
+  background: #d9a646;
+  color: var(--ink);
+}
+.session__orb--skip {
+  background: var(--vermilion);
+}
+.button.session__undo {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  border-radius: 0;
+  background: none;
+  color: var(--color-text-muted);
+  justify-content: center;
+}
+.scope__pill {
+  border-radius: var(--radius-sm);
+  border-color: color-mix(in srgb, var(--pill) 55%, var(--color-border));
+  background: transparent;
+}
+.scope__pill[aria-expanded='true'] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
