@@ -1,8 +1,8 @@
 // Impostazioni come nella vecchia app: ricerca, profili, sezioni a tendina con «Ripristina consigliato», una riga per voce con il suo controllo e il consigliato.
+import { SectionNote, SectionSummary } from './SectionSummary';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
 import { useSettingsValues } from '../../app/useSettingsValues';
 import { canSpeak, speakSynthetic } from '../../app/speech';
 import { SETTINGS, SETTING_SECTIONS } from '../../core/settingsRegistry';
@@ -102,15 +102,13 @@ export function RegistrySettings({
             data-sec={s}
             open={searching || s === 'cat' || s === 'rip'}
           >
-            <summary className="settings-section__summary">
-              <span className="settings-section__title">{t(`settings.sec.${s}`)}</span>
-              <ChevronDown
-                aria-hidden="true"
-                size={20}
-                className="settings-section__chevron"
-              />
-            </summary>
+            <SectionSummary
+              id={s}
+              title={t(`settings.sec.${s}`)}
+              desc={t(`settings.desc.${s}`)}
+            />
             <div className="settings-section__body">
+              <SectionNote id={s} />
               {SETTINGS.some((e) => e.s === s) && (
                 <div className="settings-section__reset">
                   <button

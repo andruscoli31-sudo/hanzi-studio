@@ -577,6 +577,22 @@
       "dataTitle": "Data and sources",
       "servicesTitle": "Services",
       "packagesTitle": "Libraries"
+    },
+    "desc": {
+      "cat": "Categories and subcategories",
+      "rip": "New cards, reviews, duration",
+      "ver": "Card modes and faces",
+      "es": "Exercise types, choices, reordering",
+      "scr": "Writing exercises and tones",
+      "asp": "Theme, colours, text, motion",
+      "aud": "Voice, speed, playback",
+      "ges": "Swipes, keys, vibration",
+      "dati": "Sync and import",
+      "ai": "Prompt and format for the AI",
+      "adv": "Options for advanced users",
+      "data": "Device storage, backup",
+      "about": "Version and diagnostics",
+      "licenses": "Data, services, libraries"
     }
   },
   "update": {
@@ -1194,7 +1210,9 @@
       "translation": "Translation",
       "sentences": "Sentences",
       "inArrival": "coming soon"
-    }
+    },
+    "more": "More training",
+    "modesCount": "{{count}} of {{total}}"
   },
   "stats": {
     "intro": "Numbers computed on your device, without judgement: they show where you are, not a score to chase.",
@@ -1314,7 +1332,7 @@
     "charts": {
       "daily": {
         "title": "Reviews per day",
-        "legend": "Green: remembered · Red: not remembered"
+        "legend": "Ink: remembered (today in red) · Ochre: forgotten"
       },
       "retention": {
         "title": "Retention by competency"
@@ -1346,6 +1364,12 @@
       "week": "Last 7 days",
       "twoWeeks": "Last 14 days",
       "month": "Month"
+    },
+    "hero": {
+      "total": "total words",
+      "streak_one": "{{count}}-day streak",
+      "streak_other": "{{count}}-day streak",
+      "summary": "Summary"
     }
   },
   "legacy": {
@@ -1932,7 +1956,9 @@
       "cancel": "Cancel",
       "intro": "Words you added that still lack pinyin or a translation. Copy them for the AI, then paste the answer here: they become cards.",
       "empty": "No drafts. New words without pinyin or a translation appear here.",
-      "read": "Read the answer"
+      "read": "Read the answer",
+      "headLabel": "drafts",
+      "headSub": "to complete"
     }
   },
   "layoutPrompt": {
@@ -1977,7 +2003,8 @@
       "consolidated_other": "Today you consolidated {{count}} words"
     },
     "hero": {
-      "due": "{{count}} to review"
+      "due": "{{count}} to review",
+      "dueLabel": "to review"
     },
     "streakValue": "{{count}} days",
     "streakLabel": "Streak",
@@ -1998,7 +2025,9 @@
       "title": "So far today",
       "cards": "Cards seen",
       "sessions": "Sessions completed"
-    }
+    },
+    "streakUnit_one": "day",
+    "streakUnit_other": "days"
   },
   "archiveTools": {
     "add": {

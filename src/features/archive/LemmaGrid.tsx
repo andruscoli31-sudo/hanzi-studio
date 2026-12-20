@@ -108,6 +108,9 @@ export function LemmaGrid({
                   fill={favorite ? 'currentColor' : 'none'}
                 />
               </button>
+              {lemma.hskLevel !== null && (
+                <span className="vcard__level">HSK {lemma.hskLevel}</span>
+              )}
               <Link to={`/archivio/lemma/${lemma.id}`} className="vcard__link">
                 <span className="vcard__hanzi hanzi" lang="zh-CN">
                   {lemma.simplified}

@@ -41,6 +41,35 @@ async function loadToday(
   return { plan, stats, lemmaCount: data.lemmas.length };
 }
 
+/** Saluto in cinese per la colonna verticale accanto al titolo (elemento editoriale, non tradotto). */
+const GREETING_ZH = {
+  morning: '早上好',
+  afternoon: '下午好',
+  evening: '晚上好',
+} as const;
+
+/** Titolo della Home: saluto, data e colonna verticale con il saluto in cinese. */
+function GreetingHead({ title, language }: { title: string; language: string }) {
+  const now = new Date();
+  return (
+    <header className="greeting">
+      <div>
+        <h1>{title}</h1>
+        <p className="greeting__date">
+          {now.toLocaleDateString(language, {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long',
+          })}
+        </p>
+      </div>
+      <p className="greeting__zh" lang="zh-CN" aria-hidden="true">
+        {GREETING_ZH[greetingKey(now.getHours())]}
+      </p>
+    </header>
+  );
+}
+
 function greetingKey(hour: number): 'morning' | 'afternoon' | 'evening' {
   if (hour < 12) return 'morning';
   if (hour < 18) return 'afternoon';
@@ -134,7 +163,7 @@ export function TodayPage() {
 
   return (
     <section>
-      <h1>{greeting}</h1>
+      <GreetingHead title={greeting} language={i18n.language} />
       {greetingSetting && (
         <p className="greeting-line" data-testid="greeting-line">
           <span lang="zh-CN">

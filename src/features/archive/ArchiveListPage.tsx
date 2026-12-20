@@ -9,6 +9,11 @@ import {
   BookOpen,
   Grid3x3,
   ClipboardList,
+  ChevronRight,
+  ListPlus,
+  FileText,
+  Sparkles,
+  ListFilter,
 } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { DEFAULT_SEARCH } from '../../core/search';
@@ -137,48 +142,34 @@ export function ArchiveListPage() {
           <Link to="/archivio/nuovo" className="button">
             <Plus aria-hidden="true" size={18} /> {t('archive.new')}
           </Link>
-          <Link to="/archivio/aggiungi" className="button button--secondary button--dict">
-            {t('archive.linkAdd')}
-          </Link>
-          <Link to="/archivio/leggi" className="button button--secondary button--dict">
-            {t('archive.linkRead')}
-          </Link>
-          <Link to="/archivio/completa" className="button button--secondary">
-            ★ {t('complete.title')}
-          </Link>
-          <Link to="/archivio/bozze" className="button button--secondary button--drafts">
-            <ClipboardList aria-hidden="true" size={18} /> {t('archive.drafts')}
-          </Link>
         </div>
-        <div className="archive-tools" aria-label={t('archive.toolsLabel')}>
-          <Link to="/archivio/hsk" className="button button--secondary button--train">
-            <Grid3x3 aria-hidden="true" size={18} /> {t('archive.hskGrid')}
-          </Link>
-          <Link
-            to="/archivio/grammatica"
-            className="button button--secondary button--stats"
-          >
-            <BookOpen aria-hidden="true" size={18} /> {t('grammar.title')}
-          </Link>
-          <Link
-            to="/archivio/senza-livello"
-            className="button button--secondary button--drafts"
-          >
-            {t('noLevel.link')}
-          </Link>
-          <Link
-            to="/archivio/gestione"
-            className="button button--secondary button--settings"
-          >
-            <FolderTree aria-hidden="true" size={18} /> {t('archive.manage')}
-          </Link>
-          <Link
-            to="/archivio/import-export"
-            className="button button--secondary button--settings"
-          >
-            <ArrowDownUp aria-hidden="true" size={18} /> {t('archive.importExport')}
-          </Link>
-        </div>
+        <nav className="archive-index" aria-label={t('archive.toolsLabel')}>
+          {[
+            { to: '/archivio/aggiungi', icon: ListPlus, label: t('archive.linkAdd') },
+            { to: '/archivio/leggi', icon: FileText, label: t('archive.linkRead') },
+            { to: '/archivio/completa', icon: Sparkles, label: t('complete.title') },
+            { to: '/archivio/bozze', icon: ClipboardList, label: t('archive.drafts') },
+            { to: '/archivio/hsk', icon: Grid3x3, label: t('archive.hskGrid') },
+            { to: '/archivio/grammatica', icon: BookOpen, label: t('grammar.title') },
+            { to: '/archivio/senza-livello', icon: ListFilter, label: t('noLevel.link') },
+            { to: '/archivio/gestione', icon: FolderTree, label: t('archive.manage') },
+            {
+              to: '/archivio/import-export',
+              icon: ArrowDownUp,
+              label: t('archive.importExport'),
+            },
+          ].map(({ to, icon: Icon, label }) => (
+            <Link key={to} to={to} className="archive-index__link">
+              <Icon aria-hidden="true" size={17} className="archive-index__icon" />
+              <span>{label}</span>
+              <ChevronRight
+                aria-hidden="true"
+                size={15}
+                className="archive-index__arrow"
+              />
+            </Link>
+          ))}
+        </nav>
       </div>
 
       <div className="card search-panel" role="search">
