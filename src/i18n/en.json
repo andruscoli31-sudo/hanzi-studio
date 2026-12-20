@@ -1938,7 +1938,9 @@
       "cancel": "Cancel",
       "intro": "Words you added that still lack pinyin or a translation. Copy them for the AI, then paste the answer here: they become cards.",
       "empty": "No drafts. New words without pinyin or a translation appear here.",
-      "read": "Read the answer"
+      "read": "Read the answer",
+      "headLabel": "drafts",
+      "headSub": "to complete"
     }
   },
   "layoutPrompt": {

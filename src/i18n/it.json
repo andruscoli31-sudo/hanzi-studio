@@ -1938,7 +1938,9 @@
       "cancel": "Annulla",
       "intro": "Le parole aggiunte a cui mancano ancora pinyin o traduzione. Copiale per l'AI, poi incolla qui la risposta: diventano carte.",
       "empty": "Nessuna bozza. Le parole nuove senza pinyin o traduzione compaiono qui.",
-      "read": "Leggi la risposta"
+      "read": "Leggi la risposta",
+      "headLabel": "bozze",
+      "headSub": "da completare"
     }
   },
   "layoutPrompt": {
