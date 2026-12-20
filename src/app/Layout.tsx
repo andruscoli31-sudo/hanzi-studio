@@ -65,8 +65,10 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
                   end={path === '/'}
                   className={`nav__link nav__link--${key}`}
                 >
-                  <Icon aria-hidden="true" />
-                  <span>{t(`nav.${key}`)}</span>
+                  <span className="nav__icon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span className="nav__label">{t(`nav.${key}`)}</span>
                 </NavLink>
               </li>
             ))}

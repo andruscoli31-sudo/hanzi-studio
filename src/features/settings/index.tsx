@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Database, Info } from 'lucide-react';
 import { getAppInfo } from '../../app/appInfo';
 import { RELEASE_NOTES } from '../../app/releaseNotes';
 import { useOnlineStatus } from '../../app/useOnlineStatus';
@@ -74,8 +74,11 @@ export function SettingsPage() {
         }}
       />
 
-      <details className="settings-section settings-group">
+      <details className="settings-section settings-group" data-tone="teal">
         <summary className="settings-section__summary">
+          <span className="settings-section__icon" aria-hidden="true">
+            <Database size={20} />
+          </span>
           <span className="settings-section__title">{t('settings.groups.data')}</span>
           <ChevronDown
             aria-hidden="true"
@@ -93,8 +96,11 @@ export function SettingsPage() {
         </div>
       </details>
 
-      <details className="settings-section settings-group">
+      <details className="settings-section settings-group" data-tone="violet">
         <summary className="settings-section__summary">
+          <span className="settings-section__icon" aria-hidden="true">
+            <Info size={20} />
+          </span>
           <span className="settings-section__title">{t('settings.about.title')}</span>
           <ChevronDown
             aria-hidden="true"

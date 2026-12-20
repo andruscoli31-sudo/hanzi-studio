@@ -1,8 +1,22 @@
 // Impostazioni come nella vecchia app: ricerca, profili, sezioni a tendina con «Ripristina consigliato», una riga per voce con il suo controllo e il consigliato.
 import { useState } from 'react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
+import {
+  ChevronDown,
+  BookMarked,
+  Brain,
+  Eye,
+  Gauge,
+  Hand,
+  Keyboard,
+  Layers,
+  Palette,
+  PenLine,
+  Sparkles,
+  Volume2,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useSettingsValues } from '../../app/useSettingsValues';
 import { canSpeak, speakSynthetic } from '../../app/speech';
 import { SETTINGS, SETTING_SECTIONS } from '../../core/settingsRegistry';
@@ -17,6 +31,20 @@ import {
 import type { Face, FaceField, ProfileId, Skill } from '../../core/settingsValues';
 import { formatValue, keyLabel } from '../../core/settingsFormat';
 
+/** Icona e tinta (classe data-tone) di ogni sezione: una funzione, un colore. */
+const SECTION_LOOK: Record<SettingSection, { icon: LucideIcon; tone: string }> = {
+  cat: { icon: Layers, tone: 'violet' },
+  rip: { icon: Brain, tone: 'blue' },
+  ver: { icon: Gauge, tone: 'teal' },
+  es: { icon: PenLine, tone: 'lime' },
+  scr: { icon: Eye, tone: 'magenta' },
+  asp: { icon: Palette, tone: 'orange' },
+  aud: { icon: Volume2, tone: 'coral' },
+  ges: { icon: Hand, tone: 'amber' },
+  dati: { icon: BookMarked, tone: 'blue' },
+  ai: { icon: Sparkles, tone: 'violet' },
+  adv: { icon: Keyboard, tone: 'teal' },
+};
 const SAFE = (k: string) => k.replace(/\./g, '_');
 
 /** Nome del profilo nelle etichette: stesse parole della vecchia app (settings.profiles.names). */
@@ -100,9 +128,11 @@ export function RegistrySettings({
             key={s}
             className="box settings-section"
             data-sec={s}
+            data-tone={SECTION_LOOK[s].tone}
             open={searching || s === 'cat' || s === 'rip'}
           >
             <summary className="settings-section__summary">
+              <SectionIcon icon={SECTION_LOOK[s].icon} />
               <span className="settings-section__title">{t(`settings.sec.${s}`)}</span>
               <ChevronDown
                 aria-hidden="true"
@@ -181,12 +211,14 @@ function SettingRow({
     switch (entry.t) {
       case 'bool':
         return (
-          <label className="settings-check">
+          <label className="settings-check settings-switch">
             <input
               type="checkbox"
+              role="switch"
               checked={!!value}
               onChange={(e) => onChange(e.target.checked)}
             />
+            <span className="settings-switch__track" aria-hidden="true" />
             {t('settings.v.active')}
           </label>
         );
@@ -205,7 +237,18 @@ function SettingRow({
         );
       case 'range':
         return (
-          <div className="settings-range">
+          <div
+            className="settings-range"
+            style={
+              {
+                '--pct': `${
+                  ((Number(value) - (entry.min ?? 0)) /
+                    Math.max(1e-9, (entry.max ?? 1) - (entry.min ?? 0))) *
+                  100
+                }%`,
+              } as CSSProperties
+            }
+          >
             <input
               id={id}
               type="range"
@@ -406,6 +449,14 @@ function SettingRow({
         <small className="settings-row__changed">{t('settings.v.changed')}</small>
       )}
     </div>
+  );
+}
+
+function SectionIcon({ icon: Icon }: { icon: LucideIcon }) {
+  return (
+    <span className="settings-section__icon" aria-hidden="true">
+      <Icon size={20} />
+    </span>
   );
 }
 

@@ -1,3 +1,10 @@
+## Non rilasciato — Redesign visivo «Aurora»
+
+- Nuova identità: palette indaco/viola con turchese, lime, corallo, ambra e magenta; gradienti, ombre colorate, tema scuro ricco e tema chiaro lavanda (`docs/design-system.md`).
+- Home: scheda di ripasso a gradiente, tre tessere (serie, anello, nuovi lemmi), piano con icone colorate e barre.
+- Barra in basso fluttuante con voce attiva a gradiente; Impostazioni con icone per sezione, interruttori, cursori e pillole; Statistiche e ripasso con tessere e pulsanti colorati.
+- Solo aspetto: nessuna modifica a logica, dati, SRS o impostazioni.
+
 ## Non rilasciato — PR L3: filtri a chip nella sessione
 
 - Chip di livello HSK (1–6, 7–9) e di stato (nuove, in apprendimento, consolidate); la sessione si ricostruisce con il filtro.
