@@ -1732,6 +1732,16 @@
     }
   },
   "grammar": {
+    "kicker": "Struttura",
+    "writtenBy": "Contenuto scritto da Claude Code.",
+    "wrongSentence": "Frase sbagliata",
+    "rightSentence": "Frase corretta",
+    "noErrors": "senza errori",
+    "legend": {
+      "fixed": "parola fissa",
+      "slot": "da riempire",
+      "optional": "facoltativo"
+    },
     "title": "Grammatica",
     "intro": "Una scheda per ogni struttura. Il contenuto è scritto da Claude Code e va verificato su una grammatica di riferimento: le schede non verificate hanno l’etichetta «da verificare».",
     "practiceAll": "Esercitati",
