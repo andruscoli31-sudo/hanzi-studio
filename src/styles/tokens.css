@@ -1,89 +1,62 @@
-/* Token di design: colori, gradienti, spaziature, raggi, ombre e scala tipografica (temi chiaro e scuro).
+/* Token di design: colori, spaziature, raggi e scala tipografica (temi chiaro e scuro).
 
-   Identità «Aurora» (redesign visivo): notte indaco profonda con primario viola elettrico, secondari turchese,
-   lime, corallo, ambra e magenta, ciascuno con una sola funzione (vedi docs/design-system.md).
-   Il contrasto del testo è verificato da contrasto.test.ts (almeno 4,5:1). */
+   Palette rinnovata (redesign, decisione dell'utente): base neutra calda a quattro passi di superficie,
+   accento teal profondo per l'azione primaria, rosso riservato alle azioni distruttive (--color-danger).
+   Il contrasto del testo è verificato da contrasto.test.ts (almeno 4,5:1). Le decisioni sono in docs/decisioni-porting.md. */
 
 :root {
   color-scheme: light;
 
-  /* Superfici e testo: lavanda chiarissima, schede bianche, ombre colorate */
-  --color-bg: #f3f1ff;
+  /* Superfici e testo: scala neutra */
+  --color-bg: #f6f5f2;
   --color-surface: #ffffff;
-  --color-surface-2: #ece8ff;
-  --color-surface-3: #dfd9fa;
-  --color-text: #15133a;
-  --color-text-muted: #55527f;
-  --color-border: #d8d3f3;
-  --color-border-strong: #b4ade0;
+  --color-surface-2: #eeece7;
+  --color-surface-3: #e4e1da;
+  --color-text: #1c1b19;
+  --color-text-muted: #5f5b54;
+  --color-border: #d6d2c9;
+  --color-border-strong: #b9b4a9;
 
-  /* Primario: viola elettrico */
-  --color-accent: #5a3ce0;
+  /* Azione primaria (teal profondo) */
+  --color-accent: #0f6b63;
   --color-accent-contrast: #ffffff;
-  --color-accent-soft: #e6e0ff;
-  --color-accent-soft-text: #3b22a8;
-  --color-focus: #5a3ce0;
+  --color-accent-soft: #d9efeb;
+  --color-accent-soft-text: #0b4f49;
+  --color-focus: #0f6b63;
 
   /* Azione distruttiva: solo reset ed eliminazioni */
-  --color-danger: #c62839;
+  --color-danger: #b42318;
   --color-danger-contrast: #ffffff;
-  --color-danger-soft: #ffe3e6;
-  --color-danger-soft-text: #8f1b29;
+  --color-danger-soft: #fbe4e1;
+  --color-danger-soft-text: #8f1d14;
 
   /* Stati di esito (non azioni) */
-  --color-ok: #0b7a4b;
-  --color-error: #c62839;
+  --color-ok: #2b7a4b;
+  --color-error: #b42318;
 
-  /* Colori per sezione: una sola funzione visiva (filo, icona, alone) */
-  --sec-train: #5a3ce0;
-  --sec-dict: #1556c9;
-  --sec-drafts: #c77700;
-  --sec-drafts-text: #8f4e00;
-  --sec-stats: #00796b;
-  --sec-settings: #4c58a0;
+  /* Colori per sezione: una sola funzione visiva (filo laterale e icona) */
+  --sec-train: #0f6b63;
+  --sec-dict: #2b5b84;
+  --sec-drafts: #9a6410;
+  /* Testo ocra più scuro: l'ocra per le icone non regge il contrasto del testo */
+  --sec-drafts-text: #7d4f0c;
+  --sec-stats: #2e7d4f;
+  --sec-settings: #5a626a;
 
   /* Colori per competenza: uno per ciascuna delle otto modalità */
-  --comp-recognition: #1f5fd6;
-  --comp-recall: #7a3fd1;
-  --comp-listening: #00718a;
-  --comp-pinyin: #b84700;
-  --comp-cloze: #3f7a00;
-  --comp-writing: #00796b;
-  --comp-production: #b3228a;
-  --comp-grammar: #8f5a00;
+  --comp-recognition: #1d5fbf;
+  --comp-recall: #6b5b95;
+  --comp-listening: #0d7470;
+  --comp-pinyin: #b34700;
+  --comp-cloze: #2e7d4f;
+  --comp-writing: #0b6e6e;
+  --comp-production: #7b2fbe;
+  --comp-grammar: #a35200;
   --tone-1: #c62828;
   --tone-2: #a35200;
   --tone-3: #2e7d32;
   --tone-4: #1565c0;
   --tone-5: #5f5f5f;
-
-  /* Colori di funzione (pieni, per sfondi di icone, barre e anelli: sempre con testo bianco o scuro dedicato) */
-  --hue-violet: #6a44f5;
-  --hue-blue: #2f6bea;
-  --hue-teal: #0fb5a0;
-  --hue-lime: #8bd10f;
-  --hue-coral: #ff5c5c;
-  --hue-orange: #ff8a3d;
-  --hue-amber: #ffb020;
-  --hue-magenta: #e8409f;
-
-  /* Gradienti */
-  --grad-primary: linear-gradient(135deg, #7a4dff 0%, #4d5bff 55%, #2f7bff 100%);
-  --grad-hero: linear-gradient(145deg, #6a44f5 0%, #4a52f0 45%, #1f8bff 100%);
-  --grad-progress: linear-gradient(90deg, #0fb5a0 0%, #8bd10f 100%);
-  --grad-streak: linear-gradient(135deg, #ff8a3d 0%, #ff4d6d 100%);
-  --grad-ok: linear-gradient(135deg, #0fb5a0 0%, #53c26a 100%);
-  --on-grad: #ffffff;
-  --bg-glow:
-    radial-gradient(60rem 28rem at 85% -8%, rgb(122 77 255 / 0.16), transparent 60%),
-    radial-gradient(44rem 26rem at -10% 4%, rgb(15 181 160 / 0.12), transparent 60%);
-
-  /* Ombre colorate */
-  --shadow-card: 0 1px 2px rgb(40 30 110 / 0.06), 0 8px 24px rgb(70 50 190 / 0.09);
-  --shadow-pop: 0 12px 32px rgb(70 50 190 / 0.2);
-  --shadow-cta: 0 10px 24px rgb(90 60 224 / 0.38), inset 0 1px 0 rgb(255 255 255 / 0.28);
-  --nav-bg: rgb(255 255 255 / 0.86);
-  --card-edge: inset 0 1px 0 rgb(255 255 255 / 0.9);
 
   /* Spaziature */
   --space-1: 0.25rem;
@@ -95,10 +68,9 @@
   --space-7: 3rem;
 
   /* Raggi */
-  --radius-sm: 0.625rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.5rem;
-  --radius-xl: 2rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
   --radius-full: 999px;
 
   /* Tipografia */
@@ -114,156 +86,103 @@
   --text-xl: 1.625rem;
   --text-2xl: 2.125rem;
 
-  /* Movimento */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --dur-fast: 140ms;
-  --dur: 240ms;
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06), 0 2px 8px rgb(28 25 23 / 0.04);
 
   /* Layout */
-  --nav-height: 4.5rem;
+  --nav-height: 4.25rem;
   --sidebar-width: 15rem;
-  --header-height: 3.75rem;
+  --header-height: 3.5rem;
 }
 
 /* Tema scuro: segue il sistema se l'utente non ha scelto (nessun data-theme) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --color-bg: #0a0e1f;
-    --color-surface: #131938;
-    --color-surface-2: #1a2147;
-    --color-surface-3: #252d5c;
-    --color-text: #f3f5ff;
-    --color-text-muted: #a9b0d6;
-    --color-border: #2a3368;
-    --color-border-strong: #3e4888;
-    --color-accent: #a08cff;
-    --color-accent-contrast: #0a0e1f;
-    --color-accent-soft: #2a2468;
-    --color-accent-soft-text: #d9d1ff;
-    --color-focus: #c2b5ff;
-    --color-danger: #ff8a80;
-    --color-danger-contrast: #0a0e1f;
-    --color-danger-soft: #4a1f33;
-    --color-danger-soft-text: #ffd0d4;
-    --color-ok: #4ade9a;
-    --color-error: #ff8a80;
-    --sec-train: #a08cff;
-    --sec-dict: #6fb3ff;
-    --sec-drafts: #ffb547;
-    --sec-drafts-text: #ffb547;
-    --sec-stats: #2dd4bf;
-    --sec-settings: #9aa8e0;
+    --color-bg: #121211;
+    --color-surface: #24231f;
+    --color-surface-2: #1c1b19;
+    --color-surface-3: #2e2d29;
+    --color-text: #efede9;
+    --color-text-muted: #a9a59e;
+    --color-border: #45423d;
+    --color-border-strong: #5e5a53;
+    --color-accent: #5fd0c4;
+    --color-accent-contrast: #0d1f1d;
+    --color-accent-soft: #1d3b38;
+    --color-accent-soft-text: #bdf0e9;
+    --color-focus: #5fd0c4;
+    --color-danger: #f47d72;
+    --color-danger-contrast: #121211;
+    --color-danger-soft: #4a2320;
+    --color-danger-soft-text: #ffd0cb;
+    --color-ok: #5cc28a;
+    --color-error: #f47d72;
+    --sec-train: #5fd0c4;
+    --sec-dict: #7fb0dc;
+    --sec-drafts: #e0a64a;
+    --sec-drafts-text: #e0a64a;
+    --sec-stats: #5cc28a;
+    --sec-settings: #a3abb3;
 
-    --comp-recognition: #7fb0ff;
-    --comp-recall: #c3a9ff;
-    --comp-listening: #38d6f5;
-    --comp-pinyin: #ff9f6b;
-    --comp-cloze: #a3e635;
-    --comp-writing: #5eead4;
-    --comp-production: #ff7ac6;
-    --comp-grammar: #ffc857;
+    --comp-recognition: #7aa7ff;
+    --comp-recall: #b8a6e8;
+    --comp-listening: #4fd1c5;
+    --comp-pinyin: #ff9a62;
+    --comp-cloze: #5cc28a;
+    --comp-writing: #4fd1c5;
+    --comp-production: #c79bff;
+    --comp-grammar: #f0a24b;
     --tone-1: #ff7b7b;
     --tone-2: #f0a24b;
     --tone-3: #6fcf75;
     --tone-4: #6fb0ff;
     --tone-5: #b0b0b0;
-
-    --hue-violet: #8b6cff;
-    --hue-blue: #4d8dff;
-    --hue-teal: #2dd4bf;
-    --hue-lime: #a3e635;
-    --hue-coral: #ff6b6b;
-    --hue-orange: #ff9a52;
-    --hue-amber: #ffb547;
-    --hue-magenta: #ff5cb8;
-
-    --grad-primary: linear-gradient(135deg, #7a4dff 0%, #4d5bff 55%, #2f7bff 100%);
-    --grad-hero: linear-gradient(145deg, #6a44f5 0%, #4a52f0 45%, #1f8bff 100%);
-    --grad-progress: linear-gradient(90deg, #2dd4bf 0%, #a3e635 100%);
-    --grad-streak: linear-gradient(135deg, #ff9a52 0%, #ff4d8d 100%);
-    --grad-ok: linear-gradient(135deg, #2dd4bf 0%, #7ddc6a 100%);
-    --on-grad: #ffffff;
-    --bg-glow:
-      radial-gradient(60rem 30rem at 90% -10%, rgb(122 77 255 / 0.32), transparent 60%),
-      radial-gradient(46rem 28rem at -15% 2%, rgb(45 212 191 / 0.16), transparent 62%),
-      radial-gradient(40rem 24rem at 50% 105%, rgb(255 92 184 / 0.1), transparent 60%);
-
-    --shadow-card: 0 0 0 1px var(--color-border), 0 10px 28px rgb(2 4 20 / 0.45);
-    --shadow-pop: 0 16px 40px rgb(2 4 20 / 0.6);
-    --shadow-cta: 0 10px 28px rgb(96 72 255 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.3);
-    --nav-bg: rgb(15 20 48 / 0.86);
-    --card-edge: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    /* Nel tema scuro l'ombra non si vede: il bordo più chiaro fa da separatore */
+    --shadow-card: 0 0 0 1px var(--color-border);
   }
 }
 
 /* Tema scuro scelto manualmente */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #0a0e1f;
-  --color-surface: #131938;
-  --color-surface-2: #1a2147;
-  --color-surface-3: #252d5c;
-  --color-text: #f3f5ff;
-  --color-text-muted: #a9b0d6;
-  --color-border: #2a3368;
-  --color-border-strong: #3e4888;
-  --color-accent: #a08cff;
-  --color-accent-contrast: #0a0e1f;
-  --color-accent-soft: #2a2468;
-  --color-accent-soft-text: #d9d1ff;
-  --color-focus: #c2b5ff;
-  --color-danger: #ff8a80;
-  --color-danger-contrast: #0a0e1f;
-  --color-danger-soft: #4a1f33;
-  --color-danger-soft-text: #ffd0d4;
-  --color-ok: #4ade9a;
-  --color-error: #ff8a80;
-  --sec-train: #a08cff;
-  --sec-dict: #6fb3ff;
-  --sec-drafts: #ffb547;
-  --sec-drafts-text: #ffb547;
-  --sec-stats: #2dd4bf;
-  --sec-settings: #9aa8e0;
+  --color-bg: #121211;
+  --color-surface: #24231f;
+  --color-surface-2: #1c1b19;
+  --color-surface-3: #2e2d29;
+  --color-text: #efede9;
+  --color-text-muted: #a9a59e;
+  --color-border: #45423d;
+  --color-border-strong: #5e5a53;
+  --color-accent: #5fd0c4;
+  --color-accent-contrast: #0d1f1d;
+  --color-accent-soft: #1d3b38;
+  --color-accent-soft-text: #bdf0e9;
+  --color-focus: #5fd0c4;
+  --color-danger: #f47d72;
+  --color-danger-contrast: #121211;
+  --color-danger-soft: #4a2320;
+  --color-danger-soft-text: #ffd0cb;
+  --color-ok: #5cc28a;
+  --color-error: #f47d72;
+  --sec-train: #5fd0c4;
+  --sec-dict: #7fb0dc;
+  --sec-drafts: #e0a64a;
+  --sec-drafts-text: #e0a64a;
+  --sec-stats: #5cc28a;
+  --sec-settings: #a3abb3;
 
-  --comp-recognition: #7fb0ff;
-  --comp-recall: #c3a9ff;
-  --comp-listening: #38d6f5;
-  --comp-pinyin: #ff9f6b;
-  --comp-cloze: #a3e635;
-  --comp-writing: #5eead4;
-  --comp-production: #ff7ac6;
-  --comp-grammar: #ffc857;
+  --comp-recognition: #7aa7ff;
+  --comp-recall: #b8a6e8;
+  --comp-listening: #4fd1c5;
+  --comp-pinyin: #ff9a62;
+  --comp-cloze: #5cc28a;
+  --comp-writing: #4fd1c5;
+  --comp-production: #c79bff;
+  --comp-grammar: #f0a24b;
   --tone-1: #ff7b7b;
   --tone-2: #f0a24b;
   --tone-3: #6fcf75;
   --tone-4: #6fb0ff;
   --tone-5: #b0b0b0;
-
-  --hue-violet: #8b6cff;
-  --hue-blue: #4d8dff;
-  --hue-teal: #2dd4bf;
-  --hue-lime: #a3e635;
-  --hue-coral: #ff6b6b;
-  --hue-orange: #ff9a52;
-  --hue-amber: #ffb547;
-  --hue-magenta: #ff5cb8;
-
-  --grad-primary: linear-gradient(135deg, #7a4dff 0%, #4d5bff 55%, #2f7bff 100%);
-  --grad-hero: linear-gradient(145deg, #6a44f5 0%, #4a52f0 45%, #1f8bff 100%);
-  --grad-progress: linear-gradient(90deg, #2dd4bf 0%, #a3e635 100%);
-  --grad-streak: linear-gradient(135deg, #ff9a52 0%, #ff4d8d 100%);
-  --grad-ok: linear-gradient(135deg, #2dd4bf 0%, #7ddc6a 100%);
-  --on-grad: #ffffff;
-  --bg-glow:
-    radial-gradient(60rem 30rem at 90% -10%, rgb(122 77 255 / 0.32), transparent 60%),
-    radial-gradient(46rem 28rem at -15% 2%, rgb(45 212 191 / 0.16), transparent 62%),
-    radial-gradient(40rem 24rem at 50% 105%, rgb(255 92 184 / 0.1), transparent 60%);
-
-  --shadow-card: 0 0 0 1px var(--color-border), 0 10px 28px rgb(2 4 20 / 0.45);
-  --shadow-pop: 0 16px 40px rgb(2 4 20 / 0.6);
-  --shadow-cta: 0 10px 28px rgb(96 72 255 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.3);
-  --nav-bg: rgb(15 20 48 / 0.86);
-  --card-edge: inset 0 1px 0 rgb(255 255 255 / 0.06);
+  --shadow-card: 0 0 0 1px var(--color-border);
 }

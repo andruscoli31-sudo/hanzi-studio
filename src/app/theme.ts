@@ -22,7 +22,7 @@ export function applyTheme(pref: ThemePreference): void {
     (pref === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', dark ? '#0a0e1f' : '#5a3ce0');
+    ?.setAttribute('content', dark ? '#0c0a09' : '#0f766e');
 }
 
 /** Salva e applica la scelta dell'utente. */

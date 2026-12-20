@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
-import { ChevronDown, Scale } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import licenses from '../../data/licenses.generated.json';
 
 interface LicenseItem {
@@ -60,14 +60,10 @@ export function LicensesSection() {
       id="licenze"
       ref={ref}
       className="settings-section settings-group"
-      data-tone="amber"
       open={open}
       onToggle={(e) => setOpened(e.currentTarget.open)}
     >
       <summary className="settings-section__summary">
-        <span className="settings-section__icon" aria-hidden="true">
-          <Scale size={20} />
-        </span>
         <span className="settings-section__title">{t('settings.licenses.title')}</span>
         <ChevronDown aria-hidden="true" size={20} className="settings-section__chevron" />
       </summary>
