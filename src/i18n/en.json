@@ -1732,6 +1732,25 @@
     }
   },
   "grammar": {
+    "queue": {
+      "inQueue_one": "structure in queue",
+      "inQueue_other": "structures in queue",
+      "split": "{{due}} to review · {{fresh}} never studied"
+    },
+    "sum": {
+      "total": "structures",
+      "due": "to review",
+      "new": "never studied",
+      "toVerify_one": "{{count}} to verify",
+      "toVerify_other": "{{count}} to verify"
+    },
+    "levelGroup": "HSK level {{level}} structures",
+    "kicker": "Structure",
+    "writtenBy": "Content written by Claude Code.",
+    "wrongSentence": "Wrong sentence",
+    "rightSentence": "Correct sentence",
+    "noErrors": "no errors",
+    "legend": { "fixed": "fixed word", "slot": "to fill in", "optional": "optional" },
     "title": "Grammar",
     "intro": "One card per structure. The content was written by Claude Code and must be checked against a reference grammar: unchecked cards are labelled “to verify”.",
     "practiceAll": "Practise",

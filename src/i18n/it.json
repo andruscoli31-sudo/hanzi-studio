@@ -1732,6 +1732,29 @@
     }
   },
   "grammar": {
+    "queue": {
+      "inQueue_one": "struttura in coda",
+      "inQueue_other": "strutture in coda",
+      "split": "{{due}} da ripassare · {{fresh}} mai studiate"
+    },
+    "sum": {
+      "total": "strutture",
+      "due": "da ripassare",
+      "new": "mai studiate",
+      "toVerify_one": "{{count}} da verificare",
+      "toVerify_other": "{{count}} da verificare"
+    },
+    "levelGroup": "Strutture di livello HSK {{level}}",
+    "kicker": "Struttura",
+    "writtenBy": "Contenuto scritto da Claude Code.",
+    "wrongSentence": "Frase sbagliata",
+    "rightSentence": "Frase corretta",
+    "noErrors": "senza errori",
+    "legend": {
+      "fixed": "parola fissa",
+      "slot": "da riempire",
+      "optional": "facoltativo"
+    },
     "title": "Grammatica",
     "intro": "Una scheda per ogni struttura. Il contenuto è scritto da Claude Code e va verificato su una grammatica di riferimento: le schede non verificate hanno l’etichetta «da verificare».",
     "practiceAll": "Esercitati",

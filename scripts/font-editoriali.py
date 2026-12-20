@@ -31,6 +31,7 @@ SERIF_ZH = (
     '总固补对忘跳全部收藏标签级别本昨明'
     '信卡可同应来步源片版理用盘管色许证键'
     '待打笔例录看过答常额阅时间'
+    '体比误区核已逻辑序虚量级'
 )
 # Ornamenti in corsivo erbaceo: solo caratteri il cui glifo resta la forma semplificata (verificati a vista).
 CAO_ZH = '学字文书永心记'

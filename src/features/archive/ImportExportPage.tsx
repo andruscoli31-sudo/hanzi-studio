@@ -79,7 +79,9 @@ export function ImportExportPage() {
   return (
     <section>
       <p>
-        <Link to="/archivio">← {t('lemma.backToArchive')}</Link>
+        <Link className="back-link" to="/archivio">
+          ← {t('lemma.backToArchive')}
+        </Link>
       </p>
       <h1>{t('io.title')}</h1>
 

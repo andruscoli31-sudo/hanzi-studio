@@ -2691,3 +2691,907 @@ article[aria-labelledby='lemma-title'] .info-list dd {
   background: none;
   color: var(--color-text);
 }
+
+/* ---- Grammatica: scheda della struttura «Trattato» ---- */
+.grammar-card {
+  --g-py: #94500a;
+  --g-terra: #b5562f;
+  --g-ochre: #a8741f;
+  display: flex;
+  flex-direction: column;
+}
+:root[data-theme='dark'] .grammar-card {
+  --g-py: #e9a35c;
+  --g-terra: #e07a52;
+  --g-ochre: #d9a646;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .grammar-card {
+    --g-py: #e9a35c;
+    --g-terra: #e07a52;
+    --g-ochre: #d9a646;
+  }
+}
+.grammar-card > .back-link {
+  margin-top: var(--space-3);
+  align-self: flex-start;
+}
+.grammar-head {
+  padding: var(--space-3) 0 var(--space-4);
+  border-bottom: 2.5px solid var(--color-rule);
+}
+.grammar-head__kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.grammar-head__kicker .badge {
+  all: unset;
+  color: var(--color-text-muted);
+}
+.grammar-head h1 {
+  display: flex;
+  flex-direction: column;
+  margin: 0.4rem 0 var(--space-3);
+  line-height: 1.05;
+}
+.grammar-head__zh {
+  font-family: var(--font-display), var(--font-hanzi);
+  font-size: clamp(2.2rem, 10vw, 3rem);
+  font-weight: 900;
+}
+.grammar-head__gloss {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+/* Formula a blocchi. */
+.formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.4rem;
+  margin: 0;
+}
+.formula__part,
+.formula__optional {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0.4rem;
+}
+.formula__optional {
+  padding: 0 0.15rem;
+  color: var(--color-text-muted);
+}
+.formula__optional::before,
+.formula__optional::after {
+  align-self: center;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  line-height: 1;
+}
+.formula__optional::before {
+  content: '(' / '';
+}
+.formula__optional::after {
+  content: ')' / '';
+}
+.formula__fixed {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.8rem;
+  padding: 0.35rem 0.6rem 0.25rem;
+  background: var(--vermilion);
+  color: var(--paper);
+}
+.formula__optional .formula__fixed {
+  background: none;
+  color: var(--vermilion);
+  outline: 1.5px dashed var(--vermilion);
+  outline-offset: -1.5px;
+}
+.formula__zh {
+  font-family: var(--font-seal);
+  font-weight: 700;
+  font-size: 1.45rem;
+  line-height: 1.05;
+}
+.formula__py {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.72rem;
+}
+.formula__slot {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.65rem;
+  border: 1.5px dashed var(--color-rule);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+}
+.formula__optional .formula__slot {
+  border-color: var(--color-text-muted);
+}
+.formula__op {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  color: var(--color-text-muted);
+}
+.formula__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: var(--space-2) 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+.formula__legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.formula__key {
+  display: inline-block;
+  width: 0.9rem;
+  height: 0.75rem;
+}
+.formula__key--fixed {
+  background: var(--vermilion);
+}
+.formula__key--slot {
+  border: 1.5px dashed var(--color-rule);
+}
+.formula__key--optional {
+  border: 1.5px dashed var(--color-text-muted);
+}
+/* Bollo «da verificare» (ocra) o «verificata» (inchiostro). */
+.grammar-source {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 1.5px dashed var(--g-ochre);
+  background: color-mix(in srgb, var(--g-ochre) 14%, var(--color-bg));
+}
+.grammar-source__seal {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1rem;
+  writing-mode: vertical-rl;
+  background: var(--g-ochre);
+}
+.grammar-source--verified {
+  border-style: solid;
+  border-color: var(--color-rule);
+  background: var(--color-surface);
+}
+.grammar-source--verified .grammar-source__seal {
+  background: var(--color-rule);
+  color: var(--color-bg);
+}
+.grammar-source p {
+  margin: 0;
+}
+.grammar-source__status {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--g-ochre);
+}
+.grammar-source--verified .grammar-source__status {
+  color: var(--color-text);
+}
+.grammar-source__text {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+.button.grammar-card__practice {
+  align-self: flex-start;
+  margin-top: var(--space-4);
+}
+/* Sezioni numerate 一…八 tra filetti. */
+.grammar-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: var(--space-6, 2rem) 0 var(--space-2);
+  padding-bottom: 0.4rem;
+  border-bottom: 2.5px solid var(--color-rule);
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.grammar-section h2::before {
+  content: attr(data-n) / '';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  background: var(--color-rule);
+  color: var(--color-bg);
+  font-family: var(--font-seal);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.grammar-section h2 .zh-note {
+  margin-left: auto;
+}
+.grammar-section p {
+  line-height: 1.6;
+}
+.grammar-card__lead {
+  font-size: 1.05rem;
+}
+.grammar-conditions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.grammar-conditions li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1.4rem;
+  border-bottom: 1px solid var(--color-border);
+  line-height: 1.5;
+}
+.grammar-conditions li::before {
+  content: '';
+  position: absolute;
+  left: 0.15rem;
+  top: 1.05rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--vermilion);
+}
+/* Esempi: parole della struttura in vermiglio, pinyin, traduzione in corsivo. */
+.grammar-example {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.grammar-example__zh,
+.grammar-pair__zh {
+  font-family: var(--font-hanzi);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.grammar-mark {
+  background: none;
+  color: var(--color-accent);
+  font-weight: 800;
+}
+.grammar-example__py,
+.grammar-pair__py {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--g-py);
+}
+.grammar-example__tr {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.98rem;
+}
+/* Coppie contrastive: si sottolinea solo ciò che cambia. */
+.grammar-pair {
+  margin: var(--space-3) 0 var(--space-1);
+}
+.grammar-pair__row {
+  display: grid;
+  grid-template-columns: 1.4rem minmax(0, 1fr);
+  gap: 0.4rem;
+  padding: 0.55rem 0.7rem;
+}
+.grammar-pair__row--wrong {
+  background: color-mix(in srgb, var(--g-terra) 16%, var(--color-bg));
+  border-left: 3px solid var(--g-terra);
+}
+.grammar-pair__row--right {
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-rule);
+}
+.grammar-pair__mark {
+  font-weight: 900;
+  font-size: 1rem;
+  line-height: 1.75rem;
+}
+.grammar-pair__row--wrong .grammar-pair__mark {
+  color: var(--g-terra);
+}
+.grammar-diff {
+  background: none;
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 0.28em;
+}
+.grammar-diff--wrong {
+  color: var(--g-terra);
+  text-decoration-style: wavy;
+  text-decoration-color: var(--g-terra);
+}
+.grammar-diff--right {
+  color: var(--color-accent);
+  font-weight: 800;
+  text-decoration-color: var(--color-accent);
+}
+.grammar-pair__note {
+  margin: 0.4rem 0 0 2.1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+}
+/* Interferenza: nota d'inchiostro con virgolette vermiglie. */
+.grammar-interference {
+  position: relative;
+  margin: var(--space-2) 0 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) 3rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.grammar-interference::before {
+  content: '“' / '';
+  position: absolute;
+  left: 0.7rem;
+  top: -0.2rem;
+  font-family: var(--font-display);
+  font-size: 3.8rem;
+  line-height: 1;
+  color: #e8735f;
+}
+:root[data-theme='dark'] .grammar-interference {
+  background: #0e0d0b;
+  border: 1px solid var(--color-border);
+}
+.grammar-interference p {
+  margin: 0;
+}
+/* Lemmi collegati come tessere. */
+.grammar-lemmas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-2);
+}
+.grammar-lemma {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--color-rule);
+  color: inherit;
+  text-decoration: none;
+}
+a.grammar-lemma:hover {
+  background: var(--color-surface);
+}
+.grammar-lemma--missing {
+  border: 1.5px dashed var(--g-terra);
+}
+.grammar-lemma__zh {
+  font-family: var(--font-hanzi);
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+.grammar-lemma__py {
+  font-size: 0.8rem;
+  color: var(--g-py);
+}
+.grammar-lemma__missing {
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+/* Cronologia: data, voto nei colori di terra, categorie d'errore. */
+.grammar-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.grammar-history li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 0.6rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.grammar-history__date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.grammar-history__rating {
+  justify-self: end;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #fff8ec;
+}
+.grammar-history__rating--1 {
+  background: #b8221d;
+}
+.grammar-history__rating--2 {
+  background: #8c5a10;
+}
+.grammar-history__rating--3 {
+  background: #3f6b3a;
+}
+.grammar-history__rating--4 {
+  background: #2f4f6b;
+}
+.grammar-history__errors {
+  grid-column: 1 / -1;
+}
+/* Categorie d'errore: colore e sigla cinese per ognuna (riusate negli esercizi). */
+.error-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.error-tag {
+  --c: #6e675b;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.1rem 0.5rem 0.1rem 0.15rem;
+  border: 1.5px solid var(--c);
+  color: var(--c);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.error-tag::before {
+  content: attr(data-zh) / '';
+  padding: 0.05rem 0.3rem;
+  background: var(--c);
+  color: #fff8ec;
+  font-family: var(--font-seal);
+  font-size: 0.7rem;
+}
+.error-tag--logic {
+  --c: #8e231c;
+}
+.error-tag--order {
+  --c: #a8741f;
+}
+.error-tag--particle {
+  --c: #b5562f;
+}
+.error-tag--classifier {
+  --c: #6e675b;
+}
+:root[data-theme='dark'] .error-tag--logic {
+  --c: #e8735f;
+}
+:root[data-theme='dark'] .error-tag--order {
+  --c: #d9a646;
+}
+:root[data-theme='dark'] .error-tag--particle {
+  --c: #e07a52;
+}
+:root[data-theme='dark'] .error-tag--classifier {
+  --c: #b3aa98;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .error-tag--logic {
+    --c: #e8735f;
+  }
+  :root:not([data-theme]) .error-tag--order {
+    --c: #d9a646;
+  }
+  :root:not([data-theme]) .error-tag--particle {
+    --c: #e07a52;
+  }
+  :root:not([data-theme]) .error-tag--classifier {
+    --c: #b3aa98;
+  }
+  :root:not([data-theme]) .grammar-interference {
+    background: #0e0d0b;
+    border: 1px solid var(--color-border);
+  }
+}
+.grammar-pair__py {
+  margin-top: 0.3rem;
+}
+
+/* ---- Grammatica: elenco «Indice», coda e esercizi ---- */
+.grammar-index > h1,
+.grammar-queue > h1 {
+  font-size: 2.4rem;
+  margin: var(--space-3) 0 var(--space-1);
+}
+.grammar-index__intro {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.grammar-index > .back-link,
+.grammar-queue > .back-link {
+  display: inline-block;
+  margin-top: var(--space-3);
+}
+.grammar-index__sum {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-bottom: 1.5px solid var(--color-rule);
+}
+.grammar-index__sum > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 0.6rem 0 0.5rem 0.7rem;
+  border-left: 1px solid var(--color-border);
+}
+.grammar-index__sum > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.grammar-index__sum dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+.grammar-index__sum dt {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.grammar-index__sum .grammar-index__verify {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  border-left: 0;
+  border-top: 1px solid var(--color-border);
+  padding: 0.45rem 0;
+}
+.grammar-index__verify .seal {
+  width: 1.4rem;
+  height: 1.4rem;
+  font-size: 0.5rem;
+  writing-mode: vertical-rl;
+  background: var(--g-ochre, #a8741f);
+}
+.grammar-index__verify dt {
+  color: #8a6118;
+}
+.button.grammar-index__cta {
+  margin-top: var(--space-3);
+}
+.grammar-level h2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: var(--space-5) 0 0;
+  padding-bottom: 0.3rem;
+  border-bottom: 2.5px solid var(--color-rule);
+  font-size: 1.4rem;
+}
+.grammar-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grammar-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.9rem minmax(0, 1fr) auto;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.grammar-row__no {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+.grammar-row__link {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+/* Tutta la riga è cliccabile. */
+.grammar-row__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.grammar-row__head {
+  font-family: var(--font-display), var(--font-hanzi);
+  font-weight: 900;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.grammar-row__gloss {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+.grammar-row__state {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+.grammar-row__verify {
+  font-family: var(--font-seal);
+  font-size: 0.62rem;
+  color: #8a6118;
+  border: 1px solid #a8741f;
+  padding: 0 0.2rem;
+}
+.grammar-row__flag {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.grammar-row__flag--due {
+  background: var(--vermilion);
+  color: #fff8ec;
+  padding: 0.1rem 0.4rem;
+}
+.grammar-row .badge {
+  all: unset;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.grammar-queue__hero {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  margin: var(--space-2) 0 var(--space-3);
+  padding: 0.7rem 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-bottom: 1.5px solid var(--color-rule);
+}
+.grammar-queue__hero b {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 4rem;
+  line-height: 0.85;
+  color: var(--vermilion);
+}
+.grammar-queue__hero span {
+  display: block;
+  font-weight: 800;
+}
+.grammar-queue__hero em {
+  font-style: normal;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.button.grammar-queue__start {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: var(--space-4);
+}
+.grammar-queue__all {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+/* Esercizi: sequenza a quattro tacche, carte piatte, opzioni squadrate. */
+.grammar-practice > .back-link {
+  display: inline-block;
+  margin-top: var(--space-3);
+}
+.grammar-practice__title {
+  display: flex;
+  flex-direction: column;
+  margin: 0.3rem 0 var(--space-3);
+  line-height: 1.05;
+}
+.grammar-practice__title .grammar-head__zh {
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+}
+.grammar-practice__title .grammar-head__gloss {
+  font-size: 1.2rem;
+}
+.grammar-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  border: 1.5px solid var(--color-rule);
+  counter-reset: gstep;
+}
+.grammar-steps li {
+  counter-increment: gstep;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.35rem 0.1rem;
+  border: 0;
+  border-left: 1px solid var(--color-rule);
+  border-radius: 0;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-text-muted);
+  opacity: 1;
+}
+.grammar-steps li:first-child {
+  border-left: 0;
+}
+.grammar-steps li::before {
+  content: counter(gstep, simp-chinese-informal) / '';
+  font-family: var(--font-seal);
+  font-size: 1.1rem;
+  line-height: 1.1;
+}
+.grammar-steps li[aria-current='step'] {
+  background: var(--vermilion);
+  color: #fff8ec;
+  border-color: var(--color-rule);
+}
+.grammar-steps li[data-done='true'] {
+  background: var(--color-rule);
+  color: var(--color-bg);
+}
+.grammar-practice .card {
+  background: none;
+  border: 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-3) 0 0;
+  margin-top: var(--space-3);
+}
+.grammar-practice fieldset.card legend {
+  padding: 0;
+  font-weight: 700;
+}
+.button.grammar-option {
+  gap: 0.2rem;
+  align-items: flex-start;
+  border-radius: 2px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-hanzi);
+  font-size: 1.15rem;
+  text-align: left;
+}
+.button.grammar-option[data-correct='true'] {
+  outline: 0;
+  border-color: #3f6b3a;
+  box-shadow: inset 4px 0 0 #3f6b3a;
+}
+.button.grammar-option[data-correct='false'] {
+  border-color: var(--g-terra, #b5562f);
+  box-shadow: inset 4px 0 0 var(--g-terra, #b5562f);
+}
+.reorder-line {
+  min-height: 3rem;
+  border-bottom: 2px dashed var(--color-rule);
+  font-size: 1.3rem;
+}
+.chip {
+  border-radius: 2px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-surface);
+  font-family: var(--font-hanzi);
+  box-shadow: 2px 2px 0 var(--color-rule);
+}
+.grammar-practice .toolbar .button.button--secondary,
+.grammar-practice .field + .button--secondary {
+  border-radius: 2px;
+  background: none;
+  border: 1.5px solid var(--color-rule);
+  color: var(--color-text);
+}
+.grammar-practice [data-testid='step-result'] .error-tag {
+  margin-left: 0.4rem;
+}
+.grammar-practice [data-testid='grammar-summary'] ul li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ---- Moduli e pagine di servizio: stile comune «Modulo» (carte piatte tra filetti, campi squadrati) ---- */
+main .card:has(form),
+main form.card {
+  background: none;
+  border: 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-3) 0 0;
+}
+main .card > h2:first-child {
+  font-size: 1.35rem;
+  margin-top: 0;
+}
+.field__label,
+.field > span:first-child {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+select.input,
+input.input,
+textarea.input {
+  border-radius: 2px;
+  border: 1.5px solid var(--color-rule);
+  background: var(--color-surface);
+}
+select.input:focus,
+input.input:focus,
+textarea.input:focus {
+  outline: 3px solid var(--vermilion);
+  outline-offset: 1px;
+}
+input[type='file'] {
+  font-size: var(--text-sm);
+  max-width: 100%;
+}
+input[type='file']::file-selector-button {
+  margin-right: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  border: 1.5px solid var(--color-rule);
+  border-radius: 2px;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+main > section > .button.button--secondary:not(.rating__button),
+main .card .button.button--secondary:not(.rating__button):not(.hsk-levels__button) {
+  border-radius: 2px;
+}
+main
+  > section
+  > .card:not([class*='-card']):not([class*='plan']):not(.hsk-panel):not(.vcard),
+main > section > form.card {
+  background: none;
+  border: 0;
+  border-top: 2.5px solid var(--color-rule);
+  border-radius: 0;
+  box-shadow: none;
+  padding: var(--space-3) 0 0;
+  margin-top: var(--space-4);
+}

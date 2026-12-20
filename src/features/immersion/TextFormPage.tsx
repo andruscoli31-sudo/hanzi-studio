@@ -60,7 +60,9 @@ function TextForm({ existing }: { existing: ReadingText | null }) {
   return (
     <section>
       <p>
-        <Link to="/immersione">← {t('reader.backToList')}</Link>
+        <Link className="back-link" to="/immersione">
+          ← {t('reader.backToList')}
+        </Link>
       </p>
       <h1>{existing ? t('reader.editText') : t('reader.newText')}</h1>
       <form

@@ -55,7 +55,9 @@ export function AddPage() {
   return (
     <section>
       <p>
-        <Link to="/archivio">← {t('reader.backToList')}</Link>
+        <Link className="back-link" to="/archivio">
+          ← {t('reader.backToList')}
+        </Link>
       </p>
       <h1>{t('archiveTools.add.title')}</h1>
       <p className="muted">{t('archiveTools.add.intro')}</p>
