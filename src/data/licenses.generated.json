@@ -1,152 +1,152 @@
 {
- "_fonte": "generato da scripts/genera-licenze.mjs",
- "items": [
-  {
-   "name": "Make Me a Hanzi (dictionary.txt)",
-   "version": "master",
-   "license": "GNU LGPL v3 o successiva (dictionary.txt, verificato nel file COPYING)",
-   "url": "https://github.com/skishore/makemeahanzi",
-   "kind": "dato"
-  },
-  {
-   "name": "Arphic PL (dati dei tratti)",
-   "version": "—",
-   "license": "Arphic Public License",
-   "url": "licenses/ARPHICPL.TXT",
-   "kind": "dato"
-  },
-  {
-   "name": "Wikimedia Commons (immagini delle parole)",
-   "version": "—",
-   "license": "licenza e autore mostrati per ogni immagine",
-   "url": "https://commons.wikimedia.org",
-   "kind": "servizio"
-  },
-  {
-   "name": "Fraunces (font dei titoli, The Fraunces Project Authors)",
-   "version": "—",
-   "license": "SIL Open Font License 1.1",
-   "url": "fonts/LICENSE-Fraunces.txt",
-   "kind": "dato"
-  },
-  {
-   "name": "Noto Serif SC (font di sigilli e riquadri, Google Inc.)",
-   "version": "—",
-   "license": "SIL Open Font License 1.1",
-   "url": "fonts/LICENSE-NotoSerifSC.txt",
-   "kind": "dato"
-  },
-  {
-   "name": "Liu Jian Mao Cao (font calligrafico ornamentale, The Liu Jian Mao Cao Project Authors)",
-   "version": "—",
-   "license": "SIL Open Font License 1.1",
-   "url": "fonts/LICENSE-LiuJianMaoCao.txt",
-   "kind": "dato"
-  },
-  {
-   "name": "@supabase/supabase-js",
-   "version": "2.120.1",
-   "license": "MIT",
-   "url": "github.com/supabase/supabase-js",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "dexie",
-   "version": "4.4.7",
-   "license": "Apache-2.0",
-   "url": "github.com/dexie/Dexie.js",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "hanzi-writer",
-   "version": "3.7.3",
-   "license": "MIT",
-   "url": "chanind/hanzi-writer",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "hanzi-writer-data",
-   "version": "2.0.1",
-   "license": "Arphic Public License",
-   "url": "chanind/hanzi-writer-data",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "html2canvas",
-   "version": "1.4.1",
-   "license": "MIT",
-   "url": "github.com/niklasvh/html2canvas",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "i18next",
-   "version": "27.2.13",
-   "license": "MIT",
-   "url": "github.com/i18next/i18next",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "jieba-wasm",
-   "version": "2.4.0",
-   "license": "MIT",
-   "url": "github.com/fengkx/jieba-wasm",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "lucide-react",
-   "version": "1.93.0",
-   "license": "ISC",
-   "url": "github.com/lucide-icons/lucide",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "opencc-js",
-   "version": "1.0.5",
-   "license": "MIT",
-   "url": "github.com/nk2028/opencc-js",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "react",
-   "version": "19.3.1",
-   "license": "MIT",
-   "url": "github.com/react/react",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "react-dom",
-   "version": "19.3.1",
-   "license": "MIT",
-   "url": "github.com/react/react",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "react-i18next",
-   "version": "18.0.3",
-   "license": "MIT",
-   "url": "github.com/i18next/react-i18next",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "react-router-dom",
-   "version": "7.18.7",
-   "license": "MIT",
-   "url": "github.com/remix-run/react-router",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "ts-fsrs",
-   "version": "5.4.2",
-   "license": "MIT",
-   "url": "github.com/open-spaced-repetition/ts-fsrs",
-   "kind": "pacchetto"
-  },
-  {
-   "name": "xlsx",
-   "version": "0.18.5",
-   "license": "Apache-2.0",
-   "url": "git://github.com/SheetJS/sheetjs",
-   "kind": "pacchetto"
-  }
- ]
+  "_fonte": "generato da scripts/genera-licenze.mjs",
+  "items": [
+    {
+      "name": "Make Me a Hanzi (dictionary.txt)",
+      "version": "master",
+      "license": "GNU LGPL v3 o successiva (dictionary.txt, verificato nel file COPYING)",
+      "url": "https://github.com/skishore/makemeahanzi",
+      "kind": "dato"
+    },
+    {
+      "name": "Arphic PL (dati dei tratti)",
+      "version": "—",
+      "license": "Arphic Public License",
+      "url": "licenses/ARPHICPL.TXT",
+      "kind": "dato"
+    },
+    {
+      "name": "Wikimedia Commons (immagini delle parole)",
+      "version": "—",
+      "license": "licenza e autore mostrati per ogni immagine",
+      "url": "https://commons.wikimedia.org",
+      "kind": "servizio"
+    },
+    {
+      "name": "Fraunces (font dei titoli, The Fraunces Project Authors)",
+      "version": "—",
+      "license": "SIL Open Font License 1.1",
+      "url": "fonts/LICENSE-Fraunces.txt",
+      "kind": "dato"
+    },
+    {
+      "name": "Noto Serif SC (font di sigilli e riquadri, Google Inc.)",
+      "version": "—",
+      "license": "SIL Open Font License 1.1",
+      "url": "fonts/LICENSE-NotoSerifSC.txt",
+      "kind": "dato"
+    },
+    {
+      "name": "Liu Jian Mao Cao (font calligrafico ornamentale, The Liu Jian Mao Cao Project Authors)",
+      "version": "—",
+      "license": "SIL Open Font License 1.1",
+      "url": "fonts/LICENSE-LiuJianMaoCao.txt",
+      "kind": "dato"
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "version": "2.120.1",
+      "license": "MIT",
+      "url": "github.com/supabase/supabase-js",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "dexie",
+      "version": "4.4.7",
+      "license": "Apache-2.0",
+      "url": "github.com/dexie/Dexie.js",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "hanzi-writer",
+      "version": "3.7.3",
+      "license": "MIT",
+      "url": "chanind/hanzi-writer",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "hanzi-writer-data",
+      "version": "2.0.1",
+      "license": "Arphic Public License",
+      "url": "chanind/hanzi-writer-data",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "html2canvas",
+      "version": "1.4.1",
+      "license": "MIT",
+      "url": "github.com/niklasvh/html2canvas",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "i18next",
+      "version": "27.2.13",
+      "license": "MIT",
+      "url": "github.com/i18next/i18next",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "jieba-wasm",
+      "version": "2.4.0",
+      "license": "MIT",
+      "url": "github.com/fengkx/jieba-wasm",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "lucide-react",
+      "version": "1.93.0",
+      "license": "ISC",
+      "url": "github.com/lucide-icons/lucide",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "opencc-js",
+      "version": "1.0.5",
+      "license": "MIT",
+      "url": "github.com/nk2028/opencc-js",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT",
+      "url": "github.com/react/react",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT",
+      "url": "github.com/react/react",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "react-i18next",
+      "version": "18.0.3",
+      "license": "MIT",
+      "url": "github.com/i18next/react-i18next",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "react-router-dom",
+      "version": "7.18.7",
+      "license": "MIT",
+      "url": "github.com/remix-run/react-router",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "ts-fsrs",
+      "version": "5.4.2",
+      "license": "MIT",
+      "url": "github.com/open-spaced-repetition/ts-fsrs",
+      "kind": "pacchetto"
+    },
+    {
+      "name": "xlsx",
+      "version": "0.18.5",
+      "license": "Apache-2.0",
+      "url": "git://github.com/SheetJS/sheetjs",
+      "kind": "pacchetto"
+    }
+  ]
 }
