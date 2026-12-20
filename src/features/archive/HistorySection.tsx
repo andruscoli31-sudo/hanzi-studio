@@ -1,4 +1,5 @@
 // Cronologia del lemma: elenco degli eventi immutabili (creazione, modifiche, import, archiviazione).
+import { ZhNote } from '../../app/ZhNote';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
 import type { ArchiveEvent } from '../../core/model';
@@ -13,7 +14,9 @@ export function HistorySection({ lemmaId }: { lemmaId: string }) {
   const { data: events } = useRepoQuery((r) => r.listEvents(lemmaId), [lemmaId]);
   return (
     <section className="card" aria-labelledby="history-title">
-      <h2 id="history-title">{t('history.title')}</h2>
+      <h2 id="history-title">
+        {t('history.title')} <ZhNote text="记录" />
+      </h2>
       <ol className="history">
         {events?.map((e) => {
           const fields = changedFields(e);
