@@ -30,7 +30,12 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
       <header className="shell__header">
         <div className="shell__title" style={section.style}>
           <Link to="/" className="shell__brand">
-            <span className="shell__bar" aria-hidden="true" />
+            <span
+              className="seal seal--2x2 shell__seal"
+              data-seal="汉字"
+              aria-hidden="true"
+              lang="zh-CN"
+            />
             {section.title}
           </Link>
         </div>
@@ -65,8 +70,10 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
                   end={path === '/'}
                   className={`nav__link nav__link--${key}`}
                 >
-                  <Icon aria-hidden="true" />
-                  <span>{t(`nav.${key}`)}</span>
+                  <span className="nav__icon">
+                    <Icon aria-hidden="true" />
+                  </span>
+                  <span className="nav__label">{t(`nav.${key}`)}</span>
                 </NavLink>
               </li>
             ))}

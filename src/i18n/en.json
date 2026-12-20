@@ -1977,7 +1977,8 @@
       "consolidated_other": "Today you consolidated {{count}} words"
     },
     "hero": {
-      "due": "{{count}} to review"
+      "due": "{{count}} to review",
+      "dueLabel": "to review"
     },
     "streakValue": "{{count}} days",
     "streakLabel": "Streak",
@@ -1998,7 +1999,9 @@
       "title": "So far today",
       "cards": "Cards seen",
       "sessions": "Sessions completed"
-    }
+    },
+    "streakUnit_one": "day",
+    "streakUnit_other": "days"
   },
   "archiveTools": {
     "add": {

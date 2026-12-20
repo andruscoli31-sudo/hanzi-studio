@@ -1977,7 +1977,8 @@
       "consolidated_other": "Oggi hai consolidato {{count}} parole"
     },
     "hero": {
-      "due": "{{count}} da ripassare"
+      "due": "{{count}} da ripassare",
+      "dueLabel": "da ripassare"
     },
     "streakValue": "{{count}} giorni",
     "streakLabel": "Streak",
@@ -1998,7 +1999,9 @@
       "title": "Oggi finora",
       "cards": "Carte viste",
       "sessions": "Sessioni completate"
-    }
+    },
+    "streakUnit_one": "giorno",
+    "streakUnit_other": "giorni"
   },
   "archiveTools": {
     "add": {
