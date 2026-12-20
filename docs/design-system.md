@@ -3,7 +3,7 @@
 Riprogettazione solo estetica, decisa passo per passo con il titolare. Nessuna logica, dato, flusso o impostazione cambia.
 Token in `src/styles/tokens.css`, componenti in `src/styles/editoriale.css` (caricato dopo `global.css`).
 
-## Decisioni prese (step 1–6)
+## Decisioni prese (step 1–9)
 
 - Home: impaginazione «Carta» (grande carattere a pennello, sigillo, numero serif, pulsante vermiglio con ombra piena), numeri a filetti con cerchio ensō, piano con caratteri in riquadro, barra in basso con sigillo sulla voce attiva.
 - Saluto con colonna verticale in cinese; grana della carta leggera (solo sullo sfondo della pagina, tema chiaro); spigoli vivi (2–4 px).
@@ -12,6 +12,10 @@ Token in `src/styles/tokens.css`, componenti in `src/styles/editoriale.css` (car
 - Ripasso: carta «Dizionario» (voce tra filetti, livello HSK a lato), opzioni 2×2 numerate 一二三四, voti in quattro colori di terra, pinyin con i colori dei toni, azioni tonde colorate.
 - Statistiche: «Registro» (totale in grande, barra composta nuove / in apprendimento / consolidate, voci a filetti, sezioni tra filetti). Grafico per giorno con barre d'inchiostro, oggi vermiglio, non ricordate in ocra. Accanto a ogni voce e a ogni titolo una parola cinese in corsivo da pennello (Zhi Mang Xing), decorativa e nascosta agli screen reader (`src/features/stats/statsZh.ts`).
 - Archivio: strumenti in elenco a due colonne (icona vermiglia e freccia), ricerca in una barra d'inchiostro, schede «Schedario» (filetto nero in alto, carattere nel 米字格, linguetta HSK verticale rossa), filtri come etichette squadrate.
+- Bozze: «Taccuino» (numero grande con sigillo 稿, aggiunta su un campo sottolineato, elenco a filetti, campi mancanti tratteggiati in rosso).
+- Impostazioni: «Barra nera» (sezioni a filetti con titolo, breve descrizione e carattere; la sezione aperta diventa una barra d'inchiostro a tutta larghezza, con una nota verticale in cinese a sinistra del pannello; profili in un controllo a quattro segmenti; eliminazione definitiva tra filetti in terracotta).
+- Allenamento: modalità in tessere 2×2 con carattere (nere con angolo vermiglio quando attive; la casella resta vera e raggiungibile da tastiera), altre attività come sommario numerato 01–07 con il carattere a destra.
+- Caratteri decorativi: sempre elementi reali con `aria-hidden="true"` e `lang="zh-CN"` (o `data-seal` per i sigilli), mai nel nome accessibile; frecce decorative con testo alternativo vuoto (`content: ' →' / ''`).
 
 ## Palette
 
