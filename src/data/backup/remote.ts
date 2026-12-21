@@ -1,4 +1,5 @@
 // Interfaccia del servizio di backup remoto (unidirezionale: dal dispositivo verso il server).
+import type { RetentionRule } from '../../core/backupRetention';
 import type { ArchiveSnapshot } from '../../core/model';
 
 export interface RemoteBackupInfo {
@@ -6,6 +7,8 @@ export interface RemoteBackupInfo {
   createdAt: string;
   appVersion: string;
   lemmaCount: number;
+  /** Dispositivo che ha caricato il backup; null se non si sa (backup vecchi o colonna non ancora creata). */
+  deviceId: string | null;
 }
 
 export interface RemoteUser {
@@ -20,9 +23,13 @@ export interface RemoteBackupService {
   /** Accesso con Google: il browser va sulla pagina di Google e torna all'indirizzo indicato. */
   signInWithGoogle(redirectTo: string): Promise<void>;
   signOut(): Promise<void>;
-  upload(snapshot: ArchiveSnapshot): Promise<RemoteBackupInfo>;
+  /** Carica il backup. `deviceId` va nei metadati della riga, non nel contenuto. */
+  upload(snapshot: ArchiveSnapshot, deviceId: string): Promise<RemoteBackupInfo>;
   list(): Promise<RemoteBackupInfo[]>;
   fetch(id: string): Promise<ArchiveSnapshot>;
-  /** Tiene solo gli ultimi `keep` backup. Restituisce quanti ne ha cancellati. */
-  prune(keep: number): Promise<number>;
+  /**
+   * Toglie i backup superflui di questo dispositivo (regola in core/backupRetention.ts). Quelli degli
+   * altri dispositivi e quelli senza dispositivo non si toccano. Restituisce quanti ne ha cancellati.
+   */
+  prune(deviceId: string, rule: RetentionRule): Promise<number>;
 }

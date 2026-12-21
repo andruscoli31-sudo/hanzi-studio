@@ -1,6 +1,8 @@
 // Test del backup remoto con un server finto: configurazione, ritardo, coda offline, retention, ripresa al riavvio.
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest';
+import { backupsToPrune } from '../../core/backupRetention';
+import type { RetentionRule } from '../../core/backupRetention';
 import type { ArchiveSnapshot } from '../../core/model';
 import { HanziDb } from '../db';
 import { DexieArchiveRepository } from '../dexieRepository';
@@ -28,7 +30,7 @@ class FakeRemote implements RemoteBackupService {
   async signOut() {
     this.user = null;
   }
-  async upload(snapshot: ArchiveSnapshot) {
+  async upload(snapshot: ArchiveSnapshot, deviceId: string) {
     if (this.gate) await this.gate;
     if (this.fail) throw new Error('rete');
     const info = {
@@ -36,6 +38,7 @@ class FakeRemote implements RemoteBackupService {
       createdAt: new Date(Date.UTC(2026, 0, 1, 0, 0, this.n)).toISOString(),
       appVersion: snapshot.appVersion,
       lemmaCount: snapshot.data.lemmas.length,
+      deviceId,
     };
     this.backups.unshift({ ...info, snapshot });
     return info;
@@ -46,11 +49,12 @@ class FakeRemote implements RemoteBackupService {
   async fetch(id: string) {
     return this.backups.find((b) => b.id === id)!.snapshot;
   }
-  async prune(keep: number) {
+  async prune(deviceId: string, rule: RetentionRule) {
     if (this.failPrune) throw new Error('prune');
-    const removed = this.backups.length - keep;
-    this.backups = this.backups.slice(0, keep);
-    return Math.max(0, removed);
+    const own = this.backups.filter((b) => b.deviceId === deviceId);
+    const ids = backupsToPrune(own, rule);
+    this.backups = this.backups.filter((b) => !ids.includes(b.id));
+    return ids.length;
   }
 }
 
@@ -171,7 +175,36 @@ describe('backup automatico', () => {
     s.stop();
   });
 
-  it('conserva solo gli ultimi 30 backup', async () => {
+  it('due dispositivi con molti backup non si cancellano a vicenda', async () => {
+    const other = new DexieArchiveRepository(
+      new HanziDb(`test-backup-b-${++k}`),
+      '0.2.0',
+    );
+    await other.init();
+    await other.setSetting(SETTING_LAST_BACKUP, '2026-01-01T00:00:00.000Z');
+    const idA = await repo.getDeviceId();
+    const idB = await other.getDeviceId();
+    expect(idA).not.toBe(idB);
+    const a = scheduler();
+    const b = new BackupScheduler(other, remote, {
+      setTimer: () => 0,
+      clearTimer: () => {},
+    });
+    await a.start();
+    await b.start();
+    await b.backupNow();
+    for (let i = 0; i < 35; i++) await a.backupNow();
+    const of = (id: string) => remote.backups.filter((x) => x.deviceId === id).length;
+    expect([of(idA), of(idB)]).toEqual([30, 1]);
+    for (let i = 0; i < 35; i++) await b.backupNow();
+    expect([of(idA), of(idB)]).toEqual([30, 30]);
+    // Il dispositivo è nei metadati della riga, non nel contenuto del backup.
+    expect('deviceId' in remote.backups[0].snapshot).toBe(false);
+    a.stop();
+    b.stop();
+  });
+
+  it('conserva solo gli ultimi 30 backup di una stessa giornata', async () => {
     const s = scheduler();
     await s.start();
     for (let i = 0; i < 33; i++) await s.backupNow();
