@@ -91,7 +91,7 @@ export function HanziSrsImportPage() {
     setBusy(true);
     setError('');
     try {
-      await makeSafetyCopy(repo);
+      await makeSafetyCopy(repo, 'hanziSrs');
       const result = await repo.applyHanziSrsImport(backup);
       if (result.theme) setTheme(result.theme);
       setDone(result);

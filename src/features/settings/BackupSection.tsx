@@ -4,7 +4,8 @@ import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
 import { errorMessage } from '../../core/errorMessage';
-import { makeSafetyCopy } from '../../app/safetyCopy';
+import { backupErrorText } from '../../app/backupError';
+import { restoreWithSafetyCopy } from '../../app/safetyCopy';
 import type { BackupStatus } from '../../data/backup/scheduler';
 import type { RemoteBackupInfo, RemoteUser } from '../../data/backup/remote';
 
@@ -18,10 +19,12 @@ export function BackupSection() {
   const [message, setMessage] = useState('');
   const [list, setList] = useState<RemoteBackupInfo[] | null>(null);
   const [busy, setBusy] = useState(false);
+  const [deviceId, setDeviceId] = useState<string | null>(null);
   const date = (iso: string | null) =>
     iso ? new Date(iso).toLocaleString(i18n.language) : '—';
 
   useEffect(() => backup.subscribe(setStatus), [backup]);
+  useEffect(() => void repo.getDeviceId().then(setDeviceId), [repo]);
   useEffect(() => {
     if (!remote) return;
     void remote.getUser().then(setUser);
@@ -95,13 +98,12 @@ export function BackupSection() {
     setBusy(true);
     setMessage('');
     try {
-      // Copia di sicurezza locale prima di sostituire l'archivio.
-      await makeSafetyCopy(repo);
-      const snapshot = await remote.fetch(info.id);
-      await repo.restoreSnapshot(snapshot, `remote:${info.id}`);
+      // Prima si scarica e si controlla il backup, poi copia di sicurezza locale e sostituzione.
+      const { snapshot } = await repo.previewRestore(await remote.fetch(info.id));
+      await restoreWithSafetyCopy(repo, snapshot, `remote:${info.id}`);
       setMessage(t('backup.restored'));
-    } catch {
-      setMessage(t('backup.restoreError'));
+    } catch (e) {
+      setMessage(`${t('backup.restoreError')} ${backupErrorText(t, e)}`);
     } finally {
       setBusy(false);
     }
@@ -202,7 +204,11 @@ export function BackupSection() {
               <li key={b.id}>
                 <span>
                   {date(b.createdAt)} — {t('backup.lemmaCount', { count: b.lemmaCount })}{' '}
-                  <span className="muted small">v{b.appVersion}</span>
+                  <span className="muted small">
+                    v{b.appVersion}
+                    {b.deviceId &&
+                      ` · ${t(b.deviceId === deviceId ? 'backup.thisDevice' : 'backup.otherDevice')}`}
+                  </span>
                 </span>
                 <button
                   type="button"

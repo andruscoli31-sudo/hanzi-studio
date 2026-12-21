@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useData } from './DataContext';
+import { ARCHIVE_RESTORED_EVENT } from './safetyCopy';
 import { useTheme } from './ThemeProvider';
 import { SETTINGS, SETTINGS_BY_KEY } from '../core/settingsRegistry';
 import type { SettingSection } from '../core/settingsRegistry';
@@ -36,16 +37,21 @@ export function SettingsValuesProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let alive = true;
-    void (async () => {
+    const load = async () => {
       const loaded: Record<string, unknown> = {};
       for (const key of storageKeysToLoad()) loaded[key] = await repo.getSetting(key);
       const p = (await repo.getSetting<ProfileId>(SETTING_PROFILE)) ?? 'consigliato';
       if (!alive) return;
       setStored(loaded);
       setProfile(p);
-    })();
+    };
+    const onRestored = () => void load();
+    void load();
+    // Un ripristino può cambiare le preferenze salvate: si rileggono.
+    window.addEventListener(ARCHIVE_RESTORED_EVENT, onRestored);
     return () => {
       alive = false;
+      window.removeEventListener(ARCHIVE_RESTORED_EVENT, onRestored);
     };
   }, [repo]);
 
