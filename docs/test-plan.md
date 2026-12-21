@@ -112,7 +112,7 @@ Prima: servono almeno 5 lemmi con livelli HSK diversi (di cui uno senza livello)
 Prima:
 
 - esporta il backup dalla vecchia app e tienilo nella memoria del telefono;
-- in Hanzi Studio fai Importa ed esporta → **Esporta JSON completo**, per avere una copia tua oltre a quella automatica;
+- in Hanzi Studio fai Importa ed esporta → **Esporta JSON** (con gli audio, se ne hai), per avere una copia tua oltre a quella automatica;
 - se puoi, prova prima su un'installazione con l'archivio vuoto (per esempio un altro browser) e poi su quella di tutti i giorni.
 
 1. **Ingresso**: Archivio → Importa ed esporta → **Importa da Hanzi SRS** apre la pagina in tre passi. Scegliendo un file che non è il backup (per esempio un CSV o l'export JSON di Hanzi Studio) compare un messaggio chiaro e nessuna anteprima.
