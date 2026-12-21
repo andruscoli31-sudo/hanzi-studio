@@ -6,7 +6,9 @@ export function UiSoundsProvider(): null {
   useEffect(() => {
     playUiSound('open');
     const onClick = (e: MouseEvent): void => {
-      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>('button, a[href]');
+      const el = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+        'button, a[href]',
+      );
       if (!el || (el as HTMLButtonElement).disabled) return;
       const kind = el.dataset.sound;
       if (kind === 'none') return;

@@ -56,7 +56,10 @@ let ctx: Ctx | null = null;
 
 function context(): Ctx | null {
   if (ctx) return ctx;
-  const Ctor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+  const Ctor =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext;
   if (!Ctor) return null;
   ctx = new Ctor();
   return ctx;
@@ -78,7 +81,10 @@ export function playUiSound(name: UiSound): void {
       const start = t0 + tone.start;
       const end = start + tone.dur;
       env.gain.setValueAtTime(0.0001, start);
-      env.gain.exponentialRampToValueAtTime(tone.gain, start + Math.min(0.03, tone.dur / 3));
+      env.gain.exponentialRampToValueAtTime(
+        tone.gain,
+        start + Math.min(0.03, tone.dur / 3),
+      );
       env.gain.exponentialRampToValueAtTime(0.0001, end);
       osc.connect(env).connect(c.destination);
       osc.start(start);
