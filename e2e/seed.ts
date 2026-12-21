@@ -108,11 +108,11 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
   await page.getByRole('heading', { level: 1 }).waitFor();
 }
 
-/** Spegne l'aggiunta automatica delle parole HSK per i test che partono da un archivio vuoto e contano i lemmi. */
-export async function disableHskAutoAdd(page: Page): Promise<void> {
+/** Scrive impostazioni (chiave, valore) nella tabella `settings` e ricarica l'app. */
+async function putSettings(page: Page, entries: [string, boolean][]): Promise<void> {
   await page.goto('/');
   await page.getByRole('heading', { level: 1 }).waitFor();
-  await page.evaluate(async () => {
+  await page.evaluate(async (list) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const r = indexedDB.open('hanzi-studio');
       r.onsuccess = () => resolve(r.result);
@@ -120,10 +120,20 @@ export async function disableHskAutoAdd(page: Page): Promise<void> {
     });
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction('settings', 'readwrite');
-      tx.objectStore('settings').put({ key: 'hsk.autoAdd', value: false });
+      for (const [key, value] of list) tx.objectStore('settings').put({ key, value });
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
     });
     db.close();
-  });
+  }, entries);
+}
+
+/** Spegne l'aggiunta automatica delle parole HSK per i test che partono da un archivio vuoto e contano i lemmi. */
+export async function disableHskAutoAdd(page: Page): Promise<void> {
+  await putSettings(page, [['hsk.autoAdd', false]]);
+}
+
+/** Spegne gli accoppiamenti (acceso di default dalla fase 8): un giro conta più carte in una volta sola. */
+export async function disableMatching(page: Page): Promise<void> {
+  await putSettings(page, [['srs.matching', false]]);
 }
