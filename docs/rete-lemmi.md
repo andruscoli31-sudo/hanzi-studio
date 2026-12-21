@@ -2,7 +2,13 @@
 
 ## Passo 1: collegamenti calcolati (in uso)
 
-Nella scheda lemma, sezione «Rete di parole». I collegamenti si calcolano al volo dall'archivio e non si salvano: nessuna modifica al database, nessuna riga nuova in `events`.
+Tre punti di accesso, tutti senza modifiche al database e senza righe nuove in `events`. I collegamenti si calcolano al volo dall'archivio e non si salvano.
+
+- **Scheda lemma** (`/archivio/lemma/:id`): riepilogo compatto, un conteggio per tipo, e il pulsante «Apri la rete». Non elenca le parole, per non occupare spazio.
+- **Pagina albero** (`/archivio/lemma/:id/rete`, `RelationTreePage` e `RelationTree`): la parola al centro; i vicini si aprono un livello alla volta con «Mostra legami» / «Nascondi». Filtri per tipo (pulsanti con `aria-pressed`, «Tutti» per ripristinare). Ogni collegamento è una freccia colorata con i chip del tipo. «Centra» rende un vicino la radice, «Scheda» apre la scheda. Un percorso non torna su parole già nel ramo.
+- **Scheda del mazzo di carte** (durante lo studio): pulsante «Rete» accanto ad «Approfondisci», che apre lo stesso albero in un pannello (`RelationSheet`, Esc chiude).
+
+I colori dei tipi stanno in `src/features/archive/networkColors.ts` (un modulo senza componenti, per il refresh veloce di Vite).
 
 Tipi di collegamento (`src/core/relations.ts`):
 
@@ -22,8 +28,8 @@ Decisioni:
 - **Campo semantico = tag `campo:…`**, non una tabella a parte. Un campo è un gruppo di parole, e il tag lo esprime già senza nuove strutture.
 - Una parola può comparire in più gruppi: la rete è un insieme di collegamenti, non una classificazione.
 - Solo lemmi attivi (non archiviati). Il lemma stesso è escluso.
-- I componenti vengono dall'indice dell'etimologia, caricato solo quando si apre la sezione (`src/data/etymologyIndex.ts`). Mentre carica, la sezione mostra i gruppi che non dipendono dall'indice.
-- Tutti i gruppi hanno un colore fisso per tipo, dai colori di competenza e di sezione già presenti nei token CSS.
+- I componenti vengono dall'indice dell'etimologia, caricato solo quando si apre la scheda, l'albero o il pannello (`src/data/etymologyIndex.ts`). Mentre carica, mostra «Caricamento».
+- Ogni tipo ha un colore fisso, dai colori di competenza e di sezione già presenti nei token CSS.
 
 Limiti noti:
 

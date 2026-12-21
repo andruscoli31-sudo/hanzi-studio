@@ -131,3 +131,36 @@ export function networkOf(
     links: (buckets.get(kind) ?? []).sort(collator),
   }));
 }
+
+/** Un vicino di una parola: il lemma e i tipi di collegamento che lo legano alla parola. */
+export interface Neighbour {
+  lemma: Lemma;
+  kinds: NetworkKind[];
+}
+
+/**
+ * Vicini di una parola, con i tipi di collegamento che li legano. Con `allowed` si tengono solo i tipi scelti;
+ * un vicino che resta senza tipi esce. Ordine: prima i vicini con più legami, poi per pronuncia.
+ */
+export function neighboursOf(
+  target: NetworkItem,
+  others: readonly NetworkItem[],
+  lookup: ComponentLookup,
+  allowed?: ReadonlySet<NetworkKind>,
+): Neighbour[] {
+  const byId = new Map<string, Neighbour>();
+  for (const group of networkOf(target, others, lookup)) {
+    if (allowed && !allowed.has(group.kind)) continue;
+    for (const link of group.links) {
+      const entry = byId.get(link.lemma.id) ?? { lemma: link.lemma, kinds: [] };
+      if (!entry.kinds.includes(group.kind)) entry.kinds.push(group.kind);
+      byId.set(link.lemma.id, entry);
+    }
+  }
+  return [...byId.values()].sort(
+    (a, b) =>
+      b.kinds.length - a.kinds.length ||
+      plainOf(a.lemma).localeCompare(plainOf(b.lemma)) ||
+      a.lemma.simplified.localeCompare(b.lemma.simplified),
+  );
+}

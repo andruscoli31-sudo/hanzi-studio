@@ -54,35 +54,83 @@ test('la scheda mostra le parole collegate per componente, carattere e pronuncia
     });
   }, WORDS);
 
+  // La scheda mostra solo il riepilogo: per 河 un collegamento per componente semantico e per campo.
   await page.goto('/archivio/lemma/w-he');
   const section = page.getByRole('region', { name: 'Rete di parole' });
   await expect(section).toBeVisible();
+  const summary = section.locator('.network__summary');
+  await expect(summary).toContainText('Stesso componente semantico');
+  await expect(summary).toContainText('Stesso campo');
+  await section.getByRole('link', { name: 'Apri la rete' }).click();
+  await expect(page).toHaveURL(/\/archivio\/lemma\/w-he\/rete$/);
 
-  // 河 e 海 hanno lo stesso componente semantico 氵; 洗 pure.
-  const semantic = section.locator('.network__group--sameSemantic');
-  await expect(semantic.getByRole('link', { name: /海/ })).toBeVisible();
-  await expect(semantic.getByRole('link', { name: /洗/ })).toBeVisible();
-  // Il campo semantico è il tag campo:, senza prefisso.
+  // Albero: la radice è 河 e si apre da sola con i suoi vicini; «Nascondi» chiude il ramo.
+  const tree = page.getByRole('region', { name: 'Rete di parole' });
   await expect(
-    section.locator('.network__group--sameField').getByRole('link', { name: /海/ }),
+    tree.locator('.rtree__node--root > .rtree__card .rtree__hanzi'),
+  ).toHaveText('河');
+  await expect(tree.locator('.rtree__child')).toHaveCount(2);
+  await tree
+    .locator('.rtree__node--root')
+    .getByRole('button', { name: 'Nascondi' })
+    .click();
+  await expect(tree.locator('.rtree__child')).toHaveCount(0);
+  await tree
+    .locator('.rtree__node--root')
+    .getByRole('button', { name: 'Mostra legami' })
+    .click();
+  await expect(tree.locator('.rtree__child')).toHaveCount(2);
+  await expect(
+    tree.locator('.rtree__child .rtree__hanzi', { hasText: '海' }),
   ).toBeVisible();
-  // Il carattere in comune porta a 学生 solo dalla sua scheda.
+  await expect(
+    tree.locator('.rtree__child .rtree__hanzi', { hasText: '洗' }),
+  ).toBeVisible();
+
+  // Filtro: spento «Stesso componente semantico», 洗 (solo quel legame) sparisce, 海 resta per il campo.
+  await tree.getByRole('button', { name: /Stesso componente semantico/ }).click();
+  await expect(
+    tree.getByRole('button', { name: /Stesso componente semantico/ }),
+  ).toHaveAttribute('aria-pressed', 'false');
+  await expect(tree.locator('.rtree__child')).toHaveCount(1);
+  await expect(
+    tree.locator('.rtree__child .rtree__hanzi', { hasText: '海' }),
+  ).toBeVisible();
+  await tree.getByRole('button', { name: 'Tutti' }).click();
+  await expect(tree.locator('.rtree__child')).toHaveCount(2);
+
+  // Centra su 海: la pagina cambia radice e l'indirizzo segue.
+  await tree
+    .locator('.rtree__child', { hasText: '海' })
+    .first()
+    .getByRole('button', { name: 'Centra' })
+    .click();
+  await expect(page).toHaveURL(/\/archivio\/lemma\/w-hai\/rete$/);
+  await expect(
+    tree.locator('.rtree__node--root > .rtree__card .rtree__hanzi'),
+  ).toHaveText('海');
+
+  // Il carattere in comune: 学 ha il riepilogo «Stesso carattere» (学生).
   await page.goto('/archivio/lemma/w-xue');
   await expect(
-    page
-      .getByRole('region', { name: 'Rete di parole' })
-      .getByRole('link', { name: /学生/ }),
-  ).toBeVisible();
+    page.getByRole('region', { name: 'Rete di parole' }).locator('.network__summary'),
+  ).toContainText('Stesso carattere');
 
-  // 买 e 卖: stessa sillaba, toni diversi.
-  await page.goto('/archivio/lemma/w-mai');
+  // 买 e 卖: stessa sillaba, toni diversi, con il legame colorato come chip.
+  await page.goto('/archivio/lemma/w-mai/rete');
+  const maiTree = page.getByRole('region', { name: 'Rete di parole' });
   await expect(
-    page.locator('.network__group--sameSyllables').getByRole('link', { name: /卖/ }),
+    maiTree
+      .locator('.rtree__child', { hasText: '卖' })
+      .locator('.rtree__kind', { hasText: 'Stessa pronuncia, tono diverso' }),
   ).toBeVisible();
 
-  // Il collegamento porta alla scheda della parola.
-  await page.goto('/archivio/lemma/w-he');
-  await section.getByRole('link', { name: /海/ }).first().click();
-  await expect(page).toHaveURL(/\/archivio\/lemma\/w-hai$/);
-  await expect(page.getByRole('heading', { level: 1, name: '海' })).toBeVisible();
+  // Dall'albero si apre la scheda della parola.
+  await maiTree
+    .locator('.rtree__child', { hasText: '卖' })
+    .first()
+    .getByRole('link', { name: 'Scheda' })
+    .click();
+  await expect(page).toHaveURL(/\/archivio\/lemma\/w-mai2$/);
+  await expect(page.getByRole('heading', { level: 1, name: '卖' })).toBeVisible();
 });
