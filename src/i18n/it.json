@@ -891,7 +891,7 @@
       "title": "Relazioni di base",
       "hint": "Coppie di parole comuni (contrari, sinonimi, derivati, confuse) scritte per il progetto. Non sono verificate su un dizionario: chi studia le controlla. Entrano solo le coppie tra parole già presenti nell’archivio.",
       "button": "Importa relazioni di base",
-      "result": "Create {{created}} relazioni. Saltate {{missing}} coppie senza parole in archivio e {{duplicates}} doppioni.",
+      "result": "Relazioni create: {{created}}. Saltate: {{missing}} coppie senza parole in archivio e {{duplicates}} doppioni.",
       "wiktHint": "Coppie tratte dall’edizione cinese di Wiktionary (CC BY-SA 4.0), solo tra parole del vocabolario HSK 3.0. Sono approssimative: alcuni sinonimi non sono esatti. Si importano a mano e restano segnate con la fonte.",
       "wiktButton": "Importa da Wiktionary cinese (CC BY-SA)"
     }
