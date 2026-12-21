@@ -329,6 +329,7 @@ describe('migrazioni dello schema', () => {
     const snap = await repo.snapshot({ includeMedia: false });
     const old = {
       ...snap,
+      formatVersion: 1,
       schemaVersion: 4,
       data: { ...snap.data, lemmas: [lemma('l1', '书', 2), lemma('l2', '水', null)] },
     };
@@ -342,7 +343,11 @@ describe('migrazioni dello schema', () => {
     expect(intact(await repo.db.lemmas.get('l2'))).toEqual(lemma('l2', '水', null));
     // Un backup della v5 resta com'è: lì il livello è già HSK 3.0.
     await repo.restoreSnapshot(
-      { ...snap, data: { ...snap.data, lemmas: [lemma('l1', '书', 2)] } } as never,
+      {
+        ...snap,
+        formatVersion: 1,
+        data: { ...snap.data, lemmas: [lemma('l1', '书', 2)] },
+      } as never,
       'file',
     );
     expect((await repo.db.lemmas.get('l1'))?.hskLevel).toBe(2);
@@ -382,7 +387,10 @@ describe('migrazioni dello schema', () => {
     const snap = await repo.snapshot({ includeMedia: false });
     const { texts: _texts, ...oldData } = snap.data;
     void _texts;
-    await repo.restoreSnapshot({ ...snap, schemaVersion: 5, data: oldData }, 'file');
+    await repo.restoreSnapshot(
+      { ...snap, formatVersion: 1, schemaVersion: 5, data: oldData },
+      'file',
+    );
     expect(await repo.listTexts()).toHaveLength(1);
   });
 

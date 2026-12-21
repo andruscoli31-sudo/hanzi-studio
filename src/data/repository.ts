@@ -24,6 +24,8 @@ import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
 import type { SearchParams } from '../core/search';
 import type { ListeningOutcome } from '../core/listening';
 import type { AudioMeta } from '../core/audio';
+import type { RestorePreview } from '../core/archiveBackup';
+import type { SafetyCopyInfo, SafetyCopyReason } from './safetyCopies';
 import type { GrammarOutcome, GrammarReview, GrammarState } from '../core/grammar';
 import type { ExternalWord, LemmaRelation, SavedRelationKind } from '../core/model';
 import type { SeedPair } from '../core/relationSeed';
@@ -230,12 +232,32 @@ export interface ArchiveRepository {
 
   // Import, export, backup
   exportCsv(): Promise<string>;
-  exportJson(): Promise<ArchiveSnapshot>;
-  /** Istantanea per backup ed export: gli audio sono sempre solo metadati (fase 7b). */
+  /** Export JSON completo. Gli audio sono solo metadati, a meno di chiedere anche i file con `includeMedia`. */
+  exportJson(options?: { includeMedia?: boolean }): Promise<ArchiveSnapshot>;
+  /** Istantanea in formato 2; con `includeMedia` contiene anche i file audio (copie di sicurezza, export con gli audio). */
   snapshot(options: { includeMedia: boolean }): Promise<ArchiveSnapshot>;
   previewCsvImport(text: string): Promise<ImportPlan>;
   applyCsvImport(plan: ImportPlan): Promise<ImportPlan>;
+  /**
+   * Controlla un backup (testo del file o oggetto già letto) e lo confronta con l'archivio, senza scrivere.
+   * Solleva `BackupFormatError` se non è valido.
+   */
+  previewRestore(
+    source: unknown,
+  ): Promise<{ snapshot: ArchiveSnapshot; preview: RestorePreview }>;
+  /** Ricontrolla il backup e sostituisce l'archivio in una sola transazione. Gli eventi locali restano tutti. */
   restoreSnapshot(snapshot: ArchiveSnapshot, source: string): Promise<void>;
+
+  // Copie di sicurezza su questo dispositivo: si cancellano solo su richiesta
+  createSafetyCopy(
+    reason: SafetyCopyReason,
+  ): Promise<{ info: SafetyCopyInfo; text: string }>;
+  /** Dalla più recente; comprende la copia unica delle versioni precedenti dell'app. */
+  listSafetyCopies(): Promise<SafetyCopyInfo[]>;
+  readSafetyCopy(id: string): Promise<string | null>;
+  deleteSafetyCopy(id: string): Promise<void>;
+  /** Identificativo di questo dispositivo (per i metadati dei backup remoti). */
+  getDeviceId(): Promise<string>;
 
   // Import dalla vecchia app Hanzi SRS (fase 4)
   /** Anteprima: calcola cosa verrebbe importato, senza scrivere. */

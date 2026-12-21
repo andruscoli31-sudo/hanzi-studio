@@ -87,7 +87,7 @@ describe('grammatica nel repository', () => {
     await other.restoreSnapshot(snap, 'test');
     expect((await other.listGrammarStates())[0].structureId).toBe('le');
 
-    const old = { ...snap, data: { ...snap.data } };
+    const old = { ...snap, formatVersion: 1 as const, data: { ...snap.data } };
     delete old.data.grammarStates;
     delete old.data.grammarReviews;
     await repo.restoreSnapshot(old, 'test');
