@@ -2363,5 +2363,9 @@
     "needChoice": "Choose at least one kind of link or a tag.",
     "done": "Links created: {{created}}. Already present: {{existing}}.",
     "tagDone": "Tag “{{tag}}” added to both words."
+  },
+  "shellTheme": {
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
   }
 }

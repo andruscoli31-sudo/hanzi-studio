@@ -1,11 +1,12 @@
 // Shell dell'app: intestazione (pinyin, impostazioni), navigazione (barra in basso o laterale) e contenuto.
 import { NavLink, Link, Outlet, useMatch } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Settings, Languages } from 'lucide-react';
+import { Settings, Languages, Moon, Sun } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { AREAS } from './areas';
 import { UpdatePrompt } from './UpdatePrompt';
 import { BackupReminder } from './BackupReminder';
+import { useTheme } from './ThemeProvider';
 import { usePreferences } from './PreferencesProvider';
 import { SelectionDraft } from './SelectionDraft';
 
@@ -20,6 +21,12 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
   const inSession = useMatch('/allenamento/sessione') !== null;
   const immersive = forced || inSession;
   const { showPinyin, setShowPinyin } = usePreferences();
+  const { preference, setPreference } = useTheme();
+  // Modalità effettiva: con «sistema» si segue il sistema operativo.
+  const systemDark =
+    typeof window !== 'undefined' &&
+    !!window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  const dark = preference === 'dark' || (preference === 'system' && systemDark);
   const section = useSectionTitle();
   return (
     <div className={`shell${immersive ? ' shell--immersive' : ''}`}>
@@ -49,6 +56,16 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
           >
             <Languages aria-hidden="true" />
             <span className="pinyin-toggle__label">{t('pinyin.label')}</span>
+          </button>
+          <button
+            type="button"
+            className="icon-button theme-toggle"
+            aria-pressed={dark}
+            onClick={() => setPreference(dark ? 'light' : 'dark')}
+            aria-label={dark ? t('shellTheme.toLight') : t('shellTheme.toDark')}
+            title={dark ? t('shellTheme.toLight') : t('shellTheme.toDark')}
+          >
+            {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
           </button>
           <Link
             to="/impostazioni"
