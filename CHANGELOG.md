@@ -5,6 +5,7 @@
 - Copie di sicurezza ripristinabili ed eliminabili da Archivio → Importa / esporta.
 - Export JSON con gli audio, a richiesta e con la dimensione scritta prima.
 - Backup remoto: conservazione per dispositivo e per giorno (richiede `supabase/migrations/0003_backups_device.sql`).
+- Lettura dei file .xlsx con la versione 0.20.3 di SheetJS (pacchetto `@e965/xlsx`), che corregge due vulnerabilità della 0.18.5.
 
 ## Non rilasciato — PR L3: filtri a chip nella sessione
 
