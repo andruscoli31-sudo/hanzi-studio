@@ -29,7 +29,7 @@ Il file è valido se è un oggetto JSON con `dict`, `cards` e `log` come array e
 - file non JSON;
 - JSON che non è un oggetto;
 - sezioni mancanti o con il tipo sbagliato;
-- backup di Hanzi Studio, da ripristinare invece da Impostazioni.
+- backup di Hanzi Studio, da ripristinare invece da Archivio → Importa ed esporta.
 
 Gli elementi illeggibili (non oggetti o senza `id`) si saltano e si contano nel riepilogo.
 

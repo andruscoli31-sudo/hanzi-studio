@@ -1,3 +1,11 @@
+## Non rilasciato — Protezione dei dati (fase 1)
+
+- Ripristino da un file JSON con controlli e anteprima; un file danneggiato o più recente si rifiuta senza toccare l'archivio.
+- Formato di backup 2: materiali dell'IA, preferenze, conteggi e codice di controllo SHA-256. Il formato 1 resta leggibile.
+- Copie di sicurezza ripristinabili ed eliminabili da Archivio → Importa / esporta.
+- Export JSON con gli audio, a richiesta e con la dimensione scritta prima.
+- Backup remoto: conservazione per dispositivo e per giorno (richiede `supabase/migrations/0003_backups_device.sql`).
+
 ## Non rilasciato — PR L3: filtri a chip nella sessione
 
 - Chip di livello HSK (1–6, 7–9) e di stato (nuove, in apprendimento, consolidate); la sessione si ricostruisce con il filtro.
