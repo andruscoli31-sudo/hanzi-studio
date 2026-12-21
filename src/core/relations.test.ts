@@ -4,6 +4,8 @@ import type { Lemma } from './model';
 import {
   choose,
   MAX_NODES,
+  mergeSavedLinks,
+  scatterLayout,
   networkOf,
   neighboursOf,
   type ComponentLookup,
@@ -173,5 +175,55 @@ describe('choose: parole disegnate sulla mappa', () => {
     const out = choose(all, new Set<NetworkKind>(['sameField']));
     expect(out[0]!.lemma.id).toBe('a');
     expect(out.map((x) => x.lemma.id)).toEqual(['a', 'b', 'c']);
+  });
+});
+
+describe('relazioni salvate nella rete', () => {
+  const lemma = (id: string) =>
+    ({
+      id,
+      simplified: id,
+      pinyin: 'x',
+      meaningsIt: [],
+      meaningsEn: [],
+    }) as unknown as Lemma;
+
+  it('mergeSavedLinks aggiunge i vicini salvati in entrambe le direzioni e somma i tipi', () => {
+    const map = new Map([
+      ['a', lemma('a')],
+      ['b', lemma('b')],
+      ['c', lemma('c')],
+    ]);
+    const computed = [{ lemma: lemma('b'), kinds: ['sameSemantic' as const] }];
+    const saved = [
+      { id: 's1', fromId: 'c', toId: 'a', kind: 'antonym' as const },
+      { id: 's2', fromId: 'a', toId: 'b', kind: 'synonym' as const },
+      { id: 's3', fromId: 'b', toId: 'c', kind: 'derived' as const },
+    ];
+    const out = mergeSavedLinks('a', computed, saved, map);
+    const byId = Object.fromEntries(out.map((n) => [n.lemma.id, n.kinds]));
+    expect(byId.c).toEqual(['antonym']);
+    expect(byId.b).toEqual(['sameSemantic', 'synonym']);
+  });
+
+  it('scatterLayout è deterministico, separa i nodi e li tiene fuori dal centro', () => {
+    const ids = Array.from({ length: 12 }, (_, i) => `id-${i}`);
+    const a = scatterLayout(ids);
+    const b = scatterLayout(ids);
+    expect([...a.entries()]).toEqual([...b.entries()]);
+    const pts = [...a.values()];
+    for (const p of pts) {
+      expect(Math.hypot(p.x - 50, p.y - 50)).toBeGreaterThanOrEqual(27.9);
+      expect(p.x).toBeGreaterThanOrEqual(0);
+      expect(p.x).toBeLessThanOrEqual(100);
+    }
+    let closest = Infinity;
+    for (let i = 0; i < pts.length; i++)
+      for (let j = i + 1; j < pts.length; j++)
+        closest = Math.min(
+          closest,
+          Math.hypot(pts[i]!.x - pts[j]!.x, pts[i]!.y - pts[j]!.y),
+        );
+    expect(closest).toBeGreaterThan(10);
   });
 });

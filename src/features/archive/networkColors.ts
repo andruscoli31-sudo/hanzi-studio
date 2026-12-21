@@ -10,4 +10,8 @@ export const KIND_COLOR: Record<NetworkKind, string> = {
   sameField: 'var(--color-accent)',
   sameTag: 'var(--color-text-muted)',
   sameCategory: 'var(--sec-stats)',
+  synonym: 'var(--comp-writing)',
+  antonym: 'var(--comp-grammar)',
+  derived: 'var(--comp-production)',
+  confusable: 'var(--sec-drafts)',
 };

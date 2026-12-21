@@ -86,10 +86,24 @@ test('la scheda mostra le parole collegate per componente, carattere e pronuncia
     /rmap__node--dim/,
   );
 
-  // Toccare 海 la rende il nuovo centro: l'indirizzo segue.
+  // Toccare 海 la ingrandisce e apre il pannello; «Rendi centro» la porta al centro (l'indirizzo segue).
   await map.getByRole('button', { name: /海/ }).click();
+  await expect(map.getByRole('button', { name: /海/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await map.getByRole('button', { name: 'Rendi centro' }).click();
   await expect(page).toHaveURL(/\/archivio\/lemma\/w-hai\/rete$/);
   await expect(map.locator('.rmap__centre .rmap__hanzi')).toHaveText('海');
+
+  // Legame salvato a mano: 河 → 海 come contrario, poi rimosso (archiviato, non cancellato).
+  await page.goto('/archivio/lemma/w-he/rete');
+  const linked = page.getByRole('region', { name: 'Rete di parole' });
+  await linked.getByRole('button', { name: /海/ }).click();
+  await linked.getByRole('button', { name: 'Contrario' }).click();
+  await expect(linked.locator('.rmap__saved')).toContainText('Contrario');
+  await linked.getByRole('button', { name: 'Rimuovi questo legame' }).click();
+  await expect(linked.locator('.rmap__saved')).toHaveCount(0);
 
   // 学 ha il riepilogo «Stesso carattere» (学生).
   await page.goto('/archivio/lemma/w-xue');

@@ -5015,21 +5015,27 @@ main,
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 2px;
+  gap: 1px;
   text-align: center;
-  padding: var(--space-2);
-  min-width: 84px;
-  border-radius: 14px;
+  padding: var(--space-1) var(--space-2);
+  min-width: 58px;
+  border-radius: 12px;
   background: var(--color-surface);
   border: 2px solid var(--net, var(--color-border-strong));
   transition:
     opacity 180ms ease,
+    transform 180ms ease,
     box-shadow 180ms ease;
 }
 .rmap__node {
   cursor: pointer;
   font: inherit;
   color: inherit;
+}
+.rmap__node--selected {
+  transform: translate(-50%, -50%) scale(1.45);
+  z-index: 2;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.18);
 }
 .rmap__node:hover,
 .rmap__node:focus-visible {
@@ -5047,11 +5053,11 @@ main,
   z-index: 1;
 }
 .rmap__hanzi {
-  font-size: 1.6rem;
+  font-size: 1.25rem;
   line-height: 1;
 }
 .rmap__centre .rmap__hanzi {
-  font-size: 2.4rem;
+  font-size: 2.6rem;
 }
 .rmap__pinyin {
   font-size: 0.8rem;
@@ -5077,4 +5083,37 @@ main,
 }
 .rmap__hint {
   margin-top: var(--space-5);
+}
+.rmap__panel {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+.rmap__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.rmap__addLabel {
+  margin: 0;
+}
+.rmap__saved {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+}
+.rmap__saved li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.rmap__error {
+  color: var(--color-accent);
+  margin: 0;
+}
+.rmap__showing,
+.rmap__hint {
+  text-align: center;
 }

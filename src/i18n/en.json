@@ -2276,7 +2276,11 @@
       "sameSyllables": "Same sound, different tone",
       "sameField": "Same field",
       "sameTag": "Same tags",
-      "sameCategory": "Same category"
+      "sameCategory": "Same category",
+      "synonym": "Synonym",
+      "antonym": "Antonym",
+      "derived": "Derived",
+      "confusable": "Easily confused with"
     },
     "summaryLabel": "{{count}} links",
     "openTree": "Open the network",
@@ -2292,6 +2296,15 @@
     "noneFiltered": "No links with the chosen filters.",
     "close": "Close",
     "mapHint": "Tap a word to make it the centre. Filters highlight one kind of link.",
-    "showing": "Showing {{shown}} of {{total}} words. Pick a filter to see one kind of link."
+    "showing": "Showing {{shown}} of {{total}} words. Pick a filter to see one kind of link.",
+    "addRelation": "Link as",
+    "removeRelation": "Remove this link",
+    "relationExists": "This link already exists",
+    "relationSaved": "Link saved",
+    "selectHint": "Tap a word to enlarge it and link it to the centre.",
+    "makeCentre": "Make centre",
+    "savedBy": "Saved by hand",
+    "noSaved": "No saved links.",
+    "relationFailed": "Could not save. Try again."
   }
 }
