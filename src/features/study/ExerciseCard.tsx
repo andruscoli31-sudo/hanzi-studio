@@ -1,3 +1,4 @@
+import { playUiSound } from '../../core/uiSounds';
 // Scheda di un esercizio: domanda, opzioni, risposta rivelata e spiegazione, per ciascuna delle modalità.
 import { meaningText } from '../../core/lemmaText';
 import { Check, X } from 'lucide-react';
@@ -277,7 +278,10 @@ export function ExerciseCard({
                   lang={competency === 'pinyin' ? undefined : 'zh-Hans'}
                   disabled={answered}
                   aria-keyshortcuts={String(i + 1)}
-                  onClick={() => onChoose(o)}
+                  onClick={() => {
+                    playUiSound(o.correct ? 'correct' : 'wrong');
+                    onChoose(o);
+                  }}
                 >
                   <span className="exercise__key" aria-hidden="true">
                     {i + 1}

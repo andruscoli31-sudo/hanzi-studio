@@ -1,3 +1,4 @@
+import { UiSoundsProvider } from './UiSoundsProvider';
 // Radice dell'app: servizi dati, provider globali e route delle cinque aree, dell'archivio e delle impostazioni.
 import { useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
@@ -46,6 +47,7 @@ export function App() {
 
   return (
     <ThemeProvider>
+      <UiSoundsProvider />
       <PreferencesProvider>
         <DataProvider services={services}>
           <SettingsValuesProvider>
