@@ -2,9 +2,12 @@
 import { describe, expect, it } from 'vitest';
 import type { Lemma } from './model';
 import {
+  choose,
+  MAX_NODES,
   networkOf,
   neighboursOf,
   type ComponentLookup,
+  type Neighbour,
   type NetworkItem,
   type NetworkKind,
 } from './relations';
@@ -141,5 +144,34 @@ describe('neighboursOf', () => {
     expect(
       neighboursOf(items2[0]!, items2, lookup).some((x) => x.lemma.id === water.id),
     ).toBe(false);
+  });
+});
+
+describe('choose: parole disegnate sulla mappa', () => {
+  const n = (id: string, kinds: NetworkKind[]) =>
+    ({ lemma: { id } as never, kinds }) as Neighbour;
+
+  it('non disegna più di MAX_NODES e mette per ultimi i tipi ampi', () => {
+    const many = Array.from({ length: 40 }, (_, i) => n(`c${i}`, ['sameCategory']));
+    const specific = [n('s1', ['sameSemantic']), n('s2', ['homophone'])];
+    const out = choose([...many, ...specific], new Set());
+    expect(out.length).toBe(MAX_NODES);
+    expect(
+      out
+        .slice(0, 2)
+        .map((x) => x.lemma.id)
+        .sort(),
+    ).toEqual(['s1', 's2']);
+  });
+
+  it('con un filtro attivo mostra prima le evidenziate, poi completa con le attenuate', () => {
+    const all = [
+      n('a', ['sameField']),
+      n('b', ['sameSemantic']),
+      n('c', ['sameSemantic']),
+    ];
+    const out = choose(all, new Set<NetworkKind>(['sameField']));
+    expect(out[0]!.lemma.id).toBe('a');
+    expect(out.map((x) => x.lemma.id)).toEqual(['a', 'b', 'c']);
   });
 });

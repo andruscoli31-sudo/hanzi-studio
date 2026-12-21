@@ -2291,6 +2291,7 @@
     "backToCard": "Torna alla scheda",
     "noneFiltered": "Nessun collegamento con i filtri scelti.",
     "close": "Chiudi",
-    "mapHint": "Tocca una parola per renderla il centro. I filtri evidenziano un tipo di collegamento."
+    "mapHint": "Tocca una parola per renderla il centro. I filtri evidenziano un tipo di collegamento.",
+    "showing": "Mostrate {{shown}} parole su {{total}}. Scegli un filtro per vedere un tipo di collegamento."
   }
 }

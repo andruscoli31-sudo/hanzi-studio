@@ -164,3 +164,26 @@ export function neighboursOf(
       a.lemma.simplified.localeCompare(b.lemma.simplified),
   );
 }
+
+/** Parole disegnate al massimo: oltre questo numero la mappa diventa illeggibile. */
+export const MAX_NODES = 16;
+/** Tipi troppo ampi (stessa categoria, stessi tag): finiscono ultimi nella scelta. */
+const BROAD: ReadonlySet<NetworkKind> = new Set(['sameTag', 'sameCategory']);
+
+function byStrength(a: Neighbour, b: Neighbour): number {
+  const specific = (n: Neighbour) => (n.kinds.some((k) => !BROAD.has(k)) ? 1 : 0);
+  return specific(b) - specific(a) || b.kinds.length - a.kinds.length;
+}
+
+/**
+ * Sceglie le parole da disegnare. Con un filtro attivo mostra prima quelle evidenziate,
+ * poi completa con alcune attenuate, così il contrasto resta visibile.
+ */
+export function choose(all: Neighbour[], picked: ReadonlySet<NetworkKind>): Neighbour[] {
+  const sorted = [...all].sort(byStrength);
+  if (picked.size === 0) return sorted.slice(0, MAX_NODES);
+  const hit = sorted.filter((n) => n.kinds.some((k) => picked.has(k)));
+  const miss = sorted.filter((n) => !n.kinds.some((k) => picked.has(k)));
+  const shownHit = hit.slice(0, MAX_NODES);
+  return [...shownHit, ...miss.slice(0, MAX_NODES - shownHit.length)];
+}

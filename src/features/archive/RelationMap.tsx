@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Pinyin } from '../../app/Pinyin';
 import { meaningText } from '../../core/lemmaText';
 import {
+  choose,
   neighboursOf,
   NETWORK_KINDS,
   type Neighbour,
@@ -62,13 +63,14 @@ export function RelationMap({
     const all = neighboursOf(root, items, lookup);
     const counts = new Map<NetworkKind, number>();
     for (const n of all) for (const k of n.kinds) counts.set(k, (counts.get(k) ?? 0) + 1);
-    return { root, placed: place(all), counts };
+    return { root, all, counts };
   }, [items, lookup, centreId]);
 
   if (items === undefined) return <p>{t('common.loading')}</p>;
   if (model === null || model === undefined) return <p>{t('lemma.notFound')}</p>;
 
-  const { root, placed, counts } = model;
+  const { root, all, counts } = model;
+  const placed = place(choose(all, picked));
   const present = NETWORK_KINDS.filter((k) => counts.has(k));
   const highlighting = picked.size > 0;
   const matches = (kinds: NetworkKind[]) =>
@@ -116,6 +118,11 @@ export function RelationMap({
       </div>
 
       {present.length === 0 && <p className="muted">{t('network.empty')}</p>}
+      {all.length > placed.length && (
+        <p className="muted rmap__showing">
+          {t('network.showing', { shown: placed.length, total: all.length })}
+        </p>
+      )}
 
       <div className="rmap__stage">
         <svg className="rmap__lines" viewBox="0 0 100 100" aria-hidden="true">

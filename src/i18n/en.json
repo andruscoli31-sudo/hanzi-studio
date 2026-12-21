@@ -2291,6 +2291,7 @@
     "backToCard": "Back to the card",
     "noneFiltered": "No links with the chosen filters.",
     "close": "Close",
-    "mapHint": "Tap a word to make it the centre. Filters highlight one kind of link."
+    "mapHint": "Tap a word to make it the centre. Filters highlight one kind of link.",
+    "showing": "Showing {{shown}} of {{total}} words. Pick a filter to see one kind of link."
   }
 }
