@@ -886,7 +886,13 @@
     "previewTruncated": "Sono mostrate le prime {{count}} righe; il report completo è scaricabile dopo l'import.",
     "confirm": "Conferma l'import",
     "done": "Import completato",
-    "downloadReport": "Scarica il report (CSV)"
+    "downloadReport": "Scarica il report (CSV)",
+    "seed": {
+      "title": "Relazioni di base",
+      "hint": "Coppie di parole comuni (contrari, sinonimi, derivati, confuse) scritte per il progetto. Non sono verificate su un dizionario: chi studia le controlla. Entrano solo le coppie tra parole già presenti nell’archivio.",
+      "button": "Importa relazioni di base",
+      "result": "Create {{created}} relazioni. Saltate {{missing}} coppie senza parole in archivio e {{duplicates}} doppioni."
+    }
   },
   "storage": {
     "title": "Memoria del dispositivo",

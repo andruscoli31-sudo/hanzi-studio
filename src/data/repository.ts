@@ -26,6 +26,7 @@ import type { ListeningOutcome } from '../core/listening';
 import type { AudioMeta } from '../core/audio';
 import type { GrammarOutcome, GrammarReview, GrammarState } from '../core/grammar';
 import type { LemmaRelation, SavedRelationKind } from '../core/model';
+import type { SeedPair } from '../core/relationSeed';
 import type { StudyData } from '../core/studyQueue';
 import type { HomeProgress } from '../core/homeProgress';
 import type { HskAutoAddSummary } from '../core/hskAuto';
@@ -293,6 +294,11 @@ export interface ArchiveRepository {
   addLemmaRelation(input: AddLemmaRelationInput): Promise<LemmaRelation>;
   /** Archivia una relazione (resta nel log) ed evento `relation.archive`. */
   archiveLemmaRelation(id: string): Promise<void>;
+  /** Importa coppie di una base: solo parole già presenti, senza doppioni. Restituisce i conteggi. */
+  importRelationSeed(
+    pairs: readonly SeedPair[],
+    source: string,
+  ): Promise<{ created: number; missing: number; duplicates: number }>;
 
   // Lista HSK 3.0 (R2)
   /** Completa stato e livello dei lemmi che non li hanno (ripristini, backup vecchi). Restituisce quanti ne ha cambiati. */

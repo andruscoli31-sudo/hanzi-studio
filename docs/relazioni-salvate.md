@@ -8,12 +8,20 @@
 - **Mappa:** centro grande; vicini più piccoli disposti in modo deterministico (dipende dall'id, non cambia a ogni visita); toccare un vicino lo ingrandisce e lo collega al centro con una freccia del colore del tipo; «Rendi centro» ricentra la mappa.
 - **Limite di vista:** al massimo 16 parole disegnate; categoria e tag per ultimi.
 
-## Stato delle fonti
+## Base di relazioni
 
-- **Dataset di sinonimi e contrari cinesi:** non ancora scelto. Verifica fatta: nessun dataset cinese con licenza MIT, CC0 o CC BY trovato con una ricerca. Candidati da valutare: Wiktionary via kaikki.org (CC BY-SA, da verificare la copertura cinese); Chinese Open Wordnet (licenza da verificare nel file LICENSE del repository).
-- **Importazione:** non ancora realizzata. Va fatta quando il dataset è scelto e la sua licenza verificata sul file di origine.
+- **Origine:** `src/core/relationSeedData.ts`, circa 40 coppie di parole comuni (contrari, sinonimi, derivati, parole confuse). Sono state scritte per il progetto dall'assistente, **non estratte da un dizionario**. Non sono verificate: chi studia le controlla.
+- **Licenza:** nessuna fonte esterna è copiata; i contenuti sono scritti per il progetto. Da rivedere se si preferisce una fonte con licenza esplicita.
+- **Importazione:** pagina Importa/Esporta, sezione «Relazioni di base». Entrano solo le coppie tra parole già presenti nell'archivio; i doppioni vengono saltati. La fonte salvata è `base-curata-da-verificare`.
+
+## Fonti esterne verificate (esito)
+
+- **Wiktionary via kaikki.org (CC BY-SA):** non raggiungibile da questa sessione. Non scaricato.
+- **Chinese Open Wordnet (bond-lab/cow):** repository non accessibile da questa sessione.
+- **Pacchetto PyPI `synonyms`:** licenza Chunsong, non un'open license standard. Non usato.
+- **Pacchetto npm `synonyms`:** dizionario inglese, non cinese. Non usato.
 
 ## Prossimi passi
 
-1. Scelta e verifica del dataset (licenza sul file, copertura, formato).
-2. Importazione con `source` = nome del dataset, attribuzione in `docs/` e nell'app.
+1. Dataset esterno con licenza verificata (kaikki.org o cow), quando la sessione può raggiungerlo o il file viene fornito.
+2. Revisione delle coppie della base da parte di chi studia.

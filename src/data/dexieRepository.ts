@@ -30,6 +30,7 @@ import { getLoadedHskIndex, loadHskIndex } from './hskList';
 import { normalizeTagName, SAVED_RELATION_KINDS } from '../core/model';
 import { COMPETENCIES } from '../core/model';
 import type { LemmaRelation } from '../core/model';
+import { planSeedImport, type SeedPair } from '../core/relationSeed';
 import type {
   ArchiveEvent,
   ArchiveSnapshot,
@@ -2139,6 +2140,25 @@ export class DexieArchiveRepository implements ArchiveRepository {
       });
     });
     this.notify();
+  }
+
+  async importRelationSeed(
+    pairs: readonly SeedPair[],
+    source: string,
+  ): Promise<{ created: number; missing: number; duplicates: number }> {
+    const lemmas = (await this.db.lemmas.toArray())
+      .filter((l) => !l.archived)
+      .map((l) => ({ id: l.id, simplified: l.simplified }));
+    const existing = (await this.db.lemmaRelations.toArray()).filter((r) => !r.archived);
+    const plan = planSeedImport(pairs, lemmas, existing);
+    for (const rel of plan.toCreate) {
+      await this.addLemmaRelation({ ...rel, source });
+    }
+    return {
+      created: plan.toCreate.length,
+      missing: plan.missing,
+      duplicates: plan.duplicates,
+    };
   }
 
   async listAiItems(section: string): Promise<AiItemRecord[]> {

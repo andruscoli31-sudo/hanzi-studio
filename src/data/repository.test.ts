@@ -311,3 +311,20 @@ describe('relazioni salvate', () => {
     expect(snapshot.data.lemmaRelations?.map((r) => r.id)).toEqual([r1.id]);
   });
 });
+
+describe('base di relazioni', () => {
+  it('importa solo le coppie con parole presenti, senza doppioni, e la seconda importazione non duplica', async () => {
+    await repo.createLemma(input({ simplified: '大', pinyin: 'da4', tags: [] }));
+    await repo.createLemma(input({ simplified: '小', pinyin: 'xiao3', tags: [] }));
+    const pairs = [
+      { from: '大', to: '小', kind: 'antonym' as const },
+      { from: '大', to: '猫', kind: 'antonym' as const },
+    ];
+    const first = await repo.importRelationSeed(pairs, 'test');
+    expect(first).toEqual({ created: 1, missing: 1, duplicates: 0 });
+    const second = await repo.importRelationSeed(pairs, 'test');
+    expect(second).toEqual({ created: 0, missing: 1, duplicates: 1 });
+    const saved = await repo.listLemmaRelations();
+    expect(saved.map((r) => r.source)).toEqual(['test']);
+  });
+});
