@@ -46,6 +46,13 @@ const manual = [
     kind: 'dato',
   },
   {
+    name: 'Wiktionary edizione cinese (coppie sinonimo e contrario, estrazione kaikki.org)',
+    version: 'estrazione 2026-10-01',
+    license: 'CC BY-SA 4.0 (Wiktionary, materiale derivato sotto la stessa licenza)',
+    url: 'https://kaikki.org/dictionary/rawdata.html',
+    kind: 'dato',
+  },
+  {
     name: 'Wikimedia Commons (immagini delle parole)',
     version: '—',
     license: 'licenza e autore mostrati per ogni immagine',

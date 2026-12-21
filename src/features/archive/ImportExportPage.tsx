@@ -8,6 +8,8 @@ import { downloadText, fileStamp } from '../../app/download';
 import { importReportCsv } from '../../core/archiveCsv';
 import type { ImportPlan } from '../../core/archiveCsv';
 import { SEED_RELATIONS, SEED_SOURCE } from '../../core/relationSeedData';
+import type { SeedPair } from '../../core/relationSeed';
+import wiktionaryZh from '../../data/relazioni-wiktionary-zh.json';
 
 const PREVIEW_ROWS = 200;
 
@@ -22,9 +24,9 @@ export function ImportExportPage() {
   const [busy, setBusy] = useState(false);
 
   const [seedNote, setSeedNote] = useState('');
-  const importSeed = async () => {
+  const importSeed = async (pairs: SeedPair[], source: string) => {
     setSeedNote('');
-    const r = await repo.importRelationSeed(SEED_RELATIONS, SEED_SOURCE);
+    const r = await repo.importRelationSeed(pairs, source);
     setSeedNote(
       t('io.seed.result', {
         created: r.created,
@@ -126,9 +128,21 @@ export function ImportExportPage() {
           <button
             type="button"
             className="button button--secondary"
-            onClick={() => void importSeed()}
+            onClick={() => void importSeed(SEED_RELATIONS, SEED_SOURCE)}
           >
             {t('io.seed.button')}
+          </button>
+        </p>
+        <p>{t('io.seed.wiktHint')}</p>
+        <p>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() =>
+              void importSeed(wiktionaryZh.pairs as SeedPair[], 'wiktionary-zh-cc-by-sa')
+            }
+          >
+            {t('io.seed.wiktButton')}
           </button>
         </p>
         {seedNote && <p role="status">{seedNote}</p>}
