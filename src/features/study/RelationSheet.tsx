@@ -1,14 +1,13 @@
-// Albero della rete in sovraimpressione durante il ripasso: la sessione resta aperta sotto, come con Approfondisci.
-import { useEffect, useState } from 'react';
+// Mappa della rete in sovraimpressione durante il ripasso: la sessione resta aperta sotto, come con Approfondisci.
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import type { Lemma } from '../../core/model';
-import { RelationTree } from '../archive/RelationTree';
+import { RelationMap } from '../archive/RelationMap';
 
 export function RelationSheet({ lemma, onClose }: { lemma: Lemma; onClose: () => void }) {
   const { t } = useTranslation();
-  const [root, setRoot] = useState(lemma.id);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
@@ -30,7 +29,7 @@ export function RelationSheet({ lemma, onClose }: { lemma: Lemma; onClose: () =>
         </button>
       </div>
       <div className="rtree-sheet__body">
-        <RelationTree key={root} rootId={root} onCenter={setRoot} />
+        <RelationMap rootId={lemma.id} />
       </div>
     </div>,
     document.body,

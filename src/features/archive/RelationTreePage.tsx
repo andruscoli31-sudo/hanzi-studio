@@ -1,7 +1,7 @@
 // Pagina dell'albero della rete di una parola: indirizzo proprio, si può condividere e tornare alla scheda.
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { RelationTree } from './RelationTree';
+import { RelationMap } from './RelationMap';
 
 export function RelationTreePage() {
   const { t } = useTranslation();
@@ -14,10 +14,10 @@ export function RelationTreePage() {
       </p>
       <h1>{t('network.treeTitle')}</h1>
       <p className="muted">{t('network.treeHint')}</p>
-      <RelationTree
+      <RelationMap
         key={id}
         rootId={id}
-        onCenter={(next) => navigate(`/archivio/lemma/${next}/rete`)}
+        onCenter={(next) => navigate(`/archivio/lemma/${next}/rete`, { replace: true })}
       />
     </article>
   );

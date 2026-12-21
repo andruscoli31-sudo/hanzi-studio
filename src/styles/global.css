@@ -4982,3 +4982,99 @@ main,
   overflow: auto;
   padding: var(--space-4);
 }
+
+/* Mappa radiale della rete (RelationMap): centro, vicini su due anelli, linee colorate, attenuazione dei non evidenziati. */
+.rmap {
+  display: grid;
+  gap: var(--space-3);
+}
+.rmap__stage {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 1 / 1;
+  margin-inline: auto;
+}
+.rmap__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.rmap__line {
+  transition: opacity 180ms ease;
+}
+.rmap__line--dim {
+  opacity: 0.12;
+}
+.rmap__node,
+.rmap__centre {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  text-align: center;
+  padding: var(--space-2);
+  min-width: 84px;
+  border-radius: 14px;
+  background: var(--color-surface);
+  border: 2px solid var(--net, var(--color-border-strong));
+  transition:
+    opacity 180ms ease,
+    box-shadow 180ms ease;
+}
+.rmap__node {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+.rmap__node:hover,
+.rmap__node:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--net) 30%, transparent);
+  outline: none;
+}
+.rmap__node--dim {
+  opacity: 0.28;
+}
+.rmap__centre {
+  min-width: 92px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface-2);
+  border-width: 3px;
+  z-index: 1;
+}
+.rmap__hanzi {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.rmap__centre .rmap__hanzi {
+  font-size: 2.4rem;
+}
+.rmap__pinyin {
+  font-size: 0.8rem;
+}
+.rmap__meaning {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  max-width: 14ch;
+}
+.rmap__dots {
+  display: flex;
+  gap: 3px;
+}
+.rmap__dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--net);
+}
+.rmap__hint,
+.rmap__open {
+  text-align: center;
+}
+.rmap__hint {
+  margin-top: var(--space-5);
+}
