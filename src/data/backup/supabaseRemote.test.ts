@@ -15,9 +15,30 @@ import { BackupScheduler } from './scheduler';
 // Colonne della tabella "backups" lette dalla migrazione SQL versionata.
 const sql = readFileSync('supabase/migrations/0001_backups.sql', 'utf-8');
 const tableBody = sql.slice(sql.indexOf('create table'), sql.indexOf(');'));
-const COLUMNS = [
+const BASE_COLUMNS = [
   ...tableBody.matchAll(/^\s+([a-z_]+)\s+(?:uuid|timestamptz|text|integer|jsonb)/gm),
 ].map((m) => m[1]);
+// …e quelle aggiunte dalla 0003 (dispositivo).
+const sqlDevice = readFileSync('supabase/migrations/0003_backups_device.sql', 'utf-8');
+const ADDED_COLUMNS = [...sqlDevice.matchAll(/add column if not exists ([a-z_]+)/g)].map(
+  (m) => m[1],
+);
+/** Colonne che il server finto conosce: senza la 0003 manca `device_id`. */
+let COLUMNS = [...BASE_COLUMNS, ...ADDED_COLUMNS];
+
+/** Errore come lo dà PostgREST quando una colonna non esiste. */
+class UnknownColumn extends Error {
+  constructor(
+    column: string,
+    readonly code: string,
+  ) {
+    super(
+      code === 'PGRST204'
+        ? `Could not find the '${column}' column of 'backups' in the schema cache`
+        : `column backups.${column} does not exist`,
+    );
+  }
+}
 
 const USER_ID = '11111111-1111-4111-8111-111111111111';
 const b64url = (o: object) => Buffer.from(JSON.stringify(o)).toString('base64url');
@@ -37,6 +58,7 @@ interface Row {
   schema_version: number;
   lemma_count: number;
   payload: unknown;
+  device_id?: string | null;
 }
 
 let server: Server;
@@ -56,9 +78,8 @@ function readBody(req: IncomingMessage): Promise<string> {
 
 function pick(row: Row, select: string | null): Partial<Row> {
   if (!select || select === '*') return row;
-  const cols = select.split(',');
-  for (const c of cols)
-    if (!COLUMNS.includes(c)) throw new Error(`colonna sconosciuta: ${c}`);
+  const cols = select.split(',').map((c) => c.trim());
+  for (const c of cols) if (!COLUMNS.includes(c)) throw new UnknownColumn(c, '42703');
   return Object.fromEntries(cols.map((c) => [c, row[c as keyof Row]]));
 }
 
@@ -98,7 +119,7 @@ beforeAll(async () => {
       if (req.method === 'POST') {
         const body = JSON.parse(await readBody(req));
         for (const k of Object.keys(body))
-          if (!COLUMNS.includes(k)) throw new Error(`colonna sconosciuta: ${k}`);
+          if (!COLUMNS.includes(k)) throw new UnknownColumn(k, 'PGRST204');
         if ('user_id' in body || 'id' in body)
           throw new Error('id e user_id li decide il database');
         const row: Row = {
@@ -117,6 +138,11 @@ beforeAll(async () => {
         const ids = idEq.slice(4, -1).split(',');
         list = list.filter((r) => ids.includes(r.id));
       }
+      const deviceEq = url.searchParams.get('device_id');
+      if (deviceEq) {
+        if (!COLUMNS.includes('device_id')) throw new UnknownColumn('device_id', '42703');
+        list = list.filter((r) => `eq.${r.device_id}` === deviceEq);
+      }
       if (url.searchParams.get('order') === 'created_at.desc') {
         list.sort((a, b) => b.created_at.localeCompare(a.created_at));
       }
@@ -134,7 +160,10 @@ beforeAll(async () => {
         list.map((r) => pick(r, select)),
       );
     } catch (e) {
-      return send(400, { message: (e as Error).message });
+      return send(400, {
+        message: (e as Error).message,
+        code: e instanceof UnknownColumn ? e.code : undefined,
+      });
     }
   });
   await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
@@ -166,7 +195,7 @@ function snapshot(lemmas: number): ArchiveSnapshot {
 
 describe('SupabaseBackupService (client vero, server finto)', () => {
   it('la migrazione SQL definisce le colonne usate dal codice', () => {
-    expect(COLUMNS).toEqual([
+    expect(BASE_COLUMNS).toEqual([
       'id',
       'user_id',
       'created_at',
@@ -175,6 +204,7 @@ describe('SupabaseBackupService (client vero, server finto)', () => {
       'lemma_count',
       'payload',
     ]);
+    expect(ADDED_COLUMNS).toEqual(['device_id']);
   });
 
   it('senza accesso non risulta nessun utente', async () => {
@@ -194,7 +224,7 @@ describe('SupabaseBackupService (client vero, server finto)', () => {
     expect(error).toBeNull();
     expect(await svc.getUser()).toEqual({ email: 'me@example.com' });
 
-    const info = await svc.upload(snapshot(3));
+    const info = await svc.upload(snapshot(3), 'dev-a');
     expect(info).toMatchObject({ appVersion: '0.2.0', lemmaCount: 3 });
     expect(rows[0]).toMatchObject({
       user_id: USER_ID,
@@ -202,7 +232,7 @@ describe('SupabaseBackupService (client vero, server finto)', () => {
       lemma_count: 3,
     });
 
-    for (let i = 0; i < 4; i++) await svc.upload(snapshot(i));
+    for (let i = 0; i < 4; i++) await svc.upload(snapshot(i), 'dev-a');
     const list = await svc.list();
     expect(list).toHaveLength(5);
     expect(list[0].createdAt > list[4].createdAt).toBe(true); // dal più recente
@@ -210,7 +240,7 @@ describe('SupabaseBackupService (client vero, server finto)', () => {
     const fetched = await svc.fetch(info.id);
     expect(fetched.data.lemmas).toHaveLength(3);
 
-    expect(await svc.prune(2)).toBe(3);
+    expect(await svc.prune('dev-a', { keep: 2, keepDays: 0 })).toBe(3);
     expect((await svc.list()).map((b) => b.id)).toEqual(
       list.slice(0, 2).map((b) => b.id),
     );
@@ -221,6 +251,52 @@ describe('SupabaseBackupService (client vero, server finto)', () => {
         (r) => r.auth === `Bearer ${TOKEN}` && r.apikey === 'chiave-anon-di-prova',
       ),
     ).toBe(true);
+  });
+});
+
+describe('backup di più dispositivi (client vero, server finto)', () => {
+  const login = async () => {
+    const svc = new SupabaseBackupService({ url: base, anonKey: 'chiave-anon-di-prova' });
+    const client = await (
+      svc as unknown as { client(): Promise<SupabaseClient> }
+    ).client();
+    await client.auth.setSession({ access_token: TOKEN, refresh_token: 'r' });
+    return svc;
+  };
+  const owners = () => rows.map((r) => r.device_id ?? '—').sort();
+  const rule = { keep: 2, keepDays: 1 };
+
+  it('la pulizia tocca solo le righe del proprio dispositivo', async () => {
+    rows = [];
+    const svc = await login();
+    for (let i = 0; i < 4; i++) {
+      await svc.upload(snapshot(1), 'dev-a');
+      await svc.upload(snapshot(1), 'dev-b');
+    }
+    rows.push({ ...rows[0], id: 'senza-dispositivo', device_id: null });
+    expect((await svc.list()).map((b) => b.deviceId)).toContain('dev-b');
+    expect(await svc.prune('dev-a', rule)).toBe(2);
+    expect(owners()).toEqual(['dev-a', 'dev-a', 'dev-b', 'dev-b', 'dev-b', 'dev-b', '—']);
+  });
+
+  it('senza la colonna sul server il backup funziona e non si cancella nulla', async () => {
+    rows = [];
+    COLUMNS = [...BASE_COLUMNS];
+    try {
+      const svc = await login();
+      for (let i = 0; i < 4; i++) await svc.upload(snapshot(1), 'dev-a');
+      expect((await svc.list()).map((b) => b.deviceId)).toEqual([null, null, null, null]);
+      expect(await svc.prune('dev-a', rule)).toBe(0);
+      expect(rows).toHaveLength(4);
+    } finally {
+      COLUMNS = [...BASE_COLUMNS, ...ADDED_COLUMNS];
+    }
+  });
+
+  it('un altro errore del server non viene scambiato per la colonna mancante', async () => {
+    const svc = await login();
+    failNext = { status: 400, body: { message: 'altro', code: 'PGRST204' } };
+    await expect(svc.upload(snapshot(1), 'dev-a')).rejects.toThrow('altro');
   });
 });
 
@@ -236,8 +312,8 @@ describe('migrazione 0001_backups.sql', () => {
   ];
 
   it('crea o aggiunge ogni colonna usata dal codice di invio', () => {
-    for (const col of USED_COLUMNS) expect(COLUMNS).toContain(col);
-    for (const col of COLUMNS.filter((c) => c !== 'id')) {
+    for (const col of USED_COLUMNS) expect(BASE_COLUMNS).toContain(col);
+    for (const col of BASE_COLUMNS.filter((c) => c !== 'id')) {
       expect(sql).toMatch(new RegExp(`add column if not exists ${col}\\b`));
     }
   });
@@ -278,7 +354,9 @@ describe('messaggi di errore del backup', () => {
   it('senza sessione non invia nulla e lo dice chiaramente', async () => {
     const svc = new SupabaseBackupService(cfg());
     const before = requests.length;
-    await expect(svc.upload(snapshot(1))).rejects.toThrow(/sessione.*assente o scaduta/i);
+    await expect(svc.upload(snapshot(1), 'dev-a')).rejects.toThrow(
+      /sessione.*assente o scaduta/i,
+    );
     expect(
       requests.slice(before).filter((r) => r.path.startsWith('/rest/')),
     ).toHaveLength(0);
@@ -292,7 +370,7 @@ describe('messaggi di errore del backup', () => {
       status: 403,
       body: { message: 'permission denied for table backups', code: '42501' },
     };
-    const err = await svc.upload(snapshot(1)).catch((e: unknown) => e);
+    const err = await svc.upload(snapshot(1), 'dev-a').catch((e: unknown) => e);
     expect(err).toBeInstanceOf(Error);
     expect((err as Error).message).toBe('permission denied for table backups — 42501');
   });
@@ -300,7 +378,7 @@ describe('messaggi di errore del backup', () => {
   it('se il server non è raggiungibile il messaggio dice perché', async () => {
     const svc = new SupabaseBackupService({ url: 'http://127.0.0.1:1', anonKey: 'k' });
     await login(svc);
-    const err = await svc.upload(snapshot(1)).catch((e: unknown) => e);
+    const err = await svc.upload(snapshot(1), 'dev-a').catch((e: unknown) => e);
     expect(err).toBeInstanceOf(Error);
     expect((err as Error).message).not.toContain('[object Object]');
     expect((err as Error).message.length).toBeGreaterThan(5);

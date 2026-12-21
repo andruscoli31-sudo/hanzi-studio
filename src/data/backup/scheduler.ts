@@ -4,7 +4,10 @@ import type { ArchiveRepository } from '../repository';
 import type { RemoteBackupInfo, RemoteBackupService } from './remote';
 
 export const BACKUP_DELAY_MS = 30_000;
+/** Backup conservati per ogni dispositivo: gli ultimi 30… */
 export const BACKUP_KEEP = 30;
+/** …più l'ultimo di ognuno dei 30 giorni più recenti in cui il dispositivo ha fatto un backup. */
+export const BACKUP_KEEP_DAYS = 30;
 /** Primo nuovo tentativo dopo un errore; poi raddoppia fino a 15 minuti. */
 export const RETRY_MS = 60_000;
 export const RETRY_MAX_MS = 15 * 60_000;
@@ -31,6 +34,7 @@ export interface SchedulerOptions {
   delayMs?: number;
   retryMs?: number;
   keep?: number;
+  keepDays?: number;
   isOnline?: () => boolean;
   now?: () => Date;
   setTimer?: (fn: () => void, ms: number) => unknown;
@@ -64,6 +68,7 @@ export class BackupScheduler {
       delayMs: BACKUP_DELAY_MS,
       retryMs: RETRY_MS,
       keep: BACKUP_KEEP,
+      keepDays: BACKUP_KEEP_DAYS,
       // Solo "onLine === false" vale come offline: dove la proprietà manca (per esempio Node) si presume la rete.
       isOnline: () =>
         typeof navigator === 'undefined' ? true : navigator.onLine !== false,
@@ -198,9 +203,11 @@ export class BackupScheduler {
     const changesAtStart = this.changes;
     this.set({ state: 'running', error: null });
     let info: RemoteBackupInfo;
+    let deviceId: string;
     try {
       const snapshot = await this.repo.snapshot({ includeMedia: false });
-      info = await remote.upload(snapshot);
+      deviceId = await this.repo.getDeviceId();
+      info = await remote.upload(snapshot, deviceId);
     } catch (e) {
       // La coda resta salvata; nuovo tentativo con attesa crescente (1, 2, 4… fino a 15 minuti).
       const wait = Math.min(this.opts.retryMs * 2 ** this.failures, RETRY_MAX_MS);
@@ -211,7 +218,8 @@ export class BackupScheduler {
     }
     this.failures = 0;
     try {
-      await remote.prune(this.opts.keep);
+      const { keep, keepDays } = this.opts;
+      await remote.prune(deviceId, { keep, keepDays });
     } catch {
       // La pulizia dei vecchi backup riproverà al prossimo invio: il backup appena fatto è valido.
     }

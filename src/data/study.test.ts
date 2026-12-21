@@ -268,6 +268,7 @@ describe('backup e ripristino con il ripasso', () => {
   it('un backup vecchio senza ripasso lascia intatto quello locale', async () => {
     const l = await repo.createLemma(input('书'));
     const old = await repo.snapshot({ includeMedia: false });
+    old.formatVersion = 1;
     delete old.data.srsStates;
     delete old.data.reviews;
     delete old.data.sessions;

@@ -1,20 +1,22 @@
 // Import ed export dell'archivio: CSV (Excel) e JSON completo; import CSV con anteprima, deduplica e report.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Download, Upload } from 'lucide-react';
 import { useData } from '../../app/DataContext';
-import { downloadText, fileStamp } from '../../app/download';
+import { downloadText, fileStamp, formatBytes } from '../../app/download';
+import { errorMessage } from '../../core/errorMessage';
 import { importReportCsv } from '../../core/archiveCsv';
 import type { ImportPlan } from '../../core/archiveCsv';
 import { SEED_RELATIONS, SEED_SOURCE } from '../../core/relationSeedData';
 import type { SeedPair } from '../../core/relationSeed';
 import type { SavedRelationKind } from '../../core/model';
+import { RestoreSection } from './RestoreSection';
 
 const PREVIEW_ROWS = 200;
 
 export function ImportExportPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { repo } = useData();
   const [exported, setExported] = useState('');
   const [plan, setPlan] = useState<ImportPlan | null>(null);
@@ -22,6 +24,13 @@ export function ImportExportPage() {
   const [done, setDone] = useState<ImportPlan | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  /** Quanti audio ci sono e quanto pesano nel JSON (i file in testo base64 crescono di un terzo). */
+  const [audio, setAudio] = useState({ count: 0, bytes: 0 });
+  useEffect(() => {
+    void repo
+      .audioUsage()
+      .then((u) => setAudio({ count: u.count, bytes: Math.ceil(u.usedBytes / 3) * 4 }));
+  }, [repo]);
 
   const [seedNote, setSeedNote] = useState('');
   /** Carica il file Wiktionary solo quando serve (6 MB), poi importa parole esterne e relazioni. */
@@ -60,14 +69,20 @@ export function ImportExportPage() {
     downloadText(`hanzi-studio_${fileStamp()}.csv`, csv, 'text/csv');
     setExported(t('io.exportedCsv'));
   };
-  const exportJson = async () => {
-    const snapshot = await repo.exportJson();
-    downloadText(
-      `hanzi-studio_${fileStamp()}.json`,
-      JSON.stringify(snapshot, null, 2),
-      'application/json',
-    );
-    setExported(t('io.exportedJson'));
+  const exportJson = async (includeMedia: boolean) => {
+    setExported('');
+    try {
+      const snapshot = await repo.exportJson({ includeMedia });
+      downloadText(
+        `hanzi-studio_${includeMedia ? 'con-audio_' : ''}${fileStamp()}.json`,
+        JSON.stringify(snapshot, null, 2),
+        'application/json',
+      );
+      setExported(t(includeMedia ? 'io.exportedJsonAudio' : 'io.exportedJson'));
+    } catch (e) {
+      // Per esempio la memoria che non basta per molti audio.
+      setExported(t('io.exportError', { message: errorMessage(e) }));
+    }
   };
 
   const onFile = async (file: File | undefined) => {
@@ -130,15 +145,33 @@ export function ImportExportPage() {
           <button
             type="button"
             className="button button--secondary"
-            onClick={() => void exportJson()}
+            onClick={() => void exportJson(false)}
           >
             <Download aria-hidden="true" size={18} /> {t('io.exportJson')}
           </button>
+          <button
+            type="button"
+            className="button button--secondary"
+            disabled={audio.count === 0}
+            onClick={() => void exportJson(true)}
+          >
+            <Download aria-hidden="true" size={18} /> {t('io.exportJsonAudio')}
+          </button>
         </div>
+        <p className="muted">
+          {audio.count === 0
+            ? t('io.audioNone')
+            : t('io.audioSize', {
+                count: audio.count,
+                size: formatBytes(audio.bytes, i18n.language),
+              })}
+        </p>
         <p role="status" aria-live="polite" className="status--ok">
           {exported}
         </p>
       </section>
+
+      <RestoreSection />
 
       <section className="card" aria-labelledby="seed-title">
         <h2 id="seed-title">{t('io.seed.title')}</h2>

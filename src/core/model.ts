@@ -1,4 +1,5 @@
 // Tipi del modello dati: lemma, frase d'esempio, categoria, tag, audio, ripasso SRS, evento, istantanea dell'archivio.
+import type { AiItemRecord } from './aiImport';
 import type { WritingOutcome } from './handwriting';
 import type { ProductionOutcome } from './production';
 import type { ReadingText } from './reader';
@@ -325,21 +326,49 @@ export interface SettingEntry {
   value: unknown;
 }
 
+/** Tabelle contenute in un backup, nell'ordine in cui si mostrano. */
+export const ARCHIVE_TABLES = [
+  'lemmas',
+  'examples',
+  'categories',
+  'tags',
+  'lemmaTags',
+  'mediaAssets',
+  'events',
+  'srsStates',
+  'reviews',
+  'sessions',
+  'texts',
+  'grammarStates',
+  'grammarReviews',
+  'lemmaRelations',
+  'externalWords',
+  'aiItems',
+  'settings',
+] as const;
+export type ArchiveTable = (typeof ARCHIVE_TABLES)[number];
+
 /** Istantanea completa dell'archivio, usata per export JSON, backup e ripristino. */
 export interface ArchiveSnapshot {
   format: 'hanzi-studio-archive';
-  formatVersion: 1;
+  /** 1 = fino all'app 0.8; 2 = con conteggi, checksum, materiali dell'IA e preferenze (core/archiveBackup.ts). */
+  formatVersion: 1 | 2;
   schemaVersion: number;
   appVersion: string;
   exportedAt: string;
-  deviceId: string;
+  /** Solo nel formato 1: il formato 2 non dice da quale dispositivo viene il file. */
+  deviceId?: string;
+  /** Righe per tabella (formato 2). */
+  counts?: Partial<Record<ArchiveTable, number>>;
+  /** SHA-256 di tutto il resto del backup (formato 2). */
+  checksum?: string;
   data: {
     lemmas: Lemma[];
     examples: Example[];
     categories: Category[];
     tags: Tag[];
     lemmaTags: LemmaTag[];
-    /** Audio: nei backup remoti solo i metadati; nell'export JSON locale anche i dati in base64. */
+    /** Audio: di norma solo i metadati; i file in base64 solo nell'export «con gli audio» e nelle copie di sicurezza. */
     mediaAssets: (Omit<MediaAsset, 'blob'> & { dataBase64?: string })[];
     events: ArchiveEvent[];
     /** Ripasso (fase 2): assenti nei backup fatti con le versioni precedenti. */
@@ -353,6 +382,10 @@ export interface ArchiveSnapshot {
     /** Relazioni salvate (fase rete, passo 2): assenti nei backup delle versioni precedenti. */
     lemmaRelations?: LemmaRelation[];
     externalWords?: ExternalWord[];
+    /** Materiali creati dall'IA (formato 2). */
+    aiItems?: AiItemRecord[];
+    /** Solo le chiavi classificate come preferenze (formato 2, core/settingsClassification.ts). */
+    settings?: SettingEntry[];
   };
 }
 

@@ -52,7 +52,7 @@ Da fare su un telefono reale (Android con Chrome e, se possibile, iPhone con Saf
 1. Accedi con il link magico aperto dallo stesso telefono.
 2. Modifica un lemma e aspetta 30 secondi: compare un nuovo backup nell'elenco.
 3. Attiva la modalità aereo, modifica un lemma, chiudi l'app. Riapri l'app con la rete: il backup in coda viene inviato.
-4. Ripristina un backup: viene scaricata la copia di sicurezza e l'archivio torna allo stato del backup.
+4. Ripristina un backup: viene salvata (e scaricata) la copia di sicurezza e l'archivio torna allo stato del backup.
 5. Senza configurazione compare "Backup remoto non attivo" e il resto funziona.
 
 ## 8. Visualizzazione e accessibilità
@@ -112,7 +112,7 @@ Prima: servono almeno 5 lemmi con livelli HSK diversi (di cui uno senza livello)
 Prima:
 
 - esporta il backup dalla vecchia app e tienilo nella memoria del telefono;
-- in Hanzi Studio fai Importa ed esporta → **Esporta JSON completo**, per avere una copia tua oltre a quella automatica;
+- in Hanzi Studio fai Importa ed esporta → **Esporta JSON** (con gli audio, se ne hai), per avere una copia tua oltre a quella automatica;
 - se puoi, prova prima su un'installazione con l'archivio vuoto (per esempio un altro browser) e poi su quella di tutti i giorni.
 
 1. **Ingresso**: Archivio → Importa ed esporta → **Importa da Hanzi SRS** apre la pagina in tre passi. Scegliendo un file che non è il backup (per esempio un CSV o l'export JSON di Hanzi Studio) compare un messaggio chiaro e nessuna anteprima.
@@ -200,7 +200,7 @@ Da fare sul telefono, con l'app installata (PWA). Usa solo file audio tuoi o di 
 6. **Lemma senza audio**: apri in Archivio un lemma senza audio: c'è scritto «Questo lemma non ha audio» con il link per importarlo. Nell'area Ascolto, «Lemmi senza audio» lo elenca.
 7. **Spazio**: metti il limite a 10 MB e prova a importare file che lo superano: compare «Spazio per gli audio esaurito».
 8. **Offline**: con la modalità aereo, gli audio importati si ascoltano e gli esercizi funzionano.
-9. **Backup**: esporta il JSON da Archivio → Importa ed esporta. Il file è piccolo (niente audio), e dopo un ripristino gli audio locali restano.
+9. **Backup**: «Esporta JSON» da Archivio → Importa ed esporta. Il file è piccolo (niente audio; per averli c'è «Esporta JSON con gli audio»), e dopo un ripristino gli audio locali restano.
 10. **Audio di prima**: se avevi audio personali caricati prima dell'aggiornamento, compaiono con «Fonte e licenza mancanti». Dopo averle completate entrano negli esercizi.
 
 ## 18. Grammatica (fase 7c)
@@ -529,3 +529,12 @@ Da provare dal telefono:
 3. «Tutti» riporta alla sessione completa.
 
 Fuori da questa PR: il chip «Contenuto» (categoria) e «Apprendimento» (modalità), e la checkbox «Disegna i toni» (vedi descrizione).
+
+## 45. Protezione dei dati (ripristino e copie di sicurezza)
+
+1. **Export**: in Archivio → Importa / esporta, sotto i pulsanti c'è scritto di quanto cresce il file con gli audio. Scarica sia «Esporta JSON» sia «Esporta JSON con gli audio».
+2. **Anteprima**: aggiungi una parola, poi scegli il file in «Ripristina da un file JSON». L'anteprima dice «1 (tolti: 1)» nella riga Lemmi. Premi «Annulla»: non è cambiato nulla.
+3. **Ripristino**: scegli di nuovo il file e conferma. La parola aggiunta sparisce, ripassi e testi sono quelli del file, gli audio si ascoltano ancora.
+4. **Copia di sicurezza**: nell'elenco sotto c'è la copia appena fatta, con data, lemmi e dimensione. «Ripristina» riporta la parola aggiunta. «Elimina» chiede conferma.
+5. **File rovinato**: apri il file con un editor di testo, cambia una lettera e salvalo. L'app lo rifiuta («Il codice di controllo non corrisponde») e l'archivio resta com'era.
+6. **Due dispositivi** (dopo aver eseguito `0003_backups_device.sql`): in Impostazioni → Backup ogni riga dice «questo dispositivo» o «un altro dispositivo».

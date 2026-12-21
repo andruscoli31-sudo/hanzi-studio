@@ -111,10 +111,12 @@ La carta successiva compare subito dopo il voto; il salvataggio sul dispositivo 
 ## Come esportare (e importare)
 
 1. Apri **Archivio** → **Importa / esporta**.
-2. **Esporta CSV** scarica un file che si apre con Excel o Fogli Google. **Esporta JSON completo** contiene anche frasi, audio e cronologia: è la copia più completa.
+2. **Esporta CSV** scarica un file che si apre con Excel o Fogli Google. **Esporta JSON** contiene tutto l'archivio: parole, frasi, testi, ripassi, cronologia e preferenze. Degli audio contiene **solo i dati descrittivi** (nome, fonte, licenza), non i file. **Esporta JSON con gli audio** aggiunge anche i file: la dimensione è scritta sotto i pulsanti.
 3. Per importare scegli un file CSV: prima vedi un'**anteprima** (nuovi, aggiornati, scartati e perché), poi confermi. Alla fine puoi scaricare il **report** con l'esito di ogni riga.
    - Colonne obbligatorie: `simplified`, `pinyin`, `meanings_it`. Più valori in una cella si separano con `|`.
    - Reimportare un tuo export **non crea duplicati**: ogni lemma ha un identificativo stabile (colonna `id`). Senza `id`, l'app riconosce i lemmi uguali da caratteri e pinyin.
+4. **Ripristina da un file JSON** sostituisce l'archivio con quello del file. Il file viene controllato (versione, conteggi, codice di controllo) e vedi un'anteprima; niente cambia finché non confermi. Un file danneggiato o fatto da una versione più recente dell'app viene rifiutato senza toccare nulla.
+5. **Copie di sicurezza**: prima di ogni ripristino e di ogni import da Hanzi SRS l'app salva una copia dell'archivio, audio compresi. Da qui puoi ripristinarla, scaricarla o eliminarla. Le copie occupano spazio sul dispositivo e non si cancellano da sole.
 
 Ogni 7 giorni senza export compare un promemoria: "Scarica un backup del tuo archivio".
 
@@ -125,7 +127,7 @@ Il backup remoto è **facoltativo**. Copia l'archivio dal dispositivo a un tuo p
 ### Configurazione (una volta sola)
 
 1. Crea un progetto su <https://supabase.com>.
-2. Nel progetto apri **SQL Editor**, incolla il contenuto del file `supabase/migrations/0001_backups.sql` ed eseguilo: crea la tabella `backups`, protetta in modo che ognuno veda solo i propri backup.
+2. Nel progetto apri **SQL Editor**, incolla il contenuto del file `supabase/migrations/0001_backups.sql` ed eseguilo: crea la tabella `backups`, protetta in modo che ognuno veda solo i propri backup. Poi fai lo stesso con `supabase/migrations/0003_backups_device.sql`, che distingue i backup dei tuoi dispositivi: finché non lo esegui, i backup funzionano ma i più vecchi non vengono mai tolti.
 3. In **Authentication → URL Configuration** aggiungi tra i _Redirect URLs_:
    - `http://localhost:5173/impostazioni` (per provare in locale);
    - `https://TUO-UTENTE.github.io/hanzi-studio/impostazioni` (per il sito pubblicato).
@@ -137,11 +139,11 @@ Il backup remoto è **facoltativo**. Copia l'archivio dal dispositivo a un tuo p
 
 1. Apri **Impostazioni** → **Backup remoto**, scrivi la tua email e premi **Invia il link di accesso**.
 2. Apri il link ricevuto **dallo stesso dispositivo**: sei dentro.
-3. Da quel momento, dopo ogni modifica il backup parte da solo entro 30 secondi. Puoi anche premere **Esegui backup ora**. Si conservano gli ultimi 30 backup.
+3. Da quel momento, dopo ogni modifica il backup parte da solo entro 30 secondi. Puoi anche premere **Esegui backup ora**. Per ogni dispositivo si conservano gli ultimi 30 backup e l'ultimo di ognuno degli ultimi 30 giorni in cui ne ha fatto uno; un dispositivo non cancella mai i backup di un altro.
 4. Senza rete il backup resta in coda (anche se chiudi l'app) e parte appena torna la connessione.
-5. Per ripristinare, scegli un backup dall'elenco e premi **Ripristina da questo backup**. Prima di sostituire l'archivio l'app scarica una copia di sicurezza in JSON.
+5. Per ripristinare, scegli un backup dall'elenco e premi **Ripristina da questo backup**. Prima di sostituire l'archivio l'app salva una copia di sicurezza, che trovi in Archivio → Importa / esporta, e la scarica in JSON.
 
-Nota: gli audio personali non vengono inviati al backup remoto (solo i loro dati descrittivi). Per conservarli usa **Esporta JSON completo**.
+Nota: gli audio personali non vengono inviati al backup remoto (solo i loro dati descrittivi). Per conservarli usa **Esporta JSON con gli audio**.
 
 ### Se vedi "Backup remoto non attivo"
 

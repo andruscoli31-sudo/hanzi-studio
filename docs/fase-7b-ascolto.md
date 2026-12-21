@@ -23,7 +23,7 @@ Riferimento: specifica, sezione «Ascolto e fonologia». Versione 0.7.2.
 ## Decisioni
 
 - **Niente sintesi vocale**: la voce del dispositivo usata finora nell'ascolto e nella scheda del lemma è stata tolta (`src/app/speech.ts` rimosso). Si ascoltano solo i file importati.
-- **Nessun audio nel repository né nei backup**: l'export JSON e il backup remoto contengono solo i metadati degli audio. Dopo un ripristino su un altro dispositivo, i file vanno reimportati. Un vecchio export che conteneva gli audio in base64 si può ancora ripristinare.
+- **Nessun audio nel repository né nei backup remoti**: l'export JSON normale e il backup remoto contengono solo i metadati degli audio. I file sono solo nell'export «con gli audio», che l'utente sceglie dopo averne vista la dimensione, e nelle copie di sicurezza che restano sul dispositivo (`docs/fase1-protezione-dati.md`). Dopo un ripristino su un altro dispositivo, i file vanno reimportati. Un vecchio export che conteneva gli audio in base64 si può ancora ripristinare.
 - **Schema Dexie v7**: indice `exampleId` sugli audio, con la migrazione esplicita `upgradeV6toV7`, testata. Gli audio salvati prima, senza fonte né licenza, ricevono `needsMetadata: true` con un evento `update` ciascuno. Restano ascoltabili nella scheda, ma sono esclusi dagli esercizi finché l'utente non completa fonte e licenza («Fonte e licenza»).
 - **Audio delle frasi**: legato alla frase (`exampleId`) e al primo lemma della frase. Cancellando la frase si cancella anche il suo audio, con un evento.
 - I test usano solo un **tono sinusoidale** generato dal test (WAV), mai registrazioni reali.

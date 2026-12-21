@@ -1,5 +1,7 @@
 // Backup remoto su Supabase: login con link magico e tabella "backups" (protetta da RLS per utente).
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { backupsToPrune } from '../../core/backupRetention';
+import type { DatedBackup, RetentionRule } from '../../core/backupRetention';
 import type { ArchiveSnapshot } from '../../core/model';
 import type { SupabaseConfig } from './config';
 import { errorMessage } from '../../core/errorMessage';
@@ -10,6 +12,7 @@ interface BackupRow {
   created_at: string;
   app_version: string;
   lemma_count: number;
+  device_id?: string | null;
 }
 
 const toInfo = (r: BackupRow): RemoteBackupInfo => ({
@@ -17,7 +20,22 @@ const toInfo = (r: BackupRow): RemoteBackupInfo => ({
   createdAt: r.created_at,
   appVersion: r.app_version,
   lemmaCount: r.lemma_count,
+  deviceId: r.device_id ?? null,
 });
+
+const INFO_COLUMNS = 'id, created_at, app_version, lemma_count';
+/** Righe lette per volta (limite predefinito dell'API) e cancellate per volta (lunghezza dell'indirizzo). */
+const PAGE = 1000;
+const DELETE_CHUNK = 100;
+
+/**
+ * true se il server non ha ancora la colonna `device_id` (migrazione 0003 non eseguita). Il backup deve
+ * funzionare lo stesso: si carica senza dispositivo e non si cancella niente.
+ */
+const missingDeviceColumn = (error: { code?: string; message?: string } | null) =>
+  !!error &&
+  (error.code === 'PGRST204' || error.code === '42703') &&
+  !!error.message?.includes('device_id');
 
 export class SupabaseBackupService implements RemoteBackupService {
   private clientPromise: Promise<SupabaseClient> | null = null;
@@ -87,33 +105,37 @@ export class SupabaseBackupService implements RemoteBackupService {
     await (await this.client()).auth.signOut();
   }
 
-  async upload(snapshot: ArchiveSnapshot): Promise<RemoteBackupInfo> {
-    const { data, error } = await (
-      await this.authedClient()
-    )
-      .from('backups')
-      .insert({
-        app_version: snapshot.appVersion,
-        schema_version: snapshot.schemaVersion,
-        lemma_count: snapshot.data.lemmas.length,
-        payload: snapshot,
-      })
-      .select('id, created_at, app_version, lemma_count')
-      .single();
+  async upload(snapshot: ArchiveSnapshot, deviceId: string): Promise<RemoteBackupInfo> {
+    const client = await this.authedClient();
+    const row = {
+      app_version: snapshot.appVersion,
+      schema_version: snapshot.schemaVersion,
+      lemma_count: snapshot.data.lemmas.length,
+      payload: snapshot,
+    };
+    const insert = (values: object, columns: string) =>
+      client.from('backups').insert(values).select(columns).single();
+    let { data, error } = await insert(
+      { ...row, device_id: deviceId },
+      `${INFO_COLUMNS}, device_id`,
+    );
+    if (missingDeviceColumn(error)) ({ data, error } = await insert(row, INFO_COLUMNS));
     if (error) throw new Error(errorMessage(error));
-    return toInfo(data as BackupRow);
+    return toInfo(data as unknown as BackupRow);
   }
 
   async list(): Promise<RemoteBackupInfo[]> {
-    const { data, error } = await (
-      await this.authedClient()
-    )
-      .from('backups')
-      .select('id, created_at, app_version, lemma_count')
-      .order('created_at', { ascending: false })
-      .limit(100);
+    const client = await this.authedClient();
+    const select = (columns: string) =>
+      client
+        .from('backups')
+        .select(columns)
+        .order('created_at', { ascending: false })
+        .limit(PAGE);
+    let { data, error } = await select(`${INFO_COLUMNS}, device_id`);
+    if (missingDeviceColumn(error)) ({ data, error } = await select(INFO_COLUMNS));
     if (error) throw new Error(errorMessage(error));
-    return (data as BackupRow[]).map(toInfo);
+    return (data as unknown as BackupRow[]).map(toInfo);
   }
 
   async fetch(id: string): Promise<ArchiveSnapshot> {
@@ -128,18 +150,32 @@ export class SupabaseBackupService implements RemoteBackupService {
     return (data as { payload: ArchiveSnapshot }).payload;
   }
 
-  async prune(keep: number): Promise<number> {
+  async prune(deviceId: string, rule: RetentionRule): Promise<number> {
     const client = await this.authedClient();
-    const { data, error } = await client
-      .from('backups')
-      .select('id')
-      .order('created_at', { ascending: false })
-      .range(keep, keep + 999);
-    if (error) throw new Error(errorMessage(error));
-    const ids = (data as { id: string }[]).map((r) => r.id);
-    if (!ids.length) return 0;
-    const { error: delError } = await client.from('backups').delete().in('id', ids);
-    if (delError) throw new Error(errorMessage(delError));
+    const own: DatedBackup[] = [];
+    for (let from = 0; ; from += PAGE) {
+      const { data, error } = await client
+        .from('backups')
+        .select('id, created_at')
+        .eq('device_id', deviceId)
+        .order('created_at', { ascending: false })
+        .range(from, from + PAGE - 1);
+      // Senza la colonna non si sa di chi sono le righe: meglio tenerle tutte.
+      if (missingDeviceColumn(error)) return 0;
+      if (error) throw new Error(errorMessage(error));
+      const page = data as { id: string; created_at: string }[];
+      own.push(...page.map((r) => ({ id: r.id, createdAt: r.created_at })));
+      if (page.length < PAGE) break;
+    }
+    const ids = backupsToPrune(own, rule);
+    for (let i = 0; i < ids.length; i += DELETE_CHUNK) {
+      const { error } = await client
+        .from('backups')
+        .delete()
+        .eq('device_id', deviceId)
+        .in('id', ids.slice(i, i + DELETE_CHUNK));
+      if (error) throw new Error(errorMessage(error));
+    }
     return ids.length;
   }
 }

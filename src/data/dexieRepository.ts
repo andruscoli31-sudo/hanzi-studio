@@ -1,4 +1,5 @@
 // Implementazione del repository dell'archivio su IndexedDB (Dexie), con log immutabile degli eventi.
+import type { Table } from 'dexie';
 import { SECTION_OF } from '../core/aiImport';
 import type { AiImportItem, AiItemRecord } from '../core/aiImport';
 import { contestedForm } from '../core/production';
@@ -35,6 +36,7 @@ import { planSeedImport, type SeedPair } from '../core/relationSeed';
 import type {
   ArchiveEvent,
   ArchiveSnapshot,
+  ArchiveTable,
   Category,
   Competency,
   EntityType,
@@ -74,7 +76,23 @@ import {
   validateAudioFile,
   validateAudioMeta,
 } from '../core/audio';
+import {
+  ARCHIVE_FORMAT,
+  ARCHIVE_FORMAT_VERSION,
+  BackupFormatError,
+  diffTable,
+  findOrphans,
+  parseArchiveText,
+  rowKey,
+  sealSnapshot,
+  validateSnapshot,
+} from '../core/archiveBackup';
+import type { RestorePreview } from '../core/archiveBackup';
+import { isBackupSetting } from '../core/settingsClassification';
+import { ARCHIVE_TABLES } from '../core/model';
 import { HanziDb, SCHEMA_VERSION } from './db';
+import { SafetyCopyStore } from './safetyCopies';
+import type { SafetyCopyInfo, SafetyCopyReason } from './safetyCopies';
 import type {
   ArchiveRepository,
   AudioFile,
@@ -99,6 +117,10 @@ import { AudioQuotaError } from './repository';
 export const SETTING_DEVICE_ID = 'deviceId';
 export const SETTING_FIRST_USE = 'firstUseAt';
 export const SETTING_LAST_EXPORT = 'export.lastAt';
+/** Copia di sicurezza unica delle versioni precedenti: si legge e si elimina, non si scrive più. */
+export const SETTING_SAFETY_COPY = 'backup.safetyCopy';
+/** Identificativo con cui quella copia compare nell'elenco. */
+const PREVIOUS_COPY_ID = 'previous';
 import { SETTING_AUDIO_MAX_MB } from './settingKeys';
 
 interface Cache {
@@ -134,12 +156,15 @@ export class DexieArchiveRepository implements ArchiveRepository {
   private cache: Cache | null = null;
   private listeners = new Set<() => void>();
   private deviceId: string | null = null;
+  private readonly safetyCopies: SafetyCopyStore;
 
   constructor(
     readonly db: HanziDb = new HanziDb(),
     private readonly appVersion = '0.0.0',
     private readonly now: () => Date = () => new Date(),
-  ) {}
+  ) {
+    this.safetyCopies = new SafetyCopyStore(db.name);
+  }
 
   // ---------- infrastruttura ----------
 
@@ -169,7 +194,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
     }
   }
 
-  private async getDeviceId(): Promise<string> {
+  async getDeviceId(): Promise<string> {
     if (this.deviceId) return this.deviceId;
     let id = await this.getSetting<string>(SETTING_DEVICE_ID);
     if (!id) {
@@ -1080,69 +1105,57 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return csv;
   }
 
-  async exportJson(): Promise<ArchiveSnapshot> {
-    // Fase 7b: nessun file audio nei backup, solo i metadati.
-    const snapshot = await this.snapshot({ includeMedia: false });
+  async exportJson({ includeMedia = false } = {}): Promise<ArchiveSnapshot> {
+    // Di norma nessun file audio, solo i metadati (fase 7b); con gli audio solo se l'utente lo chiede.
+    const snapshot = await this.snapshot({ includeMedia });
     await this.recordExport('json', snapshot.data.lemmas.length);
     return snapshot;
   }
 
+  /** Le tabelle dell'archivio che finiscono in un backup, nell'ordine di ARCHIVE_TABLES. */
+  private get archiveTables(): Table<unknown, unknown>[] {
+    return ARCHIVE_TABLES.map((name) => this.db.table(name));
+  }
+
   async snapshot({ includeMedia }: { includeMedia: boolean }): Promise<ArchiveSnapshot> {
-    const deviceId = await this.getDeviceId();
     const db = this.db;
-    return db.transaction(
+    const { media, ...rows } = await db.transaction(
       'r',
-      [
-        db.lemmas,
-        db.examples,
-        db.categories,
-        db.tags,
-        db.lemmaTags,
-        db.mediaAssets,
-        db.events,
-        db.srsStates,
-        db.reviews,
-        db.sessions,
-        db.texts,
-        db.grammarStates,
-        db.grammarReviews,
-        db.lemmaRelations,
-        db.externalWords,
-      ],
-      async () => {
-        const media = await db.mediaAssets.toArray();
-        const mediaAssets = await Promise.all(
-          media.map(async ({ blob, ...meta }) =>
-            includeMedia ? { ...meta, dataBase64: await blobToBase64(blob) } : meta,
-          ),
-        );
-        return {
-          format: 'hanzi-studio-archive' as const,
-          formatVersion: 1 as const,
-          schemaVersion: SCHEMA_VERSION,
-          appVersion: this.appVersion,
-          exportedAt: this.iso(),
-          deviceId,
-          data: {
-            lemmas: await db.lemmas.toArray(),
-            examples: await db.examples.toArray(),
-            categories: await db.categories.toArray(),
-            tags: await db.tags.toArray(),
-            lemmaTags: await db.lemmaTags.toArray(),
-            mediaAssets,
-            events: await db.events.orderBy('createdAt').toArray(),
-            srsStates: await db.srsStates.toArray(),
-            reviews: await db.reviews.orderBy('answeredAt').toArray(),
-            sessions: await db.sessions.toArray(),
-            texts: await db.texts.toArray(),
-            grammarStates: await db.grammarStates.toArray(),
-            grammarReviews: await db.grammarReviews.toArray(),
-            lemmaRelations: await db.lemmaRelations.toArray(),
-            externalWords: await db.externalWords.toArray(),
-          },
-        };
-      },
+      this.archiveTables,
+      async () => ({
+        media: await db.mediaAssets.toArray(),
+        lemmas: await db.lemmas.toArray(),
+        examples: await db.examples.toArray(),
+        categories: await db.categories.toArray(),
+        tags: await db.tags.toArray(),
+        lemmaTags: await db.lemmaTags.toArray(),
+        events: await db.events.orderBy('createdAt').toArray(),
+        srsStates: await db.srsStates.toArray(),
+        reviews: await db.reviews.orderBy('answeredAt').toArray(),
+        sessions: await db.sessions.toArray(),
+        texts: await db.texts.toArray(),
+        grammarStates: await db.grammarStates.toArray(),
+        grammarReviews: await db.grammarReviews.toArray(),
+        lemmaRelations: await db.lemmaRelations.toArray(),
+        externalWords: await db.externalWords.toArray(),
+        aiItems: await db.aiItems.toArray(),
+        settings: (await db.settings.toArray()).filter((e) => isBackupSetting(e.key)),
+      }),
     );
+    // Fuori dalla transazione: leggere i file e calcolare il checksum la farebbe chiudere a metà.
+    const mediaAssets = await Promise.all(
+      media.map(async ({ blob, ...meta }) =>
+        includeMedia ? { ...meta, dataBase64: await blobToBase64(blob) } : meta,
+      ),
+    );
+    return sealSnapshot({
+      format: ARCHIVE_FORMAT,
+      formatVersion: ARCHIVE_FORMAT_VERSION,
+      schemaVersion: SCHEMA_VERSION,
+      appVersion: this.appVersion,
+      exportedAt: this.iso(),
+      data: { ...rows, mediaAssets },
+    });
   }
 
   async previewCsvImport(text: string): Promise<ImportPlan> {
@@ -1313,109 +1326,181 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return plan;
   }
 
+  // ---------- ripristino e copie di sicurezza ----------
+
+  async previewRestore(
+    source: unknown,
+  ): Promise<{ snapshot: ArchiveSnapshot; preview: RestorePreview }> {
+    const snapshot =
+      typeof source === 'string'
+        ? await parseArchiveText(source, SCHEMA_VERSION)
+        : await validateSnapshot(source, SCHEMA_VERSION);
+    const d = snapshot.data;
+    const media = await this.db.mediaAssets.toArray();
+    const tables = [];
+    for (const table of ARCHIVE_TABLES) {
+      let rows: unknown[] =
+        table === 'mediaAssets' ? media : await this.db.table(table).toArray();
+      if (table === 'settings')
+        rows = rows.filter((e) => isBackupSetting((e as { key: string }).key));
+      const inFile =
+        table === 'settings'
+          ? d.settings?.filter((e) => isBackupSetting(e.key))
+          : d[table];
+      const keys = new Set(rows.map((r) => rowKey(table, r) ?? ''));
+      tables.push(diffTable(table, inFile, keys));
+    }
+    const localMedia = new Set(media.map((m) => m.id));
+    const kept = this.keptMedia(media, d);
+    const audio = tables.find((x) => x.table === 'mediaAssets')!;
+    audio.removed = media.length - kept.length;
+    return {
+      snapshot,
+      preview: {
+        formatVersion: snapshot.formatVersion,
+        schemaVersion: snapshot.schemaVersion,
+        appVersion: snapshot.appVersion,
+        exportedAt: snapshot.exportedAt,
+        tables,
+        orphans: findOrphans(d),
+        audioWithoutFile: d.mediaAssets.filter(
+          (m) => !m.dataBase64 && !localMedia.has(m.id),
+        ).length,
+      },
+    };
+  }
+
+  /** Audio locali che restano: quelli citati dal backup e quelli delle parole che il backup contiene. */
+  private keptMedia(local: MediaAsset[], data: ArchiveSnapshot['data']): MediaAsset[] {
+    const lemmaIds = new Set(data.lemmas.map((l) => l.id));
+    const inFile = new Set(data.mediaAssets.map((m) => m.id));
+    return local.filter((m) => lemmaIds.has(m.lemmaId) || inFile.has(m.id));
+  }
+
   async restoreSnapshot(snapshot: ArchiveSnapshot, source: string): Promise<void> {
-    if (snapshot.format !== 'hanzi-studio-archive')
-      throw new Error('Formato di backup non valido');
+    // Tutto ciò che può fallire (controlli, checksum, lettura degli audio) avviene prima di scrivere.
+    await validateSnapshot(snapshot, SCHEMA_VERSION);
     await this.getDeviceId();
     const db = this.db;
     const d = snapshot.data;
-    await db.transaction(
-      'rw',
-      [
-        db.lemmas,
-        db.examples,
-        db.categories,
-        db.tags,
-        db.lemmaTags,
-        db.mediaAssets,
-        db.events,
-        db.srsStates,
-        db.reviews,
-        db.sessions,
-        db.texts,
-        db.grammarStates,
-        db.grammarReviews,
-        db.lemmaRelations,
-        db.externalWords,
-      ],
-      async () => {
-        // Gli audio senza dati nel backup restano quelli locali, se il lemma esiste ancora.
-        const keptMedia = await db.mediaAssets.toArray();
-        const lemmaIds = new Set(d.lemmas.map((l) => l.id));
-        const restoredMedia: MediaAsset[] = [];
-        for (const m of d.mediaAssets) {
-          if (m.dataBase64) {
-            const { dataBase64, ...meta } = m;
-            restoredMedia.push({ ...meta, blob: base64ToBlob(dataBase64, m.mimeType) });
-          }
-        }
-        const restoredIds = new Set(restoredMedia.map((m) => m.id));
-        for (const m of keptMedia) {
-          if (lemmaIds.has(m.lemmaId) && !restoredIds.has(m.id)) restoredMedia.push(m);
-        }
-        await Promise.all([
-          db.lemmas.clear(),
-          db.examples.clear(),
-          db.categories.clear(),
-          db.tags.clear(),
-          db.lemmaTags.clear(),
-          db.mediaAssets.clear(),
-        ]);
-        // Backup di prima della v5: i livelli erano HSK 2.0 e si convertono come nella migrazione.
-        const conv =
-          snapshot.schemaVersion < 5
-            ? convertHsk2Levels(d.lemmas, d.tags, d.lemmaTags, newId)
-            : { lemmas: d.lemmas, newTags: [], newLinks: [], changes: [] };
-        await db.lemmas.bulkAdd(conv.lemmas);
-        await db.examples.bulkAdd(d.examples);
-        await db.categories.bulkAdd(d.categories);
-        await db.tags.bulkAdd([...d.tags, ...conv.newTags]);
-        await db.lemmaTags.bulkAdd([...d.lemmaTags, ...conv.newLinks]);
-        await db.mediaAssets.bulkAdd(restoredMedia);
-        // Ripasso: i backup delle versioni precedenti non lo contengono e lasciano quello locale com'è.
-        if (d.srsStates) {
-          await Promise.all([
-            db.srsStates.clear(),
-            db.reviews.clear(),
-            db.sessions.clear(),
-          ]);
-          await db.srsStates.bulkAdd(d.srsStates);
-          await db.reviews.bulkAdd(d.reviews ?? []);
-          await db.sessions.bulkAdd(d.sessions ?? []);
-        }
-        // Testi del lettore: i backup delle versioni precedenti non li contengono e lasciano quelli locali.
-        if (d.texts) {
-          await db.texts.clear();
-          await db.texts.bulkAdd(d.texts);
-        }
-        // Grammatica: i backup precedenti alla fase 7c non la contengono e lasciano quella locale.
-        if (d.grammarStates) {
-          await Promise.all([db.grammarStates.clear(), db.grammarReviews.clear()]);
-          await db.grammarStates.bulkAdd(d.grammarStates);
-          await db.grammarReviews.bulkAdd(d.grammarReviews ?? []);
-        }
-        // Relazioni salvate: i backup precedenti alla rete (passo 2) non le hanno e lasciano quelle locali.
-        if (d.lemmaRelations) {
-          await db.lemmaRelations.clear();
-          await db.lemmaRelations.bulkAdd(d.lemmaRelations);
-        }
-        if (d.externalWords) {
-          await db.externalWords.clear();
-          await db.externalWords.bulkAdd(d.externalWords);
-        }
-        // Il log è immutabile: si aggiungono gli eventi del backup che mancano, senza cancellarne.
-        await db.events.bulkPut(d.events);
-        await this.log('restore', 'archive', 'archive', {
-          source,
-          exportedAt: snapshot.exportedAt,
-          appVersion: snapshot.appVersion,
-          lemmaCount: d.lemmas.length,
-          ...(conv.changes.length > 0 ? { hsk2Converted: conv.changes } : {}),
-        });
-      },
-    );
-    await this.ensureHskStates();
+    const orphans = findOrphans(d);
+    const restoredMedia = d.mediaAssets.flatMap((m, i): MediaAsset[] => {
+      const { dataBase64, ...meta } = m;
+      if (!dataBase64) return [];
+      try {
+        return [{ ...meta, blob: base64ToBlob(dataBase64, m.mimeType) }];
+      } catch {
+        throw new BackupFormatError('badRow', { table: 'mediaAssets', row: i + 1 });
+      }
+    });
+    const restoredIds = new Set(restoredMedia.map((m) => m.id));
+    // Backup di prima della v5: i livelli erano HSK 2.0 e si convertono come nella migrazione.
+    const conv =
+      snapshot.schemaVersion < 5
+        ? convertHsk2Levels(d.lemmas, d.tags, d.lemmaTags, newId)
+        : { lemmas: d.lemmas, newTags: [], newLinks: [], changes: [] };
+    await db.transaction('rw', this.archiveTables, async () => {
+      // Gli audio senza dati nel backup restano quelli locali.
+      const media = this.keptMedia(await db.mediaAssets.toArray(), d)
+        .filter((m) => !restoredIds.has(m.id))
+        .concat(restoredMedia);
+      const mediaIds = new Set(media.map((m) => m.id));
+      const replaced: Partial<Record<ArchiveTable, readonly unknown[]>> = {
+        ...d,
+        lemmas: conv.lemmas,
+        tags: [...d.tags, ...conv.newTags],
+        lemmaTags: [...d.lemmaTags, ...conv.newLinks],
+        mediaAssets: media,
+      };
+      for (const name of ARCHIVE_TABLES) {
+        const rows = replaced[name];
+        // Tabella assente (backup di una versione precedente): quella locale resta com'è.
+        if (!rows || name === 'events' || name === 'settings') continue;
+        await db.table(name).clear();
+        await db.table(name).bulkAdd(rows);
+      }
+      if (d.settings) {
+        // Solo le preferenze: le chiavi tecniche del dispositivo non si leggono dal file e non si toccano.
+        const local = await db.settings.toCollection().primaryKeys();
+        await db.settings.bulkDelete(local.filter(isBackupSetting));
+        await db.settings.bulkAdd(d.settings.filter((e) => isBackupSetting(e.key)));
+      }
+      // Il log è immutabile: si aggiungono gli eventi che mancano, senza cancellarne né riscriverne.
+      const known = new Set(await db.events.toCollection().primaryKeys());
+      await db.events.bulkAdd(d.events.filter((e) => !known.has(e.id)));
+      const withoutFile = d.mediaAssets.filter((m) => !mediaIds.has(m.id));
+      await this.log('restore', 'archive', 'archive', {
+        source,
+        exportedAt: snapshot.exportedAt,
+        appVersion: snapshot.appVersion,
+        lemmaCount: d.lemmas.length,
+        ...(conv.changes.length > 0 ? { hsk2Converted: conv.changes } : {}),
+        ...(orphans.length > 0 ? { orphans } : {}),
+        // Gli audio di cui il backup ha solo i metadati: qui restano scritti, per poterli reimportare.
+        ...(withoutFile.length > 0 ? { audioWithoutFile: withoutFile } : {}),
+      });
+    });
     this.changed();
+    try {
+      await this.ensureHskStates();
+    } catch {
+      // Il ripristino è già completo e salvato: la lista HSK che non si carica non è un ripristino fallito.
+      // I lemmi senza `hskState` restano così fino al prossimo import o ripristino.
+    }
+    this.changed();
+  }
+
+  async createSafetyCopy(
+    reason: SafetyCopyReason,
+  ): Promise<{ info: SafetyCopyInfo; text: string }> {
+    const snapshot = await this.snapshot({ includeMedia: true });
+    const text = JSON.stringify(snapshot);
+    // Una copia che non si potrebbe rileggere non protegge niente: meglio fermarsi subito.
+    await parseArchiveText(text, SCHEMA_VERSION);
+    const info: SafetyCopyInfo = {
+      id: newId(),
+      createdAt: snapshot.exportedAt,
+      reason,
+      lemmaCount: snapshot.data.lemmas.length,
+      bytes: new Blob([text]).size,
+    };
+    await this.safetyCopies.add(info, text);
+    return { info, text };
+  }
+
+  async listSafetyCopies(): Promise<SafetyCopyInfo[]> {
+    const copies = await this.safetyCopies.list();
+    const old = await this.previousSafetyCopy();
+    if (!old) return copies;
+    const text = JSON.stringify(old);
+    return [
+      ...copies,
+      {
+        id: PREVIOUS_COPY_ID,
+        createdAt: old.exportedAt,
+        reason: 'previous' as const,
+        lemmaCount: old.data.lemmas.length,
+        bytes: new Blob([text]).size,
+      },
+    ].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  }
+
+  private async previousSafetyCopy(): Promise<ArchiveSnapshot | null> {
+    const old = await this.getSetting<{ snapshot?: ArchiveSnapshot }>(
+      SETTING_SAFETY_COPY,
+    );
+    return old?.snapshot ?? null;
+  }
+
+  async readSafetyCopy(id: string): Promise<string | null> {
+    if (id !== PREVIOUS_COPY_ID) return this.safetyCopies.read(id);
+    const old = await this.previousSafetyCopy();
+    return old && JSON.stringify(old);
+  }
+
+  async deleteSafetyCopy(id: string): Promise<void> {
+    if (id === PREVIOUS_COPY_ID) await this.db.settings.delete(SETTING_SAFETY_COPY);
+    else await this.safetyCopies.remove(id);
   }
 
   // ---------- ripasso SRS ----------
