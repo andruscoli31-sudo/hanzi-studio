@@ -153,7 +153,10 @@ export type EventType =
   /** Produzione scritta (fase 6): lo studente contesta un esito «da verificare». */
   | 'production.contest'
   /** Grammatica (fase 7c): risposta alla sequenza di esercizi di una struttura. */
-  | 'grammar.answered';
+  | 'grammar.answered'
+  /** Relazioni salvate (sinonimi, contrari, derivati, confusi): creazione e archiviazione logica. */
+  | 'relation.create'
+  | 'relation.archive';
 
 export type EntityType =
   | 'lemma'
@@ -166,7 +169,32 @@ export type EntityType =
   /** Testi del lettore (fase 7a). */
   | 'text'
   /** Strutture grammaticali (fase 7c). */
-  | 'grammar';
+  | 'grammar'
+  /** Relazioni salvate tra lemmi. */
+  | 'relation';
+
+/** Tipi di relazione salvata tra due lemmi (la rete calcolata è in core/relations.ts). */
+export const SAVED_RELATION_KINDS = [
+  'synonym',
+  'antonym',
+  'derived',
+  'confusable',
+] as const;
+export type SavedRelationKind = (typeof SAVED_RELATION_KINDS)[number];
+
+/**
+ * Relazione salvata tra due lemmi. Archiviazione logica: `archived` resta, e ogni modifica scrive un evento.
+ * `source` dice da dove viene: `manual` per l'utente, oppure il nome del dataset importato.
+ */
+export interface LemmaRelation {
+  id: string;
+  fromId: string;
+  toId: string;
+  kind: SavedRelationKind;
+  source: string;
+  createdAt: string;
+  archived: boolean;
+}
 
 export interface ArchiveEvent {
   id: string;
@@ -295,6 +323,8 @@ export interface ArchiveSnapshot {
     texts?: ReadingText[];
     grammarStates?: GrammarState[];
     grammarReviews?: GrammarReview[];
+    /** Relazioni salvate (fase rete, passo 2): assenti nei backup delle versioni precedenti. */
+    lemmaRelations?: LemmaRelation[];
   };
 }
 

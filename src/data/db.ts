@@ -17,6 +17,7 @@ import type { ReadingText } from '../core/reader';
 import type {
   ArchiveEvent,
   Category,
+  LemmaRelation,
   Example,
   Lemma,
   LemmaTag,
@@ -31,7 +32,7 @@ import type {
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 10;
+export const SCHEMA_VERSION = 11;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -118,6 +119,12 @@ export const SCHEMA_V10 = {
   aiItems: 'id, section, importedAt',
 } as const;
 
+/** Schema versione 11 (rete, passo 2): tabella delle relazioni salvate tra lemmi. Tabella nuova, nessuna migrazione. */
+export const SCHEMA_V11 = {
+  ...SCHEMA_V10,
+  lemmaRelations: 'id, fromId, toId, kind',
+} as const;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -134,6 +141,7 @@ export class HanziDb extends Dexie {
   grammarStates!: Table<GrammarState, string>;
   grammarReviews!: Table<GrammarReview, string>;
   aiItems!: Table<AiItemRecord, string>;
+  lemmaRelations!: Table<LemmaRelation, string>;
 
   constructor(name = DB_NAME) {
     super(name);
@@ -147,6 +155,7 @@ export class HanziDb extends Dexie {
     this.version(8).stores(SCHEMA_V8).upgrade(upgradeV7toV8);
     this.version(9).stores(SCHEMA_V9).upgrade(upgradeV8toV9);
     this.version(10).stores(SCHEMA_V10);
+    this.version(11).stores(SCHEMA_V11);
   }
 
   private prepared: Promise<void> | null = null;
