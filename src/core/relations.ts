@@ -19,6 +19,10 @@ export const NETWORK_KINDS = [
   'antonym',
   'derived',
   'confusable',
+  'related',
+  'hypernym',
+  'hyponym',
+  'coordinate',
 ] as const;
 /** Tipi calcolati dall'archivio: il resto arriva dalle relazioni salvate. */
 export const SAVED_NETWORK_KINDS = [
@@ -26,6 +30,10 @@ export const SAVED_NETWORK_KINDS = [
   'antonym',
   'derived',
   'confusable',
+  'related',
+  'hypernym',
+  'hyponym',
+  'coordinate',
 ] as const;
 export type NetworkKind = (typeof NETWORK_KINDS)[number];
 

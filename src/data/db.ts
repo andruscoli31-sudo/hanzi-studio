@@ -18,6 +18,7 @@ import type {
   ArchiveEvent,
   Category,
   LemmaRelation,
+  ExternalWord,
   Example,
   Lemma,
   LemmaTag,
@@ -32,7 +33,7 @@ import type {
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 11;
+export const SCHEMA_VERSION = 12;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -125,6 +126,12 @@ export const SCHEMA_V11 = {
   lemmaRelations: 'id, fromId, toId, kind',
 } as const;
 
+/** Fase 8: parole esterne (nodi della rete non ancora in archivio). Nessun indice nuovo oltre a id e forma. */
+export const SCHEMA_V12 = {
+  ...SCHEMA_V11,
+  externalWords: 'id, simplified',
+} as const;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -142,6 +149,7 @@ export class HanziDb extends Dexie {
   grammarReviews!: Table<GrammarReview, string>;
   aiItems!: Table<AiItemRecord, string>;
   lemmaRelations!: Table<LemmaRelation, string>;
+  externalWords!: Table<ExternalWord, string>;
 
   constructor(name = DB_NAME) {
     super(name);
@@ -156,6 +164,7 @@ export class HanziDb extends Dexie {
     this.version(9).stores(SCHEMA_V9).upgrade(upgradeV8toV9);
     this.version(10).stores(SCHEMA_V10);
     this.version(11).stores(SCHEMA_V11);
+    this.version(12).stores(SCHEMA_V12);
   }
 
   private prepared: Promise<void> | null = null;

@@ -56,6 +56,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        // Relazioni da Wiktionary (6 MB, caricate solo dalla pagina di importazione): non nella precache.
+        globIgnores: ['**/relazioni-wiktionary-zh*.js'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
@@ -69,6 +71,15 @@ export default defineConfig({
             options: {
               cacheName: 'hanzi-jieba',
               expiration: { maxEntries: 4 },
+            },
+          },
+          // Relazioni da Wiktionary: alla prima importazione, poi disponibili offline.
+          {
+            urlPattern: ({ url }) => /relazioni-wiktionary-zh.*\.js$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'hanzi-relazioni',
+              expiration: { maxEntries: 2 },
             },
           },
           {

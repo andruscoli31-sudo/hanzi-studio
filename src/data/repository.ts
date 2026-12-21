@@ -25,7 +25,7 @@ import type { SearchParams } from '../core/search';
 import type { ListeningOutcome } from '../core/listening';
 import type { AudioMeta } from '../core/audio';
 import type { GrammarOutcome, GrammarReview, GrammarState } from '../core/grammar';
-import type { LemmaRelation, SavedRelationKind } from '../core/model';
+import type { ExternalWord, LemmaRelation, SavedRelationKind } from '../core/model';
 import type { SeedPair } from '../core/relationSeed';
 import type { StudyData } from '../core/studyQueue';
 import type { HomeProgress } from '../core/homeProgress';
@@ -299,6 +299,20 @@ export interface ArchiveRepository {
     pairs: readonly SeedPair[],
     source: string,
   ): Promise<{ created: number; missing: number; duplicates: number }>;
+
+  /**
+   * Importa le relazioni di una fonte (fase 8). Le parole non in archivio diventano parole esterne; quelle in
+   * archivio restano privilegiate. Un solo evento `external.import` riassume la transazione.
+   */
+  importWordRelations(
+    pairs: readonly { from: string; to: string; kind: SavedRelationKind }[],
+    words: Readonly<Record<string, readonly [string, string]>>,
+    source: string,
+  ): Promise<{ words: number; created: number; selfLinks: number; duplicates: number }>;
+  /** Parole esterne attive. */
+  listExternalWords(): Promise<ExternalWord[]>;
+  /** Salva una parola esterna come bozza (lemma senza significato) ed evento `external.save`, in una transazione. */
+  saveExternalWord(id: string): Promise<Lemma>;
 
   // Lista HSK 3.0 (R2)
   /** Completa stato e livello dei lemmi che non li hanno (ripristini, backup vecchi). Restituisce quanti ne ha cambiati. */

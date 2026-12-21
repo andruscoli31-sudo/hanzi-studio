@@ -17,6 +17,10 @@ export interface MapNode {
 export const KIND_WEIGHT: Record<NetworkKind, number> = {
   synonym: 10,
   sameField: 7,
+  related: 6,
+  hypernym: 8,
+  hyponym: 8,
+  coordinate: 8,
   antonym: 6,
   derived: 5,
   sameCharacter: 5,
@@ -31,7 +35,7 @@ export const KIND_WEIGHT: Record<NetworkKind, number> = {
 
 /** Famiglie per il filtro: un tipo può stare in più famiglie. */
 export const FAMILIES = {
-  significato: ['synonym', 'sameField'],
+  significato: ['synonym', 'coordinate', 'related', 'hypernym', 'hyponym', 'sameField'],
   forma: ['sameCharacter', 'sameSemantic', 'samePhonetic'],
   suono: ['homophone', 'sameSyllables'],
   contrari: ['antonym'],
