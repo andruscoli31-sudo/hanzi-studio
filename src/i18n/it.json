@@ -886,7 +886,13 @@
     "previewTruncated": "Sono mostrate le prime {{count}} righe; il report completo è scaricabile dopo l'import.",
     "confirm": "Conferma l'import",
     "done": "Import completato",
-    "downloadReport": "Scarica il report (CSV)"
+    "downloadReport": "Scarica il report (CSV)",
+    "seed": {
+      "title": "Relazioni di base",
+      "hint": "Coppie di parole comuni (contrari, sinonimi, derivati, confuse) scritte per il progetto. Non sono verificate su un dizionario: chi studia le controlla. Entrano solo le coppie tra parole già presenti nell’archivio.",
+      "button": "Importa relazioni di base",
+      "result": "Create {{created}} relazioni. Saltate {{missing}} coppie senza parole in archivio e {{duplicates}} doppioni."
+    }
   },
   "storage": {
     "title": "Memoria del dispositivo",
@@ -2276,7 +2282,11 @@
       "sameSyllables": "Stessa pronuncia, tono diverso",
       "sameField": "Stesso campo",
       "sameTag": "Stessi tag",
-      "sameCategory": "Stessa categoria"
+      "sameCategory": "Stessa categoria",
+      "synonym": "Sinonimo",
+      "antonym": "Contrario",
+      "derived": "Derivato",
+      "confusable": "Confuso con"
     },
     "summaryLabel": "{{count}} collegamenti",
     "openTree": "Apri la rete",
@@ -2292,6 +2302,15 @@
     "noneFiltered": "Nessun collegamento con i filtri scelti.",
     "close": "Chiudi",
     "mapHint": "Tocca una parola per renderla il centro. I filtri evidenziano un tipo di collegamento.",
-    "showing": "Mostrate {{shown}} parole su {{total}}. Scegli un filtro per vedere un tipo di collegamento."
+    "showing": "Mostrate {{shown}} parole su {{total}}. Scegli un filtro per vedere un tipo di collegamento.",
+    "addRelation": "Collega come",
+    "removeRelation": "Rimuovi questo legame",
+    "relationExists": "Questo legame c’è già",
+    "relationSaved": "Legame salvato",
+    "selectHint": "Tocca una parola per ingrandirla e collegarla al centro.",
+    "makeCentre": "Rendi centro",
+    "savedBy": "Salvato a mano",
+    "noSaved": "Nessun legame salvato.",
+    "relationFailed": "Operazione non riuscita. Riprova."
   }
 }

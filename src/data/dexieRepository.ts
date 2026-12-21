@@ -27,8 +27,10 @@ import type { HskAutoAddSummary } from '../core/hskAuto';
 import { draftReasons } from '../core/drafts';
 import type { DraftChange } from '../core/drafts';
 import { getLoadedHskIndex, loadHskIndex } from './hskList';
-import { normalizeTagName } from '../core/model';
+import { normalizeTagName, SAVED_RELATION_KINDS } from '../core/model';
 import { COMPETENCIES } from '../core/model';
+import type { LemmaRelation } from '../core/model';
+import { planSeedImport, type SeedPair } from '../core/relationSeed';
 import type {
   ArchiveEvent,
   ArchiveSnapshot,
@@ -87,6 +89,7 @@ import type {
   StatsData,
   TodayStats,
   AudioUsage,
+  AddLemmaRelationInput,
   GrammarReviewInput,
   HskProgressItem,
 } from './repository';
@@ -1076,6 +1079,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.texts,
         db.grammarStates,
         db.grammarReviews,
+        db.lemmaRelations,
       ],
       async () => {
         const media = await db.mediaAssets.toArray();
@@ -1105,6 +1109,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
             texts: await db.texts.toArray(),
             grammarStates: await db.grammarStates.toArray(),
             grammarReviews: await db.grammarReviews.toArray(),
+            lemmaRelations: await db.lemmaRelations.toArray(),
           },
         };
       },
@@ -1301,6 +1306,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.texts,
         db.grammarStates,
         db.grammarReviews,
+        db.lemmaRelations,
       ],
       async () => {
         // Gli audio senza dati nel backup restano quelli locali, se il lemma esiste ancora.
@@ -1357,6 +1363,11 @@ export class DexieArchiveRepository implements ArchiveRepository {
           await Promise.all([db.grammarStates.clear(), db.grammarReviews.clear()]);
           await db.grammarStates.bulkAdd(d.grammarStates);
           await db.grammarReviews.bulkAdd(d.grammarReviews ?? []);
+        }
+        // Relazioni salvate: i backup precedenti alla rete (passo 2) non le hanno e lasciano quelle locali.
+        if (d.lemmaRelations) {
+          await db.lemmaRelations.clear();
+          await db.lemmaRelations.bulkAdd(d.lemmaRelations);
         }
         // Il log è immutabile: si aggiungono gli eventi del backup che mancano, senza cancellarne.
         await db.events.bulkPut(d.events);
@@ -2060,6 +2071,94 @@ export class DexieArchiveRepository implements ArchiveRepository {
     }
     this.changed();
     return { saved, skippedWords };
+  }
+
+  async listLemmaRelations(): Promise<LemmaRelation[]> {
+    return (await this.db.lemmaRelations.toArray()).filter((r) => !r.archived);
+  }
+
+  async addLemmaRelation(input: AddLemmaRelationInput): Promise<LemmaRelation> {
+    if (!(SAVED_RELATION_KINDS as readonly string[]).includes(input.kind))
+      throw new Error('Tipo di relazione sconosciuto');
+    if (input.fromId === input.toId)
+      throw new Error('Una parola non può legarsi a sé stessa');
+    const now = this.now();
+    const relation = await this.db.transaction(
+      'rw',
+      this.db.lemmas,
+      this.db.lemmaRelations,
+      this.db.events,
+      async () => {
+        const [from, to] = await Promise.all([
+          this.db.lemmas.get(input.fromId),
+          this.db.lemmas.get(input.toId),
+        ]);
+        if (!from || !to || from.archived || to.archived)
+          throw new Error('Lemma non attivo');
+        const active = await this.db.lemmaRelations
+          .where('fromId')
+          .equals(input.fromId)
+          .toArray();
+        if (
+          active.some(
+            (r) => !r.archived && r.toId === input.toId && r.kind === input.kind,
+          )
+        )
+          throw new Error('Relazione già presente');
+        const created: LemmaRelation = {
+          id: newId(),
+          fromId: input.fromId,
+          toId: input.toId,
+          kind: input.kind,
+          source: input.source,
+          createdAt: now.toISOString(),
+          archived: false,
+        };
+        await this.db.lemmaRelations.add(created);
+        await this.log('relation.create', 'relation', created.id, {
+          fromId: created.fromId,
+          toId: created.toId,
+          kind: created.kind,
+          source: created.source,
+        });
+        return created;
+      },
+    );
+    this.notify();
+    return relation;
+  }
+
+  async archiveLemmaRelation(id: string): Promise<void> {
+    await this.db.transaction('rw', this.db.lemmaRelations, this.db.events, async () => {
+      const current = await this.db.lemmaRelations.get(id);
+      if (!current || current.archived) return;
+      await this.db.lemmaRelations.put({ ...current, archived: true });
+      await this.log('relation.archive', 'relation', id, {
+        fromId: current.fromId,
+        toId: current.toId,
+        kind: current.kind,
+      });
+    });
+    this.notify();
+  }
+
+  async importRelationSeed(
+    pairs: readonly SeedPair[],
+    source: string,
+  ): Promise<{ created: number; missing: number; duplicates: number }> {
+    const lemmas = (await this.db.lemmas.toArray())
+      .filter((l) => !l.archived)
+      .map((l) => ({ id: l.id, simplified: l.simplified }));
+    const existing = (await this.db.lemmaRelations.toArray()).filter((r) => !r.archived);
+    const plan = planSeedImport(pairs, lemmas, existing);
+    for (const rel of plan.toCreate) {
+      await this.addLemmaRelation({ ...rel, source });
+    }
+    return {
+      created: plan.toCreate.length,
+      missing: plan.missing,
+      duplicates: plan.duplicates,
+    };
   }
 
   async listAiItems(section: string): Promise<AiItemRecord[]> {

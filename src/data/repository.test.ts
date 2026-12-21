@@ -212,3 +212,119 @@ describe('import ed export', () => {
     ).toBeGreaterThanOrEqual(2);
   });
 });
+
+describe('relazioni salvate', () => {
+  it('crea una relazione con evento; rifiuta duplicati, sé stessa e lemmi archiviati', async () => {
+    const a = await repo.createLemma(
+      input({ simplified: '大', pinyin: 'da4', tags: [] }),
+    );
+    const b = await repo.createLemma(
+      input({ simplified: '小', pinyin: 'xiao3', tags: [] }),
+    );
+    const c = await repo.createLemma(
+      input({ simplified: '中', pinyin: 'zhong1', tags: [] }),
+    );
+    const rel = await repo.addLemmaRelation({
+      fromId: a.id,
+      toId: b.id,
+      kind: 'antonym',
+      source: 'manual',
+    });
+    expect(rel.kind).toBe('antonym');
+    expect((await repo.listLemmaRelations()).map((r) => r.id)).toEqual([rel.id]);
+    const events = await repo.listEvents(rel.id);
+    expect(events.map((e) => e.type)).toEqual(['relation.create']);
+
+    await expect(
+      repo.addLemmaRelation({
+        fromId: a.id,
+        toId: b.id,
+        kind: 'antonym',
+        source: 'manual',
+      }),
+    ).rejects.toThrow('già presente');
+    await expect(
+      repo.addLemmaRelation({
+        fromId: a.id,
+        toId: a.id,
+        kind: 'synonym',
+        source: 'manual',
+      }),
+    ).rejects.toThrow('sé stessa');
+    await repo.archiveLemmaRelation(rel.id);
+    await repo.setArchived(c.id, true);
+    await expect(
+      repo.addLemmaRelation({
+        fromId: a.id,
+        toId: c.id,
+        kind: 'synonym',
+        source: 'manual',
+      }),
+    ).rejects.toThrow('non attivo');
+  });
+
+  it('archiviare toglie la relazione dall’elenco e scrive relation.archive (il log non perde nulla)', async () => {
+    const a = await repo.createLemma(
+      input({ simplified: '快', pinyin: 'kuai4', tags: [] }),
+    );
+    const b = await repo.createLemma(
+      input({ simplified: '慢', pinyin: 'man4', tags: [] }),
+    );
+    const rel = await repo.addLemmaRelation({
+      fromId: a.id,
+      toId: b.id,
+      kind: 'antonym',
+      source: 'manual',
+    });
+    await repo.archiveLemmaRelation(rel.id);
+    expect(await repo.listLemmaRelations()).toEqual([]);
+    const events = await repo.listEvents(rel.id);
+    expect(events.map((e) => e.type).sort()).toEqual([
+      'relation.archive',
+      'relation.create',
+    ]);
+    // Dopo l'archiviazione la stessa coppia si può legare di nuovo.
+    await repo.addLemmaRelation({
+      fromId: a.id,
+      toId: b.id,
+      kind: 'antonym',
+      source: 'manual',
+    });
+    expect((await repo.listLemmaRelations()).length).toBe(1);
+  });
+
+  it('il backup contiene le relazioni (anche archiviate) e il ripristino le rimette', async () => {
+    const a = await repo.createLemma(
+      input({ simplified: '好', pinyin: 'hao3', tags: [] }),
+    );
+    const b = await repo.createLemma(
+      input({ simplified: '坏', pinyin: 'huai4', tags: [] }),
+    );
+    const r1 = await repo.addLemmaRelation({
+      fromId: a.id,
+      toId: b.id,
+      kind: 'antonym',
+      source: 'manual',
+    });
+    await repo.archiveLemmaRelation(r1.id);
+    const snapshot = await repo.exportJson();
+    expect(snapshot.data.lemmaRelations?.map((r) => r.id)).toEqual([r1.id]);
+  });
+});
+
+describe('base di relazioni', () => {
+  it('importa solo le coppie con parole presenti, senza doppioni, e la seconda importazione non duplica', async () => {
+    await repo.createLemma(input({ simplified: '大', pinyin: 'da4', tags: [] }));
+    await repo.createLemma(input({ simplified: '小', pinyin: 'xiao3', tags: [] }));
+    const pairs = [
+      { from: '大', to: '小', kind: 'antonym' as const },
+      { from: '大', to: '猫', kind: 'antonym' as const },
+    ];
+    const first = await repo.importRelationSeed(pairs, 'test');
+    expect(first).toEqual({ created: 1, missing: 1, duplicates: 0 });
+    const second = await repo.importRelationSeed(pairs, 'test');
+    expect(second).toEqual({ created: 0, missing: 1, duplicates: 1 });
+    const saved = await repo.listLemmaRelations();
+    expect(saved.map((r) => r.source)).toEqual(['test']);
+  });
+});

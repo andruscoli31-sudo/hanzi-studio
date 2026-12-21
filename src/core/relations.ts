@@ -14,6 +14,18 @@ export const NETWORK_KINDS = [
   'sameField',
   'sameTag',
   'sameCategory',
+  /** Relazioni salvate (tabella lemmaRelations): non calcolate, si aggiungono a mano. */
+  'synonym',
+  'antonym',
+  'derived',
+  'confusable',
+] as const;
+/** Tipi calcolati dall'archivio: il resto arriva dalle relazioni salvate. */
+export const SAVED_NETWORK_KINDS = [
+  'synonym',
+  'antonym',
+  'derived',
+  'confusable',
 ] as const;
 export type NetworkKind = (typeof NETWORK_KINDS)[number];
 
@@ -186,4 +198,92 @@ export function choose(all: Neighbour[], picked: ReadonlySet<NetworkKind>): Neig
   const miss = sorted.filter((n) => !n.kinds.some((k) => picked.has(k)));
   const shownHit = hit.slice(0, MAX_NODES);
   return [...shownHit, ...miss.slice(0, MAX_NODES - shownHit.length)];
+}
+
+/** Relazione salvata già caricata, con il tipo come nella rete. */
+export interface SavedLink {
+  id: string;
+  fromId: string;
+  toId: string;
+  kind: (typeof SAVED_NETWORK_KINDS)[number];
+}
+
+/**
+ * Vicini della parola `centreId` dalle relazioni salvate (in entrambe le direzioni).
+ * Un vicino già presente nei calcolati ottiene in più il tipo salvato.
+ */
+export function mergeSavedLinks(
+  centreId: string,
+  computed: readonly Neighbour[],
+  saved: readonly SavedLink[],
+  lemmaById: ReadonlyMap<string, Lemma>,
+): Neighbour[] {
+  const byId = new Map<string, Neighbour>(
+    computed.map((n) => [n.lemma.id, { lemma: n.lemma, kinds: [...n.kinds] }]),
+  );
+  for (const link of saved) {
+    if (link.fromId !== centreId && link.toId !== centreId) continue;
+    const otherId = link.fromId === centreId ? link.toId : link.fromId;
+    const lemma = lemmaById.get(otherId);
+    if (!lemma) continue;
+    const existing = byId.get(otherId) ?? { lemma, kinds: [] };
+    if (!existing.kinds.includes(link.kind)) existing.kinds.push(link.kind);
+    byId.set(otherId, existing);
+  }
+  return [...byId.values()];
+}
+
+/**
+ * Posizioni dei vicini intorno al centro (50, 50), in percentuale del riquadro.
+ * Non sono casuali a ogni visita: la posizione dipende dall'id, quindi la mappa non cambia da sola.
+ * Un passo di separazione allontana i nodi che si sovrappongono e li tiene dentro il riquadro.
+ */
+export function scatterLayout(
+  ids: readonly string[],
+  minDistance = 15,
+): Map<string, { x: number; y: number }> {
+  const pos = ids.map((id) => {
+    const a = hash01(id) * Math.PI * 2;
+    const r = 30 + hash01(`${id}#r`) * 12;
+    return { id, x: 50 + r * Math.cos(a), y: 50 + r * Math.sin(a) };
+  });
+  for (let step = 0; step < 60; step++) {
+    for (let i = 0; i < pos.length; i++) {
+      for (let j = i + 1; j < pos.length; j++) {
+        const a = pos[i]!;
+        const b = pos[j]!;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const d = Math.hypot(dx, dy) || 0.0001;
+        if (d >= minDistance) continue;
+        const push = (minDistance - d) / 2;
+        a.x -= (dx / d) * push;
+        a.y -= (dy / d) * push;
+        b.x += (dx / d) * push;
+        b.y += (dy / d) * push;
+      }
+    }
+    for (const p of pos) {
+      const dx = p.x - 50;
+      const dy = p.y - 50;
+      const d = Math.hypot(dx, dy) || 0.0001;
+      // Tiene il nodo fuori dalla parola centrale e dentro il riquadro.
+      const min = 28;
+      const max = 42;
+      const clamped = Math.min(max, Math.max(min, d));
+      p.x = 50 + (dx / d) * clamped;
+      p.y = 50 + (dy / d) * clamped;
+    }
+  }
+  return new Map(pos.map((p) => [p.id, { x: p.x, y: p.y }]));
+}
+
+/** Numero deterministico in [0, 1) dalla stringa (FNV-1a). */
+function hash01(s: string): number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return (h >>> 0) / 4294967296;
 }

@@ -7,6 +7,7 @@ import { useData } from '../../app/DataContext';
 import { downloadText, fileStamp } from '../../app/download';
 import { importReportCsv } from '../../core/archiveCsv';
 import type { ImportPlan } from '../../core/archiveCsv';
+import { SEED_RELATIONS, SEED_SOURCE } from '../../core/relationSeedData';
 
 const PREVIEW_ROWS = 200;
 
@@ -19,6 +20,19 @@ export function ImportExportPage() {
   const [done, setDone] = useState<ImportPlan | null>(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const [seedNote, setSeedNote] = useState('');
+  const importSeed = async () => {
+    setSeedNote('');
+    const r = await repo.importRelationSeed(SEED_RELATIONS, SEED_SOURCE);
+    setSeedNote(
+      t('io.seed.result', {
+        created: r.created,
+        missing: r.missing,
+        duplicates: r.duplicates,
+      }),
+    );
+  };
 
   const exportCsv = async () => {
     const csv = await repo.exportCsv();
@@ -103,6 +117,21 @@ export function ImportExportPage() {
         <p role="status" aria-live="polite" className="status--ok">
           {exported}
         </p>
+      </section>
+
+      <section className="card" aria-labelledby="seed-title">
+        <h2 id="seed-title">{t('io.seed.title')}</h2>
+        <p>{t('io.seed.hint')}</p>
+        <p>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => void importSeed()}
+          >
+            {t('io.seed.button')}
+          </button>
+        </p>
+        {seedNote && <p role="status">{seedNote}</p>}
       </section>
 
       <section className="card" aria-labelledby="import-title">
