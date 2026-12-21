@@ -1,7 +1,7 @@
 // Scheda lemma: tutti i campi, rete di parole, ascolto, frasi d'esempio, audio personali e cronologia degli eventi.
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Pencil, Archive, ArchiveRestore } from 'lucide-react';
+import { Pencil, Archive, ArchiveRestore, Network } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { Pinyin } from '../../app/Pinyin';
 import { AudioSection } from './AudioSection';
@@ -84,6 +84,12 @@ export function LemmaDetailPage() {
               </>
             )}
           </button>
+          <Link
+            to={`/archivio/lemma/${lemma.id}/collega`}
+            className="button button--secondary"
+          >
+            <Network aria-hidden="true" size={18} /> {t('lemma.link')}
+          </Link>
         </div>
       </header>
 

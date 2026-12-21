@@ -706,7 +706,9 @@
     "pinyinNumeric": "Numeric pinyin",
     "createdAt": "Created on",
     "updatedAt": "Modified on",
-    "id": "Identifier"
+    "id": "Identifier",
+    "link": "Link",
+    "backToCard": "Back to card"
   },
   "lemmaForm": {
     "editTitle": "Edit lemma",
@@ -2344,5 +2346,22 @@
     "externalTag": "External word",
     "sourceNote": "meaning from the source, not translated",
     "saveDraft": "Save as draft"
+  },
+  "link": {
+    "title": "Link",
+    "hint": "Choose another word and the kind of link. A tag, if added, goes on both words.",
+    "search": "Search a word",
+    "searchPlaceholder": "Character, pinyin or meaning",
+    "results": "Results",
+    "noResults": "No word found.",
+    "chosen": "Link:",
+    "kinds": "Kind of link (one or more)",
+    "tag": "Tag (optional)",
+    "tagPlaceholder": "e.g. campo:cibo",
+    "currentTags": "Current tags",
+    "save": "Save link",
+    "needChoice": "Choose at least one kind of link or a tag.",
+    "done": "Links created: {{created}}. Already present: {{existing}}.",
+    "tagDone": "Tag “{{tag}}” added to both words."
   }
 }

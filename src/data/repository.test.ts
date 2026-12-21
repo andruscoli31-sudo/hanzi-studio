@@ -388,3 +388,27 @@ describe('parole esterne (fase 8)', () => {
     ]);
   });
 });
+
+describe('tag su più parole', () => {
+  it('il tag finisce su entrambe le parole, una volta sola, con un evento per parola', async () => {
+    const a = await repo.createLemma(
+      input({ simplified: '收', pinyin: 'shou1', tags: [] }),
+    );
+    const b = await repo.createLemma(
+      input({ simplified: '获', pinyin: 'huo4', tags: [] }),
+    );
+    await repo.addTagToLemmas([a.id, b.id], '  Campo:Cibo ');
+    await repo.addTagToLemmas([a.id, b.id], 'campo:cibo');
+    const da = await repo.getLemma(a.id);
+    const db = await repo.getLemma(b.id);
+    expect(da?.tags.map((t) => t.name)).toEqual(['campo:cibo']);
+    expect(db?.tags.map((t) => t.name)).toEqual(['campo:cibo']);
+    const snapshot = await repo.exportJson();
+    const added = snapshot.data.events.filter(
+      (e) =>
+        e.type === 'update' &&
+        (e.payload as { addedTag?: string }).addedTag === 'campo:cibo',
+    );
+    expect(added).toHaveLength(2);
+  });
+});
