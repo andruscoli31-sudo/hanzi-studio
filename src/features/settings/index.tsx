@@ -1,8 +1,8 @@
 // Schermata Impostazioni come nella vecchia app: registro con ricerca, profili e sezioni; in coda dati, backup, informazioni ed eliminazione.
+import { SectionNote, SectionSummary } from './SectionSummary';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ChevronDown } from 'lucide-react';
 import { getAppInfo } from '../../app/appInfo';
 import { RELEASE_NOTES } from '../../app/releaseNotes';
 import { useOnlineStatus } from '../../app/useOnlineStatus';
@@ -75,15 +75,13 @@ export function SettingsPage() {
       />
 
       <details className="settings-section settings-group">
-        <summary className="settings-section__summary">
-          <span className="settings-section__title">{t('settings.groups.data')}</span>
-          <ChevronDown
-            aria-hidden="true"
-            size={20}
-            className="settings-section__chevron"
-          />
-        </summary>
+        <SectionSummary
+          id="data"
+          title={t('settings.groups.data')}
+          desc={t('settings.desc.data')}
+        />
         <div className="settings-section__body">
+          <SectionNote id="data" />
           <Block title={t('settings.blocks.storage')}>
             <StorageSection />
           </Block>
@@ -94,15 +92,13 @@ export function SettingsPage() {
       </details>
 
       <details className="settings-section settings-group">
-        <summary className="settings-section__summary">
-          <span className="settings-section__title">{t('settings.about.title')}</span>
-          <ChevronDown
-            aria-hidden="true"
-            size={20}
-            className="settings-section__chevron"
-          />
-        </summary>
+        <SectionSummary
+          id="about"
+          title={t('settings.about.title')}
+          desc={t('settings.desc.about')}
+        />
         <div className="settings-section__body">
+          <SectionNote id="about" />
           <div className="card">
             <h2>{t('settings.about.title')}</h2>
             <dl className="info-list">

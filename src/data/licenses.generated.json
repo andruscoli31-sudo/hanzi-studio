@@ -23,6 +23,34 @@
       "kind": "servizio"
     },
     {
+      "name": "Fraunces (font dei titoli, The Fraunces Project Authors)",
+      "version": "—",
+      "license": "SIL Open Font License 1.1",
+      "url": "fonts/LICENSE-Fraunces.txt",
+      "kind": "dato"
+    },
+    {
+      "name": "Noto Serif SC (font di sigilli e riquadri, Google Inc.)",
+      "version": "—",
+      "license": "SIL Open Font License 1.1",
+      "url": "fonts/LICENSE-NotoSerifSC.txt",
+      "kind": "dato"
+    },
+    {
+      "name": "Liu Jian Mao Cao (font calligrafico ornamentale, The Liu Jian Mao Cao Project Authors)",
+      "version": "—",
+      "license": "SIL Open Font License 1.1",
+      "url": "fonts/LICENSE-LiuJianMaoCao.txt",
+      "kind": "dato"
+    },
+    {
+      "name": "Zhi Mang Xing (corsivo da pennello delle Statistiche, The Zhi Mang Xing Project Authors)",
+      "version": "—",
+      "license": "SIL Open Font License 1.1",
+      "url": "fonts/LICENSE-ZhiMangXing.txt",
+      "kind": "dato"
+    },
+    {
       "name": "@supabase/supabase-js",
       "version": "2.120.1",
       "license": "MIT",

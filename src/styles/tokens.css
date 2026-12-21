@@ -1,62 +1,68 @@
-/* Token di design: colori, spaziature, raggi e scala tipografica (temi chiaro e scuro).
+/* Token di design: colori, spaziature, raggi e scala tipografica (temi chiaro carta e scuro inchiostro).
 
-   Palette rinnovata (redesign, decisione dell'utente): base neutra calda a quattro passi di superficie,
-   accento teal profondo per l'azione primaria, rosso riservato alle azioni distruttive (--color-danger).
-   Il contrasto del testo è verificato da contrasto.test.ts (almeno 4,5:1). Le decisioni sono in docs/decisioni-porting.md. */
+   Identità neo-tradizionale (redesign editoriale): carta di riso #F1E9D8, inchiostro #171512, vermiglio #D52B25,
+   con terre (ocra, terracotta, pietra) per sezioni e competenze. Decisioni in docs/design-system.md.
+   Il contrasto del testo è verificato da contrasto.test.ts (almeno 4,5:1). */
 
 :root {
   color-scheme: light;
 
-  /* Superfici e testo: scala neutra */
-  --color-bg: #f6f5f2;
-  --color-surface: #ffffff;
-  --color-surface-2: #eeece7;
-  --color-surface-3: #e4e1da;
-  --color-text: #1c1b19;
-  --color-text-muted: #5f5b54;
-  --color-border: #d6d2c9;
-  --color-border-strong: #b9b4a9;
+  /* Carta di riso, inchiostro, vermiglio */
+  --color-bg: #f1e9d8;
+  --color-surface: #f8f2e5;
+  --color-surface-2: #e8dcc4;
+  --color-surface-3: #dccdb0;
+  --color-text: #171512;
+  --color-text-muted: #5e594f;
+  --color-border: #d3c4a6;
+  --color-border-strong: #171512;
+  --color-rule: #171512;
 
-  /* Azione primaria (teal profondo) */
-  --color-accent: #0f6b63;
-  --color-accent-contrast: #ffffff;
-  --color-accent-soft: #d9efeb;
-  --color-accent-soft-text: #0b4f49;
-  --color-focus: #0f6b63;
+  /* Primario: vermiglio (tono da testo; il riempimento pieno è --vermilion) */
+  --color-accent: #b8221d;
+  --color-accent-contrast: #fff8ec;
+  --color-accent-soft: #f3d9cf;
+  --color-accent-soft-text: #8a1a15;
+  --color-focus: #b8221d;
 
-  /* Azione distruttiva: solo reset ed eliminazioni */
-  --color-danger: #b42318;
-  --color-danger-contrast: #ffffff;
-  --color-danger-soft: #fbe4e1;
-  --color-danger-soft-text: #8f1d14;
+  /* Azione distruttiva: terracotta scura, sempre con testo esplicito */
+  --color-danger: #8f2a10;
+  --color-danger-contrast: #fff8ec;
+  --color-danger-soft: #f2d6c8;
+  --color-danger-soft-text: #6e1f0b;
 
-  /* Stati di esito (non azioni) */
-  --color-ok: #2b7a4b;
-  --color-error: #b42318;
+  /* Stati di esito */
+  --color-ok: #3f6b3a;
+  --color-error: #a3221c;
 
-  /* Colori per sezione: una sola funzione visiva (filo laterale e icona) */
-  --sec-train: #0f6b63;
-  --sec-dict: #2b5b84;
-  --sec-drafts: #9a6410;
-  /* Testo ocra più scuro: l'ocra per le icone non regge il contrasto del testo */
-  --sec-drafts-text: #7d4f0c;
-  --sec-stats: #2e7d4f;
-  --sec-settings: #5a626a;
+  /* Colori per sezione (terre e inchiostri) */
+  --sec-train: #b8221d;
+  --sec-dict: #2f4f6b;
+  --sec-drafts: #a8721a;
+  --sec-drafts-text: #7d520c;
+  --sec-stats: #3f6b3a;
+  --sec-settings: #5e594f;
 
-  /* Colori per competenza: uno per ciascuna delle otto modalità */
-  --comp-recognition: #1d5fbf;
-  --comp-recall: #6b5b95;
-  --comp-listening: #0d7470;
-  --comp-pinyin: #b34700;
-  --comp-cloze: #2e7d4f;
-  --comp-writing: #0b6e6e;
-  --comp-production: #7b2fbe;
-  --comp-grammar: #a35200;
-  --tone-1: #c62828;
-  --tone-2: #a35200;
-  --tone-3: #2e7d32;
-  --tone-4: #1565c0;
-  --tone-5: #5f5f5f;
+  /* Colori per competenza */
+  --comp-recognition: #2f4f6b;
+  --comp-recall: #6b3f5e;
+  --comp-listening: #2d5f63;
+  --comp-pinyin: #9a4a1c;
+  --comp-cloze: #4f6b2a;
+  --comp-writing: #3b3a36;
+  --comp-production: #8a2a4a;
+  --comp-grammar: #7a5a12;
+  --tone-1: #b3261e;
+  --tone-2: #94500a;
+  --tone-3: #2e6b31;
+  --tone-4: #1d5a9e;
+  --tone-5: #5c5850;
+
+  /* Ombre: piatte, da stampa */
+  --shadow-card: none;
+  --shadow-press: 4px 4px 0 var(--ink);
+  --grain-opacity: 0.5;
+  --grain-blend: multiply;
 
   /* Spaziature */
   --space-1: 0.25rem;
@@ -67,16 +73,19 @@
   --space-6: 2rem;
   --space-7: 3rem;
 
-  /* Raggi */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
+  /* Raggi: spigoli vivi, da stampa */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
   --radius-full: 999px;
 
-  /* Tipografia */
+  /* Tipografia: Inter funzionale, Fraunces editoriale, Noto Serif SC per sigilli e riquadri, 草书 solo ornamentale */
   --font-ui: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-hanzi:
     'Noto Sans SC Variable', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-seal: 'Noto Serif SC Editoriale', 'Noto Serif SC', 'Songti SC', serif;
+  --font-cao: 'Liu Jian Mao Cao Ornamenti', var(--font-seal);
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
   --text-xs: 0.75rem;
@@ -86,103 +95,121 @@
   --text-xl: 1.625rem;
   --text-2xl: 2.125rem;
 
-  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.06), 0 2px 8px rgb(28 25 23 / 0.04);
+  /* Colori d'identità fissi (riempimenti: sigilli, pulsante principale) */
+  --vermilion: #d52b25;
+  --vermilion-deep: #a31d19;
+  --ink: #171512;
+  --paper: #f1e9d8;
+
+  /* Movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 220ms;
 
   /* Layout */
-  --nav-height: 4.25rem;
+  --nav-height: 4.5rem;
   --sidebar-width: 15rem;
-  --header-height: 3.5rem;
+  --header-height: 3.75rem;
 }
 
 /* Tema scuro: segue il sistema se l'utente non ha scelto (nessun data-theme) */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --color-bg: #121211;
-    --color-surface: #24231f;
-    --color-surface-2: #1c1b19;
-    --color-surface-3: #2e2d29;
-    --color-text: #efede9;
-    --color-text-muted: #a9a59e;
-    --color-border: #45423d;
-    --color-border-strong: #5e5a53;
-    --color-accent: #5fd0c4;
-    --color-accent-contrast: #0d1f1d;
-    --color-accent-soft: #1d3b38;
-    --color-accent-soft-text: #bdf0e9;
-    --color-focus: #5fd0c4;
-    --color-danger: #f47d72;
-    --color-danger-contrast: #121211;
-    --color-danger-soft: #4a2320;
-    --color-danger-soft-text: #ffd0cb;
-    --color-ok: #5cc28a;
-    --color-error: #f47d72;
-    --sec-train: #5fd0c4;
-    --sec-dict: #7fb0dc;
-    --sec-drafts: #e0a64a;
-    --sec-drafts-text: #e0a64a;
-    --sec-stats: #5cc28a;
-    --sec-settings: #a3abb3;
+    --color-bg: #171512;
+    --color-surface: #211e19;
+    --color-surface-2: #1b1915;
+    --color-surface-3: #2a2620;
+    --color-text: #f1e9d8;
+    --color-text-muted: #a39c8e;
+    --color-border: #3a352d;
+    --color-border-strong: #f1e9d8;
+    --color-rule: #f1e9d8;
+    --color-accent: #ee5a4f;
+    --color-accent-contrast: #171512;
+    --color-accent-soft: #3a1f1a;
+    --color-accent-soft-text: #ffd3cc;
+    --color-focus: #ee5a4f;
+    --color-danger: #f08c6e;
+    --color-danger-contrast: #171512;
+    --color-danger-soft: #3d2118;
+    --color-danger-soft-text: #ffd5c6;
+    --color-ok: #8dbf7e;
+    --color-error: #ff8a80;
+    --sec-train: #ee5a4f;
+    --sec-dict: #8fb3d9;
+    --sec-drafts: #d9a646;
+    --sec-drafts-text: #d9a646;
+    --sec-stats: #8dbf7e;
+    --sec-settings: #b5ac9c;
 
-    --comp-recognition: #7aa7ff;
-    --comp-recall: #b8a6e8;
-    --comp-listening: #4fd1c5;
-    --comp-pinyin: #ff9a62;
-    --comp-cloze: #5cc28a;
-    --comp-writing: #4fd1c5;
-    --comp-production: #c79bff;
-    --comp-grammar: #f0a24b;
+    --comp-recognition: #8fb3d9;
+    --comp-recall: #d3a3c4;
+    --comp-listening: #84c4c4;
+    --comp-pinyin: #e39a6a;
+    --comp-cloze: #b5cc7a;
+    --comp-writing: #e0d6c2;
+    --comp-production: #e88aa6;
+    --comp-grammar: #d9b45a;
     --tone-1: #ff7b7b;
     --tone-2: #f0a24b;
     --tone-3: #6fcf75;
     --tone-4: #6fb0ff;
     --tone-5: #b0b0b0;
-    /* Nel tema scuro l'ombra non si vede: il bordo più chiaro fa da separatore */
-    --shadow-card: 0 0 0 1px var(--color-border);
+
+    --shadow-card: none;
+    --shadow-press: 4px 4px 0 #000;
+    --grain-opacity: 0.14;
+    --grain-blend: screen;
   }
 }
 
 /* Tema scuro scelto manualmente */
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #121211;
-  --color-surface: #24231f;
-  --color-surface-2: #1c1b19;
-  --color-surface-3: #2e2d29;
-  --color-text: #efede9;
-  --color-text-muted: #a9a59e;
-  --color-border: #45423d;
-  --color-border-strong: #5e5a53;
-  --color-accent: #5fd0c4;
-  --color-accent-contrast: #0d1f1d;
-  --color-accent-soft: #1d3b38;
-  --color-accent-soft-text: #bdf0e9;
-  --color-focus: #5fd0c4;
-  --color-danger: #f47d72;
-  --color-danger-contrast: #121211;
-  --color-danger-soft: #4a2320;
-  --color-danger-soft-text: #ffd0cb;
-  --color-ok: #5cc28a;
-  --color-error: #f47d72;
-  --sec-train: #5fd0c4;
-  --sec-dict: #7fb0dc;
-  --sec-drafts: #e0a64a;
-  --sec-drafts-text: #e0a64a;
-  --sec-stats: #5cc28a;
-  --sec-settings: #a3abb3;
+  --color-bg: #171512;
+  --color-surface: #211e19;
+  --color-surface-2: #1b1915;
+  --color-surface-3: #2a2620;
+  --color-text: #f1e9d8;
+  --color-text-muted: #a39c8e;
+  --color-border: #3a352d;
+  --color-border-strong: #f1e9d8;
+  --color-rule: #f1e9d8;
+  --color-accent: #ee5a4f;
+  --color-accent-contrast: #171512;
+  --color-accent-soft: #3a1f1a;
+  --color-accent-soft-text: #ffd3cc;
+  --color-focus: #ee5a4f;
+  --color-danger: #f08c6e;
+  --color-danger-contrast: #171512;
+  --color-danger-soft: #3d2118;
+  --color-danger-soft-text: #ffd5c6;
+  --color-ok: #8dbf7e;
+  --color-error: #ff8a80;
+  --sec-train: #ee5a4f;
+  --sec-dict: #8fb3d9;
+  --sec-drafts: #d9a646;
+  --sec-drafts-text: #d9a646;
+  --sec-stats: #8dbf7e;
+  --sec-settings: #b5ac9c;
 
-  --comp-recognition: #7aa7ff;
-  --comp-recall: #b8a6e8;
-  --comp-listening: #4fd1c5;
-  --comp-pinyin: #ff9a62;
-  --comp-cloze: #5cc28a;
-  --comp-writing: #4fd1c5;
-  --comp-production: #c79bff;
-  --comp-grammar: #f0a24b;
+  --comp-recognition: #8fb3d9;
+  --comp-recall: #d3a3c4;
+  --comp-listening: #84c4c4;
+  --comp-pinyin: #e39a6a;
+  --comp-cloze: #b5cc7a;
+  --comp-writing: #e0d6c2;
+  --comp-production: #e88aa6;
+  --comp-grammar: #d9b45a;
   --tone-1: #ff7b7b;
   --tone-2: #f0a24b;
   --tone-3: #6fcf75;
   --tone-4: #6fb0ff;
   --tone-5: #b0b0b0;
-  --shadow-card: 0 0 0 1px var(--color-border);
+
+  --shadow-card: none;
+  --shadow-press: 4px 4px 0 #000;
+  --grain-opacity: 0.14;
+  --grain-blend: screen;
 }

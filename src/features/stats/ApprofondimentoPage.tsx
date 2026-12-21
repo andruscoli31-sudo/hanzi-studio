@@ -34,7 +34,9 @@ export function ApprofondimentoPage() {
   return (
     <section>
       <p>
-        <Link to="/statistiche">← {t('stats.backToStats')}</Link>
+        <Link className="back-link" to="/statistiche">
+          ← {t('stats.backToStats')}
+        </Link>
       </p>
       <h1>{t('stats.deep.title')}</h1>
       <p className="muted">{t('stats.deep.intro')}</p>

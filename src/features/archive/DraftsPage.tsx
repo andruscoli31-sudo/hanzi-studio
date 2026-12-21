@@ -178,10 +178,17 @@ export function DraftsPage() {
       <h1 className="sr-only">
         {t('drafts.title')} {drafts.length}
       </h1>
-      <p className="muted bozze-count">{drafts.length}</p>
+      <div className="bozze-head">
+        <p className="bozze-count">{drafts.length}</p>
+        <p className="bozze-head__label" aria-hidden="true">
+          <b>{t('drafts.v.headLabel')}</b>
+          <span>{t('drafts.v.headSub')}</span>
+        </p>
+        <span className="seal bozze-head__seal" data-seal="稿" aria-hidden="true" />
+      </div>
       <p className="muted">{t('drafts.v.intro')}</p>
 
-      <div className="box">
+      <div className="box bozze-add">
         <input
           className="input"
           value={word}
@@ -231,7 +238,7 @@ export function DraftsPage() {
         </button>
       )}
 
-      <div className="box">
+      <div className="box bozze-list">
         {items === undefined ? (
           <p>{t('drafts.loading')}</p>
         ) : drafts.length === 0 ? (
@@ -252,9 +259,13 @@ export function DraftsPage() {
               </span>
               <span className="bozze-vecchia__text">
                 <small>
-                  {lemma.pinyin || t('drafts.v.noPinyin')}
+                  {lemma.pinyin || (
+                    <span className="bozze-miss">{t('drafts.v.noPinyin')}</span>
+                  )}
                   <br />
-                  {meaningText(lemma) || t('drafts.v.noMeaning')}
+                  {meaningText(lemma) || (
+                    <span className="bozze-miss">{t('drafts.v.noMeaning')}</span>
+                  )}
                   <br />
                   <span className="muted">
                     {reasons.map((r) => t(`drafts.reason.${r}`)).join(' · ')}
@@ -297,7 +308,7 @@ export function DraftsPage() {
         )}
       </div>
 
-      <div className="box">
+      <div className="box bozze-paste">
         <b>{t('drafts.pasteTitle')}</b>
         <textarea
           aria-label={t('drafts.pasteTitle')}

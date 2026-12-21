@@ -16,14 +16,18 @@ export function ReaderPage() {
     return (
       <section>
         <h1>{t('reader.notFound')}</h1>
-        <Link to="/immersione">{t('reader.backToList')}</Link>
+        <Link className="back-link" to="/immersione">
+          {t('reader.backToList')}
+        </Link>
       </section>
     );
   }
   return (
     <article>
       <p>
-        <Link to="/immersione">← {t('reader.backToList')}</Link>
+        <Link className="back-link" to="/immersione">
+          ← {t('reader.backToList')}
+        </Link>
       </p>
       <h1>{text.title}</h1>
       <p className="muted small">{t('reader.sourceLabel', { source: text.source })}</p>

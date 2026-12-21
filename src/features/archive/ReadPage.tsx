@@ -51,7 +51,9 @@ export function ReadPage() {
   return (
     <section>
       <p>
-        <Link to="/archivio">← {t('reader.backToList')}</Link>
+        <Link className="back-link" to="/archivio">
+          ← {t('reader.backToList')}
+        </Link>
       </p>
       <h1>{t('archiveTools.read.title')}</h1>
       <div className="card">

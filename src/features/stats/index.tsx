@@ -24,6 +24,17 @@ import { DailyOutcomesChart, HorizontalBars } from './StatsCharts';
 import type { BarRow } from './StatsCharts';
 import type { TFunction } from 'i18next';
 import type { ArchiveRepository } from '../../data/repository';
+import { TILE_ZH, TITLE_ZH } from './statsZh';
+
+/** Parola cinese decorativa in corsivo: fuori dal nome accessibile del titolo o della voce. */
+function Zh({ text }: { text: string | undefined }) {
+  if (!text) return null;
+  return (
+    <span className="stats-zh" aria-hidden="true" lang="zh-CN">
+      {text}
+    </span>
+  );
+}
 
 interface StatsView {
   reviews: ReviewRecord[];
@@ -371,6 +382,62 @@ function WeekBars({
   );
 }
 
+/** Apertura editoriale: totale dei lemmi in grande e barra composta nuove / in apprendimento / consolidate. */
+function StatsHero({
+  total,
+  streak,
+  lemmas,
+  states,
+}: {
+  total: number;
+  streak: number;
+  lemmas: readonly Lemma[];
+  states: readonly SrsState[];
+}) {
+  const { t } = useTranslation();
+  const c = wordStateCounts(lemmas, states);
+  const parts = [
+    { key: 'new', value: c.new },
+    { key: 'learning', value: c.learning },
+    { key: 'known', value: c.known },
+  ];
+  const sum = Math.max(1, c.new + c.learning + c.known);
+  return (
+    <div className="stats-hero" data-testid="stats-hero">
+      <p className="stats-hero__head">
+        <span className="stats-hero__total">{total}</span>
+        <span className="stats-hero__text">
+          <b>{t('stats.hero.total')}</b>
+          <span>{t('stats.hero.streak', { count: streak })}</span>
+        </span>
+      </p>
+      <div className="stats-hero__stack" aria-hidden="true">
+        {parts.map((p) => (
+          <i
+            key={p.key}
+            className={`stats-hero__part stats-hero__part--${p.key}`}
+            style={{
+              flexGrow: p.value,
+              flexBasis: p.value > 0 ? `${(p.value * 100) / sum}%` : 0,
+            }}
+          />
+        ))}
+      </div>
+      <ul className="stats-hero__legend">
+        {parts.map((p) => (
+          <li key={p.key}>
+            <i
+              className={`stats-hero__dot stats-hero__part--${p.key}`}
+              aria-hidden="true"
+            />
+            {p.value} {t(`stats.tiles.${p.key}`)}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function StatsPage() {
   const { t, i18n } = useTranslation();
   const { data } = useRepoQuery(loadStats, []);
@@ -420,10 +487,21 @@ export function StatsPage() {
 
       {tab === 'andamento' && (
         <>
+          <StatsHero
+            total={s.lemmas.total}
+            streak={s.streak}
+            lemmas={lemmas}
+            states={states}
+          />
+          <h2 className="stats__section-title">
+            {t('stats.hero.summary')}
+            <Zh text={TITLE_ZH['stats.hero.summary']} />
+          </h2>
           <ul className="stat-tiles" aria-label={t('stats.tiles.label')}>
             {summaryTiles(s, lemmas, states, now).map((tile) => {
               const body = (
                 <>
+                  <Zh text={TILE_ZH[tile.key]} />
                   <span className="stat-tile__value">{tile.value}</span>
                   <span className="stat-tile__label">{t(`stats.tiles.${tile.key}`)}</span>
                 </>
@@ -488,7 +566,10 @@ export function StatsPage() {
           </p>
           <div className="stats__charts">
             <section className="card" aria-labelledby="chart-daily">
-              <h2 id="chart-daily">{t('stats.charts.daily.title')}</h2>
+              <h2 id="chart-daily">
+                {t('stats.charts.daily.title')}
+                <Zh text={TITLE_ZH['stats.charts.daily.title']} />
+              </h2>
               <label className="field">
                 <span className="field__label">{t('stats.period.label')}</span>
                 <select
@@ -505,7 +586,10 @@ export function StatsPage() {
             </section>
 
             <section className="card" aria-labelledby="chart-retention">
-              <h2 id="chart-retention">{t('stats.charts.retention.title')}</h2>
+              <h2 id="chart-retention">
+                {t('stats.charts.retention.title')}
+                <Zh text={TITLE_ZH['stats.charts.retention.title']} />
+              </h2>
               <HorizontalBars
                 title={t('stats.charts.retention.title')}
                 rows={COMPETENCIES.map((c) => {
@@ -523,7 +607,10 @@ export function StatsPage() {
             </section>
 
             <section className="card" aria-labelledby="chart-infinite">
-              <h2 id="chart-infinite">{t('stats.charts.infinite.title')}</h2>
+              <h2 id="chart-infinite">
+                {t('stats.charts.infinite.title')}
+                <Zh text={TITLE_ZH['stats.charts.infinite.title']} />
+              </h2>
               <ul className="stat-tiles">
                 <li className="stat-tile">
                   <span className="stat-tile__value">{s.extra.last30}</span>
@@ -548,7 +635,10 @@ export function StatsPage() {
             </section>
 
             <section className="card" aria-labelledby="chart-hsk">
-              <h2 id="chart-hsk">{t('stats.charts.hskProgress.title')}</h2>
+              <h2 id="chart-hsk">
+                {t('stats.charts.hskProgress.title')}
+                <Zh text={TITLE_ZH['stats.charts.hskProgress.title']} />
+              </h2>
               <HorizontalBars
                 title={t('stats.charts.hskProgress.title')}
                 rows={hskBands(s).map((b) => ({
@@ -561,7 +651,10 @@ export function StatsPage() {
             </section>
 
             <section className="card" aria-labelledby="chart-states">
-              <h2 id="chart-states">{t('stats.charts.byState.title')}</h2>
+              <h2 id="chart-states">
+                {t('stats.charts.byState.title')}
+                <Zh text={TITLE_ZH['stats.charts.byState.title']} />
+              </h2>
               <HorizontalBars
                 title={t('stats.charts.byState.title')}
                 rows={stateRows(lemmas, states, s, t)}
@@ -569,7 +662,10 @@ export function StatsPage() {
             </section>
 
             <section className="card" aria-labelledby="chart-consolidated">
-              <h2 id="chart-consolidated">{t('stats.charts.consolidated.title')}</h2>
+              <h2 id="chart-consolidated">
+                {t('stats.charts.consolidated.title')}
+                <Zh text={TITLE_ZH['stats.charts.consolidated.title']} />
+              </h2>
               <WeekBars lemmas={lemmas} states={states} now={now} />
             </section>
           </div>
@@ -579,7 +675,10 @@ export function StatsPage() {
       <div className="stats__grid">
         {tab === 'andamento' && (
           <div className="card" aria-labelledby="stats-summary">
-            <h2 id="stats-summary">{t('stats.summary.title')}</h2>
+            <h2 id="stats-summary">
+              {t('stats.summary.title')}
+              <Zh text={TITLE_ZH['stats.summary.title']} />
+            </h2>
             <dl className="info-list">
               <dt>{t('stats.summary.total')}</dt>
               <dd data-testid="lemmas-total">{s.lemmas.total}</dd>
@@ -593,7 +692,10 @@ export function StatsPage() {
 
         {tab === 'hsk' && (
           <div className="card" aria-labelledby="stats-hsk">
-            <h2 id="stats-hsk">{t('stats.hsk.title')}</h2>
+            <h2 id="stats-hsk">
+              {t('stats.hsk.title')}
+              <Zh text={TITLE_ZH['stats.hsk.title']} />
+            </h2>
             <p className="muted small">{t('stats.hsk.hint')}</p>
             <ul className="plain-list stat-rows">
               {s.hsk.levels.map((row) => (
@@ -626,7 +728,10 @@ export function StatsPage() {
         {tab === 'andamento' && (
           <>
             <div className="card" aria-labelledby="stats-review">
-              <h2 id="stats-review">{t('stats.review.title')}</h2>
+              <h2 id="stats-review">
+                {t('stats.review.title')}
+                <Zh text={TITLE_ZH['stats.review.title']} />
+              </h2>
               <dl className="info-list">
                 <dt>{t('stats.review.today')}</dt>
                 <dd data-testid="reviews-today">{s.counts.today}</dd>
@@ -652,7 +757,10 @@ export function StatsPage() {
             </div>
 
             <div className="card" aria-labelledby="stats-extra">
-              <h2 id="stats-extra">{t('stats.extra.title')}</h2>
+              <h2 id="stats-extra">
+                {t('stats.extra.title')}
+                <Zh text={TITLE_ZH['stats.extra.title']} />
+              </h2>
               <dl className="info-list">
                 <dt>{t('stats.review.today')}</dt>
                 <dd data-testid="extra-today">{s.extra.today}</dd>
@@ -665,7 +773,10 @@ export function StatsPage() {
             </div>
 
             <div className="card" aria-labelledby="stats-production">
-              <h2 id="stats-production">{t('stats.production.title')}</h2>
+              <h2 id="stats-production">
+                {t('stats.production.title')}
+                <Zh text={TITLE_ZH['stats.production.title']} />
+              </h2>
               <dl className="info-list">
                 <dt>{t('stats.production.total')}</dt>
                 <dd data-testid="production-total">{s.production.total}</dd>
@@ -681,7 +792,10 @@ export function StatsPage() {
             </div>
 
             <div className="card" aria-labelledby="stats-consistency">
-              <h2 id="stats-consistency">{t('stats.consistency.title')}</h2>
+              <h2 id="stats-consistency">
+                {t('stats.consistency.title')}
+                <Zh text={TITLE_ZH['stats.consistency.title']} />
+              </h2>
               <dl className="info-list">
                 <dt>{t('stats.consistency.streak')}</dt>
                 <dd data-testid="streak">
@@ -715,7 +829,10 @@ export function StatsPage() {
             </div>
 
             <div className="card" aria-labelledby="stats-time">
-              <h2 id="stats-time">{t('stats.time.title')}</h2>
+              <h2 id="stats-time">
+                {t('stats.time.title')}
+                <Zh text={TITLE_ZH['stats.time.title']} />
+              </h2>
               <dl className="info-list">
                 <dt>{t('stats.time.last7')}</dt>
                 <dd data-testid="minutes-7">
@@ -729,7 +846,10 @@ export function StatsPage() {
 
         {tab === 'hsk' && (
           <div className="card" aria-labelledby="stats-boxes">
-            <h2 id="stats-boxes">{t('stats.boxes.title')}</h2>
+            <h2 id="stats-boxes">
+              {t('stats.boxes.title')}
+              <Zh text={TITLE_ZH['stats.boxes.title']} />
+            </h2>
             <WordBoxes
               lemmas={lemmas}
               states={states}

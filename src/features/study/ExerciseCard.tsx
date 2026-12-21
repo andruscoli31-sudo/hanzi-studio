@@ -160,8 +160,11 @@ export function ExerciseCard({
       {/* Domanda */}
       {competency === 'recognition' && !answered && (
         <>
-          <div className="exercise__hanzi hanzi" lang="zh-Hans">
-            {lemma.simplified}
+          <div className="exercise__entry">
+            <div className="exercise__hanzi hanzi" lang="zh-Hans">
+              {lemma.simplified}
+            </div>
+            <EntryMeta level={lemma.hskLevel} />
           </div>
           <FrontAudio audio={wordAudio} text={lemma.simplified} />
         </>
@@ -210,8 +213,11 @@ export function ExerciseCard({
         ))}
       {competency === 'pinyin' && (
         <>
-          <div className="exercise__hanzi hanzi" lang="zh-Hans">
-            {lemma.simplified}
+          <div className="exercise__entry">
+            <div className="exercise__hanzi hanzi" lang="zh-Hans">
+              {lemma.simplified}
+            </div>
+            <EntryMeta level={lemma.hskLevel} />
           </div>
           {!answered && <FrontAudio audio={wordAudio} text={lemma.simplified} />}
         </>
@@ -376,5 +382,16 @@ export function ExerciseCard({
         </div>
       )}
     </div>
+  );
+}
+
+/** Colonna laterale della voce (impaginazione da dizionario): livello HSK, se c'è. */
+function EntryMeta({ level }: { level: number | null | undefined }) {
+  if (!level) return null;
+  return (
+    <p className="exercise__meta">
+      <span>HSK</span>
+      <b>{level}</b>
+    </p>
   );
 }

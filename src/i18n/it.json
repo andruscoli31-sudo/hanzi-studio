@@ -577,6 +577,22 @@
       "dataTitle": "Dati e fonti",
       "servicesTitle": "Servizi",
       "packagesTitle": "Librerie"
+    },
+    "desc": {
+      "cat": "Categorie e sottocategorie",
+      "rip": "Nuove carte, ripassi, durata",
+      "ver": "Modalità e facce delle carte",
+      "es": "Tipi di esercizio, scelte, riordino",
+      "scr": "Esercizi di scrittura e toni",
+      "asp": "Tema, colori, testo, movimento",
+      "aud": "Voce, velocità, riproduzione",
+      "ges": "Scorrimenti, tasti, vibrazione",
+      "dati": "Sincronizzazione e importazione",
+      "ai": "Prompt e formato per l’AI",
+      "adv": "Opzioni per utenti esperti",
+      "data": "Memoria del dispositivo, backup",
+      "about": "Versione e diagnostica",
+      "licenses": "Dati, servizi, librerie"
     }
   },
   "update": {
@@ -1016,6 +1032,7 @@
       "archive": "Vai all'Archivio"
     },
     "summary": {
+      "kick": "Fine sessione",
       "title": "Sessione terminata",
       "seen": "Carte viste",
       "correct": "Risposte corrette",
@@ -1194,7 +1211,9 @@
       "translation": "Traduzione",
       "sentences": "Frasi",
       "inArrival": "in arrivo"
-    }
+    },
+    "more": "Altri allenamenti",
+    "modesCount": "{{count}} di {{total}}"
   },
   "stats": {
     "intro": "Numeri calcolati sul tuo dispositivo, senza giudizi: servono a capire dove sei, non a fare punteggio.",
@@ -1314,7 +1333,7 @@
     "charts": {
       "daily": {
         "title": "Ripassi per giorno",
-        "legend": "Verde: ricordate · Rosso: non ricordate"
+        "legend": "Inchiostro: ricordate (oggi in rosso) · Ocra: non ricordate"
       },
       "retention": {
         "title": "Ritenzione per competenza"
@@ -1346,6 +1365,12 @@
       "week": "Ultimi 7 giorni",
       "twoWeeks": "Ultimi 14 giorni",
       "month": "Mese"
+    },
+    "hero": {
+      "total": "lemmi totali",
+      "streak_one": "{{count}} giorno di serie",
+      "streak_other": "{{count}} giorni di serie",
+      "summary": "Riepilogo"
     }
   },
   "legacy": {
@@ -1707,6 +1732,29 @@
     }
   },
   "grammar": {
+    "queue": {
+      "inQueue_one": "struttura in coda",
+      "inQueue_other": "strutture in coda",
+      "split": "{{due}} da ripassare · {{fresh}} mai studiate"
+    },
+    "sum": {
+      "total": "strutture",
+      "due": "da ripassare",
+      "new": "mai studiate",
+      "toVerify_one": "{{count}} da verificare",
+      "toVerify_other": "{{count}} da verificare"
+    },
+    "levelGroup": "Strutture di livello HSK {{level}}",
+    "kicker": "Struttura",
+    "writtenBy": "Contenuto scritto da Claude Code.",
+    "wrongSentence": "Frase sbagliata",
+    "rightSentence": "Frase corretta",
+    "noErrors": "senza errori",
+    "legend": {
+      "fixed": "parola fissa",
+      "slot": "da riempire",
+      "optional": "facoltativo"
+    },
     "title": "Grammatica",
     "intro": "Una scheda per ogni struttura. Il contenuto è scritto da Claude Code e va verificato su una grammatica di riferimento: le schede non verificate hanno l’etichetta «da verificare».",
     "practiceAll": "Esercitati",
@@ -1932,7 +1980,9 @@
       "cancel": "Annulla",
       "intro": "Le parole aggiunte a cui mancano ancora pinyin o traduzione. Copiale per l'AI, poi incolla qui la risposta: diventano carte.",
       "empty": "Nessuna bozza. Le parole nuove senza pinyin o traduzione compaiono qui.",
-      "read": "Leggi la risposta"
+      "read": "Leggi la risposta",
+      "headLabel": "bozze",
+      "headSub": "da completare"
     }
   },
   "layoutPrompt": {
@@ -1977,7 +2027,8 @@
       "consolidated_other": "Oggi hai consolidato {{count}} parole"
     },
     "hero": {
-      "due": "{{count}} da ripassare"
+      "due": "{{count}} da ripassare",
+      "dueLabel": "da ripassare"
     },
     "streakValue": "{{count}} giorni",
     "streakLabel": "Streak",
@@ -1998,7 +2049,9 @@
       "title": "Oggi finora",
       "cards": "Carte viste",
       "sessions": "Sessioni completate"
-    }
+    },
+    "streakUnit_one": "giorno",
+    "streakUnit_other": "giorni"
   },
   "archiveTools": {
     "add": {

@@ -19,7 +19,9 @@ export function ExamplesReadingPage() {
   return (
     <article>
       <p>
-        <Link to="/immersione">← {t('reader.backToList')}</Link>
+        <Link className="back-link" to="/immersione">
+          ← {t('reader.backToList')}
+        </Link>
       </p>
       <h1>{t('reader.examplesTitle')}</h1>
       <p className="muted small">{t('reader.examplesHint')}</p>
