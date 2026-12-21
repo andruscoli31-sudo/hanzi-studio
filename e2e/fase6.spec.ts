@@ -60,9 +60,8 @@ test('ripasso infinito: revisioni extra contate a parte, senza toccare lo stato'
     await expect(page.locator('.session__progress')).toContainText(`${i}/`);
     await answerAny(page);
   }
+  // «Termina» torna subito alla Home (il riepilogo compare solo a fine naturale): i conteggi si leggono in Statistiche.
   await page.getByRole('button', { name: 'Termina' }).click();
-  await expect(page.getByTestId('summary-extra')).toHaveText('3');
-  await expect(page.getByTestId('summary-regular')).toHaveText('0');
   expect(await countReviews(page)).toBe(0);
 
   await page.goto('/statistiche');

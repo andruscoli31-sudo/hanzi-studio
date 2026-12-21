@@ -11,7 +11,28 @@ async function answerAny(page: Page) {
   const competency = await page.locator('.exercise').getAttribute('data-competency');
   const bar = page.getByRole('group', { name: 'Come è andata?' });
   const next = page.getByRole('button', { name: 'Avanti' });
-  if (competency === 'writing' || competency === 'production') {
+  if (
+    competency === 'writing' &&
+    !(await page.getByRole('button', { name: 'Non lo so' }).count())
+  ) {
+    // Pad classico: «Controlla» si attiva solo con un tratto; un tratto qualsiasi basta per chiudere l'esercizio.
+    const box = await page.locator('.writing').boundingBox();
+    if (!box) throw new Error('pad di scrittura non visibile');
+    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.3);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.7, {
+      steps: 5,
+    });
+    await page.mouse.up();
+    await page.getByRole('button', { name: 'Controlla' }).click();
+    // «Conferma» chiude l'esercizio di scrittura; senza, il passo successivo è già la valutazione.
+    const confirm = page.getByRole('button', { name: 'Conferma' });
+    await expect(confirm.or(next).or(bar)).toBeVisible();
+    if (await confirm.isVisible()) await confirm.click();
+    await expect(next.or(bar)).toBeVisible();
+    if (await next.isVisible()) await next.click();
+    else await bar.getByRole('button', { name: /Bene/ }).click();
+  } else if (competency === 'writing' || competency === 'production') {
     await page.getByRole('button', { name: 'Non lo so' }).click();
     await next.click();
   } else if (await options.count()) {
@@ -95,8 +116,19 @@ test('lettore: testo, metadati, scheda, pinyin per frase, aggiunta e proposta do
   // Dopo un ripasso, si propone il testo.
   await page.goto('/');
   await page.getByRole('link', { name: 'Continua ripasso' }).click();
-  await answerAny(page);
-  await page.getByRole('button', { name: 'Termina' }).click();
+  // La proposta sta nel riepilogo di fine sessione: «Termina» torna subito alla Home, quindi si risponde fino alla fine.
+  for (let i = 0; i < 80; i++) {
+    if (
+      await page
+        .getByRole('heading', { level: 1, name: 'Sessione terminata' })
+        .isVisible()
+    )
+      break;
+    await answerAny(page);
+  }
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Sessione terminata' }),
+  ).toBeVisible();
   const suggestion = page.getByTestId('reading-suggestion');
   await expect(suggestion).toBeVisible();
   await suggestion.getByRole('link', { name: 'Leggi' }).click();

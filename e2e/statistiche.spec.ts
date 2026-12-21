@@ -1,7 +1,7 @@
 import { completeMatchingIfShown } from './matching';
 // Test end-to-end delle statistiche: import di 3 lemmi, 2 ripassi, pagina Statistiche con conteggi coerenti.
 import { expect, test } from '@playwright/test';
-import { disableHskAutoAdd } from './seed';
+import { disableHskAutoAdd, disableMatching } from './seed';
 import type { Page } from '@playwright/test';
 
 /** Risponde alla scheda corrente e dice se la risposta ha valso «Di nuovo» (scelta sbagliata). */
@@ -31,6 +31,7 @@ async function answerOnce(page: Page): Promise<boolean> {
 
 test('importa 3 lemmi, fa 2 ripassi e le statistiche tornano', async ({ page }) => {
   await disableHskAutoAdd(page);
+  await disableMatching(page);
   await page.goto('/archivio/import-export');
   const csv = [
     'simplified,pinyin,meanings_it,hsk_level,tags',
