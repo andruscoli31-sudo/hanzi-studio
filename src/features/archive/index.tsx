@@ -12,6 +12,7 @@ import { AddPage } from './AddPage';
 import { NoLevelPage } from './NoLevelPage';
 import { CompletePage } from './CompletePage';
 import { ReadPage } from './ReadPage';
+import { RelationTreePage } from './RelationTreePage';
 import { GrammarListPage } from '../grammar/GrammarListPage';
 import { GrammarCardPage } from '../grammar/GrammarCardPage';
 
@@ -22,6 +23,7 @@ export function ArchiveRoutes() {
       <Route path="nuovo" element={<LemmaFormPage />} />
       <Route path="lemma/:id" element={<LemmaDetailPage />} />
       <Route path="lemma/:id/modifica" element={<LemmaFormPage />} />
+      <Route path="lemma/:id/rete" element={<RelationTreePage />} />
       <Route path="gestione" element={<ManagePage />} />
       <Route path="import-export" element={<ImportExportPage />} />
       <Route path="import-hanzi-srs" element={<HanziSrsImportPage />} />

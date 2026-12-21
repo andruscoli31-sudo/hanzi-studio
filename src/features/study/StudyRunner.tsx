@@ -37,6 +37,7 @@ import { DeepenSheet } from './DeepenSheet';
 import type { Phase } from './ExerciseCard';
 import { RatingBar } from './RatingBar';
 import { SessionSummary } from './SessionSummary';
+import { RelationSheet } from './RelationSheet';
 
 interface Props {
   /** Barra dei filtri a chip, sotto la barra in alto (solo nella sessione). */
@@ -201,6 +202,7 @@ export function StudyRunner({
   /** Pressione prolungata sulla carta: foglio con le informazioni della parola. */
   const [sheetLemma, setSheetLemma] = useState<Lemma | null>(null);
   const [deepenLemma, setDeepenLemma] = useState<Lemma | null>(null);
+  const [treeLemma, setTreeLemma] = useState<Lemma | null>(null);
   const longPress = useRef<number | null>(null);
   const cancelLongPress = () => {
     if (longPress.current !== null) window.clearTimeout(longPress.current);
@@ -1006,6 +1008,9 @@ export function StudyRunner({
       </div>
       {saveIssue && <SaveIssue issue={saveIssue} onRetry={retryFailed} />}
 
+      {treeLemma && (
+        <RelationSheet lemma={treeLemma} onClose={() => setTreeLemma(null)} />
+      )}
       {deepenLemma && (
         <DeepenSheet
           key={deepenLemma.id}
@@ -1036,6 +1041,13 @@ export function StudyRunner({
             onClick={() => setDeepenLemma(exercise.lemma)}
           >
             {t('study.sheet.deepen')}
+          </button>
+          <button
+            type="button"
+            className="session__deepen"
+            onClick={() => setTreeLemma(exercise.lemma)}
+          >
+            {t('study.sheet.network')}
           </button>
           <div className="session__orbs">
             <Link

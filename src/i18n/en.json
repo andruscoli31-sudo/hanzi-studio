@@ -1057,7 +1057,8 @@
       "notStudied": "not studied yet",
       "learning": "learning",
       "consolidated": "consolidated",
-      "versionLine": "{{phase}} · next {{due}} · {{reps}} reviews, {{lapses}} errors"
+      "versionLine": "{{phase}} · next {{due}} · {{reps}} reviews, {{lapses}} errors",
+      "network": "Network"
     },
     "close": "Close the session",
     "sessionActions": {
@@ -1750,7 +1751,11 @@
     "wrongSentence": "Wrong sentence",
     "rightSentence": "Correct sentence",
     "noErrors": "no errors",
-    "legend": { "fixed": "fixed word", "slot": "to fill in", "optional": "optional" },
+    "legend": {
+      "fixed": "fixed word",
+      "slot": "to fill in",
+      "optional": "optional"
+    },
     "title": "Grammar",
     "intro": "One card per structure. The content was written by Claude Code and must be checked against a reference grammar: unchecked cards are labelled “to verify”.",
     "practiceAll": "Practise",
@@ -2272,6 +2277,20 @@
       "sameField": "Same field",
       "sameTag": "Same tags",
       "sameCategory": "Same category"
-    }
+    },
+    "summaryLabel": "{{count}} links",
+    "openTree": "Open the network",
+    "treeTitle": "Word network",
+    "treeHint": "Tap “Show links” to open one level at a time. “Centre” makes that word the new centre.",
+    "filters": "Link types",
+    "reset": "All",
+    "expand": "Show links",
+    "collapse": "Hide",
+    "center": "Centre",
+    "openCard": "Card",
+    "backToCard": "Back to the card",
+    "noneFiltered": "No links with the chosen filters.",
+    "close": "Close",
+    "mapHint": "Tap a word to make it the centre. Filters highlight one kind of link."
   }
 }

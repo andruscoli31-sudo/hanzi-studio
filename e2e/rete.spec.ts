@@ -54,35 +54,54 @@ test('la scheda mostra le parole collegate per componente, carattere e pronuncia
     });
   }, WORDS);
 
+  // La scheda mostra solo il riepilogo: per 河 un collegamento per componente semantico e per campo.
   await page.goto('/archivio/lemma/w-he');
   const section = page.getByRole('region', { name: 'Rete di parole' });
   await expect(section).toBeVisible();
+  const summary = section.locator('.network__summary');
+  await expect(summary).toContainText('Stesso componente semantico');
+  await expect(summary).toContainText('Stesso campo');
+  await section.getByRole('link', { name: 'Apri la rete' }).click();
+  await expect(page).toHaveURL(/\/archivio\/lemma\/w-he\/rete$/);
 
-  // 河 e 海 hanno lo stesso componente semantico 氵; 洗 pure.
-  const semantic = section.locator('.network__group--sameSemantic');
-  await expect(semantic.getByRole('link', { name: /海/ })).toBeVisible();
-  await expect(semantic.getByRole('link', { name: /洗/ })).toBeVisible();
-  // Il campo semantico è il tag campo:, senza prefisso.
-  await expect(
-    section.locator('.network__group--sameField').getByRole('link', { name: /海/ }),
-  ).toBeVisible();
-  // Il carattere in comune porta a 学生 solo dalla sua scheda.
+  // Mappa: 河 al centro; 海 e 洗 intorno come nodi cliccabili.
+  const map = page.getByRole('region', { name: 'Rete di parole' });
+  await expect(map.locator('.rmap__centre .rmap__hanzi')).toHaveText('河');
+  await expect(map.locator('.rmap__node')).toHaveCount(2);
+  await expect(map.getByRole('button', { name: /海/ })).toBeVisible();
+  await expect(map.getByRole('button', { name: /洗/ })).toBeVisible();
+
+  // Filtro: evidenzia «Stesso campo» (solo 海); 洗 si attenua ma resta visibile.
+  await map.getByRole('button', { name: /Stesso campo/ }).click();
+  await expect(map.getByRole('button', { name: /Stesso campo/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(map.getByRole('button', { name: /洗/ })).toHaveClass(/rmap__node--dim/);
+  await expect(map.getByRole('button', { name: /海/ })).not.toHaveClass(
+    /rmap__node--dim/,
+  );
+  await map.getByRole('button', { name: 'Tutti' }).click();
+  await expect(map.getByRole('button', { name: /洗/ })).not.toHaveClass(
+    /rmap__node--dim/,
+  );
+
+  // Toccare 海 la rende il nuovo centro: l'indirizzo segue.
+  await map.getByRole('button', { name: /海/ }).click();
+  await expect(page).toHaveURL(/\/archivio\/lemma\/w-hai\/rete$/);
+  await expect(map.locator('.rmap__centre .rmap__hanzi')).toHaveText('海');
+
+  // 学 ha il riepilogo «Stesso carattere» (学生).
   await page.goto('/archivio/lemma/w-xue');
   await expect(
-    page
-      .getByRole('region', { name: 'Rete di parole' })
-      .getByRole('link', { name: /学生/ }),
-  ).toBeVisible();
+    page.getByRole('region', { name: 'Rete di parole' }).locator('.network__summary'),
+  ).toContainText('Stesso carattere');
 
-  // 买 e 卖: stessa sillaba, toni diversi.
-  await page.goto('/archivio/lemma/w-mai');
+  // 买 e 卖: stessa sillaba, toni diversi: il filtro dedicato porta 卖 in evidenza.
+  await page.goto('/archivio/lemma/w-mai/rete');
+  const mai = page.getByRole('region', { name: 'Rete di parole' });
+  await expect(mai.getByRole('button', { name: /卖/ })).toBeVisible();
   await expect(
-    page.locator('.network__group--sameSyllables').getByRole('link', { name: /卖/ }),
+    mai.getByRole('button', { name: 'Stessa pronuncia, tono diverso' }),
   ).toBeVisible();
-
-  // Il collegamento porta alla scheda della parola.
-  await page.goto('/archivio/lemma/w-he');
-  await section.getByRole('link', { name: /海/ }).first().click();
-  await expect(page).toHaveURL(/\/archivio\/lemma\/w-hai$/);
-  await expect(page.getByRole('heading', { level: 1, name: '海' })).toBeVisible();
 });

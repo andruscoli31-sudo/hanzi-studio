@@ -1057,7 +1057,8 @@
       "notStudied": "non ancora studiata",
       "learning": "in apprendimento",
       "consolidated": "consolidata",
-      "versionLine": "{{phase}} · prossimo {{due}} · {{reps}} ripassi, {{lapses}} errori"
+      "versionLine": "{{phase}} · prossimo {{due}} · {{reps}} ripassi, {{lapses}} errori",
+      "network": "Rete"
     },
     "close": "Chiudi la sessione",
     "sessionActions": {
@@ -2276,6 +2277,20 @@
       "sameField": "Stesso campo",
       "sameTag": "Stessi tag",
       "sameCategory": "Stessa categoria"
-    }
+    },
+    "summaryLabel": "{{count}} collegamenti",
+    "openTree": "Apri la rete",
+    "treeTitle": "Rete di parole",
+    "treeHint": "Tocca «Mostra legami» per aprire un livello alla volta. «Centra» rende quella parola il nuovo centro.",
+    "filters": "Tipi di collegamento",
+    "reset": "Tutti",
+    "expand": "Mostra legami",
+    "collapse": "Nascondi",
+    "center": "Centra",
+    "openCard": "Scheda",
+    "backToCard": "Torna alla scheda",
+    "noneFiltered": "Nessun collegamento con i filtri scelti.",
+    "close": "Chiudi",
+    "mapHint": "Tocca una parola per renderla il centro. I filtri evidenziano un tipo di collegamento."
   }
 }

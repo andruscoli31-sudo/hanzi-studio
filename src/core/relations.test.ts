@@ -1,7 +1,13 @@
 // Test della rete di parole: collegamenti per carattere, componente, pronuncia, campo e categoria.
 import { describe, expect, it } from 'vitest';
 import type { Lemma } from './model';
-import { networkOf, type ComponentLookup, type NetworkItem } from './relations';
+import {
+  networkOf,
+  neighboursOf,
+  type ComponentLookup,
+  type NetworkItem,
+  type NetworkKind,
+} from './relations';
 
 function lemma(
   id: string,
@@ -106,5 +112,34 @@ describe('networkOf', () => {
       networkOf(a, [a, b], lookup).find((g) => g.kind === 'sameCategory')?.links[0]
         ?.shared,
     ).toEqual(['animali']);
+  });
+});
+
+describe('neighboursOf', () => {
+  const items2: NetworkItem[] = [
+    { lemma: water, tagNames: ['campo:acqua', 'geografia'] },
+    { lemma: sea, tagNames: ['campo:acqua'] },
+    { lemma: washed, tagNames: [] },
+    { lemma: drink, tagNames: ['geografia'] },
+  ];
+
+  it('raccoglie i tipi di ogni vicino, con il più legato per primo', () => {
+    const n = neighboursOf(items2[0]!, items2, lookup);
+    expect(n.map((x) => x.lemma.simplified)).toEqual(['海', '喝', '洗']);
+    expect(n[0]!.kinds).toEqual(expect.arrayContaining(['sameSemantic', 'sameField']));
+    expect(n[2]!.kinds).toEqual(['sameSemantic']);
+  });
+
+  it('con un filtro tiene solo i tipi scelti e toglie i vicini senza legami', () => {
+    const onlyField = new Set<NetworkKind>(['sameField']);
+    const n = neighboursOf(items2[0]!, items2, lookup, onlyField);
+    expect(n.map((x) => x.lemma.simplified)).toEqual(['海']);
+    expect(n[0]!.kinds).toEqual(['sameField']);
+  });
+
+  it('non include la parola stessa', () => {
+    expect(
+      neighboursOf(items2[0]!, items2, lookup).some((x) => x.lemma.id === water.id),
+    ).toBe(false);
   });
 });
