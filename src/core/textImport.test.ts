@@ -1,4 +1,5 @@
 // Test di textImport: lettura dei fogli .xlsx (generati nel test), tipi di file e parole nuove.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as XLSX from 'xlsx';
 import { buildWordIndex, segmentText } from './reader';
@@ -37,6 +38,23 @@ describe('spreadsheetToText', () => {
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['好']]), 'Due');
     const bytes = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
     expect(spreadsheetToText(bytes)).toBe('我\twǒ\n你\tnǐ\n好');
+  });
+});
+
+describe('file di esempio', () => {
+  it('src/test/fixtures/testi-sintetico.xlsx dà il testo di riferimento, carattere per carattere', () => {
+    // Riferimento ricavato con xlsx 0.18.5: un cambio di versione o di libreria non deve cambiarlo.
+    const file = readFileSync('src/test/fixtures/testi-sintetico.xlsx');
+    const bytes = new Uint8Array(file).buffer;
+    expect(spreadsheetToText(bytes).split('\n')).toEqual([
+      '我\twǒ\tio\t1\t1.5\tTRUE\t25%',
+      '学习\txuéxí\tstudiare, imparare\t-3\t0.333333333\tFALSE\t-2',
+      '"他说：""你好"""\ttā shuō\t"a capo',
+      'nella cella"\t\t\tfine\t',
+      '"tab\tinterno"\t\t\t007\t1234567.891\t2026-01-15\t',
+      '第二张表',
+      '今天天气很好。',
+    ]);
   });
 });
 
