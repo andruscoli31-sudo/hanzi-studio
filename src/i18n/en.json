@@ -2208,5 +2208,21 @@
     "kept": "already present: {{fields}}",
     "apply": "Apply changes",
     "applied": "Applied {{count}} changes."
+  },
+  "network": {
+    "title": "Word network",
+    "hint": "Words linked to this one in your archive: same character, component, sound, field or category. Links are computed on the fly and not saved.",
+    "empty": "No links in your archive yet.",
+    "loadingParts": "Loading components…",
+    "kind": {
+      "sameCharacter": "Same character",
+      "sameSemantic": "Same semantic component",
+      "samePhonetic": "Same phonetic component",
+      "homophone": "Homophones (same syllable and tone)",
+      "sameSyllables": "Same sound, different tone",
+      "sameField": "Same field",
+      "sameTag": "Same tags",
+      "sameCategory": "Same category"
+    }
   }
 }

@@ -4744,3 +4744,74 @@ main,
   opacity: 0.4;
   cursor: default;
 }
+
+/* Rete di parole nella scheda lemma (passo 1): un colore per tipo di collegamento. */
+.network__group--sameCharacter {
+  --net: var(--sec-dict);
+}
+.network__group--sameSemantic {
+  --net: var(--comp-recall);
+}
+.network__group--samePhonetic {
+  --net: var(--comp-listening);
+}
+.network__group--homophone {
+  --net: var(--comp-pinyin);
+}
+.network__group--sameSyllables {
+  --net: var(--comp-cloze);
+}
+.network__group--sameField {
+  --net: var(--color-accent);
+}
+.network__group--sameTag {
+  --net: var(--color-text-muted);
+}
+.network__group--sameCategory {
+  --net: var(--sec-stats);
+}
+.network__group {
+  border-left: 3px solid var(--net);
+  padding-left: var(--space-3);
+  margin-top: var(--space-3);
+}
+.network__kind {
+  color: var(--net);
+  font-size: 1rem;
+  margin: 0 0 var(--space-2);
+}
+.network__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.network__chip {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--net);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+.network__chip:hover,
+.network__chip:focus-visible {
+  background: color-mix(in srgb, var(--net) 14%, transparent);
+}
+.network__hanzi {
+  font-size: 1.25em;
+}
+.network__meaning {
+  color: var(--color-text-muted);
+  font-size: 0.9em;
+}
+.network__shared {
+  color: var(--net);
+  font-size: 0.85em;
+}

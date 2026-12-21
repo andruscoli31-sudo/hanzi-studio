@@ -2208,5 +2208,21 @@
     "kept": "già presenti: {{fields}}",
     "apply": "Applica le modifiche",
     "applied": "Applicate {{count}} modifiche."
+  },
+  "network": {
+    "title": "Rete di parole",
+    "hint": "Parole collegate a questa nel tuo archivio: stesso carattere, componente, suono, campo o categoria. I collegamenti si calcolano al volo e non vengono salvati.",
+    "empty": "Nessun collegamento nell'archivio per ora.",
+    "loadingParts": "Caricamento dei componenti…",
+    "kind": {
+      "sameCharacter": "Stesso carattere",
+      "sameSemantic": "Stesso componente semantico",
+      "samePhonetic": "Stesso componente fonetico",
+      "homophone": "Omofoni (stessa sillaba, stesso tono)",
+      "sameSyllables": "Stessa pronuncia, tono diverso",
+      "sameField": "Stesso campo",
+      "sameTag": "Stessi tag",
+      "sameCategory": "Stessa categoria"
+    }
   }
 }
