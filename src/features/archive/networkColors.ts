@@ -14,4 +14,8 @@ export const KIND_COLOR: Record<NetworkKind, string> = {
   antonym: 'var(--comp-grammar)',
   derived: 'var(--comp-production)',
   confusable: 'var(--sec-drafts)',
+  related: 'var(--comp-cloze)',
+  hypernym: 'var(--comp-listening)',
+  hyponym: 'var(--comp-listening)',
+  coordinate: 'var(--comp-pinyin)',
 };

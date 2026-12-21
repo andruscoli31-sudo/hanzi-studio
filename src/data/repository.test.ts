@@ -328,3 +328,63 @@ describe('base di relazioni', () => {
     expect(saved.map((r) => r.source)).toEqual(['test']);
   });
 });
+
+describe('parole esterne (fase 8)', () => {
+  const words = {
+    猫: ['māo', 'gatto'],
+    狗: ['gǒu', 'cane'],
+    宠物: ['chǒngwù', 'animale domestico'],
+  } as const;
+
+  it('importa le parole non in archivio come esterne, senza doppioni né auto-collegamenti', async () => {
+    const cat = await repo.createLemma(
+      input({ simplified: '猫', pinyin: 'mao1', tags: [] }),
+    );
+    const pairs = [
+      { from: '猫', to: '狗', kind: 'coordinate' as const },
+      { from: '猫', to: '猫', kind: 'synonym' as const },
+      { from: '猫', to: '宠物', kind: 'hypernym' as const },
+    ];
+    const first = await repo.importWordRelations(pairs, words, 'test-fonte');
+    expect(first).toEqual({ words: 2, created: 2, selfLinks: 1, duplicates: 0 });
+    const second = await repo.importWordRelations(pairs, words, 'test-fonte');
+    expect(second).toEqual({ words: 0, created: 0, selfLinks: 1, duplicates: 2 });
+
+    const externals = await repo.listExternalWords();
+    expect(externals.map((w) => w.simplified).sort()).toEqual(['宠物', '狗']);
+    const saved = await repo.listLemmaRelations();
+    expect(saved.every((r) => r.fromId === cat.id)).toBe(true);
+    expect(saved.map((r) => r.toId).sort()).toEqual(
+      externals.map((w) => `ext:${w.id}`).sort(),
+    );
+  });
+
+  it('salvare una parola esterna crea una bozza senza significato, una sola volta', async () => {
+    await repo.importWordRelations(
+      [{ from: '猫', to: '狗', kind: 'related' as const }],
+      words,
+      'test-fonte',
+    );
+    const dog = (await repo.listExternalWords()).find((w) => w.simplified === '狗')!;
+    const lemma = await repo.saveExternalWord(dog.id);
+    expect(lemma.simplified).toBe('狗');
+    expect(lemma.meaningsIt).toEqual([]);
+    const again = await repo.saveExternalWord(dog.id);
+    expect(again.id).toBe(lemma.id);
+    const stillExternal = (await repo.listExternalWords()).find((w) => w.id === dog.id);
+    expect(stillExternal?.savedLemmaId).toBe(lemma.id);
+  });
+
+  it('il backup contiene le parole esterne e il ripristino le riporta', async () => {
+    await repo.importWordRelations(
+      [{ from: '猫', to: '狗', kind: 'related' as const }],
+      words,
+      'test-fonte',
+    );
+    const snapshot = await repo.exportJson();
+    expect(snapshot.data.externalWords?.map((w) => w.simplified).sort()).toEqual([
+      '狗',
+      '猫',
+    ]);
+  });
+});

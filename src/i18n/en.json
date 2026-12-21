@@ -893,7 +893,8 @@
       "button": "Import basic relations",
       "result": "Relations created: {{created}}. Skipped: {{missing}} pairs with words missing from the archive and {{duplicates}} duplicates.",
       "wiktHint": "Pairs from the Chinese edition of Wiktionary (CC BY-SA 4.0), only between words of the HSK 3.0 list. They are approximate: some synonyms are not exact. Imported by hand; each keeps its source.",
-      "wiktButton": "Import from Chinese Wiktionary (CC BY-SA)"
+      "wiktButton": "Import from Chinese Wiktionary (CC BY-SA)",
+      "wiktResult": "New external words: {{words}}. Relations created: {{created}}. Pairs already present: {{duplicates}}."
     }
   },
   "storage": {
@@ -2288,7 +2289,11 @@
       "synonym": "Synonym",
       "antonym": "Antonym",
       "derived": "Derived",
-      "confusable": "Easily confused with"
+      "confusable": "Easily confused with",
+      "related": "Related",
+      "hypernym": "Hypernym (broader term)",
+      "hyponym": "Hyponym (kind of)",
+      "coordinate": "Coordinate (same category)"
     },
     "summaryLabel": "{{count}} links",
     "openTree": "Open the network",
@@ -2303,7 +2308,7 @@
     "backToCard": "Back to the card",
     "noneFiltered": "No links with the chosen filters.",
     "close": "Close",
-    "mapHint": "Tap a word to make it the centre. Filters highlight one kind of link.",
+    "mapHint": "Drag to move; wheel or pinch to zoom. Tap a word for details.",
     "showing": "Showing {{shown}} of {{total}} words. Pick a filter to see one kind of link.",
     "addRelation": "Link as",
     "removeRelation": "Remove this link",
@@ -2313,6 +2318,31 @@
     "makeCentre": "Make centre",
     "savedBy": "Saved by hand",
     "noSaved": "No saved links.",
-    "relationFailed": "Could not save. Try again."
+    "relationFailed": "Could not save. Try again.",
+    "family": {
+      "significato": "Same meaning",
+      "forma": "Same form",
+      "suono": "Same sound",
+      "contrari": "Opposites",
+      "derivati": "Derived",
+      "confuse": "Confused with",
+      "etichette": "Tags and category"
+    },
+    "order": {
+      "label": "Order",
+      "semantic": "Closeness",
+      "hsk": "HSK level",
+      "alpha": "Alphabetical"
+    },
+    "showExternal": "External words",
+    "capped": "Showing {{shown}} words out of {{total}}. Change order or filters to see the others.",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomReset": "Back to centre",
+    "archiveTag": "In the archive",
+    "externalTag": "External word",
+    "sourceNote": "meaning from the source, not translated",
+    "saveDraft": "Save as draft"
   }
 }

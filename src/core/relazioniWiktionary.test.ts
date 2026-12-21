@@ -4,7 +4,10 @@ import data from '../data/relazioni-wiktionary-zh.json';
 import { SAVED_RELATION_KINDS } from './model';
 
 describe('coppie da Wiktionary (cinese)', () => {
-  const pairs = data.pairs as { from: string; to: string; kind: string }[];
+  // Nel file ogni coppia è [da, a, tipo].
+  const pairs = (data.pairs as unknown as [string, string, string][]).map(
+    ([from, to, kind]) => ({ from, to, kind }),
+  );
 
   it('ha coppie valide: tipi noti, parole diverse, licenza dichiarata', () => {
     expect(pairs.length).toBeGreaterThan(1000);

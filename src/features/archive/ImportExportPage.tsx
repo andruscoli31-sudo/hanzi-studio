@@ -9,7 +9,7 @@ import { importReportCsv } from '../../core/archiveCsv';
 import type { ImportPlan } from '../../core/archiveCsv';
 import { SEED_RELATIONS, SEED_SOURCE } from '../../core/relationSeedData';
 import type { SeedPair } from '../../core/relationSeed';
-import wiktionaryZh from '../../data/relazioni-wiktionary-zh.json';
+import type { SavedRelationKind } from '../../core/model';
 
 const PREVIEW_ROWS = 200;
 
@@ -24,6 +24,25 @@ export function ImportExportPage() {
   const [busy, setBusy] = useState(false);
 
   const [seedNote, setSeedNote] = useState('');
+  /** Carica il file Wiktionary solo quando serve (6 MB), poi importa parole esterne e relazioni. */
+  const importWiktionary = async () => {
+    setSeedNote('');
+    const data = await import('../../data/relazioni-wiktionary-zh.json');
+    const words = data.words as unknown as Record<string, readonly [string, string]>;
+    // Nel file ogni coppia è [da, a, tipo]: qui diventa un oggetto.
+    const pairs = (data.pairs as unknown as [string, string, SavedRelationKind][]).map(
+      ([from, to, kind]) => ({ from, to, kind }),
+    );
+    const r = await repo.importWordRelations(pairs, words, 'wiktionary-zh-cc-by-sa');
+    setSeedNote(
+      t('io.seed.wiktResult', {
+        words: r.words,
+        created: r.created,
+        duplicates: r.duplicates,
+      }),
+    );
+  };
+
   const importSeed = async (pairs: SeedPair[], source: string) => {
     setSeedNote('');
     const r = await repo.importRelationSeed(pairs, source);
@@ -138,9 +157,7 @@ export function ImportExportPage() {
           <button
             type="button"
             className="button button--secondary"
-            onClick={() =>
-              void importSeed(wiktionaryZh.pairs as SeedPair[], 'wiktionary-zh-cc-by-sa')
-            }
+            onClick={() => void importWiktionary()}
           >
             {t('io.seed.wiktButton')}
           </button>

@@ -29,7 +29,8 @@ import type { DraftChange } from '../core/drafts';
 import { getLoadedHskIndex, loadHskIndex } from './hskList';
 import { normalizeTagName, SAVED_RELATION_KINDS } from '../core/model';
 import { COMPETENCIES } from '../core/model';
-import type { LemmaRelation } from '../core/model';
+import type { ExternalWord, LemmaRelation, SavedRelationKind } from '../core/model';
+import { externalRef, planWordImport } from '../core/externalWords';
 import { planSeedImport, type SeedPair } from '../core/relationSeed';
 import type {
   ArchiveEvent,
@@ -1080,6 +1081,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.grammarStates,
         db.grammarReviews,
         db.lemmaRelations,
+        db.externalWords,
       ],
       async () => {
         const media = await db.mediaAssets.toArray();
@@ -1110,6 +1112,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
             grammarStates: await db.grammarStates.toArray(),
             grammarReviews: await db.grammarReviews.toArray(),
             lemmaRelations: await db.lemmaRelations.toArray(),
+            externalWords: await db.externalWords.toArray(),
           },
         };
       },
@@ -1307,6 +1310,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
         db.grammarStates,
         db.grammarReviews,
         db.lemmaRelations,
+        db.externalWords,
       ],
       async () => {
         // Gli audio senza dati nel backup restano quelli locali, se il lemma esiste ancora.
@@ -1368,6 +1372,10 @@ export class DexieArchiveRepository implements ArchiveRepository {
         if (d.lemmaRelations) {
           await db.lemmaRelations.clear();
           await db.lemmaRelations.bulkAdd(d.lemmaRelations);
+        }
+        if (d.externalWords) {
+          await db.externalWords.clear();
+          await db.externalWords.bulkAdd(d.externalWords);
         }
         // Il log è immutabile: si aggiungono gli eventi del backup che mancano, senza cancellarne.
         await db.events.bulkPut(d.events);
@@ -2159,6 +2167,116 @@ export class DexieArchiveRepository implements ArchiveRepository {
       missing: plan.missing,
       duplicates: plan.duplicates,
     };
+  }
+
+  async listExternalWords(): Promise<ExternalWord[]> {
+    return (await this.db.externalWords.toArray()).filter((w) => !w.archived);
+  }
+
+  async importWordRelations(
+    pairs: readonly { from: string; to: string; kind: SavedRelationKind }[],
+    words: Readonly<Record<string, readonly [string, string]>>,
+    source: string,
+  ): Promise<{ words: number; created: number; selfLinks: number; duplicates: number }> {
+    await this.getDeviceId();
+    const result = await this.db.transaction(
+      'rw',
+      [this.db.lemmas, this.db.externalWords, this.db.lemmaRelations, this.db.events],
+      async () => {
+        const lemmas = (await this.db.lemmas.toArray())
+          .filter((l) => !l.archived)
+          .map((l) => ({ id: l.id, simplified: l.simplified }));
+        const externals = (await this.db.externalWords.toArray())
+          .filter((w) => !w.archived)
+          .map((w) => ({ id: w.id, simplified: w.simplified }));
+        const existing = (await this.db.lemmaRelations.toArray())
+          .filter((r) => !r.archived)
+          .map((r) => ({ fromId: r.fromId, toId: r.toId, kind: r.kind }));
+        const plan = planWordImport({ pairs, words, lemmas, externals, existing });
+
+        const now = this.iso();
+        const idBySimp = new Map<string, string>();
+        const wordRows: ExternalWord[] = plan.newWords.map((w) => {
+          const id = newId();
+          idBySimp.set(w.simplified, id);
+          return {
+            id,
+            simplified: w.simplified,
+            pinyin: w.pinyin,
+            gloss: w.gloss,
+            hskLevel: null,
+            source,
+            createdAt: now,
+            archived: false,
+          };
+        });
+        const resolve = (e: { ref: string } | { newWord: string }): string =>
+          'ref' in e ? e.ref : externalRef(idBySimp.get(e.newWord) ?? '');
+        const relRows: LemmaRelation[] = plan.relations.map((r) => ({
+          id: newId(),
+          fromId: resolve(r.from),
+          toId: resolve(r.to),
+          kind: r.kind,
+          source,
+          createdAt: now,
+          archived: false,
+        }));
+        await this.db.externalWords.bulkAdd(wordRows);
+        await this.db.lemmaRelations.bulkAdd(relRows);
+        const summary = {
+          words: wordRows.length,
+          created: relRows.length,
+          selfLinks: plan.selfLinks,
+          duplicates: plan.duplicates,
+        };
+        await this.log('external.import', 'externalWord', source, { source, ...summary });
+        return summary;
+      },
+    );
+    this.changed();
+    return result;
+  }
+
+  async saveExternalWord(id: string): Promise<Lemma> {
+    await this.getDeviceId();
+    await loadHskIndex();
+    const lemma = await this.db.transaction(
+      'rw',
+      [...this.lemmaTables, this.db.externalWords],
+      async () => {
+        const word = await this.db.externalWords.get(id);
+        if (!word || word.archived) throw new Error('Parola esterna non trovata.');
+        if (word.savedLemmaId) {
+          const existing = await this.db.lemmas.get(word.savedLemmaId);
+          if (existing) return existing;
+        }
+        const created = await this.insertLemma(
+          {
+            simplified: word.simplified,
+            pinyin: word.pinyin,
+            meaningsIt: [],
+            meaningsEn: [],
+            partOfSpeech: null,
+            hskLevel: null,
+            notes: word.gloss
+              ? `Significato nella fonte (${word.source}): ${word.gloss}`
+              : '',
+            categoryId: null,
+            tags: [],
+          },
+          newId(),
+          'create',
+        );
+        await this.db.externalWords.update(id, { savedLemmaId: created.id });
+        await this.log('external.save', 'externalWord', id, {
+          simplified: word.simplified,
+          lemmaId: created.id,
+        });
+        return created;
+      },
+    );
+    this.changed();
+    return lemma;
   }
 
   async listAiItems(section: string): Promise<AiItemRecord[]> {

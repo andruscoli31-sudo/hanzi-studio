@@ -156,7 +156,10 @@ export type EventType =
   | 'grammar.answered'
   /** Relazioni salvate (sinonimi, contrari, derivati, confusi): creazione e archiviazione logica. */
   | 'relation.create'
-  | 'relation.archive';
+  | 'relation.archive'
+  /** Parole esterne (fase 8): importate dalla fonte, e salvate come bozza. */
+  | 'external.import'
+  | 'external.save';
 
 export type EntityType =
   | 'lemma'
@@ -171,7 +174,9 @@ export type EntityType =
   /** Strutture grammaticali (fase 7c). */
   | 'grammar'
   /** Relazioni salvate tra lemmi. */
-  | 'relation';
+  | 'relation'
+  /** Parole esterne (fase 8). */
+  | 'externalWord';
 
 /** Tipi di relazione salvata tra due lemmi (la rete calcolata è in core/relations.ts). */
 export const SAVED_RELATION_KINDS = [
@@ -179,6 +184,10 @@ export const SAVED_RELATION_KINDS = [
   'antonym',
   'derived',
   'confusable',
+  'related',
+  'hypernym',
+  'hyponym',
+  'coordinate',
 ] as const;
 export type SavedRelationKind = (typeof SAVED_RELATION_KINDS)[number];
 
@@ -194,6 +203,24 @@ export interface LemmaRelation {
   source: string;
   createdAt: string;
   archived: boolean;
+}
+
+/**
+ * Parola esterna (fase 8): una parola della fonte che non è ancora nell'archivio. Serve come nodo della rete.
+ * Non è un lemma: salvarla crea una bozza (`savedLemmaId`). Le relazioni la citano con l'id `ext:<id>`.
+ */
+export interface ExternalWord {
+  id: string;
+  simplified: string;
+  pinyin: string;
+  /** Significato nella lingua della fonte (non tradotto). */
+  gloss: string;
+  hskLevel: HskLevel | null;
+  source: string;
+  createdAt: string;
+  archived: boolean;
+  /** Id del lemma creato salvando la parola (la bozza). Assente finché non è salvata. */
+  savedLemmaId?: string;
 }
 
 export interface ArchiveEvent {
@@ -325,6 +352,7 @@ export interface ArchiveSnapshot {
     grammarReviews?: GrammarReview[];
     /** Relazioni salvate (fase rete, passo 2): assenti nei backup delle versioni precedenti. */
     lemmaRelations?: LemmaRelation[];
+    externalWords?: ExternalWord[];
   };
 }
 

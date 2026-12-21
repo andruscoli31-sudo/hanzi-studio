@@ -33,3 +33,13 @@
 
 1. Dataset esterno con licenza verificata (kaikki.org o cow), quando la sessione può raggiungerlo o il file viene fornito.
 2. Revisione delle coppie della base da parte di chi studia.
+
+## Fase 8: parole esterne (schema v12)
+
+- **Tabella `externalWords`** (Dexie v12, indice `id, simplified`): parole della fonte che non sono nell'archivio. Non sono lemmi: hanno pinyin e significato della fonte, nessuno stato SRS, e sono collegate tramite `ext:<id>` nei campi `fromId` / `toId` di `lemmaRelations`.
+- **Priorità all'archivio**: un carattere presente nell'archivio usa il lemma (`planWordImport`, `src/core/externalWords.ts`). Le parole esterne già presenti vengono riusate, non duplicate.
+- **Salvare nelle bozze** (`saveExternalWord`): crea un lemma con significato italiano vuoto (quindi compare tra le bozze) e il significato della fonte nelle note; scrive `external.save` nella stessa transazione. Una parola salvata una sola volta: la seconda chiamata restituisce lo stesso lemma. Le relazioni restano com'erano: l'id `savedLemmaId` dice dove sta la parola salvata.
+- **Evento riepilogativo**: l'importazione scrive un solo evento `external.import` (fonte e conteggi), non uno per riga. Con 120 000 coppie un evento per riga sarebbe troppo pesante su un telefono. Le righe restano in `externalWords` e `lemmaRelations`, con la fonte in `source`.
+- **Tipi nuovi**: `related`, `hypernym`, `hyponym`, `coordinate`. Simmetrici per il controllo dei doppioni: synonym, antonym, confusable, related, coordinate. Directional: hypernym, hyponym, derived.
+- **File dati completo** (`src/data/relazioni-wiktionary-zh.json`, 6,4 MB, 120 578 coppie, 93 113 parole con pinyin e significato): caricato solo dalla pagina di importazione con `import()` dinamico. Escluso dalla precache del service worker (limite di 3 MiB) e tenuto alla prima lettura nella cache `hanzi-relazioni`, quindi disponibile offline dopo la prima importazione. Escluso anche da Prettier (file generato).
+- **Limiti noti**: le varianti semplificate (per esempio 猫, che rimanda a 貓) non hanno ancora un trattamento dedicato; i derivati di Wiktionary sono spesso composti rumorosi (per esempio «一大二小»), quindi nella mappa vanno filtrati.
