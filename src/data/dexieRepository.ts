@@ -835,6 +835,32 @@ export class DexieArchiveRepository implements ArchiveRepository {
     this.changed();
   }
 
+  async addTagToLemmas(lemmaIds: string[], name: string): Promise<void> {
+    await this.getDeviceId();
+    const clean = normalizeTagName(name);
+    if (!clean) return;
+    await this.db.transaction(
+      'rw',
+      [this.db.lemmas, this.db.tags, this.db.lemmaTags, this.db.events],
+      async () => {
+        let tag = await this.db.tags.where('name').equals(clean).first();
+        if (!tag) {
+          tag = { id: newId(), name: clean };
+          await this.db.tags.add(tag);
+        }
+        for (const lemmaId of new Set(lemmaIds)) {
+          const lemma = await this.db.lemmas.get(lemmaId);
+          if (!lemma || lemma.archived) continue;
+          if (await this.db.lemmaTags.get([lemmaId, tag.id])) continue;
+          await this.db.lemmaTags.put({ lemmaId, tagId: tag.id });
+          await this.db.lemmas.update(lemmaId, { updatedAt: this.iso() });
+          await this.log('update', 'lemma', lemmaId, { addedTag: clean });
+        }
+      },
+    );
+    this.changed();
+  }
+
   async listTags(): Promise<TagWithCount[]> {
     const cache = await this.load();
     const counts = new Map<string, number>();

@@ -5,6 +5,7 @@ import { LemmaFormPage } from './LemmaFormPage';
 import { LemmaDetailPage } from './LemmaDetailPage';
 import { ManagePage } from './ManagePage';
 import { ImportExportPage } from './ImportExportPage';
+import { LinkPage } from './LinkPage';
 import { HanziSrsImportPage } from './HanziSrsImportPage';
 import { HskGridPage } from './HskGridPage';
 import { DraftsPage } from './DraftsPage';
@@ -24,6 +25,7 @@ export function ArchiveRoutes() {
       <Route path="lemma/:id" element={<LemmaDetailPage />} />
       <Route path="lemma/:id/modifica" element={<LemmaFormPage />} />
       <Route path="lemma/:id/rete" element={<RelationTreePage />} />
+      <Route path="lemma/:id/collega" element={<LinkPage />} />
       <Route path="gestione" element={<ManagePage />} />
       <Route path="import-export" element={<ImportExportPage />} />
       <Route path="import-hanzi-srs" element={<HanziSrsImportPage />} />

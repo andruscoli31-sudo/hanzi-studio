@@ -211,6 +211,8 @@ export interface ArchiveRepository {
   createTag(name: string): Promise<Tag>;
   renameTag(id: string, name: string): Promise<void>;
   deleteTag(id: string): Promise<void>;
+  /** Aggiunge un tag (creandolo se manca) a più lemmi nella stessa transazione, con un evento per lemma. */
+  addTagToLemmas(lemmaIds: string[], name: string): Promise<void>;
 
   // Audio personale
   listAudio(lemmaId: string): Promise<MediaAsset[]>;

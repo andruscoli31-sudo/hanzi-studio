@@ -5212,3 +5212,78 @@ main,
 .rmap__hint {
   text-align: center;
 }
+
+/* Pagina «Collega» (LinkPage): ricerca di una parola, tipi di legame e tag. */
+.link-page {
+  display: grid;
+  gap: var(--space-3);
+}
+.link-page__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.link-page__label {
+  margin: 0;
+  font-weight: 600;
+}
+.link-page__search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.link-page__search .input {
+  flex: 1;
+}
+.link-page__results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--space-1);
+  max-height: 320px;
+  overflow: auto;
+}
+.link-page__result {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  padding: var(--space-2) var(--space-3);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.link-page__result[aria-pressed='true'] {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 1px var(--color-accent);
+}
+.link-page__pinyin {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+.link-page__choice {
+  display: grid;
+  gap: var(--space-2);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+.link-page__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.link-page__actions {
+  display: flex;
+  gap: var(--space-2);
+}
+.link-page__message {
+  margin: 0;
+  color: var(--color-accent);
+}
+.link-page__tags {
+  margin: 0;
+  font-size: 0.9rem;
+}

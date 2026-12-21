@@ -706,7 +706,9 @@
     "pinyinNumeric": "Pinyin numerico",
     "createdAt": "Creato il",
     "updatedAt": "Modificato il",
-    "id": "Identificativo"
+    "id": "Identificativo",
+    "link": "Collega",
+    "backToCard": "Torna alla scheda"
   },
   "lemmaForm": {
     "editTitle": "Modifica lemma",
@@ -2344,5 +2346,22 @@
     "externalTag": "Parola esterna",
     "sourceNote": "significato dalla fonte, non tradotto",
     "saveDraft": "Salva nelle bozze"
+  },
+  "link": {
+    "title": "Collega",
+    "hint": "Scegli un’altra parola e il tipo di legame. Il tag, se aggiunto, va su entrambe le parole.",
+    "search": "Cerca una parola",
+    "searchPlaceholder": "Carattere, pinyin o significato",
+    "results": "Risultati",
+    "noResults": "Nessuna parola trovata.",
+    "chosen": "Collegamento:",
+    "kinds": "Tipo di legame (uno o più)",
+    "tag": "Tag (facoltativo)",
+    "tagPlaceholder": "es. campo:cibo",
+    "currentTags": "Tag attuali",
+    "save": "Salva collegamento",
+    "needChoice": "Scegli almeno un tipo di legame o un tag.",
+    "done": "Legami creati: {{created}}. Già presenti: {{existing}}.",
+    "tagDone": "Tag «{{tag}}» aggiunto a entrambe le parole."
   }
 }

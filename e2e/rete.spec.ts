@@ -181,3 +181,65 @@ test('parole esterne: compaiono nella mappa e si salvano nelle bozze', async ({
   await page.goto('/bozze');
   await expect(page.getByText('江').first()).toBeVisible();
 });
+
+test('collega: cerca una parola, due tipi di legame e un tag che va su entrambe', async ({
+  page,
+}) => {
+  await seed(page, { lemmas: 0 });
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const r = indexedDB.open('hanzi-studio');
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+    });
+    const tx = db.transaction(['lemmas'], 'readwrite');
+    const now = new Date().toISOString();
+    const base = {
+      pinyinNumeric: 'x',
+      pinyinPlain: 'x',
+      partOfSpeech: null,
+      hskLevel: null,
+      notes: '',
+      categoryId: null,
+      createdAt: now,
+      updatedAt: now,
+      archived: false,
+      meaningsEn: [],
+    };
+    tx.objectStore('lemmas').put({
+      ...base,
+      id: 'w-shou',
+      simplified: '收',
+      pinyin: 'shōu',
+      meaningsIt: ['raccogliere'],
+    });
+    tx.objectStore('lemmas').put({
+      ...base,
+      id: 'w-huo',
+      simplified: '获',
+      pinyin: 'huò',
+      meaningsIt: ['ottenere'],
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  });
+
+  await page.goto('/archivio/lemma/w-shou');
+  await page.getByRole('link', { name: 'Collega' }).click();
+  await expect(page).toHaveURL(/\/archivio\/lemma\/w-shou\/collega$/);
+
+  await page.getByRole('searchbox', { name: 'Cerca una parola' }).fill('获');
+  await page.getByRole('button', { name: /获/ }).click();
+  await page.getByRole('button', { name: 'Sinonimo' }).click();
+  await page.getByRole('button', { name: 'Correlato' }).click();
+  await page.getByLabel('Tag (facoltativo)').fill('campo:cibo');
+  await page.getByRole('button', { name: 'Salva collegamento' }).click();
+  await expect(page.getByRole('status')).toContainText('Legami creati: 2');
+  await expect(page.getByRole('status')).toContainText('campo:cibo');
+
+  // Il tag è su entrambe le parole.
+  await page.goto('/archivio/lemma/w-huo');
+  await expect(page.getByText('campo:cibo').first()).toBeVisible();
+});
