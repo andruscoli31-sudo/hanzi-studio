@@ -1,4 +1,4 @@
-// Scheda lemma: tutti i campi, ascolto, frasi d'esempio, audio personali e cronologia degli eventi.
+// Scheda lemma: tutti i campi, rete di parole, ascolto, frasi d'esempio, audio personali e cronologia degli eventi.
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Pencil, Archive, ArchiveRestore } from 'lucide-react';
@@ -7,6 +7,7 @@ import { Pinyin } from '../../app/Pinyin';
 import { AudioSection } from './AudioSection';
 import { ExamplesSection } from './ExamplesSection';
 import { HistorySection } from './HistorySection';
+import { RelationsSection } from './RelationsSection';
 import { categoryLabel } from './labels';
 import { meaningText } from '../../core/lemmaText';
 import { ZhNote } from '../../app/ZhNote';
@@ -154,6 +155,8 @@ export function LemmaDetailPage() {
           <dd className="mono small">{lemma.id}</dd>
         </dl>
       </section>
+
+      <RelationsSection lemma={lemma} tags={tags} />
 
       <ExamplesSection lemma={lemma} />
       <AudioSection lemmaId={lemma.id} />

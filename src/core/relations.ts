@@ -1,0 +1,133 @@
+// Rete di parole (passo 1): collegamenti calcolati dall'archivio al volo, senza salvarli. Funzioni pure, senza accesso ai dati.
+import type { Lemma } from './model';
+import { pinyinPlain } from './pinyin';
+
+/** Prefisso dei tag che indicano il campo semantico (per esempio `campo:cibo`). */
+export const FIELD_TAG_PREFIX = 'campo:';
+
+export const NETWORK_KINDS = [
+  'sameCharacter',
+  'sameSemantic',
+  'samePhonetic',
+  'homophone',
+  'sameSyllables',
+  'sameField',
+  'sameTag',
+  'sameCategory',
+] as const;
+export type NetworkKind = (typeof NETWORK_KINDS)[number];
+
+/** Lemma con i nomi dei suoi tag (il dato minimo per confrontarlo). */
+export interface NetworkItem {
+  lemma: Lemma;
+  tagNames: readonly string[];
+}
+
+/** Componenti di un carattere, dall'indice dell'etimologia (null se la fonte non li dà). */
+export interface CharComponents {
+  semantic: string | null;
+  phonetic: string | null;
+}
+export type ComponentLookup = (ch: string) => CharComponents | null;
+
+export interface NetworkLink {
+  lemma: Lemma;
+  /** Che cosa hanno in comune: caratteri, componenti, nomi di tag o id di categoria. */
+  shared: string[];
+}
+
+export interface NetworkGroup {
+  kind: NetworkKind;
+  links: NetworkLink[];
+}
+
+/** Caratteri cinesi distinti di un testo, nell'ordine di comparsa. */
+export function hanCharacters(text: string): string[] {
+  return [...new Set(text.match(/\p{Script=Han}/gu) ?? [])];
+}
+
+/** Sillabe senza toni (per confrontare la pronuncia ignorando il tono). */
+function plainOf(lemma: Lemma): string {
+  return lemma.pinyinPlain || pinyinPlain(lemma.pinyin);
+}
+
+function intersection(a: ReadonlySet<string>, b: ReadonlySet<string>): string[] {
+  return [...a].filter((x) => b.has(x));
+}
+
+/** Componenti semantici e fonetici di tutti i caratteri di un lemma. */
+function componentsOfLemma(lemma: Lemma, lookup: ComponentLookup) {
+  const chars = hanCharacters(lemma.simplified);
+  const semantic = new Set<string>();
+  const phonetic = new Set<string>();
+  for (const ch of chars) {
+    const c = lookup(ch);
+    if (c?.semantic) semantic.add(c.semantic);
+    if (c?.phonetic) phonetic.add(c.phonetic);
+  }
+  return { chars: new Set(chars), semantic, phonetic };
+}
+
+/**
+ * Collegamenti di una parola verso le altre dell'archivio, raggruppati per tipo.
+ * Una parola può comparire in più gruppi: è una rete, non una classificazione.
+ * `others` può contenere anche la parola stessa: viene esclusa per id.
+ */
+export function networkOf(
+  target: NetworkItem,
+  others: readonly NetworkItem[],
+  lookup: ComponentLookup,
+): NetworkGroup[] {
+  const t = target.lemma;
+  const tc = componentsOfLemma(t, lookup);
+  const tPlain = plainOf(t);
+  const tTags = new Set(target.tagNames);
+  const buckets = new Map<NetworkKind, NetworkLink[]>();
+  const add = (kind: NetworkKind, lemma: Lemma, shared: string[]) => {
+    if (shared.length === 0) return;
+    const list = buckets.get(kind) ?? [];
+    list.push({ lemma, shared });
+    buckets.set(kind, list);
+  };
+
+  for (const item of others) {
+    const o = item.lemma;
+    if (o.id === t.id) continue;
+    const oc = componentsOfLemma(o, lookup);
+
+    add('sameCharacter', o, intersection(tc.chars, oc.chars));
+    add('sameSemantic', o, intersection(tc.semantic, oc.semantic));
+    add('samePhonetic', o, intersection(tc.phonetic, oc.phonetic));
+
+    if (t.pinyinNumeric && o.pinyinNumeric === t.pinyinNumeric) {
+      add('homophone', o, [o.pinyinNumeric]);
+    } else if (tPlain && plainOf(o) === tPlain) {
+      add('sameSyllables', o, [o.pinyinNumeric]);
+    }
+
+    const oTags = item.tagNames;
+    const shared = oTags.filter((n) => tTags.has(n));
+    add(
+      'sameField',
+      o,
+      shared.filter((n) => n.startsWith(FIELD_TAG_PREFIX)),
+    );
+    add(
+      'sameTag',
+      o,
+      shared.filter((n) => !n.startsWith(FIELD_TAG_PREFIX)),
+    );
+
+    if (t.categoryId && o.categoryId === t.categoryId)
+      add('sameCategory', o, [t.categoryId]);
+  }
+
+  const collator = (a: NetworkLink, b: NetworkLink) =>
+    plainOf(a.lemma).localeCompare(plainOf(b.lemma)) ||
+    a.lemma.simplified.localeCompare(b.lemma.simplified);
+
+  return NETWORK_KINDS.filter((k) => buckets.has(k)).map((kind) => ({
+    kind,
+    links: (buckets.get(kind) ?? []).sort(collator),
+  }));
+}

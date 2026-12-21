@@ -6,39 +6,21 @@ import * as OpenCC from 'opencc-js';
 import { TonedPinyin } from '../../app/Pinyin';
 import { radicalColor } from '../../core/radicals';
 import { RadicalSheet } from './RadicalSheet';
+import {
+  cachedEtymologyIndex,
+  etymologyEntry,
+  loadEtymologyIndex,
+  type EtymologyEntry,
+  type EtymologyIndex,
+} from '../../data/etymologyIndex';
 
-/** [tipo, fonetico, semantico, indizio, decomposizione, pinyin, significato] per carattere (Make Me a Hanzi). */
-type Entry = [
-  string | null,
-  string | null,
-  string | null,
-  string | null,
-  string | null,
-  string | null,
-  string | null,
-];
-type Index = Record<string, Entry | string>;
-
-let cache: Index | null = null;
-let loading: Promise<Index> | null = null;
-
-/** L'indice (circa 1 MB) si carica una sola volta, quando si apre la sezione. */
-function loadIndex(): Promise<Index> {
-  if (cache) return Promise.resolve(cache);
-  loading ??= import('../../data/etymology.generated.json').then((m) => {
-    cache = m.default as unknown as Index;
-    return cache;
-  });
-  return loading;
-}
+type Entry = EtymologyEntry;
+type Index = EtymologyIndex;
 
 const toTraditional = OpenCC.Converter({ from: 'cn', to: 't' });
 /** Caratteri di descrizione della struttura (IDS, U+2FF0–U+2FFF) e segnaposto da togliere. */
 const isStructure = (ch: string) => /[\u2FF0-\u2FFF]/.test(ch) || ch === '？';
-const entryOf = (index: Index, ch: string): Entry | null => {
-  const e = index[ch];
-  return Array.isArray(e) ? e : null;
-};
+const entryOf = (index: Index, ch: string): Entry | null => etymologyEntry(index, ch);
 
 function Casella({
   ch,
@@ -220,7 +202,7 @@ function Forma({
 
 export function EtymologyPanel({ word }: { word: string }) {
   const { t } = useTranslation();
-  const [index, setIndex] = useState<Index | null>(cache);
+  const [index, setIndex] = useState<Index | null>(cachedEtymologyIndex());
   const [picked, setPicked] = useState(0);
   const [script, setScript] = useState<'simp' | 'trad'>('simp');
   const [openRadical, setOpenRadical] = useState<string | null>(null);
@@ -228,7 +210,7 @@ export function EtymologyPanel({ word }: { word: string }) {
 
   useEffect(() => {
     let alive = true;
-    void loadIndex().then((idx) => {
+    void loadEtymologyIndex().then((idx) => {
       if (alive) setIndex(idx);
     });
     return () => {
