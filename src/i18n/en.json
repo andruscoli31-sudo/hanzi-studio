@@ -891,7 +891,9 @@
       "title": "Basic relations",
       "hint": "Common word pairs (antonyms, synonyms, derived, easily confused) written for this project. They are not checked against a dictionary: learners should review them. Only pairs whose words are already in the archive are added.",
       "button": "Import basic relations",
-      "result": "Created {{created}} relations. Skipped {{missing}} pairs with words missing from the archive and {{duplicates}} duplicates."
+      "result": "Created {{created}} relations. Skipped {{missing}} pairs with words missing from the archive and {{duplicates}} duplicates.",
+      "wiktHint": "Pairs from the Chinese edition of Wiktionary (CC BY-SA 4.0), only between words of the HSK 3.0 list. They are approximate: some synonyms are not exact. Imported by hand; each keeps its source.",
+      "wiktButton": "Import from Chinese Wiktionary (CC BY-SA)"
     }
   },
   "storage": {
