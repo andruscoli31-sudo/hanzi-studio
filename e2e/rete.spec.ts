@@ -67,24 +67,18 @@ test('la scheda mostra le parole collegate per componente, carattere e pronuncia
   // Mappa: 河 al centro; 海 e 洗 intorno come nodi cliccabili.
   const map = page.getByRole('region', { name: 'Rete di parole' });
   await expect(map.locator('.rmap__centre .rmap__hanzi')).toHaveText('河');
-  await expect(map.locator('.rmap__node')).toHaveCount(2);
+  await expect(map.locator('.rmap__word')).toHaveCount(2);
   await expect(map.getByRole('button', { name: /海/ })).toBeVisible();
   await expect(map.getByRole('button', { name: /洗/ })).toBeVisible();
 
-  // Filtro: evidenzia «Stesso campo» (solo 海); 洗 si attenua ma resta visibile.
-  await map.getByRole('button', { name: /Stesso campo/ }).click();
-  await expect(map.getByRole('button', { name: /Stesso campo/ })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await expect(map.getByRole('button', { name: /洗/ })).toHaveClass(/rmap__node--dim/);
-  await expect(map.getByRole('button', { name: /海/ })).not.toHaveClass(
-    /rmap__node--dim/,
-  );
+  // Filtro «Stesso significato» (campo semantico): si attiva, si spegne con «Tutti»; le parole restano visibili.
+  const family = map.getByRole('button', { name: /Stesso significato/ });
+  await family.click();
+  await expect(family).toHaveAttribute('aria-pressed', 'true');
+  await expect(map.getByRole('button', { name: /海/ })).toBeVisible();
+  await expect(map.getByRole('button', { name: /洗/ })).toBeVisible();
   await map.getByRole('button', { name: 'Tutti' }).click();
-  await expect(map.getByRole('button', { name: /洗/ })).not.toHaveClass(
-    /rmap__node--dim/,
-  );
+  await expect(family).toHaveAttribute('aria-pressed', 'false');
 
   // Toccare 海 la ingrandisce e apre il pannello; «Rendi centro» la porta al centro (l'indirizzo segue).
   await map.getByRole('button', { name: /海/ }).click();
@@ -92,6 +86,7 @@ test('la scheda mostra le parole collegate per componente, carattere e pronuncia
     'aria-pressed',
     'true',
   );
+  await expect(map.locator('.rmap__panel')).toContainText('Stesso campo');
   await map.getByRole('button', { name: 'Rendi centro' }).click();
   await expect(page).toHaveURL(/\/archivio\/lemma\/w-hai\/rete$/);
   await expect(map.locator('.rmap__centre .rmap__hanzi')).toHaveText('海');
@@ -115,7 +110,74 @@ test('la scheda mostra le parole collegate per componente, carattere e pronuncia
   await page.goto('/archivio/lemma/w-mai/rete');
   const mai = page.getByRole('region', { name: 'Rete di parole' });
   await expect(mai.getByRole('button', { name: /卖/ })).toBeVisible();
-  await expect(
-    mai.getByRole('button', { name: 'Stessa pronuncia, tono diverso' }),
-  ).toBeVisible();
+  await expect(mai.getByRole('button', { name: 'Stesso suono' })).toBeVisible();
+});
+
+test('parole esterne: compaiono nella mappa e si salvano nelle bozze', async ({
+  page,
+}) => {
+  await seed(page, { lemmas: 0 });
+  await page.evaluate(async () => {
+    const db = await new Promise<IDBDatabase>((resolve, reject) => {
+      const r = indexedDB.open('hanzi-studio');
+      r.onsuccess = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+    });
+    const tx = db.transaction(['lemmas', 'externalWords', 'lemmaRelations'], 'readwrite');
+    const now = new Date().toISOString();
+    tx.objectStore('lemmas').put({
+      id: 'w-he',
+      simplified: '河',
+      pinyin: 'hé',
+      pinyinNumeric: 'he2',
+      pinyinPlain: 'he',
+      meaningsIt: ['fiume'],
+      meaningsEn: [],
+      partOfSpeech: null,
+      hskLevel: null,
+      notes: '',
+      categoryId: null,
+      createdAt: now,
+      updatedAt: now,
+      archived: false,
+    });
+    tx.objectStore('externalWords').put({
+      id: 'x-jiang',
+      simplified: '江',
+      pinyin: 'jiāng',
+      gloss: '大的河流',
+      hskLevel: null,
+      source: 'test',
+      createdAt: now,
+      archived: false,
+    });
+    tx.objectStore('lemmaRelations').put({
+      id: 'r-jiang',
+      fromId: 'w-he',
+      toId: 'ext:x-jiang',
+      kind: 'hypernym',
+      source: 'test',
+      createdAt: now,
+      archived: false,
+    });
+    await new Promise((resolve, reject) => {
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  });
+
+  await page.goto('/archivio/lemma/w-he/rete');
+  const map = page.getByRole('region', { name: 'Rete di parole' });
+  const ext = map.getByRole('button', { name: /江/ });
+  await expect(ext).toBeVisible();
+  await ext.click();
+  await expect(map.locator('.rmap__panel')).toContainText('Parola esterna');
+  await map.getByRole('button', { name: 'Salva nelle bozze' }).click();
+  // Dopo il salvataggio la parola è un lemma: il pannello lo dice e «Rendi centro» è disponibile.
+  await expect(map.locator('.rmap__panel')).toContainText('Nell’archivio');
+  await expect(map.getByRole('button', { name: 'Rendi centro' })).toBeVisible();
+
+  // La bozza è nell'archivio, senza significato italiano: compare tra le bozze.
+  await page.goto('/bozze');
+  await expect(page.getByText('江').first()).toBeVisible();
 });

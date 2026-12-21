@@ -5,6 +5,8 @@ import type { SavedRelationKind } from './model';
 export const EXTERNAL_PREFIX = 'ext:';
 export const externalRef = (id: string): string => EXTERNAL_PREFIX + id;
 export const isExternalRef = (ref: string): boolean => ref.startsWith(EXTERNAL_PREFIX);
+/** Id della parola esterna da un riferimento `ext:<id>`. */
+export const externalIdOf = (ref: string): string => ref.slice(EXTERNAL_PREFIX.length);
 
 /** Tipi simmetrici: «A … B» vale anche per «B … A». Iponimo, iperonimo e derivato sono direzionali. */
 const SYMMETRIC: ReadonlySet<SavedRelationKind> = new Set([

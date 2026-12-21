@@ -2289,7 +2289,11 @@
       "synonym": "Sinonimo",
       "antonym": "Contrario",
       "derived": "Derivato",
-      "confusable": "Confuso con"
+      "confusable": "Confuso con",
+      "related": "Correlato",
+      "hypernym": "Iperonimo (categoria più ampia)",
+      "hyponym": "Iponimo (esempio di)",
+      "coordinate": "Coordinato (stessa categoria)"
     },
     "summaryLabel": "{{count}} collegamenti",
     "openTree": "Apri la rete",
@@ -2304,7 +2308,7 @@
     "backToCard": "Torna alla scheda",
     "noneFiltered": "Nessun collegamento con i filtri scelti.",
     "close": "Chiudi",
-    "mapHint": "Tocca una parola per renderla il centro. I filtri evidenziano un tipo di collegamento.",
+    "mapHint": "Trascina per spostarti; rotella o pizzico per ingrandire. Tocca una parola per il dettaglio.",
     "showing": "Mostrate {{shown}} parole su {{total}}. Scegli un filtro per vedere un tipo di collegamento.",
     "addRelation": "Collega come",
     "removeRelation": "Rimuovi questo legame",
@@ -2314,6 +2318,31 @@
     "makeCentre": "Rendi centro",
     "savedBy": "Salvato a mano",
     "noSaved": "Nessun legame salvato.",
-    "relationFailed": "Operazione non riuscita. Riprova."
+    "relationFailed": "Operazione non riuscita. Riprova.",
+    "family": {
+      "significato": "Stesso significato",
+      "forma": "Stessa forma",
+      "suono": "Stesso suono",
+      "contrari": "Contrari",
+      "derivati": "Derivati",
+      "confuse": "Confusi",
+      "etichette": "Tag e categoria"
+    },
+    "order": {
+      "label": "Ordine",
+      "semantic": "Vicinanza",
+      "hsk": "Livello HSK",
+      "alpha": "Alfabetico"
+    },
+    "showExternal": "Parole esterne",
+    "capped": "Mostrate {{shown}} parole su {{total}}. Cambia ordine o filtri per vedere le altre.",
+    "zoom": "Zoom",
+    "zoomIn": "Ingrandisci",
+    "zoomOut": "Rimpicciolisci",
+    "zoomReset": "Riporta al centro",
+    "archiveTag": "Nell’archivio",
+    "externalTag": "Parola esterna",
+    "sourceNote": "significato dalla fonte, non tradotto",
+    "saveDraft": "Salva nelle bozze"
   }
 }

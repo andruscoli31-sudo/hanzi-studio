@@ -1,5 +1,8 @@
 // Mappa della rete (vista libera): punteggio di vicinanza semantica, ordine regolabile, disposizione a corone e opacità in base alla distanza dalla vista.
 import type { NetworkKind } from './relations';
+import type { Lemma, LemmaRelation, ExternalWord } from './model';
+import { meaningText } from './lemmaText';
+import { externalRef, isExternalRef } from './externalWords';
 
 /** Un nodo della mappa: una parola dell'archivio oppure una parola esterna (non ancora in archivio). */
 export interface MapNode {
@@ -11,6 +14,83 @@ export interface MapNode {
   inArchive: boolean;
   hskLevel: number | null;
   kinds: NetworkKind[];
+  /** Presente se la parola è un lemma dell'archivio. */
+  lemmaId?: string;
+  /** Presente se la parola è esterna (non ancora salvata come lemma). */
+  externalId?: string;
+}
+
+/**
+ * Nodi della mappa attorno a un centro: le parole calcolate dall'archivio, più le relazioni salvate che toccano il centro.
+ * Una parola esterna già salvata nelle bozze diventa il suo lemma. `relationsByKey` dice quali relazioni salvate
+ * tocca ogni nodo, per poterle togliere dal pannello.
+ */
+export function buildMapNodes(args: {
+  centreId: string;
+  computed: readonly { lemma: Lemma; kinds: readonly NetworkKind[] }[];
+  lemmaById: ReadonlyMap<string, Lemma>;
+  saved: readonly LemmaRelation[];
+  externals: readonly ExternalWord[];
+}): { nodes: MapNode[]; relationsByKey: Map<string, LemmaRelation[]> } {
+  const { centreId, computed, lemmaById, saved, externals } = args;
+  const extByRef = new Map(externals.map((w) => [externalRef(w.id), w]));
+  const keyFor = (ref: string): string => {
+    if (!isExternalRef(ref)) return ref;
+    const ext = extByRef.get(ref);
+    return ext?.savedLemmaId && lemmaById.has(ext.savedLemmaId) ? ext.savedLemmaId : ref;
+  };
+  const nodes = new Map<string, MapNode>();
+  for (const c of computed) {
+    nodes.set(c.lemma.id, {
+      id: c.lemma.id,
+      lemmaId: c.lemma.id,
+      simplified: c.lemma.simplified,
+      pinyin: c.lemma.pinyin,
+      meaning: meaningText(c.lemma),
+      inArchive: true,
+      hskLevel: c.lemma.hskLevel,
+      kinds: [...c.kinds],
+    });
+  }
+  const relationsByKey = new Map<string, LemmaRelation[]>();
+  for (const r of saved) {
+    const fk = keyFor(r.fromId);
+    const tk = keyFor(r.toId);
+    const other = fk === centreId ? tk : tk === centreId ? fk : null;
+    if (!other || other === centreId) continue;
+    relationsByKey.set(other, [...(relationsByKey.get(other) ?? []), r]);
+    let node = nodes.get(other);
+    if (!node) {
+      const lemma = lemmaById.get(other);
+      const ext = extByRef.get(other);
+      if (lemma) {
+        node = {
+          id: other,
+          lemmaId: other,
+          simplified: lemma.simplified,
+          pinyin: lemma.pinyin,
+          meaning: meaningText(lemma),
+          inArchive: true,
+          hskLevel: lemma.hskLevel,
+          kinds: [],
+        };
+      } else if (ext) {
+        node = {
+          id: other,
+          externalId: ext.id,
+          simplified: ext.simplified,
+          pinyin: ext.pinyin,
+          meaning: ext.gloss,
+          inArchive: false,
+          hskLevel: ext.hskLevel,
+          kinds: [],
+        };
+      } else continue;
+      nodes.set(other, node);
+    }
+    if (!node.kinds.includes(r.kind)) node.kinds.push(r.kind);
+  }
+  return { nodes: [...nodes.values()], relationsByKey };
 }
 
 /** Peso di ogni tipo di collegamento per la vicinanza semantica. Più alto = più vicino. */
