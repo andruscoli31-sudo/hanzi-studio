@@ -66,6 +66,95 @@
           "why": "B dice 我每天都喝茶 (wǒ měi tiān dōu hē chá), «bevo il tè tutti i giorni»."
         }
       ]
+    },
+    {
+      "id": "dia-hsk1-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "你要喝什么？",
+        "pinyin": "Nǐ yào hē shénme?",
+        "it": "Che cosa bevi?"
+      },
+      "scenario": {
+        "it": "Marco è a casa della sua amica Li Ming, in una giornata fredda."
+      },
+      "turns": [
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "请进，请坐。今天真冷！",
+          "pinyin": "Qǐngjìn, qǐng zuò. Jīntiān zhēn lěng!",
+          "it": "Entra, siediti. Che freddo oggi!"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "对，外边还在下雨呢。",
+          "pinyin": "Duì, wàibian hái zài xiàyǔ ne.",
+          "it": "Sì, e fuori sta ancora piovendo."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "你要喝什么？茶还是牛奶？",
+          "pinyin": "Nǐ yào hē shénme? Chá háishi niúnǎi?",
+          "it": "Che cosa bevi? Tè o latte?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "我喝茶吧，谢谢。",
+          "pinyin": "Wǒ hē chá ba, xièxie.",
+          "it": "Prendo un tè, grazie."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "吃一点儿东西吗？我做了包子。",
+          "pinyin": "Chī yìdiǎnr dōngxi ma? Wǒ zuòle bāozi.",
+          "it": "Mangi qualcosa? Ho fatto i baozi."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "太好了！我还没吃午饭。",
+          "pinyin": "Tài hǎo le! Wǒ hái méi chī wǔfàn.",
+          "it": "Fantastico! Non ho ancora pranzato."
+        }
+      ],
+      "words": [
+        "喝",
+        "什么",
+        "茶",
+        "水",
+        "吃",
+        "一点儿"
+      ],
+      "grammarIds": [
+        "gram-ma-domanda"
+      ],
+      "questions": [
+        {
+          "q": "Che tempo fa?",
+          "options": [
+            "Fa freddo e piove",
+            "C’è il sole ma fa freddo",
+            "Fa caldo"
+          ],
+          "answer": "Fa freddo e piove",
+          "why": "Li Ming dice 今天真冷 jīntiān zhēn lěng e Marco aggiunge che fuori 还在下雨 hái zài xiàyǔ, «piove ancora»."
+        },
+        {
+          "q": "Perché Marco è contento dei baozi?",
+          "options": [
+            "Non ha ancora pranzato",
+            "Non ha fatto colazione",
+            "Sono il suo piatto preferito"
+          ],
+          "answer": "Non ha ancora pranzato",
+          "why": "Marco dice 我还没吃午饭 wǒ hái méi chī wǔfàn, «non ho ancora pranzato»."
+        }
+      ]
     }
   ]
 }

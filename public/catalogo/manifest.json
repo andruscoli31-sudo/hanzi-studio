@@ -1,34 +1,34 @@
 {
   "schema": "hanzi-studio/catalogo-manifest@1",
-  "version": "77eeeceaab8f",
+  "version": "c911944c23eb",
   "files": [
     {
       "path": "dialoghi/dialoghi-hsk1-01.json",
       "type": "dialoghi",
       "level": 1,
-      "count": 1,
-      "sha256": "be3c9b7e9fe7bcf959c2bdf0083780b496344218117db17c05746b7b2f91ed0e"
+      "count": 2,
+      "sha256": "2dbaf997267adf8510aebe97312a1c547680e08f9cc19625a44f8c2a8046a8fe"
     },
     {
       "path": "errori/errori-hsk1-01.json",
       "type": "errori",
       "level": 1,
-      "count": 2,
-      "sha256": "495b4e3618938e43fa03eb20022f6ffe6bb4feb38e0dac20cd167761a9eeeb95"
+      "count": 5,
+      "sha256": "d7f413e01d04063cca4b1f372b6f0a44ab7c384e5489506aa79bd6171b6d22a8"
     },
     {
       "path": "frasi/frasi-hsk1-01.json",
       "type": "frasi",
       "level": 1,
-      "count": 4,
-      "sha256": "843aa54e219c7964fda78a9539bfb349463355471008a62ddf66d9d810409750"
+      "count": 103,
+      "sha256": "ccd7f86aa2d34196598526ac51d9a6c40af150ae3ef2d7338cde11ef2894d87d"
     },
     {
       "path": "grammatica/grammatica-hsk1-01.json",
       "type": "grammatica",
       "level": 1,
-      "count": 3,
-      "sha256": "4f87674f34023fbd1cfcf992e7209fa33aa11a9e1cca0a18f2527161c894bf9b"
+      "count": 4,
+      "sha256": "eaa0ef19ddf522de8d16d4c3d0f91486d93215262a608945478de18234be1a6d"
     },
     {
       "path": "grammatica/grammatica-hsk2-01.json",
@@ -55,15 +55,15 @@
       "path": "lemmi/lemmi-hsk1-01.json",
       "type": "lemmi",
       "level": 1,
-      "count": 10,
-      "sha256": "63ffd585f2128034cbfbe3a2e7d7a87307368a0747955cfedfbaf597c5145eb1"
+      "count": 60,
+      "sha256": "2af440199e85723ac2fcee3631a0ccef6b0a907a92892bfc6fd5bc46d06c492b"
     },
     {
       "path": "testi/testi-hsk1-01.json",
       "type": "testi",
       "level": 1,
-      "count": 1,
-      "sha256": "2d837cc6c8fa72a4935e438d095a8f0576a2de8fec01f1d0d4655473436ac45b"
+      "count": 2,
+      "sha256": "a85e264860ef5a4b71b21e2d3553eae351fcc8f942188eb63b3a32d4f9a927be"
     }
   ]
 }

@@ -163,6 +163,848 @@
         "incontrarsi, vedersi"
       ],
       "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "的",
+      "pinyin": "de",
+      "meaningsIt": [
+        "di (lega possesso o descrizione al nome)"
+      ],
+      "partOfSpeech": "particle"
+    },
+    {
+      "id": "lem-hsk1-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "了",
+      "pinyin": "le",
+      "meaningsIt": [
+        "particella: azione compiuta (dopo il verbo)",
+        "particella: situazione cambiata (a fine frase)"
+      ],
+      "partOfSpeech": "particle"
+    },
+    {
+      "id": "lem-hsk1-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "我",
+      "pinyin": "wǒ",
+      "meaningsIt": [
+        "io",
+        "me"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "是",
+      "pinyin": "shì",
+      "meaningsIt": [
+        "essere (tra due nomi)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "你",
+      "pinyin": "nǐ",
+      "meaningsIt": [
+        "tu",
+        "te"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "在",
+      "pinyin": "zài",
+      "meaningsIt": [
+        "a, in (luogo)",
+        "essere, trovarsi",
+        "stare facendo (prima del verbo)"
+      ],
+      "partOfSpeech": "preposition"
+    },
+    {
+      "id": "lem-hsk1-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "不",
+      "pinyin": "bù",
+      "meaningsIt": [
+        "non",
+        "no"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk1-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "有",
+      "pinyin": "yǒu",
+      "meaningsIt": [
+        "avere",
+        "esserci"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "他",
+      "pinyin": "tā",
+      "meaningsIt": [
+        "lui",
+        "egli"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "这",
+      "pinyin": "zhè",
+      "meaningsIt": [
+        "questo, questa"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0021",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "就",
+      "pinyin": "jiù",
+      "meaningsIt": [
+        "subito, già",
+        "proprio, esattamente",
+        "allora (conseguenza)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk1-0022",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "个",
+      "pinyin": "gè",
+      "meaningsIt": [
+        "classificatore generico per persone e oggetti"
+      ],
+      "partOfSpeech": "measure"
+    },
+    {
+      "id": "lem-hsk1-0023",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "人",
+      "pinyin": "rén",
+      "meaningsIt": [
+        "persona",
+        "gente"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0024",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "和",
+      "pinyin": "hé",
+      "meaningsIt": [
+        "e (tra nomi e pronomi)",
+        "con"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "lem-hsk1-0025",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "我们",
+      "pinyin": "wǒmen",
+      "meaningsIt": [
+        "noi"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0026",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "要",
+      "pinyin": "yào",
+      "meaningsIt": [
+        "volere",
+        "dover fare, avere intenzione di",
+        "volerci (tempo o denaro)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0027",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "说",
+      "pinyin": "shuō",
+      "meaningsIt": [
+        "dire",
+        "parlare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0028",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "好",
+      "pinyin": "hǎo",
+      "meaningsIt": [
+        "buono",
+        "bene",
+        "va bene (per accettare)"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk1-0029",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "一",
+      "pinyin": "yī",
+      "meaningsIt": [
+        "uno"
+      ],
+      "partOfSpeech": "numeral"
+    },
+    {
+      "id": "lem-hsk1-0030",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "也",
+      "pinyin": "yě",
+      "meaningsIt": [
+        "anche, pure"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk1-0031",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "会",
+      "pinyin": "huì",
+      "meaningsIt": [
+        "saper fare (cosa imparata)",
+        "probabilità futura: «succederà»"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0032",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "都",
+      "pinyin": "dōu",
+      "meaningsIt": [
+        "tutti, tutto (riprende ciò che precede)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk1-0033",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "对",
+      "pinyin": "duì",
+      "meaningsIt": [
+        "giusto, corretto",
+        "verso, nei confronti di"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk1-0034",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "上",
+      "pinyin": "shàng",
+      "meaningsIt": [
+        "sopra, su",
+        "scorso (settimana, mese)",
+        "salire"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0035",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "到",
+      "pinyin": "dào",
+      "meaningsIt": [
+        "arrivare",
+        "fino a"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0036",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "来",
+      "pinyin": "lái",
+      "meaningsIt": [
+        "venire"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0037",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "很",
+      "pinyin": "hěn",
+      "meaningsIt": [
+        "molto (davanti agli aggettivi, spesso senza enfasi)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk1-0038",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "还",
+      "pinyin": "hái",
+      "meaningsIt": [
+        "ancora",
+        "inoltre"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk1-0039",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "她",
+      "pinyin": "tā",
+      "meaningsIt": [
+        "lei"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0040",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "着",
+      "pinyin": "zhe",
+      "meaningsIt": [
+        "particella: stato che dura (dopo il verbo)"
+      ],
+      "partOfSpeech": "particle"
+    },
+    {
+      "id": "lem-hsk1-0041",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "想",
+      "pinyin": "xiǎng",
+      "meaningsIt": [
+        "pensare",
+        "avere voglia di, voler fare",
+        "sentire la mancanza di"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0042",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "没有",
+      "pinyin": "méiyǒu",
+      "meaningsIt": [
+        "non avere",
+        "non esserci",
+        "non (azione non avvenuta)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0043",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "给",
+      "pinyin": "gěi",
+      "meaningsIt": [
+        "dare",
+        "a, per (qualcuno)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0044",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "能",
+      "pinyin": "néng",
+      "meaningsIt": [
+        "potere, essere in grado di"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0045",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "那",
+      "pinyin": "nà",
+      "meaningsIt": [
+        "quello, quella",
+        "allora (a inizio frase)"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0046",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "他们",
+      "pinyin": "tāmen",
+      "meaningsIt": [
+        "loro"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0047",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "看",
+      "pinyin": "kàn",
+      "meaningsIt": [
+        "guardare",
+        "leggere",
+        "andare a trovare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0048",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "做",
+      "pinyin": "zuò",
+      "meaningsIt": [
+        "fare",
+        "preparare (un piatto)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0049",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "什么",
+      "pinyin": "shénme",
+      "meaningsIt": [
+        "che cosa",
+        "quale, che (davanti a un nome)"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk1-0050",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "吧",
+      "pinyin": "ba",
+      "meaningsIt": [
+        "particella: proposta o invito",
+        "particella: supposizione («…, vero?»)"
+      ],
+      "partOfSpeech": "particle"
+    },
+    {
+      "id": "lem-hsk1-0051",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "点",
+      "pinyin": "diǎn",
+      "meaningsIt": [
+        "ora (per dire l’orario)",
+        "un po’",
+        "ordinare (al ristorante)"
+      ],
+      "partOfSpeech": "measure"
+    },
+    {
+      "id": "lem-hsk1-0052",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "过",
+      "pinyin": "guò",
+      "meaningsIt": [
+        "passare, attraversare",
+        "trascorrere, festeggiare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0053",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "没",
+      "pinyin": "méi",
+      "meaningsIt": [
+        "non (azione non avvenuta)",
+        "non (davanti a 有 yǒu)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk1-0054",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "大",
+      "pinyin": "dà",
+      "meaningsIt": [
+        "grande",
+        "grande di età"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk1-0055",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "下",
+      "pinyin": "xià",
+      "meaningsIt": [
+        "sotto",
+        "prossimo (settimana, mese)",
+        "scendere"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0056",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "从",
+      "pinyin": "cóng",
+      "meaningsIt": [
+        "da (punto di partenza)"
+      ],
+      "partOfSpeech": "preposition"
+    },
+    {
+      "id": "lem-hsk1-0057",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "中",
+      "pinyin": "zhōng",
+      "meaningsIt": [
+        "in, tra, durante",
+        "medio, centrale"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0058",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "里",
+      "pinyin": "lǐ",
+      "meaningsIt": [
+        "dentro, in"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0059",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "真",
+      "pinyin": "zhēn",
+      "meaningsIt": [
+        "davvero"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk1-0060",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "现在",
+      "pinyin": "xiànzài",
+      "meaningsIt": [
+        "adesso, ora"
+      ],
+      "partOfSpeech": "noun"
     }
   ]
 }

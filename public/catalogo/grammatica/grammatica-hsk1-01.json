@@ -447,6 +447,152 @@
           }
         ]
       }
+    },
+    {
+      "id": "gram-ma-domanda",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "吗 ma: domanda sì/no"
+      },
+      "pattern": "frase + 吗",
+      "patternPinyin": "frase + ma",
+      "explanation": {
+        "it": "吗 ma in fondo a una frase affermativa la trasforma in una domanda a cui si risponde sì o no. L’ordine delle parole non cambia."
+      },
+      "conditions": [
+        {
+          "it": "Non si usa con una parola interrogativa come 什么 shénme, 谁 shéi, 哪儿 nǎr o 几 jǐ."
+        },
+        {
+          "it": "Non si usa con la domanda «verbo + 不 + verbo»: 你去不去？ nǐ qù bu qù? è già una domanda."
+        },
+        {
+          "it": "Per rispondere si ripete il verbo: 去 qù «sì, ci vado», 不去 bú qù «no»."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "你是学生吗？",
+          "pinyin": "Nǐ shì xuésheng ma?",
+          "tr": {
+            "it": "Sei uno studente?"
+          }
+        },
+        {
+          "zh": "你明天有课吗？",
+          "pinyin": "Nǐ míngtiān yǒu kè ma?",
+          "tr": {
+            "it": "Domani hai lezione?"
+          }
+        },
+        {
+          "zh": "他不喝牛奶吗？",
+          "pinyin": "Tā bù hē niúnǎi ma?",
+          "tr": {
+            "it": "Lui non beve latte?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "你吗喝茶？",
+          "wrongPinyin": "Nǐ ma hē chá?",
+          "right": "你喝茶吗？",
+          "rightPinyin": "Nǐ hē chá ma?",
+          "note": {
+            "it": "吗 ma sta sempre in fondo alla frase."
+          }
+        },
+        {
+          "wrong": "你叫什么名字吗？",
+          "wrongPinyin": "Nǐ jiào shénme míngzi ma?",
+          "right": "你叫什么名字？",
+          "rightPinyin": "Nǐ jiào shénme míngzi?",
+          "note": {
+            "it": "Con 什么 shénme la domanda è già completa: niente 吗 ma."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano basta l’intonazione, perciò si tende a dimenticare 吗 ma; oppure lo si aggiunge a ogni domanda, anche dove c’è già una parola interrogativa."
+      },
+      "words": [
+        "吗"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "你是老师吗？",
+            "pinyin": "Nǐ shì lǎoshī ma?",
+            "correct": true
+          },
+          {
+            "zh": "你吗是老师？",
+            "pinyin": "Nǐ ma shì lǎoshī?",
+            "correct": false
+          },
+          {
+            "zh": "你是谁吗？",
+            "pinyin": "Nǐ shì shéi ma?",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "明天",
+          "来",
+          "学校",
+          "吗"
+        ],
+        "answers": [
+          "你明天来学校吗",
+          "明天你来学校吗"
+        ],
+        "pinyin": "Nǐ míngtiān lái xuéxiào ma?"
+      },
+      "translation": {
+        "source": {
+          "it": "Ti piace il tè?"
+        },
+        "answers": [
+          "你喜欢茶吗",
+          "你喜欢喝茶吗",
+          "你爱喝茶吗",
+          "您喜欢茶吗",
+          "您喜欢喝茶吗"
+        ],
+        "pinyin": "Nǐ xǐhuan chá ma?"
+      },
+      "production": {
+        "prompt": {
+          "it": "Chiedi a un amico se domani ha tempo, con 吗 ma."
+        },
+        "required": [
+          [
+            "吗"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "吗 ma è in fondo alla frase."
+          },
+          {
+            "it": "Nella frase non c’è un’altra parola interrogativa."
+          }
+        ]
+      }
     }
   ]
 }
