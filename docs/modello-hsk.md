@@ -58,4 +58,4 @@ La pagina Statistiche mostra le righe HSK 1–9 più quella dei lemmi senza live
 - Se il lemma non ha livello e la parola è in lista, il livello viene dalla lista con `hskLevelSource = list`. Un livello già presente (`manual` o `backup`) non viene mai sovrascritto.
 - La lista non distingue i livelli 7, 8 e 9: le sue parole di fascia alta hanno livello 7 e la griglia le mostra come «HSK 7–9».
 - La stessa assegnazione avviene al salvataggio (lemma nuovo, modifica, CSV), nella migrazione v9, dopo l'import da Hanzi SRS e dopo il ripristino di un backup.
-- Le parole aggiunte dalla lista (griglia o aggiunta automatica) hanno il significato inglese della lista, nessun significato in italiano e il tag `da-completare`: restano nelle Bozze finché non sono complete.
+- Le parole aggiunte dalla lista (griglia o aggiunta automatica) hanno il significato inglese della lista, nessun significato in italiano e il tag `da-completare`: restano nelle Bozze finché non sono complete. Se invece il catalogo di partenza conosce la parola (stessi caratteri e stesso pinyin), si usano il suo significato italiano e le sue frasi, senza il tag.

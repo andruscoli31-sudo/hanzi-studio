@@ -5,9 +5,13 @@ import { InteractiveLink } from '../bridge/InteractiveLink';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
+import { useCatalogQuery } from '../../app/useCatalog';
 import { useHskIndex } from '../../app/useHskIndex';
 import { listPinyin } from '../../core/hskList';
 import type { HskEntry } from '../../core/hskList';
+import { wordKey } from '../../core/catalogo';
+import type { CatalogLevel } from '../../core/catalogo';
+import { draftReasons } from '../../core/drafts';
 import { Pinyin } from '../../app/Pinyin';
 import { Check } from 'lucide-react';
 import { ZhNote } from '../../app/ZhNote';
@@ -145,6 +149,17 @@ export function HskGridPage() {
   /** Livello scelto: 1–6, la fascia 7–9 (come nella vecchia app), o nessuno. */
   const [chosen, setChosen] = useState<number | 'band' | null>(null);
   const [picked, setPicked] = useState<HskEntry | null>(null);
+  const { data: catalogWord } = useCatalogQuery(
+    async (c) => {
+      if (!picked) return null;
+      const key = wordKey(picked.zh, picked.py);
+      const words = await c.load('lemmi', picked.level as CatalogLevel);
+      return words.find((w) => wordKey(w.simplified, w.pinyin) === key) ?? null;
+    },
+    [picked],
+  );
+  // La risposta di prima può riferirsi alla casella precedente.
+  const known = catalogWord?.simplified === picked?.zh ? catalogWord : null;
   const [message, setMessage] = useState('');
   const [size, setSize] = useState<GridSize>('m');
   const [rows, setRows] = useState<number>(4);
@@ -175,9 +190,11 @@ export function HskGridPage() {
   };
 
   const study = async (entry: HskEntry) => {
-    await repo.studyHskWord(entry.zh);
+    const lemma = await repo.studyHskWord(entry.zh);
     setPicked(null);
-    setMessage(t('hsk.studied'));
+    setMessage(
+      t(lemma && !draftReasons(lemma).length ? 'hsk.studiedComplete' : 'hsk.studied'),
+    );
   };
 
   if (!index || !progress) {
@@ -334,11 +351,15 @@ export function HskGridPage() {
           <p className="hsk-panel__word">
             <Pinyin text={listPinyin(picked.py)} />{' '}
             <span className="hsk-panel__dash">—</span>{' '}
-            <span className="hsk-panel__en">{picked.en}</span>
+            <span className="hsk-panel__en">
+              {known ? known.meaningsIt.join('; ') : picked.en}
+            </span>
           </p>
           <p className="muted small">{t('hsk.sheetSource', { level: picked.level })}</p>
           <p className="muted">{t('hsk.notInList')}</p>
-          <p className="muted small">{t('hsk.studyHint')}</p>
+          <p className="muted small">
+            {t(known ? 'hsk.studyHintComplete' : 'hsk.studyHint')}
+          </p>
           <div className="toolbar">
             <button type="button" className="button" onClick={() => void study(picked)}>
               {t('hsk.study')}

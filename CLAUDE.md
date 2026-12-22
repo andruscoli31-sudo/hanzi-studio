@@ -94,6 +94,7 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 
 - **Contenuti = file** (`docs/catalogo.md`): JSON di sola lettura in `public/catalogo/`, con manifest generato da `npm run catalogo`. Aggiungere contenuti non richiede modifiche al codice né ai test (che usano il catalogo sintetico in `src/test/fixtures/catalogo`).
 - **Fuori dall'archivio**: nessuna tabella Dexie, niente backup, export, sincronizzazione o eventi per il catalogo. Si legge solo da `CatalogSource` (`src/data/catalogo.ts`); parsing e validazione puri in `src/core/catalogo.ts`; si scrive solo con `ArchiveRepository`.
+- **Dal catalogo all'archivio** (`src/core/catalogoArchivio.ts`): eventi normali, nessuno stato SRS, nessun doppione per caratteri + pinyin numerico anche tra gli archiviati, si riempiono solo campi vuoti. Se il catalogo non risponde, la griglia HSK e l'aggiunta automatica lavorano come prima (tag `da-completare`). In coda di grammatica: le 12 iniziali, quelle scelte (`srs.grammarActive`) e quelle con uno stato.
 - **Id stabili**: mai cambiati né riusati; una voce si ritira con `retired`. Le 12 schede di grammatica iniziali (`INITIAL_GRAMMAR_IDS`) conservano l'id di prima, a cui sono legati stati e cronologia.
 
 ## Regole di lavoro

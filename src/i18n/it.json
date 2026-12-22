@@ -1927,7 +1927,14 @@
     "trainIntro": "Prima le strutture da ripassare, poi quelle mai studiate, dal livello più basso.",
     "nothingDue": "Nessuna struttura da ripassare ora.",
     "start": "Inizia ({{count}})",
-    "allCards": "Tutte le schede"
+    "allCards": "Tutte le schede",
+    "study": {
+      "off": "non nello studio",
+      "add": "Aggiungi allo studio",
+      "remove": "Togli dallo studio",
+      "onHint": "È nello studio: la trovi in Allenamento → Grammatica.",
+      "offHint": "Non è nello studio: aggiungila per trovarla in Allenamento → Grammatica."
+    }
   },
   "hsk": {
     "title": "Griglia HSK 3.0",
@@ -1991,7 +1998,9 @@
     "levelsTitle": "HSK 3.0",
     "rows": {
       "label": "Righe"
-    }
+    },
+    "studiedComplete": "Aggiunta, con significato e frasi del catalogo.",
+    "studyHintComplete": "Aggiunge la parola all’archivio, già completa del significato in italiano."
   },
   "drafts": {
     "title": "Bozze",
@@ -2081,6 +2090,20 @@
       "read": "Leggi la risposta",
       "headLabel": "bozze",
       "headSub": "da completare"
+    },
+    "catalog": {
+      "title": "Completa dal catalogo",
+      "hint": "Riempie significato, pinyin e frasi che mancano con quelli del catalogo di partenza. Quello che hai scritto tu non cambia.",
+      "preview": "Guarda cosa si può completare",
+      "none": "Il catalogo non conosce ancora nessuna di queste parole.",
+      "count_one": "{{count}} parola da completare",
+      "count_other": "{{count}} parole da completare",
+      "more": "e altre {{count}}",
+      "confirm_one": "Completa {{count}} parola",
+      "confirm_other": "Completa {{count}} parole",
+      "cancel": "Annulla",
+      "done_one": "{{count}} parola completata.",
+      "done_other": "{{count}} parole completate."
     }
   },
   "layoutPrompt": {

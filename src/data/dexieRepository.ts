@@ -29,6 +29,25 @@ import type { DraftChange } from '../core/drafts';
 import { getLoadedHskIndex, loadHskIndex } from './hskList';
 import { catalogSource } from './catalogo';
 import type { CatalogSource } from './catalogo';
+import { allCatalogLemmas, orElse, phrasesOf, wordsForEntries } from './catalogoArchivio';
+import type { CatalogWord } from './catalogoArchivio';
+import type {
+  CatalogDialogue,
+  CatalogLemma,
+  CatalogPhrase,
+  CatalogText,
+} from '../core/catalogo';
+import {
+  ArchiveWords,
+  catalogLemmaInput,
+  catalogTextId,
+  catalogTextInput,
+  isPhraseOf,
+  planCompletion,
+} from '../core/catalogoArchivio';
+import type { CatalogCompletion } from '../core/catalogoArchivio';
+import { SETTING_GRAMMAR_ACTIVE } from '../core/studySettings';
+import type { GrammarChoices } from '../core/grammar';
 import { normalizeTagName, SAVED_RELATION_KINDS } from '../core/model';
 import { COMPETENCIES } from '../core/model';
 import type { ExternalWord, LemmaRelation, SavedRelationKind } from '../core/model';
@@ -110,6 +129,7 @@ import type {
   StatsData,
   TodayStats,
   AudioUsage,
+  CatalogAddSummary,
   AddLemmaRelationInput,
   GrammarReviewInput,
   HskProgressItem,
@@ -220,17 +240,28 @@ export class DexieArchiveRepository implements ArchiveRepository {
     entityId: string,
     payload: unknown,
   ): Promise<ArchiveEvent> {
-    const event: ArchiveEvent = {
+    if (!this.deviceId) await this.getDeviceId();
+    const event = this.event(type, entityType, entityId, payload);
+    await this.db.events.add(event);
+    return event;
+  }
+
+  /** L'evento da scrivere, per chi ne scrive molti insieme (l'id del dispositivo è già stato letto). */
+  private event(
+    type: EventType,
+    entityType: EntityType,
+    entityId: string,
+    payload: unknown,
+  ): ArchiveEvent {
+    return {
       id: newId(),
       type,
       entityType,
       entityId,
       payload,
       createdAt: this.iso(),
-      deviceId: this.deviceId ?? (await this.getDeviceId()),
+      deviceId: this.deviceId!,
     };
-    await this.db.events.add(event);
-    return event;
   }
 
   private async load(): Promise<Cache> {
@@ -2069,7 +2100,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
     const entry = index.byZh.get(zh);
     if (!entry) return null;
     await this.getDeviceId();
-    const lemma = await this.db.transaction('rw', this.lemmaTables, async () => {
+    const words = await orElse(wordsForEntries(this.catalog, [entry]), new Map());
+    const lemma = await this.db.transaction('rw', this.catalogTables, async () => {
       const existing = await this.db.lemmas.where('simplified').equals(zh).first();
       if (existing) {
         if (existing.archived) {
@@ -2084,11 +2116,27 @@ export class DexieArchiveRepository implements ArchiveRepository {
         }
         return { ...existing, archived: false };
       }
-      return this.insertLemma(this.hskEntryInput(entry), newId(), 'create', {
-        reason: 'hsk.study',
-      });
+      return this.insertHskEntry(entry, words.get(zh), 'hsk.study');
     });
     this.changed();
+    return lemma;
+  }
+
+  /** Parola della lista: completa, con le sue frasi, se il catalogo la conosce; altrimenti bozza in inglese. */
+  private async insertHskEntry(
+    entry: HskEntry,
+    word: CatalogWord | undefined,
+    reason: string,
+  ): Promise<Lemma> {
+    if (!word)
+      return this.insertLemma(this.hskEntryInput(entry), newId(), 'create', { reason });
+    const lemma = await this.insertLemma(
+      catalogLemmaInput(word.item, entry),
+      newId(),
+      'create',
+      { reason, catalogId: word.item.id },
+    );
+    await this.linkCatalogPhrases(word.phrases.map((p) => [p, [lemma.id]]));
     return lemma;
   }
 
@@ -2142,15 +2190,256 @@ export class DexieArchiveRepository implements ArchiveRepository {
     if (!picked.length) return null;
     await this.getDeviceId();
     const summary = summarizeAutoAdd(picked, this.iso());
-    await this.db.transaction('rw', [...this.lemmaTables], async () => {
+    const words = await orElse(wordsForEntries(this.catalog, picked), new Map());
+    await this.db.transaction('rw', this.catalogTables, async () => {
       for (const entry of picked)
-        await this.insertLemma(this.hskEntryInput(entry), newId(), 'create', {
-          reason: 'hsk.auto',
-        });
+        await this.insertHskEntry(entry, words.get(entry.zh), 'hsk.auto');
       await this.setSetting(SETTING_HSK_AUTO_LAST, summary);
     });
     this.changed();
     return summary;
+  }
+
+  // ---------- catalogo di partenza (0.10.0) ----------
+
+  private get catalogTables() {
+    return [...this.lemmaTables, this.db.examples];
+  }
+
+  /**
+   * Collega le frasi del catalogo ai lemmi (dentro la transazione della modifica). Una frase già in archivio, anche
+   * scritta dall'utente, non si ripete: si aggiunge solo il collegamento. Restituisce quante frasi sono nuove.
+   */
+  private async linkCatalogPhrases(
+    links: readonly (readonly [CatalogPhrase, readonly string[]])[],
+  ): Promise<number> {
+    if (!links.length) return 0;
+    const wanted = new Map<string, { phrase: CatalogPhrase; lemmaIds: Set<string> }>();
+    for (const [phrase, lemmaIds] of links) {
+      const key = phrase.zh.trim();
+      const cur = wanted.get(key) ?? { phrase, lemmaIds: new Set() };
+      lemmaIds.forEach((id) => cur.lemmaIds.add(id));
+      wanted.set(key, cur);
+    }
+    const old = new Map<string, Example>();
+    await this.db.examples.each((e) => {
+      const key = e.chinese.trim();
+      if (wanted.has(key) && !old.has(key)) old.set(key, e);
+    });
+    const fresh: Example[] = [];
+    const events: ArchiveEvent[] = [];
+    for (const [key, { phrase, lemmaIds }] of wanted) {
+      const before = old.get(key);
+      if (before) {
+        const after = {
+          ...before,
+          lemmaIds: [...new Set([...before.lemmaIds, ...lemmaIds])],
+        };
+        if (after.lemmaIds.length === before.lemmaIds.length) continue;
+        await this.db.examples.put(after);
+        events.push(
+          this.event('update', 'example', before.id, {
+            reason: 'catalog',
+            catalogId: phrase.id,
+            before,
+            after,
+          }),
+        );
+        continue;
+      }
+      const example: Example = {
+        id: newId(),
+        lemmaIds: [...lemmaIds],
+        chinese: key,
+        pinyin: pinyinNormalize(phrase.pinyin),
+        translationIt: phrase.it,
+        createdAt: this.iso(),
+      };
+      fresh.push(example);
+      events.push(
+        this.event('create', 'example', example.id, {
+          ...example,
+          reason: 'catalog',
+          catalogId: phrase.id,
+        }),
+      );
+    }
+    await this.db.examples.bulkAdd(fresh);
+    await this.db.events.bulkAdd(events);
+    return fresh.length;
+  }
+
+  async addCatalogWords(items: readonly CatalogLemma[]): Promise<CatalogAddSummary> {
+    await this.getDeviceId();
+    const index = await loadHskIndex();
+    const phrases = await phrasesOf(this.catalog, items).catch(
+      () => new Map<string, CatalogPhrase[]>(),
+    );
+    const summary = await this.db.transaction('rw', this.catalogTables, async () => {
+      const known = new ArchiveWords(await this.db.lemmas.toArray());
+      const seen = new Set<string>();
+      const out: CatalogAddSummary = { added: 0, present: 0, archived: 0, examples: 0 };
+      const lemmas: Lemma[] = [];
+      const events: ArchiveEvent[] = [];
+      const links: [CatalogPhrase, string[]][] = [];
+      for (const item of items) {
+        if (seen.has(item.id)) continue;
+        seen.add(item.id);
+        const old = known.find(item);
+        if (old) {
+          if (old.archived) out.archived++;
+          else out.present++;
+          continue;
+        }
+        const id = newId();
+        const lemma = this.buildLemma(
+          cleanLemmaInput(catalogLemmaInput(item, index.byZh.get(item.simplified))),
+          { id, createdAt: this.iso(), archived: false },
+        );
+        lemmas.push(lemma);
+        events.push(
+          this.event('create', 'lemma', id, {
+            reason: 'catalog',
+            catalogId: item.id,
+            lemma,
+            tags: [],
+          }),
+        );
+        for (const p of phrases.get(item.id) ?? []) links.push([p, [id]]);
+      }
+      await this.db.lemmas.bulkAdd(lemmas);
+      await this.db.events.bulkAdd(events);
+      out.added = lemmas.length;
+      out.examples = await this.linkCatalogPhrases(links);
+      return out;
+    });
+    if (summary.added) this.changed();
+    return summary;
+  }
+
+  async addCatalogPhrases(
+    items: readonly CatalogPhrase[],
+  ): Promise<{ added: number; skipped: number }> {
+    await this.getDeviceId();
+    const summary = await this.db.transaction('rw', this.catalogTables, async () => {
+      const wanted = new Set(items.flatMap((p) => p.words));
+      const lemmas = await this.db.lemmas
+        .filter((l) => !l.archived && wanted.has(l.simplified))
+        .toArray();
+      const links = items
+        .map((p) => [p, lemmas.filter((l) => isPhraseOf(p, l)).map((l) => l.id)] as const)
+        .filter(([, ids]) => ids.length > 0);
+      const added = await this.linkCatalogPhrases(links);
+      return { added, skipped: items.length - links.length };
+    });
+    this.changed();
+    return summary;
+  }
+
+  async previewCatalogCompletion(): Promise<CatalogCompletion[]> {
+    const catalog = await allCatalogLemmas(this.catalog);
+    return planCompletion(await this.db.lemmas.toArray(), catalog);
+  }
+
+  async applyCatalogCompletion(lemmaIds: readonly string[]): Promise<number> {
+    await this.getDeviceId();
+    await loadHskIndex();
+    const catalog = await allCatalogLemmas(this.catalog);
+    const chosen = new Set(lemmaIds);
+    const planned = await this.previewCatalogCompletion();
+    const phrases = await phrasesOf(
+      this.catalog,
+      planned.filter((c) => chosen.has(c.lemmaId)).map((c) => c.item),
+    ).catch(() => new Map<string, CatalogPhrase[]>());
+    const count = await this.db.transaction('rw', this.catalogTables, async () => {
+      // Si ricalcola qui: tra l'anteprima e la conferma il lemma può essere cambiato.
+      const lemmas = (await this.db.lemmas.bulkGet([...chosen])).filter(
+        (l): l is Lemma => !!l,
+      );
+      const byId = new Map(lemmas.map((l) => [l.id, l]));
+      const plan = planCompletion(lemmas, catalog);
+      const links: [CatalogPhrase, string[]][] = [];
+      for (const c of plan) {
+        const before = byId.get(c.lemmaId)!;
+        const tags = await this.tagNamesOf(before.id);
+        await this.modifyLemma(
+          before.id,
+          {
+            simplified: before.simplified,
+            pinyin: before.pinyin,
+            meaningsEn: before.meaningsEn,
+            partOfSpeech: before.partOfSpeech,
+            hskLevel: before.hskLevel,
+            notes: before.notes,
+            categoryId: before.categoryId,
+            ...c.patch,
+            tags: tags.filter((t) => t !== DRAFT_TAG),
+          },
+          'update',
+          { reason: 'catalog.complete', catalogId: c.item.id },
+        );
+        if (!(await this.db.examples.where('lemmaIds').equals(before.id).count()))
+          for (const p of phrases.get(c.item.id) ?? []) links.push([p, [before.id]]);
+      }
+      await this.linkCatalogPhrases(links);
+      return plan.length;
+    });
+    if (count) this.changed();
+    return count;
+  }
+
+  async openCatalogText(item: CatalogDialogue | CatalogText): Promise<ReadingText> {
+    await this.getDeviceId();
+    const id = catalogTextId(item.id);
+    const text = await this.db.transaction(
+      'rw',
+      this.db.texts,
+      this.db.events,
+      async () => {
+        const old = await this.db.texts.get(id);
+        if (old && !old.archived) return old;
+        const now = this.iso();
+        if (old) {
+          const back: ReadingText = { ...old, archived: false, updatedAt: now };
+          await this.db.texts.put(back);
+          await this.log('unarchive', 'text', id, { title: old.title });
+          return back;
+        }
+        const input = catalogTextInput(item);
+        const created: ReadingText = {
+          id,
+          ...input,
+          customWords: [],
+          splitWords: [],
+          createdAt: now,
+          updatedAt: now,
+          archived: false,
+        };
+        await this.db.texts.add(created);
+        await this.log('create', 'text', id, {
+          title: input.title,
+          source: input.source,
+          length: input.body.length,
+          catalogId: item.id,
+        });
+        return created;
+      },
+    );
+    this.notify();
+    return text;
+  }
+
+  async grammarChoices(): Promise<GrammarChoices> {
+    return (await this.getSetting<GrammarChoices>(SETTING_GRAMMAR_ACTIVE)) ?? {};
+  }
+
+  async setGrammarActive(ids: readonly string[], active: boolean): Promise<void> {
+    await this.db.transaction('rw', this.db.settings, async () => {
+      const next = { ...(await this.grammarChoices()) };
+      for (const id of ids) next[id] = active;
+      await this.db.settings.put({ key: SETTING_GRAMMAR_ACTIVE, value: next });
+    });
+    this.notify();
   }
 
   /**

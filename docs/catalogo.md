@@ -256,6 +256,17 @@ Non sono controllati in automatico, e vanno riletti: caratteri tradizionali, cor
 - Pochi secondi dopo l'avvio, con la rete, l'app scarica in background tutto il catalogo e lo tiene nella cache del browser (`hanzi-catalogo`): da quel momento funziona offline. Il manifest nuovo sostituisce il vecchio solo a scaricamento completo.
 - I test usano un catalogo sintetico (`src/test/fixtures/catalogo`, manifest con `npm run catalogo -- --dir src/test/fixtures/catalogo`): i contenuti veri possono crescere senza toccare i test.
 
+## Cosa entra nell'archivio
+
+Solo ciò che l'utente sceglie, sempre con gli eventi normali e senza stati di ripasso.
+
+- **Parole**: dalla griglia HSK, dall'aggiunta automatica o dal catalogo. Il riconoscimento è per caratteri e pinyin numerico; una parola già in archivio, anche archiviata, non si ripete e non cambia.
+- **Frasi di una parola**: al massimo 3, dal livello della parola; se non ce ne sono, dal primo livello successivo che ne ha. La parola deve essere in `words` e il pinyin della frase deve contenere la sua lettura (senza guardare i toni). Una frase già in archivio si collega e non si ripete.
+- **Completa dal catalogo** (Bozze): riempie significato, pinyin, classe della parola e frasi, solo dove sono vuoti, dopo un'anteprima. Senza pinyin la parola si completa solo se il catalogo ha una sola lettura di quei caratteri.
+- **Grammatica**: una scheda nuova entra in coda solo con «Aggiungi allo studio» (impostazione `srs.grammarActive`); le 12 iniziali e quelle con uno stato ci sono già.
+- **Dialoghi e testi**: «Apri nel lettore» crea un testo con id `catalogo-<id della voce>` e fonte «Catalogo Hanzi Studio»; la seconda volta apre lo stesso.
+- **Errori**: la frase sbagliata non entra mai in archivio.
+
 ## Licenza e origine
 
 I contenuti di `public/catalogo/` sono originali, scritti per Hanzi Studio: **tutti i diritti riservati al titolare del progetto**. L'origine di ogni voce (persona o AI, autore, verifica) è nel suo campo `source`. Non copiare frasi o testi da libri di corso, dizionari o siti.
