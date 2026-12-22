@@ -1,4 +1,5 @@
 // Schermata Oggi: saluto, piano del giorno (ripassi in scadenza, nuovi lemmi, tempo), motivo della selezione e avvio.
+import { CatalogInvite } from '../catalog/CatalogInvite';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -134,11 +135,12 @@ export function TodayPage() {
     return (
       <section>
         <h1>{greeting}</h1>
+        <CatalogInvite />
         <div className="card">
           <h2>{t('today.emptyArchive.title')}</h2>
           <p>{t('today.emptyArchive.text')}</p>
           <div className="toolbar">
-            <Link className="button" to="/archivio/nuovo">
+            <Link className="button button--secondary" to="/archivio/nuovo">
               {t('today.emptyArchive.cta')}
             </Link>
             <Link className="button button--secondary" to="/archivio">

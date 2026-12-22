@@ -48,3 +48,69 @@ test('grammatica: una scheda nuova entra in coda solo se la aggiungi allo studio
   await page.goto('/allenamento/grammatica');
   await expect(queue).toHaveCount(13);
 });
+
+test('archivio vuoto: dalla Home al livello, aggiunta di tutto il livello, piano di oggi nel limite', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const invite = page.getByTestId('catalog-invite');
+  await expect(invite.getByRole('heading')).toHaveText('Inizia dal catalogo');
+  await invite.getByRole('link', { name: /HSK\s*1/ }).click();
+
+  const words = page.getByTestId('catalog-word');
+  await expect(words).toHaveCount(10);
+  await expect(words.first()).toContainText('da verificare');
+  // Una scelta sola, con la ricerca.
+  await page.getByRole('searchbox').fill('pengyou');
+  await expect(words).toHaveCount(1);
+  await words.click();
+  await page.getByRole('button', { name: 'Aggiungi', exact: true }).click();
+  await expect(page.getByTestId('catalog-result')).toContainText('1 parola aggiunta');
+  await expect(words).toContainText('in archivio');
+
+  // Il resto del livello, con conferma.
+  await page.getByRole('searchbox').fill('');
+  await page.getByRole('button', { name: 'Aggiungi tutto il livello' }).click();
+  await expect(page.getByText('al massimo 10 nuove al giorno')).toBeVisible();
+  await page.getByRole('button', { name: 'Aggiungi 9 parole' }).click();
+  await expect(page.getByTestId('catalog-result')).toContainText('9 parole aggiunte');
+  await expect(
+    page.getByRole('button', { name: 'Aggiungi tutto il livello' }),
+  ).toHaveCount(0);
+});
+
+test('errori, dialoghi e lettore: la frase sbagliata è segnata, il testo si crea una volta sola', async ({
+  page,
+}) => {
+  await seed(page, { lemmas: 1 });
+  await page.goto('/archivio');
+  await page.getByRole('link', { name: 'Catalogo' }).click();
+  await page.getByRole('button', { name: 'Errori tipici' }).click();
+  const mistake = page.getByTestId('catalog-item').first();
+  await expect(mistake).toContainText('Frase sbagliata');
+  await expect(mistake).toContainText('Frase corretta');
+
+  await page.getByRole('button', { name: 'Dialoghi' }).click();
+  for (let i = 0; i < 2; i++) {
+    await page.getByRole('link', { name: /去喝茶/ }).click();
+    await expect(page.getByText('Ti piace il tè?')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Traduzione' }).click();
+    await expect(page.getByText('Ti piace il tè?')).toBeVisible();
+    await page.getByRole('button', { name: 'Tutti i giorni' }).click();
+    await expect(page.getByText('Giusto.')).toBeVisible();
+    await page.getByRole('button', { name: 'Apri nel lettore' }).click();
+    await expect(page).toHaveURL(/immersione\/testo\/catalogo-dia-hsk1-0001/);
+    await page.goto('/archivio/catalogo?livello=1&tipo=dialoghi');
+  }
+  const texts = await page.evaluate(
+    () =>
+      new Promise<number>((resolve) => {
+        const r = indexedDB.open('hanzi-studio');
+        r.onsuccess = () => {
+          const q = r.result.transaction('texts').objectStore('texts').count();
+          q.onsuccess = () => resolve(q.result);
+        };
+      }),
+  );
+  expect(texts).toBe(1);
+});

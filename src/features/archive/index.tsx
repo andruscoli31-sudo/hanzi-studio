@@ -15,6 +15,8 @@ import { CompletePage } from './CompletePage';
 import { ReadPage } from './ReadPage';
 import { RelationTreePage } from './RelationTreePage';
 import { GrammarListPage } from '../grammar/GrammarListPage';
+import { CatalogPage } from '../catalog/CatalogPage';
+import { CatalogReadingPage } from '../catalog/CatalogReadingPage';
 import { GrammarCardPage } from '../grammar/GrammarCardPage';
 
 export function ArchiveRoutes() {
@@ -35,6 +37,8 @@ export function ArchiveRoutes() {
       <Route path="completa" element={<CompletePage />} />
       <Route path="aggiungi" element={<AddPage />} />
       <Route path="leggi" element={<ReadPage />} />
+      <Route path="catalogo" element={<CatalogPage />} />
+      <Route path="catalogo/:type/:level/:id" element={<CatalogReadingPage />} />
       <Route path="grammatica" element={<GrammarListPage />} />
       <Route path="grammatica/:id" element={<GrammarCardPage />} />
     </Routes>

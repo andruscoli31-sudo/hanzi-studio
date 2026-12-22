@@ -39,6 +39,13 @@ const manual = [
     kind: 'dato',
   },
   {
+    name: 'Catalogo di partenza (parole, frasi, grammatica, errori, dialoghi e testi)',
+    version: '—',
+    license: 'contenuti originali, tutti i diritti riservati al titolare di Hanzi Studio',
+    url: '',
+    kind: 'dato',
+  },
+  {
     name: 'Arphic PL (dati dei tratti)',
     version: '—',
     license: 'Arphic Public License',

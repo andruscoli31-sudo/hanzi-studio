@@ -10,6 +10,7 @@ import {
   Grid3x3,
   ClipboardList,
   ChevronRight,
+  LibraryBig,
   ListPlus,
   FileText,
   Sparkles,
@@ -145,6 +146,7 @@ export function ArchiveListPage() {
         </div>
         <nav className="archive-index" aria-label={t('archive.toolsLabel')}>
           {[
+            { to: '/archivio/catalogo', icon: LibraryBig, label: t('catalog.title') },
             { to: '/archivio/aggiungi', icon: ListPlus, label: t('archive.linkAdd') },
             { to: '/archivio/leggi', icon: FileText, label: t('archive.linkRead') },
             { to: '/archivio/completa', icon: Sparkles, label: t('complete.title') },

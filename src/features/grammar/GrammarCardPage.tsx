@@ -8,31 +8,15 @@ import { ZhNote } from '../../app/ZhNote';
 import { useGrammarCards } from '../../app/useCatalog';
 import { CatalogStatus } from '../../app/CatalogStatus';
 import { isGrammarActive, tr } from '../../core/grammar';
-import { diffSentences, markWords, splitTitle } from '../../core/grammarView';
-import type { DiffSegment } from '../../core/grammarView';
+import { markWords, splitTitle } from '../../core/grammarView';
+import { Marked } from './Marked';
+import { SentencePair } from './SentencePair';
 import { StateBadge } from './StateBadge';
 import { PatternFormula } from './PatternFormula';
 import { ErrorTags } from './ErrorTags';
 import { SECTION_NUMBERS, SECTION_ZH } from './grammarZh';
 
 type SectionKey = keyof typeof SECTION_ZH;
-
-/** Frase cinese con alcuni tratti segnati (parole della struttura, o parti che cambiano). */
-function Marked({ segments, className }: { segments: DiffSegment[]; className: string }) {
-  return (
-    <>
-      {segments.map((s, i) =>
-        s.changed ? (
-          <mark key={i} className={className}>
-            {s.text}
-          </mark>
-        ) : (
-          s.text
-        ),
-      )}
-    </>
-  );
-}
 
 function Section({
   id,
@@ -199,48 +183,12 @@ export function GrammarCardPage() {
         title={t('grammar.sections.contrastive')}
       >
         <ul className="plain-list">
-          {card.contrastive.map((c) => {
-            const d = diffSentences(c.wrong, c.right);
-            return (
-              <li key={c.wrong} className="grammar-pair">
-                <div className="grammar-pair__row grammar-pair__row--wrong">
-                  <span className="grammar-pair__mark" aria-hidden="true">
-                    ✗
-                  </span>
-                  <span className="sr-only">{t('grammar.wrongSentence')}: </span>
-                  <div>
-                    <span lang="zh" className="grammar-pair__zh">
-                      <Marked
-                        segments={d.wrong}
-                        className="grammar-diff grammar-diff--wrong"
-                      />
-                    </span>
-                    <span className="pinyin grammar-pair__py" lang="zh-Latn-pinyin">
-                      {c.wrongPinyin}
-                    </span>
-                  </div>
-                </div>
-                <div className="grammar-pair__row grammar-pair__row--right">
-                  <span className="grammar-pair__mark" aria-hidden="true">
-                    ✓
-                  </span>
-                  <span className="sr-only">{t('grammar.rightSentence')}: </span>
-                  <div>
-                    <span lang="zh" className="grammar-pair__zh">
-                      <Marked
-                        segments={d.right}
-                        className="grammar-diff grammar-diff--right"
-                      />
-                    </span>
-                    <span className="pinyin grammar-pair__py" lang="zh-Latn-pinyin">
-                      {c.rightPinyin}
-                    </span>
-                  </div>
-                </div>
-                <p className="grammar-pair__note">{tr(c.note, lang)}</p>
-              </li>
-            );
-          })}
+          {card.contrastive.map((c) => (
+            <li key={c.wrong} className="grammar-pair">
+              <SentencePair pair={c} />
+              <p className="grammar-pair__note">{tr(c.note, lang)}</p>
+            </li>
+          ))}
         </ul>
       </Section>
 

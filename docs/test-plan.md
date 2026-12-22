@@ -538,3 +538,16 @@ Fuori da questa PR: il chip «Contenuto» (categoria) e «Apprendimento» (modal
 4. **Copia di sicurezza**: nell'elenco sotto c'è la copia appena fatta, con data, lemmi e dimensione. «Ripristina» riporta la parola aggiunta. «Elimina» chiede conferma.
 5. **File rovinato**: apri il file con un editor di testo, cambia una lettera e salvalo. L'app lo rifiuta («Il codice di controllo non corrisponde») e l'archivio resta com'era.
 6. **Due dispositivi** (dopo aver eseguito `0003_backups_device.sql`): in Impostazioni → Backup ogni riga dice «questo dispositivo» o «un altro dispositivo».
+
+## 46. Catalogo di partenza (0.10.0)
+
+Automatici: `e2e/catalogo.spec.ts`, `src/core/catalogo.test.ts`, `src/data/catalogo.test.ts`, `src/data/catalogoArchivio.test.ts`.
+
+Da provare dal telefono:
+
+1. **Archivio vuoto** (profilo nuovo): la Home propone «Inizia dal catalogo»; tocca un livello colorato.
+2. **Parole**: scegline due, premi «Aggiungi» nella barra nera; ora hanno il segno «in archivio».
+3. **Tutto il livello**: la conferma dice quante parole entrano; in Home le parole nuove di oggi restano nel limite.
+4. **Dialogo**: accendi e spegni pinyin e traduzione, rispondi alla domanda, poi «Apri nel lettore». Rifallo: in Immersione il testo è uno solo.
+5. **Errori tipici**: la frase sbagliata è in rosso con scritto «Frase sbagliata».
+6. **Offline**: chiudi l'app dopo circa un minuto dal primo avvio, attiva la modalità aereo e riapri: il catalogo si legge.
