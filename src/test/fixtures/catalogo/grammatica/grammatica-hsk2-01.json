@@ -1,0 +1,760 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "grammatica",
+  "level": 2,
+  "items": [
+    {
+      "id": "le",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "了 le: azione compiuta",
+        "en": "了 le: completed action"
+      },
+      "pattern": "verbo + 了 (+ oggetto)",
+      "patternPinyin": "V + le (+ O)",
+      "explanation": {
+        "it": "了 le dopo il verbo indica che l’azione è compiuta. Non è un tempo passato: non si usa per le abitudini e scompare con la negazione 没 méi.",
+        "en": "了 le after the verb marks a completed action. It is not a past tense: it is not used for habits and disappears with the negation 没 méi."
+      },
+      "conditions": [
+        {
+          "it": "Azione singola e conclusa.",
+          "en": "A single, finished action."
+        },
+        {
+          "it": "Negazione: 没 + verbo, senza 了.",
+          "en": "Negation: 没 + verb, without 了."
+        },
+        {
+          "it": "A fine frase 了 può indicare un cambiamento: 下雨了 xià yǔ le.",
+          "en": "At the end of a sentence 了 can mark a change: 下雨了 xià yǔ le."
+        }
+      ],
+      "register": {
+        "it": "Neutro.",
+        "en": "Neutral."
+      },
+      "examples": [
+        {
+          "zh": "我吃了早饭。",
+          "pinyin": "Wǒ chīle zǎofàn.",
+          "tr": {
+            "it": "Ho fatto colazione.",
+            "en": "I had breakfast."
+          }
+        },
+        {
+          "zh": "他买了三本书。",
+          "pinyin": "Tā mǎile sān běn shū.",
+          "tr": {
+            "it": "Ha comprato tre libri.",
+            "en": "He bought three books."
+          }
+        },
+        {
+          "zh": "下雨了。",
+          "pinyin": "Xià yǔ le.",
+          "tr": {
+            "it": "Si è messo a piovere.",
+            "en": "It has started to rain."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我昨天没去了。",
+          "wrongPinyin": "Wǒ zuótiān méi qùle.",
+          "right": "我昨天没去。",
+          "rightPinyin": "Wǒ zuótiān méi qù.",
+          "note": {
+            "it": "Con 没 non si usa 了.",
+            "en": "No 了 with 没."
+          }
+        },
+        {
+          "wrong": "我每天都吃了早饭。",
+          "wrongPinyin": "Wǒ měi tiān dōu chīle zǎofàn.",
+          "right": "我每天都吃早饭。",
+          "rightPinyin": "Wǒ měi tiān dōu chī zǎofàn.",
+          "note": {
+            "it": "Un’abitudine non vuole 了.",
+            "en": "A habit takes no 了."
+          }
+        }
+      ],
+      "interference": {
+        "it": "Si tende a usare 了 come il passato prossimo, su ogni verbo al passato e anche con la negazione.",
+        "en": "Learners use 了 like the Italian passato prossimo, on every past verb and even with negation."
+      },
+      "words": [
+        "了"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我吃了早饭。",
+            "pinyin": "Wǒ chīle zǎofàn.",
+            "correct": true
+          },
+          {
+            "zh": "我昨天没去了。",
+            "pinyin": "Wǒ zuótiān méi qùle.",
+            "correct": false
+          },
+          {
+            "zh": "我每天都吃了早饭。",
+            "pinyin": "Wǒ měi tiān dōu chīle zǎofàn.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "他",
+          "买了",
+          "三本",
+          "书"
+        ],
+        "answers": [
+          "他买了三本书"
+        ],
+        "pinyin": "Tā mǎile sān běn shū."
+      },
+      "translation": {
+        "source": {
+          "it": "Ho comprato due libri.",
+          "en": "I bought two books."
+        },
+        "answers": [
+          "我买了两本书"
+        ],
+        "pinyin": "Wǒ mǎile liǎng běn shū."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta una cosa che hai fatto stamattina, con 了.",
+          "en": "Say something you did this morning, with 了."
+        },
+        "required": [
+          [
+            "了"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "È un’azione singola e conclusa, non un’abitudine.",
+            "en": "It is a single finished action, not a habit."
+          },
+          {
+            "it": "Non c’è 没 insieme a 了.",
+            "en": "There is no 没 together with 了."
+          }
+        ]
+      }
+    },
+    {
+      "id": "guo",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "过 guo: esperienza",
+        "en": "过 guo: experience"
+      },
+      "pattern": "verbo + 过",
+      "patternPinyin": "V + guo",
+      "explanation": {
+        "it": "过 guo dopo il verbo dice che un’esperienza è avvenuta almeno una volta nel passato. La negazione è 没(有) + verbo + 过.",
+        "en": "过 guo after the verb says an experience happened at least once in the past. The negative is 没(有) + verb + 过."
+      },
+      "conditions": [
+        {
+          "it": "过 va subito dopo il verbo.",
+          "en": "过 goes right after the verb."
+        },
+        {
+          "it": "Negazione con 没, mai con 不.",
+          "en": "Negation with 没, never with 不."
+        }
+      ],
+      "register": {
+        "it": "Neutro.",
+        "en": "Neutral."
+      },
+      "examples": [
+        {
+          "zh": "我去过中国。",
+          "pinyin": "Wǒ qùguo Zhōngguó.",
+          "tr": {
+            "it": "Sono stato in Cina.",
+            "en": "I have been to China."
+          }
+        },
+        {
+          "zh": "你吃过饺子吗？",
+          "pinyin": "Nǐ chīguo jiǎozi ma?",
+          "tr": {
+            "it": "Hai mai mangiato i ravioli cinesi?",
+            "en": "Have you ever eaten dumplings?"
+          }
+        },
+        {
+          "zh": "我没看过这本书。",
+          "pinyin": "Wǒ méi kànguo zhè běn shū.",
+          "tr": {
+            "it": "Non ho mai letto questo libro.",
+            "en": "I have never read this book."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我不去过中国。",
+          "wrongPinyin": "Wǒ bú qùguo Zhōngguó.",
+          "right": "我没去过中国。",
+          "rightPinyin": "Wǒ méi qùguo Zhōngguó.",
+          "note": {
+            "it": "La negazione è 没.",
+            "en": "The negative is 没."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano «sono stato in Cina» non distingue esperienza e azione compiuta: si confonde 过 con 了.",
+        "en": "Italian \"sono stato in Cina\" does not separate experience from completion: learners mix 过 and 了."
+      },
+      "words": [
+        "过"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我去过北京。",
+            "pinyin": "Wǒ qùguo Běijīng.",
+            "correct": true
+          },
+          {
+            "zh": "我不去过北京。",
+            "pinyin": "Wǒ bú qùguo Běijīng.",
+            "correct": false
+          },
+          {
+            "zh": "我去北京过。",
+            "pinyin": "Wǒ qù Běijīng guo.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "吃过",
+          "饺子",
+          "吗"
+        ],
+        "answers": [
+          "你吃过饺子吗"
+        ],
+        "pinyin": "Nǐ chīguo jiǎozi ma?"
+      },
+      "translation": {
+        "source": {
+          "it": "Non ho mai visto questo film.",
+          "en": "I have never seen this film."
+        },
+        "answers": [
+          "我没看过这个电影",
+          "我从来没看过这个电影",
+          "我没看过这部电影",
+          "我从来没看过这部电影"
+        ],
+        "pinyin": "Wǒ méi kànguo zhège diànyǐng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta un’esperienza che hai fatto (o non hai mai fatto), con 过.",
+          "en": "Talk about something you have (or have never) done, with 过."
+        },
+        "required": [
+          [
+            "过"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "过 è subito dopo il verbo.",
+            "en": "过 is right after the verb."
+          },
+          {
+            "it": "Se nego, uso 没.",
+            "en": "If I negate, I use 没."
+          }
+        ]
+      }
+    },
+    {
+      "id": "zai-progressivo",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "在 zài progressivo: azione in corso",
+        "en": "Progressive 在 zài: action in progress"
+      },
+      "pattern": "在 / 正在 + verbo (+ 呢)",
+      "patternPinyin": "zài / zhèngzài + V (+ ne)",
+      "explanation": {
+        "it": "在 zài (o 正在 zhèngzài) davanti al verbo indica un’azione in corso. 呢 ne a fine frase può rafforzarlo.",
+        "en": "在 zài (or 正在 zhèngzài) before the verb marks an action in progress. 呢 ne at the end can reinforce it."
+      },
+      "conditions": [
+        {
+          "it": "在 va prima del verbo, non dopo.",
+          "en": "在 goes before the verb, not after."
+        },
+        {
+          "it": "Non con i verbi di stato come 知道 zhīdào, 是 shì.",
+          "en": "Not with stative verbs such as 知道 zhīdào, 是 shì."
+        }
+      ],
+      "register": {
+        "it": "Neutro; 正在 è un po’ più enfatico.",
+        "en": "Neutral; 正在 is slightly more emphatic."
+      },
+      "examples": [
+        {
+          "zh": "我在吃饭。",
+          "pinyin": "Wǒ zài chī fàn.",
+          "tr": {
+            "it": "Sto mangiando.",
+            "en": "I am eating."
+          }
+        },
+        {
+          "zh": "他在看书呢。",
+          "pinyin": "Tā zài kàn shū ne.",
+          "tr": {
+            "it": "Sta leggendo.",
+            "en": "He is reading."
+          }
+        },
+        {
+          "zh": "你在做什么？",
+          "pinyin": "Nǐ zài zuò shénme?",
+          "tr": {
+            "it": "Che cosa stai facendo?",
+            "en": "What are you doing?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我在知道这件事。",
+          "wrongPinyin": "Wǒ zài zhīdào zhè jiàn shì.",
+          "right": "我知道这件事。",
+          "rightPinyin": "Wǒ zhīdào zhè jiàn shì.",
+          "note": {
+            "it": "知道 è un verbo di stato.",
+            "en": "知道 is a stative verb."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Stare + gerundio» si usa in italiano anche con verbi di stato; inoltre 在 come preposizione di luogo (我在家 wǒ zài jiā) si confonde con il progressivo.",
+        "en": "Italian \"stare + gerundio\" also appears with stative verbs; and locative 在 (我在家 wǒ zài jiā) gets confused with the progressive."
+      },
+      "words": [
+        "在",
+        "正在"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他在看书。",
+            "pinyin": "Tā zài kàn shū.",
+            "correct": true
+          },
+          {
+            "zh": "他看书在。",
+            "pinyin": "Tā kàn shū zài.",
+            "correct": false
+          },
+          {
+            "zh": "我在知道这件事。",
+            "pinyin": "Wǒ zài zhīdào zhè jiàn shì.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "妈妈",
+          "在",
+          "做",
+          "饭"
+        ],
+        "answers": [
+          "妈妈在做饭"
+        ],
+        "pinyin": "Māma zài zuò fàn."
+      },
+      "translation": {
+        "source": {
+          "it": "Che cosa stai facendo?",
+          "en": "What are you doing?"
+        },
+        "answers": [
+          "你在做什么",
+          "你在干什么",
+          "你在做什么呢",
+          "你在干什么呢",
+          "你正在做什么"
+        ],
+        "pinyin": "Nǐ zài zuò shénme?"
+      },
+      "production": {
+        "prompt": {
+          "it": "Descrivi che cosa sta facendo qualcuno in questo momento, con 在.",
+          "en": "Describe what someone is doing right now, with 在."
+        },
+        "required": [
+          [
+            "在"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "在 è prima del verbo.",
+            "en": "在 is before the verb."
+          },
+          {
+            "it": "Il verbo è un’azione, non uno stato.",
+            "en": "The verb is an action, not a state."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bi",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "比 bǐ: comparativo",
+        "en": "比 bǐ: comparison"
+      },
+      "pattern": "A 比 B + aggettivo (+ differenza)",
+      "patternPinyin": "A bǐ B + Adj (+ difference)",
+      "explanation": {
+        "it": "A 比 bǐ B + aggettivo: A è più … di B. La differenza va dopo l’aggettivo (一点儿 yìdiǎnr, 得多 de duō, 三岁 sān suì). Davanti all’aggettivo non si mette 很.",
+        "en": "A 比 bǐ B + adjective: A is more … than B. The difference goes after the adjective (一点儿 yìdiǎnr, 得多 de duō, 三岁 sān suì). No 很 before the adjective."
+      },
+      "conditions": [
+        {
+          "it": "Niente 很 o 非常 davanti all’aggettivo; si può usare 更 gèng o 还 hái.",
+          "en": "No 很 or 非常 before the adjective; 更 gèng or 还 hái are allowed."
+        },
+        {
+          "it": "Negazione: A 没有 B + aggettivo.",
+          "en": "Negation: A 没有 B + adjective."
+        }
+      ],
+      "register": {
+        "it": "Neutro.",
+        "en": "Neutral."
+      },
+      "examples": [
+        {
+          "zh": "他比我高。",
+          "pinyin": "Tā bǐ wǒ gāo.",
+          "tr": {
+            "it": "È più alto di me.",
+            "en": "He is taller than me."
+          }
+        },
+        {
+          "zh": "今天比昨天冷一点儿。",
+          "pinyin": "Jīntiān bǐ zuótiān lěng yìdiǎnr.",
+          "tr": {
+            "it": "Oggi fa un po’ più freddo di ieri.",
+            "en": "Today is a bit colder than yesterday."
+          }
+        },
+        {
+          "zh": "我哥哥比我大三岁。",
+          "pinyin": "Wǒ gēge bǐ wǒ dà sān suì.",
+          "tr": {
+            "it": "Mio fratello ha tre anni più di me.",
+            "en": "My brother is three years older than me."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "他比我很高。",
+          "wrongPinyin": "Tā bǐ wǒ hěn gāo.",
+          "right": "他比我高得多。",
+          "rightPinyin": "Tā bǐ wǒ gāo de duō.",
+          "note": {
+            "it": "L’intensità va dopo l’aggettivo.",
+            "en": "The degree goes after the adjective."
+          }
+        },
+        {
+          "wrong": "他比我不高。",
+          "wrongPinyin": "Tā bǐ wǒ bù gāo.",
+          "right": "他没有我高。",
+          "rightPinyin": "Tā méiyǒu wǒ gāo.",
+          "note": {
+            "it": "La negazione è 没有.",
+            "en": "The negative is 没有."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Molto più alto» porta a 很 davanti all’aggettivo; «non è più alto di me» porta a 比…不….",
+        "en": "\"Molto più alto\" leads to 很 before the adjective; \"non è più alto\" leads to 比…不…."
+      },
+      "words": [
+        "比"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "今天比昨天热。",
+            "pinyin": "Jīntiān bǐ zuótiān rè.",
+            "correct": true
+          },
+          {
+            "zh": "今天比昨天很热。",
+            "pinyin": "Jīntiān bǐ zuótiān hěn rè.",
+            "correct": false
+          },
+          {
+            "zh": "今天热比昨天。",
+            "pinyin": "Jīntiān rè bǐ zuótiān.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "哥哥",
+          "比",
+          "我",
+          "大",
+          "三岁"
+        ],
+        "answers": [
+          "我哥哥比我大三岁"
+        ],
+        "pinyin": "Wǒ gēge bǐ wǒ dà sān suì."
+      },
+      "translation": {
+        "source": {
+          "it": "Il tè è più caro del caffè.",
+          "en": "Tea is more expensive than coffee."
+        },
+        "answers": [
+          "茶比咖啡贵",
+          "茶比咖啡更贵"
+        ],
+        "pinyin": "Chá bǐ kāfēi guì."
+      },
+      "production": {
+        "prompt": {
+          "it": "Confronta due persone o due città con 比.",
+          "en": "Compare two people or two cities with 比."
+        },
+        "required": [
+          [
+            "比"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Non c’è 很 davanti all’aggettivo.",
+            "en": "There is no 很 before the adjective."
+          },
+          {
+            "it": "La differenza, se c’è, viene dopo l’aggettivo.",
+            "en": "The difference, if any, comes after the adjective."
+          }
+        ]
+      }
+    },
+    {
+      "id": "yinwei-suoyi",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "因为…所以…: causa e conseguenza",
+        "en": "因为…所以…: cause and effect"
+      },
+      "pattern": "因为 + causa, 所以 + conseguenza",
+      "patternPinyin": "yīnwèi + cause, suǒyǐ + effect",
+      "explanation": {
+        "it": "因为 yīnwèi introduce la causa, 所以 suǒyǐ la conseguenza. Di solito la causa viene prima; si può omettere uno dei due connettivi.",
+        "en": "因为 yīnwèi introduces the cause, 所以 suǒyǐ the effect. The cause usually comes first; one of the two connectives can be dropped."
+      },
+      "conditions": [
+        {
+          "it": "Ordine abituale: causa → conseguenza.",
+          "en": "Usual order: cause → effect."
+        },
+        {
+          "it": "Se la causa va dopo, si usa solo 因为: 我很累，因为…",
+          "en": "If the cause comes second, use only 因为: 我很累，因为…"
+        }
+      ],
+      "register": {
+        "it": "Neutro; nel parlato spesso c’è un solo connettivo.",
+        "en": "Neutral; in speech often only one connective."
+      },
+      "examples": [
+        {
+          "zh": "因为下雨，所以我没去。",
+          "pinyin": "Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.",
+          "tr": {
+            "it": "Siccome pioveva, non sono andato.",
+            "en": "Because it rained, I didn’t go."
+          }
+        },
+        {
+          "zh": "因为他病了，所以没来上课。",
+          "pinyin": "Yīnwèi tā bìng le, suǒyǐ méi lái shàngkè.",
+          "tr": {
+            "it": "Era malato, quindi non è venuto a lezione.",
+            "en": "He was ill, so he didn’t come to class."
+          }
+        },
+        {
+          "zh": "我很累，因为昨天睡得很晚。",
+          "pinyin": "Wǒ hěn lèi, yīnwèi zuótiān shuì de hěn wǎn.",
+          "tr": {
+            "it": "Sono stanco perché ieri sono andato a letto tardi.",
+            "en": "I’m tired because I went to bed late yesterday."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "所以下雨，因为我没去。",
+          "wrongPinyin": "Suǒyǐ xià yǔ, yīnwèi wǒ méi qù.",
+          "right": "因为下雨，所以我没去。",
+          "rightPinyin": "Yīnwèi xià yǔ, suǒyǐ wǒ méi qù.",
+          "note": {
+            "it": "因为 va con la causa, 所以 con la conseguenza.",
+            "en": "因为 goes with the cause, 所以 with the effect."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano «perché» segue spesso la frase principale; in cinese la causa viene di norma prima, e si scambiano i connettivi.",
+        "en": "In Italian \"perché\" often follows the main clause; in Chinese the cause usually comes first, and learners swap the connectives."
+      },
+      "words": [
+        "因为",
+        "所以"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "因为太忙，所以我没吃午饭。",
+            "pinyin": "Yīnwèi tài máng, suǒyǐ wǒ méi chī wǔfàn.",
+            "correct": true
+          },
+          {
+            "zh": "所以太忙，因为我没吃午饭。",
+            "pinyin": "Suǒyǐ tài máng, yīnwèi wǒ méi chī wǔfàn.",
+            "correct": false
+          },
+          {
+            "zh": "因为我没吃午饭，所以太忙。",
+            "pinyin": "Yīnwèi wǒ méi chī wǔfàn, suǒyǐ tài máng.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "因为",
+          "下雨",
+          "所以",
+          "我们",
+          "不去了"
+        ],
+        "answers": [
+          "因为下雨所以我们不去了"
+        ],
+        "pinyin": "Yīnwèi xià yǔ, suǒyǐ wǒmen bú qù le."
+      },
+      "translation": {
+        "source": {
+          "it": "Siccome era stanco, è andato a letto presto.",
+          "en": "Because he was tired, he went to bed early."
+        },
+        "answers": [
+          "因为他很累所以很早就睡了",
+          "因为他很累所以他很早就睡了",
+          "因为他累了所以很早就睡了",
+          "因为他太累了所以很早就睡了"
+        ],
+        "pinyin": "Yīnwèi tā hěn lèi, suǒyǐ hěn zǎo jiù shuì le."
+      },
+      "production": {
+        "prompt": {
+          "it": "Spiega perché studi il cinese, con 因为…所以….",
+          "en": "Explain why you study Chinese, with 因为…所以…."
+        },
+        "required": [
+          [
+            "因为"
+          ],
+          [
+            "所以"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "因为 introduce la causa, 所以 la conseguenza.",
+            "en": "因为 introduces the cause, 所以 the effect."
+          },
+          {
+            "it": "La causa viene prima.",
+            "en": "The cause comes first."
+          }
+        ]
+      }
+    }
+  ]
+}

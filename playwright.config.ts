@@ -20,6 +20,7 @@ export default defineConfig({
       ? `npx vite build && npx vite preview --port ${PORT} --strictPort`
       : `npx vite --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}`,
+    env: { CATALOGO_PROVA: '1' },
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
   },

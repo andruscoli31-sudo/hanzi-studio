@@ -6,7 +6,7 @@ Riferimento: specifica, sezione «Grammatica». Versione 0.7.3.
 
 ## Cosa c'è
 
-- **12 schede** (A1–B2 indicativo), in `src/core/grammarCards.ts`:
+- **12 schede** (A1–B2 indicativo), in `public/catalogo/grammatica/` (dalla versione 0.10.0 fanno parte del catalogo, con lo stesso id; formato in `docs/catalogo.md`):
   - 是 shì;
   - 的 de attributivo;
   - classificatori 个/本/只;
@@ -71,4 +71,4 @@ Riferimento: specifica, sezione «Grammatica». Versione 0.7.3.
 - **Elementi richiesti cercati come testo**: 就 o 在 possono comparire anche in altre parole, e il controllo li conta.
 - **Lemmi collegati**: si cercano nell'archivio per caratteri; se mancano, la scheda lo dice.
 - **Statistiche**: le risposte di grammatica non sono ancora contate in Statistiche.
-- **Nessuna AI**: le schede sono statiche nel codice e non si modificano dall'interfaccia.
+- **Nessuna AI**: le schede sono file statici del catalogo e non si modificano dall'interfaccia.

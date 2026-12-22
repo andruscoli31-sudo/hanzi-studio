@@ -29,6 +29,14 @@ import { requestPersistentStorage } from '../data/storage';
 const services = createDataServices();
 const SETTING_PERSIST_REQUESTED = 'storage.persistRequested';
 
+/** Dopo l'avvio, senza rallentarlo: scarica il catalogo per l'uso offline e cerca aggiornamenti. */
+const CATALOG_DELAY_MS = 4000;
+function syncCatalog(): void {
+  if (navigator.onLine === false) return;
+  // Senza rete o senza spazio si riprova al prossimo avvio o al ritorno della rete.
+  void services.catalog.sync().catch(() => undefined);
+}
+
 /** Al primo avvio: identificativo del dispositivo, memoria persistente, avvio del backup. */
 async function startServices(): Promise<void> {
   await services.repo.init();
@@ -44,7 +52,11 @@ async function startServices(): Promise<void> {
 export function App() {
   useEffect(() => {
     void startServices();
+    const catalogTimer = setTimeout(syncCatalog, CATALOG_DELAY_MS);
+    window.addEventListener('online', syncCatalog);
     return () => {
+      clearTimeout(catalogTimer);
+      window.removeEventListener('online', syncCatalog);
       services.backup.stop();
       services.bridge.stop();
       services.sync.stop();

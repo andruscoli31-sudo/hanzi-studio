@@ -1,0 +1,71 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "dialoghi",
+  "level": 1,
+  "items": [
+    {
+      "id": "dia-hsk1-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "去喝茶",
+        "pinyin": "Qù hē chá",
+        "it": "Andiamo a bere un tè"
+      },
+      "scenario": {
+        "it": "Due amici si incontrano dopo le lezioni e decidono che cosa fare."
+      },
+      "turns": [
+        {
+          "speaker": "A",
+          "zh": "你喜欢喝茶吗？",
+          "pinyin": "Nǐ xǐhuan hē chá ma?",
+          "it": "Ti piace il tè?"
+        },
+        {
+          "speaker": "B",
+          "zh": "喜欢，我每天都喝茶。",
+          "pinyin": "Xǐhuan, wǒ měi tiān dōu hē chá.",
+          "it": "Sì, bevo il tè tutti i giorni."
+        },
+        {
+          "speaker": "A",
+          "zh": "今天我们一起去喝茶吧。",
+          "pinyin": "Jīntiān wǒmen yìqǐ qù hē chá ba.",
+          "it": "Allora oggi andiamo a bere un tè insieme."
+        },
+        {
+          "speaker": "B",
+          "zh": "好！",
+          "pinyin": "Hǎo!",
+          "it": "Va bene!"
+        }
+      ],
+      "words": [
+        "喜欢",
+        "喝",
+        "茶",
+        "今天",
+        "去"
+      ],
+      "grammarIds": [],
+      "questions": [
+        {
+          "q": "Quanto spesso B beve il tè?",
+          "options": [
+            "Tutti i giorni",
+            "Solo oggi",
+            "Mai"
+          ],
+          "answer": "Tutti i giorni",
+          "why": "B dice 我每天都喝茶 (wǒ měi tiān dōu hē chá), «bevo il tè tutti i giorni»."
+        }
+      ]
+    }
+  ]
+}

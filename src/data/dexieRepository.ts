@@ -11,7 +11,6 @@ import { cleanHanzi } from '../core/hanzi';
 import { newId } from '../core/id';
 import { scheduleGrammar } from '../core/grammar';
 import type { GrammarReview, GrammarState } from '../core/grammar';
-import { grammarCard } from '../core/grammarCards';
 import { cleanLemmaInput } from '../core/lemmaValidation';
 import { assignHsk, assignHskToLemmas, listPinyin } from '../core/hskList';
 import { streakDays } from '../core/homeProgress';
@@ -28,6 +27,8 @@ import type { HskAutoAddSummary } from '../core/hskAuto';
 import { draftReasons } from '../core/drafts';
 import type { DraftChange } from '../core/drafts';
 import { getLoadedHskIndex, loadHskIndex } from './hskList';
+import { catalogSource } from './catalogo';
+import type { CatalogSource } from './catalogo';
 import { normalizeTagName, SAVED_RELATION_KINDS } from '../core/model';
 import { COMPETENCIES } from '../core/model';
 import type { ExternalWord, LemmaRelation, SavedRelationKind } from '../core/model';
@@ -163,6 +164,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
     readonly db: HanziDb = new HanziDb(),
     private readonly appVersion = '0.0.0',
     private readonly now: () => Date = () => new Date(),
+    private readonly catalog: CatalogSource = catalogSource,
   ) {
     this.safetyCopies = new SafetyCopyStore(db.name);
   }
@@ -817,7 +819,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
   }
 
   async recordGrammarReview(input: GrammarReviewInput): Promise<GrammarState> {
-    if (!grammarCard(input.structureId)) throw new Error('Struttura sconosciuta');
+    if (!(await this.catalog.grammar()).some((c) => c.id === input.structureId))
+      throw new Error('Struttura sconosciuta');
     if (![1, 2, 3, 4].includes(input.rating)) throw new Error('Voto non valido');
     if (input.outcome.steps.some((st) => !st.correct) && input.rating !== 1)
       throw new Error('Con un errore nella sequenza il voto è «Di nuovo»');

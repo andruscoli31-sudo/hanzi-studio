@@ -1,6 +1,6 @@
 // Test della grammatica (fase 7c): integrità delle schede, verifica degli esercizi, coda e calcolo dello stato.
 import { describe, expect, it } from 'vitest';
-import { GRAMMAR_CARDS, grammarCard } from './grammarCards';
+import { grammarCardsOf, REAL_CATALOG } from '../test/catalogo';
 import {
   checkProduction,
   checkRecognition,
@@ -8,6 +8,7 @@ import {
   checkTranslation,
   forcedRating,
   grammarQueue,
+  INITIAL_GRAMMAR_IDS,
   missingRequired,
   outcomeOf,
   scheduleGrammar,
@@ -17,7 +18,11 @@ import { SRS_PARAMS_VERSION } from './srs';
 import { normalizeAnswer } from './production';
 
 const hasHan = (s: string) => /\p{Script=Han}/u.test(s);
-const card = (id: string) => grammarCard(id)!;
+/** Le 12 schede iniziali, lette dal catalogo vero. */
+const GRAMMAR_CARDS = grammarCardsOf(REAL_CATALOG).filter((c) =>
+  (INITIAL_GRAMMAR_IDS as readonly string[]).includes(c.id),
+);
+const card = (id: string) => GRAMMAR_CARDS.find((c) => c.id === id)!;
 let n = 0;
 const newId = () => `g${++n}`;
 
@@ -34,7 +39,7 @@ describe('schede di grammatica', () => {
         ...c.conditions,
       ]) {
         expect(b.it.trim(), c.id).not.toBe('');
-        expect(b.en.trim(), c.id).not.toBe('');
+        expect(b.en?.trim(), c.id).toBeTruthy();
       }
       expect(c.status === 'verified' ? !!c.reference : true).toBe(true);
       expect(c.level).toBeGreaterThanOrEqual(1);

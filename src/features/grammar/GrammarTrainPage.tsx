@@ -3,15 +3,17 @@ import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
-import { GRAMMAR_CARDS } from '../../core/grammarCards';
+import { useGrammarCards } from '../../app/useCatalog';
+import { CatalogStatus } from '../../app/CatalogStatus';
 import { grammarQueue, tr } from '../../core/grammar';
 import { splitTitle } from '../../core/grammarView';
 
 export function GrammarTrainPage() {
   const { t, i18n } = useTranslation();
   const { data: states } = useRepoQuery((r) => r.listGrammarStates(), []);
-  if (!states) return <p>{t('common.loading')}</p>;
-  const queue = grammarQueue(GRAMMAR_CARDS, states, new Date());
+  const catalog = useGrammarCards();
+  if (!states || !catalog.data) return <CatalogStatus query={catalog} />;
+  const queue = grammarQueue(catalog.data, states, new Date());
   const known = new Set(states.map((s) => s.structureId));
   const due = queue.filter((c) => known.has(c.id)).length;
   return (

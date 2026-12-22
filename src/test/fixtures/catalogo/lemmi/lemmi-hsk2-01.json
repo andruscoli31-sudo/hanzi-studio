@@ -1,0 +1,73 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "lemmi",
+  "level": 2,
+  "items": [
+    {
+      "id": "lem-hsk2-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "已经",
+      "pinyin": "yǐjīng",
+      "meaningsIt": [
+        "già"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk2-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "旅行",
+      "pinyin": "lǚxíng",
+      "meaningsIt": [
+        "viaggiare",
+        "viaggio"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk2-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "旅行",
+      "pinyin": "lǚxíng",
+      "meaningsIt": [
+        "voce ritirata"
+      ],
+      "partOfSpeech": "verb",
+      "retired": true
+    },
+    {
+      "id": "lem-hsk2-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "茶叶蛋",
+      "pinyin": "cháyèdàn",
+      "meaningsIt": [
+        "uovo al tè"
+      ],
+      "partOfSpeech": "noun"
+    }
+  ]
+}

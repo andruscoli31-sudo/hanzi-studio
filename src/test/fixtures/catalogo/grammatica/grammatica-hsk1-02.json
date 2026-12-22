@@ -1,0 +1,111 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "grammatica",
+  "level": 1,
+  "items": [
+    {
+      "id": "gram-ma-domanda",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "吗 ma: domanda sì/no"
+      },
+      "pattern": "frase + 吗",
+      "patternPinyin": "… ma",
+      "explanation": {
+        "it": "吗 ma in fondo a una frase la trasforma in domanda, senza cambiare l’ordine."
+      },
+      "conditions": [
+        {
+          "it": "Non si usa con una parola interrogativa."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "你喝茶吗？",
+          "pinyin": "Nǐ hē chá ma?",
+          "tr": {
+            "it": "Bevi il tè?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "你吗喝茶？",
+          "wrongPinyin": "Nǐ ma hē chá?",
+          "right": "你喝茶吗？",
+          "rightPinyin": "Nǐ hē chá ma?",
+          "note": {
+            "it": "吗 va sempre in fondo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano basta l’intonazione."
+      },
+      "words": [
+        "喝",
+        "茶"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "你喝茶吗？",
+            "pinyin": "Nǐ hē chá ma?",
+            "correct": true
+          },
+          {
+            "zh": "吗你喝茶？",
+            "pinyin": "Ma nǐ hē chá?",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "喝",
+          "茶",
+          "吗"
+        ],
+        "answers": [
+          "你喝茶吗"
+        ],
+        "pinyin": "Nǐ hē chá ma?"
+      },
+      "translation": {
+        "source": {
+          "it": "Vai a scuola?"
+        },
+        "answers": [
+          "你去学校吗"
+        ],
+        "pinyin": "Nǐ qù xuéxiào ma?"
+      },
+      "production": {
+        "prompt": {
+          "it": "Fai una domanda con 吗."
+        },
+        "required": [
+          [
+            "吗"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "吗 è in fondo."
+          }
+        ]
+      }
+    }
+  ]
+}

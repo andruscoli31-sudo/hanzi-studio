@@ -1,0 +1,84 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "frasi",
+  "level": 1,
+  "items": [
+    {
+      "id": "fra-hsk1-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我喜欢喝茶。",
+      "pinyin": "Wǒ xǐhuan hē chá.",
+      "it": "Mi piace bere il tè.",
+      "words": [
+        "喜欢",
+        "喝",
+        "茶"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天我去学校。",
+      "pinyin": "Jīntiān wǒ qù xuéxiào.",
+      "it": "Oggi vado a scuola.",
+      "words": [
+        "今天",
+        "去",
+        "学校"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她是我的朋友。",
+      "pinyin": "Tā shì wǒ de péngyou.",
+      "it": "Lei è una mia amica.",
+      "words": [
+        "朋友"
+      ],
+      "grammarIds": [
+        "shi",
+        "de-attributivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们都是学生。",
+      "pinyin": "Wǒmen dōu shì xuésheng.",
+      "it": "Siamo tutti studenti.",
+      "words": [
+        "学生"
+      ],
+      "grammarIds": [
+        "shi"
+      ]
+    }
+  ]
+}

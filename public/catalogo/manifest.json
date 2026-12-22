@@ -1,0 +1,69 @@
+{
+  "schema": "hanzi-studio/catalogo-manifest@1",
+  "version": "77eeeceaab8f",
+  "files": [
+    {
+      "path": "dialoghi/dialoghi-hsk1-01.json",
+      "type": "dialoghi",
+      "level": 1,
+      "count": 1,
+      "sha256": "be3c9b7e9fe7bcf959c2bdf0083780b496344218117db17c05746b7b2f91ed0e"
+    },
+    {
+      "path": "errori/errori-hsk1-01.json",
+      "type": "errori",
+      "level": 1,
+      "count": 2,
+      "sha256": "495b4e3618938e43fa03eb20022f6ffe6bb4feb38e0dac20cd167761a9eeeb95"
+    },
+    {
+      "path": "frasi/frasi-hsk1-01.json",
+      "type": "frasi",
+      "level": 1,
+      "count": 4,
+      "sha256": "843aa54e219c7964fda78a9539bfb349463355471008a62ddf66d9d810409750"
+    },
+    {
+      "path": "grammatica/grammatica-hsk1-01.json",
+      "type": "grammatica",
+      "level": 1,
+      "count": 3,
+      "sha256": "4f87674f34023fbd1cfcf992e7209fa33aa11a9e1cca0a18f2527161c894bf9b"
+    },
+    {
+      "path": "grammatica/grammatica-hsk2-01.json",
+      "type": "grammatica",
+      "level": 2,
+      "count": 5,
+      "sha256": "0fba601baf5d0fb0f7c61353d18b5e11c6302d538074fcb081dad191c0408f37"
+    },
+    {
+      "path": "grammatica/grammatica-hsk3-01.json",
+      "type": "grammatica",
+      "level": 3,
+      "count": 3,
+      "sha256": "9da0a855e72fd09ae45f72a72488f73fcabfb33b76eedad8e18ac9487b47df11"
+    },
+    {
+      "path": "grammatica/grammatica-hsk4-01.json",
+      "type": "grammatica",
+      "level": 4,
+      "count": 1,
+      "sha256": "755153fb141f98b906abb8cc65d03825c1696d6b07a3d7164340f92393616d8b"
+    },
+    {
+      "path": "lemmi/lemmi-hsk1-01.json",
+      "type": "lemmi",
+      "level": 1,
+      "count": 10,
+      "sha256": "63ffd585f2128034cbfbe3a2e7d7a87307368a0747955cfedfbaf597c5145eb1"
+    },
+    {
+      "path": "testi/testi-hsk1-01.json",
+      "type": "testi",
+      "level": 1,
+      "count": 1,
+      "sha256": "2d837cc6c8fa72a4935e438d095a8f0576a2de8fec01f1d0d4655473436ac45b"
+    }
+  ]
+}

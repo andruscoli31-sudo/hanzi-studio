@@ -5,7 +5,8 @@ import { useTranslation } from 'react-i18next';
 import { Dumbbell } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { ZhNote } from '../../app/ZhNote';
-import { grammarCard } from '../../core/grammarCards';
+import { useGrammarCards } from '../../app/useCatalog';
+import { CatalogStatus } from '../../app/CatalogStatus';
 import { tr } from '../../core/grammar';
 import { diffSentences, markWords, splitTitle } from '../../core/grammarView';
 import type { DiffSegment } from '../../core/grammarView';
@@ -58,14 +59,16 @@ export function GrammarCardPage() {
   const { id = '' } = useParams();
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
-  const card = grammarCard(id);
+  const catalog = useGrammarCards();
+  const card = catalog.data?.find((c) => c.id === id);
   const { data: lemmas = [] } = useRepoQuery(
     (r) => (card ? r.findLemmasInText(card.words.join(' ')) : Promise.resolve([])),
-    [id],
+    [card],
   );
   const { data: states = [] } = useRepoQuery((r) => r.listGrammarStates(), []);
   const { data: history = [] } = useRepoQuery((r) => r.listGrammarReviews(id), [id]);
 
+  if (!catalog.data) return <CatalogStatus query={catalog} />;
   if (!card) return <p role="alert">{t('grammar.notFound')}</p>;
   const linked = new Map(lemmas.map((l) => [l.simplified, l]));
   const { head, gloss } = splitTitle(tr(card.title, lang));

@@ -1,0 +1,28 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "frasi",
+  "level": 2,
+  "items": [
+    {
+      "id": "fra-hsk2-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他已经去学校了。",
+      "pinyin": "Tā yǐjīng qù xuéxiào le.",
+      "it": "È già andato a scuola.",
+      "words": [
+        "已经",
+        "去",
+        "学校"
+      ],
+      "grammarIds": [
+        "le"
+      ]
+    }
+  ]
+}

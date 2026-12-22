@@ -9,6 +9,8 @@ import type { ArchiveRepository } from './repository';
 import { BridgeService } from './bridge';
 import { portaStudio } from './sync/portaStudio';
 import { SyncService } from './sync/service';
+import { catalogSource } from './catalogo';
+import type { CatalogSource } from './catalogo';
 import { remotoSupabase } from '../ponte/remoto';
 
 export { eseguiDiagnosticaStorage } from './diagnostica';
@@ -21,6 +23,8 @@ export interface DataServices {
   bridge: BridgeService;
   /** Sincronizzazione tra i dispositivi dello stesso account. */
   sync: SyncService;
+  /** Catalogo di partenza: sola lettura, fuori dall'archivio. */
+  catalog: CatalogSource;
 }
 
 /** Crea i servizi dati dell'app. Senza variabili Supabase il backup remoto resta disattivato. */
@@ -41,5 +45,11 @@ export function createDataServices(): DataServices {
     remote && remotoSupabase(() => remote.client()),
     porta,
   );
-  return { repo, backup: new BackupScheduler(repo, remote), bridge, sync };
+  return {
+    repo,
+    backup: new BackupScheduler(repo, remote),
+    bridge,
+    sync,
+    catalog: catalogSource,
+  };
 }

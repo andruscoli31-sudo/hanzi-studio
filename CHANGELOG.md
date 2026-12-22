@@ -1,3 +1,9 @@
+## Non rilasciato — Catalogo di partenza, PR A
+
+- Formato `hanzi-studio/catalogo@1` con validazione e manifest (`npm run catalogo`), guida in `docs/catalogo.md`.
+- Lettura dei file quando servono e scaricamento in background: il catalogo funziona offline già dalla prima visita.
+- Le 12 schede di grammatica sono ora file del catalogo, con lo stesso id: stati e cronologia restano.
+
 ## Non rilasciato — Protezione dei dati (fase 1)
 
 - Ripristino da un file JSON con controlli e anteprima; un file danneggiato o più recente si rifiuta senza toccare l'archivio.

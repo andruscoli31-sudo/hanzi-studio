@@ -1,0 +1,168 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "lemmi",
+  "level": 1,
+  "items": [
+    {
+      "id": "lem-hsk1-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "朋友",
+      "pinyin": "péngyou",
+      "meaningsIt": [
+        "amico, amica"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "学生",
+      "pinyin": "xuésheng",
+      "meaningsIt": [
+        "studente, studentessa"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "学校",
+      "pinyin": "xuéxiào",
+      "meaningsIt": [
+        "scuola"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "喜欢",
+      "pinyin": "xǐhuan",
+      "meaningsIt": [
+        "piacere (a qualcuno)",
+        "amare fare qualcosa"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "喝",
+      "pinyin": "hē",
+      "meaningsIt": [
+        "bere"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "茶",
+      "pinyin": "chá",
+      "meaningsIt": [
+        "tè"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "水",
+      "pinyin": "shuǐ",
+      "meaningsIt": [
+        "acqua"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "去",
+      "pinyin": "qù",
+      "meaningsIt": [
+        "andare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk1-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "今天",
+      "pinyin": "jīntiān",
+      "meaningsIt": [
+        "oggi"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk1-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "见面",
+      "pinyin": "jiànmiàn",
+      "meaningsIt": [
+        "incontrarsi, vedersi"
+      ],
+      "partOfSpeech": "verb"
+    }
+  ]
+}

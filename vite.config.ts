@@ -3,7 +3,8 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { execSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import type { Connect, Plugin } from 'vite';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf-8'));
 
@@ -21,6 +22,27 @@ function commitBreve(): string {
 // In locale la base è "/", in produzione (GitHub Pages) si imposta VITE_BASE=/hanzi-studio/.
 const base = process.env.VITE_BASE ?? '/';
 
+/**
+ * Catalogo sintetico per i test end-to-end (`CATALOGO_PROVA=1`, impostata da playwright.config.ts): i contenuti
+ * veri possono crescere senza cambiare i test. Non tocca mai la build.
+ */
+function catalogoDiProva(): Plugin {
+  const serve: Connect.NextHandleFunction = (req, res, next) => {
+    const path = (req.url ?? '').split('?')[0];
+    const at = path.indexOf('/catalogo/');
+    const file = new URL(`./src/test/fixtures${path.slice(at)}`, import.meta.url);
+    if (at < 0 || !path.endsWith('.json') || !existsSync(file)) return next();
+    res.setHeader('Content-Type', 'application/json');
+    res.end(readFileSync(file));
+  };
+  const enabled = !!process.env.CATALOGO_PROVA;
+  return {
+    name: 'catalogo-di-prova',
+    configureServer: (server) => void (enabled && server.middlewares.use(serve)),
+    configurePreviewServer: (server) => void (enabled && server.middlewares.use(serve)),
+  };
+}
+
 export default defineConfig({
   base,
   define: {
@@ -30,6 +52,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    catalogoDiProva(),
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['icons/*.png', 'icons/icon.svg'],
@@ -56,6 +79,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webmanifest}'],
+        // I file del catalogo (JSON) non sono nella precache: li scarica e li tiene src/data/catalogo.ts.
         // Relazioni da Wiktionary (6 MB, caricate solo dalla pagina di importazione): non nella precache.
         globIgnores: ['**/relazioni-wiktionary-zh*.js'],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
