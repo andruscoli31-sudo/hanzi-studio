@@ -3595,3 +3595,31 @@ main > section > form.card {
   padding: var(--space-3) 0 0;
   margin-top: var(--space-4);
 }
+
+/* Bozze: completamento dal catalogo; grammatica: scelta di studiare una scheda. */
+.bozze-catalog__list {
+  max-height: 16rem;
+  margin: 0.5rem 0;
+  overflow-y: auto;
+}
+
+.bozze-catalog__list li {
+  padding: 0.35rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bozze-catalog__list .hanzi {
+  font-size: 1.25rem;
+}
+
+.grammar-card__study {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0;
+}
+
+.grammar-card__study p {
+  margin: 0;
+}

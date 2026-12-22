@@ -47,6 +47,7 @@ function Practice({ card, cards }: { card: GrammarCard; cards: CatalogGrammar[] 
   const { repo } = useData();
   const navigate = useNavigate();
   const { data: states = [] } = useRepoQuery((r) => r.listGrammarStates(), []);
+  const { data: choices = {} } = useRepoQuery((r) => r.grammarChoices(), []);
   const reps = states.find((s) => s.structureId === card.id)?.reps ?? 0;
   const [results, setResults] = useState<GrammarStepResult[]>([]);
   const [pending, setPending] = useState<GrammarStepResult | null>(null);
@@ -79,7 +80,9 @@ function Practice({ card, cards }: { card: GrammarCard; cards: CatalogGrammar[] 
   };
 
   const goNext = () => {
-    const queue = grammarQueue(cards, states, new Date()).filter((c) => c.id !== card.id);
+    const queue = grammarQueue(cards, states, new Date(), choices).filter(
+      (c) => c.id !== card.id,
+    );
     navigate(
       queue.length ? `/allenamento/grammatica/${queue[0].id}` : '/allenamento/grammatica',
     );

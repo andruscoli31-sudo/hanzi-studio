@@ -1927,7 +1927,14 @@
     "trainIntro": "Due structures first, then those never studied, from the lowest level.",
     "nothingDue": "No structures due now.",
     "start": "Start ({{count}})",
-    "allCards": "All cards"
+    "allCards": "All cards",
+    "study": {
+      "off": "not in study",
+      "add": "Add to study",
+      "remove": "Remove from study",
+      "onHint": "It is in your study plan: find it in Practice → Grammar.",
+      "offHint": "It is not in your study plan: add it to find it in Practice → Grammar."
+    }
   },
   "hsk": {
     "title": "HSK 3.0 grid",
@@ -1991,7 +1998,9 @@
     "levelsTitle": "HSK 3.0",
     "rows": {
       "label": "Rows"
-    }
+    },
+    "studiedComplete": "Added, with the meaning and sentences from the catalogue.",
+    "studyHintComplete": "Adds the word to your archive, already complete with its Italian meaning."
   },
   "drafts": {
     "title": "Drafts",
@@ -2081,6 +2090,20 @@
       "read": "Read the answer",
       "headLabel": "drafts",
       "headSub": "to complete"
+    },
+    "catalog": {
+      "title": "Complete from the catalogue",
+      "hint": "Fills in missing meanings, pinyin and sentences from the starter catalogue. What you wrote does not change.",
+      "preview": "See what can be completed",
+      "none": "The catalogue does not know any of these words yet.",
+      "count_one": "{{count}} word to complete",
+      "count_other": "{{count}} words to complete",
+      "more": "and {{count}} more",
+      "confirm_one": "Complete {{count}} word",
+      "confirm_other": "Complete {{count}} words",
+      "cancel": "Cancel",
+      "done_one": "{{count}} word completed.",
+      "done_other": "{{count}} words completed."
     }
   },
   "layoutPrompt": {

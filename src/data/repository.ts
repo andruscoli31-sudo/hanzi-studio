@@ -33,6 +33,25 @@ import type { StudyData } from '../core/studyQueue';
 import type { HomeProgress } from '../core/homeProgress';
 import type { HskAutoAddSummary } from '../core/hskAuto';
 import type { DraftChange } from '../core/drafts';
+import type {
+  CatalogDialogue,
+  CatalogLemma,
+  CatalogPhrase,
+  CatalogText,
+} from '../core/catalogo';
+import type { CatalogCompletion } from '../core/catalogoArchivio';
+import type { GrammarChoices } from '../core/grammar';
+
+/** Esito di un'aggiunta dal catalogo. */
+export interface CatalogAddSummary {
+  added: number;
+  /** Già in archivio: lasciate come sono. */
+  present: number;
+  /** Già in archivio ma archiviate: restano archiviate. */
+  archived: number;
+  /** Frasi d'esempio nuove. */
+  examples: number;
+}
 
 export interface AddLemmaRelationInput {
   fromId: string;
@@ -367,12 +386,32 @@ export interface ArchiveRepository {
   ensureHskStates(): Promise<number>;
   /** Parole presenti nell'archivio (non archiviate), con l'indicazione se sono già iniziate. */
   listHskProgress(): Promise<HskProgressItem[]>;
-  /** «Studia»: aggiunge la parola della lista (o la riattiva) con il tag `da-completare`; null se non è in lista. */
+  /**
+   * «Studia»: aggiunge la parola della lista (o la riattiva); null se non è in lista. Con significato italiano e
+   * frasi se è nel catalogo, altrimenti con il tag `da-completare`.
+   */
   studyHskWord(zh: string): Promise<Lemma | null>;
   /** Se le parole nuove sono sotto la soglia aggiunge la decina successiva; restituisce il riepilogo o null. */
   autoAddHskWords(): Promise<HskAutoAddSummary | null>;
   /** Applica le modifiche confermate dall'anteprima delle Bozze; restituisce quante parole ha cambiato. */
   applyDraftChanges(changes: readonly DraftChange[]): Promise<number>;
+
+  // Catalogo di partenza (0.10.0): entra in archivio solo ciò che l'utente sceglie
+  /** Aggiunge le parole con le loro frasi in una sola transazione, senza doppioni e senza stati di ripasso. */
+  addCatalogWords(items: readonly CatalogLemma[]): Promise<CatalogAddSummary>;
+  /** Aggiunge le frasi alle parole già in archivio; `skipped` = frasi senza nessuna parola in archivio. */
+  addCatalogPhrases(
+    items: readonly CatalogPhrase[],
+  ): Promise<{ added: number; skipped: number }>;
+  /** Lemmi senza significato italiano che il catalogo può completare. Nessuna scrittura. */
+  previewCatalogCompletion(): Promise<CatalogCompletion[]>;
+  /** Riempie i campi vuoti dei lemmi indicati; restituisce quanti ne ha completati. */
+  applyCatalogCompletion(lemmaIds: readonly string[]): Promise<number>;
+  /** Il testo del lettore di un dialogo o di una lettura: lo crea la prima volta, poi ritrova lo stesso. */
+  openCatalogText(item: CatalogDialogue | CatalogText): Promise<ReadingText>;
+  /** Schede di grammatica che l'utente ha messo o tolto dallo studio. */
+  grammarChoices(): Promise<GrammarChoices>;
+  setGrammarActive(ids: readonly string[], active: boolean): Promise<void>;
 
   // Impostazioni locali
   /** Salva gli elementi dell'IA nelle sezioni e aggiorna la frase iniziale; le parole già presenti non cambiano. */

@@ -239,18 +239,32 @@ export function scheduleGrammar(
   return { ...rest, structureId, competency: GRAMMAR_COMPETENCY };
 }
 
-/** Strutture da ripassare: mai studiate o scadute; prima le scadute, poi per livello. */
+/** Scelte dell'utente: id della scheda → nello studio o no. */
+export type GrammarChoices = Record<string, boolean>;
+
+/** Una scheda mai studiata è nello studio se l'utente l'ha scelta; le 12 iniziali lo sono da sole. */
+export function isGrammarActive(id: string, choices: GrammarChoices): boolean {
+  return choices[id] ?? (INITIAL_GRAMMAR_IDS as readonly string[]).includes(id);
+}
+
+/**
+ * Strutture da ripassare: prima le scadute, poi quelle mai studiate, per livello. Chi ha già uno stato resta sempre
+ * in coda; le altre solo se sono nello studio e non ritirate.
+ */
 export function grammarQueue(
-  cards: GrammarCard[],
+  cards: (GrammarCard & { retired?: boolean })[],
   states: GrammarState[],
   now: Date,
+  choices: GrammarChoices = {},
 ): GrammarCard[] {
   const byId = new Map(states.map((s) => [s.structureId, s]));
   const due = cards.filter((c) => {
     const s = byId.get(c.id);
     return s && new Date(s.due) <= now;
   });
-  const fresh = cards.filter((c) => !byId.has(c.id));
+  const fresh = cards.filter(
+    (c) => !byId.has(c.id) && !c.retired && isGrammarActive(c.id, choices),
+  );
   const byLevel = (a: GrammarCard, b: GrammarCard) => a.level - b.level;
   return [...due.sort(byLevel), ...fresh.sort(byLevel)];
 }

@@ -11,9 +11,10 @@ import { splitTitle } from '../../core/grammarView';
 export function GrammarTrainPage() {
   const { t, i18n } = useTranslation();
   const { data: states } = useRepoQuery((r) => r.listGrammarStates(), []);
+  const { data: choices } = useRepoQuery((r) => r.grammarChoices(), []);
   const catalog = useGrammarCards();
-  if (!states || !catalog.data) return <CatalogStatus query={catalog} />;
-  const queue = grammarQueue(catalog.data, states, new Date());
+  if (!states || !choices || !catalog.data) return <CatalogStatus query={catalog} />;
+  const queue = grammarQueue(catalog.data, states, new Date(), choices);
   const known = new Set(states.map((s) => s.structureId));
   const due = queue.filter((c) => known.has(c.id)).length;
   return (

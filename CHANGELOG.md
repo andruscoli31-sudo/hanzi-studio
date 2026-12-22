@@ -4,6 +4,12 @@
 - Lettura dei file quando servono e scaricamento in background: il catalogo funziona offline già dalla prima visita.
 - Le 12 schede di grammatica sono ora file del catalogo, con lo stesso id: stati e cronologia restano.
 
+## Non rilasciato — Catalogo di partenza, PR B
+
+- Le parole aggiunte dalla griglia HSK o in automatico prendono dal catalogo significato italiano e frasi, se ci sono: non passano più dalle Bozze.
+- Bozze: «Completa dal catalogo», con anteprima; riempie solo i campi vuoti.
+- Grammatica: «Aggiungi allo studio» e «Togli dallo studio» per le schede mai studiate.
+
 ## Non rilasciato — Protezione dei dati (fase 1)
 
 - Ripristino da un file JSON con controlli e anteprima; un file danneggiato o più recente si rifiuta senza toccare l'archivio.

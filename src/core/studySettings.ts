@@ -16,6 +16,8 @@ export const SETTING_EXTRA_PER_DAY = 'srs.extraPerDay';
 export const SETTING_EXTRA_UPDATES_STATE = 'srs.extraUpdatesState';
 /** Accoppiamenti nel ripasso: acceso di default. */
 export const SETTING_MATCHING = 'srs.matching';
+/** Schede di grammatica messe o tolte dallo studio: id → sì/no (vedi `isGrammarActive`). */
+export const SETTING_GRAMMAR_ACTIVE = 'srs.grammarActive';
 
 export const NEW_PER_DAY = { min: 0, max: 500, default: 10 } as const;
 export const SESSION_MINUTES = { min: 5, max: 60 } as const;

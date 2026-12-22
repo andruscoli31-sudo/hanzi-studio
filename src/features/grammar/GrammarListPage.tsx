@@ -6,7 +6,7 @@ import { useRepoQuery } from '../../app/DataContext';
 import { ZhNote } from '../../app/ZhNote';
 import { useGrammarCards } from '../../app/useCatalog';
 import { CatalogStatus } from '../../app/CatalogStatus';
-import { tr } from '../../core/grammar';
+import { isGrammarActive, tr } from '../../core/grammar';
 import { splitTitle } from '../../core/grammarView';
 import { StateBadge } from './StateBadge';
 import { LEVEL_ZH } from './grammarZh';
@@ -14,6 +14,7 @@ import { LEVEL_ZH } from './grammarZh';
 export function GrammarListPage() {
   const { t, i18n } = useTranslation();
   const { data: states = [] } = useRepoQuery((r) => r.listGrammarStates(), []);
+  const { data: choices = {} } = useRepoQuery((r) => r.grammarChoices(), []);
   const catalog = useGrammarCards();
   if (!catalog.data) return <CatalogStatus query={catalog} />;
   const byId = new Map(states.map((s) => [s.structureId, s]));
@@ -25,7 +26,9 @@ export function GrammarListPage() {
     const s = byId.get(c.id);
     return s && new Date(s.due) <= now;
   }).length;
-  const fresh = cards.filter((c) => !byId.has(c.id)).length;
+  const fresh = cards.filter(
+    (c) => !byId.has(c.id) && isGrammarActive(c.id, choices),
+  ).length;
   const toVerify = cards.filter((c) => c.status === 'toVerify').length;
   const levels = [...new Set(cards.map((c) => c.level))];
   let n = 0;
@@ -96,7 +99,11 @@ export function GrammarListPage() {
                       )}
                     </Link>
                     <span className="grammar-row__state">
-                      <StateBadge state={byId.get(c.id)} />
+                      {byId.has(c.id) || isGrammarActive(c.id, choices) ? (
+                        <StateBadge state={byId.get(c.id)} />
+                      ) : (
+                        <span className="muted small">{t('grammar.study.off')}</span>
+                      )}
                       {c.status === 'toVerify' && (
                         <span
                           className="grammar-row__verify"

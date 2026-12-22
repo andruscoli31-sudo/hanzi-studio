@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Dumbbell } from 'lucide-react';
-import { useRepoQuery } from '../../app/DataContext';
+import { useData, useRepoQuery } from '../../app/DataContext';
 import { ZhNote } from '../../app/ZhNote';
 import { useGrammarCards } from '../../app/useCatalog';
 import { CatalogStatus } from '../../app/CatalogStatus';
-import { tr } from '../../core/grammar';
+import { isGrammarActive, tr } from '../../core/grammar';
 import { diffSentences, markWords, splitTitle } from '../../core/grammarView';
 import type { DiffSegment } from '../../core/grammarView';
 import { StateBadge } from './StateBadge';
@@ -68,8 +68,13 @@ export function GrammarCardPage() {
   const { data: states = [] } = useRepoQuery((r) => r.listGrammarStates(), []);
   const { data: history = [] } = useRepoQuery((r) => r.listGrammarReviews(id), [id]);
 
+  const { repo } = useData();
+  const { data: choices } = useRepoQuery((r) => r.grammarChoices(), []);
+
   if (!catalog.data) return <CatalogStatus query={catalog} />;
   if (!card) return <p role="alert">{t('grammar.notFound')}</p>;
+  const started = states.some((s) => s.structureId === card.id);
+  const active = choices && isGrammarActive(card.id, choices);
   const linked = new Map(lemmas.map((l) => [l.simplified, l]));
   const { head, gloss } = splitTitle(tr(card.title, lang));
   const sections: SectionKey[] = [
@@ -133,6 +138,20 @@ export function GrammarCardPage() {
       >
         <Dumbbell aria-hidden="true" size={18} /> {t('grammar.practice')}
       </Link>
+      {choices && !started && !card.retired && (
+        <div className="grammar-card__study">
+          <p className="muted small">
+            {t(active ? 'grammar.study.onHint' : 'grammar.study.offHint')}
+          </p>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => void repo.setGrammarActive([card.id], !active)}
+          >
+            {t(active ? 'grammar.study.remove' : 'grammar.study.add')}
+          </button>
+        </div>
+      )}
 
       <Section
         id="explanation"

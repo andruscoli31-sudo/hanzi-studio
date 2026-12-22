@@ -12,6 +12,7 @@ import type { DraftIssue, DraftPlan } from '../../core/drafts';
 import { cleanHanzi, isValidHanzi } from '../../core/hanzi';
 import { meaningText } from '../../core/lemmaText';
 import type { Lemma } from '../../core/model';
+import { CatalogCompletion } from './CatalogCompletion';
 import { ArrivalsSection } from '../bridge/ArrivalsSection';
 import { InteractiveLink } from '../bridge/InteractiveLink';
 
@@ -62,6 +63,10 @@ export function DraftsPage() {
       alive = false;
     };
   }, [repo]);
+  const [completable, setCompletable] = useState(false);
+  const noMeaning = drafts.some((d) => d.reasons.includes('noMeaning'));
+  // Dopo la conferma il riquadro resta, per mostrare l'esito, anche se le bozze sono finite.
+  if (noMeaning && !completable) setCompletable(true);
   const promptText =
     prompt === null || prompt === '' ? t('drafts.defaultPrompt') : prompt;
 
@@ -242,6 +247,8 @@ export function DraftsPage() {
           {t('drafts.v.unsentAll')}
         </button>
       )}
+
+      {completable && <CatalogCompletion />}
 
       <div className="box bozze-list">
         {items === undefined ? (
