@@ -38,7 +38,7 @@ const lemma = (simplified: string, over: Partial<Lemma> = {}): Lemma => ({
 });
 
 describe('file della lista', () => {
-  it('è identico alla copia della vecchia app (SHA-256 in SHA256SUMS)', () => {
+  it('corrisponde alle impronte in SHA256SUMS', () => {
     const sums = readFileSync(new URL('SHA256SUMS', dir), 'utf8');
     for (const line of sums.trim().split('\n')) {
       const [hash, name] = line.split(/\s+/);
@@ -84,6 +84,33 @@ describe('parseHsk30', () => {
     expect(bad.map((e) => `${e.zh}:${e.py}`)).toEqual([]);
     expect(listPinyin('yǒukòngr5')).toBe('yǒukòngr');
     expect(listPinyin('nán dé yī jiàn')).toBe('nán dé yī jiàn');
+  });
+
+  it('ha la lettura comune delle parole, non il cognome o una variante rara', () => {
+    const py = new Map(entries.map((e) => [e.zh, listPinyin(e.py).replace(/ /g, '')]));
+    const expected = {
+      还: 'hái',
+      都: 'dōu',
+      那: 'nà',
+      过: 'guò',
+      打: 'dǎ',
+      说: 'shuō',
+      听: 'tīng',
+      重: 'zhòng',
+      便宜: 'piányi',
+      东西: 'dōngxi',
+      大夫: 'dàifu',
+      鸟: 'niǎo',
+      好处: 'hǎochù',
+      下载: 'xiàzài',
+      奥运会: 'Àoyùnhuì',
+      // I nomi propri restano maiuscoli.
+      中国: 'Zhōngguó',
+    };
+    for (const [zh, reading] of Object.entries(expected))
+      expect(py.get(zh), zh).toBe(reading);
+    const rare = entries.filter((e) => /surname |^(old )?variant of|^abbr\./.test(e.en));
+    expect(rare.map((e) => e.zh)).toEqual([]);
   });
 
   it('accetta la variabile con o senza window e rifiuta il resto', () => {

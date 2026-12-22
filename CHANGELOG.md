@@ -1,3 +1,10 @@
+## 0.10.1 — Letture della lista HSK
+
+- Corrette le letture sbagliate della lista HSK 3.0: 181 parole avevano un'altra pronuncia (还 «Huán» → hái, 便宜 «biàn yí» → pián yi) e 239 la maiuscola del cognome.
+- Significato inglese comune al posto di «surname…» e «variant of…»; corretti anche 155 significati di parole con la lettura già giusta.
+- Le parole già in archivio non cambiano.
+- Info → licenze: citate le fonti della lista HSK.
+
 ## 0.10.0 — Catalogo di partenza
 
 - **Catalogo** in Archivio → Catalogo: parole, frasi, grammatica, errori tipici, dialoghi e testi per livello HSK, con ricerca, segno «in archivio», etichetta «da verificare» e aggiunta multipla.
