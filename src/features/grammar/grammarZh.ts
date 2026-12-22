@@ -1,5 +1,5 @@
 // Parole cinesi decorative della grammatica: sezioni della scheda e sigle delle categorie d'errore.
-import type { GrammarErrorCategory } from '../../core/grammar';
+import type { MistakeCategory } from '../../core/catalogo';
 
 /** Numeri delle sezioni della scheda (一…八), solo decorativi. */
 export const SECTION_NUMBERS = ['一', '二', '三', '四', '五', '六', '七', '八'];
@@ -17,11 +17,13 @@ export const SECTION_ZH = {
 } as const;
 
 /** Sigla cinese di ogni categoria d'errore (ordine, particelle, relazione logica, classificatori). */
-export const ERROR_ZH: Record<GrammarErrorCategory, string> = {
+export const ERROR_ZH: Record<MistakeCategory, string> = {
   order: '语序',
   particle: '虚词',
   logic: '逻辑',
   classifier: '量词',
+  vocabulary: '词语',
+  other: '别类',
 };
 
 /** Livelli HSK in cinese (一级…六级), decorativi. */

@@ -1,14 +1,15 @@
-## Non rilasciato — Catalogo di partenza, PR A
+## 0.10.0 — Catalogo di partenza
 
-- Formato `hanzi-studio/catalogo@1` con validazione e manifest (`npm run catalogo`), guida in `docs/catalogo.md`.
-- Lettura dei file quando servono e scaricamento in background: il catalogo funziona offline già dalla prima visita.
-- Le 12 schede di grammatica sono ora file del catalogo, con lo stesso id: stati e cronologia restano.
-
-## Non rilasciato — Catalogo di partenza, PR B
-
+- **Catalogo** in Archivio → Catalogo: parole, frasi, grammatica, errori tipici, dialoghi e testi per livello HSK, con ricerca, segno «in archivio», etichetta «da verificare» e aggiunta multipla.
+- **Home**: con l'archivio vuoto invita a iniziare dal catalogo.
+- «Aggiungi tutto il livello», con conferma e numero di parole. Il limite di parole nuove al giorno non cambia.
+- Dialoghi a turni e testi con pinyin e traduzione a richiesta, domande di comprensione e «Apri nel lettore».
 - Le parole aggiunte dalla griglia HSK o in automatico prendono dal catalogo significato italiano e frasi, se ci sono: non passano più dalle Bozze.
 - Bozze: «Completa dal catalogo», con anteprima; riempie solo i campi vuoti.
 - Grammatica: «Aggiungi allo studio» e «Togli dallo studio» per le schede mai studiate.
+- Formato `hanzi-studio/catalogo@1` con validazione e manifest (`npm run catalogo`), guida in `docs/catalogo.md`: aggiungere contenuti non richiede modifiche al codice.
+- Lettura dei file quando servono e scaricamento in background: il catalogo funziona offline già dalla prima visita.
+- Le 12 schede di grammatica sono ora file del catalogo, con lo stesso id: stati e cronologia restano.
 
 ## Non rilasciato — Protezione dei dati (fase 1)
 

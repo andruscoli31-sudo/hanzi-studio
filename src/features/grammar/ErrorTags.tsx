@@ -1,9 +1,10 @@
 // Categorie d'errore grammaticale come etichette colorate con sigla cinese (decorativa, fuori dal testo).
 import { useTranslation } from 'react-i18next';
 import type { GrammarErrorCategory } from '../../core/grammar';
+import type { MistakeCategory } from '../../core/catalogo';
 import { ERROR_ZH } from './grammarZh';
 
-export function ErrorTag({ category }: { category: GrammarErrorCategory }) {
+export function ErrorTag({ category }: { category: MistakeCategory }) {
   const { t } = useTranslation();
   return (
     <span className={`error-tag error-tag--${category}`} data-zh={ERROR_ZH[category]}>

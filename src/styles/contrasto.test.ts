@@ -36,6 +36,13 @@ const coppie: [string, string][] = [
   ['color-accent-soft-text', 'color-accent-soft'],
   ['color-ok', 'color-surface'],
   ['color-error', 'color-surface'],
+  // Catalogo: esiti sullo sfondo, frase sbagliata, dorsi vuoti, battute e segno «in archivio».
+  ['color-ok', 'color-bg'],
+  ['color-error', 'color-bg'],
+  ['color-danger-soft-text', 'color-danger-soft'],
+  ['color-text', 'color-surface-2'],
+  ['color-text-muted', 'color-surface-2'],
+  ['color-text', 'color-surface-3'],
 ];
 
 // Colori di sezione e di competenza: testo su superficie e sfondo, e testo dell'accento sul colore pieno.

@@ -6,21 +6,23 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.9.1',
+  version: '0.10.0',
   it: [
-    "Nell'app Android l'intestazione non finisce più sotto l'ora e le icone del telefono.",
-    'Interactive Hanzi collegata: le parole che incontri in video, canzoni e articoli arrivano in cima alle Bozze, con frase, fonte e minuto.',
-    '«Visto nel mondo reale» nella scheda di ogni parola e in Approfondisci, con il pulsante per riascoltare quel punto.',
-    'Da scheda, ripasso, Bozze, Statistiche e griglia HSK si cerca una parola in Interactive e si torna al punto di partenza, anche a metà ripasso.',
-    'Sincronizzazione tra dispositivi: i ripassi fatti altrove si sommano, le parole doppie si uniscono, prima si salva una copia di sicurezza.',
-    'Tema, pinyin, dimensione del testo e minuti al giorno in comune tra le due app (si possono separare).',
+    'Catalogo: parole, frasi, grammatica, errori tipici, dialoghi e testi divisi per livello HSK, in Archivio → Catalogo. Funziona anche offline.',
+    'Se l’archivio è vuoto, la Home propone di iniziare dal catalogo: scegli il livello e che cosa aggiungere.',
+    '«Aggiungi tutto il livello» porta le parole in archivio in una volta sola; le nuove al giorno restano nel limite che hai scelto.',
+    'Le parole aggiunte dalla griglia HSK arrivano già complete di italiano e frasi, se il catalogo le conosce.',
+    'Bozze: «Completa dal catalogo» riempie i campi vuoti dopo un’anteprima e non tocca quello che hai scritto.',
+    'Grammatica: scegli tu quali schede nuove mettere nello studio.',
+    'Per ora il catalogo ha poche voci di esempio, segnate «da verificare»: i contenuti arriveranno con i prossimi aggiornamenti.',
   ],
   en: [
-    'In the Android app the header no longer sits under the clock and system icons.',
-    'Interactive Hanzi connected: words you meet in videos, songs and articles arrive at the top of Drafts, with sentence, source and minute.',
-    '“Seen in the real world” on every word card and in Deepen, with a button to hear that moment again.',
-    'From card, review, Drafts, Statistics and HSK grid you can look a word up in Interactive and return where you were, even mid-review.',
-    'Sync between devices: reviews done elsewhere add up, duplicate words are merged, a safety copy is saved first.',
-    'Theme, pinyin, text size and daily minutes shared by the two apps (they can be separated).',
+    'Catalogue: words, sentences, grammar, common mistakes, dialogues and texts by HSK level, in Archive → Catalogue. It works offline too.',
+    'With an empty archive, Home suggests starting from the catalogue: pick your level and what to add.',
+    '“Add the whole level” brings the words into your archive in one go; new words per day stay within your limit.',
+    'Words added from the HSK grid arrive complete with Italian meaning and sentences, if the catalogue knows them.',
+    'Drafts: “Complete from the catalogue” fills empty fields after a preview and never touches what you wrote.',
+    'Grammar: you choose which new cards to study.',
+    'For now the catalogue holds a few sample items, marked “to be verified”: more content will come with future updates.',
   ],
 };

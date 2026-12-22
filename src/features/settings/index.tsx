@@ -138,6 +138,7 @@ export function SettingsPage() {
               <dt>{t('settings.about.connection')}</dt>
               <dd>{online ? t('settings.about.online') : t('settings.about.offline')}</dd>
             </dl>
+            <p className="muted small">{t('settings.about.catalog')}</p>
             {RELEASE_NOTES.version === info.version && (
               <section className="settings-about-notes" aria-labelledby="whats-new">
                 <h3 id="whats-new">{t('settings.about.whatsNew')}</h3>
