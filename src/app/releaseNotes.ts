@@ -6,23 +6,15 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.10.0',
+  version: '0.10.1',
   it: [
-    'Catalogo: parole, frasi, grammatica, errori tipici, dialoghi e testi divisi per livello HSK, in Archivio → Catalogo. Funziona anche offline.',
-    'Se l’archivio è vuoto, la Home propone di iniziare dal catalogo: scegli il livello e che cosa aggiungere.',
-    '«Aggiungi tutto il livello» porta le parole in archivio in una volta sola; le nuove al giorno restano nel limite che hai scelto.',
-    'Le parole aggiunte dalla griglia HSK arrivano già complete di italiano e frasi, se il catalogo le conosce.',
-    'Bozze: «Completa dal catalogo» riempie i campi vuoti dopo un’anteprima e non tocca quello che hai scritto.',
-    'Grammatica: scegli tu quali schede nuove mettere nello studio.',
-    'Per ora il catalogo ha poche voci di esempio, segnate «da verificare»: i contenuti arriveranno con i prossimi aggiornamenti.',
+    'Lista HSK: corrette le letture sbagliate di molte parole comuni, per esempio 还 hái e 便宜 piányi.',
+    'Lista HSK: al posto dei cognomi e delle varianti rare ora c’è il significato inglese comune.',
+    'Le parole che hai già in archivio non cambiano: se una ha la lettura sbagliata, correggila dalla sua scheda.',
   ],
   en: [
-    'Catalogue: words, sentences, grammar, common mistakes, dialogues and texts by HSK level, in Archive → Catalogue. It works offline too.',
-    'With an empty archive, Home suggests starting from the catalogue: pick your level and what to add.',
-    '“Add the whole level” brings the words into your archive in one go; new words per day stay within your limit.',
-    'Words added from the HSK grid arrive complete with Italian meaning and sentences, if the catalogue knows them.',
-    'Drafts: “Complete from the catalogue” fills empty fields after a preview and never touches what you wrote.',
-    'Grammar: you choose which new cards to study.',
-    'For now the catalogue holds a few sample items, marked “to be verified”: more content will come with future updates.',
+    'HSK list: fixed the wrong readings of many common words, for example 还 hái and 便宜 piányi.',
+    'HSK list: the common English meaning now replaces surnames and rare variants.',
+    'Words already in your archive do not change: if one has a wrong reading, fix it from its page.',
   ],
 };

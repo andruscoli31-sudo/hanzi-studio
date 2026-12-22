@@ -4,11 +4,24 @@
 
 | File                           | Che cos'è                                                                                                               |
 | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `hsk30.js`                     | 10.969 parole: `livello<TAB>caratteri semplificati<TAB>pinyin<TAB>primo significato inglese`, in ordine di livello e frequenza. Copia identica del file `vendor/hsk30.js` della vecchia app (Hanzi SRS). |
-| `hsk30-build.py`               | Script che ha generato il file dalla fonte (`python3 -I hsk30-build.py complete.min.json > hsk30.js`).                  |
+| `hsk30.js`                     | 10.969 parole: `livello<TAB>caratteri semplificati<TAB>pinyin<TAB>significato inglese`, in ordine di livello e frequenza. Generato: non si modifica a mano. |
+| `hsk30-build.py`               | Script che genera il file dalle due fonti: `python3 -I hsk30-build.py complete.min.json hsk30-expanded.csv > hsk30.js`. Dopo, aggiornare `SHA256SUMS`. |
+| `LICENSE-hsk30.txt`            | Licenza MIT delle letture ufficiali: hsk30 di Ivan Krasilnikov (<https://github.com/ivankra/hsk30>), dai dati di Shawky e Pleco. |
 | `LICENSE-hsk-vocabulary.txt`   | Licenza MIT della fonte: complete-hsk-vocabulary di Yanis Zafirópulos (<https://github.com/drkameleon/complete-hsk-vocabulary>). |
 | `LICENSE-CEDICT.txt`           | Licenza CC BY-SA 4.0 dei significati inglesi, che nella fonte vengono da CC-CEDICT.                                     |
 | `SHA256SUMS`                   | Controllo dei file: `sha256sum -c SHA256SUMS` da questa cartella (e un test automatico lo verifica).                    |
+
+## Scelta della lettura e del significato (0.10.1)
+
+Fino alla 0.10.0 il file era identico a quello della vecchia app e prendeva sempre la prima lettura della fonte, che spesso è un cognome o una variante rara (还 «Huán», 便宜 «biàn yí», 鸟 «diǎo»). Ora lo script:
+
+1. sceglie la lettura della lista ufficiale HSK 3.0 (`hsk30-expanded.csv`). Se la lista ne ammette più di una, come 干 gān e gàn, resta quella che c'era; se le due fonti differiscono solo per un tono neutro o una pronuncia alternativa, resta quella di prima;
+2. dentro la lettura preferisce il nome comune al nome proprio e salta «surname», «variant of», «abbr.»;
+3. applica le eccezioni scritte a mano in `LETTURE` e `SIGNIFICATI`.
+
+Parole, livelli e ordine non sono cambiati. Sono cambiate 420 letture (181 per suono o tono, le altre solo per la maiuscola del cognome) e 155 significati a parità di lettura. Impronte delle fonti usate: `complete.min.json` 52d8e64b…, `hsk30-expanded.csv` 62c428c1….
+
+I lemmi già presenti negli archivi non vengono modificati.
 
 ## Livelli
 
