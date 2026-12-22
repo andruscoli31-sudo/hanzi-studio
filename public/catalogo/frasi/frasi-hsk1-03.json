@@ -1,0 +1,24 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "frasi",
+  "level": 1,
+  "items": [
+    {
+      "id": "fra-hsk1-0601",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我会写“孩子”的“子”字。",
+      "pinyin": "Wǒ huì xiě “háizi” de “zi” zì.",
+      "it": "So scrivere il carattere «zi» di «bambino».",
+      "words": [
+        "子"
+      ],
+      "grammarIds": []
+    }
+  ]
+}

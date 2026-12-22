@@ -593,6 +593,1441 @@
           }
         ]
       }
+    },
+    {
+      "id": "gram-hen-aggettivo",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "很 hěn + aggettivo: descrivere senza 是 shì"
+      },
+      "pattern": "S + 很 + aggettivo",
+      "patternPinyin": "S + hěn + Adj",
+      "explanation": {
+        "it": "In cinese l’aggettivo fa da predicato da solo, senza un verbo «essere». Nelle frasi affermative semplici lo precede un avverbio di grado, di solito 很 hěn, che spesso non significa «molto»."
+      },
+      "conditions": [
+        {
+          "it": "Con la negazione 很 hěn sparisce: 不冷 bù lěng «non fa freddo»."
+        },
+        {
+          "it": "Senza avverbio la frase suona come un confronto: 今天冷 jīntiān lěng fa pensare «oggi sì che fa freddo (ieri no)»."
+        },
+        {
+          "it": "Al posto di 很 hěn possono esserci 真 zhēn, 太 tài o 非常 fēicháng, che hanno un significato pieno."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我很忙。",
+          "pinyin": "Wǒ hěn máng.",
+          "tr": {
+            "it": "Sono occupato."
+          }
+        },
+        {
+          "zh": "这个房间很干净。",
+          "pinyin": "Zhège fángjiān hěn gānjìng.",
+          "tr": {
+            "it": "Questa stanza è pulita."
+          }
+        },
+        {
+          "zh": "今天不热。",
+          "pinyin": "Jīntiān bú rè.",
+          "tr": {
+            "it": "Oggi non fa caldo."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "她是高。",
+          "wrongPinyin": "Tā shì gāo.",
+          "right": "她很高。",
+          "rightPinyin": "Tā hěn gāo.",
+          "note": {
+            "it": "L’aggettivo non vuole 是 shì: serve 很 hěn."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano dice «è alto», perciò si tende a mettere 是 shì davanti all’aggettivo."
+      },
+      "words": [
+        "很"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我的房间很大。",
+            "pinyin": "Wǒ de fángjiān hěn dà.",
+            "correct": true
+          },
+          {
+            "zh": "我的房间是大。",
+            "pinyin": "Wǒ de fángjiān shì dà.",
+            "correct": false
+          },
+          {
+            "zh": "我的房间大很。",
+            "pinyin": "Wǒ de fángjiān dà hěn.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "的",
+          "汉语",
+          "很",
+          "好"
+        ],
+        "answers": [
+          "你的汉语很好"
+        ],
+        "pinyin": "Nǐ de Hànyǔ hěn hǎo."
+      },
+      "translation": {
+        "source": {
+          "it": "Mio fratello maggiore è alto."
+        },
+        "answers": [
+          "我哥哥很高",
+          "哥哥很高",
+          "我的哥哥很高",
+          "我哥很高"
+        ],
+        "pinyin": "Wǒ gēge hěn gāo."
+      },
+      "production": {
+        "prompt": {
+          "it": "Descrivi il tempo di oggi con un aggettivo e 很 hěn."
+        },
+        "required": [
+          [
+            "很",
+            "真",
+            "太",
+            "非常",
+            "不"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Non c’è 是 shì davanti all’aggettivo."
+          },
+          {
+            "it": "Davanti all’aggettivo c’è 很 hěn o un altro avverbio."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-bu-mei",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "不 bù e 没 méi: due negazioni"
+      },
+      "pattern": "不 / 没 + verbo",
+      "patternPinyin": "bù / méi + V",
+      "explanation": {
+        "it": "不 bù nega il presente, il futuro, le abitudini e la volontà. 没 méi (o 没有 méiyǒu) dice che un’azione non è avvenuta o non è ancora avvenuta."
+      },
+      "conditions": [
+        {
+          "it": "有 yǒu si nega solo con 没 méi: 没有 méiyǒu."
+        },
+        {
+          "it": "是 shì e gli aggettivi, di norma, si negano con 不 bù: 不是 bú shì, 不贵 bú guì."
+        },
+        {
+          "it": "Con 没 méi il verbo non prende 了 le: 我没去 wǒ méi qù."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我不喝牛奶。",
+          "pinyin": "Wǒ bù hē niúnǎi.",
+          "tr": {
+            "it": "Non bevo latte."
+          }
+        },
+        {
+          "zh": "我昨天没上班。",
+          "pinyin": "Wǒ zuótiān méi shàngbān.",
+          "tr": {
+            "it": "Ieri non sono andato al lavoro."
+          }
+        },
+        {
+          "zh": "他没有手机。",
+          "pinyin": "Tā méiyǒu shǒujī.",
+          "tr": {
+            "it": "Non ha il cellulare."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我不有时间。",
+          "wrongPinyin": "Wǒ bù yǒu shíjiān.",
+          "right": "我没有时间。",
+          "rightPinyin": "Wǒ méiyǒu shíjiān.",
+          "note": {
+            "it": "有 yǒu vuole 没 méi."
+          }
+        },
+        {
+          "wrong": "我昨天没看电视了。",
+          "wrongPinyin": "Wǒ zuótiān méi kàn diànshì le.",
+          "right": "我昨天没看电视。",
+          "rightPinyin": "Wǒ zuótiān méi kàn diànshì.",
+          "note": {
+            "it": "Con 没 méi non si aggiunge 了 le."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano ha un solo «non»: la scelta tra 不 bù e 没 méi va fatta pensando se si nega un fatto avvenuto o un’abitudine e una volontà."
+      },
+      "words": [
+        "不",
+        "没",
+        "没有"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我昨天没去学校。",
+            "pinyin": "Wǒ zuótiān méi qù xuéxiào.",
+            "correct": true
+          },
+          {
+            "zh": "我没是学生。",
+            "pinyin": "Wǒ méi shì xuésheng.",
+            "correct": false
+          },
+          {
+            "zh": "我不有哥哥。",
+            "pinyin": "Wǒ bù yǒu gēge.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "他",
+          "没",
+          "来",
+          "上课"
+        ],
+        "answers": [
+          "他没来上课"
+        ],
+        "pinyin": "Tā méi lái shàngkè."
+      },
+      "translation": {
+        "source": {
+          "it": "Non ho soldi."
+        },
+        "answers": [
+          "我没有钱",
+          "我没钱"
+        ],
+        "pinyin": "Wǒ méiyǒu qián."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ una cosa che ieri non hai fatto, con 没 méi."
+        },
+        "required": [
+          [
+            "没"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il verbo dopo 没 méi non ha 了 le."
+          },
+          {
+            "it": "La frase parla di un fatto non avvenuto, non di un’abitudine."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-ordine-tempo-luogo",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "Tempo e luogo: prima del verbo"
+      },
+      "pattern": "S + tempo + 在 + luogo + verbo + oggetto",
+      "patternPinyin": "S + tempo + zài + luogo + V + O",
+      "explanation": {
+        "it": "Il momento in cui si fa qualcosa e il luogo in cui la si fa stanno prima del verbo, in quest’ordine: prima quando, poi dove, poi che cosa si fa."
+      },
+      "conditions": [
+        {
+          "it": "Il tempo può stare anche prima del soggetto: 明天我上班 míngtiān wǒ shàngbān."
+        },
+        {
+          "it": "Dal generale al particolare: 明天下午三点 míngtiān xiàwǔ sān diǎn."
+        },
+        {
+          "it": "La durata, invece, va dopo il verbo: 睡八个小时 shuì bā ge xiǎoshí."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我早上在家吃早饭。",
+          "pinyin": "Wǒ zǎoshang zài jiā chī zǎofàn.",
+          "tr": {
+            "it": "La mattina faccio colazione a casa."
+          }
+        },
+        {
+          "zh": "他今天下午在图书馆学习。",
+          "pinyin": "Tā jīntiān xiàwǔ zài túshūguǎn xuéxí.",
+          "tr": {
+            "it": "Oggi pomeriggio studia in biblioteca."
+          }
+        },
+        {
+          "zh": "我们晚上八点看电影。",
+          "pinyin": "Wǒmen wǎnshang bā diǎn kàn diànyǐng.",
+          "tr": {
+            "it": "Alle otto di sera guardiamo un film."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我学习在图书馆。",
+          "wrongPinyin": "Wǒ xuéxí zài túshūguǎn.",
+          "right": "我在图书馆学习。",
+          "rightPinyin": "Wǒ zài túshūguǎn xuéxí.",
+          "note": {
+            "it": "Il luogo dell’azione va prima del verbo."
+          }
+        },
+        {
+          "wrong": "我起床七点。",
+          "wrongPinyin": "Wǒ qǐchuáng qī diǎn.",
+          "right": "我七点起床。",
+          "rightPinyin": "Wǒ qī diǎn qǐchuáng.",
+          "note": {
+            "it": "L’ora va prima del verbo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano tempo e luogo stanno spesso in fondo («studio in biblioteca alle tre»); in cinese l’ordine si rovescia."
+      },
+      "words": [
+        "在"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我下午在家看书。",
+            "pinyin": "Wǒ xiàwǔ zài jiā kàn shū.",
+            "correct": true
+          },
+          {
+            "zh": "我看书在家下午。",
+            "pinyin": "Wǒ kàn shū zài jiā xiàwǔ.",
+            "correct": false
+          },
+          {
+            "zh": "我看书下午在家。",
+            "pinyin": "Wǒ kàn shū xiàwǔ zài jiā.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "明天",
+          "在",
+          "家",
+          "休息"
+        ],
+        "answers": [
+          "我明天在家休息",
+          "明天我在家休息"
+        ],
+        "pinyin": "Wǒ míngtiān zài jiā xiūxi."
+      },
+      "translation": {
+        "source": {
+          "it": "Lavoro in ospedale."
+        },
+        "answers": [
+          "我在医院工作",
+          "我在医院上班"
+        ],
+        "pinyin": "Wǒ zài yīyuàn gōngzuò."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ dove e a che ora pranzi di solito."
+        },
+        "required": [
+          [
+            "在"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "L’ora è prima del luogo."
+          },
+          {
+            "it": "Il luogo è prima del verbo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-you-zai",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "有 yǒu e 在 zài: «c’è» e «si trova»"
+      },
+      "pattern": "luogo + 有 + cosa / cosa + 在 + luogo",
+      "patternPinyin": "luogo + yǒu + cosa / cosa + zài + luogo",
+      "explanation": {
+        "it": "有 yǒu dice che cosa c’è in un posto: il luogo sta all’inizio e la cosa è di solito nuova nel discorso. 在 zài dice dove si trova una cosa già nota: la cosa sta all’inizio."
+      },
+      "conditions": [
+        {
+          "it": "La negazione di 有 yǒu è 没有 méiyǒu, quella di 在 zài è 不在 bú zài."
+        },
+        {
+          "it": "Con un nome comune il luogo ha spesso 里 lǐ, 上 shàng o simili: 桌子上 zhuōzi shàng."
+        },
+        {
+          "it": "Con 有 yǒu la cosa ha di solito un numero o un classificatore; con 在 zài è già determinata."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "桌子上有一本书。",
+          "pinyin": "Zhuōzi shàng yǒu yì běn shū.",
+          "tr": {
+            "it": "Sul tavolo c’è un libro."
+          }
+        },
+        {
+          "zh": "书在桌子上。",
+          "pinyin": "Shū zài zhuōzi shàng.",
+          "tr": {
+            "it": "Il libro è sul tavolo."
+          }
+        },
+        {
+          "zh": "房间里没有人。",
+          "pinyin": "Fángjiān lǐ méiyǒu rén.",
+          "tr": {
+            "it": "Nella stanza non c’è nessuno."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "一个商店有学校旁边。",
+          "wrongPinyin": "Yí ge shāngdiàn yǒu xuéxiào pángbiān.",
+          "right": "学校旁边有一个商店。",
+          "rightPinyin": "Xuéxiào pángbiān yǒu yí ge shāngdiàn.",
+          "note": {
+            "it": "Con 有 yǒu il luogo va all’inizio."
+          }
+        },
+        {
+          "wrong": "我的手机有包里。",
+          "wrongPinyin": "Wǒ de shǒujī yǒu bāo lǐ.",
+          "right": "我的手机在包里。",
+          "rightPinyin": "Wǒ de shǒujī zài bāo lǐ.",
+          "note": {
+            "it": "Per dire dove si trova una cosa nota si usa 在 zài."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«C’è» ed «è» in italiano si scambiano facilmente; in cinese cambiano sia il verbo sia l’ordine."
+      },
+      "words": [
+        "有",
+        "在"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我家旁边有一个书店。",
+            "pinyin": "Wǒ jiā pángbiān yǒu yí ge shūdiàn.",
+            "correct": true
+          },
+          {
+            "zh": "我家旁边在一个书店。",
+            "pinyin": "Wǒ jiā pángbiān zài yí ge shūdiàn.",
+            "correct": false
+          },
+          {
+            "zh": "书店有我家旁边。",
+            "pinyin": "Shūdiàn yǒu wǒ jiā pángbiān.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "杯子",
+          "里",
+          "有",
+          "水"
+        ],
+        "answers": [
+          "杯子里有水"
+        ],
+        "pinyin": "Bēizi lǐ yǒu shuǐ."
+      },
+      "translation": {
+        "source": {
+          "it": "Papà è in casa."
+        },
+        "answers": [
+          "爸爸在家",
+          "爸爸在家里",
+          "我爸爸在家",
+          "爸在家",
+          "我爸在家"
+        ],
+        "pinyin": "Bàba zài jiā."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ che cosa c’è sul tuo tavolo, con 有 yǒu."
+        },
+        "required": [
+          [
+            "有"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La frase comincia con il luogo."
+          },
+          {
+            "it": "Dopo il numero c’è il classificatore."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-xiang-yao",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "想 xiǎng e 要 yào: volere"
+      },
+      "pattern": "S + 想 / 要 + verbo",
+      "patternPinyin": "S + xiǎng / yào + V",
+      "explanation": {
+        "it": "想 xiǎng davanti a un verbo esprime un desiderio («mi piacerebbe, ho voglia di»). 要 yào esprime una volontà decisa, un programma o una necessità («voglio, devo, sto per»)."
+      },
+      "conditions": [
+        {
+          "it": "Per dire «non voglio» si usa di solito 不想 bù xiǎng."
+        },
+        {
+          "it": "不要 bú yào davanti a un verbo è soprattutto un divieto: 不要说话 bú yào shuōhuà «non parlare»."
+        },
+        {
+          "it": "要 yào può reggere un nome: 我要一杯茶 wǒ yào yì bēi chá. 想 xiǎng con un nome significa «sentire la mancanza di»: 我想你 wǒ xiǎng nǐ."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我想去中国。",
+          "pinyin": "Wǒ xiǎng qù Zhōngguó.",
+          "tr": {
+            "it": "Mi piacerebbe andare in Cina."
+          }
+        },
+        {
+          "zh": "我明天要上班。",
+          "pinyin": "Wǒ míngtiān yào shàngbān.",
+          "tr": {
+            "it": "Domani devo lavorare."
+          }
+        },
+        {
+          "zh": "我今天不想做饭。",
+          "pinyin": "Wǒ jīntiān bù xiǎng zuò fàn.",
+          "tr": {
+            "it": "Oggi non ho voglia di cucinare."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我想一杯牛奶。",
+          "wrongPinyin": "Wǒ xiǎng yì bēi niúnǎi.",
+          "right": "我要一杯牛奶。",
+          "rightPinyin": "Wǒ yào yì bēi niúnǎi.",
+          "note": {
+            "it": "想 xiǎng non regge la cosa desiderata: si dice 要 yào oppure 想要 xiǎng yào, 想喝 xiǎng hē."
+          }
+        },
+        {
+          "wrong": "我去想商店。",
+          "wrongPinyin": "Wǒ qù xiǎng shāngdiàn.",
+          "right": "我想去商店。",
+          "rightPinyin": "Wǒ xiǎng qù shāngdiàn.",
+          "note": {
+            "it": "想 xiǎng sta prima del verbo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Voglio» copre in italiano desiderio e decisione, e regge anche un nome: 想 xiǎng no."
+      },
+      "words": [
+        "想",
+        "要"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我想喝水。",
+            "pinyin": "Wǒ xiǎng hē shuǐ.",
+            "correct": true
+          },
+          {
+            "zh": "我想一杯水。",
+            "pinyin": "Wǒ xiǎng yì bēi shuǐ.",
+            "correct": false
+          },
+          {
+            "zh": "我喝想水。",
+            "pinyin": "Wǒ hē xiǎng shuǐ.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "想",
+          "吃",
+          "什么"
+        ],
+        "answers": [
+          "你想吃什么"
+        ],
+        "pinyin": "Nǐ xiǎng chī shénme?"
+      },
+      "translation": {
+        "source": {
+          "it": "Mi piacerebbe studiare il cinese."
+        },
+        "answers": [
+          "我想学汉语",
+          "我想学习汉语",
+          "我想学中文",
+          "我想学习中文"
+        ],
+        "pinyin": "Wǒ xiǎng xué Hànyǔ."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ che cosa ti piacerebbe fare domenica, con 想 xiǎng."
+        },
+        "required": [
+          [
+            "想"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Dopo 想 xiǎng c’è un verbo."
+          },
+          {
+            "it": "Il tempo sta prima di 想 xiǎng."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-hui-neng",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "会 huì e 能 néng: saper fare e poter fare"
+      },
+      "pattern": "S + 会 / 能 + verbo",
+      "patternPinyin": "S + huì / néng + V",
+      "explanation": {
+        "it": "会 huì indica una capacità imparata, come nuotare o parlare una lingua. 能 néng indica che una situazione lo permette: si ha il tempo, la salute, la forza."
+      },
+      "conditions": [
+        {
+          "it": "La negazione è 不会 bú huì e 不能 bù néng."
+        },
+        {
+          "it": "会 huì indica anche che qualcosa probabilmente accadrà: 明天会下雨 míngtiān huì xiàyǔ."
+        },
+        {
+          "it": "La domanda si fa con 吗 ma o ripetendo il verbo modale: 你会不会开车？ nǐ huì bu huì kāichē?"
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我会说汉语。",
+          "pinyin": "Wǒ huì shuō Hànyǔ.",
+          "tr": {
+            "it": "So parlare cinese."
+          }
+        },
+        {
+          "zh": "我今天不能开车。",
+          "pinyin": "Wǒ jīntiān bù néng kāichē.",
+          "tr": {
+            "it": "Oggi non posso guidare."
+          }
+        },
+        {
+          "zh": "你能帮我吗？",
+          "pinyin": "Nǐ néng bāng wǒ ma?",
+          "tr": {
+            "it": "Puoi aiutarmi?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我知道说汉语。",
+          "wrongPinyin": "Wǒ zhīdào shuō Hànyǔ.",
+          "right": "我会说汉语。",
+          "rightPinyin": "Wǒ huì shuō Hànyǔ.",
+          "note": {
+            "it": "知道 zhīdào vuol dire «sapere un fatto», non «saper fare»."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«So nuotare» e «so dov’è» usano lo stesso verbo in italiano: in cinese sono 会 huì e 知道 zhīdào."
+      },
+      "words": [
+        "会",
+        "能"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他会写汉字。",
+            "pinyin": "Tā huì xiě hànzì.",
+            "correct": true
+          },
+          {
+            "zh": "他知道写汉字。",
+            "pinyin": "Tā zhīdào xiě hànzì.",
+            "correct": false
+          },
+          {
+            "zh": "他写会汉字。",
+            "pinyin": "Tā xiě huì hànzì.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "会",
+          "唱",
+          "中文",
+          "歌",
+          "吗"
+        ],
+        "answers": [
+          "你会唱中文歌吗"
+        ],
+        "pinyin": "Nǐ huì chàng Zhōngwén gē ma?"
+      },
+      "translation": {
+        "source": {
+          "it": "Mia madre sa guidare."
+        },
+        "answers": [
+          "我妈妈会开车",
+          "妈妈会开车",
+          "我妈会开车",
+          "我的妈妈会开车"
+        ],
+        "pinyin": "Wǒ māma huì kāichē."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ una cosa che sai fare e una che oggi non puoi fare."
+        },
+        "required": [
+          [
+            "会"
+          ],
+          [
+            "能"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "会 huì per la capacità imparata."
+          },
+          {
+            "it": "不能 bù néng per ciò che la situazione impedisce."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-interrogativi",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "什么 shénme, 谁 shéi, 哪儿 nǎr: la domanda resta al suo posto"
+      },
+      "pattern": "S + verbo + 什么 / 谁 / 哪儿",
+      "patternPinyin": "S + V + shénme / shéi / nǎr",
+      "explanation": {
+        "it": "La parola interrogativa sta nel punto in cui starà la risposta. La frase non cambia ordine: 你吃什么？ nǐ chī shénme? – 我吃面包 wǒ chī miànbāo."
+      },
+      "conditions": [
+        {
+          "it": "Non si aggiunge 吗 ma."
+        },
+        {
+          "it": "什么 shénme può stare davanti a un nome: 什么书 shénme shū «che libro»."
+        },
+        {
+          "it": "谁 shéi può essere il soggetto: 谁来了？ shéi lái le? «chi è arrivato?»."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "你找谁？",
+          "pinyin": "Nǐ zhǎo shéi?",
+          "tr": {
+            "it": "Chi cerchi?"
+          }
+        },
+        {
+          "zh": "你在哪儿上班？",
+          "pinyin": "Nǐ zài nǎr shàngbān?",
+          "tr": {
+            "it": "Dove lavori?"
+          }
+        },
+        {
+          "zh": "这是什么菜？",
+          "pinyin": "Zhè shì shénme cài?",
+          "tr": {
+            "it": "Che piatto è questo?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "什么你喝？",
+          "wrongPinyin": "Shénme nǐ hē?",
+          "right": "你喝什么？",
+          "rightPinyin": "Nǐ hē shénme?",
+          "note": {
+            "it": "L’oggetto resta dopo il verbo anche quando è una domanda."
+          }
+        },
+        {
+          "wrong": "你去哪儿吗？",
+          "wrongPinyin": "Nǐ qù nǎr ma?",
+          "right": "你去哪儿？",
+          "rightPinyin": "Nǐ qù nǎr?",
+          "note": {
+            "it": "Con una parola interrogativa non serve 吗 ma."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano la parola interrogativa va all’inizio («che cosa bevi?»), e si tende a spostarla anche in cinese."
+      },
+      "words": [
+        "什么",
+        "谁",
+        "哪儿"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "你住在哪儿？",
+            "pinyin": "Nǐ zhù zài nǎr?",
+            "correct": true
+          },
+          {
+            "zh": "哪儿你住在？",
+            "pinyin": "Nǎr nǐ zhù zài?",
+            "correct": false
+          },
+          {
+            "zh": "你住在哪儿吗？",
+            "pinyin": "Nǐ zhù zài nǎr ma?",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "想",
+          "去",
+          "哪儿"
+        ],
+        "answers": [
+          "你想去哪儿"
+        ],
+        "pinyin": "Nǐ xiǎng qù nǎr?"
+      },
+      "translation": {
+        "source": {
+          "it": "Che cosa compri?"
+        },
+        "answers": [
+          "你买什么",
+          "你要买什么",
+          "你在买什么",
+          "您买什么",
+          "您要买什么"
+        ],
+        "pinyin": "Nǐ mǎi shénme?"
+      },
+      "production": {
+        "prompt": {
+          "it": "Chiedi a qualcuno dove abita."
+        },
+        "required": [
+          [
+            "哪儿",
+            "哪里"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La parola interrogativa è dopo il verbo."
+          },
+          {
+            "it": "In fondo non c’è 吗 ma."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-ye-dou",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "也 yě e 都 dōu: «anche» e «tutti»"
+      },
+      "pattern": "S + 也 / 都 + verbo",
+      "patternPinyin": "S + yě / dōu + V",
+      "explanation": {
+        "it": "也 yě «anche» e 都 dōu «tutti, tutto» sono avverbi: stanno dopo il soggetto e prima del verbo. 都 dōu riassume ciò che lo precede."
+      },
+      "conditions": [
+        {
+          "it": "Insieme, 也 yě viene prima di 都 dōu: 他们也都是学生 tāmen yě dōu shì xuésheng."
+        },
+        {
+          "it": "La negazione li segue: 我也不去 wǒ yě bú qù «neanch’io ci vado»."
+        },
+        {
+          "it": "都不 dōu bù significa «nessuno», 不都 bù dōu «non tutti»."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我也是学生。",
+          "pinyin": "Wǒ yě shì xuésheng.",
+          "tr": {
+            "it": "Anch’io sono uno studente."
+          }
+        },
+        {
+          "zh": "他们都喜欢听歌。",
+          "pinyin": "Tāmen dōu xǐhuan tīng gē.",
+          "tr": {
+            "it": "A tutti loro piace ascoltare canzoni."
+          }
+        },
+        {
+          "zh": "我也不认识他。",
+          "pinyin": "Wǒ yě bú rènshi tā.",
+          "tr": {
+            "it": "Neanch’io lo conosco."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "也我去。",
+          "wrongPinyin": "Yě wǒ qù.",
+          "right": "我也去。",
+          "rightPinyin": "Wǒ yě qù.",
+          "note": {
+            "it": "也 yě non può precedere il soggetto."
+          }
+        },
+        {
+          "wrong": "都我们是学生。",
+          "wrongPinyin": "Dōu wǒmen shì xuésheng.",
+          "right": "我们都是学生。",
+          "rightPinyin": "Wǒmen dōu shì xuésheng.",
+          "note": {
+            "it": "都 dōu viene dopo le persone a cui si riferisce."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Anch’io» e «tutti noi» in italiano precedono il soggetto o lo accompagnano: in cinese l’avverbio sta sempre prima del verbo."
+      },
+      "words": [
+        "也",
+        "都"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我妹妹也爱唱歌。",
+            "pinyin": "Wǒ mèimei yě ài chànggē.",
+            "correct": true
+          },
+          {
+            "zh": "也我妹妹爱唱歌。",
+            "pinyin": "Yě wǒ mèimei ài chànggē.",
+            "correct": false
+          },
+          {
+            "zh": "我妹妹爱唱歌也。",
+            "pinyin": "Wǒ mèimei ài chànggē yě.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我们",
+          "也",
+          "都",
+          "是",
+          "大学生"
+        ],
+        "answers": [
+          "我们也都是大学生"
+        ],
+        "pinyin": "Wǒmen yě dōu shì dàxuéshēng."
+      },
+      "translation": {
+        "source": {
+          "it": "Anche lui va a Pechino."
+        },
+        "answers": [
+          "他也去北京",
+          "他也要去北京"
+        ],
+        "pinyin": "Tā yě qù Běijīng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ che cosa piace a tutti nella tua famiglia, con 都 dōu."
+        },
+        "required": [
+          [
+            "都"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "都 dōu è dopo il soggetto."
+          },
+          {
+            "it": "都 dōu è prima del verbo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-verbo-bu-verbo",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "Verbo + 不 bù + verbo: domanda con alternativa"
+      },
+      "pattern": "S + verbo + 不 + verbo (+ oggetto)",
+      "patternPinyin": "S + V + bu + V (+ O)",
+      "explanation": {
+        "it": "Si ripete il verbo o l’aggettivo con 不 bu in mezzo: è una domanda sì/no neutra, equivalente a quella con 吗 ma."
+      },
+      "conditions": [
+        {
+          "it": "Con 有 yǒu si usa 没 méi: 你有没有时间？ nǐ yǒu méi yǒu shíjiān?"
+        },
+        {
+          "it": "Non si aggiunge 吗 ma."
+        },
+        {
+          "it": "Non si mettono avverbi come 很 hěn, 也 yě o 都 dōu davanti al verbo ripetuto."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "你去不去？",
+          "pinyin": "Nǐ qù bu qù?",
+          "tr": {
+            "it": "Ci vai o no?"
+          }
+        },
+        {
+          "zh": "这个菜好吃不好吃？",
+          "pinyin": "Zhège cài hǎochī bu hǎochī?",
+          "tr": {
+            "it": "È buono questo piatto?"
+          }
+        },
+        {
+          "zh": "你有没有哥哥？",
+          "pinyin": "Nǐ yǒu méi yǒu gēge?",
+          "tr": {
+            "it": "Hai un fratello maggiore?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "你是不是老师吗？",
+          "wrongPinyin": "Nǐ shì bu shì lǎoshī ma?",
+          "right": "你是不是老师？",
+          "rightPinyin": "Nǐ shì bu shì lǎoshī?",
+          "note": {
+            "it": "La forma ripetuta è già una domanda: niente 吗 ma."
+          }
+        },
+        {
+          "wrong": "你有不有时间？",
+          "wrongPinyin": "Nǐ yǒu bu yǒu shíjiān?",
+          "right": "你有没有时间？",
+          "rightPinyin": "Nǐ yǒu méi yǒu shíjiān?",
+          "note": {
+            "it": "有 yǒu si nega con 没 méi."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano non esiste una struttura simile: spesso si aggiunge 吗 ma «per sicurezza»."
+      },
+      "words": [
+        "不",
+        "没有"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "你冷不冷？",
+            "pinyin": "Nǐ lěng bu lěng?",
+            "correct": true
+          },
+          {
+            "zh": "你很冷不冷？",
+            "pinyin": "Nǐ hěn lěng bu lěng?",
+            "correct": false
+          },
+          {
+            "zh": "你冷不冷吗？",
+            "pinyin": "Nǐ lěng bu lěng ma?",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "喝",
+          "不",
+          "喝",
+          "茶"
+        ],
+        "answers": [
+          "你喝不喝茶"
+        ],
+        "pinyin": "Nǐ hē bu hē chá?"
+      },
+      "translation": {
+        "source": {
+          "it": "È lontana la stazione? (usa la forma con 不 bù)"
+        },
+        "answers": [
+          "车站远不远"
+        ],
+        "pinyin": "Chēzhàn yuǎn bu yuǎn?"
+      },
+      "production": {
+        "prompt": {
+          "it": "Chiedi a un amico se ha tempo, senza usare 吗 ma."
+        },
+        "required": [
+          [
+            "没有"
+          ],
+          [
+            "有"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Con 有 yǒu la forma è 有没有 yǒu méi yǒu."
+          },
+          {
+            "it": "In fondo non c’è 吗 ma."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-shi-de",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "是 shì…的 de: quando, dove e come è successo"
+      },
+      "pattern": "S + 是 + tempo / luogo / modo + verbo + 的",
+      "patternPinyin": "S + shì + tempo / luogo / modo + V + de",
+      "explanation": {
+        "it": "Si usa quando si sa già che una cosa è avvenuta e si vuole mettere in evidenza un dettaglio: quando, dove, come o con chi."
+      },
+      "conditions": [
+        {
+          "it": "Riguarda solo fatti già avvenuti."
+        },
+        {
+          "it": "是 shì si può omettere nelle frasi affermative; con 不 bù è obbligatorio: 我不是坐车来的 wǒ bú shì zuò chē lái de."
+        },
+        {
+          "it": "In questa struttura il verbo non prende 了 le."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "你是什么时候来的？",
+          "pinyin": "Nǐ shì shénme shíhou lái de?",
+          "tr": {
+            "it": "Quando sei arrivato?"
+          }
+        },
+        {
+          "zh": "我是坐火车来的。",
+          "pinyin": "Wǒ shì zuò huǒchē lái de.",
+          "tr": {
+            "it": "Sono venuto in treno."
+          }
+        },
+        {
+          "zh": "她是昨天到的。",
+          "pinyin": "Tā shì zuótiān dào de.",
+          "tr": {
+            "it": "È arrivata ieri."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "你怎么来了的？",
+          "wrongPinyin": "Nǐ zěnme lái le de?",
+          "right": "你是怎么来的？",
+          "rightPinyin": "Nǐ shì zěnme lái de?",
+          "note": {
+            "it": "Con 的 de non si usa 了 le."
+          }
+        },
+        {
+          "wrong": "我不坐飞机来的。",
+          "wrongPinyin": "Wǒ bú zuò fēijī lái de.",
+          "right": "我不是坐飞机来的。",
+          "rightPinyin": "Wǒ bú shì zuò fēijī lái de.",
+          "note": {
+            "it": "La negazione è 不是 bú shì, non 不 bù da solo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano usa lo stesso passato prossimo per il fatto e per il dettaglio, perciò si tende a dire 了 le in entrambi i casi."
+      },
+      "words": [
+        "是",
+        "的"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他是昨天来的。",
+            "pinyin": "Tā shì zuótiān lái de.",
+            "correct": true
+          },
+          {
+            "zh": "他是昨天来了的。",
+            "pinyin": "Tā shì zuótiān lái le de.",
+            "correct": false
+          },
+          {
+            "zh": "他是明天来了的。",
+            "pinyin": "Tā shì míngtiān lái le de.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "是",
+          "坐",
+          "飞机",
+          "来",
+          "的"
+        ],
+        "answers": [
+          "我是坐飞机来的"
+        ],
+        "pinyin": "Wǒ shì zuò fēijī lái de."
+      },
+      "translation": {
+        "source": {
+          "it": "Sono arrivato oggi. (metti in evidenza il giorno)"
+        },
+        "answers": [
+          "我是今天到的",
+          "我今天到的",
+          "我是今天来的",
+          "我今天来的"
+        ],
+        "pinyin": "Wǒ shì jīntiān dào de."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ come sei andato al lavoro o a scuola oggi."
+        },
+        "required": [
+          [
+            "的"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il fatto è già avvenuto."
+          },
+          {
+            "it": "La frase finisce con 的 de e non contiene 了 le."
+          }
+        ]
+      }
     }
   ]
 }

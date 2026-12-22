@@ -119,6 +119,432 @@
         "没有",
         "汽车"
       ]
+    },
+    {
+      "id": "err-hsk1-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我学习在图书馆。",
+      "wrongPinyin": "Wǒ xuéxí zài túshūguǎn.",
+      "right": "我在图书馆学习。",
+      "rightPinyin": "Wǒ zài túshūguǎn xuéxí.",
+      "why": {
+        "it": "Il luogo in cui si svolge l’azione, introdotto da 在 zài, sta prima del verbo. In italiano va dopo, da qui l’errore."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-ordine-tempo-luogo",
+      "words": [
+        "在",
+        "图书馆",
+        "学习"
+      ]
+    },
+    {
+      "id": "err-hsk1-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "你是老师吗不？",
+      "wrongPinyin": "Nǐ shì lǎoshī ma bù?",
+      "right": "你是老师吗？",
+      "rightPinyin": "Nǐ shì lǎoshī ma?",
+      "why": {
+        "it": "La domanda finisce con 吗 ma. Non si aggiunge un «no?» come in italiano; per dire «vero?» si usa 吧 ba al posto di 吗 ma."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-ma-domanda",
+      "words": [
+        "老师",
+        "吗"
+      ]
+    },
+    {
+      "id": "err-hsk1-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "什么你想吃？",
+      "wrongPinyin": "Shénme nǐ xiǎng chī?",
+      "right": "你想吃什么？",
+      "rightPinyin": "Nǐ xiǎng chī shénme?",
+      "why": {
+        "it": "La parola interrogativa resta dove starà la risposta: qui dopo il verbo, non all’inizio."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-interrogativi",
+      "words": [
+        "什么",
+        "想",
+        "吃"
+      ]
+    },
+    {
+      "id": "err-hsk1-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我有二个孩子。",
+      "wrongPinyin": "Wǒ yǒu èr ge háizi.",
+      "right": "我有两个孩子。",
+      "rightPinyin": "Wǒ yǒu liǎng ge háizi.",
+      "why": {
+        "it": "Davanti a un classificatore «due» si dice 两 liǎng. 二 èr serve per contare e nei numeri: 二月 èr yuè, 十二 shí'èr."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": "classificatori",
+      "words": [
+        "两",
+        "孩子"
+      ]
+    },
+    {
+      "id": "err-hsk1-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这三书是我的。",
+      "wrongPinyin": "Zhè sān shū shì wǒ de.",
+      "right": "这三本书是我的。",
+      "rightPinyin": "Zhè sān běn shū shì wǒ de.",
+      "why": {
+        "it": "Il classificatore serve anche quando c’è 这 zhè o 那 nà: dimostrativo, numero, classificatore, nome. Per i libri è 本 běn."
+      },
+      "errorCategory": "classifier",
+      "grammarId": "classificatori",
+      "words": [
+        "这",
+        "本",
+        "书"
+      ]
+    },
+    {
+      "id": "err-hsk1-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我买了三个书。",
+      "wrongPinyin": "Wǒ mǎile sān ge shū.",
+      "right": "我买了三本书。",
+      "rightPinyin": "Wǒ mǎile sān běn shū.",
+      "why": {
+        "it": "Ogni nome vuole il suo classificatore: per libri e quaderni si usa 本 běn, non il generico 个 ge."
+      },
+      "errorCategory": "classifier",
+      "grammarId": "classificatori",
+      "words": [
+        "本",
+        "书",
+        "买"
+      ]
+    },
+    {
+      "id": "err-hsk1-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "也我是意大利人。",
+      "wrongPinyin": "Yě wǒ shì Yìdàlìrén.",
+      "right": "我也是意大利人。",
+      "rightPinyin": "Wǒ yě shì Yìdàlìrén.",
+      "why": {
+        "it": "也 yě è un avverbio: sta dopo il soggetto e prima del verbo, mai all’inizio come «anch’io»."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-ye-dou",
+      "words": [
+        "也",
+        "是"
+      ]
+    },
+    {
+      "id": "err-hsk1-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我会汉语说。",
+      "wrongPinyin": "Wǒ huì Hànyǔ shuō.",
+      "right": "我会说汉语。",
+      "rightPinyin": "Wǒ huì shuō Hànyǔ.",
+      "why": {
+        "it": "L’ordine è verbo modale, verbo, oggetto: 会 huì + 说 shuō + 汉语 Hànyǔ."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-hui-neng",
+      "words": [
+        "会",
+        "说",
+        "汉语"
+      ]
+    },
+    {
+      "id": "err-hsk1-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我知道他的妹妹，她是我同学。",
+      "wrongPinyin": "Wǒ zhīdào tā de mèimei, tā shì wǒ tóngxué.",
+      "right": "我认识他的妹妹，她是我同学。",
+      "rightPinyin": "Wǒ rènshi tā de mèimei, tā shì wǒ tóngxué.",
+      "why": {
+        "it": "«Conoscere una persona» è 认识 rènshi. 知道 zhīdào si usa per informazioni e fatti."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "认识",
+        "知道",
+        "妹妹"
+      ]
+    },
+    {
+      "id": "err-hsk1-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我有二十岁。",
+      "wrongPinyin": "Wǒ yǒu èrshí suì.",
+      "right": "我二十岁。",
+      "rightPinyin": "Wǒ èrshí suì.",
+      "why": {
+        "it": "L’età si dice senza verbo: numero + 岁 suì. «Avere vent’anni» non si traduce con 有 yǒu."
+      },
+      "errorCategory": "logic",
+      "grammarId": null,
+      "words": [
+        "岁"
+      ]
+    },
+    {
+      "id": "err-hsk1-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "现在是八小时。",
+      "wrongPinyin": "Xiànzài shì bā xiǎoshí.",
+      "right": "现在是八点。",
+      "rightPinyin": "Xiànzài shì bā diǎn.",
+      "why": {
+        "it": "L’ora dell’orologio è 点 diǎn. 小时 xiǎoshí indica una durata: 八个小时 bā ge xiǎoshí «otto ore»."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "现在",
+        "点",
+        "小时"
+      ]
+    },
+    {
+      "id": "err-hsk1-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我昨天不去学校。",
+      "wrongPinyin": "Wǒ zuótiān bú qù xuéxiào.",
+      "right": "我昨天没去学校。",
+      "rightPinyin": "Wǒ zuótiān méi qù xuéxiào.",
+      "why": {
+        "it": "Per dire che un’azione non è avvenuta si usa 没 méi. 不 bù nega abitudini, intenzioni e stati."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-bu-mei",
+      "words": [
+        "昨天",
+        "没",
+        "去",
+        "学校"
+      ]
+    },
+    {
+      "id": "err-hsk1-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我打电话妈妈。",
+      "wrongPinyin": "Wǒ dǎ diànhuà māma.",
+      "right": "我给妈妈打电话。",
+      "rightPinyin": "Wǒ gěi māma dǎ diànhuà.",
+      "why": {
+        "it": "打电话 dǎ diànhuà contiene già l’oggetto 电话 diànhuà: la persona chiamata va prima, introdotta da 给 gěi."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "给",
+        "打电话",
+        "妈妈"
+      ]
+    },
+    {
+      "id": "err-hsk1-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我的朋友非常很好。",
+      "wrongPinyin": "Wǒ de péngyou fēicháng hěn hǎo.",
+      "right": "我的朋友非常好。",
+      "rightPinyin": "Wǒ de péngyou fēicháng hǎo.",
+      "why": {
+        "it": "Davanti all’aggettivo basta un avverbio di grado: 非常 fēicháng oppure 很 hěn, non tutti e due."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-hen-aggettivo",
+      "words": [
+        "非常",
+        "很",
+        "好"
+      ]
+    },
+    {
+      "id": "err-hsk1-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他是中国人和是老师。",
+      "wrongPinyin": "Tā shì Zhōngguórén hé shì lǎoshī.",
+      "right": "他是中国人，也是老师。",
+      "rightPinyin": "Tā shì Zhōngguórén, yě shì lǎoshī.",
+      "why": {
+        "it": "和 hé unisce nomi e pronomi, non frasi o verbi. Per collegare due predicati si usa 也 yě o una semplice virgola."
+      },
+      "errorCategory": "logic",
+      "grammarId": null,
+      "words": [
+        "和",
+        "也"
+      ]
+    },
+    {
+      "id": "err-hsk1-0021",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我吃饭八点晚上。",
+      "wrongPinyin": "Wǒ chī fàn bā diǎn wǎnshang.",
+      "right": "我晚上八点吃饭。",
+      "rightPinyin": "Wǒ wǎnshang bā diǎn chī fàn.",
+      "why": {
+        "it": "Il tempo va prima del verbo, dal più grande al più piccolo: prima la parte del giorno, poi l’ora."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-ordine-tempo-luogo",
+      "words": [
+        "晚上",
+        "点",
+        "吃"
+      ]
+    },
+    {
+      "id": "err-hsk1-0022",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我帮忙你。",
+      "wrongPinyin": "Wǒ bāngmáng nǐ.",
+      "right": "我帮你。",
+      "rightPinyin": "Wǒ bāng nǐ.",
+      "why": {
+        "it": "帮忙 bāngmáng è fatto di verbo e oggetto e non può reggere un’altra persona. Si dice 帮你 bāng nǐ, oppure 来帮忙 lái bāngmáng senza oggetto."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "帮",
+        "帮忙"
+      ]
+    },
+    {
+      "id": "err-hsk1-0023",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我想去中国一个年。",
+      "wrongPinyin": "Wǒ xiǎng qù Zhōngguó yí ge nián.",
+      "right": "我想去中国一年。",
+      "rightPinyin": "Wǒ xiǎng qù Zhōngguó yì nián.",
+      "why": {
+        "it": "年 nián e 天 tiān funzionano già da classificatori: 一年 yì nián, 三天 sān tiān, senza 个 ge. Con 月 yuè invece 个 ge serve: 一个月 yí ge yuè."
+      },
+      "errorCategory": "classifier",
+      "grammarId": "classificatori",
+      "words": [
+        "年",
+        "天",
+        "月"
+      ]
     }
   ]
 }
