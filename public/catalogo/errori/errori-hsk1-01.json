@@ -49,6 +49,76 @@
         "去",
         "学校"
       ]
+    },
+    {
+      "id": "err-hsk1-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我是很高兴。",
+      "wrongPinyin": "Wǒ shì hěn gāoxìng.",
+      "right": "我很高兴。",
+      "rightPinyin": "Wǒ hěn gāoxìng.",
+      "why": {
+        "it": "Con gli aggettivi non si usa 是 shì: davanti all’aggettivo va un avverbio, di solito 很 hěn. 是 shì unisce due nomi, come in 我是学生 wǒ shì xuésheng."
+      },
+      "errorCategory": "logic",
+      "grammarId": "shi",
+      "words": [
+        "高兴",
+        "很"
+      ]
+    },
+    {
+      "id": "err-hsk1-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我有三朋友。",
+      "wrongPinyin": "Wǒ yǒu sān péngyou.",
+      "right": "我有三个朋友。",
+      "rightPinyin": "Wǒ yǒu sān ge péngyou.",
+      "why": {
+        "it": "Tra il numero e il nome serve sempre un classificatore. Per le persone si usa di solito 个 ge."
+      },
+      "errorCategory": "classifier",
+      "grammarId": "classificatori",
+      "words": [
+        "三",
+        "个",
+        "朋友"
+      ]
+    },
+    {
+      "id": "err-hsk1-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我不有汽车。",
+      "wrongPinyin": "Wǒ bù yǒu qìchē.",
+      "right": "我没有汽车。",
+      "rightPinyin": "Wǒ méiyǒu qìchē.",
+      "why": {
+        "it": "有 yǒu si nega sempre con 没 méi, mai con 不 bù."
+      },
+      "errorCategory": "logic",
+      "grammarId": null,
+      "words": [
+        "没有",
+        "汽车"
+      ]
     }
   ]
 }

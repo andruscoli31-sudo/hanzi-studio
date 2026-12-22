@@ -79,6 +79,1777 @@
       "grammarIds": [
         "shi"
       ]
+    },
+    {
+      "id": "fra-hsk1-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这是我的书包。",
+      "pinyin": "Zhè shì wǒ de shūbāo.",
+      "it": "Questo è il mio zaino.",
+      "words": [
+        "我",
+        "的"
+      ],
+      "grammarIds": [
+        "shi",
+        "de-attributivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他是我的汉语老师。",
+      "pinyin": "Tā shì wǒ de Hànyǔ lǎoshī.",
+      "it": "È il mio insegnante di cinese.",
+      "words": [
+        "他",
+        "是",
+        "的"
+      ],
+      "grammarIds": [
+        "shi",
+        "de-attributivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你昨天买的衣服真好看！",
+      "pinyin": "Nǐ zuótiān mǎi de yīfu zhēn hǎokàn!",
+      "it": "Che belli i vestiti che hai comprato ieri!",
+      "words": [
+        "你",
+        "的"
+      ],
+      "grammarIds": [
+        "de-attributivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我吃了两个包子。",
+      "pinyin": "Wǒ chīle liǎng ge bāozi.",
+      "it": "Ho mangiato due baozi.",
+      "words": [
+        "了"
+      ],
+      "grammarIds": [
+        "le",
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "天气冷了，你要多穿衣服。",
+      "pinyin": "Tiānqì lěng le, nǐ yào duō chuān yīfu.",
+      "it": "Ha cominciato a fare freddo, devi coprirti di più.",
+      "words": [
+        "了"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他去年买了一个新手机。",
+      "pinyin": "Tā qùnián mǎile yí ge xīn shǒujī.",
+      "it": "L’anno scorso ha comprato un cellulare nuovo.",
+      "words": [
+        "他",
+        "了"
+      ],
+      "grammarIds": [
+        "le"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我明天不上班。",
+      "pinyin": "Wǒ míngtiān bú shàngbān.",
+      "it": "Domani non lavoro.",
+      "words": [
+        "我",
+        "不"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "那个人是谁？",
+      "pinyin": "Nàge rén shì shéi?",
+      "it": "Chi è quella persona?",
+      "words": [
+        "是"
+      ],
+      "grammarIds": [
+        "shi",
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你叫什么名字？",
+      "pinyin": "Nǐ jiào shénme míngzi?",
+      "it": "Come ti chiami?",
+      "words": [
+        "你",
+        "什么"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你家有几口人？",
+      "pinyin": "Nǐ jiā yǒu jǐ kǒu rén?",
+      "it": "Quanti siete in famiglia?",
+      "words": [
+        "你",
+        "有"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我妈妈在医院工作。",
+      "pinyin": "Wǒ māma zài yīyuàn gōngzuò.",
+      "it": "Mia madre lavora in ospedale.",
+      "words": [
+        "在"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你的手机在桌子上。",
+      "pinyin": "Nǐ de shǒujī zài zhuōzi shàng.",
+      "it": "Il tuo telefono è sul tavolo.",
+      "words": [
+        "在",
+        "上"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "爸爸在做饭呢。",
+      "pinyin": "Bàba zài zuò fàn ne.",
+      "it": "Papà sta cucinando.",
+      "words": [
+        "在"
+      ],
+      "grammarIds": [
+        "zai-progressivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我不喜欢吃肉。",
+      "pinyin": "Wǒ bù xǐhuan chī ròu.",
+      "it": "Non mi piace mangiare carne.",
+      "words": [
+        "不"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这儿有洗手间吗？",
+      "pinyin": "Zhèr yǒu xǐshǒujiān ma?",
+      "it": "C’è un bagno qui?",
+      "words": [
+        "有"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这是谁的杯子？",
+      "pinyin": "Zhè shì shéi de bēizi?",
+      "it": "Di chi è questo bicchiere?",
+      "words": [
+        "这"
+      ],
+      "grammarIds": [
+        "shi",
+        "de-attributivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0021",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个菜太好吃了！",
+      "pinyin": "Zhège cài tài hǎochī le!",
+      "it": "Questo piatto è buonissimo!",
+      "words": [
+        "这"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0022",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你等一下儿，我马上就来。",
+      "pinyin": "Nǐ děng yíxiàr, wǒ mǎshàng jiù lái.",
+      "it": "Aspetta un attimo, arrivo subito.",
+      "words": [
+        "就"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0023",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我家就在学校旁边。",
+      "pinyin": "Wǒ jiā jiù zài xuéxiào pángbiān.",
+      "it": "Casa mia è proprio accanto alla scuola.",
+      "words": [
+        "就",
+        "学校"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0024",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我想买三个面包。",
+      "pinyin": "Wǒ xiǎng mǎi sān ge miànbāo.",
+      "it": "Vorrei comprare tre panini.",
+      "words": [
+        "个"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0025",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她有两个孩子。",
+      "pinyin": "Tā yǒu liǎng ge háizi.",
+      "it": "Ha due figli.",
+      "words": [
+        "个"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0026",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天车上人真多。",
+      "pinyin": "Jīntiān chēshàng rén zhēn duō.",
+      "it": "Oggi c’è davvero tanta gente sull’autobus.",
+      "words": [
+        "人"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0027",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "门口有一个人找你。",
+      "pinyin": "Ménkǒu yǒu yí ge rén zhǎo nǐ.",
+      "it": "All’ingresso c’è una persona che ti cerca.",
+      "words": [
+        "人"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0028",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我和妹妹都喜欢唱歌。",
+      "pinyin": "Wǒ hé mèimei dōu xǐhuan chànggē.",
+      "it": "A me e a mia sorella minore piace cantare.",
+      "words": [
+        "和",
+        "喜欢"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0029",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你想和我一起去吗？",
+      "pinyin": "Nǐ xiǎng hé wǒ yìqǐ qù ma?",
+      "it": "Vuoi venire con me?",
+      "words": [
+        "和"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0030",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们八点在车站见。",
+      "pinyin": "Wǒmen bā diǎn zài chēzhàn jiàn.",
+      "it": "Ci vediamo alle otto alla stazione.",
+      "words": [
+        "我们"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0031",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们都是大学生。",
+      "pinyin": "Wǒmen dōu shì dàxuéshēng.",
+      "it": "Siamo tutti studenti universitari.",
+      "words": [
+        "我们",
+        "是"
+      ],
+      "grammarIds": [
+        "shi"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0032",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我要一杯牛奶。",
+      "pinyin": "Wǒ yào yì bēi niúnǎi.",
+      "it": "Vorrei un bicchiere di latte.",
+      "words": [
+        "要"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0033",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "从这儿到机场要一个小时。",
+      "pinyin": "Cóng zhèr dào jīchǎng yào yí ge xiǎoshí.",
+      "it": "Da qui all’aeroporto ci vuole un’ora.",
+      "words": [
+        "要"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0034",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请你再说一次。",
+      "pinyin": "Qǐng nǐ zài shuō yí cì.",
+      "it": "Ripeti ancora una volta, per favore.",
+      "words": [
+        "说"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0035",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他会说汉语和意大利语。",
+      "pinyin": "Tā huì shuō Hànyǔ hé Yìdàlìyǔ.",
+      "it": "Sa parlare cinese e italiano.",
+      "words": [
+        "说"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0036",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她的汉语很好。",
+      "pinyin": "Tā de Hànyǔ hěn hǎo.",
+      "it": "Il suo cinese è buono.",
+      "words": [
+        "好"
+      ],
+      "grammarIds": [
+        "de-attributivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0037",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天天气真好！",
+      "pinyin": "Jīntiān tiānqì zhēn hǎo!",
+      "it": "Che bella giornata oggi!",
+      "words": [
+        "好"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0038",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我有一个哥哥。",
+      "pinyin": "Wǒ yǒu yí ge gēge.",
+      "it": "Ho un fratello maggiore.",
+      "words": [
+        "一"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0039",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "桌子上有一本书。",
+      "pinyin": "Zhuōzi shàng yǒu yì běn shū.",
+      "it": "Sul tavolo c’è un libro.",
+      "words": [
+        "一"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0040",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你去，我也去。",
+      "pinyin": "Nǐ qù, wǒ yě qù.",
+      "it": "Se vai tu, vengo anch’io.",
+      "words": [
+        "去",
+        "也"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0041",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我也不知道他在哪儿。",
+      "pinyin": "Wǒ yě bù zhīdào tā zài nǎr.",
+      "it": "Neanch’io so dov’è.",
+      "words": [
+        "也"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0042",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你会开车吗？",
+      "pinyin": "Nǐ huì kāichē ma?",
+      "it": "Sai guidare?",
+      "words": [
+        "会"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0043",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "明天会下雨吗？",
+      "pinyin": "Míngtiān huì xiàyǔ ma?",
+      "it": "Domani pioverà?",
+      "words": [
+        "会"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0044",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "老师说的都对。",
+      "pinyin": "Lǎoshī shuō de dōu duì.",
+      "it": "Quello che dice l’insegnante è tutto giusto.",
+      "words": [
+        "对"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0045",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "妈妈对我非常好。",
+      "pinyin": "Māma duì wǒ fēicháng hǎo.",
+      "it": "La mamma è molto buona con me.",
+      "words": [
+        "对"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0046",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我的家人都在意大利。",
+      "pinyin": "Wǒ de jiārén dōu zài Yìdàlì.",
+      "it": "La mia famiglia è tutta in Italia.",
+      "words": [
+        "都"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0047",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这些菜我都喜欢。",
+      "pinyin": "Zhèxiē cài wǒ dōu xǐhuan.",
+      "it": "Questi piatti mi piacciono tutti.",
+      "words": [
+        "都"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0048",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "书上有他的名字。",
+      "pinyin": "Shū shàng yǒu tā de míngzi.",
+      "it": "Sul libro c’è il suo nome.",
+      "words": [
+        "上"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0049",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "飞机几点到北京？",
+      "pinyin": "Fēijī jǐ diǎn dào Běijīng?",
+      "it": "A che ora arriva a Pechino l’aereo?",
+      "words": [
+        "到"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0050",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我从早上忙到晚上。",
+      "pinyin": "Wǒ cóng zǎoshang máng dào wǎnshang.",
+      "it": "Sono indaffarato dalla mattina alla sera.",
+      "words": [
+        "到"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0051",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你什么时候来我家？",
+      "pinyin": "Nǐ shénme shíhou lái wǒ jiā?",
+      "it": "Quando vieni a casa mia?",
+      "words": [
+        "来"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0052",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他今天没来上课。",
+      "pinyin": "Tā jīntiān méi lái shàngkè.",
+      "it": "Oggi non è venuto a lezione.",
+      "words": [
+        "今天",
+        "来"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0053",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天很热，多喝水。",
+      "pinyin": "Jīntiān hěn rè, duō hē shuǐ.",
+      "it": "Oggi fa caldo, bevi molta acqua.",
+      "words": [
+        "今天",
+        "很",
+        "喝",
+        "水"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0054",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这本书很有用。",
+      "pinyin": "Zhè běn shū hěn yǒuyòng.",
+      "it": "Questo libro è molto utile.",
+      "words": [
+        "很"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0055",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他还在睡觉。",
+      "pinyin": "Tā hái zài shuìjiào.",
+      "it": "Sta ancora dormendo.",
+      "words": [
+        "还"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0056",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我还想买一个书包。",
+      "pinyin": "Wǒ hái xiǎng mǎi yí ge shūbāo.",
+      "it": "Vorrei comprare anche uno zaino.",
+      "words": [
+        "还"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0057",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她是我姐姐，在北京上学。",
+      "pinyin": "Tā shì wǒ jiějie, zài Běijīng shàngxué.",
+      "it": "Lei è mia sorella maggiore, studia a Pechino.",
+      "words": [
+        "她"
+      ],
+      "grammarIds": [
+        "shi"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0058",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你认识她吗？",
+      "pinyin": "Nǐ rènshi tā ma?",
+      "it": "La conosci?",
+      "words": [
+        "她"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0059",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "门开着，请进。",
+      "pinyin": "Mén kāizhe, qǐng jìn.",
+      "it": "La porta è aperta, entra pure.",
+      "words": [
+        "着"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0060",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他喜欢听着歌走路。",
+      "pinyin": "Tā xǐhuan tīngzhe gē zǒulù.",
+      "it": "Gli piace camminare ascoltando musica.",
+      "words": [
+        "着"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0061",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她手里拿着一本书。",
+      "pinyin": "Tā shǒu lǐ názhe yì běn shū.",
+      "it": "Ha in mano un libro.",
+      "words": [
+        "着"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0062",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你想吃什么？",
+      "pinyin": "Nǐ xiǎng chī shénme?",
+      "it": "Che cosa vuoi mangiare?",
+      "words": [
+        "想"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0063",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我很想妈妈。",
+      "pinyin": "Wǒ hěn xiǎng māma.",
+      "it": "Mi manca molto la mamma.",
+      "words": [
+        "想"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0064",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我没有汽车。",
+      "pinyin": "Wǒ méiyǒu qìchē.",
+      "it": "Non ho la macchina.",
+      "words": [
+        "没有"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0065",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "房间里没有人。",
+      "pinyin": "Fángjiān lǐ méiyǒu rén.",
+      "it": "Nella stanza non c’è nessuno.",
+      "words": [
+        "没有"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0066",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "姐姐给我买了一个手机。",
+      "pinyin": "Jiějie gěi wǒ mǎile yí ge shǒujī.",
+      "it": "Mia sorella mi ha comprato un cellulare.",
+      "words": [
+        "给"
+      ],
+      "grammarIds": [
+        "le",
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0067",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请给我一杯水。",
+      "pinyin": "Qǐng gěi wǒ yì bēi shuǐ.",
+      "it": "Mi dia un bicchiere d’acqua, per favore.",
+      "words": [
+        "给",
+        "水"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0068",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你明天能来吗？",
+      "pinyin": "Nǐ míngtiān néng lái ma?",
+      "it": "Domani puoi venire?",
+      "words": [
+        "能"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0069",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我病了，不能去上班。",
+      "pinyin": "Wǒ bìng le, bù néng qù shàngbān.",
+      "it": "Sono malato, non posso andare al lavoro.",
+      "words": [
+        "能"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0070",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "那是图书馆，不是书店。",
+      "pinyin": "Nà shì túshūguǎn, bú shì shūdiàn.",
+      "it": "Quella è una biblioteca, non una libreria.",
+      "words": [
+        "那"
+      ],
+      "grammarIds": [
+        "shi"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0071",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "下雨了？那我们在家看电影吧。",
+      "pinyin": "Xiàyǔ le? Nà wǒmen zài jiā kàn diànyǐng ba.",
+      "it": "Piove? Allora guardiamo un film a casa.",
+      "words": [
+        "那"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0072",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他们在路口等你。",
+      "pinyin": "Tāmen zài lùkǒu děng nǐ.",
+      "it": "Ti aspettano all’incrocio.",
+      "words": [
+        "他们"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0073",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他们都会说中文。",
+      "pinyin": "Tāmen dōu huì shuō Zhōngwén.",
+      "it": "Loro sanno tutti parlare cinese.",
+      "words": [
+        "他们"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0074",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "爷爷晚上常常看电视。",
+      "pinyin": "Yéye wǎnshang chángcháng kàn diànshì.",
+      "it": "La sera il nonno guarda spesso la TV.",
+      "words": [
+        "看"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0075",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你在看什么书？",
+      "pinyin": "Nǐ zài kàn shénme shū?",
+      "it": "Che libro stai leggendo?",
+      "words": [
+        "看"
+      ],
+      "grammarIds": [
+        "zai-progressivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0076",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "妈妈做的面条儿最好吃。",
+      "pinyin": "Māma zuò de miàntiáor zuì hǎochī.",
+      "it": "Gli spaghetti che fa la mamma sono i più buoni.",
+      "words": [
+        "做"
+      ],
+      "grammarIds": [
+        "de-attributivo"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0077",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你今天下午做什么？",
+      "pinyin": "Nǐ jīntiān xiàwǔ zuò shénme?",
+      "it": "Che cosa fai oggi pomeriggio?",
+      "words": [
+        "做",
+        "什么"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0078",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们休息一会儿吧。",
+      "pinyin": "Wǒmen xiūxi yíhuìr ba.",
+      "it": "Riposiamoci un po’.",
+      "words": [
+        "吧"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0079",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你是意大利人吧？",
+      "pinyin": "Nǐ shì Yìdàlìrén ba?",
+      "it": "Sei italiano, vero?",
+      "words": [
+        "吧"
+      ],
+      "grammarIds": [
+        "shi"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0080",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "现在几点？",
+      "pinyin": "Xiànzài jǐ diǎn?",
+      "it": "Che ore sono?",
+      "words": [
+        "点"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0081",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我早上七点起床。",
+      "pinyin": "Wǒ zǎoshang qī diǎn qǐchuáng.",
+      "it": "Mi alzo alle sette di mattina.",
+      "words": [
+        "点"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0082",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "过马路的时候要看车。",
+      "pinyin": "Guò mǎlù de shíhou yào kàn chē.",
+      "it": "Quando attraversi la strada, guarda le macchine.",
+      "words": [
+        "过"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0083",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你想怎么过生日？",
+      "pinyin": "Nǐ xiǎng zěnme guò shēngrì?",
+      "it": "Come vuoi festeggiare il compleanno?",
+      "words": [
+        "过"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0084",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我还没吃早饭。",
+      "pinyin": "Wǒ hái méi chī zǎofàn.",
+      "it": "Non ho ancora fatto colazione.",
+      "words": [
+        "没"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0085",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "对不起，我没听见。",
+      "pinyin": "Duìbuqǐ, wǒ méi tīngjiàn.",
+      "it": "Scusa, non ho sentito.",
+      "words": [
+        "没"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0086",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个房间真大。",
+      "pinyin": "Zhège fángjiān zhēn dà.",
+      "it": "Questa stanza è proprio grande.",
+      "words": [
+        "大"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0087",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我比弟弟大三岁。",
+      "pinyin": "Wǒ bǐ dìdi dà sān suì.",
+      "it": "Ho tre anni più di mio fratello minore.",
+      "words": [
+        "大"
+      ],
+      "grammarIds": [
+        "bi"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0088",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "树下坐着一个老人。",
+      "pinyin": "Shù xià zuòzhe yí ge lǎorén.",
+      "it": "Sotto l’albero è seduto un anziano.",
+      "words": [
+        "下"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0089",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你下个星期有时间吗？",
+      "pinyin": "Nǐ xià ge xīngqī yǒu shíjiān ma?",
+      "it": "La prossima settimana hai tempo?",
+      "words": [
+        "下"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0090",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他昨天从中国回来了。",
+      "pinyin": "Tā zuótiān cóng Zhōngguó huílai le.",
+      "it": "Ieri è tornato dalla Cina.",
+      "words": [
+        "从"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0091",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "从我家走到学校要半个小时。",
+      "pinyin": "Cóng wǒ jiā zǒu dào xuéxiào yào bàn ge xiǎoshí.",
+      "it": "Da casa mia a scuola ci vuole mezz’ora a piedi.",
+      "words": [
+        "从"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0092",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这些人中，我就认识他。",
+      "pinyin": "Zhèxiē rén zhōng, wǒ jiù rènshi tā.",
+      "it": "Tra queste persone conosco solo lui.",
+      "words": [
+        "中"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0093",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我要中杯的，不要大杯的。",
+      "pinyin": "Wǒ yào zhōng bēi de, bú yào dà bēi de.",
+      "it": "Lo prendo medio, non grande.",
+      "words": [
+        "中"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0094",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "杯子里有茶。",
+      "pinyin": "Bēizi lǐ yǒu chá.",
+      "it": "Nella tazza c’è del tè.",
+      "words": [
+        "里",
+        "茶"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0095",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "包里是什么东西？",
+      "pinyin": "Bāo lǐ shì shénme dōngxi?",
+      "it": "Che cosa c’è nella borsa?",
+      "words": [
+        "里"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0096",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你的汉语真好！",
+      "pinyin": "Nǐ de Hànyǔ zhēn hǎo!",
+      "it": "Il tuo cinese è davvero buono!",
+      "words": [
+        "真"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0097",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个地方真好玩儿。",
+      "pinyin": "Zhège dìfang zhēn hǎowánr.",
+      "it": "Questo posto è davvero divertente.",
+      "words": [
+        "真"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0098",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "现在我很忙，明天再说吧。",
+      "pinyin": "Xiànzài wǒ hěn máng, míngtiān zài shuō ba.",
+      "it": "Adesso sono occupato, ne parliamo domani.",
+      "words": [
+        "现在"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0099",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他现在不在家。",
+      "pinyin": "Tā xiànzài bú zài jiā.",
+      "it": "Adesso non è in casa.",
+      "words": [
+        "现在"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0100",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个学校有很多外国学生。",
+      "pinyin": "Zhège xuéxiào yǒu hěn duō wàiguó xuésheng.",
+      "it": "In questa scuola ci sono molti studenti stranieri.",
+      "words": [
+        "学生"
+      ],
+      "grammarIds": [
+        "classificatori"
+      ]
+    },
+    {
+      "id": "fra-hsk1-0101",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我想请朋友来家里吃饭。",
+      "pinyin": "Wǒ xiǎng qǐng péngyou lái jiālǐ chīfàn.",
+      "it": "Vorrei invitare degli amici a mangiare da me.",
+      "words": [
+        "朋友"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0102",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们明天几点见面？",
+      "pinyin": "Wǒmen míngtiān jǐ diǎn jiànmiàn?",
+      "it": "Domani a che ora ci vediamo?",
+      "words": [
+        "见面"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk1-0103",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我晚上跟朋友见面。",
+      "pinyin": "Wǒ wǎnshang gēn péngyou jiànmiàn.",
+      "it": "Stasera mi vedo con un amico.",
+      "words": [
+        "见面"
+      ],
+      "grammarIds": []
     }
   ]
 }
