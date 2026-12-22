@@ -1,6 +1,7 @@
 // Griglia HSK 3.0: una casella per ogni parola della lista, per livello; le grigie si aggiungono con «Studia».
 import { PageHeading } from '../../app/PageHeading';
 import { useMemo, useState } from 'react';
+import { InteractiveLink } from '../bridge/InteractiveLink';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
@@ -342,6 +343,7 @@ export function HskGridPage() {
             <button type="button" className="button" onClick={() => void study(picked)}>
               {t('hsk.study')}
             </button>
+            <InteractiveLink zh={picked.zh} />
             <button
               type="button"
               className="button button--secondary"

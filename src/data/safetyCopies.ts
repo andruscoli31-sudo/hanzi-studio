@@ -3,7 +3,7 @@ import Dexie from 'dexie';
 import type { Table } from 'dexie';
 
 /** Perché è stata fatta la copia. `previous` = quella salvata nelle impostazioni dalle versioni precedenti dell'app. */
-export type SafetyCopyReason = 'restore' | 'hanziSrs' | 'previous';
+export type SafetyCopyReason = 'restore' | 'hanziSrs' | 'sync' | 'previous';
 
 export interface SafetyCopyInfo {
   id: string;

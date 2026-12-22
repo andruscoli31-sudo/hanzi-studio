@@ -11,10 +11,13 @@ import type { ReadingText } from '../../core/reader';
 import { TonedPinyin } from '../../app/Pinyin';
 import { EtymologyPanel } from './EtymologyPanel';
 import { EvolutionPanel } from './EvolutionPanel';
+import { EncountersSection } from '../bridge/EncountersSection';
 
 interface Props {
   lemma: Lemma;
   onClose: () => void;
+  /** Prima di passare a Interactive: salva il punto e restituisce l'indirizzo a cui tornare. */
+  beforeLeave?: () => Promise<string>;
 }
 
 /** Spezza il testo attorno alla parola, così la parola può essere evidenziata. */
@@ -27,7 +30,7 @@ function highlightParts(text: string, word: string): { text: string; hit: boolea
   });
 }
 
-export function DeepenSheet({ lemma: initial, onClose }: Props) {
+export function DeepenSheet({ lemma: initial, onClose, beforeLeave }: Props) {
   const { t } = useTranslation();
   const { repo } = useData();
   const [current, setCurrent] = useState<Lemma>(initial);
@@ -151,6 +154,12 @@ export function DeepenSheet({ lemma: initial, onClose }: Props) {
           </p>
           <p className="deepen__meaning">{meaningText(current)}</p>
         </div>
+
+        <EncountersSection
+          zh={current.simplified}
+          headingClass="deepen__h"
+          beforeLeave={beforeLeave}
+        />
 
         <h2 className="deepen__h">{t('deepen.sentences')}</h2>
         {sentences.length === 0 && foundTexts.length === 0 && (

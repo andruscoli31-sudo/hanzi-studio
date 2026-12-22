@@ -9,3 +9,6 @@ licenses
 
 src/data/hsk30
 src/data/relazioni-wiktionary-zh.json
+# File identici nei due repository (docs/ponte.md): il formato è quello di interactive-hanzi.
+src/ponte
+docs/ponte.md

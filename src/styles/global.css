@@ -3219,7 +3219,8 @@ body {
   touch-action: manipulation;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  overflow-x: hidden;
+  /* clip e non hidden: con hidden il menu laterale del tablet non resta fermo mentre si scorre. */
+  overflow-x: clip;
 }
 #root,
 main,

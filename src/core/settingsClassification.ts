@@ -46,6 +46,8 @@ export const DEVICE_SETTINGS = [
   'hsk.migration',
   'hsk.autoAdd.last',
   'drafts.sent',
+  'sync.lastAt',
+  'bridge.newsSeen',
 ] as const;
 
 /** Da decidere (titolare): non entrano nel backup finché non c'è una scelta. */

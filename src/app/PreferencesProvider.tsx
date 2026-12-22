@@ -16,6 +16,7 @@ import {
   saveShowPinyin,
 } from './preferences';
 import type { FontSize } from './preferences';
+import { onCommonPrefs, shareFontSize, sharePinyin } from './commonPrefs';
 
 interface PreferencesValue {
   showPinyin: boolean;
@@ -31,13 +32,23 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [fontSize, setSize] = useState<FontSize>(readFontSize);
 
   useEffect(() => applyFontSize(fontSize), [fontSize]);
+  useEffect(
+    () =>
+      onCommonPrefs(() => {
+        setShow(readShowPinyin());
+        setSize(readFontSize());
+      }),
+    [],
+  );
 
   const setShowPinyin = useCallback((show: boolean) => {
     saveShowPinyin(show);
+    sharePinyin(show);
     setShow(show);
   }, []);
   const setFontSize = useCallback((size: FontSize) => {
     saveFontSize(size);
+    shareFontSize(size);
     setSize(size);
   }, []);
 

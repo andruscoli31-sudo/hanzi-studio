@@ -9,6 +9,7 @@ import { BackupReminder } from './BackupReminder';
 import { useTheme } from './ThemeProvider';
 import { usePreferences } from './PreferencesProvider';
 import { SelectionDraft } from './SelectionDraft';
+import { ReturnBar } from '../features/bridge/ReturnBar';
 
 interface LayoutProps {
   /** Se vero nasconde la navigazione. Si attiva comunque da solo durante la sessione di ripasso. */
@@ -98,6 +99,7 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
         </nav>
       )}
       <main id="contenuto" className="shell__main" tabIndex={-1}>
+        <ReturnBar />
         {!immersive && <BackupReminder />}
         <Outlet />
       </main>

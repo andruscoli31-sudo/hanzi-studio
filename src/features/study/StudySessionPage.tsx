@@ -13,6 +13,8 @@ import { buildExtraQueue, buildSessionPlan } from '../../core/studyQueue';
 import type { QueueItem, SessionPlan, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import { StudyRunner } from './StudyRunner';
+import { takeSessionPoint } from './resumeSession';
+import type { SessionPoint } from './resumeSession';
 import {
   listParam,
   parseHskList,
@@ -37,6 +39,7 @@ type Boot =
       queue: QueueItem[];
       data: StudyData;
       settings: StudySettings;
+      resumed?: SessionPoint;
     }
   | { kind: 'error'; message: string };
 
@@ -110,6 +113,18 @@ function SessionLoader({
         measure('hanzi:study-load', t0);
         // I filtri a chip restringono i dati prima della coda; le risposte restano intere.
         const data = scopeStudyData(loaded, { hsk: scope.hsk, state: scope.state });
+        // Di ritorno da Interactive: stessa sessione, dalla stessa carta.
+        const point =
+          params.get('riprendi') === '1' ? takeSessionPoint(data.lemmas) : null;
+        if (point)
+          return {
+            kind: 'ready',
+            session: point.session,
+            queue: point.queue,
+            data,
+            settings,
+            resumed: point,
+          };
         if (mode === 'extra') {
           // Ripasso infinito: carte non scadute, nel limite giornaliero delle revisioni extra.
           const left = Math.max(0, settings.extraPerDay - (await repo.countExtraToday()));
@@ -242,6 +257,7 @@ function SessionLoader({
       session={boot.session}
       initialQueue={boot.queue}
       onRestart={onRestart}
+      resumed={boot.resumed ?? null}
       extra={mode === 'extra' ? { updatesState: boot.settings.extraUpdatesState } : null}
     />
   );

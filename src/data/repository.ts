@@ -172,6 +172,19 @@ export interface HskProgressItem {
   started: boolean;
 }
 
+/** Decisione su un gruppo di parole o frasi arrivate da Interactive Hanzi. */
+export interface ArrivalDecision {
+  /** Arrivi a cui risponde: restano scritti nell'evento. */
+  arrivalIds: string[];
+  /** Lemma già presente a cui aggiungere i contesti. */
+  lemmaId: string | null;
+  /** Lemma da creare, se non ce n'è uno. */
+  create: LemmaInput | null;
+  /** Altri lemmi contenuti nella frase. */
+  linkTo: string[];
+  contexts: Pick<Example, 'chinese' | 'pinyin' | 'translationIt'>[];
+}
+
 export interface ArchiveRepository {
   /** Avvisa quando i dati dell'archivio cambiano (non le impostazioni). Restituisce la disiscrizione. */
   subscribe(listener: () => void): () => void;
@@ -203,6 +216,17 @@ export interface ArchiveRepository {
   listAllExamples(): Promise<Example[]>;
   addExample(example: NewExample): Promise<Example>;
   deleteExample(id: string): Promise<void>;
+
+  // Ponte con Interactive Hanzi (docs/ponte.md)
+  /**
+   * Trasforma gli arrivi accettati in lemmi ed esempi, in una sola transazione con i rispettivi eventi. Nessuno
+   * stato di ripasso cambia. Restituisce, per ogni decisione, il lemma creato o completato (null = solo esempio).
+   */
+  acceptArrivals(decisions: readonly ArrivalDecision[]): Promise<(string | null)[]>;
+  /** Lemmi, stati ed eventi di oggi per la fotografia da mostrare in Interactive. */
+  loadBridgeData(
+    now?: Date,
+  ): Promise<{ lemmas: Lemma[]; states: SrsState[]; events: ArchiveEvent[] }>;
 
   // Categorie e tag
   listCategories(): Promise<CategoryWithCount[]>;

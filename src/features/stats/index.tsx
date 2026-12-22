@@ -1,4 +1,5 @@
 // Pagina Statistiche: indicatori di base calcolati in locale (solo numeri, barre in CSS e griglia di costanza).
+import { InteractiveLink } from '../bridge/InteractiveLink';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
@@ -143,6 +144,7 @@ function HskWords({
               </span>{' '}
               <span className="muted small">{knowledgeLabel(r.knowledge, t)}</span>
             </Link>
+            <InteractiveLink zh={r.lemma.simplified} variant="icon" />
           </li>
         ))}
       </ul>
@@ -233,6 +235,7 @@ function WordBoxes({
                   {r.lemma.pinyin}
                 </span>
               </Link>
+              <InteractiveLink zh={r.lemma.simplified} variant="icon" />
             </li>
           ))}
           {listed.length === 0 && <li className="muted">{t('stats.boxes.empty')}</li>}
@@ -294,6 +297,7 @@ function ErrorList({
             <span className="stat-errors__count">
               {t('stats.errors.again', { count: e.again })}
             </span>
+            <InteractiveLink zh={lemma.simplified} variant="icon" />
           </li>
         );
       })}
@@ -553,6 +557,7 @@ export function StatsPage() {
                       {l.simplified}
                     </Link>{' '}
                     <span className="muted small">{meaningText(l)}</span>
+                    <InteractiveLink zh={l.simplified} variant="icon" />
                   </li>
                 ))}
               </ul>

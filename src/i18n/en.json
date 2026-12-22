@@ -106,7 +106,8 @@
     "groups": {
       "look": "Look and display",
       "study": "Review and goals",
-      "data": "Data and backup"
+      "data": "Data and backup",
+      "interactive": "Interactive and devices"
     },
     "profiles": {
       "title": "Study profiles",
@@ -570,7 +571,9 @@
       "writing": "Handwriting",
       "reset": "Reset",
       "storage": "Storage",
-      "backup": "Backup"
+      "backup": "Backup",
+      "interactive": "Interactive Hanzi",
+      "sync": "Sync"
     },
     "licenses": {
       "title": "Licences",
@@ -592,7 +595,8 @@
       "adv": "Options for advanced users",
       "data": "Device storage, backup",
       "about": "Version and diagnostics",
-      "licenses": "Data, services, libraries"
+      "licenses": "Data, services, libraries",
+      "interactive": "Real world, sync"
     }
   },
   "update": {
@@ -974,7 +978,8 @@
       "reason": {
         "restore": "before a restore",
         "hanziSrs": "before the Hanzi SRS import",
-        "previous": "made by an earlier version of the app"
+        "previous": "made by an earlier version of the app",
+        "sync": "before merging this device with the others"
       }
     }
   },
@@ -2448,5 +2453,131 @@
   "shellTheme": {
     "toDark": "Switch to dark mode",
     "toLight": "Switch to light mode"
+  },
+  "bridge": {
+    "open": "In the real world",
+    "openWord": "Find {{zh}} in the real world",
+    "replay": "Listen again from {{at}}",
+    "reread": "Read it again there",
+    "back": "Back to Interactive",
+    "backClose": "Dismiss the way back to Interactive",
+    "encounters": {
+      "title": "Seen in the real world",
+      "none": "You have not met this word in a video, song or article yet.",
+      "find": "Find it in the real world",
+      "more": "Find more",
+      "all": "Show all ({{count}})"
+    },
+    "arrivals": {
+      "title": "Arriving from Interactive",
+      "intro": "Words and sentences you met. You decide what to keep: nothing enters your reviews without your yes.",
+      "empty": "No words waiting. When you send one from Interactive it appears here.",
+      "accept": "Accept",
+      "acceptAll": "Accept all",
+      "acceptSome_one": "Accept {{count}} selected",
+      "acceptSome_other": "Accept {{count}} selected",
+      "addContext": "Add the context",
+      "asExample": "Only as an example of {{words}}",
+      "edit": "Edit",
+      "discard": "Discard",
+      "discardAll": "Discard all",
+      "discardSome_one": "Discard {{count}} selected",
+      "discardSome_other": "Discard {{count}} selected",
+      "confirmDiscard_one": "Discard {{count}} word? You can take it back right after.",
+      "confirmDiscard_other": "Discard {{count}} words? You can take them back right after.",
+      "select": "Select {{zh}}",
+      "known": "Already in Studio:",
+      "openCard": "open the card",
+      "english": "English",
+      "pinyin": "Pinyin",
+      "meaning": "Meaning in Italian",
+      "meaningHint": "for example: studente; allievo",
+      "doneOne": "{{zh}} is in the archive.",
+      "doneContext": "Context added to {{zh}}.",
+      "doneMany_one": "{{count}} word accepted.",
+      "doneMany_other": "{{count}} words accepted.",
+      "discarded_one": "{{count}} word discarded.",
+      "discarded_other": "{{count}} words discarded.",
+      "undo": "Undo",
+      "error": "It did not work: {{message}}",
+      "showMore": "Show {{count}} more"
+    },
+    "home": {
+      "title": "From the real world",
+      "known": "you know {{percent}}% of the words",
+      "invite": "Open Interactive Hanzi",
+      "inviteText": "Videos, songs, news and stories in Chinese, with your words recognised.",
+      "arrivals_one": "word arriving, to review",
+      "arrivals_other": "words arriving, to review",
+      "minutes": "{{done}} of {{target}} minutes of real Chinese today"
+    },
+    "settings": {
+      "intro": "Interactive Hanzi brings real Chinese: videos, songs, news, stories. Words you send from there arrive in Studio's Drafts.",
+      "open": "Open Interactive",
+      "tour": "See how it works again",
+      "share": "Same look in both apps",
+      "shareHint": "Theme, pinyin and text size change together.",
+      "minutes": "Minutes of real Chinese a day",
+      "minutesHint": "Applies to both apps. 0 = no goal."
+    },
+    "news": {
+      "label": "What's new",
+      "title": "Studio and Interactive now talk to each other",
+      "text": "Words you meet in a video or article arrive here, with the sentence and the exact minute.",
+      "start": "Show me how",
+      "skip": "Not now",
+      "step": "{{n}} of {{total}}",
+      "close": "Skip",
+      "prev": "Back",
+      "next": "Next",
+      "finish": "Got it",
+      "gate": {
+        "title": "A door to real Chinese",
+        "text": "Interactive Hanzi is the sister app: videos with transcripts, music, news, podcasts and readings. It recognises the words you study here.",
+        "go": "Open Interactive"
+      },
+      "arrivals": {
+        "title": "Words arrive in Drafts",
+        "text": "Tap a word in Interactive and send it to Studio. It is at the top of Drafts: accept, correct or discard, even all at once. Your reviews do not change until you decide.",
+        "go": "Go to Drafts"
+      },
+      "encounters": {
+        "title": "Every word remembers where you saw it",
+        "text": "A word's card has “Seen in the real world”: the sentence, the source and a button to hear that moment again. The circle with the leaf, wherever you see it, looks the word up in Interactive.",
+        "go": "Go to the archive"
+      },
+      "back": {
+        "title": "You return where you were",
+        "text": "When you move between the apps, the way back to the exact point stays at the top. Even in the middle of a review: you resume from the same card."
+      },
+      "sync": {
+        "title": "Phone and computer together",
+        "text": "If you sign in with the same account, reviews done on different devices add up. Before the first merge Studio saves a safety copy.",
+        "go": "Go to settings"
+      }
+    }
+  },
+  "sync": {
+    "title": "Sync between devices",
+    "intro": "The same archive and reviews on phone, tablet and computer. Sign-in is the one for remote backup, below in “Data and backup”.",
+    "phase": {
+      "disabled": "Not active: this copy of the app has no server connected.",
+      "signedOut": "You are not signed in: data stays on this device.",
+      "waiting": "The first round starts shortly.",
+      "running": "Syncing…",
+      "done": "Everything is up to date.",
+      "offline": "No network: it resumes by itself.",
+      "server": "The server is not ready yet: the SQL file must be run once (see DA_FARE_ANDREA.md).",
+      "otherUser": "This archive is linked to another account. Nothing was changed.",
+      "deletions": "Many rows are missing compared with last time. I stopped to be safe.",
+      "error": "It did not work, I will try again later."
+    },
+    "last": "Last time: {{date}}",
+    "now": "Sync now",
+    "allowDeletions": "That is right, delete them everywhere",
+    "confirmDeletions": "{{count}} rows will be removed from the other devices too. Continue?",
+    "switch": "Merge into the current account",
+    "confirmSwitch": "This device's archive will be merged with the one of the account you are signed in to now. A safety copy is saved first. Continue?",
+    "notes": "Audio files stay on the device. If you change the same card on two devices the most recent change wins; the earlier version stays in the server history."
   }
 }

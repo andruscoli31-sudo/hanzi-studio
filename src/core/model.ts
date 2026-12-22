@@ -160,7 +160,9 @@ export type EventType =
   | 'relation.archive'
   /** Parole esterne (fase 8): importate dalla fonte, e salvate come bozza. */
   | 'external.import'
-  | 'external.save';
+  | 'external.save'
+  /** Sincronizzazione: la stessa riga nata su due dispositivi è stata unita (il contenuto tolto è nel payload). */
+  | 'merge';
 
 export type EntityType =
   | 'lemma'

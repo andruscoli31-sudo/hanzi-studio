@@ -11,6 +11,8 @@ import {
 } from '../../core/homeProgress';
 import { HomeOverview } from './HomeOverview';
 import { BlackHole } from './BlackHole';
+import { InteractiveCard } from '../bridge/InteractiveCard';
+import { NewsCard } from '../bridge/NewsTour';
 import { useStudySettings } from '../../app/useStudySettings';
 import { buildSessionPlan } from '../../core/studyQueue';
 import type { SessionPlan } from '../../core/studyQueue';
@@ -144,6 +146,8 @@ export function TodayPage() {
             </Link>
           </div>
         </div>
+        <NewsCard />
+        <InteractiveCard />
       </section>
     );
   }
@@ -200,6 +204,9 @@ export function TodayPage() {
           blackHole={<BlackHole spit={spit} />}
         />
       )}
+
+      <NewsCard />
+      <InteractiveCard />
 
       {autoAdded && autoAdded.count > 0 && (
         <div

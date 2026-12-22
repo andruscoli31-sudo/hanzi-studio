@@ -4,6 +4,7 @@ import { backupsToPrune } from '../../core/backupRetention';
 import type { DatedBackup, RetentionRule } from '../../core/backupRetention';
 import type { ArchiveSnapshot } from '../../core/model';
 import type { SupabaseConfig } from './config';
+import { authRedirect, insideApk, listenForReturn, openOutside } from './nativeAuth';
 import { errorMessage } from '../../core/errorMessage';
 import type { RemoteBackupInfo, RemoteBackupService, RemoteUser } from './remote';
 
@@ -42,13 +43,15 @@ export class SupabaseBackupService implements RemoteBackupService {
 
   constructor(private readonly config: SupabaseConfig) {}
 
-  /** La libreria si carica solo quando serve, così chi non usa il backup non la scarica. */
-  private client(): Promise<SupabaseClient> {
-    this.clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) =>
-      createClient(this.config.url, this.config.anonKey, {
+  /** La libreria si carica solo quando serve, così chi non usa il backup non la scarica. Usato anche dalla sincronizzazione. */
+  client(): Promise<SupabaseClient> {
+    this.clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) => {
+      const client = createClient(this.config.url, this.config.anonKey, {
         auth: { persistSession: true, detectSessionInUrl: true, flowType: 'implicit' },
-      }),
-    );
+      });
+      listenForReturn(client);
+      return client;
+    });
     return this.clientPromise;
   }
 
@@ -86,23 +89,25 @@ export class SupabaseBackupService implements RemoteBackupService {
       await this.client()
     ).auth.signInWithOtp({
       email,
-      options: { emailRedirectTo: redirectTo, shouldCreateUser: true },
+      options: { emailRedirectTo: authRedirect(redirectTo), shouldCreateUser: true },
     });
     if (error) throw new Error(errorMessage(error));
   }
 
   async signInWithGoogle(redirectTo: string): Promise<void> {
-    const { error } = await (
+    const { data, error } = await (
       await this.client()
     ).auth.signInWithOAuth({
       provider: 'google',
-      options: { redirectTo },
+      options: { redirectTo: authRedirect(redirectTo), skipBrowserRedirect: insideApk() },
     });
     if (error) throw new Error(errorMessage(error));
+    if (insideApk() && data.url) await openOutside(data.url);
   }
 
+  /** Solo questo dispositivo: gli altri restano collegati e continuano a sincronizzare. */
   async signOut(): Promise<void> {
-    await (await this.client()).auth.signOut();
+    await (await this.client()).auth.signOut({ scope: 'local' });
   }
 
   async upload(snapshot: ArchiveSnapshot, deviceId: string): Promise<RemoteBackupInfo> {

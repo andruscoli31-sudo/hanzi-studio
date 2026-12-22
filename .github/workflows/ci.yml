@@ -34,3 +34,29 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+
+  # Le due app vere sulla stessa origine, come su GitHub Pages: le prove stanno in interactive-hanzi/e2e-ponte.
+  ponte:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: studio
+      - uses: actions/checkout@v4
+        with:
+          repository: andruscoli31-sudo/interactive-hanzi
+          path: interactive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: diff -r studio/src/ponte interactive/src/ponte && diff studio/supabase/hanzi-comune.sql interactive/supabase/hanzi-comune.sql
+      - run: npm ci && npm run build
+        working-directory: studio
+        env:
+          VITE_BASE: /hanzi-studio/
+      - run: npm ci && npm run build && npx playwright install --with-deps chromium
+        working-directory: interactive
+      - run: npx playwright test -c playwright.ponte.config.ts --trace off
+        working-directory: interactive
+        env:
+          STUDIO_DIST: ${{ github.workspace }}/studio/dist
