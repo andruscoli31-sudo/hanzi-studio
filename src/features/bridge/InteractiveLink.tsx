@@ -2,15 +2,7 @@
 import type { MouseEvent, ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { linkParola } from '../../ponte/contratto';
-
-/** Indirizzo di questa schermata, da passare come ritorno. */
-export function hereUrl(extra: Record<string, string> = {}): string {
-  const q = new URLSearchParams(window.location.search);
-  q.delete('da');
-  for (const [k, v] of Object.entries(extra)) q.set(k, v);
-  const s = q.toString();
-  return `${window.location.pathname}${s ? `?${s}` : ''}`;
-}
+import { hereUrl } from './here';
 
 /** Il sigillo di Interactive: porta della luna con la foglia di tè. */
 export function MoonGate({ size = 20 }: { size?: number }) {

@@ -88,7 +88,35 @@ export function portaStudio(db: HanziDb, options: StudioPortOptions = {}): Porta
     }));
   }
 
-  async function leggi(solo?: readonly Chiave[]): Promise<RigaLocale[]> {
+  /** Il log può avere decine di migliaia di eventi: di quelli già inviati si legge solo l'id. */
+  async function readNewEvents(
+    known: (table: string, id: string) => boolean,
+  ): Promise<RigaLocale[]> {
+    const ids = await db.events.toCollection().primaryKeys();
+    const rows: RigaLocale[] = [];
+    const fresh: string[] = [];
+    for (const id of ids) {
+      if (known('events', id))
+        rows.push({ tabella: 'events', id, dati: null, fissa: true });
+      else fresh.push(id);
+    }
+    for (const e of await db.events.bulkGet(fresh)) {
+      if (e && !LOCAL_EVENTS.has(e.type))
+        rows.push({
+          tabella: 'events',
+          id: e.id,
+          dati: e,
+          aggiornato: e.createdAt,
+          fissa: true,
+        });
+    }
+    return rows;
+  }
+
+  async function leggi(
+    solo?: readonly Chiave[],
+    known?: (table: string, id: string) => boolean,
+  ): Promise<RigaLocale[]> {
     const wanted = (table: string) =>
       solo?.filter((k) => k.tabella === table).map((k) => k.id);
     const skip = (ids: string[] | undefined) => ids?.length === 0;
@@ -100,6 +128,10 @@ export function portaStudio(db: HanziDb, options: StudioPortOptions = {}): Porta
     for (const name of PLAIN_NAMES) {
       const ids = wanted(name);
       if (skip(ids)) continue;
+      if (name === 'events' && !ids && known) {
+        out.push(...(await readNewEvents(known)));
+        continue;
+      }
       const table = db.table(name) as Table<Row, string>;
       const rows = ids ? await table.bulkGet(ids) : await table.toArray();
       const date = PLAIN[name];

@@ -27,8 +27,8 @@ export interface SyncStatus {
 
 export const SETTING_LAST_SYNC = 'sync.lastAt';
 /** Tra una modifica e l'invio; e tempo minimo tra due giri. */
-const DELAY_MS = 5_000;
-const MIN_GAP_MS = 20_000;
+const DELAY_MS = 10_000;
+const MIN_GAP_MS = 60_000;
 const POLL_MS = 5 * 60_000;
 
 export class SyncService {

@@ -122,7 +122,7 @@ Ogni 7 giorni senza export compare un promemoria: "Scarica un backup del tuo arc
 
 ## Backup remoto (Supabase)
 
-Il backup remoto è **facoltativo**. Copia l'archivio dal dispositivo a un tuo progetto Supabase (gratuito) e permette di ripristinarlo. È a senso unico: non sincronizza più dispositivi.
+Il backup remoto è **facoltativo**. Copia l'archivio dal dispositivo a un tuo progetto Supabase (gratuito) e permette di ripristinarlo. È a senso unico. La sincronizzazione tra dispositivi è un'altra funzione: vedi [docs/sincronizzazione.md](docs/sincronizzazione.md).
 
 ### Configurazione (una volta sola)
 

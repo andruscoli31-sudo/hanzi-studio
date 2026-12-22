@@ -29,8 +29,14 @@ export interface Chiave {
 /** Come il motore legge e scrive i dati di un'app. */
 export interface Porta {
   app: string;
-  /** Tutte le righe, oppure soltanto quelle indicate. */
-  leggi(solo?: readonly Chiave[]): Promise<RigaLocale[]>;
+  /**
+   * Tutte le righe, oppure soltanto quelle indicate. `nota` dice se una riga è già sul server: di quelle fisse
+   * basta la chiave, senza rileggerne i dati.
+   */
+  leggi(
+    solo?: readonly Chiave[],
+    nota?: (tabella: string, id: string) => boolean,
+  ): Promise<RigaLocale[]>;
   /** Applica in una sola transazione le righe arrivate; può fonderle a modo suo. */
   applica(righe: RigaRemota[]): Promise<void>;
   /** Dopo l'ultimo blocco scaricato e prima dell'invio: sistema doppioni e storie intrecciate. */
@@ -94,6 +100,8 @@ export interface EsitoSincro {
   inviate: number;
 }
 const BLOCCO = 400;
+/** Millisecondi di lavoro di fila prima di lasciare il passo ai tocchi. */
+const RESPIRO = 8;
 const chiave = (t: string, id: string) => `${t}\u0000${id}`;
 
 export class MotoreSincro {
@@ -186,11 +194,16 @@ export class MotoreSincro {
         )
       : await this.db.impronte.toArray();
     const note = new Map(impronte.map((x) => [x.k, x]));
-    const locali = await this.porta.leggi(solo);
+    const locali = await this.porta.leggi(solo, (t, id) => !!note.get(chiave(t, id))?.h);
     const ora = this.ora().toISOString();
     const out: RigaRemota[] = [];
     const viste = new Set<string>();
+    let inizio = performance.now();
     for (const r of locali) {
+      if (performance.now() - inizio > RESPIRO) {
+        await new Promise((ok) => setTimeout(ok));
+        inizio = performance.now();
+      }
       const k = chiave(r.tabella, r.id);
       viste.add(k);
       const n = note.get(k);
@@ -241,9 +254,11 @@ export class MotoreSincro {
     const mie = new Map(
       (await this.modifiche(true, righe)).map((r) => [chiave(r.tabella, r.id), r]),
     );
-    const daApplicare = righe.filter((r) => {
+    const note = await this.db.impronte.bulkGet(righe.map((r) => chiave(r.tabella, r.id)));
+    const daApplicare = righe.filter((r, i) => {
       const mia = mie.get(chiave(r.tabella, r.id));
-      if (!mia) return true;
+      // Identica a quella che c'è già (di solito l'ha mandata questo dispositivo): niente da riscrivere.
+      if (!mia) return note[i]?.h !== (r.eliminato ? '' : impronta(r.dati));
       if (canonico(mia.dati) === canonico(r.dati) && mia.eliminato === r.eliminato) return true;
       return Date.parse(r.aggiornato) >= Date.parse(mia.aggiornato);
     });

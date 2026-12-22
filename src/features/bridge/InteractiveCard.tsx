@@ -2,10 +2,12 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
+import { Pinyin } from '../../app/Pinyin';
 import { useBridgeQuery } from '../../app/useBridge';
 import { COMUNI_PREDEFINITE, leggiComuni } from '../../ponte/comuni';
 import { linkContenuto, PERCORSO_INTERACTIVE } from '../../ponte/contratto';
-import { hereUrl, MoonGate } from './InteractiveLink';
+import { hereUrl } from './here';
+import { MoonGate } from './InteractiveLink';
 
 export function InteractiveCard() {
   const { t } = useTranslation();
@@ -47,6 +49,9 @@ export function InteractiveCard() {
           {pick ? (
             <>
               <strong lang="zh-CN">{pick.titolo}</strong>
+              {pick.pinyin && (
+                <Pinyin text={pick.pinyin} className="from-interactive__pinyin" />
+              )}
               <span>
                 {pick.editore}
                 {pick.percento > 0 &&

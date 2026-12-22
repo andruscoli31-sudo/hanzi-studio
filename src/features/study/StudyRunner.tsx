@@ -38,6 +38,7 @@ import type { Phase } from './ExerciseCard';
 import { RatingBar } from './RatingBar';
 import { SessionSummary } from './SessionSummary';
 import { saveSessionPoint } from './resumeSession';
+import type { SessionPoint } from './resumeSession';
 import { RelationSheet } from './RelationSheet';
 
 interface Props {
@@ -49,6 +50,8 @@ interface Props {
   session: StudySession;
   initialQueue: QueueItem[];
   onRestart: () => void;
+  /** Sessione ripresa da Interactive: conteggi e parole già viste prima di uscire. */
+  resumed?: Pick<SessionPoint, 'stats' | 'reviewed'> | null;
   /** Ripasso infinito (fase 6): risposte extra; lo stato cambia solo se l'impostazione lo prevede. */
   extra?: { updatesState: boolean } | null;
   /** Attese (ms) tra i tentativi quando il salvataggio fallisce; dopo l'ultima si avvisa. Prova: `[0, 0]`. */
@@ -160,14 +163,17 @@ export function StudyRunner({
   session,
   initialQueue,
   onRestart,
+  resumed = null,
   extra = null,
   saveRetryDelaysMs = SAVE_RETRY_DELAYS_MS,
 }: Props) {
   const { t } = useTranslation();
   const [queue, setQueue] = useState<QueueItem[]>(initialQueue);
   const [done, setDone] = useState(false);
-  const [reviewed, setReviewed] = useState<string[]>([]);
-  const [stats, setStats] = useState({ seen: 0, correct: 0, ms: 0, extra: 0 });
+  const [reviewed, setReviewed] = useState<string[]>(resumed?.reviewed ?? []);
+  const [stats, setStats] = useState(
+    resumed?.stats ?? { seen: 0, correct: 0, ms: 0, extra: 0 },
+  );
   const [historyCount, setHistoryCount] = useState(0);
   /** Cambia a ogni modifica della coda, così la scheda e la fase si azzerano da sole. */
   const [presentation, setPresentation] = useState(0);
@@ -1020,7 +1026,9 @@ export function StudyRunner({
           beforeLeave={async () => {
             // Le risposte già date si salvano prima di uscire; la carta corrente torna per prima.
             await writeChain.current;
-            return saveSessionPoint(session, queue);
+            // Una carta già votata (scelta sbagliata) non si ripropone.
+            const rest = committedFor.current === key ? queue.slice(1) : queue;
+            return saveSessionPoint({ session, queue: rest, stats, reviewed });
           }}
         />
       )}

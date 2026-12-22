@@ -122,6 +122,7 @@
 .arrival__top input[type='checkbox'] {
   width: 1.5rem;
   height: 1.5rem;
+  flex: none;
   margin: 0.6rem 0 0;
   accent-color: var(--tea);
 }
@@ -229,11 +230,31 @@
   color: var(--tea-contrast);
   text-decoration: none;
 }
+.from-interactive__pick.has-image {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 0;
+}
+.from-interactive__pick.has-image .from-interactive__text {
+  padding: var(--space-4) 0 var(--space-4) var(--space-4);
+}
+.from-interactive__pick.has-image > svg {
+  margin-right: var(--space-4);
+}
 .from-interactive__pick img {
-  width: 7.5rem;
-  height: 5rem;
-  flex: none;
+  grid-column: 1 / -1;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
+}
+@media (min-width: 700px) {
+  .from-interactive__pick.has-image {
+    grid-template-columns: 17rem 1fr auto;
+  }
+  .from-interactive__pick img {
+    grid-column: 1;
+    height: 100%;
+  }
 }
 .from-interactive__text {
   display: grid;
@@ -385,4 +406,15 @@
 .check-row input {
   width: 1.4rem;
   height: 1.4rem;
+}
+.from-interactive__pinyin {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.from-interactive__pick .from-interactive__pinyin,
+.from-interactive__pick .from-interactive__pinyin * {
+  color: inherit;
 }

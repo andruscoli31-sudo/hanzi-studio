@@ -146,6 +146,8 @@ export function TodayPage() {
             </Link>
           </div>
         </div>
+        <NewsCard />
+        <InteractiveCard />
       </section>
     );
   }

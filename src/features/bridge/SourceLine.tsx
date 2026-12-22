@@ -4,17 +4,9 @@ import { Headphones, BookOpen } from 'lucide-react';
 import { Pinyin } from '../../app/Pinyin';
 import { linkContenuto } from '../../ponte/contratto';
 import type { Arrivo } from '../../ponte/contratto';
-import { hereUrl } from './InteractiveLink';
+import { clock, hereUrl } from './here';
 
-export function clock(ms: number): string {
-  const s = Math.floor(ms / 1000);
-  const h = Math.floor(s / 3600);
-  const mm = String(Math.floor((s % 3600) / 60));
-  const ss = String(s % 60).padStart(2, '0');
-  return h ? `${h}:${mm.padStart(2, '0')}:${ss}` : `${mm}:${ss}`;
-}
-
-export function Marked({ text, word }: { text: string; word: string }) {
+function Marked({ text, word }: { text: string; word: string }) {
   return (
     <>
       {text.split(word).map((part, i) => (
