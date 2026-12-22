@@ -1,0 +1,60 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "testi",
+  "level": 1,
+  "items": [
+    {
+      "id": "txt-hsk1-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "我的朋友",
+        "pinyin": "Wǒ de péngyou",
+        "it": "La mia amica"
+      },
+      "paragraphs": [
+        {
+          "zh": "我有一个中国朋友。她是学生，喜欢喝茶。",
+          "pinyin": "Wǒ yǒu yí ge Zhōngguó péngyou. Tā shì xuésheng, xǐhuan hē chá.",
+          "it": "Ho un’amica cinese. È una studentessa e le piace il tè."
+        },
+        {
+          "zh": "今天她去学校，我也去学校。",
+          "pinyin": "Jīntiān tā qù xuéxiào, wǒ yě qù xuéxiào.",
+          "it": "Oggi lei va a scuola e ci vado anch’io."
+        }
+      ],
+      "words": [
+        "朋友",
+        "学生",
+        "喜欢",
+        "喝",
+        "茶",
+        "今天",
+        "去",
+        "学校"
+      ],
+      "grammarIds": [
+        "shi",
+        "de-attributivo"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa piace all’amica?",
+          "options": [
+            "L’acqua",
+            "Il tè",
+            "La scuola"
+          ],
+          "answer": "Il tè",
+          "why": "Nel testo si legge 喜欢喝茶 (xǐhuan hē chá), «le piace bere il tè»."
+        }
+      ]
+    }
+  ]
+}

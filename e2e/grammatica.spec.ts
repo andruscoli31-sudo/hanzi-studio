@@ -27,7 +27,8 @@ test('grammatica: scheda, quattro esercizi in sequenza, errori registrati', asyn
   await seed(page, { lemmas: 1 });
   await page.goto('/archivio');
   await page.getByRole('link', { name: 'Grammatica' }).click();
-  await expect(page.getByTestId('grammar-item')).toHaveCount(12);
+  // Le 12 schede iniziali più quella di prova del catalogo sintetico.
+  await expect(page.getByTestId('grammar-item')).toHaveCount(13);
   await page.getByRole('link', { name: /既然…就…/ }).click();
 
   // Scheda: pinyin sempre presente, «da verificare» con la fonte da controllare.

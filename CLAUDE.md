@@ -80,7 +80,7 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 
 - **7a Lettore** (`docs/fase-7a-lettore.md`): testi dell'utente nella tabella `texts` (schema Dexie v6, `upgradeV5toV6`), con fonte obbligatoria; divisione in parole con corrispondenza più lunga sull'archivio, senza dizionari esterni (CC-CEDICT è CC BY-SA: consentita per decisione del titolare, con attribuzione e licenza annotata); il lettore non modifica gli stati SRS; la pressione prolungata crea un lemma senza stati («non ancora studiato»), con il tag `da-completare` se mancano pinyin o significato; parola «nota» = stabilità media ≥ soglia (`reader.knownThresholdDays`, 7).
 - **7b Ascolto** (`docs/fase-7b-ascolto.md`): voce sintetica dichiarata come tale; nessun audio presentato come registrazione reale; la competenza ascolto usa solo audio importati dall'utente, con fonte e licenza obbligatorie (anche CC BY-NC: i file restano sul dispositivo) e parlante per le licenze con attribuzione; nessun file audio nel repository, nei backup o nell'export JSON (solo metadati); limite `audio.maxTotalMB` (200); schema Dexie v7 (`exampleId`, `upgradeV6toV7` con `needsMetadata` per gli audio di prima); dettato nella stessa competenza, esito in `review.listening`; test solo con toni sintetici generati dal test.
-- **7c Grammatica** (`docs/fase-7c-grammatica.md`): 12 schede statiche in `src/core/grammarCards.ts` (it/en, cinese sempre con pinyin, `status: 'toVerify'` finché una fonte non le verifica); competenza `grammar` con stato per struttura in `grammarStates` e cronologia in `grammarReviews` (schema Dexie v8, `upgradeV7toV8`), fuori da `COMPETENCIES` dei lemmi e con lo stesso calcolo `scheduleReview`; sequenza riconoscimento → riordino → traduzione → produzione libera; un errore vale Again; categorie d'errore order/particle/logic/classifier registrate nell'evento `grammar.answered`.
+- **7c Grammatica** (`docs/fase-7c-grammatica.md`): 12 schede statiche, ora in `public/catalogo/grammatica/` con lo stesso id (it/en, cinese sempre con pinyin, `status: 'toVerify'` finché una fonte non le verifica); competenza `grammar` con stato per struttura in `grammarStates` e cronologia in `grammarReviews` (schema Dexie v8, `upgradeV7toV8`), fuori da `COMPETENCIES` dei lemmi e con lo stesso calcolo `scheduleReview`; sequenza riconoscimento → riordino → traduzione → produzione libera; un errore vale Again; categorie d'errore order/particle/logic/classifier registrate nell'evento `grammar.answered`.
 
 ## Ponte con Interactive e sincronizzazione (versione 0.9.0, da rispettare)
 
@@ -89,6 +89,12 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Sincronizzazione** (`docs/sincronizzazione.md`): più dispositivi alla pari; le risposte si sommano e gli stati si ricalcolano (`src/core/reviewMerge.ts`, `src/data/sync/`). Ogni nuova tabella dell'archivio va aggiunta a `portaStudio` con un test; ogni nuova chiave di `settings` va classificata in `settingsClassification.ts`.
 - **Preferenze comuni** (`src/app/commonPrefs.ts`): tema, pinyin e dimensione del testo valgono nelle due app, se l'utente non le separa.
 - **Collegamenti**: sempre con `InteractiveLink` (porta il ritorno al punto esatto; dalla sessione salva la coda con `resumeSession.ts`).
+
+## Catalogo di partenza (versione 0.10.0, da rispettare)
+
+- **Contenuti = file** (`docs/catalogo.md`): JSON di sola lettura in `public/catalogo/`, con manifest generato da `npm run catalogo`. Aggiungere contenuti non richiede modifiche al codice né ai test (che usano il catalogo sintetico in `src/test/fixtures/catalogo`).
+- **Fuori dall'archivio**: nessuna tabella Dexie, niente backup, export, sincronizzazione o eventi per il catalogo. Si legge solo da `CatalogSource` (`src/data/catalogo.ts`); parsing e validazione puri in `src/core/catalogo.ts`; si scrive solo con `ArchiveRepository`.
+- **Id stabili**: mai cambiati né riusati; una voce si ritira con `retired`. Le 12 schede di grammatica iniziali (`INITIAL_GRAMMAR_IDS`) conservano l'id di prima, a cui sono legati stati e cronologia.
 
 ## Regole di lavoro
 

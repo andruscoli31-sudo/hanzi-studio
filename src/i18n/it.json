@@ -2579,5 +2579,9 @@
     "switch": "Unisci all'account attuale",
     "confirmSwitch": "L'archivio di questo dispositivo si unirà a quello dell'account con cui sei entrato ora. Prima salvo una copia di sicurezza. Continuare?",
     "notes": "I file audio restano sul dispositivo. Se cambi la stessa scheda su due dispositivi vale la modifica più recente; la versione di prima resta nella cronologia del server."
+  },
+  "catalog": {
+    "unavailable": "Il catalogo non si è potuto leggere. Serve la rete solo la prima volta: poi resta disponibile offline.",
+    "retry": "Riprova"
   }
 }

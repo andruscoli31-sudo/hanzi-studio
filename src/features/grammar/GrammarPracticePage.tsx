@@ -6,7 +6,8 @@ import { useData, useRepoQuery } from '../../app/DataContext';
 import { Pinyin } from '../../app/Pinyin';
 import { splitTitle } from '../../core/grammarView';
 import { ErrorTag } from './ErrorTags';
-import { grammarCard, GRAMMAR_CARDS } from '../../core/grammarCards';
+import { useGrammarCards } from '../../app/useCatalog';
+import { CatalogStatus } from '../../app/CatalogStatus';
 import {
   checkProduction,
   checkRecognition,
@@ -27,17 +28,20 @@ import type {
   TranslationVerdict,
 } from '../../core/grammar';
 import type { Rating } from '../../core/model';
+import type { CatalogGrammar } from '../../core/catalogo';
 
 export function GrammarPracticePage() {
   const { id = '' } = useParams();
-  const card = grammarCard(id);
+  const catalog = useGrammarCards();
+  const card = catalog.data?.find((c) => c.id === id);
   const { t } = useTranslation();
+  if (!catalog.data) return <CatalogStatus query={catalog} />;
   if (!card) return <p role="alert">{t('grammar.notFound')}</p>;
   // La chiave azzera la sequenza quando si passa alla struttura successiva.
-  return <Practice key={card.id} card={card} />;
+  return <Practice key={card.id} card={card} cards={catalog.data} />;
 }
 
-function Practice({ card }: { card: GrammarCard }) {
+function Practice({ card, cards }: { card: GrammarCard; cards: CatalogGrammar[] }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const { repo } = useData();
@@ -75,9 +79,7 @@ function Practice({ card }: { card: GrammarCard }) {
   };
 
   const goNext = () => {
-    const queue = grammarQueue(GRAMMAR_CARDS, states, new Date()).filter(
-      (c) => c.id !== card.id,
-    );
+    const queue = grammarQueue(cards, states, new Date()).filter((c) => c.id !== card.id);
     navigate(
       queue.length ? `/allenamento/grammatica/${queue[0].id}` : '/allenamento/grammatica',
     );

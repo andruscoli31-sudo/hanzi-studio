@@ -1,0 +1,3 @@
+# Il manifest del catalogo contiene l'impronta dei byte: fine riga sempre LF, anche su Windows.
+public/catalogo/** text eol=lf
+src/test/fixtures/catalogo/** text eol=lf

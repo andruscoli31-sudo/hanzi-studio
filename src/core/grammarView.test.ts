@@ -1,6 +1,6 @@
 // Test della presentazione della grammatica: formula a blocchi, differenze nelle coppie contrastive, titoli.
 import { describe, expect, it } from 'vitest';
-import { GRAMMAR_CARDS } from './grammarCards';
+import { grammarCardsOf, REAL_CATALOG } from '../test/catalogo';
 import { diffSentences, markWords, parsePattern, splitTitle } from './grammarView';
 import type { PatternPart } from './grammarView';
 
@@ -56,7 +56,7 @@ describe('parsePattern', () => {
   });
 
   it('ogni scheda ha almeno una parola fissa', () => {
-    for (const card of GRAMMAR_CARDS) {
+    for (const card of grammarCardsOf(REAL_CATALOG)) {
       const flat = parsePattern(card.pattern, card.patternPinyin).flatMap((p) =>
         p.kind === 'optional' ? p.parts : [p],
       );

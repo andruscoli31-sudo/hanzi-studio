@@ -2579,5 +2579,9 @@
     "switch": "Merge into the current account",
     "confirmSwitch": "This device's archive will be merged with the one of the account you are signed in to now. A safety copy is saved first. Continue?",
     "notes": "Audio files stay on the device. If you change the same card on two devices the most recent change wins; the earlier version stays in the server history."
+  },
+  "catalog": {
+    "unavailable": "The catalogue could not be read. A connection is needed only the first time: afterwards it works offline.",
+    "retry": "Try again"
   }
 }

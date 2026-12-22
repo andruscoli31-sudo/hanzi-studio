@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { Dumbbell } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { ZhNote } from '../../app/ZhNote';
-import { GRAMMAR_CARDS } from '../../core/grammarCards';
+import { useGrammarCards } from '../../app/useCatalog';
+import { CatalogStatus } from '../../app/CatalogStatus';
 import { tr } from '../../core/grammar';
 import { splitTitle } from '../../core/grammarView';
 import { StateBadge } from './StateBadge';
@@ -13,9 +14,13 @@ import { LEVEL_ZH } from './grammarZh';
 export function GrammarListPage() {
   const { t, i18n } = useTranslation();
   const { data: states = [] } = useRepoQuery((r) => r.listGrammarStates(), []);
+  const catalog = useGrammarCards();
+  if (!catalog.data) return <CatalogStatus query={catalog} />;
   const byId = new Map(states.map((s) => [s.structureId, s]));
   const now = new Date();
-  const cards = [...GRAMMAR_CARDS].sort((a, b) => a.level - b.level);
+  const cards = catalog.data
+    .filter((c) => !c.retired || byId.has(c.id))
+    .sort((a, b) => a.level - b.level);
   const due = cards.filter((c) => {
     const s = byId.get(c.id);
     return s && new Date(s.due) <= now;

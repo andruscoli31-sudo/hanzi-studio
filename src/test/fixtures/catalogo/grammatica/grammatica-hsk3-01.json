@@ -1,0 +1,463 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "grammatica",
+  "level": 3,
+  "items": [
+    {
+      "id": "ba",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "把 bǎ: che cosa si fa all’oggetto",
+        "en": "把 bǎ: what is done to the object"
+      },
+      "pattern": "S + 把 + oggetto + verbo + complemento",
+      "patternPinyin": "S + bǎ + O + V + complement",
+      "explanation": {
+        "it": "Con 把 bǎ l’oggetto passa prima del verbo, e la frase dice che cosa gli succede (dove finisce, come cambia). Il verbo non può restare da solo: serve un complemento, 了, un luogo.",
+        "en": "With 把 bǎ the object moves before the verb, and the sentence says what happens to it (where it ends up, how it changes). The verb cannot stand alone: it needs a complement, 了 or a place."
+      },
+      "conditions": [
+        {
+          "it": "L’oggetto è determinato (quel libro, il libro).",
+          "en": "The object is definite (that book, the book)."
+        },
+        {
+          "it": "Dopo il verbo c’è un risultato, un luogo o 了.",
+          "en": "After the verb there is a result, a place or 了."
+        },
+        {
+          "it": "La negazione va prima di 把: 没把…",
+          "en": "Negation goes before 把: 没把…"
+        }
+      ],
+      "register": {
+        "it": "Neutro, frequente nelle istruzioni.",
+        "en": "Neutral, common in instructions."
+      },
+      "examples": [
+        {
+          "zh": "我把门关上了。",
+          "pinyin": "Wǒ bǎ mén guānshang le.",
+          "tr": {
+            "it": "Ho chiuso la porta.",
+            "en": "I closed the door."
+          }
+        },
+        {
+          "zh": "请把书给我。",
+          "pinyin": "Qǐng bǎ shū gěi wǒ.",
+          "tr": {
+            "it": "Dammi il libro, per favore.",
+            "en": "Please give me the book."
+          }
+        },
+        {
+          "zh": "他把杯子打破了。",
+          "pinyin": "Tā bǎ bēizi dǎpò le.",
+          "tr": {
+            "it": "Ha rotto il bicchiere.",
+            "en": "He broke the glass."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我把作业写。",
+          "wrongPinyin": "Wǒ bǎ zuòyè xiě.",
+          "right": "我把作业写完了。",
+          "rightPinyin": "Wǒ bǎ zuòyè xiěwán le.",
+          "note": {
+            "it": "Il verbo da solo non basta.",
+            "en": "The bare verb is not enough."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano non ha un costrutto simile: si tende a evitare 把 o a usarlo con il verbo nudo.",
+        "en": "Italian has no similar construction: learners avoid 把 or use it with a bare verb."
+      },
+      "words": [
+        "把"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我把作业写完了。",
+            "pinyin": "Wǒ bǎ zuòyè xiěwán le.",
+            "correct": true
+          },
+          {
+            "zh": "我把作业写。",
+            "pinyin": "Wǒ bǎ zuòyè xiě.",
+            "correct": false
+          },
+          {
+            "zh": "我写把作业完了。",
+            "pinyin": "Wǒ xiě bǎ zuòyè wán le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "请",
+          "把",
+          "门",
+          "关上"
+        ],
+        "answers": [
+          "请把门关上"
+        ],
+        "pinyin": "Qǐng bǎ mén guānshang."
+      },
+      "translation": {
+        "source": {
+          "it": "Ho messo il libro sul tavolo.",
+          "en": "I put the book on the table."
+        },
+        "answers": [
+          "我把书放在桌子上了",
+          "我把书放在桌子上",
+          "我把书放到桌子上了",
+          "我把书放在桌上了"
+        ],
+        "pinyin": "Wǒ bǎ shū fàng zài zhuōzi shang le."
+      },
+      "production": {
+        "prompt": {
+          "it": "Chiedi a qualcuno di fare qualcosa a un oggetto preciso, con 把.",
+          "en": "Ask someone to do something to a specific object, with 把."
+        },
+        "required": [
+          [
+            "把"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "L’oggetto è determinato.",
+            "en": "The object is definite."
+          },
+          {
+            "it": "Dopo il verbo c’è un risultato o un luogo.",
+            "en": "After the verb there is a result or a place."
+          }
+        ]
+      }
+    },
+    {
+      "id": "bei",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "被 bèi: passivo",
+        "en": "被 bèi: passive"
+      },
+      "pattern": "S + 被 (+ agente) + verbo + complemento",
+      "patternPinyin": "S + bèi (+ agent) + V + complement",
+      "explanation": {
+        "it": "被 bèi forma il passivo: il soggetto subisce l’azione, spesso con un effetto sgradito. Come con 把, il verbo vuole un complemento o 了.",
+        "en": "被 bèi forms the passive: the subject undergoes the action, often with an unwelcome effect. As with 把, the verb needs a complement or 了."
+      },
+      "conditions": [
+        {
+          "it": "Di solito per eventi negativi o che colpiscono il soggetto.",
+          "en": "Usually for negative events or events that affect the subject."
+        },
+        {
+          "it": "L’agente si può omettere: 被偷了 bèi tōu le.",
+          "en": "The agent can be omitted: 被偷了 bèi tōu le."
+        },
+        {
+          "it": "Un passivo neutro italiano spesso diventa 是…的 o una frase attiva.",
+          "en": "A neutral Italian passive often becomes 是…的 or an active sentence."
+        }
+      ],
+      "register": {
+        "it": "Neutro; nello scritto anche per eventi non negativi.",
+        "en": "Neutral; in writing also for non-negative events."
+      },
+      "examples": [
+        {
+          "zh": "我的自行车被偷了。",
+          "pinyin": "Wǒ de zìxíngchē bèi tōu le.",
+          "tr": {
+            "it": "Mi hanno rubato la bicicletta.",
+            "en": "My bike was stolen."
+          }
+        },
+        {
+          "zh": "杯子被他打破了。",
+          "pinyin": "Bēizi bèi tā dǎpò le.",
+          "tr": {
+            "it": "Il bicchiere è stato rotto da lui.",
+            "en": "The glass was broken by him."
+          }
+        },
+        {
+          "zh": "他被老师批评了。",
+          "pinyin": "Tā bèi lǎoshī pīpíng le.",
+          "tr": {
+            "it": "È stato rimproverato dall’insegnante.",
+            "en": "He was criticised by the teacher."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "这本书被他写。",
+          "wrongPinyin": "Zhè běn shū bèi tā xiě.",
+          "right": "这本书是他写的。",
+          "rightPinyin": "Zhè běn shū shì tā xiě de.",
+          "note": {
+            "it": "Passivo neutro: meglio 是…的.",
+            "en": "Neutral passive: 是…的 is better."
+          }
+        }
+      ],
+      "interference": {
+        "it": "Il passivo italiano è neutro e frequente («è stato scritto da»): tradurlo sempre con 被 suona innaturale.",
+        "en": "The Italian passive is neutral and frequent: always translating it with 被 sounds unnatural."
+      },
+      "words": [
+        "被"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我的手机被偷了。",
+            "pinyin": "Wǒ de shǒujī bèi tōu le.",
+            "correct": true
+          },
+          {
+            "zh": "我的手机被偷。",
+            "pinyin": "Wǒ de shǒujī bèi tōu.",
+            "correct": false
+          },
+          {
+            "zh": "被我的手机偷了。",
+            "pinyin": "Bèi wǒ de shǒujī tōu le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "杯子",
+          "被",
+          "他",
+          "打破了"
+        ],
+        "answers": [
+          "杯子被他打破了"
+        ],
+        "pinyin": "Bēizi bèi tā dǎpò le."
+      },
+      "translation": {
+        "source": {
+          "it": "Mi hanno rubato il portafoglio.",
+          "en": "My wallet was stolen."
+        },
+        "answers": [
+          "我的钱包被偷了",
+          "我的钱包被人偷了",
+          "我的钱包被偷走了",
+          "我的钱包被人偷走了"
+        ],
+        "pinyin": "Wǒ de qiánbāo bèi tōu le."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta un piccolo incidente con 被.",
+          "en": "Describe a small mishap with 被."
+        },
+        "required": [
+          [
+            "被"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il soggetto subisce l’azione.",
+            "en": "The subject undergoes the action."
+          },
+          {
+            "it": "Dopo il verbo c’è un complemento o 了.",
+            "en": "After the verb there is a complement or 了."
+          }
+        ]
+      }
+    },
+    {
+      "id": "suiran-danshi",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "虽然…但是…: concessiva",
+        "en": "虽然…但是…: concession"
+      },
+      "pattern": "虽然 + fatto, 但是 / 可是 + contrasto",
+      "patternPinyin": "suīrán + fact, dànshì / kěshì + contrast",
+      "explanation": {
+        "it": "虽然 suīrán presenta un fatto, 但是 dànshì (o 可是 kěshì) il contrasto. A differenza dell’italiano, i due connettivi compaiono di solito insieme.",
+        "en": "虽然 suīrán presents a fact, 但是 dànshì (or 可是 kěshì) the contrast. Unlike Italian, both connectives usually appear together."
+      },
+      "conditions": [
+        {
+          "it": "Nella seconda frase c’è 但是, 可是 o 但.",
+          "en": "The second clause has 但是, 可是 or 但."
+        },
+        {
+          "it": "Non si combina con 所以.",
+          "en": "It does not combine with 所以."
+        },
+        {
+          "it": "Si aggiunge spesso 还是 háishi: «lo stesso».",
+          "en": "还是 háishi (\"still\") is often added."
+        }
+      ],
+      "register": {
+        "it": "Neutro; 虽然…但是… è un po’ più formale di …，可是….",
+        "en": "Neutral; 虽然…但是… is slightly more formal than …，可是…."
+      },
+      "examples": [
+        {
+          "zh": "虽然很贵，但是很好吃。",
+          "pinyin": "Suīrán hěn guì, dànshì hěn hǎochī.",
+          "tr": {
+            "it": "Anche se è caro, è molto buono.",
+            "en": "Although it’s expensive, it’s delicious."
+          }
+        },
+        {
+          "zh": "虽然下雨了，但是我们还是去了。",
+          "pinyin": "Suīrán xià yǔ le, dànshì wǒmen háishi qù le.",
+          "tr": {
+            "it": "Anche se pioveva, siamo andati lo stesso.",
+            "en": "Although it rained, we still went."
+          }
+        },
+        {
+          "zh": "虽然他是中国人，可是他不会说上海话。",
+          "pinyin": "Suīrán tā shì Zhōngguórén, kěshì tā bú huì shuō Shànghǎihuà.",
+          "tr": {
+            "it": "Anche se è cinese, non sa parlare shanghaiese.",
+            "en": "Although he is Chinese, he can’t speak Shanghainese."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "虽然很累，所以我很高兴。",
+          "wrongPinyin": "Suīrán hěn lèi, suǒyǐ wǒ hěn gāoxìng.",
+          "right": "虽然很累，但是我很高兴。",
+          "rightPinyin": "Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.",
+          "note": {
+            "it": "Dopo 虽然 viene un contrasto, non una conseguenza.",
+            "en": "After 虽然 comes a contrast, not an effect."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Anche se…, …» in italiano non ha un secondo connettivo: si tende a omettere 但是.",
+        "en": "Italian \"anche se…, …\" has no second connective, so learners drop 但是."
+      },
+      "words": [
+        "虽然",
+        "但是",
+        "可是"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "虽然很累，但是我很高兴。",
+            "pinyin": "Suīrán hěn lèi, dànshì wǒ hěn gāoxìng.",
+            "correct": true
+          },
+          {
+            "zh": "虽然很累，所以我很高兴。",
+            "pinyin": "Suīrán hěn lèi, suǒyǐ wǒ hěn gāoxìng.",
+            "correct": false
+          },
+          {
+            "zh": "但是很累，虽然我很高兴。",
+            "pinyin": "Dànshì hěn lèi, suīrán wǒ hěn gāoxìng.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "虽然",
+          "中文",
+          "很难",
+          "但是",
+          "很有意思"
+        ],
+        "answers": [
+          "虽然中文很难但是很有意思"
+        ],
+        "pinyin": "Suīrán Zhōngwén hěn nán, dànshì hěn yǒu yìsi."
+      },
+      "translation": {
+        "source": {
+          "it": "Anche se piove, esco lo stesso.",
+          "en": "Although it’s raining, I’m still going out."
+        },
+        "answers": [
+          "虽然下雨但是我还是出去",
+          "虽然下雨但是我还是要出去",
+          "虽然下雨了但是我还是出去",
+          "虽然在下雨但是我还是出去",
+          "虽然下雨可是我还是出去"
+        ],
+        "pinyin": "Suīrán xià yǔ, dànshì wǒ háishi chūqu."
+      },
+      "production": {
+        "prompt": {
+          "it": "Scrivi una frase su una cosa difficile ma piacevole, con 虽然…但是….",
+          "en": "Write about something hard but enjoyable, with 虽然…但是…."
+        },
+        "required": [
+          [
+            "虽然"
+          ],
+          [
+            "但是",
+            "可是",
+            "但"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La seconda frase contrasta con la prima.",
+            "en": "The second clause contrasts with the first."
+          },
+          {
+            "it": "Non c’è 所以.",
+            "en": "There is no 所以."
+          }
+        ]
+      }
+    }
+  ]
+}

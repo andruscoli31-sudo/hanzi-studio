@@ -1,0 +1,169 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "grammatica",
+  "level": 4,
+  "items": [
+    {
+      "id": "jiran-jiu",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": "Li, C. N. & Thompson, S. A. (1981), Mandarin Chinese: A Functional Reference Grammar"
+      },
+      "title": {
+        "it": "既然…就…: «visto che»",
+        "en": "既然…就…: \"since, given that\""
+      },
+      "pattern": "既然 + fatto noto, (soggetto +) 就 + conclusione",
+      "patternPinyin": "jìrán + known fact, (S +) jiù + conclusion",
+      "explanation": {
+        "it": "既然 jìrán introduce un fatto già noto o accettato da chi parla; la seconda frase, con 就 jiù, ne trae una conclusione, spesso un consiglio o una proposta.",
+        "en": "既然 jìrán introduces a fact already known or accepted; the second clause, with 就 jiù, draws a conclusion, often advice or a suggestion."
+      },
+      "conditions": [
+        {
+          "it": "Il fatto è reale, non un’ipotesi (per le ipotesi: 如果…就… rúguǒ…jiù…).",
+          "en": "The fact is real, not a hypothesis (for hypotheses: 如果…就… rúguǒ…jiù…)."
+        },
+        {
+          "it": "就 va dopo il soggetto della seconda frase, prima del verbo.",
+          "en": "就 goes after the subject of the second clause, before the verb."
+        }
+      ],
+      "register": {
+        "it": "Neutro, un po’ più formale nello scritto.",
+        "en": "Neutral, a little more formal in writing."
+      },
+      "examples": [
+        {
+          "zh": "既然你不舒服，就回家休息吧。",
+          "pinyin": "Jìrán nǐ bù shūfu, jiù huí jiā xiūxi ba.",
+          "tr": {
+            "it": "Visto che non stai bene, vai a casa a riposare.",
+            "en": "Since you’re not well, go home and rest."
+          }
+        },
+        {
+          "zh": "既然来了，就多住几天吧。",
+          "pinyin": "Jìrán lái le, jiù duō zhù jǐ tiān ba.",
+          "tr": {
+            "it": "Visto che sei venuto, fermati qualche giorno in più.",
+            "en": "Since you’ve come, stay a few more days."
+          }
+        },
+        {
+          "zh": "既然你已经决定了，我就不说什么了。",
+          "pinyin": "Jìrán nǐ yǐjīng juédìng le, wǒ jiù bù shuō shénme le.",
+          "tr": {
+            "it": "Visto che hai già deciso, non dico altro.",
+            "en": "Since you’ve already decided, I won’t say anything more."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "既然你累了，就你休息吧。",
+          "wrongPinyin": "Jìrán nǐ lèi le, jiù nǐ xiūxi ba.",
+          "right": "既然你累了，你就休息吧。",
+          "rightPinyin": "Jìrán nǐ lèi le, nǐ jiù xiūxi ba.",
+          "note": {
+            "it": "就 va dopo il soggetto.",
+            "en": "就 goes after the subject."
+          }
+        },
+        {
+          "wrong": "既然明天下雨，我们就不去了。",
+          "wrongPinyin": "Jìrán míngtiān xià yǔ, wǒmen jiù bú qù le.",
+          "right": "如果明天下雨，我们就不去了。",
+          "rightPinyin": "Rúguǒ míngtiān xià yǔ, wǒmen jiù bú qù le.",
+          "note": {
+            "it": "Un fatto futuro incerto è un’ipotesi: 如果.",
+            "en": "An uncertain future fact is a hypothesis: 如果."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Visto che» e «se» si confondono con 既然 e 如果; e «allora» porta a mettere 就 all’inizio della frase, prima del soggetto.",
+        "en": "\"Since\" and \"if\" get mixed up as 既然 and 如果; and \"then\" leads learners to put 就 at the start of the clause, before the subject."
+      },
+      "words": [
+        "既然",
+        "就"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "既然你知道，就告诉我吧。",
+            "pinyin": "Jìrán nǐ zhīdào, jiù gàosu wǒ ba.",
+            "correct": true
+          },
+          {
+            "zh": "既然你累了，就你休息吧。",
+            "pinyin": "Jìrán nǐ lèi le, jiù nǐ xiūxi ba.",
+            "correct": false
+          },
+          {
+            "zh": "既然你累了，但是你休息吧。",
+            "pinyin": "Jìrán nǐ lèi le, dànshì nǐ xiūxi ba.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "既然",
+          "你",
+          "来了",
+          "就",
+          "多住",
+          "几天吧"
+        ],
+        "answers": [
+          "既然你来了就多住几天吧"
+        ],
+        "pinyin": "Jìrán nǐ lái le, jiù duō zhù jǐ tiān ba."
+      },
+      "translation": {
+        "source": {
+          "it": "Visto che hai tempo, vieni con noi.",
+          "en": "Since you have time, come with us."
+        },
+        "answers": [
+          "既然你有时间就跟我们一起去吧",
+          "既然你有时间就和我们一起去吧",
+          "既然你有时间就跟我们去吧",
+          "既然你有空就跟我们一起去吧",
+          "既然你有时间你就跟我们一起去吧"
+        ],
+        "pinyin": "Jìrán nǐ yǒu shíjiān, jiù gēn wǒmen yìqǐ qù ba."
+      },
+      "production": {
+        "prompt": {
+          "it": "Dai un consiglio partendo da un fatto noto, con 既然…就….",
+          "en": "Give advice based on a known fact, with 既然…就…."
+        },
+        "required": [
+          [
+            "既然"
+          ],
+          [
+            "就"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il fatto dopo 既然 è reale, non un’ipotesi.",
+            "en": "The fact after 既然 is real, not a hypothesis."
+          },
+          {
+            "it": "就 è dopo il soggetto e prima del verbo.",
+            "en": "就 is after the subject and before the verb."
+          }
+        ]
+      }
+    }
+  ]
+}

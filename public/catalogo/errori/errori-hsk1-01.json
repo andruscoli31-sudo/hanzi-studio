@@ -1,0 +1,54 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "errori",
+  "level": 1,
+  "items": [
+    {
+      "id": "err-hsk1-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我见面朋友。",
+      "wrongPinyin": "Wǒ jiànmiàn péngyou.",
+      "right": "我跟朋友见面。",
+      "rightPinyin": "Wǒ gēn péngyou jiànmiàn.",
+      "why": {
+        "it": "见面 jiànmiàn contiene già il suo oggetto (面 miàn, «faccia») e non ne regge un altro. La persona che si incontra va prima del verbo, introdotta da 跟 gēn o 和 hé."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "朋友",
+        "见面"
+      ]
+    },
+    {
+      "id": "err-hsk1-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我去学校今天。",
+      "wrongPinyin": "Wǒ qù xuéxiào jīntiān.",
+      "right": "我今天去学校。",
+      "rightPinyin": "Wǒ jīntiān qù xuéxiào.",
+      "why": {
+        "it": "In cinese il tempo in cui avviene l’azione sta prima del verbo, subito prima o subito dopo il soggetto: non va in fondo alla frase come in italiano."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "今天",
+        "去",
+        "学校"
+      ]
+    }
+  ]
+}

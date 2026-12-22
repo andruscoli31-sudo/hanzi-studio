@@ -17,7 +17,8 @@ export type GrammarErrorCategory = (typeof GRAMMAR_ERROR_CATEGORIES)[number];
 
 export interface Bilingual {
   it: string;
-  en: string;
+  /** Facoltativo: se manca vale l'italiano. */
+  en?: string;
 }
 
 export interface GrammarExample {
@@ -67,6 +68,25 @@ export interface GrammarCard {
   /** Ogni gruppo deve comparire almeno con una delle sue forme. */
   production: { prompt: Bilingual; required: string[][]; checklist: Bilingual[] };
 }
+
+/**
+ * Le 12 schede della fase 7c, che stavano nel codice: nel catalogo conservano l'id di allora, a cui sono legati
+ * stati e cronologia.
+ */
+export const INITIAL_GRAMMAR_IDS = [
+  'shi',
+  'de-attributivo',
+  'classificatori',
+  'le',
+  'guo',
+  'zai-progressivo',
+  'ba',
+  'bei',
+  'bi',
+  'yinwei-suoyi',
+  'suiran-danshi',
+  'jiran-jiu',
+] as const;
 
 export const GRAMMAR_STEPS = [
   'recognition',
@@ -246,5 +266,5 @@ export function shuffledSegments(segments: string[], seed: number): string[] {
 
 /** Testo nella lingua dell'interfaccia (italiano di default). */
 export function tr(b: Bilingual, lang: string): string {
-  return lang.startsWith('en') ? b.en : b.it;
+  return (lang.startsWith('en') && b.en) || b.it;
 }

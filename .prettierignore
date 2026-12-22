@@ -12,3 +12,7 @@ src/data/relazioni-wiktionary-zh.json
 # File identici nei due repository (docs/ponte.md): il formato è quello di interactive-hanzi.
 src/ponte
 docs/ponte.md
+
+# Contenuti del catalogo: il manifest contiene l'impronta dei byte, il formato è libero (lo controlla npm run catalogo).
+public/catalogo
+src/test/fixtures/catalogo

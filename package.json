@@ -6,7 +6,7 @@
   "description": "App per lo studio del cinese mandarino (PWA, offline-first)",
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && node scripts/copia-tratti.mjs && vite build && node scripts/copia-404.mjs",
+    "build": "npm run typecheck && node scripts/catalogo.mjs --check && node scripts/copia-tratti.mjs && vite build && node scripts/copia-404.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "format": "prettier --write .",
@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "catalogo": "node scripts/catalogo.mjs",
     "strokes": "node scripts/copia-tratti.mjs",
     "predev": "npm run strokes",
     "pretest:e2e": "npm run strokes"
