@@ -1,0 +1,388 @@
+/* Ponte con Interactive Hanzi: verde tè, porta della luna, arrivi, incontri, consiglio nella Home, ritorno e novità. */
+:root {
+  --tea: #1f6153;
+  --tea-soft: #dfe6d6;
+  --tea-contrast: #fbf7ec;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --tea: #8fcfb6;
+    --tea-soft: #1d2b26;
+    --tea-contrast: #12211c;
+  }
+}
+:root[data-theme='dark'] {
+  --tea: #8fcfb6;
+  --tea-soft: #1d2b26;
+  --tea-contrast: #12211c;
+}
+.moon-gate {
+  flex: none;
+}
+
+/* Collegamenti */
+.to-interactive {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  color: var(--tea);
+  font-weight: 700;
+  text-decoration: none;
+}
+.to-interactive--button {
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--tea);
+  border-radius: 999px;
+}
+.to-interactive--button:hover {
+  background: var(--tea);
+  color: var(--tea-contrast);
+}
+.to-interactive--icon {
+  justify-content: center;
+  width: 2.75rem;
+  flex: none;
+  border-radius: 50%;
+}
+.to-interactive--icon:hover {
+  background: var(--tea-soft);
+}
+/* La testata della scheda è inchiostro pieno: qui il verde non si leggerebbe. */
+.lemma-head.card .to-interactive {
+  border-color: var(--paper);
+  color: var(--paper);
+}
+.hsk-words li,
+[data-testid='box-words'] li,
+[data-testid='tile-words'] li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.hsk-words li > .to-interactive,
+[data-testid='box-words'] li > .to-interactive,
+[data-testid='tile-words'] li > .to-interactive {
+  margin-left: auto;
+}
+
+/* In arrivo */
+.arrivals {
+  margin: var(--space-4) 0 var(--space-5);
+  padding: var(--space-4);
+  border-left: 5px solid var(--tea);
+  background: var(--tea-soft);
+  scroll-margin-top: calc(var(--header-height) + var(--space-3));
+}
+.arrivals__head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  color: var(--tea);
+}
+.arrivals__head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+.arrivals__head h2 b {
+  margin-left: var(--space-1);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.arrivals__head p {
+  margin: var(--space-1) 0 0;
+}
+.arrivals__all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.arrivals .button:not(.button--secondary) {
+  background: var(--tea);
+  color: var(--tea-contrast);
+}
+.arrivals__status p {
+  margin: var(--space-3) 0 0;
+  font-weight: 700;
+}
+.arrival {
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--color-border);
+}
+.arrivals__list {
+  margin-top: var(--space-4);
+}
+.arrival__top {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+.arrival__top input[type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.6rem 0 0;
+  accent-color: var(--tea);
+}
+.arrival__word h3 {
+  margin: 0;
+  font-size: 2.3rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.arrival__word h3.arrival__phrase {
+  font-size: 1.45rem;
+  line-height: 1.5;
+}
+.arrival__word p {
+  margin: var(--space-1) 0 0;
+}
+.arrival__lang {
+  padding: 0 0.35rem;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+}
+.arrival__en {
+  color: var(--color-text-muted);
+}
+.arrival__known {
+  color: var(--tea);
+  font-weight: 700;
+}
+.arrival__edit {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.arrival__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+.arrival__actions .button {
+  min-height: 2.75rem;
+}
+
+/* Un incontro */
+.encounter {
+  margin-top: var(--space-3);
+  padding-left: var(--space-3);
+  border-left: 2px solid var(--tea);
+}
+.encounter p {
+  margin: 0;
+}
+.encounter__zh {
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+.encounter mark {
+  background: none;
+  color: var(--tea);
+  font-weight: 700;
+  border-bottom: 2px solid var(--tea);
+}
+.encounter__it {
+  color: var(--color-text);
+}
+.encounter .encounter__source {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.encounter__play {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  color: var(--tea);
+  font-weight: 700;
+}
+.encounters > .toolbar {
+  margin-top: var(--space-4);
+}
+
+/* Home: dal mondo reale */
+.from-interactive {
+  margin: var(--space-5) 0;
+  border-top: 2.5px solid var(--tea);
+}
+.from-interactive__kicker {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+  color: var(--tea);
+  font-size: var(--text-base);
+}
+.from-interactive__pick {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow: hidden;
+  padding: var(--space-4);
+  background: var(--tea);
+  color: var(--tea-contrast);
+  text-decoration: none;
+}
+.from-interactive__pick img {
+  width: 7.5rem;
+  height: 5rem;
+  flex: none;
+  object-fit: cover;
+}
+.from-interactive__text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+.from-interactive__text strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font-family: var(--font-display), var(--font-hanzi);
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+.from-interactive__pick > svg {
+  flex: none;
+}
+.from-interactive__minutes {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.from-interactive__minutes meter {
+  width: 6rem;
+  height: 0.6rem;
+}
+.from-interactive__arrivals {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  color: var(--tea);
+  font-weight: 700;
+}
+.from-interactive__arrivals b {
+  min-width: 1.6rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--tea);
+  color: var(--tea-contrast);
+  text-align: center;
+}
+
+/* Ritorno */
+.return-bar {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+  background: var(--tea);
+  color: var(--tea-contrast);
+}
+.return-bar a,
+.return-bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: 0 var(--space-4);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.return-bar a {
+  flex: 1;
+}
+
+/* Novità */
+.news-card {
+  display: flex;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+  padding: var(--space-4);
+  background: var(--tea-soft);
+  color: var(--color-text);
+}
+.news-card > .moon-gate {
+  color: var(--tea);
+}
+.news-card strong {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.25;
+}
+.news-card p {
+  margin: var(--space-2) 0 var(--space-3);
+}
+.news-card .button:not(.button--secondary),
+.news-tour .button:not(.button--secondary) {
+  background: var(--tea);
+  color: var(--tea-contrast);
+}
+.news-tour {
+  width: min(30rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: var(--space-5);
+  overflow: auto;
+  border: 0;
+  border-top: 6px solid var(--tea);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.news-tour::backdrop {
+  background: rgb(23 21 18 / 60%);
+}
+.news-tour__zh {
+  margin: 0;
+  color: var(--tea);
+  font-family: var(--font-seal);
+  font-size: 5rem;
+  line-height: 1.1;
+}
+.news-tour__count {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.news-tour h2 {
+  margin: var(--space-1) 0 var(--space-2);
+  font-family: var(--font-display);
+}
+.news-tour__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+.news-tour__nav .button:last-child {
+  margin-left: auto;
+}
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  margin-top: var(--space-4);
+}
+.check-row input {
+  width: 1.4rem;
+  height: 1.4rem;
+}

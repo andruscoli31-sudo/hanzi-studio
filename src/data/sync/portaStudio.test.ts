@@ -1,0 +1,332 @@
+// Test della sincronizzazione di Studio con due dispositivi e un server finto: ripassi sommati, doppioni uniti, eliminazioni, convergenza.
+// @vitest-environment node
+import { beforeEach, describe, expect, it } from 'vitest';
+import type { LemmaInput, Rating } from '../../core/model';
+import { scheduleReview } from '../../core/srs';
+import { MotoreSincro } from '../../ponte/sincro';
+import type { Remoto, RigaRemota } from '../../ponte/sincro';
+import { HanziDb } from '../db';
+import { DexieArchiveRepository } from '../dexieRepository';
+import { portaStudio } from './portaStudio';
+
+let n = 0;
+let clock = Date.parse('2026-12-01T08:00:00.000Z');
+const now = () => new Date(clock);
+const tick = (minutes = 1) => void (clock += minutes * 60_000);
+
+/** Server finto con le stesse regole di supabase/hanzi-comune.sql (provato a parte in sincro.test.ts). */
+function server() {
+  const rows = new Map<string, RigaRemota>();
+  let seq = 0;
+  const remoto: Remoto = {
+    utente: async () => 'io',
+    scarica: async (app, after, limit) =>
+      structuredClone(
+        [...rows.values()]
+          .filter((r) => r.app === app && (r.seq ?? 0) > after)
+          .sort((a, b) => (a.seq ?? 0) - (b.seq ?? 0))
+          .slice(0, limit),
+      ),
+    invia: async (list) => {
+      for (const r of structuredClone(list)) {
+        const k = `${r.tabella}|${r.id}`;
+        const old = rows.get(k);
+        if (old && r.tabella === 'events') continue;
+        if (old && old.aggiornato > r.aggiornato) continue;
+        rows.set(k, { ...r, seq: ++seq });
+      }
+      return list.length;
+    },
+  };
+  return { rows, remoto };
+}
+
+async function device(remoto: Remoto, name: string) {
+  const db = new HanziDb(`sync-${++n}`);
+  const repo = new DexieArchiveRepository(db, '0.9.0', now);
+  await repo.init();
+  await repo.setSetting('deviceId', name);
+  (repo as unknown as { deviceId: string }).deviceId = name;
+  const porta = portaStudio(db, {
+    onChange: () => repo.refresh(),
+    deviceId: () => repo.getDeviceId(),
+    now,
+  });
+  const motore = new MotoreSincro(porta, remoto, name, { nome: `motore-${n}`, ora: now });
+  return { db, repo, porta, sync: () => (tick(), motore.sincronizza()) };
+}
+type Device = Awaited<ReturnType<typeof device>>;
+
+const input = (simplified: string, over: Partial<LemmaInput> = {}): LemmaInput => ({
+  simplified,
+  pinyin: 'huo3guo1',
+  meaningsIt: ['hot pot'],
+  meaningsEn: [],
+  partOfSpeech: null,
+  hskLevel: null,
+  notes: '',
+  categoryId: null,
+  tags: [],
+  ...over,
+});
+const answer = (d: Device, lemmaId: string, rating: Rating = 3) => {
+  tick(60 * 24);
+  return d.repo.recordReview({
+    lemmaId,
+    competency: 'recognition',
+    rating,
+    responseMs: 2000,
+    sessionId: null,
+  });
+};
+/** Tutto ciò che viaggia, in ordine: due dispositivi allineati danno lo stesso testo. */
+const content = async (d: Device) =>
+  (await d.porta.leggi())
+    .map((r) => JSON.stringify([r.tabella, r.id, sortKeys(r.dati)]))
+    .sort();
+const sortKeys = (x: unknown): unknown =>
+  Array.isArray(x)
+    ? x.map(sortKeys)
+    : x && typeof x === 'object'
+      ? Object.fromEntries(
+          Object.entries(x)
+            .filter(([, v]) => v !== undefined)
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([k, v]) => [k, sortKeys(v)]),
+        )
+      : x;
+
+let s: ReturnType<typeof server>;
+let a: Device;
+let b: Device;
+beforeEach(async () => {
+  s = server();
+  a = await device(s.remoto, 'telefono');
+  b = await device(s.remoto, 'computer');
+});
+const align = async () => {
+  for (let i = 0; i < 2; i++) {
+    await a.sync();
+    await b.sync();
+  }
+  await a.sync();
+};
+
+describe('sincronizzazione di Studio', () => {
+  it('porta un archivio completo su un dispositivo vuoto e poi non ha più niente da dire', async () => {
+    const cat = await a.repo.createCategory('Cucina', null);
+    const l = await a.repo.createLemma(
+      input('火锅', { tags: ['cibo', 'inverno'], categoryId: cat.id }),
+    );
+    await a.repo.addExample({
+      lemmaIds: [l.id],
+      chinese: '冬天吃火锅。',
+      pinyin: '',
+      translationIt: '',
+    });
+    await answer(a, l.id);
+    await a.repo.setSetting('srs.newCardsPerDay', 7);
+    await align();
+    expect(await content(b)).toEqual(await content(a));
+    const there = await b.repo.getLemma(l.id);
+    expect(there?.tags.map((t) => t.name)).toEqual(['cibo', 'inverno']);
+    expect(await b.repo.getSetting('srs.newCardsPerDay')).toBe(7);
+    expect(await b.repo.getDeviceId()).toBe('computer');
+    expect(await b.repo.listStatesForLemma(l.id)).toHaveLength(1);
+    expect((await a.sync()).inviate).toBe(0);
+    expect((await b.sync()).inviate).toBe(0);
+  });
+
+  it('i ripassi fatti senza rete su due dispositivi si sommano in ordine di data', async () => {
+    const l = await a.repo.createLemma(input('火锅'));
+    await answer(a, l.id, 3);
+    await align();
+    // Alternati: telefono, computer, telefono, computer.
+    const dates: [Rating, Date][] = [];
+    for (const [d, r] of [
+      [a, 3],
+      [b, 1],
+      [a, 4],
+      [b, 2],
+    ] as [Device, Rating][]) {
+      const { review } = await answer(d, l.id, r);
+      dates.push([r, new Date(review.answeredAt)]);
+    }
+    await align();
+    const [sa] = await a.repo.listStatesForLemma(l.id);
+    const [sb] = await b.repo.listStatesForLemma(l.id);
+    expect(sb).toEqual(sa);
+    expect(await a.db.reviews.count()).toBe(5);
+    // Uguale a chi avesse risposto a tutto su un dispositivo solo.
+    const first = (await a.db.reviews.orderBy('answeredAt').first())!;
+    let expected = scheduleReview(
+      null,
+      { lemmaId: l.id, competency: 'recognition', newId: () => 'x' },
+      first.rating,
+      new Date(first.answeredAt),
+    );
+    for (const [r, at] of dates)
+      expected = scheduleReview(
+        expected,
+        { lemmaId: l.id, competency: 'recognition', newId: () => 'x' },
+        r,
+        at,
+      );
+    expect({ ...sa, id: 'x' }).toEqual(expected);
+    // L'annullamento vale ancora per l'ultima risposta, anche se data sull'altro dispositivo.
+    const last = (await a.db.reviews.orderBy('answeredAt').last())!;
+    await a.repo.undoReview(last.id);
+    await align();
+    expect(await b.db.reviews.count()).toBe(4);
+    expect((await b.repo.listStatesForLemma(l.id))[0].reps).toBe(4);
+    expect(await content(b)).toEqual(await content(a));
+  });
+
+  it('la stessa parola creata su due dispositivi diventa una, senza perdere ripassi, note, frasi o tag', async () => {
+    const la = await a.repo.createLemma(
+      input('火锅', { tags: ['cibo'], notes: 'nota A' }),
+    );
+    tick();
+    const lb = await b.repo.createLemma(
+      input('火锅', {
+        tags: ['viaggio'],
+        notes: 'nota B',
+        meaningsIt: ['pentola cinese'],
+      }),
+    );
+    for (const [d, id] of [
+      [a, la.id],
+      [b, lb.id],
+    ] as [Device, string][]) {
+      await answer(d, id);
+      await d.repo.addExample({
+        lemmaIds: [id],
+        chinese: '我们吃火锅。',
+        pinyin: '',
+        translationIt: '',
+      });
+    }
+    await align();
+    expect(await a.db.lemmas.count()).toBe(1);
+    const got = (await b.repo.getLemma(la.id))!;
+    expect(got.lemma).toMatchObject({
+      meaningsIt: ['pentola cinese'],
+      notes: 'nota A\n\nnota B',
+    });
+    expect(got.tags.map((t) => t.name)).toEqual(['cibo', 'viaggio']);
+    expect((await b.repo.listStatesForLemma(la.id))[0].reps).toBe(2);
+    expect(await b.repo.listExamples(la.id)).toHaveLength(1);
+    // La scheda tolta resta scritta per intero nel log.
+    const merge = (await a.db.events.get(`merge:${lb.id}`))!;
+    expect(merge.payload).toMatchObject({ to: la.id, removed: { notes: 'nota B' } });
+    expect(await content(b)).toEqual(await content(a));
+  });
+
+  it('un ripasso fatto altrove sulla scheda già unita segue quella rimasta', async () => {
+    const c = await device(s.remoto, 'tablet');
+    const la = await a.repo.createLemma(input('火锅'));
+    tick();
+    const lb = await b.repo.createLemma(input('火锅'));
+    await b.sync();
+    await c.sync(); // il tablet conosce solo la scheda del computer
+    await align();
+    await answer(c, lb.id);
+    await c.sync();
+    await align();
+    await c.sync();
+    expect(await a.db.lemmas.count()).toBe(1);
+    expect((await a.repo.listStatesForLemma(la.id))[0].reps).toBe(1);
+    expect(await content(c)).toEqual(await content(a));
+  });
+
+  it('due schede uguali create apposta sullo stesso dispositivo restano due', async () => {
+    await a.repo.createLemma(input('行', { pinyin: 'xing2' }));
+    await a.repo.createLemma(input('行', { pinyin: 'xing2' }));
+    await align();
+    expect(await b.db.lemmas.count()).toBe(2);
+  });
+
+  it('modifiche ed eliminazioni arrivano; il log eventi non perde niente', async () => {
+    const l = await a.repo.createLemma(input('火锅', { tags: ['cibo'] }));
+    const ex = await a.repo.addExample({
+      lemmaIds: [l.id],
+      chinese: '火锅很好吃。',
+      pinyin: '',
+      translationIt: '',
+    });
+    await align();
+    tick();
+    await b.repo.updateLemma(l.id, input('火锅', { meaningsIt: ['fonduta'], tags: [] }));
+    await b.repo.deleteExample(ex.id);
+    const tag = (await b.repo.listTags())[0];
+    await b.repo.deleteTag(tag.tag.id);
+    const events = await b.db.events.count();
+    await b.sync();
+    await a.sync();
+    expect((await a.repo.getLemma(l.id))?.lemma.meaningsIt).toEqual(['fonduta']);
+    expect(await a.repo.listExamples(l.id)).toHaveLength(0);
+    expect(await a.repo.listTags()).toHaveLength(0);
+    expect(await a.db.events.count()).toBe(events);
+  });
+
+  it('le chiavi tecniche del dispositivo non escono e non entrano', async () => {
+    await a.repo.setSetting('backup.lastAt', '2026-01-01');
+    await align();
+    expect([...s.rows.keys()].filter((k) => k.startsWith('settings|'))).not.toContain(
+      'settings|backup.lastAt',
+    );
+    await b.porta.applica([
+      {
+        app: 'studio',
+        tabella: 'settings',
+        id: 'deviceId',
+        aggiornato: now().toISOString(),
+        eliminato: false,
+        dispositivo: 'x',
+        dati: { key: 'deviceId', value: 'rubato' },
+      },
+    ]);
+    expect(await b.repo.getSetting('deviceId')).toBe('computer');
+  });
+
+  it.each([7, 21, 99, 1234])(
+    'dopo operazioni a caso su tre dispositivi l’archivio è identico ovunque (seme %i)',
+    async (start) => {
+      let seed = start;
+      const rnd = (k: number) => (seed = (seed * 48271) % 2147483647) % k;
+      const c = await device(s.remoto, 'tablet');
+      const all = [a, b, c];
+      const words = ['火锅', '学生', '书', '水', '山'];
+      for (let i = 0; i < 90; i++) {
+        const d = all[rnd(3)];
+        tick(rnd(600) + 1);
+        const list = (await d.db.lemmas.toArray()).sort((x, y) =>
+          x.id.localeCompare(y.id),
+        );
+        const l = list.length ? list[rnd(list.length)] : null;
+        const op = rnd(8);
+        if (op === 0 || !l) {
+          const zh = words[rnd(words.length)];
+          if (!list.some((x) => x.simplified === zh))
+            await d.repo.createLemma(input(zh, { tags: [`t${rnd(3)}`] }));
+        } else if (op === 1)
+          await d.repo.updateLemma(l.id, input(l.simplified, { notes: `n${i}` }));
+        else if (op === 2) await d.repo.setArchived(l.id, !l.archived);
+        else if (op === 3) await d.sync();
+        else if (op === 4) {
+          const last = await d.db.reviews.orderBy('answeredAt').last();
+          if (last) await d.repo.undoReview(last.id);
+        } else await answer(d, l.id, (rnd(4) + 1) as Rating);
+      }
+      for (let i = 0; i < 4; i++) for (const d of all) await d.sync();
+      expect(await content(b)).toEqual(await content(a));
+      expect(await content(c)).toEqual(await content(a));
+      for (const st of await a.db.srsStates.toArray()) {
+        const mine = await a.db.reviews.where('lemmaId').equals(st.lemmaId).toArray();
+        expect(st.reps).toBe(mine.length);
+      }
+      expect((await a.sync()).inviate).toBe(0);
+    },
+    30_000,
+  );
+});

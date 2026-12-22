@@ -2,6 +2,7 @@
 import { SectionNote, SectionSummary } from './SectionSummary';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getAppInfo } from '../../app/appInfo';
 import { RELEASE_NOTES } from '../../app/releaseNotes';
@@ -11,6 +12,7 @@ import { RegistrySettings } from './RegistrySettings';
 import { LookExtras, StudyExtras, SwipeExtra, SrsReset } from './SettingsExtras';
 import { StorageSection } from './StorageSection';
 import { BackupSection } from './BackupSection';
+import { InteractiveSection, SyncSection } from './InteractiveSection';
 import { DangerZone } from './DangerZone';
 import { HskSettingsSection } from './HskSettingsSection';
 import { WritingModeSection } from './WritingModeSection';
@@ -32,6 +34,8 @@ type StorageState = 'idle' | 'running' | 'ok' | 'error';
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
   const online = useOnlineStatus();
+  const [params] = useSearchParams();
+  const openInteractive = params.get('apri') === 'interactive';
   const info = getAppInfo();
   const [storage, setStorage] = useState<StorageState>('idle');
 
@@ -73,6 +77,29 @@ export function SettingsPage() {
           ),
         }}
       />
+
+      <details
+        className="settings-section settings-group"
+        open={openInteractive}
+        ref={(el) => {
+          if (el && openInteractive) el.scrollIntoView({ block: 'start' });
+        }}
+      >
+        <SectionSummary
+          id="interactive"
+          title={t('settings.groups.interactive')}
+          desc={t('settings.desc.interactive')}
+        />
+        <div className="settings-section__body">
+          <SectionNote id="interactive" />
+          <Block title={t('settings.blocks.interactive')}>
+            <InteractiveSection />
+          </Block>
+          <Block title={t('settings.blocks.sync')}>
+            <SyncSection />
+          </Block>
+        </div>
+      </details>
 
       <details className="settings-section settings-group">
         <SectionSummary

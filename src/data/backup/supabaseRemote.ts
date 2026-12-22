@@ -42,8 +42,8 @@ export class SupabaseBackupService implements RemoteBackupService {
 
   constructor(private readonly config: SupabaseConfig) {}
 
-  /** La libreria si carica solo quando serve, così chi non usa il backup non la scarica. */
-  private client(): Promise<SupabaseClient> {
+  /** La libreria si carica solo quando serve, così chi non usa il backup non la scarica. Usato anche dalla sincronizzazione. */
+  client(): Promise<SupabaseClient> {
     this.clientPromise ??= import('@supabase/supabase-js').then(({ createClient }) =>
       createClient(this.config.url, this.config.anonKey, {
         auth: { persistSession: true, detectSessionInUrl: true, flowType: 'implicit' },

@@ -106,7 +106,8 @@
     "groups": {
       "look": "Aspetto e visualizzazione",
       "study": "Ripasso e obiettivi",
-      "data": "Dati e backup"
+      "data": "Dati e backup",
+      "interactive": "Interactive e dispositivi"
     },
     "profiles": {
       "title": "Profili di studio",
@@ -570,7 +571,9 @@
       "writing": "Scrittura a mano",
       "reset": "Ripristino",
       "storage": "Archiviazione",
-      "backup": "Backup"
+      "backup": "Backup",
+      "interactive": "Interactive Hanzi",
+      "sync": "Sincronizzazione"
     },
     "licenses": {
       "title": "Licenze",
@@ -592,7 +595,8 @@
       "adv": "Opzioni per utenti esperti",
       "data": "Memoria del dispositivo, backup",
       "about": "Versione e diagnostica",
-      "licenses": "Dati, servizi, librerie"
+      "licenses": "Dati, servizi, librerie",
+      "interactive": "Mondo reale, sincronizzazione"
     }
   },
   "update": {
@@ -974,6 +978,7 @@
       "reason": {
         "restore": "prima di un ripristino",
         "hanziSrs": "prima dell'import da Hanzi SRS",
+        "sync": "prima di unire questo dispositivo agli altri",
         "previous": "fatta da una versione precedente dell'app"
       }
     }
@@ -2448,5 +2453,131 @@
   "shellTheme": {
     "toDark": "Passa alla modalità scura",
     "toLight": "Passa alla modalità chiara"
+  },
+  "bridge": {
+    "open": "Nel mondo reale",
+    "openWord": "Cerca {{zh}} nel mondo reale",
+    "replay": "Riascolta da {{at}}",
+    "reread": "Rileggi in quel punto",
+    "back": "Torna a Interactive",
+    "backClose": "Chiudi il ritorno a Interactive",
+    "encounters": {
+      "title": "Visto nel mondo reale",
+      "none": "Non hai ancora incontrato questa parola in un video, una canzone o un articolo.",
+      "find": "Trovala nel mondo reale",
+      "more": "Trovane altri",
+      "all": "Mostra tutti ({{count}})"
+    },
+    "arrivals": {
+      "title": "In arrivo da Interactive",
+      "intro": "Parole e frasi che hai incontrato. Decidi tu cosa tenere: niente entra nel ripasso senza il tuo sì.",
+      "empty": "Nessuna parola in attesa. Quando ne mandi una da Interactive compare qui.",
+      "accept": "Accetta",
+      "acceptAll": "Accetta tutto",
+      "acceptSome_one": "Accetta {{count}} scelta",
+      "acceptSome_other": "Accetta {{count}} scelte",
+      "addContext": "Aggiungi il contesto",
+      "asExample": "Solo come esempio di {{words}}",
+      "edit": "Modifica",
+      "discard": "Scarta",
+      "discardAll": "Scarta tutto",
+      "discardSome_one": "Scarta {{count}} scelta",
+      "discardSome_other": "Scarta {{count}} scelte",
+      "confirmDiscard_one": "Scartare {{count}} parola? Potrai riprenderla subito dopo.",
+      "confirmDiscard_other": "Scartare {{count}} parole? Potrai riprenderle subito dopo.",
+      "select": "Seleziona {{zh}}",
+      "known": "Già in Studio:",
+      "openCard": "apri la scheda",
+      "english": "inglese",
+      "pinyin": "Pinyin",
+      "meaning": "Significato in italiano",
+      "meaningHint": "per esempio: studente; allievo",
+      "doneOne": "{{zh}} è nell'archivio.",
+      "doneContext": "Contesto aggiunto a {{zh}}.",
+      "doneMany_one": "{{count}} parola accettata.",
+      "doneMany_other": "{{count}} parole accettate.",
+      "discarded_one": "{{count}} parola scartata.",
+      "discarded_other": "{{count}} parole scartate.",
+      "undo": "Annulla",
+      "error": "Non è riuscito: {{message}}",
+      "showMore": "Mostra le altre {{count}}"
+    },
+    "home": {
+      "title": "Dal mondo reale",
+      "known": "conosci il {{percent}}% delle parole",
+      "invite": "Apri Interactive Hanzi",
+      "inviteText": "Video, canzoni, notizie e storie in cinese, con le tue parole riconosciute.",
+      "arrivals_one": "parola in arrivo, da rivedere",
+      "arrivals_other": "parole in arrivo, da rivedere",
+      "minutes": "{{done}} di {{target}} minuti di cinese vero oggi"
+    },
+    "settings": {
+      "intro": "Interactive Hanzi porta il cinese vero: video, canzoni, notizie, storie. Le parole che mandi da lì arrivano nelle Bozze di Studio.",
+      "open": "Apri Interactive",
+      "tour": "Rivedi come funziona",
+      "share": "Stesso aspetto nelle due app",
+      "shareHint": "Tema, pinyin e dimensione del testo cambiano insieme.",
+      "minutes": "Minuti di cinese vero al giorno",
+      "minutesHint": "Vale in tutte e due le app. 0 = nessun obiettivo."
+    },
+    "news": {
+      "label": "Novità",
+      "title": "Studio e Interactive ora si parlano",
+      "text": "Le parole che incontri in un video o in un articolo arrivano qui, con la frase e il minuto esatto.",
+      "start": "Mostrami come",
+      "skip": "Non ora",
+      "step": "{{n}} di {{total}}",
+      "close": "Salta",
+      "prev": "Indietro",
+      "next": "Avanti",
+      "finish": "Ho capito",
+      "gate": {
+        "title": "Una porta sul cinese vero",
+        "text": "Interactive Hanzi è l'app sorella: video con trascrizione, musica, notizie, podcast e letture. Riconosce le parole che stai studiando qui.",
+        "go": "Apri Interactive"
+      },
+      "arrivals": {
+        "title": "Le parole arrivano nelle Bozze",
+        "text": "Tocca una parola in Interactive e mandala a Studio. La trovi in cima alle Bozze: accetta, correggi o scarta, anche tutte insieme. Il ripasso non cambia finché non decidi tu.",
+        "go": "Vai alle Bozze"
+      },
+      "encounters": {
+        "title": "Ogni parola ricorda dove l'hai vista",
+        "text": "Nella scheda di una parola c'è «Visto nel mondo reale»: la frase, la fonte e il pulsante per riascoltare quel punto. Il cerchio con la foglia, ovunque lo vedi, cerca la parola in Interactive.",
+        "go": "Vai all'archivio"
+      },
+      "back": {
+        "title": "Torni dove eri",
+        "text": "Quando passi da un'app all'altra, in alto resta il ritorno al punto esatto. Anche a metà di un ripasso: riprendi dalla stessa carta."
+      },
+      "sync": {
+        "title": "Telefono e computer insieme",
+        "text": "Se entri con lo stesso account, i ripassi fatti su dispositivi diversi si sommano. Prima della prima unione Studio salva una copia di sicurezza.",
+        "go": "Vai alle impostazioni"
+      }
+    }
+  },
+  "sync": {
+    "title": "Sincronizzazione tra dispositivi",
+    "intro": "Archivio e ripassi uguali su telefono, tablet e computer. L'accesso è quello del backup remoto, qui sotto in «Dati e backup».",
+    "phase": {
+      "disabled": "Non attiva: questa copia dell'app non ha un server collegato.",
+      "signedOut": "Non hai fatto l'accesso: i dati restano su questo dispositivo.",
+      "waiting": "Tra poco parte il primo giro.",
+      "running": "Sincronizzazione in corso…",
+      "done": "Tutto aggiornato.",
+      "offline": "Senza rete: riprende da sola quando torna.",
+      "server": "Il server non è ancora pronto: va eseguito una volta il file SQL (vedi DA_FARE_ANDREA.md).",
+      "otherUser": "Questo archivio è collegato a un altro account. Non ho cambiato nulla.",
+      "deletions": "Mancano molte righe rispetto all'ultima volta. Per prudenza mi sono fermata.",
+      "error": "Non è riuscita, riprovo più tardi."
+    },
+    "last": "Ultima volta: {{date}}",
+    "now": "Sincronizza ora",
+    "allowDeletions": "È giusto, eliminale ovunque",
+    "confirmDeletions": "{{count}} righe saranno tolte anche dagli altri dispositivi. Continuare?",
+    "switch": "Unisci all'account attuale",
+    "confirmSwitch": "L'archivio di questo dispositivo si unirà a quello dell'account con cui sei entrato ora. Prima salvo una copia di sicurezza. Continuare?",
+    "notes": "I file audio restano sul dispositivo. Se cambi la stessa scheda su due dispositivi vale la modifica più recente; la versione di prima resta nella cronologia del server."
   }
 }

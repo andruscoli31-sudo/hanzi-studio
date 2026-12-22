@@ -36,13 +36,19 @@ async function startServices(): Promise<void> {
     await services.repo.setSetting(SETTING_PERSIST_REQUESTED, new Date().toISOString());
     await requestPersistentStorage();
   }
+  services.bridge.start();
   await services.backup.start();
+  await services.sync.start();
 }
 
 export function App() {
   useEffect(() => {
     void startServices();
-    return () => services.backup.stop();
+    return () => {
+      services.backup.stop();
+      services.bridge.stop();
+      services.sync.stop();
+    };
   }, []);
 
   return (

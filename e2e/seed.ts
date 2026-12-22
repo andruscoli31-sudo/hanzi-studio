@@ -20,10 +20,20 @@ export interface SeedOptions {
   matching?: boolean;
 }
 
+/** L'app crea il database da sola: aprirlo prima dal test ne creerebbe uno vuoto al suo posto. */
+export async function waitForArchive(page: Page): Promise<void> {
+  await page.waitForFunction(async () =>
+    (await indexedDB.databases()).some(
+      (d) => d.name === 'hanzi-studio' && (d.version ?? 0) >= 120,
+    ),
+  );
+}
+
 /** Apre l'app (crea il database), inserisce i dati e ricarica la pagina. */
 export async function seed(page: Page, options: SeedOptions): Promise<void> {
   await page.goto('/');
   await page.getByRole('heading', { level: 1 }).waitFor();
+  await waitForArchive(page);
   await page.evaluate(async (o) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const r = indexedDB.open('hanzi-studio');
@@ -112,6 +122,7 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
 async function putSettings(page: Page, entries: [string, boolean][]): Promise<void> {
   await page.goto('/');
   await page.getByRole('heading', { level: 1 }).waitFor();
+  await waitForArchive(page);
   await page.evaluate(async (list) => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
       const r = indexedDB.open('hanzi-studio');

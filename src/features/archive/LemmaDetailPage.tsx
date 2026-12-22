@@ -11,6 +11,8 @@ import { RelationsSection } from './RelationsSection';
 import { categoryLabel } from './labels';
 import { meaningText } from '../../core/lemmaText';
 import { ZhNote } from '../../app/ZhNote';
+import { EncountersSection } from '../bridge/EncountersSection';
+import { InteractiveLink } from '../bridge/InteractiveLink';
 
 export function LemmaDetailPage() {
   const { t, i18n } = useTranslation();
@@ -90,6 +92,7 @@ export function LemmaDetailPage() {
           >
             <Network aria-hidden="true" size={18} /> {t('lemma.link')}
           </Link>
+          <InteractiveLink zh={lemma.simplified} />
         </div>
       </header>
 
@@ -161,6 +164,8 @@ export function LemmaDetailPage() {
           <dd className="mono small">{lemma.id}</dd>
         </dl>
       </section>
+
+      <EncountersSection zh={lemma.simplified} />
 
       <RelationsSection lemma={lemma} tags={tags} />
 

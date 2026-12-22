@@ -95,6 +95,7 @@ import { SafetyCopyStore } from './safetyCopies';
 import type { SafetyCopyInfo, SafetyCopyReason } from './safetyCopies';
 import type {
   ArchiveRepository,
+  ArrivalDecision,
   AudioFile,
   CategoryWithCount,
   LemmaDetails,
@@ -181,6 +182,11 @@ export class DexieArchiveRepository implements ArchiveRepository {
   /** Avvisa chi ascolta (per esempio il backup) senza svuotare la cache dei lemmi: i lemmi non sono cambiati. */
   private notify(): void {
     this.listeners.forEach((l) => l());
+  }
+
+  /** Dati arrivati dalla sincronizzazione: si rileggono da capo. */
+  refresh(): void {
+    this.changed();
   }
 
   private iso(): string {
@@ -562,6 +568,100 @@ export class DexieArchiveRepository implements ArchiveRepository {
     });
     this.changed();
     return example;
+  }
+
+  // ---------- ponte con Interactive Hanzi ----------
+
+  async acceptArrivals(
+    decisions: readonly ArrivalDecision[],
+  ): Promise<(string | null)[]> {
+    await this.getDeviceId();
+    await loadHskIndex();
+    const db = this.db;
+    const result = await db.transaction(
+      'rw',
+      [...this.lemmaTables, db.examples],
+      async () => {
+        const out: (string | null)[] = [];
+        for (const d of decisions) {
+          const origin = { source: 'interactive', arrivalIds: d.arrivalIds };
+          let lemmaId = d.lemmaId;
+          if (lemmaId) {
+            const lemma = await db.lemmas.get(lemmaId);
+            if (!lemma) throw new Error(`Lemma ${lemmaId} non trovato`);
+            // La parola era stata archiviata: se torna dal mondo reale, torna anche qui.
+            if (lemma.archived) {
+              await db.lemmas.update(lemmaId, { archived: false, updatedAt: this.iso() });
+              await this.log('unarchive', 'lemma', lemmaId, {
+                simplified: lemma.simplified,
+                ...origin,
+              });
+            }
+          } else if (d.create) {
+            lemmaId = (await this.insertLemma(d.create, newId(), 'create', origin)).id;
+          }
+          const lemmaIds = [...new Set([...(lemmaId ? [lemmaId] : []), ...d.linkTo])];
+          if (lemmaIds.length) {
+            for (const c of d.contexts) await this.addContext(lemmaIds, c, origin);
+          }
+          out.push(lemmaId);
+        }
+        return out;
+      },
+    );
+    this.changed();
+    return result;
+  }
+
+  /** Aggiunge la frase ai lemmi. Una frase già presente non si ripete: si collega e si completa. */
+  private async addContext(
+    lemmaIds: string[],
+    context: ArrivalDecision['contexts'][number],
+    origin: Record<string, unknown>,
+  ): Promise<void> {
+    const chinese = context.chinese.trim();
+    const linked = await this.db.examples.where('lemmaIds').anyOf(lemmaIds).toArray();
+    const old = linked.find((e) => e.chinese.trim() === chinese);
+    const pinyin = context.pinyin.trim() ? pinyinNormalize(context.pinyin) : '';
+    const translationIt = context.translationIt.trim();
+    if (old) {
+      const next: Example = {
+        ...old,
+        lemmaIds: [...new Set([...old.lemmaIds, ...lemmaIds])],
+        pinyin: old.pinyin || pinyin,
+        translationIt: old.translationIt || translationIt,
+      };
+      if (JSON.stringify(next) === JSON.stringify(old)) return;
+      await this.db.examples.put(next);
+      await this.log('update', 'example', old.id, {
+        ...origin,
+        before: old,
+        after: next,
+      });
+      return;
+    }
+    const example: Example = {
+      id: newId(),
+      lemmaIds,
+      chinese,
+      pinyin,
+      translationIt,
+      createdAt: this.iso(),
+    };
+    await this.db.examples.add(example);
+    await this.log('create', 'example', example.id, { ...example, ...origin });
+  }
+
+  async loadBridgeData(now = this.now()) {
+    const [lemmas, states, events] = await Promise.all([
+      this.db.lemmas.toArray(),
+      this.db.srsStates.toArray(),
+      this.db.events
+        .where('createdAt')
+        .aboveOrEqual(startOfLocalDay(now).toISOString())
+        .toArray(),
+    ]);
+    return { lemmas, states, events };
   }
 
   async deleteExample(id: string): Promise<void> {
@@ -1682,6 +1782,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
           competency: review.competency,
           rating: review.rating,
           sessionId: review.sessionId,
+          // Per la sincronizzazione: una risposta data altrove dopo questa riparte dallo stato di prima.
+          answeredAt: review.answeredAt,
+          previousState: review.previousState,
         });
       },
     );

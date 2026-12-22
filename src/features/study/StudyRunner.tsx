@@ -37,6 +37,7 @@ import { DeepenSheet } from './DeepenSheet';
 import type { Phase } from './ExerciseCard';
 import { RatingBar } from './RatingBar';
 import { SessionSummary } from './SessionSummary';
+import { saveSessionPoint } from './resumeSession';
 import { RelationSheet } from './RelationSheet';
 
 interface Props {
@@ -1016,6 +1017,11 @@ export function StudyRunner({
           key={deepenLemma.id}
           lemma={deepenLemma}
           onClose={() => setDeepenLemma(null)}
+          beforeLeave={async () => {
+            // Le risposte già date si salvano prima di uscire; la carta corrente torna per prima.
+            await writeChain.current;
+            return saveSessionPoint(session, queue);
+          }}
         />
       )}
       {sheetLemma && (

@@ -1,6 +1,6 @@
 // Bozze, come nella vecchia app: aggiunta di parole, copia per l'AI con scelta dei contenuti, elenco con selezione e segno «inviata», lettura della risposta con anteprima.
 import { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { Pencil, Trash2 } from 'lucide-react';
@@ -12,6 +12,8 @@ import type { DraftIssue, DraftPlan } from '../../core/drafts';
 import { cleanHanzi, isValidHanzi } from '../../core/hanzi';
 import { meaningText } from '../../core/lemmaText';
 import type { Lemma } from '../../core/model';
+import { ArrivalsSection } from '../bridge/ArrivalsSection';
+import { InteractiveLink } from '../bridge/InteractiveLink';
 
 export const SETTING_DRAFTS_PROMPT = 'drafts.prompt';
 /** Data dell'ultimo invio per parola: id → ISO. Impostazione locale, non nel backup dei dati. */
@@ -37,6 +39,7 @@ function issueText(t: TFunction, issue: DraftIssue): string {
 export function DraftsPage() {
   const { t, i18n } = useTranslation();
   const { repo } = useData();
+  const [params] = useSearchParams();
   const { data: items } = useRepoQuery(
     (r) => r.search({ ...DEFAULT_SEARCH, archived: 'active' }),
     [],
@@ -186,6 +189,8 @@ export function DraftsPage() {
         </p>
         <span className="seal bozze-head__seal" data-seal="稿" aria-hidden="true" />
       </div>
+      <ArrivalsSection focus={params.get('vista') === 'arrivi'} />
+
       <p className="muted">{t('drafts.v.intro')}</p>
 
       <div className="box bozze-add">
@@ -286,6 +291,7 @@ export function DraftsPage() {
                   </button>
                 </span>
               )}
+              <InteractiveLink zh={lemma.simplified} variant="icon" />
               <Link
                 to={`/archivio/lemma/${lemma.id}/modifica`}
                 className="icon-button"

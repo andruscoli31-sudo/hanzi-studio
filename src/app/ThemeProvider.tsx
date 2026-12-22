@@ -10,6 +10,7 @@ import {
 import type { ReactNode } from 'react';
 import { applyTheme, readStoredTheme, setTheme as persistTheme } from './theme';
 import type { ThemePreference } from './theme';
+import { onCommonPrefs, shareTheme } from './commonPrefs';
 
 interface ThemeContextValue {
   preference: ThemePreference;
@@ -24,9 +25,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     applyTheme(preference);
   }, [preference]);
+  useEffect(() => onCommonPrefs(() => setPreferenceState(readStoredTheme())), []);
 
   const setPreference = useCallback((pref: ThemePreference) => {
     persistTheme(pref);
+    shareTheme(pref);
     setPreferenceState(pref);
   }, []);
 
