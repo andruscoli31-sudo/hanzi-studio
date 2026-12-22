@@ -107,9 +107,12 @@
   --dur: 220ms;
 
   /* Layout */
-  --nav-height: 4.5rem;
+  /* Spazio occupato dalle barre di sistema quando l'app arriva ai bordi (APK, iPhone); 0 altrove. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --nav-height: calc(4.5rem + var(--safe-bottom));
   --sidebar-width: 15rem;
-  --header-height: 3.75rem;
+  --header-height: calc(3.75rem + var(--safe-top));
 }
 
 /* Tema scuro: segue il sistema se l'utente non ha scelto (nessun data-theme) */
