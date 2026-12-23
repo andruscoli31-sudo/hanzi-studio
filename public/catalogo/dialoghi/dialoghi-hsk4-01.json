@@ -1,0 +1,921 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "dialoghi",
+  "level": 4,
+  "items": [
+    {
+      "id": "dia-hsk4-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "面试",
+        "pinyin": "Miànshì",
+        "it": "Il colloquio di lavoro"
+      },
+      "scenario": {
+        "it": "Una neolaureata fa un colloquio in un’agenzia di viaggi."
+      },
+      "turns": [
+        {
+          "speaker": "Jīnglǐ",
+          "zh": "请坐。我看了你的简历，你是今年毕业的，对吗？",
+          "pinyin": "Qǐng zuò. Wǒ kànle nǐ de jiǎnlì, nǐ shì jīnnián bìyè de, duì ma?",
+          "it": "Si accomodi. Ho letto il Suo curriculum: si è laureata quest’anno, giusto?"
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "对，我的专业是汉语，去年在北京学习了半年。",
+          "pinyin": "Duì, wǒ de zhuānyè shì Hànyǔ, qùnián zài Běijīng xuéxíle bàn nián.",
+          "it": "Sì, in cinese. L’anno scorso ho studiato sei mesi a Pechino."
+        },
+        {
+          "speaker": "Jīnglǐ",
+          "zh": "你没有工作经验，为什么觉得自己适合这份工作？",
+          "pinyin": "Nǐ méiyǒu gōngzuò jīngyàn, wèishénme juéde zìjǐ shìhé zhè fèn gōngzuò?",
+          "it": "Non ha esperienza lavorativa: perché pensa di essere adatta a questo posto?"
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "我当过志愿者，给中国游客当翻译。我既会说汉语，又了解当地的历史。",
+          "pinyin": "Wǒ dāngguo zhìyuànzhě, gěi Zhōngguó yóukè dāng fānyì. Wǒ jì huì shuō Hànyǔ, yòu liǎojiě dāngdì de lìshǐ.",
+          "it": "Ho fatto la volontaria come interprete per turisti cinesi. So il cinese e conosco la storia del posto."
+        },
+        {
+          "speaker": "Jīnglǐ",
+          "zh": "很好。夏季我们特别忙，周末常常要加班，你能接受吗？",
+          "pinyin": "Hěn hǎo. Xiàjì wǒmen tèbié máng, zhōumò chángcháng yào jiābān, nǐ néng jiēshòu ma?",
+          "it": "Bene. D’estate siamo pienissimi e spesso si lavora nel fine settimana. Le va bene?"
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "没问题，只要事先告诉我就行。",
+          "pinyin": "Méi wèntí, zhǐyào shìxiān gàosu wǒ jiù xíng.",
+          "it": "Nessun problema, basta che me lo diciate prima."
+        },
+        {
+          "speaker": "Jīnglǐ",
+          "zh": "你对我们公司有什么疑问吗？",
+          "pinyin": "Nǐ duì wǒmen gōngsī yǒu shénme yíwèn ma?",
+          "it": "Ha qualche domanda sulla nostra azienda?"
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "我想了解一下儿，新职工有没有培训？",
+          "pinyin": "Wǒ xiǎng liǎojiě yíxiàr, xīn zhígōng yǒu méiyǒu péixùn?",
+          "it": "Vorrei sapere se per i nuovi assunti c’è una formazione."
+        },
+        {
+          "speaker": "Jīnglǐ",
+          "zh": "有两周的培训。我们下周三以前回复你。",
+          "pinyin": "Yǒu liǎng zhōu de péixùn. Wǒmen xiàzhōu sān yǐqián huífù nǐ.",
+          "it": "Due settimane. Le faremo sapere entro mercoledì prossimo."
+        }
+      ],
+      "words": [
+        "面试",
+        "简历",
+        "经验",
+        "翻译",
+        "加班"
+      ],
+      "grammarIds": [
+        "gram-ji-you"
+      ],
+      "questions": [
+        {
+          "q": "Che esperienza cita Anna?",
+          "options": [
+            "Un lavoro in albergo",
+            "Il volontariato come interprete",
+            "Un viaggio con gli amici"
+          ],
+          "answer": "Il volontariato come interprete",
+          "why": "我当过志愿者，给中国游客当翻译 wǒ dāngguo zhìyuànzhě, gěi Zhōngguó yóukè dāng fānyì."
+        },
+        {
+          "q": "A quale condizione accetta gli straordinari?",
+          "options": [
+            "Che la avvisino prima",
+            "Che siano pagati il doppio",
+            "Che non siano di domenica"
+          ],
+          "answer": "Che la avvisino prima",
+          "why": "只要事先告诉我就行 zhǐyào shìxiān gàosu wǒ jiù xíng."
+        },
+        {
+          "q": "Quando avrà una risposta?",
+          "options": [
+            "Subito",
+            "Tra due settimane",
+            "Entro mercoledì prossimo"
+          ],
+          "answer": "Entro mercoledì prossimo",
+          "why": "Le due settimane sono la durata della formazione, non dell’attesa."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk4-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "堵车",
+        "pinyin": "Dǔchē",
+        "it": "Nel traffico"
+      },
+      "scenario": {
+        "it": "Due colleghi sono bloccati in taxi mentre vanno in aeroporto."
+      },
+      "turns": [
+        {
+          "speaker": "Xiǎo Wáng",
+          "zh": "司机，还要多长时间？",
+          "pinyin": "Sījī, hái yào duō cháng shíjiān?",
+          "it": "Autista, quanto manca ancora?"
+        },
+        {
+          "speaker": "Sījī",
+          "zh": "前面出了事故，至少还要四十分钟。",
+          "pinyin": "Qiánmiàn chūle shìgù, zhìshǎo hái yào sìshí fēnzhōng.",
+          "it": "C’è stato un incidente più avanti, almeno altri quaranta minuti."
+        },
+        {
+          "speaker": "Xiǎo Wáng",
+          "zh": "四十分钟？那我们的航班一定来不及了！",
+          "pinyin": "Sìshí fēnzhōng? Nà wǒmen de hángbān yídìng láibují le!",
+          "it": "Quaranta minuti? Allora l’aereo lo perdiamo di sicuro!"
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "别着急，我看一看有没有别的办法。",
+          "pinyin": "Bié zháojí, wǒ kàn yi kan yǒu méiyǒu biéde bànfǎ.",
+          "it": "Calma, vedo se c’è un’altra soluzione."
+        },
+        {
+          "speaker": "Xiǎo Wáng",
+          "zh": "早知道就坐地铁了。都怪我。",
+          "pinyin": "Zǎo zhīdào jiù zuò dìtiě le. Dōu guài wǒ.",
+          "it": "Se l’avessi saputo avremmo preso la metropolitana. È colpa mia."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "有了！下午三点有高铁，还有票。高铁站离这儿不远。",
+          "pinyin": "Yǒu le! Xiàwǔ sān diǎn yǒu gāotiě, hái yǒu piào. Gāotiě zhàn lí zhèr bù yuǎn.",
+          "it": "Ecco! Alle tre c’è un treno ad alta velocità con posti liberi. La stazione non è lontana."
+        },
+        {
+          "speaker": "Sījī",
+          "zh": "那我在前面的路口转弯，十分钟就到。",
+          "pinyin": "Nà wǒ zài qiánmiàn de lùkǒu zhuǎnwān, shí fēnzhōng jiù dào.",
+          "it": "Allora giro al prossimo incrocio, in dieci minuti ci siamo."
+        },
+        {
+          "speaker": "Xiǎo Wáng",
+          "zh": "太好了！快买票，不然一会儿就没有了。",
+          "pinyin": "Tài hǎo le! Kuài mǎi piào, bùrán yíhuìr jiù méiyǒu le.",
+          "it": "Benissimo! Compra subito i biglietti, altrimenti tra poco finiscono."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "已经买好了。你看，堵车反而让我们不用坐飞机了，你不是怕坐飞机吗？",
+          "pinyin": "Yǐjīng mǎi hǎo le. Nǐ kàn, dǔchē fǎn'ér ràng wǒmen búyòng zuò fēijī le, nǐ bú shì pà zuò fēijī ma?",
+          "it": "Già fatto. Vedi, il traffico ci ha pure risparmiato l’aereo: non avevi paura di volare?"
+        }
+      ],
+      "words": [
+        "堵车",
+        "航班",
+        "着急",
+        "高铁",
+        "来不及"
+      ],
+      "grammarIds": [
+        "gram-fouze"
+      ],
+      "questions": [
+        {
+          "q": "Perché sono bloccati?",
+          "options": [
+            "Per la pioggia",
+            "Per un incidente",
+            "Per una festa"
+          ],
+          "answer": "Per un incidente",
+          "why": "前面出了事故 qiánmiàn chūle shìgù."
+        },
+        {
+          "q": "Come risolvono?",
+          "options": [
+            "Prendono la metropolitana",
+            "Rinviano il viaggio",
+            "Vanno in treno"
+          ],
+          "answer": "Vanno in treno",
+          "why": "Alle tre c’è un treno e la stazione è vicina."
+        },
+        {
+          "q": "Perché Li Ming scherza alla fine?",
+          "options": [
+            "Xiao Wang ha paura dell’aereo",
+            "Il treno costa meno",
+            "L’autista è simpatico"
+          ],
+          "answer": "Xiao Wang ha paura dell’aereo",
+          "why": "你不是怕坐飞机吗 nǐ bú shì pà zuò fēijī ma."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk4-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "租房子",
+        "pinyin": "Zū fángzi",
+        "it": "Affittare casa"
+      },
+      "scenario": {
+        "it": "Uno studente visita un appartamento con un agente."
+      },
+      "turns": [
+        {
+          "speaker": "Zhōngjiè",
+          "zh": "这就是我跟您说的那套房子，五十平方米，去年刚装修的。",
+          "pinyin": "Zhè jiùshì wǒ gēn nín shuō de nà tào fángzi, wǔshí píngfāng mǐ, qùnián gāng zhuāngxiū de.",
+          "it": "Ecco la casa di cui Le parlavo: cinquanta metri quadrati, ristrutturata l’anno scorso."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "挺舒适的。有暖气吗？",
+          "pinyin": "Tǐng shūshì de. Yǒu nuǎnqì ma?",
+          "it": "È accogliente. C’è il riscaldamento?"
+        },
+        {
+          "speaker": "Zhōngjiè",
+          "zh": "有。您看，这儿还有一个小阳台，早上阳光很好。",
+          "pinyin": "Yǒu. Nín kàn, zhèr hái yǒu yí ge xiǎo yángtái, zǎoshang yángguāng hěn hǎo.",
+          "it": "Sì. Guardi, c’è anche un balconcino: al mattino c’è un bel sole."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "房租一个月多少？",
+          "pinyin": "Fángzū yí ge yuè duōshao?",
+          "it": "Quant’è l’affitto al mese?"
+        },
+        {
+          "speaker": "Zhōngjiè",
+          "zh": "四千五，水费和电费不包括在内。",
+          "pinyin": "Sìqiān wǔ, shuǐ fèi hé diàn fèi bù bāokuò zài nèi.",
+          "it": "Quattromilacinquecento, acqua e luce escluse."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "这差不多是我奖学金的三分之二，有点儿贵。",
+          "pinyin": "Zhè chàbuduō shì wǒ jiǎngxuéjīn de sān fēn zhī èr, yǒudiǎnr guì.",
+          "it": "Sono circa due terzi della mia borsa di studio, è un po’ caro."
+        },
+        {
+          "speaker": "Zhōngjiè",
+          "zh": "如果您住一年，我可以跟房东商量一下儿。",
+          "pinyin": "Rúguǒ nín zhù yì nián, wǒ kěyǐ gēn fángdōng shāngliang yíxiàr.",
+          "it": "Se resta un anno posso parlarne con il proprietario."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "四千的话，我今天就能决定。",
+          "pinyin": "Sìqiān de huà, wǒ jīntiān jiù néng juédìng.",
+          "it": "Per quattromila posso decidere oggi stesso."
+        },
+        {
+          "speaker": "Zhōngjiè",
+          "zh": "好，我现在就给他打电话。",
+          "pinyin": "Hǎo, wǒ xiànzài jiù gěi tā dǎ diànhuà.",
+          "it": "Bene, lo chiamo subito."
+        }
+      ],
+      "words": [
+        "中介",
+        "房租",
+        "阳台",
+        "合同",
+        "装修"
+      ],
+      "grammarIds": [
+        "gram-bei-fenzhi"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa non è compreso nell’affitto?",
+          "options": [
+            "Il riscaldamento",
+            "Acqua e luce",
+            "Il balcone"
+          ],
+          "answer": "Acqua e luce",
+          "why": "水费和电费不包括在内 shuǐ fèi hé diàn fèi bù bāokuò zài nèi."
+        },
+        {
+          "q": "Quanto pesa l’affitto per Marco?",
+          "options": [
+            "La metà della borsa di studio",
+            "Circa due terzi della borsa di studio",
+            "Tutta la borsa di studio"
+          ],
+          "answer": "Circa due terzi della borsa di studio",
+          "why": "差不多是我奖学金的三分之二 chàbuduō shì wǒ jiǎngxuéjīn de sān fēn zhī èr."
+        },
+        {
+          "q": "Che cosa propone Marco?",
+          "options": [
+            "Decidere subito se il prezzo scende",
+            "Dividere la casa",
+            "Pagare un anno in anticipo"
+          ],
+          "answer": "Decidere subito se il prezzo scende",
+          "why": "四千的话，我今天就能决定 sìqiān de huà, wǒ jīntiān jiù néng juédìng."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk4-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "减肥",
+        "pinyin": "Jiǎnféi",
+        "it": "A dieta"
+      },
+      "scenario": {
+        "it": "Due amiche parlano di dieta e di palestra davanti a un dolce."
+      },
+      "turns": [
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "你要不要一块巧克力？",
+          "pinyin": "Nǐ yào bu yào yí kuài qiǎokèlì?",
+          "it": "Vuoi un pezzo di cioccolato?"
+        },
+        {
+          "speaker": "Lìli",
+          "zh": "不要，谢谢，我从今天开始不吃零食了。",
+          "pinyin": "Bú yào, xièxie, wǒ cóng jīntiān kāishǐ bù chī língshí le.",
+          "it": "No, grazie: da oggi basta snack."
+        },
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "你上个月也是这样说的。",
+          "pinyin": "Nǐ shàng ge yuè yě shì zhèyàng shuō de.",
+          "it": "L’hai detto anche il mese scorso."
+        },
+        {
+          "speaker": "Lìli",
+          "zh": "这次不一样，我办了健身中心的会员。",
+          "pinyin": "Zhè cì bù yíyàng, wǒ bànle jiànshēn zhōngxīn de huìyuán.",
+          "it": "Stavolta è diverso, mi sono iscritta in palestra."
+        },
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "真的？去了几次了？",
+          "pinyin": "Zhēnde? Qùle jǐ cì le?",
+          "it": "Davvero? Quante volte ci sei andata?"
+        },
+        {
+          "speaker": "Lìli",
+          "zh": "一次。锻炼以后特别饿，反而吃得更多了。",
+          "pinyin": "Yí cì. Duànliàn yǐhòu tèbié è, fǎn'ér chī de gèng duō le.",
+          "it": "Una. Dopo l’allenamento avevo così fame che ho mangiato di più."
+        },
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "其实你一点儿都不胖。健康比体重重要。",
+          "pinyin": "Qíshí nǐ yìdiǎnr dōu bú pàng. Jiànkāng bǐ tǐzhòng zhòngyào.",
+          "it": "Ma se non sei affatto grassa. La salute conta più del peso."
+        },
+        {
+          "speaker": "Lìli",
+          "zh": "也对。那我们晚饭后一起散步吧，哪怕半个小时也好。",
+          "pinyin": "Yě duì. Nà wǒmen wǎnfàn hòu yìqǐ sànbù ba, nǎpà bàn ge xiǎoshí yě hǎo.",
+          "it": "È vero. Allora facciamo una passeggiata insieme dopo cena, anche solo mezz’ora."
+        },
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "好啊，好习惯就是这样养成的。",
+          "pinyin": "Hǎo a, hǎo xíguàn jiùshì zhèyàng yǎngchéng de.",
+          "it": "Volentieri: è così che si prendono le buone abitudini."
+        }
+      ],
+      "words": [
+        "减肥",
+        "健身",
+        "零食",
+        "锻炼",
+        "养成"
+      ],
+      "grammarIds": [
+        "gram-faner"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa è successo dopo la palestra?",
+          "options": [
+            "Lili ha mangiato di più",
+            "Lili si è fatta male",
+            "Lili è dimagrita"
+          ],
+          "answer": "Lili ha mangiato di più",
+          "why": "反而吃得更多了 fǎn'ér chī de gèng duō le."
+        },
+        {
+          "q": "Che cosa pensa Xiao Li?",
+          "options": [
+            "Che Lili debba dimagrire",
+            "Che conti di più la salute",
+            "Che la palestra sia cara"
+          ],
+          "answer": "Che conti di più la salute",
+          "why": "健康比体重重要 jiànkāng bǐ tǐzhòng zhòngyào."
+        },
+        {
+          "q": "Che cosa decidono?",
+          "options": [
+            "Di passeggiare dopo cena",
+            "Di iscriversi insieme",
+            "Di non mangiare dolci"
+          ],
+          "answer": "Di passeggiare dopo cena",
+          "why": "我们晚饭后一起散步吧 wǒmen wǎnfàn hòu yìqǐ sànbù ba."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk4-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "快递在哪儿？",
+        "pinyin": "Kuàidì zài nǎr?",
+        "it": "Dov’è il mio pacco?"
+      },
+      "scenario": {
+        "it": "Un cliente telefona al servizio di consegne."
+      },
+      "turns": [
+        {
+          "speaker": "Mǎkě",
+          "zh": "您好，我的包裹三天前就应该到了，可是现在还没收到。",
+          "pinyin": "Nín hǎo, wǒ de bāoguǒ sān tiān qián jiù yīnggāi dào le, kěshì xiànzài hái méi shōudào.",
+          "it": "Buongiorno, il mio pacco doveva arrivare tre giorni fa, ma non l’ho ancora ricevuto."
+        },
+        {
+          "speaker": "Yuángōng",
+          "zh": "请告诉我包裹的号码。",
+          "pinyin": "Qǐng gàosu wǒ bāoguǒ de hàomǎ.",
+          "it": "Mi dica il numero del pacco, per favore."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "五八二零三六。",
+          "pinyin": "Wǔ bā èr líng sān liù.",
+          "it": "Cinque, otto, due, zero, tre, sei."
+        },
+        {
+          "speaker": "Yuángōng",
+          "zh": "请等一下儿。系统里说昨天上午已经送到了。",
+          "pinyin": "Qǐng děng yíxiàr. Xìtǒng lǐ shuō zuótiān shàngwǔ yǐjīng sòngdào le.",
+          "it": "Un attimo. Dal sistema risulta consegnato ieri mattina."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "不可能，我昨天整天都在家。",
+          "pinyin": "Bù kěnéng, wǒ zuótiān zhěngtiān dōu zài jiā.",
+          "it": "Impossibile, ieri sono stato in casa tutto il giorno."
+        },
+        {
+          "speaker": "Yuángōng",
+          "zh": "您的地址是公园路十二号三楼吗？",
+          "pinyin": "Nín de dìzhǐ shì Gōngyuán Lù shí'èr hào sān lóu ma?",
+          "it": "Il Suo indirizzo è via del Parco 12, secondo piano?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "不对，是二十号！你们写错了。",
+          "pinyin": "Bú duì, shì èrshí hào! Nǐmen xiě cuò le.",
+          "it": "No, è il 20! Avete scritto sbagliato."
+        },
+        {
+          "speaker": "Yuángōng",
+          "zh": "真对不起。我马上联系快递小伙子，今天晚上以前一定送到。",
+          "pinyin": "Zhēn duìbuqǐ. Wǒ mǎshàng liánxì kuàidì xiǎohuǒzi, jīntiān wǎnshang yǐqián yídìng sòngdào.",
+          "it": "Mi scusi tanto. Avviso subito il corriere, entro stasera glielo consegniamo di sicuro."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "好吧，如果今天还收不到，我就要投诉了。",
+          "pinyin": "Hǎo ba, rúguǒ jīntiān hái shōu bu dào, wǒ jiù yào tóusù le.",
+          "it": "Va bene, ma se oggi non arriva faccio reclamo."
+        }
+      ],
+      "words": [
+        "快递",
+        "地址",
+        "包裹",
+        "号码",
+        "投诉"
+      ],
+      "grammarIds": [],
+      "questions": [
+        {
+          "q": "Qual è il problema?",
+          "options": [
+            "Il pacco si è rotto",
+            "Il numero civico era sbagliato",
+            "Il cliente non era in casa"
+          ],
+          "answer": "Il numero civico era sbagliato",
+          "why": "Il pacco è andato al 12, ma l’indirizzo è il 二十号 èrshí hào."
+        },
+        {
+          "q": "Che cosa promette l’addetta?",
+          "options": [
+            "La consegna entro la sera",
+            "Il rimborso",
+            "Uno sconto"
+          ],
+          "answer": "La consegna entro la sera",
+          "why": "今天晚上以前一定送到 jīntiān wǎnshang yǐqián yídìng sòngdào."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk4-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "谁做家务？",
+        "pinyin": "Shéi zuò jiāwù?",
+        "it": "Chi fa le faccende?"
+      },
+      "scenario": {
+        "it": "Marito e moglie si dividono i lavori di casa."
+      },
+      "turns": [
+        {
+          "speaker": "Qīzi",
+          "zh": "你看，家里真脏，衣服到处都是。",
+          "pinyin": "Nǐ kàn, jiālǐ zhēn zāng, yīfu dàochù dōu shì.",
+          "it": "Guarda che sporco in casa, ci sono vestiti dappertutto."
+        },
+        {
+          "speaker": "Zhàngfu",
+          "zh": "我知道，可是我这周每天都加班，真的没时间。",
+          "pinyin": "Wǒ zhīdào, kěshì wǒ zhè zhōu měi tiān dōu jiābān, zhēnde méi shíjiān.",
+          "it": "Lo so, ma questa settimana ho fatto gli straordinari ogni giorno, davvero non ho tempo."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "我也上班啊。问题不是谁更忙，而是家务应该两个人一起做。",
+          "pinyin": "Wǒ yě shàngbān a. Wèntí bú shì shéi gèng máng, érshì jiāwù yīnggāi liǎng ge rén yìqǐ zuò.",
+          "it": "Anch’io lavoro. Il problema non è chi ha più da fare, è che le faccende vanno fatte in due."
+        },
+        {
+          "speaker": "Zhàngfu",
+          "zh": "你说得对。那我们制订一个计划吧。",
+          "pinyin": "Nǐ shuō de duì. Nà wǒmen zhìdìng yí ge jìhuà ba.",
+          "it": "Hai ragione. Allora facciamo un piano."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "你打扫房间，我做饭，怎么样？",
+          "pinyin": "Nǐ dǎsǎo fángjiān, wǒ zuòfàn, zěnmeyàng?",
+          "it": "Tu pulisci la casa e io cucino, che ne dici?"
+        },
+        {
+          "speaker": "Zhàngfu",
+          "zh": "其实我更喜欢做饭。",
+          "pinyin": "Qíshí wǒ gèng xǐhuan zuòfàn.",
+          "it": "A dire il vero preferisco cucinare."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "你做的菜，不是太咸就是太淡。",
+          "pinyin": "Nǐ zuò de cài, bú shì tài xián jiùshì tài dàn.",
+          "it": "I tuoi piatti sono sempre o troppo salati o insipidi."
+        },
+        {
+          "speaker": "Zhàngfu",
+          "zh": "那正好，多练习就会进步。",
+          "pinyin": "Nà zhènghǎo, duō liànxí jiù huì jìnbù.",
+          "it": "Appunto: con la pratica si migliora."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "好吧，你做饭，我打扫。不过以后少放一点儿盐！",
+          "pinyin": "Hǎo ba, nǐ zuòfàn, wǒ dǎsǎo. Búguò yǐhòu shǎo fàng yìdiǎnr yán!",
+          "it": "Va bene, tu cucini e io pulisco. Però d’ora in poi metti meno sale!"
+        }
+      ],
+      "words": [
+        "家务",
+        "打扫",
+        "加班",
+        "制订",
+        "咸"
+      ],
+      "grammarIds": [
+        "gram-bushi-ershi"
+      ],
+      "questions": [
+        {
+          "q": "Qual è, per la moglie, il vero problema?",
+          "options": [
+            "Il marito guadagna poco",
+            "Le faccende vanno divise",
+            "La casa è troppo grande"
+          ],
+          "answer": "Le faccende vanno divise",
+          "why": "问题不是谁更忙，而是家务应该两个人一起做 wèntí bú shì shéi gèng máng, érshì jiāwù yīnggāi liǎng ge rén yìqǐ zuò."
+        },
+        {
+          "q": "Chi cucinerà?",
+          "options": [
+            "Il marito",
+            "La moglie",
+            "Un giorno ciascuno"
+          ],
+          "answer": "Il marito",
+          "why": "你做饭，我打扫 nǐ zuòfàn, wǒ dǎsǎo."
+        },
+        {
+          "q": "Che difetto hanno i piatti del marito?",
+          "options": [
+            "Sono sempre piccanti",
+            "O troppo sale o troppo poco",
+            "Sono freddi"
+          ],
+          "answer": "O troppo sale o troppo poco",
+          "why": "不是太咸就是太淡 bú shì tài xián jiùshì tài dàn significa «o troppo salati o insipidi»."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk4-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "看病",
+        "pinyin": "Kàn bìng",
+        "it": "Dal medico"
+      },
+      "scenario": {
+        "it": "Una paziente con febbre e mal di pancia va dal medico."
+      },
+      "turns": [
+        {
+          "speaker": "Yīshēng",
+          "zh": "你哪儿不舒服？",
+          "pinyin": "Nǐ nǎr bù shūfu?",
+          "it": "Che disturbi ha?"
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "我从昨天晚上开始肚子疼，还有点儿发烧。",
+          "pinyin": "Wǒ cóng zuótiān wǎnshang kāishǐ dùzi téng, hái yǒudiǎnr fāshāo.",
+          "it": "Da ieri sera ho mal di pancia e anche un po’ di febbre."
+        },
+        {
+          "speaker": "Yīshēng",
+          "zh": "昨天吃了什么特别的东西吗？",
+          "pinyin": "Zuótiān chīle shénme tèbié de dōngxi ma?",
+          "it": "Ieri ha mangiato qualcosa di particolare?"
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "我跟朋友去吃了海鲜，还喝了冰啤酒。",
+          "pinyin": "Wǒ gēn péngyou qù chīle hǎixiān, hái hēle bīng píjiǔ.",
+          "it": "Sono andata con gli amici a mangiare pesce e ho bevuto birra ghiacciata."
+        },
+        {
+          "speaker": "Yīshēng",
+          "zh": "躺下，我检查一下儿。这儿疼吗？",
+          "pinyin": "Tǎng xià, wǒ jiǎnchá yíxiàr. Zhèr téng ma?",
+          "it": "Si sdrai, La visito. Qui fa male?"
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "疼！医生，严重吗？需要打针吗？我从小就怕打针。",
+          "pinyin": "Téng! Yīshēng, yánzhòng ma? Xūyào dǎzhēn ma? Wǒ cóngxiǎo jiù pà dǎzhēn.",
+          "it": "Sì! Dottore, è grave? Serve un’iniezione? Ne ho paura da quando ero piccola."
+        },
+        {
+          "speaker": "Yīshēng",
+          "zh": "不要紧，不用打针。可能是海鲜不新鲜。这种药一天吃三次，饭后吃。",
+          "pinyin": "Búyàojǐn, búyòng dǎzhēn. Kěnéng shì hǎixiān bù xīnxiān. Zhè zhǒng yào yì tiān chī sān cì, fàn hòu chī.",
+          "it": "Niente di grave, niente iniezioni. Forse il pesce non era fresco. Questa medicina va presa tre volte al giorno, dopo i pasti."
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "吃东西要注意什么？",
+          "pinyin": "Chī dōngxi yào zhùyì shénme?",
+          "it": "A che cosa devo stare attenta nel mangiare?"
+        },
+        {
+          "speaker": "Yīshēng",
+          "zh": "这两天别吃辣的和凉的，多喝水。如果还发烧，再来医院。",
+          "pinyin": "Zhè liǎng tiān bié chī là de hé liáng de, duō hē shuǐ. Rúguǒ hái fāshāo, zài lái yīyuàn.",
+          "it": "In questi giorni niente piccante e niente cibi freddi, beva molto. Se la febbre continua, torni in ospedale."
+        }
+      ],
+      "words": [
+        "发烧",
+        "肚子",
+        "检查",
+        "打针",
+        "海鲜"
+      ],
+      "grammarIds": [],
+      "questions": [
+        {
+          "q": "Quale può essere la causa?",
+          "options": [
+            "Il freddo",
+            "Il pesce non fresco",
+            "Il troppo lavoro"
+          ],
+          "answer": "Il pesce non fresco",
+          "why": "可能是海鲜不新鲜 kěnéng shì hǎixiān bù xīnxiān."
+        },
+        {
+          "q": "Quando va presa la medicina?",
+          "options": [
+            "Prima dei pasti",
+            "Tre volte al giorno dopo i pasti",
+            "Solo la sera"
+          ],
+          "answer": "Tre volte al giorno dopo i pasti",
+          "why": "一天吃三次，饭后吃 yì tiān chī sān cì, fàn hòu chī."
+        },
+        {
+          "q": "Quando deve tornare?",
+          "options": [
+            "Se la febbre non passa",
+            "Il giorno dopo",
+            "Fra una settimana"
+          ],
+          "answer": "Se la febbre non passa",
+          "why": "如果还发烧，再来医院 rúguǒ hái fāshāo, zài lái yīyuàn."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk4-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "第一次见父母",
+        "pinyin": "Dì-yī cì jiàn fùmǔ",
+        "it": "Conoscere i genitori"
+      },
+      "scenario": {
+        "it": "Un ragazzo chiede consiglio prima di conoscere i genitori della fidanzata."
+      },
+      "turns": [
+        {
+          "speaker": "Mǎkě",
+          "zh": "周末我要去女朋友家吃饭，第一次见她的父母。",
+          "pinyin": "Zhōumò wǒ yào qù nǚpéngyou jiā chīfàn, dì-yī cì jiàn tā de fùmǔ.",
+          "it": "Nel fine settimana ceno dalla mia ragazza, conosco i suoi per la prima volta."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "紧张吗？礼物准备好了没有？",
+          "pinyin": "Jǐnzhāng ma? Lǐwù zhǔnbèi hǎo le méiyǒu?",
+          "it": "Teso? Il regalo è pronto?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "我想送一个闹钟，既漂亮又实用。",
+          "pinyin": "Wǒ xiǎng sòng yí ge nàozhōng, jì piàoliang yòu shíyòng.",
+          "it": "Pensavo a una sveglia: bella e utile."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "不行！在中国，送钟的含义不好，听起来像跟去世的人告别。",
+          "pinyin": "Bù xíng! Zài Zhōngguó, sòng zhōng de hányì bù hǎo, tīng qǐlai xiàng gēn qùshì de rén gàobié.",
+          "it": "Non si può! In Cina regalare un orologio ha un brutto significato: suona come dire addio a un defunto."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "谢谢你提醒我！那送什么？",
+          "pinyin": "Xièxie nǐ tíxǐng wǒ! Nà sòng shénme?",
+          "it": "Grazie di avermi avvisato! Allora che cosa porto?"
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "茶叶或者水果都可以。不管送什么，都要用两只手拿。",
+          "pinyin": "Cháyè huòzhě shuǐguǒ dōu kěyǐ. Bùguǎn sòng shénme, dōu yào yòng liǎng zhǐ shǒu ná.",
+          "it": "Tè o frutta vanno bene. Qualunque cosa sia, porgila con due mani."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "明白了。他们如果说“不要，不要”，怎么办？",
+          "pinyin": "Míngbai le. Tāmen rúguǒ shuō “bú yào, bú yào”, zěnme bàn?",
+          "it": "Capito. E se dicono «no, no»?"
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "那是习惯，你再送一次就行。还有，不要迟到，说话自然大方一点儿。",
+          "pinyin": "Nà shì xíguàn, nǐ zài sòng yí cì jiù xíng. Hái yǒu, búyào chídào, shuōhuà zìrán dàfang yìdiǎnr.",
+          "it": "È un’usanza, basta che tu insista una volta. E poi non fare tardi e parla in modo naturale e disinvolto."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "我最担心的其实是她妈妈做的菜太多，我吃不完！",
+          "pinyin": "Wǒ zuì dānxīn de qíshí shì tā māma zuò de cài tài duō, wǒ chī bu wán!",
+          "it": "In realtà la mia paura più grande è che sua madre cucini troppo e io non riesca a finire!"
+        }
+      ],
+      "words": [
+        "礼物",
+        "紧张",
+        "茶叶",
+        "迟到",
+        "大方"
+      ],
+      "grammarIds": [
+        "gram-buguan-dou"
+      ],
+      "questions": [
+        {
+          "q": "Perché la sveglia non va bene?",
+          "options": [
+            "Costa troppo",
+            "In cinese ricorda l’addio a un defunto",
+            "Non è utile"
+          ],
+          "answer": "In cinese ricorda l’addio a un defunto",
+          "why": "«Regalare un orologio», 送钟 sòng zhōng, ha lo stesso suono di un’espressione che significa accompagnare un morente."
+        },
+        {
+          "q": "Come va consegnato il regalo?",
+          "options": [
+            "Con due mani",
+            "Alla fine della cena",
+            "Senza dire niente"
+          ],
+          "answer": "Con due mani",
+          "why": "不管送什么，都要用两只手拿 bùguǎn sòng shénme, dōu yào yòng liǎng zhǐ shǒu ná."
+        },
+        {
+          "q": "Che cosa teme di più Marco?",
+          "options": [
+            "Di arrivare tardi",
+            "Di non finire il cibo",
+            "Di parlare male cinese"
+          ],
+          "answer": "Di non finire il cibo",
+          "why": "她妈妈做的菜太多，我吃不完 tā māma zuò de cài tài duō, wǒ chī bu wán."
+        }
+      ]
+    }
+  ]
+}

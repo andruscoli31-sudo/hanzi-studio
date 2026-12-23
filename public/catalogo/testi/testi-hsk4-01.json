@@ -1,0 +1,481 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "testi",
+  "level": 4,
+  "items": [
+    {
+      "id": "txt-hsk4-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "没有手机的一天",
+        "pinyin": "Méiyǒu shǒujī de yì tiān",
+        "it": "Un giorno senza cellulare"
+      },
+      "paragraphs": [
+        {
+          "zh": "上个周末的早上，我的手机突然坏了。",
+          "pinyin": "Shàng ge zhōumò de zǎoshang, wǒ de shǒujī tūrán huài le.",
+          "it": "La mattina dello scorso fine settimana il mio cellulare si è rotto all’improvviso."
+        },
+        {
+          "zh": "我本来要去一个新地方跟朋友见面，可是没有地图，也没法儿联系他。我只好一边走一边问路。一位大爷不但告诉我怎么走，还跟我一起走到了路口。",
+          "pinyin": "Wǒ běnlái yào qù yí ge xīn dìfang gēn péngyou jiànmiàn, kěshì méiyǒu dìtú, yě méifǎr liánxì tā. Wǒ zhǐhǎo yìbiān zǒu yìbiān wèn lù. Yí wèi dàye búdàn gàosu wǒ zěnme zǒu, hái gēn wǒ yìqǐ zǒu dàole lùkǒu.",
+          "it": "Dovevo incontrare un amico in un posto nuovo, ma non avevo la mappa né modo di contattarlo. Non mi è rimasto che camminare chiedendo la strada. Un anziano signore non solo mi ha spiegato come andare, ma mi ha accompagnato fino all’incrocio."
+        },
+        {
+          "zh": "我迟到了二十分钟，朋友却没有生气。吃饭的时候，我没有看微信，也没有给菜拍照，我们谈了整整三个小时。",
+          "pinyin": "Wǒ chídàole èrshí fēnzhōng, péngyou què méiyǒu shēngqì. Chīfàn de shíhou, wǒ méiyǒu kàn Wēixìn, yě méiyǒu gěi cài pāizhào, wǒmen tánle zhěngzhěng sān ge xiǎoshí.",
+          "it": "Sono arrivato con venti minuti di ritardo, eppure il mio amico non si è arrabbiato. A tavola non ho guardato WeChat e non ho fotografato i piatti: abbiamo parlato per ben tre ore."
+        },
+        {
+          "zh": "晚上回到家，我觉得特别轻松。以前我总以为自己离不开手机，其实，是手机离不开我。",
+          "pinyin": "Wǎnshang huídào jiā, wǒ juéde tèbié qīngsōng. Yǐqián wǒ zǒng yǐwéi zìjǐ líbukāi shǒujī, qíshí, shì shǒujī líbukāi wǒ.",
+          "it": "La sera, a casa, mi sentivo particolarmente leggero. Avevo sempre creduto di non poter fare a meno del cellulare; in realtà è il cellulare che non può fare a meno di me."
+        }
+      ],
+      "words": [
+        "手机",
+        "离不开",
+        "地图",
+        "只好",
+        "轻松"
+      ],
+      "grammarIds": [
+        "gram-faner"
+      ],
+      "questions": [
+        {
+          "q": "Come ha trovato la strada?",
+          "options": [
+            "Con una mappa di carta",
+            "Chiedendo ai passanti",
+            "Telefonando all’amico"
+          ],
+          "answer": "Chiedendo ai passanti",
+          "why": "我只好一边走一边问路 wǒ zhǐhǎo yìbiān zǒu yìbiān wèn lù."
+        },
+        {
+          "q": "Come è andato il pranzo con l’amico?",
+          "options": [
+            "Hanno parlato a lungo",
+            "L’amico era arrabbiato",
+            "È durato poco"
+          ],
+          "answer": "Hanno parlato a lungo",
+          "why": "我们谈了整整三个小时 wǒmen tánle zhěngzhěng sān ge xiǎoshí."
+        },
+        {
+          "q": "Che cosa ha capito alla fine?",
+          "options": [
+            "Che deve comprare un cellulare nuovo",
+            "Che senza cellulare si vive bene",
+            "Che gli amici sono sempre in ritardo"
+          ],
+          "answer": "Che senza cellulare si vive bene",
+          "why": "Si sentiva leggero: 其实，是手机离不开我 qíshí, shì shǒujī líbukāi wǒ è un modo scherzoso di dirlo."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk4-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "卖伞的老人",
+        "pinyin": "Mài sǎn de lǎorén",
+        "it": "Il venditore di ombrelli"
+      },
+      "paragraphs": [
+        {
+          "zh": "我家附近的地铁站门口，常常有一位卖伞的老人。他卖的伞很简单，但是质量不错，一把只要二十元。",
+          "pinyin": "Wǒ jiā fùjìn de dìtiězhàn ménkǒu, chángcháng yǒu yí wèi mài sǎn de lǎorén. Tā mài de sǎn hěn jiǎndān, dànshì zhìliàng búcuò, yì bǎ zhǐyào èrshí yuán.",
+          "it": "All’ingresso della metropolitana vicino a casa mia c’è spesso un anziano che vende ombrelli. Sono semplici ma di buona qualità, e costano solo venti yuan."
+        },
+        {
+          "zh": "有一天突然下起了大雨，很多人都没带伞。旁边的商店马上把伞的价格提高了一倍，老人却还是卖二十元。我问他：“现在大家都需要伞，您为什么不多卖一点儿钱？”",
+          "pinyin": "Yǒu yì tiān tūrán xià qǐle dà yǔ, hěn duō rén dōu méi dài sǎn. Pángbiān de shāngdiàn mǎshàng bǎ sǎn de jiàgé tígāole yí bèi, lǎorén què háishi mài èrshí yuán. Wǒ wèn tā: “Xiànzài dàjiā dōu xūyào sǎn, nín wèishénme bù duō mài yìdiǎnr qián?”",
+          "it": "Un giorno si mise a piovere forte all’improvviso e molti erano senza ombrello. Il negozio accanto raddoppiò subito il prezzo, ma l’anziano continuò a venderli a venti yuan. Gli chiesi: «Adesso l’ombrello serve a tutti: perché non li vende a un po’ di più?»."
+        },
+        {
+          "zh": "老人笑着说：“下雨的时候，人家有困难。有困难的时候提高价格，那不是做生意，而是伤害人。”",
+          "pinyin": "Lǎorén xiàozhe shuō: “Xiàyǔ de shíhou, rénjia yǒu kùnnan. Yǒu kùnnan de shíhou tígāo jiàgé, nà bú shì zuò shēngyi, érshì shānghài rén.”",
+          "it": "Lui rispose sorridendo: «Quando piove la gente è in difficoltà. Alzare il prezzo a chi è in difficoltà non è fare affari, è fargli del male»."
+        },
+        {
+          "zh": "从此，不管下雨不下雨，我都在他那儿买东西。我家现在已经有七把伞了。",
+          "pinyin": "Cóngcǐ, bùguǎn xiàyǔ bu xiàyǔ, wǒ dōu zài tā nàr mǎi dōngxi. Wǒ jiā xiànzài yǐjīng yǒu qī bǎ sǎn le.",
+          "it": "Da allora, che piova o no, compro sempre qualcosa da lui. A casa ormai ho sette ombrelli."
+        }
+      ],
+      "words": [
+        "伞",
+        "下雨",
+        "价格",
+        "伤害",
+        "从此"
+      ],
+      "grammarIds": [
+        "gram-que"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa fa il negozio quando piove?",
+          "options": [
+            "Regala gli ombrelli",
+            "Raddoppia il prezzo",
+            "Chiude"
+          ],
+          "answer": "Raddoppia il prezzo",
+          "why": "把伞的价格提高了一倍 bǎ sǎn de jiàgé tígāole yí bèi."
+        },
+        {
+          "q": "Perché l’anziano non alza il prezzo?",
+          "options": [
+            "Non vuole approfittare di chi è in difficoltà",
+            "Ha troppi ombrelli",
+            "Non sa fare i conti"
+          ],
+          "answer": "Non vuole approfittare di chi è in difficoltà",
+          "why": "Per lui sarebbe 伤害人 shānghài rén."
+        },
+        {
+          "q": "Perché chi racconta ha sette ombrelli?",
+          "options": [
+            "Li perde sempre",
+            "Li rivende",
+            "Compra dall’anziano per stima"
+          ],
+          "answer": "Compra dall’anziano per stima",
+          "why": "不管下雨不下雨，我都在他那儿买东西 bùguǎn xiàyǔ bu xiàyǔ, wǒ dōu zài tā nàr mǎi dōngxi."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk4-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "写错的名字",
+        "pinyin": "Xiě cuò de míngzi",
+        "it": "Il nome sbagliato"
+      },
+      "paragraphs": [
+        {
+          "zh": "我刚开始工作的时候，经理让我给一位重要的客人准备会议材料。我检查了三遍数据，却没有注意到一个小细节：我把客人的名字写错了。",
+          "pinyin": "Wǒ gāng kāishǐ gōngzuò de shíhou, jīnglǐ ràng wǒ gěi yí wèi zhòngyào de kèrén zhǔnbèi huìyì cáiliào. Wǒ jiǎnchále sān biàn shùjù, què méiyǒu zhùyì dào yí ge xiǎo xìjié: wǒ bǎ kèrén de míngzi xiě cuò le.",
+          "it": "Quando avevo appena cominciato a lavorare, il direttore mi chiese di preparare i materiali per la riunione con un ospite importante. Controllai i dati tre volte, ma non mi accorsi di un piccolo dettaglio: avevo sbagliato a scrivere il nome dell’ospite."
+        },
+        {
+          "zh": "客人看到自己的名字，没有说话，只是从口袋里拿出一张名片，放在我面前。我的脸马上红了。",
+          "pinyin": "Kèrén kàndào zìjǐ de míngzi, méiyǒu shuōhuà, zhǐshì cóng kǒudài lǐ ná chū yì zhāng míngpiàn, fàng zài wǒ miànqián. Wǒ de liǎn mǎshàng hóng le.",
+          "it": "L’ospite vide il suo nome e non disse nulla: tirò fuori dalla tasca un biglietto da visita e lo posò davanti a me. Diventai subito rosso."
+        },
+        {
+          "zh": "我再三说对不起，他却笑了：“不要紧，我年轻的时候，曾把总理的名字写错过。”大家都笑了起来，会议开得非常顺利。",
+          "pinyin": "Wǒ zàisān shuō duìbuqǐ, tā què xiào le: “Búyàojǐn, wǒ niánqīng de shíhou, céng bǎ zǒnglǐ de míngzi xiě cuòguo.” Dàjiā dōu xiàole qǐlai, huìyì kāi de fēicháng shùnlì.",
+          "it": "Chiesi scusa più e più volte, ma lui sorrise: «Non importa, da giovane una volta ho sbagliato il nome del primo ministro». Risero tutti e la riunione andò benissimo."
+        },
+        {
+          "zh": "那张名片我保存到现在。它提醒我两件事：工作要细致，对别人的错误要大方。",
+          "pinyin": "Nà zhāng míngpiàn wǒ bǎocún dào xiànzài. Tā tíxǐng wǒ liǎng jiàn shì: gōngzuò yào xìzhì, duì biéren de cuòwù yào dàfang.",
+          "it": "Conservo ancora quel biglietto. Mi ricorda due cose: di essere accurato nel lavoro e generoso con gli errori degli altri."
+        }
+      ],
+      "words": [
+        "名字",
+        "会议",
+        "名片",
+        "细节",
+        "再三"
+      ],
+      "grammarIds": [
+        "gram-ba-cheng"
+      ],
+      "questions": [
+        {
+          "q": "Che errore aveva fatto?",
+          "options": [
+            "Aveva sbagliato i dati",
+            "Aveva sbagliato il nome dell’ospite",
+            "Era arrivato in ritardo"
+          ],
+          "answer": "Aveva sbagliato il nome dell’ospite",
+          "why": "我把客人的名字写错了 wǒ bǎ kèrén de míngzi xiě cuò le."
+        },
+        {
+          "q": "Come ha reagito l’ospite?",
+          "options": [
+            "Se n’è andato",
+            "Ha protestato con il direttore",
+            "Ha raccontato un suo errore da giovane"
+          ],
+          "answer": "Ha raccontato un suo errore da giovane",
+          "why": "我年轻的时候，曾把总理的名字写错过 wǒ niánqīng de shíhou, céng bǎ zǒnglǐ de míngzi xiě cuòguo."
+        },
+        {
+          "q": "Che cosa ricorda il biglietto a chi racconta?",
+          "options": [
+            "Precisione e indulgenza",
+            "Il nome dell’ospite",
+            "La data della riunione"
+          ],
+          "answer": "Precisione e indulgenza",
+          "why": "工作要细致，对别人的错误要大方 gōngzuò yào xìzhì, duì biéren de cuòwù yào dàfang."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk4-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "会说话的动作",
+        "pinyin": "Huì shuōhuà de dòngzuò",
+        "it": "I gesti che parlano"
+      },
+      "paragraphs": [
+        {
+          "zh": "我们常常以为，动作的意思在世界各地都一样。其实不是这样。",
+          "pinyin": "Wǒmen chángcháng yǐwéi, dòngzuò de yìsi zài shìjiè gèdì dōu yíyàng. Qíshí bú shì zhèyàng.",
+          "it": "Spesso crediamo che i gesti significhino la stessa cosa in tutto il mondo. In realtà non è così."
+        },
+        {
+          "zh": "比如，意大利人说话时喜欢用手。对于意大利人来说，这是很自然的事，可是有些外国朋友看到以后，以为他们在吵架。",
+          "pinyin": "Bǐrú, Yìdàlì rén shuōhuà shí xǐhuan yòng shǒu. Duìyú Yìdàlì rén lái shuō, zhè shì hěn zìrán de shì, kěshì yǒuxiē wàiguó péngyou kàndào yǐhòu, yǐwéi tāmen zài chǎojià.",
+          "it": "Gli italiani, per esempio, amano usare le mani quando parlano. Per loro è una cosa del tutto naturale, ma alcuni amici stranieri, vedendoli, credono che stiano litigando."
+        },
+        {
+          "zh": "数字也有不同的动作。在中国，人们用一只手就能从一数到十。有一次我在市场买苹果，老板给我看了两个手指，我以为是“二”，给了他两元，他却摇头。原来，那是“八”！",
+          "pinyin": "Shùzì yě yǒu bùtóng de dòngzuò. Zài Zhōngguó, rénmen yòng yì zhǐ shǒu jiù néng cóng yī shǔ dào shí. Yǒu yí cì wǒ zài shìchǎng mǎi píngguǒ, lǎobǎn gěi wǒ kànle liǎng ge shǒuzhǐ, wǒ yǐwéi shì “èr”, gěile tā liǎng yuán, tā què yáo tóu. Yuánlái, nà shì “bā”!",
+          "it": "Anche per i numeri i gesti cambiano. In Cina con una sola mano si conta da uno a dieci. Una volta, al mercato, compravo delle mele: il venditore mi mostrò due dita, io pensai «due» e gli diedi due yuan, ma lui scosse la testa. Era un «otto»!"
+        },
+        {
+          "zh": "学一种语言，不只要学词汇和语法，还要学怎么看。关于动作，没有比生活更好的老师了。",
+          "pinyin": "Xué yì zhǒng yǔyán, bù zhǐ yào xué cíhuì hé yǔfǎ, hái yào xué zěnme kàn. Guānyú dòngzuò, méiyǒu bǐ shēnghuó gèng hǎo de lǎoshī le.",
+          "it": "Studiare una lingua non vuol dire solo imparare lessico e grammatica, ma anche imparare a guardare. Quanto ai gesti, non c’è maestro migliore della vita."
+        }
+      ],
+      "words": [
+        "动作",
+        "摇",
+        "词汇",
+        "语法",
+        "语言"
+      ],
+      "grammarIds": [
+        "gram-duiyu-guanyu"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa pensano alcuni stranieri degli italiani che gesticolano?",
+          "options": [
+            "Che siano allegri",
+            "Che stiano litigando",
+            "Che ballino"
+          ],
+          "answer": "Che stiano litigando",
+          "why": "以为他们在吵架 yǐwéi tāmen zài chǎojià."
+        },
+        {
+          "q": "Che cosa indicava il gesto con due dita?",
+          "options": [
+            "Due",
+            "Otto",
+            "Dieci"
+          ],
+          "answer": "Otto",
+          "why": "原来，那是“八” yuánlái, nà shì “bā”: in Cina l’otto si fa con pollice e indice."
+        },
+        {
+          "q": "Qual è l’idea centrale del testo?",
+          "options": [
+            "Anche i gesti fanno parte di una lingua",
+            "I numeri cinesi sono facili",
+            "Al mercato bisogna trattare"
+          ],
+          "answer": "Anche i gesti fanno parte di una lingua",
+          "why": "不只要学词汇和语法，还要学怎么看 bù zhǐ yào xué cíhuì hé yǔfǎ, hái yào xué zěnme kàn."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk4-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "奶奶的日历",
+        "pinyin": "Nǎinai de rìlì",
+        "it": "Il calendario della nonna"
+      },
+      "paragraphs": [
+        {
+          "zh": "奶奶的房间里挂着一本旧日历。日历上的时间早已过去了，可是谁也不能把它拿走。",
+          "pinyin": "Nǎinai de fángjiān lǐ guàzhe yì běn jiù rìlì. Rìlì shàng de shíjiān zǎoyǐ guòqù le, kěshì shéi yě bù néng bǎ tā ná zǒu.",
+          "it": "Nella stanza della nonna è appeso un vecchio calendario. Le date sono passate da un pezzo, ma nessuno può portarlo via."
+        },
+        {
+          "zh": "我小时候问过她为什么，她总是说：“这是秘密。”去年冬天，奶奶生病住院，让我回家帮她拿眼镜。我看到日历掉在地上，后面写满了小字。",
+          "pinyin": "Wǒ xiǎo shíhou wènguo tā wèishénme, tā zǒngshì shuō: “Zhè shì mìmì.” Qùnián dōngtiān, nǎinai shēngbìng zhùyuàn, ràng wǒ huíjiā bāng tā ná yǎnjìng. Wǒ kàndào rìlì diào zài dìshang, hòumian xiě mǎnle xiǎo zì.",
+          "it": "Da piccolo le chiedevo perché, e lei rispondeva sempre: «È un segreto». L’inverno scorso, ricoverata in ospedale, mi mandò a casa a prenderle gli occhiali. Il calendario era caduto per terra: il retro era pieno di piccole scritte."
+        },
+        {
+          "zh": "“三月五号，孙子会走路了。”“六月一号，孙子第一次叫奶奶。”每一页都是关于我的。",
+          "pinyin": "“Sān yuè wǔ hào, sūnzi huì zǒulù le.” “Liù yuè yí hào, sūnzi dì-yī cì jiào nǎinai.” Měi yí yè dōu shì guānyú wǒ de.",
+          "it": "«5 marzo: il nipotino cammina». «1 giugno: il nipotino ha detto nonna per la prima volta». Ogni pagina parlava di me."
+        },
+        {
+          "zh": "我没有告诉奶奶我看到了。但是现在，我每个周末都去看她。上周我送了她一本新日历，第一页上写着：“今天，奶奶出院了。”",
+          "pinyin": "Wǒ méiyǒu gàosu nǎinai wǒ kàndào le. Dànshì xiànzài, wǒ měi ge zhōumò dōu qù kàn tā. Shàngzhōu wǒ sòngle tā yì běn xīn rìlì, dì-yī yè shàng xiězhe: “Jīntiān, nǎinai chūyuàn le.”",
+          "it": "Non ho detto alla nonna di averlo visto. Ma ora vado a trovarla ogni fine settimana. La settimana scorsa le ho regalato un calendario nuovo; sulla prima pagina c’è scritto: «Oggi la nonna è uscita dall’ospedale»."
+        }
+      ],
+      "words": [
+        "日历",
+        "奶奶",
+        "秘密",
+        "眼镜",
+        "孙子"
+      ],
+      "grammarIds": [
+        "gram-ji-you"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa c’era sul retro del calendario?",
+          "options": [
+            "Ricette",
+            "Indirizzi",
+            "Ricordi del nipote bambino"
+          ],
+          "answer": "Ricordi del nipote bambino",
+          "why": "每一页都是关于我的 měi yí yè dōu shì guānyú wǒ de."
+        },
+        {
+          "q": "Come lo ha scoperto?",
+          "options": [
+            "La nonna glielo ha mostrato",
+            "Era andato a prenderle gli occhiali",
+            "Voleva buttarlo"
+          ],
+          "answer": "Era andato a prenderle gli occhiali",
+          "why": "让我回家帮她拿眼镜 ràng wǒ huíjiā bāng tā ná yǎnjìng."
+        },
+        {
+          "q": "Che cosa fa il nipote alla fine?",
+          "options": [
+            "Regala un calendario e comincia a scriverci",
+            "Butta il vecchio calendario",
+            "Racconta il segreto a tutti"
+          ],
+          "answer": "Regala un calendario e comincia a scriverci",
+          "why": "Sulla prima pagina ha scritto 今天，奶奶出院了 jīntiān, nǎinai chūyuàn le."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk4-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "垃圾去哪儿了？",
+        "pinyin": "Lājī qù nǎr le?",
+        "it": "Dove finiscono i rifiuti?"
+      },
+      "paragraphs": [
+        {
+          "zh": "你有没有统计过，自己一天用多少塑料？",
+          "pinyin": "Nǐ yǒu méiyǒu tǒngjìguo, zìjǐ yì tiān yòng duōshao sùliào?",
+          "it": "Hai mai contato quanta plastica usi in un giorno?"
+        },
+        {
+          "zh": "我做了一个小测试。早上喝酸奶，一个塑料杯子；中午买午饭，两个塑料袋；下午喝奶茶，还有一根吸管。一天下来，竟然有十二件！更让人吃惊的是，其中四分之三我只用了几分钟。",
+          "pinyin": "Wǒ zuòle yí ge xiǎo cèshì. Zǎoshang hē suānnǎi, yí ge sùliào bēizi; zhōngwǔ mǎi wǔfàn, liǎng ge sùliàodài; xiàwǔ hē nǎichá, hái yǒu yì gēn xīguǎn. Yì tiān xiàlai, jìngrán yǒu shí'èr jiàn! Gèng ràng rén chījīng de shì, qízhōng sì fēn zhī sān wǒ zhǐ yòngle jǐ fēnzhōng.",
+          "it": "Ho fatto un piccolo esperimento. La mattina lo yogurt, un vasetto di plastica; a mezzogiorno il pranzo da asporto, due sacchetti; il pomeriggio il tè al latte, più una cannuccia. In un giorno, incredibile, dodici pezzi! E la cosa più sorprendente è che tre quarti li ho usati solo per pochi minuti."
+        },
+        {
+          "zh": "于是我给自己定了三条规则：出去时带自己的杯子；买东西带包；能不要的塑料就不要。第一周很不习惯，常常忘。一个月以后，我的垃圾减少了一半。",
+          "pinyin": "Yúshì wǒ gěi zìjǐ dìngle sān tiáo guīzé: chūqù shí dài zìjǐ de bēizi; mǎi dōngxi dài bāo; néng bú yào de sùliào jiù bú yào. Dì-yī zhōu hěn bù xíguàn, chángcháng wàng. Yí ge yuè yǐhòu, wǒ de lājī jiǎnshǎole yíbàn.",
+          "it": "Così mi sono dato tre regole: uscire con la mia tazza; fare la spesa con la mia borsa; rifiutare la plastica che si può evitare. La prima settimana è stata dura, me ne dimenticavo spesso. Dopo un mese i miei rifiuti si erano dimezzati."
+        },
+        {
+          "zh": "一个人的影响很小，不过，如果每个人每天少用一个塑料袋，那就不是小事了。",
+          "pinyin": "Yí ge rén de yǐngxiǎng hěn xiǎo, búguò, rúguǒ měi ge rén měi tiān shǎo yòng yí ge sùliàodài, nà jiù bú shì xiǎo shì le.",
+          "it": "L’effetto di una sola persona è piccolo; ma se ognuno usasse un sacchetto in meno al giorno, non sarebbe più una piccola cosa."
+        }
+      ],
+      "words": [
+        "垃圾",
+        "塑料袋",
+        "减少",
+        "塑料",
+        "环保"
+      ],
+      "grammarIds": [
+        "gram-bei-fenzhi"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa l’ha sorpreso di più?",
+          "options": [
+            "Il costo della plastica",
+            "L’averla usata quasi tutta per pochi minuti",
+            "Il peso dei rifiuti"
+          ],
+          "answer": "L’averla usata quasi tutta per pochi minuti",
+          "why": "其中四分之三我只用了几分钟 qízhōng sì fēn zhī sān wǒ zhǐ yòngle jǐ fēnzhōng."
+        },
+        {
+          "q": "Qual è una delle sue regole?",
+          "options": [
+            "Non bere più tè al latte",
+            "Portare con sé la propria tazza",
+            "Pagare i sacchetti"
+          ],
+          "answer": "Portare con sé la propria tazza",
+          "why": "带自己的杯子 dài zìjǐ de bēizi."
+        },
+        {
+          "q": "Che risultato ha ottenuto in un mese?",
+          "options": [
+            "La metà dei rifiuti",
+            "Tre quarti di rifiuti in meno",
+            "Nessuno"
+          ],
+          "answer": "La metà dei rifiuti",
+          "why": "我的垃圾减少了一半 wǒ de lājī jiǎnshǎole yíbàn."
+        }
+      ]
+    }
+  ]
+}
