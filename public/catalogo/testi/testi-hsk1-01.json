@@ -120,6 +120,325 @@
           "why": "我九点就睡了 wǒ jiǔ diǎn jiù shuì le: con 就 jiù si sottolinea che è successo presto."
         }
       ]
+    },
+    {
+      "id": "txt-hsk1-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "我的房间",
+        "pinyin": "Wǒ de fángjiān",
+        "it": "La mia stanza"
+      },
+      "paragraphs": [
+        {
+          "zh": "我的房间在二楼。房间不大，里边有一个床、一个桌子和很多书。",
+          "pinyin": "Wǒ de fángjiān zài èr lóu. Fángjiān bú dà, lǐbian yǒu yí ge chuáng, yí ge zhuōzi hé hěn duō shū.",
+          "it": "La mia stanza è al secondo piano. Non è grande: ci sono un letto, un tavolo e molti libri."
+        },
+        {
+          "zh": "桌子在床的左边。桌子上有电脑和两本汉语课本。我晚上在这儿学习。",
+          "pinyin": "Zhuōzi zài chuáng de zuǒbian. Zhuōzi shàng yǒu diànnǎo hé liǎng běn Hànyǔ kèběn. Wǒ wǎnshang zài zhèr xuéxí.",
+          "it": "Il tavolo è a sinistra del letto. Sopra ci sono il computer e due libri di cinese. La sera studio qui."
+        },
+        {
+          "zh": "我最喜欢早上。打开门，就看见外边的树和花。",
+          "pinyin": "Wǒ zuì xǐhuan zǎoshang. Dǎkāi mén, jiù kànjiàn wàibian de shù hé huā.",
+          "it": "Il momento che preferisco è la mattina: apro la porta e vedo gli alberi e i fiori."
+        }
+      ],
+      "words": [
+        "房间",
+        "床",
+        "桌子",
+        "书",
+        "花"
+      ],
+      "grammarIds": [
+        "gram-you-zai"
+      ],
+      "questions": [
+        {
+          "q": "Dove si trova il tavolo?",
+          "options": [
+            "A sinistra del letto",
+            "A destra del letto",
+            "Davanti alla porta"
+          ],
+          "answer": "A sinistra del letto",
+          "why": "桌子在床的左边 zhuōzi zài chuáng de zuǒbian."
+        },
+        {
+          "q": "Quando studia l’autore?",
+          "options": [
+            "La mattina",
+            "Il pomeriggio",
+            "La sera"
+          ],
+          "answer": "La sera",
+          "why": "我晚上在这儿学习 wǒ wǎnshang zài zhèr xuéxí. La mattina è il momento che preferisce, ma non per studiare."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk1-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "奶奶学上网",
+        "pinyin": "Nǎinai xué shàngwǎng",
+        "it": "La nonna impara a usare internet"
+      },
+      "paragraphs": [
+        {
+          "zh": "我奶奶今年七十岁。去年爸爸给她买了一个手机，她不会用。",
+          "pinyin": "Wǒ nǎinai jīnnián qīshí suì. Qùnián bàba gěi tā mǎile yí ge shǒujī, tā bú huì yòng.",
+          "it": "Mia nonna ha settant’anni. L’anno scorso papà le ha comprato un cellulare, ma lei non lo sapeva usare."
+        },
+        {
+          "zh": "我教她打电话、看天气、在网上听歌。她学的时候很认真，都写在本子上。",
+          "pinyin": "Wǒ jiāo tā dǎ diànhuà, kàn tiānqì, zài wǎngshàng tīng gē. Tā xué de shíhou hěn rènzhēn, dōu xiě zài běnzi shàng.",
+          "it": "Le ho insegnato a telefonare, a guardare il meteo e ad ascoltare canzoni online. Mentre imparava era molto attenta e scriveva tutto sul quaderno."
+        },
+        {
+          "zh": "现在她有很多网友，常常跟他们说话。昨天她问我：“你怎么不给我打电话？”",
+          "pinyin": "Xiànzài tā yǒu hěn duō wǎngyǒu, chángcháng gēn tāmen shuōhuà. Zuótiān tā wèn wǒ: “Nǐ zěnme bù gěi wǒ dǎ diànhuà?”",
+          "it": "Adesso ha molti amici online e parla spesso con loro. Ieri mi ha chiesto: «Perché non mi telefoni mai?»"
+        }
+      ],
+      "words": [
+        "奶奶",
+        "手机",
+        "教",
+        "学",
+        "上网",
+        "高兴"
+      ],
+      "grammarIds": [],
+      "questions": [
+        {
+          "q": "Come ha imparato la nonna?",
+          "options": [
+            "Prendendo appunti su un quaderno",
+            "Guardando la TV",
+            "Andando a un corso"
+          ],
+          "answer": "Prendendo appunti su un quaderno",
+          "why": "Il testo dice 都写在本子上 dōu xiě zài běnzi shàng, «scriveva tutto sul quaderno»."
+        },
+        {
+          "q": "Chi le ha comprato il cellulare?",
+          "options": [
+            "L’autore",
+            "Il papà dell’autore",
+            "Un amico online"
+          ],
+          "answer": "Il papà dell’autore",
+          "why": "去年爸爸给她买了一个手机 qùnián bàba gěi tā mǎile yí ge shǒujī."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk1-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "星期天",
+        "pinyin": "Xīngqītiān",
+        "it": "Domenica"
+      },
+      "paragraphs": [
+        {
+          "zh": "星期天我不用上班，九点半起床。外边在下雨，天气有些冷。",
+          "pinyin": "Xīngqītiān wǒ búyòng shàngbān, jiǔ diǎn bàn qǐchuáng. Wàibian zài xiàyǔ, tiānqì yǒuxiē lěng.",
+          "it": "La domenica non lavoro e mi alzo alle nove e mezza. Fuori piove e fa un po’ freddo."
+        },
+        {
+          "zh": "中午我跟姐姐去商场。她想买衣服，我想买书。我们走了三个小时，她买了很多，我没买。",
+          "pinyin": "Zhōngwǔ wǒ gēn jiějie qù shāngchǎng. Tā xiǎng mǎi yīfu, wǒ xiǎng mǎi shū. Wǒmen zǒule sān ge xiǎoshí, tā mǎile hěn duō, wǒ méi mǎi.",
+          "it": "A mezzogiorno vado al centro commerciale con mia sorella. Lei vuole comprare vestiti, io un libro. Camminiamo per tre ore: lei compra un sacco di cose, io niente."
+        },
+        {
+          "zh": "回到家，我们都累了，也饿了。姐姐做了面条儿，非常好吃。",
+          "pinyin": "Huídào jiā, wǒmen dōu lèi le, yě è le. Jiějie zuòle miàntiáor, fēicháng hǎochī.",
+          "it": "Tornate a casa siamo stanche e affamate. Mia sorella prepara gli spaghetti: buonissimi."
+        }
+      ],
+      "words": [
+        "星期天",
+        "起床",
+        "商场",
+        "面条儿",
+        "累"
+      ],
+      "grammarIds": [
+        "le"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa compra chi racconta?",
+          "options": [
+            "Un libro",
+            "Dei vestiti",
+            "Niente"
+          ],
+          "answer": "Niente",
+          "why": "她买了很多，我没买 tā mǎile hěn duō, wǒ méi mǎi."
+        },
+        {
+          "q": "Chi cucina?",
+          "options": [
+            "La sorella",
+            "Chi racconta",
+            "Mangiano fuori"
+          ],
+          "answer": "La sorella",
+          "why": "姐姐做了面条儿 jiějie zuòle miàntiáor."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk1-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "坐火车去北京",
+        "pinyin": "Zuò huǒchē qù Běijīng",
+        "it": "In treno a Pechino"
+      },
+      "paragraphs": [
+        {
+          "zh": "去年我是坐火车去北京的。火车早上七点出站，下午一点到北京。",
+          "pinyin": "Qùnián wǒ shì zuò huǒchē qù Běijīng de. Huǒchē zǎoshang qī diǎn chū zhàn, xiàwǔ yì diǎn dào Běijīng.",
+          "it": "L’anno scorso sono andato a Pechino in treno. Il treno è partito alle sette di mattina ed è arrivato all’una del pomeriggio."
+        },
+        {
+          "zh": "我旁边坐着一个老人。他问我是哪个国家的人，还请我吃水果。我们说了很多话。",
+          "pinyin": "Wǒ pángbiān zuòzhe yí ge lǎorén. Tā wèn wǒ shì nǎge guójiā de rén, hái qǐng wǒ chī shuǐguǒ. Wǒmen shuōle hěn duō huà.",
+          "it": "Accanto a me era seduto un anziano. Mi ha chiesto di che paese fossi e mi ha offerto della frutta. Abbiamo parlato molto."
+        },
+        {
+          "zh": "到了北京，他说：“你的汉语很好！”我非常高兴。",
+          "pinyin": "Dàole Běijīng, tā shuō: “Nǐ de Hànyǔ hěn hǎo!” Wǒ fēicháng gāoxìng.",
+          "it": "All’arrivo a Pechino mi ha detto: «Il tuo cinese è ottimo!». Ero felicissimo."
+        }
+      ],
+      "words": [
+        "火车",
+        "北京",
+        "站",
+        "到",
+        "朋友"
+      ],
+      "grammarIds": [
+        "gram-shi-de"
+      ],
+      "questions": [
+        {
+          "q": "Quante ore dura il viaggio?",
+          "options": [
+            "Cinque",
+            "Sei",
+            "Sette"
+          ],
+          "answer": "Sei",
+          "why": "Dalle sette del mattino all’una del pomeriggio sono sei ore."
+        },
+        {
+          "q": "Che cosa gli offre l’anziano?",
+          "options": [
+            "Della frutta",
+            "Del tè",
+            "Un libro"
+          ],
+          "answer": "Della frutta",
+          "why": "还请我吃水果 hái qǐng wǒ chī shuǐguǒ."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk1-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "我们班的新同学",
+        "pinyin": "Wǒmen bān de xīn tóngxué",
+        "it": "Il nuovo compagno di classe"
+      },
+      "paragraphs": [
+        {
+          "zh": "我们班来了一个新同学。他叫马可，是意大利人。",
+          "pinyin": "Wǒmen bān láile yí ge xīn tóngxué. Tā jiào Mǎkě, shì Yìdàlìrén.",
+          "it": "Nella nostra classe è arrivato un nuovo compagno. Si chiama Marco ed è italiano."
+        },
+        {
+          "zh": "他会说一点儿汉语，还不会写汉字。上课的时候，有些话他不明白，我们就帮他。",
+          "pinyin": "Tā huì shuō yìdiǎnr Hànyǔ, hái bú huì xiě hànzì. Shàngkè de shíhou, yǒuxiē huà tā bù míngbai, wǒmen jiù bāng tā.",
+          "it": "Sa parlare un po’ di cinese, ma non sa ancora scrivere i caratteri. A lezione certe cose non le capisce, e allora lo aiutiamo noi."
+        },
+        {
+          "zh": "马可打球打得非常好。下课后，同学们都想跟他一起玩儿。",
+          "pinyin": "Mǎkě dǎqiú dǎ de fēicháng hǎo. Xiàkè hòu, tóngxuémen dōu xiǎng gēn tā yìqǐ wánr.",
+          "it": "Marco gioca a palla benissimo. Dopo la lezione tutti vogliono giocare con lui."
+        }
+      ],
+      "words": [
+        "同学",
+        "新",
+        "班",
+        "打球",
+        "帮"
+      ],
+      "grammarIds": [
+        "gram-hui-neng"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa non sa ancora fare Marco?",
+          "options": [
+            "Parlare cinese",
+            "Scrivere i caratteri",
+            "Giocare a palla"
+          ],
+          "answer": "Scrivere i caratteri",
+          "why": "还不会写汉字 hái bú huì xiě hànzì."
+        },
+        {
+          "q": "Perché i compagni lo cercano dopo la lezione?",
+          "options": [
+            "Gioca molto bene a palla",
+            "Li aiuta con i compiti",
+            "Offre la merenda"
+          ],
+          "answer": "Gioca molto bene a palla",
+          "why": "马可打球打得非常好 Mǎkě dǎqiú dǎ de fēicháng hǎo."
+        }
+      ]
     }
   ]
 }

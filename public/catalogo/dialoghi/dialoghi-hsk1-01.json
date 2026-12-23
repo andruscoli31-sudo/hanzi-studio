@@ -155,6 +155,711 @@
           "why": "Marco dice 我还没吃午饭 wǒ hái méi chī wǔfàn, «non ho ancora pranzato»."
         }
       ]
+    },
+    {
+      "id": "dia-hsk1-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "买水果",
+        "pinyin": "Mǎi shuǐguǒ",
+        "it": "Comprare la frutta"
+      },
+      "scenario": {
+        "it": "Anna è in un piccolo negozio di frutta vicino a casa."
+      },
+      "turns": [
+        {
+          "speaker": "Ānnà",
+          "zh": "您好，请问，这些水果多少钱？",
+          "pinyin": "Nín hǎo, qǐngwèn, zhèxiē shuǐguǒ duōshao qián?",
+          "it": "Buongiorno, scusi, quanto costa questa frutta?"
+        },
+        {
+          "speaker": "Lǎobǎn",
+          "zh": "这边的十块，那边的十五块。",
+          "pinyin": "Zhèbiān de shí kuài, nàbian de shíwǔ kuài.",
+          "it": "Questa dieci yuan, quella quindici."
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "十五块太贵了。那边的好吃吗？",
+          "pinyin": "Shíwǔ kuài tài guì le. Nàbian de hǎochī ma?",
+          "it": "Quindici è troppo. È buona quella là?"
+        },
+        {
+          "speaker": "Lǎobǎn",
+          "zh": "非常好吃！你先吃一块试试。",
+          "pinyin": "Fēicháng hǎochī! Nǐ xiān chī yí kuài shìshi.",
+          "it": "Buonissima! Prima assaggiane un pezzo."
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "真好吃！那我要十五块的。",
+          "pinyin": "Zhēn hǎochī! Nà wǒ yào shíwǔ kuài de.",
+          "it": "È buona davvero! Allora prendo quella da quindici."
+        },
+        {
+          "speaker": "Lǎobǎn",
+          "zh": "好，给你。还要别的吗？",
+          "pinyin": "Hǎo, gěi nǐ. Hái yào biéde ma?",
+          "it": "Bene, ecco a te. Serve altro?"
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "不用了，谢谢。再见！",
+          "pinyin": "Búyòng le, xièxie. Zàijiàn!",
+          "it": "No, grazie. Arrivederci!"
+        }
+      ],
+      "words": [
+        "水果",
+        "块",
+        "钱",
+        "贵",
+        "买"
+      ],
+      "grammarIds": [],
+      "questions": [
+        {
+          "q": "Quale frutta compra Anna?",
+          "options": [
+            "Quella da dieci yuan",
+            "Quella da quindici yuan",
+            "Nessuna"
+          ],
+          "answer": "Quella da quindici yuan",
+          "why": "Dice 那我要十五块的 nà wǒ yào shíwǔ kuài de, «allora prendo quella da quindici»."
+        },
+        {
+          "q": "Perché cambia idea?",
+          "options": [
+            "Perché l’ha assaggiata",
+            "Perché il venditore abbassa il prezzo",
+            "Perché quella da dieci è finita"
+          ],
+          "answer": "Perché l’ha assaggiata",
+          "why": "Il venditore le offre un pezzo e lei dice 真好吃 zhēn hǎochī."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk1-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "请问，图书馆在哪儿？",
+        "pinyin": "Qǐngwèn, túshūguǎn zài nǎr?",
+        "it": "Scusi, dov’è la biblioteca?"
+      },
+      "scenario": {
+        "it": "Una studentessa nuova chiede la strada nel campus dell’università."
+      },
+      "turns": [
+        {
+          "speaker": "A",
+          "zh": "请问，图书馆在哪儿？",
+          "pinyin": "Qǐngwèn, túshūguǎn zài nǎr?",
+          "it": "Scusa, dov’è la biblioteca?"
+        },
+        {
+          "speaker": "B",
+          "zh": "你看，前边有一个路口。到了路口走左边的路。",
+          "pinyin": "Nǐ kàn, qiánbian yǒu yí ge lùkǒu. Dàole lùkǒu zǒu zuǒbian de lù.",
+          "it": "Guarda, lì davanti c’è un incrocio. All’incrocio prendi la strada a sinistra."
+        },
+        {
+          "speaker": "A",
+          "zh": "远吗？",
+          "pinyin": "Yuǎn ma?",
+          "it": "È lontana?"
+        },
+        {
+          "speaker": "B",
+          "zh": "不远，走路要五分钟。",
+          "pinyin": "Bù yuǎn, zǒulù yào wǔ fēnzhōng.",
+          "it": "No, cinque minuti a piedi."
+        },
+        {
+          "speaker": "A",
+          "zh": "图书馆旁边有吃饭的地方吗？",
+          "pinyin": "Túshūguǎn pángbiān yǒu chīfàn de dìfang ma?",
+          "it": "Accanto alla biblioteca c’è un posto per mangiare?"
+        },
+        {
+          "speaker": "B",
+          "zh": "有，图书馆后边就有一家饭店。",
+          "pinyin": "Yǒu, túshūguǎn hòubian jiù yǒu yì jiā fàndiàn.",
+          "it": "Sì, proprio dietro la biblioteca c’è un ristorante."
+        },
+        {
+          "speaker": "A",
+          "zh": "太好了，谢谢你！",
+          "pinyin": "Tài hǎo le, xièxie nǐ!",
+          "it": "Perfetto, grazie!"
+        },
+        {
+          "speaker": "B",
+          "zh": "不客气。我也去那边，我们一起走吧。",
+          "pinyin": "Bú kèqi. Wǒ yě qù nàbian, wǒmen yìqǐ zǒu ba.",
+          "it": "Prego. Vado anch’io da quella parte, andiamo insieme."
+        }
+      ],
+      "words": [
+        "请问",
+        "图书馆",
+        "哪儿",
+        "左边",
+        "右边",
+        "走",
+        "远"
+      ],
+      "grammarIds": [
+        "gram-you-zai"
+      ],
+      "questions": [
+        {
+          "q": "Dove bisogna girare all’incrocio?",
+          "options": [
+            "A sinistra",
+            "A destra",
+            "Sempre dritto"
+          ],
+          "answer": "A sinistra",
+          "why": "B dice 走左边的路 zǒu zuǒbian de lù, «prendi la strada a sinistra»."
+        },
+        {
+          "q": "Dov’è il ristorante?",
+          "options": [
+            "Accanto all’incrocio",
+            "Dietro la biblioteca",
+            "Davanti alla biblioteca"
+          ],
+          "answer": "Dietro la biblioteca",
+          "why": "B dice 图书馆后边就有一家饭店 túshūguǎn hòubian jiù yǒu yì jiā fàndiàn."
+        },
+        {
+          "q": "Che cosa fa B alla fine?",
+          "options": [
+            "Va nella stessa direzione di A",
+            "Disegna una mappa",
+            "Torna a lezione"
+          ],
+          "answer": "Va nella stessa direzione di A",
+          "why": "B dice 我也去那边 wǒ yě qù nàbian, «vado anch’io da quella parte»."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk1-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "你怎么了？",
+        "pinyin": "Nǐ zěnme le?",
+        "it": "Che cos’hai?"
+      },
+      "scenario": {
+        "it": "Lunedì mattina Xiao Li telefona alla collega Anna."
+      },
+      "turns": [
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "你好，安娜。我今天不能去上班了。",
+          "pinyin": "Nǐ hǎo, Ānnà. Wǒ jīntiān bù néng qù shàngbān le.",
+          "it": "Ciao, Anna. Oggi non riesco a venire al lavoro."
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "你怎么了？生病了吗？",
+          "pinyin": "Nǐ zěnme le? Shēngbìng le ma?",
+          "it": "Che cos’hai? Sei malato?"
+        },
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "是，我昨天晚上没睡，身体非常热。",
+          "pinyin": "Shì, wǒ zuótiān wǎnshang méi shuì, shēntǐ fēicháng rè.",
+          "it": "Sì, stanotte non ho dormito, sono caldissimo."
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "去医院了吗？",
+          "pinyin": "Qù yīyuàn le ma?",
+          "it": "Sei andato in ospedale?"
+        },
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "还没去，我准备上午去看病。",
+          "pinyin": "Hái méi qù, wǒ zhǔnbèi shàngwǔ qù kànbìng.",
+          "it": "Non ancora, pensavo di andare dal medico in mattinata."
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "快去吧，我帮你请假。",
+          "pinyin": "Kuài qù ba, wǒ bāng nǐ qǐngjià.",
+          "it": "Vacci subito, il permesso lo chiedo io per te."
+        },
+        {
+          "speaker": "Xiǎo Lǐ",
+          "zh": "谢谢你！看了医生我再给你打电话。",
+          "pinyin": "Xièxie nǐ! Kànle yīshēng wǒ zài gěi nǐ dǎ diànhuà.",
+          "it": "Grazie! Dopo la visita ti richiamo."
+        },
+        {
+          "speaker": "Ānnà",
+          "zh": "好，在家好好休息，别想工作的事。",
+          "pinyin": "Hǎo, zàijiā hǎohǎo xiūxi, bié xiǎng gōngzuò de shì.",
+          "it": "Va bene, riposati a casa e non pensare al lavoro."
+        }
+      ],
+      "words": [
+        "生病",
+        "医院",
+        "请假",
+        "休息",
+        "医生"
+      ],
+      "grammarIds": [
+        "le"
+      ],
+      "questions": [
+        {
+          "q": "Perché Xiao Li telefona?",
+          "options": [
+            "Per dire che non va al lavoro",
+            "Per chiedere il numero del medico",
+            "Per invitare Anna"
+          ],
+          "answer": "Per dire che non va al lavoro",
+          "why": "Dice 我今天不能去上班了 wǒ jīntiān bù néng qù shàngbān le."
+        },
+        {
+          "q": "Che cosa farà Anna?",
+          "options": [
+            "Lo accompagnerà in ospedale",
+            "Chiederà il permesso per lui",
+            "Andrà a trovarlo"
+          ],
+          "answer": "Chiederà il permesso per lui",
+          "why": "Anna dice 我帮你请假 wǒ bāng nǐ qǐngjià."
+        },
+        {
+          "q": "Quando va dal medico Xiao Li?",
+          "options": [
+            "In mattinata",
+            "È già andato",
+            "Il giorno dopo"
+          ],
+          "answer": "In mattinata",
+          "why": "Dice 我准备上午去看病 wǒ zhǔnbèi shàngwǔ qù kànbìng."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk1-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "一起看电影吧",
+        "pinyin": "Yìqǐ kàn diànyǐng ba",
+        "it": "Andiamo al cinema"
+      },
+      "scenario": {
+        "it": "Due compagne di università si organizzano per il fine settimana."
+      },
+      "turns": [
+        {
+          "speaker": "A",
+          "zh": "这个星期六你有时间吗？",
+          "pinyin": "Zhège xīngqīliù nǐ yǒu shíjiān ma?",
+          "it": "Questo sabato hai tempo?"
+        },
+        {
+          "speaker": "B",
+          "zh": "上午我要学习，下午没事儿。怎么了？",
+          "pinyin": "Shàngwǔ wǒ yào xuéxí, xiàwǔ méishìr. Zěnme le?",
+          "it": "La mattina devo studiare, il pomeriggio sono libera. Perché?"
+        },
+        {
+          "speaker": "A",
+          "zh": "有一个新电影，我想去看。你去不去？",
+          "pinyin": "Yǒu yí ge xīn diànyǐng, wǒ xiǎng qù kàn. Nǐ qù bu qù?",
+          "it": "C’è un film nuovo che vorrei vedere. Vieni?"
+        },
+        {
+          "speaker": "B",
+          "zh": "好啊！几点的？",
+          "pinyin": "Hǎo a! Jǐ diǎn de?",
+          "it": "Volentieri! A che ora?"
+        },
+        {
+          "speaker": "A",
+          "zh": "三点半和六点都有。",
+          "pinyin": "Sān diǎn bàn hé liù diǎn dōu yǒu.",
+          "it": "C’è alle tre e mezza e alle sei."
+        },
+        {
+          "speaker": "B",
+          "zh": "三点半的吧，看了电影我们一起吃晚饭。",
+          "pinyin": "Sān diǎn bàn de ba, kànle diànyǐng wǒmen yìqǐ chī wǎnfàn.",
+          "it": "Quello delle tre e mezza, così dopo ceniamo insieme."
+        },
+        {
+          "speaker": "A",
+          "zh": "行！我在网上买票。三点在电影院门口见。",
+          "pinyin": "Xíng! Wǒ zài wǎngshàng mǎi piào. Sān diǎn zài diànyǐngyuàn ménkǒu jiàn.",
+          "it": "Va bene! Compro i biglietti online. Ci vediamo alle tre davanti al cinema."
+        },
+        {
+          "speaker": "B",
+          "zh": "好，星期六见！",
+          "pinyin": "Hǎo, xīngqīliù jiàn!",
+          "it": "D’accordo, a sabato!"
+        }
+      ],
+      "words": [
+        "电影",
+        "星期六",
+        "时间",
+        "见",
+        "电影院",
+        "票"
+      ],
+      "grammarIds": [],
+      "questions": [
+        {
+          "q": "A che ora comincia il film che scelgono?",
+          "options": [
+            "Alle tre",
+            "Alle tre e mezza",
+            "Alle sei"
+          ],
+          "answer": "Alle tre e mezza",
+          "why": "B sceglie 三点半的 sān diǎn bàn de; alle tre è l’appuntamento."
+        },
+        {
+          "q": "Che cosa faranno dopo il film?",
+          "options": [
+            "Ceneranno insieme",
+            "Studieranno",
+            "Compreranno i biglietti"
+          ],
+          "answer": "Ceneranno insieme",
+          "why": "B dice 看了电影我们一起吃晚饭 kànle diànyǐng wǒmen yìqǐ chī wǎnfàn."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk1-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "这是我的家",
+        "pinyin": "Zhè shì wǒ de jiā",
+        "it": "Questa è casa mia"
+      },
+      "scenario": {
+        "it": "Marco mostra a un’amica cinese una foto della sua famiglia sul cellulare."
+      },
+      "turns": [
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "这是你家人吗？",
+          "pinyin": "Zhè shì nǐ jiārén ma?",
+          "it": "È la tua famiglia?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "对。中间的是我爷爷和奶奶。",
+          "pinyin": "Duì. Zhōngjiān de shì wǒ yéye hé nǎinai.",
+          "it": "Sì. Al centro ci sono i miei nonni."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "左边这个女人是谁？真好看！",
+          "pinyin": "Zuǒbian zhège nǚrén shì shéi? Zhēn hǎokàn!",
+          "it": "E la donna a sinistra chi è? Che bella!"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "是我妈妈，她是老师。右边是我爸爸，他开书店。",
+          "pinyin": "Shì wǒ māma, tā shì lǎoshī. Yòubian shì wǒ bàba, tā kāi shūdiàn.",
+          "it": "È mia madre, fa l’insegnante. A destra c’è mio padre, ha una libreria."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "你有哥哥姐姐吗？",
+          "pinyin": "Nǐ yǒu gēge jiějie ma?",
+          "it": "Hai fratelli o sorelle maggiori?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "没有，我有一个妹妹，在上中学。",
+          "pinyin": "Méiyǒu, wǒ yǒu yí ge mèimei, zài shàng zhōngxué.",
+          "it": "No, ho una sorella minore che va alle superiori."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "她怎么不在这儿？",
+          "pinyin": "Tā zěnme bú zài zhèr?",
+          "it": "Come mai qui non c’è?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "她就是拿手机的人！",
+          "pinyin": "Tā jiù shì ná shǒujī de rén!",
+          "it": "Era lei a tenere il cellulare!"
+        }
+      ],
+      "words": [
+        "爸爸",
+        "妈妈",
+        "妹妹",
+        "工作",
+        "家"
+      ],
+      "grammarIds": [
+        "shi"
+      ],
+      "questions": [
+        {
+          "q": "Che lavoro fa il padre di Marco?",
+          "options": [
+            "Insegna",
+            "Ha una libreria",
+            "È medico"
+          ],
+          "answer": "Ha una libreria",
+          "why": "Marco dice 他开书店 tā kāi shūdiàn."
+        },
+        {
+          "q": "Perché la sorella non si vede?",
+          "options": [
+            "Era a scuola",
+            "Stava scattando lei la foto",
+            "È all’estero"
+          ],
+          "answer": "Stava scattando lei la foto",
+          "why": "她就是拿手机的人 tā jiù shì ná shǒujī de rén: era lei che teneva il cellulare."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk1-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "钱包不见了",
+        "pinyin": "Qiánbāo bú jiàn le",
+        "it": "Il portafoglio è sparito"
+      },
+      "scenario": {
+        "it": "Un figlio sta per uscire e non trova il portafoglio."
+      },
+      "turns": [
+        {
+          "speaker": "Érzi",
+          "zh": "妈，你看见我的钱包了吗？",
+          "pinyin": "Mā, nǐ kànjiàn wǒ de qiánbāo le ma?",
+          "it": "Mamma, hai visto il mio portafoglio?"
+        },
+        {
+          "speaker": "Māma",
+          "zh": "没有。你的桌子上有吗？",
+          "pinyin": "Méiyǒu. Nǐ de zhuōzi shàng yǒu ma?",
+          "it": "No. Non è sulla tua scrivania?"
+        },
+        {
+          "speaker": "Érzi",
+          "zh": "桌子上没有，书包里也没有。",
+          "pinyin": "Zhuōzi shàng méiyǒu, shūbāo lǐ yě méiyǒu.",
+          "it": "Sulla scrivania no, e nemmeno nello zaino."
+        },
+        {
+          "speaker": "Māma",
+          "zh": "你昨天晚上放在哪儿了？",
+          "pinyin": "Nǐ zuótiān wǎnshang fàng zài nǎr le?",
+          "it": "Ieri sera dove l’hai messo?"
+        },
+        {
+          "speaker": "Érzi",
+          "zh": "我不记得了。快八点了，我要走了！",
+          "pinyin": "Wǒ bú jìde le. Kuài bā diǎn le, wǒ yào zǒu le!",
+          "it": "Non me lo ricordo. Sono quasi le otto, devo andare!"
+        },
+        {
+          "speaker": "Māma",
+          "zh": "你看看，床下边是什么？",
+          "pinyin": "Nǐ kànkan, chuáng xiàbian shì shénme?",
+          "it": "Guarda un po’, che cosa c’è sotto il letto?"
+        },
+        {
+          "speaker": "Érzi",
+          "zh": "找到了！谢谢妈！",
+          "pinyin": "Zhǎodào le! Xièxie mā!",
+          "it": "Trovato! Grazie, mamma!"
+        },
+        {
+          "speaker": "Māma",
+          "zh": "下次别放在床上了。",
+          "pinyin": "Xiàcì bié fàng zài chuáng shàng le.",
+          "it": "La prossima volta non lasciarlo sul letto."
+        }
+      ],
+      "words": [
+        "钱包",
+        "找",
+        "桌子",
+        "床",
+        "看见"
+      ],
+      "grammarIds": [
+        "gram-you-zai"
+      ],
+      "questions": [
+        {
+          "q": "Dov’era il portafoglio?",
+          "options": [
+            "Nello zaino",
+            "Sulla scrivania",
+            "Sotto il letto"
+          ],
+          "answer": "Sotto il letto",
+          "why": "La madre chiede 床下边是什么？ chuáng xiàbian shì shénme? e il figlio risponde 找到了 zhǎodào le."
+        },
+        {
+          "q": "Perché il figlio ha fretta?",
+          "options": [
+            "Deve uscire, sono quasi le otto",
+            "Lo aspettano a cena",
+            "Il negozio chiude"
+          ],
+          "answer": "Deve uscire, sono quasi le otto",
+          "why": "Dice 快八点了，我要走了 kuài bā diǎn le, wǒ yào zǒu le."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk1-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "坐几号车？",
+        "pinyin": "Zuò jǐ hào chē?",
+        "it": "Che autobus prendo?"
+      },
+      "scenario": {
+        "it": "Alla fermata, un turista chiede informazioni a una signora anziana."
+      },
+      "turns": [
+        {
+          "speaker": "A",
+          "zh": "您好！去火车站坐几号车？",
+          "pinyin": "Nín hǎo! Qù huǒchēzhàn zuò jǐ hào chē?",
+          "it": "Buongiorno! Che autobus si prende per la stazione?"
+        },
+        {
+          "speaker": "B",
+          "zh": "坐五号车。你看，那个就是。",
+          "pinyin": "Zuò wǔ hào chē. Nǐ kàn, nàge jiù shì.",
+          "it": "Il numero cinque. Guarda, è proprio quello."
+        },
+        {
+          "speaker": "A",
+          "zh": "要坐几站？",
+          "pinyin": "Yào zuò jǐ zhàn?",
+          "it": "Quante fermate sono?"
+        },
+        {
+          "speaker": "B",
+          "zh": "四站。我也坐这个车，到了我告诉你。",
+          "pinyin": "Sì zhàn. Wǒ yě zuò zhège chē, dàole wǒ gàosu nǐ.",
+          "it": "Quattro. Lo prendo anch’io, quando arriviamo te lo dico."
+        },
+        {
+          "speaker": "A",
+          "zh": "谢谢您！车票多少钱？",
+          "pinyin": "Xièxie nín! Chēpiào duōshao qián?",
+          "it": "La ringrazio! Quanto costa il biglietto?"
+        },
+        {
+          "speaker": "B",
+          "zh": "两块。快上车吧！",
+          "pinyin": "Liǎng kuài. Kuài shàngchē ba!",
+          "it": "Due yuan. Sali, svelto!"
+        },
+        {
+          "speaker": "A",
+          "zh": "您先请。",
+          "pinyin": "Nín xiān qǐng.",
+          "it": "Prima Lei, prego."
+        }
+      ],
+      "words": [
+        "坐",
+        "车",
+        "站",
+        "下车",
+        "号"
+      ],
+      "grammarIds": [],
+      "questions": [
+        {
+          "q": "Quante fermate ci sono?",
+          "options": [
+            "Quattro",
+            "Cinque",
+            "Due"
+          ],
+          "answer": "Quattro",
+          "why": "La signora dice 四站 sì zhàn; cinque è il numero dell’autobus."
+        },
+        {
+          "q": "Come saprà quando scendere?",
+          "options": [
+            "Glielo dirà la signora",
+            "Guarderà la mappa",
+            "Lo chiederà all’autista"
+          ],
+          "answer": "Glielo dirà la signora",
+          "why": "La signora dice 到了我告诉你 dàole wǒ gàosu nǐ."
+        }
+      ]
     }
   ]
 }
