@@ -1,0 +1,63 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "frasi",
+  "level": 3,
+  "items": [
+    {
+      "id": "fra-hsk3-0901",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们都是这个团的一员。",
+      "pinyin": "Wǒmen dōu shì zhège tuán de yì yuán.",
+      "it": "Siamo tutti membri di questo gruppo.",
+      "words": [
+        "团",
+        "员"
+      ],
+      "grammarIds": [
+        "shi"
+      ]
+    },
+    {
+      "id": "fra-hsk3-0902",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "电脑是很重要的学习工具。",
+      "pinyin": "Diànnǎo shì hěn zhòngyào de xuéxí gōngjù.",
+      "it": "Il computer è un importante strumento di studio.",
+      "words": [
+        "工具"
+      ],
+      "grammarIds": [
+        "shi"
+      ]
+    },
+    {
+      "id": "fra-hsk3-0903",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "修自行车需要专门的工具。",
+      "pinyin": "Xiū zìxíngchē xūyào zhuānmén de gōngjù.",
+      "it": "Per riparare una bicicletta servono attrezzi appositi.",
+      "words": [
+        "工具"
+      ],
+      "grammarIds": []
+    }
+  ]
+}

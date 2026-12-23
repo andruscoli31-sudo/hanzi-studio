@@ -668,13 +668,13 @@
         "review": "toVerify",
         "reference": null
       },
-      "zh": "一千克就是一千克。",
-      "pinyin": "Yì qiānkè jiù shì yìqiān kè.",
-      "it": "Un chilogrammo sono mille grammi.",
+      "zh": "一千克等于两斤。",
+      "pinyin": "Yì qiānkè děngyú liǎng jīn.",
+      "it": "Un chilogrammo equivale a due «jin».",
       "words": [
         "千克",
-        "就",
-        "克"
+        "等于",
+        "两"
       ],
       "grammarIds": [
         "shi"
@@ -1499,7 +1499,7 @@
         "reference": null
       },
       "zh": "这个笑话儿我早就听过了。",
-      "pinyin": "Zhège xiàohuar wǒ zǎojiù tīng guo le.",
+      "pinyin": "Zhège xiàohuar wǒ zǎojiù tīngguo le.",
       "it": "Questa barzelletta l’avevo già sentita.",
       "words": [
         "笑话儿",
