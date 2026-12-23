@@ -1,3 +1,7 @@
+## Non rilasciato — Divisione del pinyin in sillabe
+
+- Il pinyin scritto unito si divide come vuole l'ortografia: kěnéng è kě + néng (prima kěn + éng), bàngōngshì è bàn + gōng + shì. Così la griglia HSK riconosce anche parole come 可能.
+
 ## 0.10.1 — Letture della lista HSK
 
 - Corrette le letture sbagliate della lista HSK 3.0: 181 parole avevano un'altra pronuncia (还 «Huán» → hái, 便宜 «biàn yí» → pián yi) e 239 la maiuscola del cognome.
