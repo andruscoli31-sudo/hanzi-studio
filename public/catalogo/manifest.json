@@ -1,6 +1,6 @@
 {
   "schema": "hanzi-studio/catalogo-manifest@1",
-  "version": "479ac77362b8",
+  "version": "ed7393035aae",
   "files": [
     {
       "path": "dialoghi/dialoghi-hsk1-01.json",
@@ -339,6 +339,41 @@
       "sha256": "3c77180997b4610fbc5a0482133e5d1c48a585141f59243ffb969ed66783ef73"
     },
     {
+      "path": "frasi/frasi-hsk7-01.json",
+      "type": "frasi",
+      "level": 7,
+      "count": 300,
+      "sha256": "38b467a047a3b0b7ffddb1b8fa0d78d86fb6a5483d47ce53e4c6ab4e43fd178d"
+    },
+    {
+      "path": "frasi/frasi-hsk7-02.json",
+      "type": "frasi",
+      "level": 7,
+      "count": 300,
+      "sha256": "c736d25b19082d18902cab167030bedf4924e17c772e269239e688756f8a8602"
+    },
+    {
+      "path": "frasi/frasi-hsk7-03.json",
+      "type": "frasi",
+      "level": 7,
+      "count": 300,
+      "sha256": "95b520dc11e89ceab6d2b7a38572b2538f189d141366d2bcf81a400b0f6af849"
+    },
+    {
+      "path": "frasi/frasi-hsk7-04.json",
+      "type": "frasi",
+      "level": 7,
+      "count": 300,
+      "sha256": "94321642b7a17849b92af22faa89991cab5a77df0c76b6d01cd0fe3c90bbd5a5"
+    },
+    {
+      "path": "frasi/frasi-hsk7-05.json",
+      "type": "frasi",
+      "level": 7,
+      "count": 160,
+      "sha256": "c8293911e41b4f507101d62fd8181792869cd0dda308531162efc75a2389832d"
+    },
+    {
       "path": "grammatica/grammatica-hsk1-01.json",
       "type": "grammatica",
       "level": 1,
@@ -526,6 +561,27 @@
       "level": 6,
       "count": 223,
       "sha256": "87b560e95dc7474c77569ab0298e6e4239e6af57e16fc806e71aa7b872ee8748"
+    },
+    {
+      "path": "lemmi/lemmi-hsk7-01.json",
+      "type": "lemmi",
+      "level": 7,
+      "count": 300,
+      "sha256": "0c2af2be37dc16064629a0c851893c4ec49da34a77e08a131357ce6a8923764c"
+    },
+    {
+      "path": "lemmi/lemmi-hsk7-02.json",
+      "type": "lemmi",
+      "level": 7,
+      "count": 300,
+      "sha256": "953be32d494b7e7c5f2f9c199b842da87cf18a4d4844f6e091934ab166bb4140"
+    },
+    {
+      "path": "lemmi/lemmi-hsk7-03.json",
+      "type": "lemmi",
+      "level": 7,
+      "count": 80,
+      "sha256": "240c96a93fcb7f1fae86fd1bd72c19231a6ffbb807f4d0cf95525fb4fcc71178"
     },
     {
       "path": "testi/testi-hsk1-01.json",
