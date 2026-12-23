@@ -1,0 +1,1500 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "grammatica",
+  "level": 5,
+  "items": [
+    {
+      "id": "gram-jishi-ye",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "即使 jíshǐ…也 yě…: «anche se, quand’anche»"
+      },
+      "pattern": "即使 + ipotesi，S + 也 + verbo",
+      "patternPinyin": "jíshǐ + ipotesi, S + yě + V",
+      "explanation": {
+        "it": "即使 jíshǐ presenta una condizione ipotetica o estrema e dichiara che il risultato non cambia. È vicino a 哪怕 nǎpà, ma più neutro e adatto anche allo scritto."
+      },
+      "conditions": [
+        {
+          "it": "Nella seconda parte serve 也 yě, dopo il soggetto."
+        },
+        {
+          "it": "Per un fatto reale si usa 虽然 suīrán o 尽管 jǐnguǎn, con 但是 dànshì o 还是 háishi."
+        },
+        {
+          "it": "Può precedere anche un solo nome: 即使是专家，也会出错 jíshǐ shì zhuānjiā, yě huì chū cuò."
+        }
+      ],
+      "register": {
+        "it": "Neutro, frequente nello scritto."
+      },
+      "examples": [
+        {
+          "zh": "即使明天下雨，比赛也不会取消。",
+          "pinyin": "Jíshǐ míngtiān xiàyǔ, bǐsài yě bú huì qǔxiāo.",
+          "tr": {
+            "it": "Anche se domani piovesse, la gara non sarà annullata."
+          }
+        },
+        {
+          "zh": "即使你不说，我也知道。",
+          "pinyin": "Jíshǐ nǐ bù shuō, wǒ yě zhīdào.",
+          "tr": {
+            "it": "Anche se non lo dici, lo so."
+          }
+        },
+        {
+          "zh": "即使是冠军，也需要每天训练。",
+          "pinyin": "Jíshǐ shì guànjūn, yě xūyào měi tiān xùnliàn.",
+          "tr": {
+            "it": "Anche un campione deve allenarsi ogni giorno."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "即使他昨天病了，他还是来了。",
+          "wrongPinyin": "Jíshǐ tā zuótiān bìng le, tā háishi lái le.",
+          "right": "尽管他昨天病了，他还是来了。",
+          "rightPinyin": "Jǐnguǎn tā zuótiān bìng le, tā háishi lái le.",
+          "note": {
+            "it": "È un fatto avvenuto: serve 尽管 jǐnguǎn o 虽然 suīrán."
+          }
+        },
+        {
+          "wrong": "即使很贵，我要买。",
+          "wrongPinyin": "Jíshǐ hěn guì, wǒ yào mǎi.",
+          "right": "即使很贵，我也要买。",
+          "rightPinyin": "Jíshǐ hěn guì, wǒ yě yào mǎi.",
+          "note": {
+            "it": "Manca 也 yě."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Anche se è malato» in italiano può essere un fatto o un’ipotesi: in cinese la scelta della congiunzione lo chiarisce."
+      },
+      "words": [
+        "即使",
+        "也"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "即使失败，我也不后悔。",
+            "pinyin": "Jíshǐ shībài, wǒ yě bú hòuhuǐ.",
+            "correct": true
+          },
+          {
+            "zh": "即使失败，也我不后悔。",
+            "pinyin": "Jíshǐ shībài, yě wǒ bú hòuhuǐ.",
+            "correct": false
+          },
+          {
+            "zh": "即使失败，我不后悔。",
+            "pinyin": "Jíshǐ shībài, wǒ bú hòuhuǐ.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "即使",
+          "没有",
+          "人",
+          "帮忙",
+          "我",
+          "也",
+          "能",
+          "完成"
+        ],
+        "answers": [
+          "即使没有人帮忙我也能完成"
+        ],
+        "pinyin": "Jíshǐ méiyǒu rén bāngmáng, wǒ yě néng wánchéng."
+      },
+      "translation": {
+        "source": {
+          "it": "Anche se fosse lontano, ci andrei."
+        },
+        "answers": [
+          "即使很远我也要去",
+          "即使很远我也会去",
+          "即使远我也要去",
+          "即使远我也会去",
+          "即使很远我也去"
+        ],
+        "pinyin": "Jíshǐ hěn yuǎn, wǒ yě yào qù."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ una cosa che faresti anche in condizioni difficili."
+        },
+        "required": [
+          [
+            "即使"
+          ],
+          [
+            "也"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "L’ipotesi non è un fatto già avvenuto."
+          },
+          {
+            "it": "也 yě sta dopo il soggetto."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-chufei",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "除非 chúfēi: «a meno che, solo se»"
+      },
+      "pattern": "除非 + condizione，否则 / 不然 + conseguenza · 除非 + condizione，才 + risultato",
+      "patternPinyin": "chúfēi + condizione, fǒuzé / bùrán + conseguenza · chúfēi + condizione, cái + risultato",
+      "explanation": {
+        "it": "除非 chúfēi indica l’unica condizione possibile. Con 否则 fǒuzé segue ciò che succede se la condizione manca; con 才 cái segue ciò che succede se c’è."
+      },
+      "conditions": [
+        {
+          "it": "«A meno che non» si traduce senza negazione: 除非你去 chúfēi nǐ qù «a meno che tu non vada»."
+        },
+        {
+          "it": "La frase con 除非 chúfēi può venire per seconda: 我不会去，除非你陪我 wǒ bú huì qù, chúfēi nǐ péi wǒ."
+        },
+        {
+          "it": "Con 才 cái il senso è quello di 只有 zhǐyǒu…才 cái…."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "除非你去请他，否则他不会来。",
+          "pinyin": "Chúfēi nǐ qù qǐng tā, fǒuzé tā bú huì lái.",
+          "tr": {
+            "it": "Non verrà, a meno che non vada tu a invitarlo."
+          }
+        },
+        {
+          "zh": "除非下大雨，不然我们都会去。",
+          "pinyin": "Chúfēi xià dà yǔ, bùrán wǒmen dōu huì qù.",
+          "tr": {
+            "it": "Ci andremo tutti, a meno che non piova forte."
+          }
+        },
+        {
+          "zh": "除非经理同意，我们才能开始。",
+          "pinyin": "Chúfēi jīnglǐ tóngyì, wǒmen cái néng kāishǐ.",
+          "tr": {
+            "it": "Possiamo cominciare solo se il direttore è d’accordo."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "除非你不改变，否则她不会相信你。",
+          "wrongPinyin": "Chúfēi nǐ bù gǎibiàn, fǒuzé tā bú huì xiāngxìn nǐ.",
+          "right": "除非你改变，否则她不会相信你。",
+          "rightPinyin": "Chúfēi nǐ gǎibiàn, fǒuzé tā bú huì xiāngxìn nǐ.",
+          "note": {
+            "it": "Il «non» di «a meno che non» in cinese non si traduce."
+          }
+        },
+        {
+          "wrong": "除非你努力，就能成功。",
+          "wrongPinyin": "Chúfēi nǐ nǔlì, jiù néng chénggōng.",
+          "right": "除非你努力，才能成功。",
+          "rightPinyin": "Chúfēi nǐ nǔlì, cái néng chénggōng.",
+          "note": {
+            "it": "Una condizione indispensabile vuole 才 cái, non 就 jiù."
+          }
+        }
+      ],
+      "interference": {
+        "it": "La negazione espletiva di «a meno che non» porta ad aggiungere un 不 bù che capovolge il senso."
+      },
+      "words": [
+        "除非",
+        "否则"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "除非生病，否则他每天都来。",
+            "pinyin": "Chúfēi shēngbìng, fǒuzé tā měi tiān dōu lái.",
+            "correct": true
+          },
+          {
+            "zh": "除非不生病，否则他每天都来。",
+            "pinyin": "Chúfēi bù shēngbìng, fǒuzé tā měi tiān dōu lái.",
+            "correct": false
+          },
+          {
+            "zh": "除非生病，他否则每天都来。",
+            "pinyin": "Chúfēi shēngbìng, tā fǒuzé měi tiān dōu lái.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "除非",
+          "坐",
+          "飞机",
+          "否则",
+          "我们",
+          "来不及",
+          "了"
+        ],
+        "answers": [
+          "除非坐飞机否则我们来不及了"
+        ],
+        "pinyin": "Chúfēi zuò fēijī, fǒuzé wǒmen láibují le."
+      },
+      "translation": {
+        "source": {
+          "it": "Non ci vado, a meno che tu non mi accompagni."
+        },
+        "answers": [
+          "除非你陪我否则我不去",
+          "我不去除非你陪我",
+          "除非你陪我不然我不去",
+          "除非你陪我去否则我不去",
+          "除非你陪我去不然我不去",
+          "我不去除非你陪我去"
+        ],
+        "pinyin": "Chúfēi nǐ péi wǒ, fǒuzé wǒ bú qù."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ a quale unica condizione accetteresti un lavoro lontano da casa."
+        },
+        "required": [
+          [
+            "除非"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Dopo 除非 chúfēi non c’è un 不 bù tradotto da «a meno che non»."
+          },
+          {
+            "it": "Il connettivo della seconda parte è coerente con il senso."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-yidan-jiu",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "一旦 yídàn…就 jiù…: «una volta che, se mai»"
+      },
+      "pattern": "一旦 + evento，(S) 就 + conseguenza",
+      "patternPinyin": "yídàn + evento, (S) jiù + conseguenza",
+      "explanation": {
+        "it": "一旦 yídàn introduce un evento che potrebbe verificarsi in qualunque momento e che, quando accade, cambia le cose. La conseguenza è introdotta da 就 jiù."
+      },
+      "conditions": [
+        {
+          "it": "Riguarda di solito il futuro o una regola generale."
+        },
+        {
+          "it": "È più forte di 如果 rúguǒ: sottolinea il punto di non ritorno."
+        },
+        {
+          "it": "就 jiù sta dopo il soggetto della seconda parte."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "一旦有消息，我就告诉你。",
+          "pinyin": "Yídàn yǒu xiāoxi, wǒ jiù gàosu nǐ.",
+          "tr": {
+            "it": "Appena c’è una novità te lo dico."
+          }
+        },
+        {
+          "zh": "习惯一旦养成，就很难改变。",
+          "pinyin": "Xíguàn yídàn yǎngchéng, jiù hěn nán gǎibiàn.",
+          "tr": {
+            "it": "Una volta presa, un’abitudine è difficile da cambiare."
+          }
+        },
+        {
+          "zh": "一旦签了合同，就必须遵守。",
+          "pinyin": "Yídàn qiānle hétong, jiù bìxū zūnshǒu.",
+          "tr": {
+            "it": "Una volta firmato, il contratto va rispettato."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "一旦我小时候去过北京。",
+          "wrongPinyin": "Yídàn wǒ xiǎo shíhou qùguo Běijīng.",
+          "right": "我小时候去过一次北京。",
+          "rightPinyin": "Wǒ xiǎo shíhou qùguo yí cì Běijīng.",
+          "note": {
+            "it": "«Una volta» nel senso di «in un’occasione» è 一次 yí cì, non 一旦 yídàn."
+          }
+        },
+        {
+          "wrong": "一旦开始，就你不能停。",
+          "wrongPinyin": "Yídàn kāishǐ, jiù nǐ bù néng tíng.",
+          "right": "一旦开始，你就不能停。",
+          "rightPinyin": "Yídàn kāishǐ, nǐ jiù bù néng tíng.",
+          "note": {
+            "it": "就 jiù segue il soggetto."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Una volta» in italiano può raccontare un episodio passato: 一旦 yídàn introduce solo una condizione."
+      },
+      "words": [
+        "一旦",
+        "就"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "一旦决定了，就不要后悔。",
+            "pinyin": "Yídàn juédìng le, jiù búyào hòuhuǐ.",
+            "correct": true
+          },
+          {
+            "zh": "一旦决定了，才不要后悔。",
+            "pinyin": "Yídàn juédìng le, cái búyào hòuhuǐ.",
+            "correct": false
+          },
+          {
+            "zh": "决定一旦了，就不要后悔。",
+            "pinyin": "Juédìng yídàn le, jiù búyào hòuhuǐ.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "一旦",
+          "发现",
+          "问题",
+          "就",
+          "要",
+          "马上",
+          "报告"
+        ],
+        "answers": [
+          "一旦发现问题就要马上报告"
+        ],
+        "pinyin": "Yídàn fāxiàn wèntí, jiù yào mǎshàng bàogào."
+      },
+      "translation": {
+        "source": {
+          "it": "Una volta cominciato, non mi arrenderò."
+        },
+        "answers": [
+          "一旦开始我就不会放弃",
+          "一旦开始了我就不会放弃",
+          "我一旦开始就不会放弃"
+        ],
+        "pinyin": "Yídàn kāishǐ, wǒ jiù bú huì fàngqì."
+      },
+      "production": {
+        "prompt": {
+          "it": "Descrivi una decisione che, una volta presa, cambia la vita."
+        },
+        "required": [
+          [
+            "一旦"
+          ],
+          [
+            "就"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "L’evento non è un episodio passato."
+          },
+          {
+            "it": "La seconda parte contiene 就 jiù."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-suizhe",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "随着 suízhe…: «con il passare, man mano che»"
+      },
+      "pattern": "随着 + (N 的) + verbo-nome，S + cambiamento",
+      "patternPinyin": "suízhe + (N de) + V-nome, S + cambiamento",
+      "explanation": {
+        "it": "随着 suízhe collega due cambiamenti che avanzano insieme: il primo accompagna o provoca il secondo."
+      },
+      "conditions": [
+        {
+          "it": "Dopo 随着 suízhe c’è un’espressione nominale, non una frase intera: 随着经济的发展 suízhe jīngjì de fāzhǎn, non 随着经济发展了 suízhe jīngjì fāzhǎn le."
+        },
+        {
+          "it": "I nomi più comuni sono 发展 fāzhǎn, 增长 zēngzhǎng, 提高 tígāo, 变化 biànhuà, 到来 dàolái."
+        },
+        {
+          "it": "La seconda parte esprime un cambiamento, spesso con 越来越 yuè lái yuè, 逐渐 zhújiàn o 了 le."
+        }
+      ],
+      "register": {
+        "it": "Soprattutto scritto e formale."
+      },
+      "examples": [
+        {
+          "zh": "随着年龄的增长，他越来越有耐心。",
+          "pinyin": "Suízhe niánlíng de zēngzhǎng, tā yuè lái yuè yǒu nàixīn.",
+          "tr": {
+            "it": "Con l’età è diventato sempre più paziente."
+          }
+        },
+        {
+          "zh": "随着春天的到来，天气逐渐暖和了。",
+          "pinyin": "Suízhe chūntiān de dàolái, tiānqì zhújiàn nuǎnhuo le.",
+          "tr": {
+            "it": "Con l’arrivo della primavera il tempo si è via via scaldato."
+          }
+        },
+        {
+          "zh": "随着科学的发展，很多病都能治好了。",
+          "pinyin": "Suízhe kēxué de fāzhǎn, hěn duō bìng dōu néng zhì hǎo le.",
+          "tr": {
+            "it": "Con il progresso della scienza molte malattie sono diventate curabili."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "随着时间过去了，我忘了他。",
+          "wrongPinyin": "Suízhe shíjiān guòqù le, wǒ wàngle tā.",
+          "right": "随着时间的过去，我逐渐忘了他。",
+          "rightPinyin": "Suízhe shíjiān de guòqù, wǒ zhújiàn wàngle tā.",
+          "note": {
+            "it": "Dopo 随着 suízhe serve un’espressione nominale con 的 de."
+          }
+        },
+        {
+          "wrong": "随着他，我去了北京。",
+          "wrongPinyin": "Suízhe tā, wǒ qùle Běijīng.",
+          "right": "我跟他一起去了北京。",
+          "rightPinyin": "Wǒ gēn tā yìqǐ qùle Běijīng.",
+          "note": {
+            "it": "«Insieme a qualcuno» è 跟 gēn…一起 yìqǐ; 随着 suízhe accompagna un cambiamento."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Man mano che» regge una frase con verbo coniugato: in cinese si trasforma in un nome."
+      },
+      "words": [
+        "随着"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "随着技术的发展，生活更方便了。",
+            "pinyin": "Suízhe jìshù de fāzhǎn, shēnghuó gèng fāngbiàn le.",
+            "correct": true
+          },
+          {
+            "zh": "随着技术发展了，生活更方便了。",
+            "pinyin": "Suízhe jìshù fāzhǎn le, shēnghuó gèng fāngbiàn le.",
+            "correct": false
+          },
+          {
+            "zh": "随着生活更方便，的技术发展了。",
+            "pinyin": "Suízhe shēnghuó gèng fāngbiàn, de jìshù fāzhǎn le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "随着",
+          "城市",
+          "的",
+          "发展",
+          "房租",
+          "越来越",
+          "高"
+        ],
+        "answers": [
+          "随着城市的发展房租越来越高"
+        ],
+        "pinyin": "Suízhe chéngshì de fāzhǎn, fángzū yuè lái yuè gāo."
+      },
+      "translation": {
+        "source": {
+          "it": "Con l’aumento dei turisti l’inquinamento è sempre più grave."
+        },
+        "answers": [
+          "随着游客的增多污染越来越严重",
+          "随着游客的增加污染越来越严重",
+          "随着游客增多污染越来越严重",
+          "随着游客的增多污染越来越严重了",
+          "随着游客的增加污染越来越严重了"
+        ],
+        "pinyin": "Suízhe yóukè de zēngduō, wūrǎn yuè lái yuè yánzhòng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Descrivi come cambia la tua città con l’arrivo dell’estate."
+        },
+        "required": [
+          [
+            "随着"
+          ],
+          [
+            "的"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Dopo 随着 suízhe c’è un’espressione nominale."
+          },
+          {
+            "it": "La seconda parte esprime un cambiamento."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-mingming-que",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "明明 míngmíng…却 què…: «eppure è evidente che»"
+      },
+      "pattern": "S + 明明 + fatto evidente，(S) 却 / 怎么 + contraddizione",
+      "patternPinyin": "S + míngmíng + fatto evidente, (S) què / zěnme + contraddizione",
+      "explanation": {
+        "it": "明明 míngmíng afferma che un fatto è chiaro e sottolinea che quello che segue lo contraddice. Porta con sé sorpresa, protesta o rimprovero."
+      },
+      "conditions": [
+        {
+          "it": "Sta dopo il soggetto o, per enfasi, davanti."
+        },
+        {
+          "it": "La contraddizione può essere espressa con 却 què, 可是 kěshì, 为什么 wèishénme o 怎么 zěnme."
+        },
+        {
+          "it": "Può bastare da solo quando la contraddizione è già nel contesto: 我明明放在这里了 wǒ míngmíng fàng zài zhèlǐ le."
+        }
+      ],
+      "register": {
+        "it": "Colloquiale."
+      },
+      "examples": [
+        {
+          "zh": "他明明知道，却说不知道。",
+          "pinyin": "Tā míngmíng zhīdào, què shuō bù zhīdào.",
+          "tr": {
+            "it": "Lo sa benissimo, eppure dice di no."
+          }
+        },
+        {
+          "zh": "我明明锁了门，怎么开了？",
+          "pinyin": "Wǒ míngmíng suǒle mén, zěnme kāi le?",
+          "tr": {
+            "it": "Avevo chiuso a chiave, com’è che la porta è aperta?"
+          }
+        },
+        {
+          "zh": "明明是你错了，为什么怪我？",
+          "pinyin": "Míngmíng shì nǐ cuò le, wèishénme guài wǒ?",
+          "tr": {
+            "it": "È chiaro che hai sbagliato tu, perché dai la colpa a me?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我明明觉得他可能会来。",
+          "wrongPinyin": "Wǒ míngmíng juéde tā kěnéng huì lái.",
+          "right": "我觉得他可能会来。",
+          "rightPinyin": "Wǒ juéde tā kěnéng huì lái.",
+          "note": {
+            "it": "明明 míngmíng vale per i fatti evidenti, non per le supposizioni."
+          }
+        },
+        {
+          "wrong": "他知道明明，却不说。",
+          "wrongPinyin": "Tā zhīdào míngmíng, què bù shuō.",
+          "right": "他明明知道，却不说。",
+          "rightPinyin": "Tā míngmíng zhīdào, què bù shuō.",
+          "note": {
+            "it": "明明 míngmíng sta prima del verbo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano affida questa sfumatura al tono o a «eppure»: in cinese c’è un avverbio dedicato."
+      },
+      "words": [
+        "明明",
+        "却"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "她明明很累，却说不累。",
+            "pinyin": "Tā míngmíng hěn lèi, què shuō bú lèi.",
+            "correct": true
+          },
+          {
+            "zh": "她很累明明，却说不累。",
+            "pinyin": "Tā hěn lèi míngmíng, què shuō bú lèi.",
+            "correct": false
+          },
+          {
+            "zh": "她明明很累，就说不累。",
+            "pinyin": "Tā míngmíng hěn lèi, jiù shuō bú lèi.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "明明",
+          "告诉过",
+          "你",
+          "你",
+          "怎么",
+          "忘",
+          "了"
+        ],
+        "answers": [
+          "我明明告诉过你你怎么忘了"
+        ],
+        "pinyin": "Wǒ míngmíng gàosuguo nǐ, nǐ zěnme wàng le?"
+      },
+      "translation": {
+        "source": {
+          "it": "È chiaramente malato, eppure vuole andare al lavoro."
+        },
+        "answers": [
+          "他明明病了却要去上班",
+          "他明明病了却还要去上班",
+          "他明明病了还要去上班",
+          "他明明生病了却要去上班",
+          "他明明生病了却还要去上班",
+          "他明明生病了还要去上班"
+        ],
+        "pinyin": "Tā míngmíng bìng le, què yào qù shàngbān."
+      },
+      "production": {
+        "prompt": {
+          "it": "Protesta con garbo per qualcosa che ti avevano promesso."
+        },
+        "required": [
+          [
+            "明明"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il fatto dopo 明明 míngmíng è certo."
+          },
+          {
+            "it": "La seconda parte lo contraddice."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-doppia-negazione",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "La doppia negazione: 不能不 bùnéngbù, 没有 méiyǒu…不 bù"
+      },
+      "pattern": "不能不 / 不得不 + verbo · 没有 + nome + 不 + verbo",
+      "patternPinyin": "bùnéngbù / bùdé bù + V · méiyǒu + N + bù + V",
+      "explanation": {
+        "it": "Due negazioni si annullano e danno un’affermazione più forte. 不能不 bùnéngbù significa «non poter fare a meno di», 没有人不知道 méiyǒu rén bù zhīdào «lo sanno tutti»."
+      },
+      "conditions": [
+        {
+          "it": "不能不 bùnéngbù esprime un obbligo sentito, 不得不 bùdé bù una costrizione dovuta alle circostanze."
+        },
+        {
+          "it": "Con 没有 méiyǒu…不 bù… si dice che non esistono eccezioni."
+        },
+        {
+          "it": "不是不 bú shì bù… 而是 érshì… nega una spiegazione sbagliata: è un’altra costruzione."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "他是我的老师，我不能不尊敬他。",
+          "pinyin": "Tā shì wǒ de lǎoshī, wǒ bùnéngbù zūnjìng tā.",
+          "tr": {
+            "it": "È il mio maestro, non posso non rispettarlo."
+          }
+        },
+        {
+          "zh": "最后一班车走了，我们不得不走路回家。",
+          "pinyin": "Zuìhòu yì bān chē zǒu le, wǒmen bùdé bù zǒulù huíjiā.",
+          "tr": {
+            "it": "L’ultimo autobus era partito e siamo stati costretti a tornare a piedi."
+          }
+        },
+        {
+          "zh": "这里没有人不认识她。",
+          "pinyin": "Zhèlǐ méiyǒu rén bú rènshi tā.",
+          "tr": {
+            "it": "Qui non c’è nessuno che non la conosca."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我不能不去，因为我没有时间。",
+          "wrongPinyin": "Wǒ bùnéngbù qù, yīnwèi wǒ méiyǒu shíjiān.",
+          "right": "我不能去，因为我没有时间。",
+          "rightPinyin": "Wǒ bù néng qù, yīnwèi wǒ méiyǒu shíjiān.",
+          "note": {
+            "it": "不能不去 bùnéngbù qù vuol dire «devo andare»: il contrario di quello che si voleva dire."
+          }
+        },
+        {
+          "wrong": "没有人知道他，大家都认识他。",
+          "wrongPinyin": "Méiyǒu rén zhīdào tā, dàjiā dōu rènshi tā.",
+          "right": "没有人不认识他，大家都认识他。",
+          "rightPinyin": "Méiyǒu rén bú rènshi tā, dàjiā dōu rènshi tā.",
+          "note": {
+            "it": "Per dire «tutti» serve la seconda negazione."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano due negazioni possono rafforzarsi («non c’è nessuno»): in cinese si annullano sempre."
+      },
+      "words": [
+        "不能不",
+        "没有"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "没有人不喜欢这首歌。",
+            "pinyin": "Méiyǒu rén bù xǐhuan zhè shǒu gē.",
+            "correct": true
+          },
+          {
+            "zh": "没有人喜欢不这首歌。",
+            "pinyin": "Méiyǒu rén xǐhuan bú zhè shǒu gē.",
+            "correct": false
+          },
+          {
+            "zh": "不没有人喜欢这首歌。",
+            "pinyin": "Bù méiyǒu rén xǐhuan zhè shǒu gē.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "这",
+          "件",
+          "事",
+          "我",
+          "不能不",
+          "告诉",
+          "你"
+        ],
+        "answers": [
+          "这件事我不能不告诉你",
+          "我不能不告诉你这件事"
+        ],
+        "pinyin": "Zhè jiàn shì wǒ bùnéngbù gàosu nǐ."
+      },
+      "translation": {
+        "source": {
+          "it": "Non c’è studente che non abbia paura degli esami."
+        },
+        "answers": [
+          "没有学生不怕考试",
+          "没有一个学生不怕考试",
+          "没有不怕考试的学生",
+          "没有哪个学生不怕考试"
+        ],
+        "pinyin": "Méiyǒu xuésheng bú pà kǎoshì."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta una situazione in cui sei stato costretto a cambiare programma."
+        },
+        "required": [
+          [
+            "不能不",
+            "不得不",
+            "没有"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Le negazioni sono due."
+          },
+          {
+            "it": "Il senso complessivo è affermativo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-chadianr",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "差点儿 chàdiǎnr: «per poco»"
+      },
+      "pattern": "S + 差点儿 (没) + verbo",
+      "patternPinyin": "S + chàdiǎnr (méi) + V",
+      "explanation": {
+        "it": "差点儿 chàdiǎnr dice che qualcosa stava per succedere. Se il fatto è indesiderato, significa che non è successo, con o senza 没 méi. Se è desiderato, il 没 méi cambia il senso."
+      },
+      "conditions": [
+        {
+          "it": "Fatto indesiderato: 差点儿摔倒 chàdiǎnr shuāidǎo = 差点儿没摔倒 chàdiǎnr méi shuāidǎo, «per poco non cadevo» (non sono caduto)."
+        },
+        {
+          "it": "Fatto desiderato: 差点儿就赢了 chàdiǎnr jiù yíng le «per poco non vincevo» (ho perso); 差点儿没赢 chàdiǎnr méi yíng «ho vinto per un pelo»."
+        },
+        {
+          "it": "差一点儿 chàyìdiǎnr ha lo stesso uso."
+        }
+      ],
+      "register": {
+        "it": "Colloquiale."
+      },
+      "examples": [
+        {
+          "zh": "路太滑，我差点儿摔倒。",
+          "pinyin": "Lù tài huá, wǒ chàdiǎnr shuāidǎo.",
+          "tr": {
+            "it": "La strada era scivolosa e per poco non cadevo."
+          }
+        },
+        {
+          "zh": "他差点儿迟到，幸运的是坐了出租车。",
+          "pinyin": "Tā chàdiǎnr chídào, xìngyùn de shì zuòle chūzūchē.",
+          "tr": {
+            "it": "Per poco non arrivava tardi: per fortuna ha preso un taxi."
+          }
+        },
+        {
+          "zh": "我们差点儿就赢了，真可惜！",
+          "pinyin": "Wǒmen chàdiǎnr jiù yíng le, zhēn kěxī!",
+          "tr": {
+            "it": "C’è mancato poco che vincessimo, che peccato!"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我摔倒差点儿。",
+          "wrongPinyin": "Wǒ shuāidǎo chàdiǎnr.",
+          "right": "我差点儿摔倒。",
+          "rightPinyin": "Wǒ chàdiǎnr shuāidǎo.",
+          "note": {
+            "it": "差点儿 chàdiǎnr sta prima del verbo."
+          }
+        },
+        {
+          "wrong": "我差点儿没考上，所以今年要再考一次。",
+          "wrongPinyin": "Wǒ chàdiǎnr méi kǎo shàng, suǒyǐ jīnnián yào zài kǎo yí cì.",
+          "right": "我差点儿就考上了，所以今年要再考一次。",
+          "rightPinyin": "Wǒ chàdiǎnr jiù kǎo shàng le, suǒyǐ jīnnián yào zài kǎo yí cì.",
+          "note": {
+            "it": "差点儿没考上 chàdiǎnr méi kǎo shàng vuol dire che l’esame è andato bene, per un pelo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano dice sempre «per poco non»: in cinese il 没 méi va usato con attenzione, soprattutto con i fatti desiderati."
+      },
+      "words": [
+        "差点儿"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我差点儿忘了带护照。",
+            "pinyin": "Wǒ chàdiǎnr wàngle dài hùzhào.",
+            "correct": true
+          },
+          {
+            "zh": "我忘了差点儿带护照。",
+            "pinyin": "Wǒ wàngle chàdiǎnr dài hùzhào.",
+            "correct": false
+          },
+          {
+            "zh": "差点儿我忘带了护照。",
+            "pinyin": "Chàdiǎnr wǒ wàng dàile hùzhào.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "他",
+          "差点儿",
+          "被",
+          "车",
+          "撞",
+          "到"
+        ],
+        "answers": [
+          "他差点儿被车撞到"
+        ],
+        "pinyin": "Tā chàdiǎnr bèi chē zhuàng dào."
+      },
+      "translation": {
+        "source": {
+          "it": "Per poco non perdevo il portafoglio."
+        },
+        "answers": [
+          "我差点儿丢了钱包",
+          "我差点儿把钱包丢了",
+          "我差一点儿丢了钱包",
+          "我差一点儿把钱包丢了",
+          "我差点儿没把钱包丢了"
+        ],
+        "pinyin": "Wǒ chàdiǎnr diūle qiánbāo."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta uno scampato pericolo."
+        },
+        "required": [
+          [
+            "差点儿",
+            "差一点儿"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "差点儿 chàdiǎnr è prima del verbo."
+          },
+          {
+            "it": "È chiaro se il fatto è successo o no."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-zaiye-bu",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "再也 zàiyě…不 bù / 没 méi: «mai più»"
+      },
+      "pattern": "S + 再也 + 不 / 没 + verbo (+ 了 / 过)",
+      "patternPinyin": "S + zàiyě + bù / méi + V (+ le / guo)",
+      "explanation": {
+        "it": "再也 zàiyě rafforza la negazione: un’azione che prima avveniva non si ripeterà o non si è più ripetuta."
+      },
+      "conditions": [
+        {
+          "it": "Con 不 bù riguarda il presente e il futuro, di solito con 了 le in fondo."
+        },
+        {
+          "it": "Con 没 méi riguarda il passato fino a ora, spesso con 过 guo."
+        },
+        {
+          "it": "Senza negazione 再也 zàiyě non si usa."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我再也不相信他了。",
+          "pinyin": "Wǒ zàiyě bù xiāngxìn tā le.",
+          "tr": {
+            "it": "Non gli credo più."
+          }
+        },
+        {
+          "zh": "他离开以后，再也没回来过。",
+          "pinyin": "Tā líkāi yǐhòu, zàiyě méi huílaiguo.",
+          "tr": {
+            "it": "Da quando se n’è andato non è mai più tornato."
+          }
+        },
+        {
+          "zh": "我们再也不吵架了，好吗？",
+          "pinyin": "Wǒmen zàiyě bù chǎojià le, hǎo ma?",
+          "tr": {
+            "it": "Non litighiamo mai più, d’accordo?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我不再也抽烟了。",
+          "wrongPinyin": "Wǒ bú zàiyě chōuyān le.",
+          "right": "我再也不抽烟了。",
+          "rightPinyin": "Wǒ zàiyě bù chōuyān le.",
+          "note": {
+            "it": "再也 zàiyě precede la negazione."
+          }
+        },
+        {
+          "wrong": "我从来没见过他再。",
+          "wrongPinyin": "Wǒ cónglái méi jiànguo tā zài.",
+          "right": "我再也没见过他。",
+          "rightPinyin": "Wǒ zàiyě méi jiànguo tā.",
+          "note": {
+            "it": "«Mai più» è 再也没 zàiyě méi; 从来没 cónglái méi significa «mai» in assoluto."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Non… mai più» circonda il verbo: in cinese tutta l’espressione sta prima."
+      },
+      "words": [
+        "再也",
+        "不"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "她再也没提起这件事。",
+            "pinyin": "Tā zàiyě méi tíqǐ zhè jiàn shì.",
+            "correct": true
+          },
+          {
+            "zh": "她没再也提起这件事。",
+            "pinyin": "Tā méi zàiyě tíqǐ zhè jiàn shì.",
+            "correct": false
+          },
+          {
+            "zh": "她再也提起这件事。",
+            "pinyin": "Tā zàiyě tíqǐ zhè jiàn shì.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "再也",
+          "不",
+          "想",
+          "看见",
+          "他",
+          "了"
+        ],
+        "answers": [
+          "我再也不想看见他了"
+        ],
+        "pinyin": "Wǒ zàiyě bù xiǎng kànjiàn tā le."
+      },
+      "translation": {
+        "source": {
+          "it": "Non comprerò mai più in questo negozio."
+        },
+        "answers": [
+          "我再也不在这家店买东西了",
+          "我再也不在这家商店买东西了",
+          "我再也不会在这家店买东西了",
+          "我再也不会在这家商店买东西了",
+          "我再也不来这家店买东西了",
+          "我再也不来这家商店买东西了"
+        ],
+        "pinyin": "Wǒ zàiyě bú zài zhè jiā diàn mǎi dōngxi le."
+      },
+      "production": {
+        "prompt": {
+          "it": "Fai un proposito netto per il futuro."
+        },
+        "required": [
+          [
+            "再也"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Dopo 再也 zàiyě c’è una negazione."
+          },
+          {
+            "it": "Con 不 bù c’è 了 le in fondo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-conger-yiner",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "从而 cóng'ér e 因而 yīn'ér: conseguenza e causa"
+      },
+      "pattern": "azione，从而 + risultato · causa，因而 + effetto",
+      "patternPinyin": "azione, cóng’ér + risultato · causa, yīn’ér + effetto",
+      "explanation": {
+        "it": "从而 cóng'ér introduce il risultato reso possibile da un’azione, «e in questo modo». 因而 yīn'ér introduce l’effetto di una causa, «e perciò», come 所以 suǒyǐ ma più formale."
+      },
+      "conditions": [
+        {
+          "it": "Dopo 从而 cóng'ér il soggetto di solito non si ripete, perché è lo stesso della prima parte."
+        },
+        {
+          "it": "Dopo 因而 yīn'ér il soggetto può cambiare."
+        },
+        {
+          "it": "Nel parlato si usano piuttosto 这样就 zhèyàng jiù e 所以 suǒyǐ."
+        }
+      ],
+      "register": {
+        "it": "Scritto, formale."
+      },
+      "examples": [
+        {
+          "zh": "工厂用了新技术，从而降低了成本。",
+          "pinyin": "Gōngchǎng yòngle xīn jìshù, cóng'ér jiàngdīle chéngběn.",
+          "tr": {
+            "it": "La fabbrica ha adottato una nuova tecnologia, riducendo così i costi."
+          }
+        },
+        {
+          "zh": "这里很少下雨，因而水非常珍贵。",
+          "pinyin": "Zhèlǐ hěn shǎo xiàyǔ, yīn'ér shuǐ fēicháng zhēnguì.",
+          "tr": {
+            "it": "Qui piove poco, perciò l’acqua è preziosa."
+          }
+        },
+        {
+          "zh": "我们应该多沟通，从而避免误解。",
+          "pinyin": "Wǒmen yīnggāi duō gōutōng, cóng'ér bìmiǎn wùjiě.",
+          "tr": {
+            "it": "Dovremmo parlarci di più, così da evitare malintesi."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "他病了，从而没来上班。",
+          "wrongPinyin": "Tā bìng le, cóng'ér méi lái shàngbān.",
+          "right": "他病了，因而没来上班。",
+          "rightPinyin": "Tā bìng le, yīn'ér méi lái shàngbān.",
+          "note": {
+            "it": "La malattia è una causa, non un mezzo: serve 因而 yīn'ér o 所以 suǒyǐ."
+          }
+        },
+        {
+          "wrong": "因为天气不好，从而航班取消了。",
+          "wrongPinyin": "Yīnwèi tiānqì bù hǎo, cóng'ér hángbān qǔxiāo le.",
+          "right": "因为天气不好，所以航班取消了。",
+          "rightPinyin": "Yīnwèi tiānqì bù hǎo, suǒyǐ hángbān qǔxiāo le.",
+          "note": {
+            "it": "从而 cóng'ér non fa coppia con 因为 yīnwèi."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Così» copre in italiano sia il mezzo sia la causa: in cinese si sceglie tra due connettivi."
+      },
+      "words": [
+        "从而",
+        "因而"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他改变了方法，从而提高了效率。",
+            "pinyin": "Tā gǎibiànle fāngfǎ, cóng'ér tígāole xiàolǜ.",
+            "correct": true
+          },
+          {
+            "zh": "他从而改变了方法，提高了效率。",
+            "pinyin": "Tā cóng'ér gǎibiànle fāngfǎ, tígāole xiàolǜ.",
+            "correct": false
+          },
+          {
+            "zh": "因为他改变了方法，从而提高了效率。",
+            "pinyin": "Yīnwèi tā gǎibiànle fāngfǎ, cóng'ér tígāole xiàolǜ.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "他",
+          "工作",
+          "很",
+          "努力",
+          "因而",
+          "得到了",
+          "大家",
+          "的",
+          "尊重"
+        ],
+        "answers": [
+          "他工作很努力因而得到了大家的尊重"
+        ],
+        "pinyin": "Tā gōngzuò hěn nǔlì, yīn'ér dédàole dàjiā de zūnzhòng."
+      },
+      "translation": {
+        "source": {
+          "it": "La città ha costruito nuove metropolitane, riducendo così il traffico. (formale)"
+        },
+        "answers": [
+          "城市修建了新的地铁从而减少了堵车",
+          "城市建了新的地铁从而减少了堵车",
+          "城市修建了新地铁从而减少了堵车",
+          "城市建了新地铁从而减少了堵车"
+        ],
+        "pinyin": "Chéngshì xiūjiànle xīn de dìtiě, cóng'ér jiǎnshǎole dǔchē."
+      },
+      "production": {
+        "prompt": {
+          "it": "Scrivi una frase formale su un’azione che ha migliorato un servizio."
+        },
+        "required": [
+          [
+            "从而",
+            "因而"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "从而 cóng'ér introduce il risultato di un’azione, 因而 yīn'ér l’effetto di una causa."
+          },
+          {
+            "it": "Il registro è formale."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-bijing",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "毕竟 bìjìng: «dopotutto»"
+      },
+      "pattern": "S + 毕竟 + ragione di fondo",
+      "patternPinyin": "S + bìjìng + ragione di fondo",
+      "explanation": {
+        "it": "毕竟 bìjìng richiama un dato di fondo che spiega o giustifica la situazione. Non annuncia una conclusione: ricorda il motivo che conta di più."
+      },
+      "conditions": [
+        {
+          "it": "Sta dopo il soggetto o all’inizio della frase."
+        },
+        {
+          "it": "Può spiegare ciò che precede, o preparare ciò che segue: 他毕竟是孩子，别怪他 tā bìjìng shì háizi, bié guài tā."
+        },
+        {
+          "it": "Per «alla fine, finalmente» si usa 终于 zhōngyú o 最后 zuìhòu."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "别骂他，他毕竟还小。",
+          "pinyin": "Bié mà tā, tā bìjìng hái xiǎo.",
+          "tr": {
+            "it": "Non sgridarlo, dopotutto è ancora piccolo."
+          }
+        },
+        {
+          "zh": "虽然输了，但是我们毕竟努力了。",
+          "pinyin": "Suīrán shū le, dànshì wǒmen bìjìng nǔlì le.",
+          "tr": {
+            "it": "Abbiamo perso, ma dopotutto ci siamo impegnati."
+          }
+        },
+        {
+          "zh": "毕竟是多年的朋友，他一定会帮你。",
+          "pinyin": "Bìjìng shì duōnián de péngyou, tā yídìng huì bāng nǐ.",
+          "tr": {
+            "it": "Dopotutto è un amico di vecchia data, ti aiuterà di certo."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我等了很久，他毕竟来了。",
+          "wrongPinyin": "Wǒ děngle hěn jiǔ, tā bìjìng lái le.",
+          "right": "我等了很久，他终于来了。",
+          "rightPinyin": "Wǒ děngle hěn jiǔ, tā zhōngyú lái le.",
+          "note": {
+            "it": "Per un esito atteso a lungo si usa 终于 zhōngyú."
+          }
+        },
+        {
+          "wrong": "他是毕竟我的父亲。",
+          "wrongPinyin": "Tā shì bìjìng wǒ de fùqīn.",
+          "right": "他毕竟是我的父亲。",
+          "rightPinyin": "Tā bìjìng shì wǒ de fùqīn.",
+          "note": {
+            "it": "毕竟 bìjìng precede il verbo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Alla fine» in italiano vuol dire sia «dopotutto» sia «finalmente»: in cinese sono due parole diverse."
+      },
+      "words": [
+        "毕竟"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他毕竟没有经验，出错是难免的。",
+            "pinyin": "Tā bìjìng méiyǒu jīngyàn, chū cuò shì nánmiǎn de.",
+            "correct": true
+          },
+          {
+            "zh": "他没有毕竟经验，出错是难免的。",
+            "pinyin": "Tā méiyǒu bìjìng jīngyàn, chū cuò shì nánmiǎn de.",
+            "correct": false
+          },
+          {
+            "zh": "他没有经验，出错毕竟是了。",
+            "pinyin": "Tā méiyǒu jīngyàn, chū cuò bìjìng shì le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "她",
+          "毕竟",
+          "是",
+          "你",
+          "的",
+          "妈妈"
+        ],
+        "answers": [
+          "她毕竟是你的妈妈"
+        ],
+        "pinyin": "Tā bìjìng shì nǐ de māma."
+      },
+      "translation": {
+        "source": {
+          "it": "Dopotutto è una straniera, è normale che non capisca."
+        },
+        "answers": [
+          "她毕竟是外国人听不懂很正常",
+          "她毕竟是外国人不懂很正常",
+          "她毕竟是外国人听不懂是正常的",
+          "她毕竟是外国人不懂是正常的",
+          "毕竟她是外国人听不懂很正常",
+          "毕竟她是外国人不懂很正常"
+        ],
+        "pinyin": "Tā bìjìng shì wàiguó rén, tīng bu dǒng hěn zhèngcháng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Difendi un amico che ha sbagliato, spiegando il motivo di fondo."
+        },
+        "required": [
+          [
+            "毕竟"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Segue una ragione, non un esito."
+          },
+          {
+            "it": "毕竟 bìjìng è prima del verbo."
+          }
+        ]
+      }
+    }
+  ]
+}

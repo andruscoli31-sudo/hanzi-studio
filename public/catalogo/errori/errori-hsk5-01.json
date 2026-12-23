@@ -1,0 +1,468 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "errori",
+  "level": 5,
+  "items": [
+    {
+      "id": "err-hsk5-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "即使他很忙，但是他来了。",
+      "wrongPinyin": "Jíshǐ tā hěn máng, dànshì tā lái le.",
+      "right": "尽管他很忙，但是他来了。",
+      "rightPinyin": "Jǐnguǎn tā hěn máng, dànshì tā lái le.",
+      "why": {
+        "it": "È un fatto reale: si usa 尽管 jǐnguǎn o 虽然 suīrán con 但是 dànshì. 即使 jíshǐ vuole un’ipotesi e 也 yě."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-jishi-ye",
+      "words": [
+        "尽管",
+        "忙"
+      ]
+    },
+    {
+      "id": "err-hsk5-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "除非你不帮我，否则我做不完。",
+      "wrongPinyin": "Chúfēi nǐ bù bāng wǒ, fǒuzé wǒ zuò bu wán.",
+      "right": "除非你帮我，否则我做不完。",
+      "rightPinyin": "Chúfēi nǐ bāng wǒ, fǒuzé wǒ zuò bu wán.",
+      "why": {
+        "it": "Il «non» di «a meno che tu non mi aiuti» in cinese non si traduce."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-chufei",
+      "words": [
+        "除非",
+        "否则"
+      ]
+    },
+    {
+      "id": "err-hsk5-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "随着我长大了，我更喜欢看书。",
+      "wrongPinyin": "Suízhe wǒ zhǎngdà le, wǒ gèng xǐhuan kàn shū.",
+      "right": "随着年龄的增长，我更喜欢看书。",
+      "rightPinyin": "Suízhe niánlíng de zēngzhǎng, wǒ gèng xǐhuan kàn shū.",
+      "why": {
+        "it": "随着 suízhe regge un’espressione nominale: «crescendo» diventa 随着年龄的增长 suízhe niánlíng de zēngzhǎng."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-suizhe",
+      "words": [
+        "随着",
+        "年龄"
+      ]
+    },
+    {
+      "id": "err-hsk5-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他拒绝来参加的邀请。",
+      "wrongPinyin": "Tā jùjué lái cānjiā de yāoqǐng.",
+      "right": "他拒绝了我们的邀请。",
+      "rightPinyin": "Tā jùjuéle wǒmen de yāoqǐng.",
+      "why": {
+        "it": "拒绝 jùjué regge l’oggetto 邀请 yāoqǐng. Chi ha invitato si esprime con 的 de prima del nome."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "拒绝",
+        "邀请"
+      ]
+    },
+    {
+      "id": "err-hsk5-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我对他的能力很欣赏他。",
+      "wrongPinyin": "Wǒ duì tā de nénglì hěn xīnshǎng tā.",
+      "right": "我很欣赏他的能力。",
+      "rightPinyin": "Wǒ hěn xīnshǎng tā de nénglì.",
+      "why": {
+        "it": "欣赏 xīnshǎng regge direttamente ciò che si apprezza e non ha bisogno di 对 duì."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "欣赏",
+        "能力"
+      ]
+    },
+    {
+      "id": "err-hsk5-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "你应该尊重对老人。",
+      "wrongPinyin": "Nǐ yīnggāi zūnzhòng duì lǎorén.",
+      "right": "你应该尊重老人。",
+      "rightPinyin": "Nǐ yīnggāi zūnzhòng lǎorén.",
+      "why": {
+        "it": "尊重 zūnzhòng regge direttamente l’oggetto, come «rispettare»."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "尊重",
+        "老人"
+      ]
+    },
+    {
+      "id": "err-hsk5-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我后悔我的决定对于。",
+      "wrongPinyin": "Wǒ hòuhuǐ wǒ de juédìng duìyú.",
+      "right": "我后悔自己的决定。",
+      "rightPinyin": "Wǒ hòuhuǐ zìjǐ de juédìng.",
+      "why": {
+        "it": "后悔 hòuhuǐ regge direttamente l’oggetto. «Pentirsi di» non richiede preposizioni."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "后悔",
+        "决定"
+      ]
+    },
+    {
+      "id": "err-hsk5-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我的邻居总是抱怨对我。",
+      "wrongPinyin": "Wǒ de línjū zǒngshì bàoyuàn duì wǒ.",
+      "right": "我的邻居总是向我抱怨。",
+      "rightPinyin": "Wǒ de línjū zǒngshì xiàng wǒ bàoyuàn.",
+      "why": {
+        "it": "La persona con cui ci si lamenta va prima del verbo, introdotta da 向 xiàng o 跟 gēn."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "邻居",
+        "抱怨",
+        "向"
+      ]
+    },
+    {
+      "id": "err-hsk5-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这个消息让我很吓。",
+      "wrongPinyin": "Zhège xiāoxi ràng wǒ hěn xià.",
+      "right": "这个消息吓了我一跳。",
+      "rightPinyin": "Zhège xiāoxi xiàle wǒ yí tiào.",
+      "why": {
+        "it": "吓 xià è un verbo che regge un oggetto, «spaventare». Non si usa come aggettivo dopo 很 hěn."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "吓",
+        "消息"
+      ]
+    },
+    {
+      "id": "err-hsk5-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "她祝贺我的生日。",
+      "wrongPinyin": "Tā zhùhè wǒ de shēngrì.",
+      "right": "她祝我生日快乐。",
+      "rightPinyin": "Tā zhù wǒ shēngrì kuàilè.",
+      "why": {
+        "it": "Per gli auguri si usa 祝 zhù seguito dalla persona e dall’augurio. 祝贺 zhùhè è per un successo già ottenuto."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "祝",
+        "快乐"
+      ]
+    },
+    {
+      "id": "err-hsk5-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我不再也去那家餐厅了。",
+      "wrongPinyin": "Wǒ bú zàiyě qù nà jiā cāntīng le.",
+      "right": "我再也不去那家餐厅了。",
+      "rightPinyin": "Wǒ zàiyě bú qù nà jiā cāntīng le.",
+      "why": {
+        "it": "再也 zàiyě sta prima della negazione."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-zaiye-bu",
+      "words": [
+        "再也",
+        "餐厅"
+      ]
+    },
+    {
+      "id": "err-hsk5-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他打钢琴打得很好。",
+      "wrongPinyin": "Tā dǎ gāngqín dǎ de hěn hǎo.",
+      "right": "他钢琴弹得很好。",
+      "rightPinyin": "Tā gāngqín tán de hěn hǎo.",
+      "why": {
+        "it": "Per il pianoforte il verbo è 弹 tán. 打 dǎ si usa per il tamburo e per molti sport con la palla."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "钢琴",
+        "弹"
+      ]
+    },
+    {
+      "id": "err-hsk5-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "经理命令对我们马上出发。",
+      "wrongPinyin": "Jīnglǐ mìnglìng duì wǒmen mǎshàng chūfā.",
+      "right": "经理命令我们马上出发。",
+      "rightPinyin": "Jīnglǐ mìnglìng wǒmen mǎshàng chūfā.",
+      "why": {
+        "it": "命令 mìnglìng regge la persona e poi l’azione, senza preposizione."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "命令",
+        "出发"
+      ]
+    },
+    {
+      "id": "err-hsk5-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这种蛇是毒。",
+      "wrongPinyin": "Zhè zhǒng shé shì dú.",
+      "right": "这种蛇有毒。",
+      "rightPinyin": "Zhè zhǒng shé yǒu dú.",
+      "why": {
+        "it": "毒 dú è un nome, «veleno»: «velenoso» si dice 有毒 yǒu dú."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "蛇",
+        "毒"
+      ]
+    },
+    {
+      "id": "err-hsk5-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我们之间的关系很熟悉。",
+      "wrongPinyin": "Wǒmen zhījiān de guānxi hěn shúxī.",
+      "right": "我们彼此很熟悉。",
+      "rightPinyin": "Wǒmen bǐcǐ hěn shúxī.",
+      "why": {
+        "it": "熟悉 shúxī si dice delle persone o dei luoghi che si conoscono bene, non di 关系 guānxi."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "熟悉",
+        "彼此"
+      ]
+    },
+    {
+      "id": "err-hsk5-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他毕竟找到工作了，大家都很高兴。",
+      "wrongPinyin": "Tā bìjìng zhǎodào gōngzuò le, dàjiā dōu hěn gāoxìng.",
+      "right": "他终于找到工作了，大家都很高兴。",
+      "rightPinyin": "Tā zhōngyú zhǎodào gōngzuò le, dàjiā dōu hěn gāoxìng.",
+      "why": {
+        "it": "Per un esito atteso a lungo si usa 终于 zhōngyú. 毕竟 bìjìng ricorda una ragione di fondo."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-bijing",
+      "words": [
+        "终于",
+        "工作"
+      ]
+    },
+    {
+      "id": "err-hsk5-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "一幅照片挂在墙上。",
+      "wrongPinyin": "Yì fú zhàopiàn guà zài qiáng shàng.",
+      "right": "一张照片挂在墙上。",
+      "rightPinyin": "Yì zhāng zhàopiàn guà zài qiáng shàng.",
+      "why": {
+        "it": "Il classificatore di 照片 zhàopiàn è 张 zhāng. 幅 fú si usa per dipinti e calligrafie."
+      },
+      "errorCategory": "classifier",
+      "grammarId": null,
+      "words": [
+        "张",
+        "照片"
+      ]
+    },
+    {
+      "id": "err-hsk5-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "树上有两朵鸟。",
+      "wrongPinyin": "Shù shàng yǒu liǎng duǒ niǎo.",
+      "right": "树上有两只鸟。",
+      "rightPinyin": "Shù shàng yǒu liǎng zhī niǎo.",
+      "why": {
+        "it": "Per gli uccelli si usa 只 zhī. 朵 duǒ è per fiori e nuvole."
+      },
+      "errorCategory": "classifier",
+      "grammarId": null,
+      "words": [
+        "鸟",
+        "树"
+      ]
+    },
+    {
+      "id": "err-hsk5-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他被狗咬。",
+      "wrongPinyin": "Tā bèi gǒu yǎo.",
+      "right": "他被狗咬了一口。",
+      "rightPinyin": "Tā bèi gǒu yǎole yì kǒu.",
+      "why": {
+        "it": "Nella frase con 被 bèi il verbo non resta solo: serve 了 le, un risultato o una quantità."
+      },
+      "errorCategory": "particle",
+      "grammarId": "bei",
+      "words": [
+        "咬",
+        "被"
+      ]
+    },
+    {
+      "id": "err-hsk5-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "除了发烧，他而且咳得很厉害。",
+      "wrongPinyin": "Chúle fāshāo, tā érqiě ké de hěn lìhai.",
+      "right": "除了发烧，他还咳得很厉害。",
+      "rightPinyin": "Chúle fāshāo, tā hái ké de hěn lìhai.",
+      "why": {
+        "it": "Con 除了 chúle che aggiunge si usa 还 hái o 也 yě, non 而且 érqiě."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-chule",
+      "words": [
+        "咳",
+        "厉害"
+      ]
+    }
+  ]
+}

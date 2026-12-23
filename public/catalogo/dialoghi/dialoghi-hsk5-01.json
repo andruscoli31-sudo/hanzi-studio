@@ -1,0 +1,971 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "dialoghi",
+  "level": 5,
+  "items": [
+    {
+      "id": "dia-hsk5-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "楼上的钢琴",
+        "pinyin": "Lóushàng de gāngqín",
+        "it": "Il pianoforte del piano di sopra"
+      },
+      "scenario": {
+        "it": "Una ragazza parla con il vicino che suona fino a tardi."
+      },
+      "turns": [
+        {
+          "speaker": "Lǐ Lì",
+          "zh": "您好，我住在您楼下。不好意思，打扰您了。",
+          "pinyin": "Nín hǎo, wǒ zhù zài nín lóuxià. Bù hǎoyìsi, dǎrǎo nín le.",
+          "it": "Buonasera, abito al piano di sotto. Mi scusi il disturbo."
+        },
+        {
+          "speaker": "Wáng xiānsheng",
+          "zh": "没关系，请进。有什么事吗？",
+          "pinyin": "Méi guānxi, qǐng jìn. Yǒu shénme shì ma?",
+          "it": "Si figuri, prego. È successo qualcosa?"
+        },
+        {
+          "speaker": "Lǐ Lì",
+          "zh": "是这样，您每天晚上弹钢琴弹到十一点，我睡不着。",
+          "pinyin": "Shì zhèyàng, nín měi tiān wǎnshang tán gāngqín tán dào shíyī diǎn, wǒ shuì bu zháo.",
+          "it": "Ecco, Lei suona il pianoforte ogni sera fino alle undici e io non riesco a dormire."
+        },
+        {
+          "speaker": "Wáng xiānsheng",
+          "zh": "真对不起！我不知道声音这么大。",
+          "pinyin": "Zhēn duìbuqǐ! Wǒ bù zhīdào shēngyīn zhème dà.",
+          "it": "Mi dispiace davvero! Non sapevo che si sentisse così forte."
+        },
+        {
+          "speaker": "Lǐ Lì",
+          "zh": "其实您弹得很好听，只不过我每天早上五点就要起床。",
+          "pinyin": "Qíshí nín tán de hěn hǎotīng, zhǐbúguò wǒ měi tiān zǎoshang wǔ diǎn jiù yào qǐchuáng.",
+          "it": "A dire il vero suona molto bene, solo che io mi alzo ogni mattina alle cinque."
+        },
+        {
+          "speaker": "Wáng xiānsheng",
+          "zh": "那我以后九点以前就停，您看行吗？",
+          "pinyin": "Nà wǒ yǐhòu jiǔ diǎn yǐqián jiù tíng, nín kàn xíng ma?",
+          "it": "Allora d’ora in poi smetto prima delle nove, può andare?"
+        },
+        {
+          "speaker": "Lǐ Lì",
+          "zh": "太感谢您了！其实，来以前我犹豫了很久，怕您不高兴。",
+          "pinyin": "Tài gǎnxiè nín le! Qíshí, lái yǐqián wǒ yóuyùle hěn jiǔ, pà nín bù gāoxìng.",
+          "it": "Grazie infinite! Prima di venire ho esitato a lungo, temevo che se la prendesse."
+        },
+        {
+          "speaker": "Wáng xiānsheng",
+          "zh": "怎么会呢？毕竟是邻居，有问题就应该直接沟通。",
+          "pinyin": "Zěnme huì ne? Bìjìng shì línjū, yǒu wèntí jiù yīnggāi zhíjiē gōutōng.",
+          "it": "Ma perché mai? Dopotutto siamo vicini: se c’è un problema se ne parla direttamente."
+        },
+        {
+          "speaker": "Lǐ Lì",
+          "zh": "那周末白天您多弹一会儿，我喜欢听！",
+          "pinyin": "Nà zhōumò báitiān nín duō tán yíhuìr, wǒ xǐhuan tīng!",
+          "it": "Allora nel fine settimana, di giorno, suoni pure di più: mi piace ascoltarla!"
+        }
+      ],
+      "words": [
+        "邻居",
+        "弹",
+        "钢琴",
+        "打扰",
+        "犹豫"
+      ],
+      "grammarIds": [
+        "gram-bijing"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa disturba Li Li?",
+          "options": [
+            "Il pianoforte la sera tardi",
+            "La voce del vicino",
+            "I lavori in casa"
+          ],
+          "answer": "Il pianoforte la sera tardi",
+          "why": "您每天晚上弹钢琴弹到十一点 nín měi tiān wǎnshang tán gāngqín tán dào shíyī diǎn."
+        },
+        {
+          "q": "Che soluzione trovano?",
+          "options": [
+            "Li Li cambia casa",
+            "Il vicino smette prima delle nove",
+            "Il vicino vende il pianoforte"
+          ],
+          "answer": "Il vicino smette prima delle nove",
+          "why": "我以后九点以前就停 wǒ yǐhòu jiǔ diǎn yǐqián jiù tíng."
+        },
+        {
+          "q": "Che cosa pensa Li Li della musica del vicino?",
+          "options": [
+            "Le piace",
+            "È noiosa",
+            "È troppo moderna"
+          ],
+          "answer": "Le piace",
+          "why": "您弹得很好听 nín tán de hěn hǎotīng."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk5-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "辞职",
+        "pinyin": "Cízhí",
+        "it": "Le dimissioni"
+      },
+      "scenario": {
+        "it": "Due amici parlano della scelta di lasciare un lavoro sicuro."
+      },
+      "turns": [
+        {
+          "speaker": "Xiǎo Zhāng",
+          "zh": "我决定辞职了。",
+          "pinyin": "Wǒ juédìng cízhí le.",
+          "it": "Ho deciso di dimettermi."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "什么？你的工作又稳定收入又高，为什么要放弃？",
+          "pinyin": "Shénme? Nǐ de gōngzuò yòu wěndìng shōurù yòu gāo, wèishénme yào fàngqì?",
+          "it": "Che cosa? Hai un lavoro stabile e ben pagato, perché lasciarlo?"
+        },
+        {
+          "speaker": "Xiǎo Zhāng",
+          "zh": "我每天都在做同样的事，一点儿活力都没有了。我想开一家小书店。",
+          "pinyin": "Wǒ měi tiān dōu zài zuò tóngyàng de shì, yìdiǎnr huólì dōu méiyǒu le. Wǒ xiǎng kāi yì jiā xiǎo shūdiàn.",
+          "it": "Faccio ogni giorno le stesse cose, non ho più nessuna energia. Voglio aprire una piccola libreria."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "现在大家都在网上买书，竞争很激烈，你分析过吗？",
+          "pinyin": "Xiànzài dàjiā dōu zài wǎngshàng mǎi shū, jìngzhēng hěn jīliè, nǐ fēnxīguo ma?",
+          "it": "Oggi tutti comprano libri online, la concorrenza è spietata: hai fatto un’analisi?"
+        },
+        {
+          "speaker": "Xiǎo Zhāng",
+          "zh": "分析过。我的书店不只卖书，还要办讲座、教孩子画漫画。",
+          "pinyin": "Fēnxīguo. Wǒ de shūdiàn bù zhǐ mài shū, hái yào bàn jiǎngzuò, jiāo háizi huà mànhuà.",
+          "it": "Sì. La mia libreria non venderà solo libri: ci saranno incontri e corsi di fumetto per bambini."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "听起来不错。可是一旦失败，你的存款就没有了。",
+          "pinyin": "Tīng qǐlai búcuò. Kěshì yídàn shībài, nǐ de cúnkuǎn jiù méiyǒu le.",
+          "it": "Sembra bello. Ma se va male, addio risparmi."
+        },
+        {
+          "speaker": "Xiǎo Zhāng",
+          "zh": "我知道不容易，但是不试一试，我会后悔一辈子。",
+          "pinyin": "Wǒ zhīdào bù róngyì, dànshì bú shì yi shi, wǒ huì hòuhuǐ yíbèizi.",
+          "it": "So che non è facile, ma se non ci provo me ne pentirò per tutta la vita."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "你妻子怎么说？",
+          "pinyin": "Nǐ qīzi zěnme shuō?",
+          "it": "E tua moglie che dice?"
+        },
+        {
+          "speaker": "Xiǎo Zhāng",
+          "zh": "她说：“尽管去做，家里有我。”",
+          "pinyin": "Tā shuō: “Jǐnguǎn qù zuò, jiālǐ yǒu wǒ.”",
+          "it": "Ha detto: «Vai pure, a casa ci penso io»."
+        },
+        {
+          "speaker": "Lǐ Míng",
+          "zh": "那我还说什么？开门那天，我第一个来买书！",
+          "pinyin": "Nà wǒ hái shuō shénme? Kāi mén nà tiān, wǒ dì-yī ge lái mǎi shū!",
+          "it": "E allora che altro posso dire? Il giorno dell’apertura sarò il primo cliente!"
+        }
+      ],
+      "words": [
+        "辞职",
+        "收入",
+        "竞争",
+        "存款",
+        "后悔"
+      ],
+      "grammarIds": [
+        "gram-yidan-jiu"
+      ],
+      "questions": [
+        {
+          "q": "Perché Xiao Zhang si dimette?",
+          "options": [
+            "Guadagna poco",
+            "Il lavoro è sempre uguale",
+            "Ha litigato con il capo"
+          ],
+          "answer": "Il lavoro è sempre uguale",
+          "why": "我每天都在做同样的事 wǒ měi tiān dōu zài zuò tóngyàng de shì."
+        },
+        {
+          "q": "Che cosa avrà di speciale la libreria?",
+          "options": [
+            "Incontri e corsi per bambini",
+            "Prezzi bassissimi",
+            "Solo libri antichi"
+          ],
+          "answer": "Incontri e corsi per bambini",
+          "why": "还要办讲座、教孩子画漫画 hái yào bàn jiǎngzuò, jiāo háizi huà mànhuà."
+        },
+        {
+          "q": "Come reagisce la moglie?",
+          "options": [
+            "È contraria",
+            "Lo sostiene",
+            "Chiede tempo per pensarci"
+          ],
+          "answer": "Lo sostiene",
+          "why": "尽管去做 jǐnguǎn qù zuò significa «vai pure, senza esitare»."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk5-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "网上买的鞋",
+        "pinyin": "Wǎngshàng mǎi de xié",
+        "it": "Le scarpe comprate online"
+      },
+      "scenario": {
+        "it": "Un cliente contesta un acquisto con il servizio clienti."
+      },
+      "turns": [
+        {
+          "speaker": "Kèfú",
+          "zh": "您好，请问有什么可以帮您？",
+          "pinyin": "Nín hǎo, qǐngwèn yǒu shénme kěyǐ bāng nín?",
+          "it": "Buongiorno, come posso aiutarLa?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "我上周买了一双皮鞋，穿了两天就坏了。",
+          "pinyin": "Wǒ shàngzhōu mǎile yì shuāng píxié, chuānle liǎng tiān jiù huài le.",
+          "it": "La settimana scorsa ho comprato un paio di scarpe di pelle: dopo due giorni si sono rotte."
+        },
+        {
+          "speaker": "Kèfú",
+          "zh": "对不起。您能发一张照片吗？",
+          "pinyin": "Duìbuqǐ. Nín néng fā yì zhāng zhàopiàn ma?",
+          "it": "Mi dispiace. Può mandarmi una foto?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "发了。你们的广告明明说质量一流，怎么这么容易坏？",
+          "pinyin": "Fā le. Nǐmen de guǎnggào míngmíng shuō zhìliàng yìliú, zěnme zhème róngyì huài?",
+          "it": "Fatto. La vostra pubblicità dice chiaramente «qualità di prim’ordine»: come mai si rompono così facilmente?"
+        },
+        {
+          "speaker": "Kèfú",
+          "zh": "我看到了，的确是质量问题。您想换一双新的，还是退钱？",
+          "pinyin": "Wǒ kàndào le, díquè shì zhìliàng wèntí. Nín xiǎng huàn yì shuāng xīn de, háishi tuì qián?",
+          "it": "Ho visto, è effettivamente un difetto. Preferisce un paio nuovo o il rimborso?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "换一双吧。不过我下个礼拜要出差，来得及吗？",
+          "pinyin": "Huàn yì shuāng ba. Búguò wǒ xià ge lǐbài yào chūchāi, láidejí ma?",
+          "it": "Un paio nuovo. Però la settimana prossima parto per lavoro, farete in tempo?"
+        },
+        {
+          "speaker": "Kèfú",
+          "zh": "没问题，我们用最快的快递，三天之内送到，旧鞋不用寄回来。",
+          "pinyin": "Méi wèntí, wǒmen yòng zuì kuài de kuàidì, sān tiān zhīnèi sòngdào, jiù xié búyòng jì huílai.",
+          "it": "Nessun problema, usiamo il corriere più rapido: consegna entro tre giorni, e le vecchie non deve rispedirle."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "那旧鞋怎么办？",
+          "pinyin": "Nà jiù xié zěnme bàn?",
+          "it": "E delle vecchie che ne faccio?"
+        },
+        {
+          "speaker": "Kèfú",
+          "zh": "您可以扔了。另外，我们再送您一张优惠卡，作为补偿。",
+          "pinyin": "Nín kěyǐ rēng le. Lìngwài, wǒmen zài sòng nín yì zhāng yōuhuì kǎ, zuòwéi bǔcháng.",
+          "it": "Può buttarle. Inoltre Le diamo una tessera sconto come risarcimento."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "谢谢，你们的服务倒是真的一流。",
+          "pinyin": "Xièxie, nǐmen de fúwù dàoshi zhēnde yìliú.",
+          "it": "Grazie, almeno il vostro servizio è davvero di prim’ordine."
+        }
+      ],
+      "words": [
+        "皮鞋",
+        "质量",
+        "照片",
+        "快递",
+        "补偿"
+      ],
+      "grammarIds": [
+        "gram-mingming-que"
+      ],
+      "questions": [
+        {
+          "q": "Qual è il problema delle scarpe?",
+          "options": [
+            "La misura",
+            "La qualità",
+            "Il colore"
+          ],
+          "answer": "La qualità",
+          "why": "的确是质量问题 díquè shì zhìliàng wèntí."
+        },
+        {
+          "q": "Che cosa sceglie Marco?",
+          "options": [
+            "Un paio nuovo",
+            "Il rimborso",
+            "Un altro modello"
+          ],
+          "answer": "Un paio nuovo",
+          "why": "换一双吧 huàn yì shuāng ba."
+        },
+        {
+          "q": "Che cosa riceve in più?",
+          "options": [
+            "Un paio di calze",
+            "Una tessera sconto",
+            "Una lettera di scuse"
+          ],
+          "answer": "Una tessera sconto",
+          "why": "再送您一张优惠卡，作为补偿 zài sòng nín yì zhāng yōuhuì kǎ, zuòwéi bǔcháng."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk5-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "面对记者",
+        "pinyin": "Miànduì jìzhě",
+        "it": "L’intervista alla campionessa"
+      },
+      "scenario": {
+        "it": "Una giornalista intervista un’atleta appena diventata campionessa."
+      },
+      "turns": [
+        {
+          "speaker": "Jìzhě",
+          "zh": "祝贺您获得冠军！此刻您的心情怎么样？",
+          "pinyin": "Zhùhè nín huòdé guànjūn! Cǐkè nín de xīnqíng zěnmeyàng?",
+          "it": "Congratulazioni per la vittoria! Come si sente in questo momento?"
+        },
+        {
+          "speaker": "Guànjūn",
+          "zh": "谢谢！说不出的激动，感觉像做梦一样。",
+          "pinyin": "Xièxie! Shuō bu chū de jīdòng, gǎnjué xiàng zuòmèng yíyàng.",
+          "it": "Grazie! Un’emozione che non so descrivere, mi sembra di sognare."
+        },
+        {
+          "speaker": "Jìzhě",
+          "zh": "比赛中您摔了一次，当时想什么？",
+          "pinyin": "Bǐsài zhōng nín shuāile yí cì, dāngshí xiǎng shénme?",
+          "it": "Durante la gara è caduta: a che cosa ha pensato?"
+        },
+        {
+          "speaker": "Guànjūn",
+          "zh": "什么都没想，马上站起来继续跑。即使是最后一名，我也要跑到终点。",
+          "pinyin": "Shénme dōu méi xiǎng, mǎshàng zhàn qǐlai jìxù pǎo. Jíshǐ shì zuìhòu yì míng, wǒ yě yào pǎo dào zhōngdiǎn.",
+          "it": "A niente: mi sono rialzata subito e ho continuato. Anche da ultima sarei arrivata al traguardo."
+        },
+        {
+          "speaker": "Jìzhě",
+          "zh": "听说您两年前差点儿放弃？",
+          "pinyin": "Tīngshuō nín liǎng nián qián chàdiǎnr fàngqì?",
+          "it": "È vero che due anni fa stava per smettere?"
+        },
+        {
+          "speaker": "Guànjūn",
+          "zh": "是的，那时腿受了伤，医生说恢复至少要一年。我非常绝望。",
+          "pinyin": "Shì de, nàshí tuǐ shòule shāng, yīshēng shuō huīfù zhìshǎo yào yì nián. Wǒ fēicháng juéwàng.",
+          "it": "Sì, mi ero infortunata a una gamba e il medico parlava di almeno un anno di recupero. Ero disperata."
+        },
+        {
+          "speaker": "Jìzhě",
+          "zh": "是什么让您坚持下来的？",
+          "pinyin": "Shì shénme ràng nín jiānchí xiàlai de?",
+          "it": "Che cosa L’ha fatta resistere?"
+        },
+        {
+          "speaker": "Guànjūn",
+          "zh": "我的教练。她每天陪我训练，从来没说过一句放弃的话。",
+          "pinyin": "Wǒ de jiàoliàn. Tā měi tiān péi wǒ xùnliàn, cónglái méi shuōguo yí jù fàngqì de huà.",
+          "it": "La mia allenatrice. Mi ha seguita ogni giorno negli allenamenti e non ha mai detto una parola di resa."
+        },
+        {
+          "speaker": "Jìzhě",
+          "zh": "现在您最想做什么？",
+          "pinyin": "Xiànzài nín zuì xiǎng zuò shénme?",
+          "it": "E adesso che cosa desidera di più?"
+        },
+        {
+          "speaker": "Guànjūn",
+          "zh": "好好休息一天，然后吃一大块蛋糕！",
+          "pinyin": "Hǎohǎo xiūxi yì tiān, ránhòu chī yí dà kuài dàngāo!",
+          "it": "Riposarmi per bene un giorno intero e poi mangiare una bella fetta di torta!"
+        }
+      ],
+      "words": [
+        "冠军",
+        "采访",
+        "放弃",
+        "教练",
+        "训练"
+      ],
+      "grammarIds": [
+        "gram-jishi-ye"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa è successo durante la gara?",
+          "options": [
+            "È caduta e ha continuato",
+            "Si è fermata",
+            "Ha sbagliato strada"
+          ],
+          "answer": "È caduta e ha continuato",
+          "why": "马上站起来继续跑 mǎshàng zhàn qǐlai jìxù pǎo."
+        },
+        {
+          "q": "Perché voleva smettere due anni fa?",
+          "options": [
+            "Non aveva più soldi",
+            "Si era infortunata",
+            "Aveva litigato con l’allenatrice"
+          ],
+          "answer": "Si era infortunata",
+          "why": "腿受了伤 tuǐ shòule shāng."
+        },
+        {
+          "q": "A chi deve la sua tenacia?",
+          "options": [
+            "Ai genitori",
+            "All’allenatrice",
+            "Al medico"
+          ],
+          "answer": "All’allenatrice",
+          "why": "我的教练。她每天陪我训练 wǒ de jiàoliàn. tā měi tiān péi wǒ xùnliàn."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk5-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "陪爷爷学手机",
+        "pinyin": "Péi yéye xué shǒujī",
+        "it": "Insegnare il cellulare al nonno"
+      },
+      "scenario": {
+        "it": "Un nipote spiega al nonno come si usa lo smartphone."
+      },
+      "turns": [
+        {
+          "speaker": "Yéye",
+          "zh": "孩子，这个手机又有问题了。",
+          "pinyin": "Háizi, zhège shǒujī yòu yǒu wèntí le.",
+          "it": "Ragazzo, questo cellulare ha di nuovo qualcosa che non va."
+        },
+        {
+          "speaker": "Sūnzi",
+          "zh": "爷爷，您把声音关了，按这个键就行。",
+          "pinyin": "Yéye, nín bǎ shēngyīn guān le, àn zhège jiàn jiù xíng.",
+          "it": "Nonno, hai tolto l’audio. Basta premere questo tasto."
+        },
+        {
+          "speaker": "Yéye",
+          "zh": "这么简单！那怎么跟你叔叔视频？",
+          "pinyin": "Zhème jiǎndān! Nà zěnme gēn nǐ shūshu shìpín?",
+          "it": "Così facile! E per fare una videochiamata a tuo zio?"
+        },
+        {
+          "speaker": "Sūnzi",
+          "zh": "先打开微信，找到他的名字，再按这里。您自己试一试。",
+          "pinyin": "Xiān dǎkāi Wēixìn, zhǎodào tā de míngzi, zài àn zhèlǐ. Nín zìjǐ shì yi shi.",
+          "it": "Prima apri WeChat, trovi il suo nome e poi premi qui. Prova da solo."
+        },
+        {
+          "speaker": "Yéye",
+          "zh": "你看，有人给我发消息，说我中奖了，让我把密码告诉他。",
+          "pinyin": "Nǐ kàn, yǒurén gěi wǒ fā xiāoxi, shuō wǒ zhòngjiǎng le, ràng wǒ bǎ mìmǎ gàosu tā.",
+          "it": "Guarda, qualcuno mi scrive che ho vinto un premio e vuole la mia password."
+        },
+        {
+          "speaker": "Sūnzi",
+          "zh": "千万别告诉他！那是骗子。不管谁问您的密码，都不能说。",
+          "pinyin": "Qiānwàn bié gàosu tā! Nà shì piànzi. Bùguǎn shéi wèn nín de mìmǎ, dōu bù néng shuō.",
+          "it": "Non dargliela assolutamente! È un truffatore. Chiunque ti chieda la password, non dirla."
+        },
+        {
+          "speaker": "Yéye",
+          "zh": "我又不傻！我已经回复他了。",
+          "pinyin": "Wǒ yòu bù shǎ! Wǒ yǐjīng huífù tā le.",
+          "it": "Non sono mica scemo! Gli ho già risposto."
+        },
+        {
+          "speaker": "Sūnzi",
+          "zh": "啊？您回复什么了？",
+          "pinyin": "A? Nín huífù shénme le?",
+          "it": "Eh? E che cosa gli hai risposto?"
+        },
+        {
+          "speaker": "Yéye",
+          "zh": "我说：“太好了，奖金送给你吧。”他再也没回我。",
+          "pinyin": "Wǒ shuō: “Tài hǎo le, jiǎngjīn sònggěi nǐ ba.” Tā zàiyě méi huí wǒ.",
+          "it": "Gli ho detto: «Benissimo, il premio te lo regalo». Non mi ha più scritto."
+        },
+        {
+          "speaker": "Sūnzi",
+          "zh": "哈哈，爷爷，您比我还聪明！",
+          "pinyin": "Hāhā, yéye, nín bǐ wǒ hái cōngming!",
+          "it": "Ah ah, nonno, sei più furbo di me!"
+        }
+      ],
+      "words": [
+        "视频",
+        "密码",
+        "中奖",
+        "骗子",
+        "聪明"
+      ],
+      "grammarIds": [
+        "gram-zaiye-bu"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa voleva il truffatore?",
+          "options": [
+            "Dei soldi in contanti",
+            "La password",
+            "L’indirizzo di casa"
+          ],
+          "answer": "La password",
+          "why": "让我把密码告诉他 ràng wǒ bǎ mìmǎ gàosu tā."
+        },
+        {
+          "q": "Come ha reagito il nonno?",
+          "options": [
+            "Gli ha «regalato» il premio",
+            "Ha chiamato la polizia",
+            "Ha dato la password"
+          ],
+          "answer": "Gli ha «regalato» il premio",
+          "why": "奖金送给你吧 jiǎngjīn sònggěi nǐ ba."
+        },
+        {
+          "q": "Perché il cellulare sembrava guasto all’inizio?",
+          "options": [
+            "La batteria era scarica",
+            "Era caduto",
+            "L’audio era disattivato"
+          ],
+          "answer": "L’audio era disattivato",
+          "why": "您把声音关了 nín bǎ shēngyīn guān le."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk5-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "搬到郊区？",
+        "pinyin": "Bān dào jiāoqū?",
+        "it": "Trasferirsi in periferia?"
+      },
+      "scenario": {
+        "it": "Una coppia valuta se lasciare il centro."
+      },
+      "turns": [
+        {
+          "speaker": "Zhàngfu",
+          "zh": "我今天去看了一套郊区的房子，环境特别好，旁边就是湖。",
+          "pinyin": "Wǒ jīntiān qù kànle yí tào jiāoqū de fángzi, huánjìng tèbié hǎo, pángbiān jiùshì hú.",
+          "it": "Oggi ho visto una casa in periferia: un posto bellissimo, proprio accanto al lago."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "郊区？那我上班要花多长时间？",
+          "pinyin": "Jiāoqū? Nà wǒ shàngbān yào huā duō cháng shíjiān?",
+          "it": "In periferia? E io quanto ci metterei per andare al lavoro?"
+        },
+        {
+          "speaker": "Zhàngfu",
+          "zh": "坐地铁大约五十分钟。不过价格只有市区的一半。",
+          "pinyin": "Zuò dìtiě dàyuē wǔshí fēnzhōng. Búguò jiàgé zhǐyǒu shìqū de yíbàn.",
+          "it": "In metropolitana una cinquantina di minuti. Però costa la metà che in centro."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "每天在路上差不多两个小时，太辛苦了。",
+          "pinyin": "Měi tiān zài lùshang chàbuduō liǎng ge xiǎoshí, tài xīnkǔ le.",
+          "it": "Quasi due ore di viaggio al giorno: troppo faticoso."
+        },
+        {
+          "speaker": "Zhàngfu",
+          "zh": "可是孩子可以在院子里玩儿，也不用每天呼吸污染的空气。",
+          "pinyin": "Kěshì háizi kěyǐ zài yuànzi lǐ wánr, yě búyòng měi tiān hūxī wūrǎn de kōngqì.",
+          "it": "Però il bambino potrebbe giocare in cortile, e non respireremmo ogni giorno aria inquinata."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "这倒是。那边有好的学校吗？",
+          "pinyin": "Zhè dàoshi. Nàbian yǒu hǎo de xuéxiào ma?",
+          "it": "Questo sì. Lì ci sono buone scuole?"
+        },
+        {
+          "speaker": "Zhàngfu",
+          "zh": "有一所新建的小学，走路五分钟。",
+          "pinyin": "Yǒu yì suǒ xīn jiàn de xiǎoxué, zǒulù wǔ fēnzhōng.",
+          "it": "C’è una scuola elementare nuova, a cinque minuti a piedi."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "我还是有点儿犹豫。除非公司同意我每周在家工作两天，否则我真的受不了。",
+          "pinyin": "Wǒ háishi yǒudiǎnr yóuyù. Chúfēi gōngsī tóngyì wǒ měi zhōu zài jiā gōngzuò liǎng tiān, fǒuzé wǒ zhēnde shòubùliǎo.",
+          "it": "Io esito ancora un po’. A meno che l’azienda non mi lasci lavorare da casa due giorni alla settimana, non ce la farei proprio."
+        },
+        {
+          "speaker": "Zhàngfu",
+          "zh": "那你先问一问公司，我再去银行了解一下儿贷款。",
+          "pinyin": "Nà nǐ xiān wèn yi wen gōngsī, wǒ zài qù yínháng liǎojiě yíxiàr dàikuǎn.",
+          "it": "Allora tu senti l’azienda, io intanto m’informo in banca per il mutuo."
+        },
+        {
+          "speaker": "Qīzi",
+          "zh": "好，周末我们带孩子一起去看，听一听他的意见。",
+          "pinyin": "Hǎo, zhōumò wǒmen dài háizi yìqǐ qù kàn, tīng yi ting tā de yìjiàn.",
+          "it": "Bene. Nel fine settimana ci andiamo con il bambino, sentiamo anche che cosa ne pensa lui."
+        }
+      ],
+      "words": [
+        "郊区",
+        "环境",
+        "贷款",
+        "犹豫",
+        "污染"
+      ],
+      "grammarIds": [
+        "gram-chufei"
+      ],
+      "questions": [
+        {
+          "q": "Qual è il vantaggio economico della casa?",
+          "options": [
+            "L’affitto è gratis",
+            "Costa la metà che in centro",
+            "Non serve il mutuo"
+          ],
+          "answer": "Costa la metà che in centro",
+          "why": "价格只有市区的一半 jiàgé zhǐyǒu shìqū de yíbàn."
+        },
+        {
+          "q": "A quale condizione la moglie accetterebbe?",
+          "options": [
+            "Lavorare da casa due giorni alla settimana",
+            "Avere una seconda macchina",
+            "Vicino al lavoro del marito"
+          ],
+          "answer": "Lavorare da casa due giorni alla settimana",
+          "why": "除非公司同意我每周在家工作两天 chúfēi gōngsī tóngyì wǒ měi zhōu zài jiā gōngzuò liǎng tiān."
+        },
+        {
+          "q": "Che cosa faranno nel fine settimana?",
+          "options": [
+            "Firmeranno il contratto",
+            "Porteranno il figlio a vedere la casa",
+            "Andranno in banca"
+          ],
+          "answer": "Porteranno il figlio a vedere la casa",
+          "why": "我们带孩子一起去看 wǒmen dài háizi yìqǐ qù kàn."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk5-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "博物馆里的导游",
+        "pinyin": "Bówùguǎn lǐ de dǎoyóu",
+        "it": "La guida del museo"
+      },
+      "scenario": {
+        "it": "Un visitatore fa domande su un antico strumento musicale."
+      },
+      "turns": [
+        {
+          "speaker": "Dǎoyóu",
+          "zh": "各位请看，这把琴已经有一千两百年的历史了。",
+          "pinyin": "Gèwèi qǐng kàn, zhè bǎ qín yǐjīng yǒu yìqiān liǎngbǎi nián de lìshǐ le.",
+          "it": "Osservate, signori: questo strumento ha milleduecento anni."
+        },
+        {
+          "speaker": "Yóukè",
+          "zh": "保存得这么好！是修复过的吗？",
+          "pinyin": "Bǎocún de zhème hǎo! Shì xiūfùguo de ma?",
+          "it": "Com’è ben conservato! È stato restaurato?"
+        },
+        {
+          "speaker": "Dǎoyóu",
+          "zh": "是的。发现的时候它已经碎成十多块了，专家用了三年才修复好。",
+          "pinyin": "Shì de. Fāxiàn de shíhou tā yǐjīng suì chéng shí duō kuài le, zhuānjiā yòngle sān nián cái xiūfù hǎo.",
+          "it": "Sì. Quando fu trovato era in più di dieci pezzi: gli esperti ci hanno messo tre anni."
+        },
+        {
+          "speaker": "Yóukè",
+          "zh": "那现在还能弹吗？",
+          "pinyin": "Nà xiànzài hái néng tán ma?",
+          "it": "E si può ancora suonare?"
+        },
+        {
+          "speaker": "Dǎoyóu",
+          "zh": "应该可以，但是我们不敢试。毕竟全世界只有四把。",
+          "pinyin": "Yīnggāi kěyǐ, dànshì wǒmen bù gǎn shì. Bìjìng quánshìjiè zhǐyǒu sì bǎ.",
+          "it": "Probabilmente sì, ma non osiamo provare. Dopotutto al mondo ne esistono solo quattro."
+        },
+        {
+          "speaker": "Yóukè",
+          "zh": "太可惜了，我真想听一听它的声音。",
+          "pinyin": "Tài kěxī le, wǒ zhēn xiǎng tīng yi ting tā de shēngyīn.",
+          "it": "Che peccato, vorrei tanto sentirne il suono."
+        },
+        {
+          "speaker": "Dǎoyóu",
+          "zh": "您可以听到！学者们按照它的结构做了一把新的，每个星期天都有演出。",
+          "pinyin": "Nín kěyǐ tīng dào! Xuézhěmen ànzhào tā de jiégòu zuòle yì bǎ xīn de, měi ge xīngqītiān dōu yǒu yǎnchū.",
+          "it": "Può sentirlo! Gli studiosi ne hanno costruito uno nuovo sul suo modello e ogni domenica c’è un concerto."
+        },
+        {
+          "speaker": "Yóukè",
+          "zh": "真的？今天正好是星期天！",
+          "pinyin": "Zhēnde? Jīntiān zhènghǎo shì xīngqītiān!",
+          "it": "Davvero? Oggi è proprio domenica!"
+        },
+        {
+          "speaker": "Dǎoyóu",
+          "zh": "演出三点开始，在一楼大厅。对了，听的时候请不要摄影。",
+          "pinyin": "Yǎnchū sān diǎn kāishǐ, zài yì lóu dàtīng. Duì le, tīng de shíhou qǐng búyào shèyǐng.",
+          "it": "Il concerto comincia alle tre, nella sala al pianterreno. A proposito: durante l’ascolto niente foto, per favore."
+        }
+      ],
+      "words": [
+        "博物馆",
+        "琴",
+        "修复",
+        "结构",
+        "摄影"
+      ],
+      "grammarIds": [
+        "gram-conger-yiner"
+      ],
+      "questions": [
+        {
+          "q": "Perché lo strumento originale non viene suonato?",
+          "options": [
+            "È completamente rotto",
+            "È troppo raro per correre rischi",
+            "Nessuno sa suonarlo"
+          ],
+          "answer": "È troppo raro per correre rischi",
+          "why": "全世界只有四把 quánshìjiè zhǐyǒu sì bǎ."
+        },
+        {
+          "q": "Come si può ascoltarne il suono?",
+          "options": [
+            "Con una copia moderna, la domenica",
+            "Con una registrazione",
+            "Solo pagando di più"
+          ],
+          "answer": "Con una copia moderna, la domenica",
+          "why": "按照它的结构做了一把新的 ànzhào tā de jiégòu zuòle yì bǎ xīn de."
+        },
+        {
+          "q": "Che cosa è vietato durante il concerto?",
+          "options": [
+            "Parlare",
+            "Sedersi",
+            "Fare foto"
+          ],
+          "answer": "Fare foto",
+          "why": "请不要摄影 qǐng búyào shèyǐng."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk5-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "谁的包？",
+        "pinyin": "Shéi de bāo?",
+        "it": "Di chi è lo zaino?"
+      },
+      "scenario": {
+        "it": "In stazione due viaggiatori scoprono uno scambio di zaini."
+      },
+      "turns": [
+        {
+          "speaker": "Mǎkě",
+          "zh": "等一下儿！对不起，您是不是拿错了背包？",
+          "pinyin": "Děng yíxiàr! Duìbuqǐ, nín shì bu shì ná cuòle bēibāo?",
+          "it": "Aspetti! Scusi, non avrà preso lo zaino sbagliato?"
+        },
+        {
+          "speaker": "Lǚkè",
+          "zh": "没有啊，这就是我的。你看，黑的，上面有一颗红星星。",
+          "pinyin": "Méiyǒu a, zhè jiùshì wǒ de. Nǐ kàn, hēi de, shàngmiàn yǒu yì kē hóng xīngxing.",
+          "it": "No, questo è il mio. Guardi: nero, con una stella rossa."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "我的也是黑的，也有一颗红星星！您打开看一看好吗？",
+          "pinyin": "Wǒ de yě shì hēi de, yě yǒu yì kē hóng xīngxing! Nín dǎkāi kàn yi kan hǎo ma?",
+          "it": "Anche il mio è nero e ha una stella rossa! Può aprirlo, per favore?"
+        },
+        {
+          "speaker": "Lǚkè",
+          "zh": "好吧。啊？这本汉语词典不是我的。",
+          "pinyin": "Hǎo ba. A? Zhè běn Hànyǔ cídiǎn bú shì wǒ de.",
+          "it": "Va bene. Eh? Questo dizionario di cinese non è mio."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "是我的！里面还有我的护照，我差点儿就报警了。",
+          "pinyin": "Shì wǒ de! Lǐmiàn hái yǒu wǒ de hùzhào, wǒ chàdiǎnr jiù bàojǐng le.",
+          "it": "È mio! E dentro c’è anche il mio passaporto: stavo quasi per chiamare la polizia."
+        },
+        {
+          "speaker": "Lǚkè",
+          "zh": "真对不起！那我的包呢？",
+          "pinyin": "Zhēn duìbuqǐ! Nà wǒ de bāo ne?",
+          "it": "Mi dispiace tantissimo! E allora il mio dov’è?"
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "在这儿。我打开以后看到一盒茶叶，才发现拿错了。",
+          "pinyin": "Zài zhèr. Wǒ dǎkāi yǐhòu kàndào yì hé cháyè, cái fāxiàn ná cuò le.",
+          "it": "Eccolo. L’ho aperto, ho visto una scatola di tè e ho capito lo scambio."
+        },
+        {
+          "speaker": "Lǚkè",
+          "zh": "那是送给我女儿的。她在意大利学艺术。",
+          "pinyin": "Nà shì sònggěi wǒ nǚ'ér de. Tā zài Yìdàlì xué yìshù.",
+          "it": "È per mia figlia. Studia arte in Italia."
+        },
+        {
+          "speaker": "Mǎkě",
+          "zh": "真巧！我就是从意大利来的。",
+          "pinyin": "Zhēn qiǎo! Wǒ jiùshì cóng Yìdàlì lái de.",
+          "it": "Che coincidenza! Io vengo proprio dall’Italia."
+        },
+        {
+          "speaker": "Lǚkè",
+          "zh": "那这盒茶叶送给你吧，我再给她买一盒。",
+          "pinyin": "Nà zhè hé cháyè sònggěi nǐ ba, wǒ zài gěi tā mǎi yì hé.",
+          "it": "Allora questo tè lo regalo a te, a lei ne compro un’altra scatola."
+        }
+      ],
+      "words": [
+        "背包",
+        "护照",
+        "词典",
+        "茶叶",
+        "巧"
+      ],
+      "grammarIds": [
+        "gram-chadianr"
+      ],
+      "questions": [
+        {
+          "q": "Come ha scoperto Marco lo scambio?",
+          "options": [
+            "Lo zaino pesava troppo",
+            "Ha trovato una scatola di tè",
+            "Mancava la stella"
+          ],
+          "answer": "Ha trovato una scatola di tè",
+          "why": "我打开以后看到一盒茶叶 wǒ dǎkāi yǐhòu kàndào yì hé cháyè."
+        },
+        {
+          "q": "Che cosa rischiava di perdere?",
+          "options": [
+            "Il passaporto",
+            "Il biglietto",
+            "Il telefono"
+          ],
+          "answer": "Il passaporto",
+          "why": "里面还有我的护照 lǐmiàn hái yǒu wǒ de hùzhào."
+        },
+        {
+          "q": "Come finisce l’incontro?",
+          "options": [
+            "Litigano",
+            "Vanno dalla polizia",
+            "Il viaggiatore gli regala il tè"
+          ],
+          "answer": "Il viaggiatore gli regala il tè",
+          "why": "这盒茶叶送给你吧 zhè hé cháyè sònggěi nǐ ba."
+        }
+      ]
+    }
+  ]
+}
