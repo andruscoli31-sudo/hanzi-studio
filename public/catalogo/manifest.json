@@ -1,6 +1,6 @@
 {
   "schema": "hanzi-studio/catalogo-manifest@1",
-  "version": "ed7393035aae",
+  "version": "d572f28cfa56",
   "files": [
     {
       "path": "dialoghi/dialoghi-hsk1-01.json",
@@ -370,8 +370,22 @@
       "path": "frasi/frasi-hsk7-05.json",
       "type": "frasi",
       "level": 7,
+      "count": 300,
+      "sha256": "0d43fb471861083c8b2b694e0124c336502c1d4020f86189315ac79ed0cb1857"
+    },
+    {
+      "path": "frasi/frasi-hsk7-06.json",
+      "type": "frasi",
+      "level": 7,
+      "count": 300,
+      "sha256": "7e8fb2756f1b4654723bc92af758bff0fe070d5a80608bc9b0fa4571225ebbd3"
+    },
+    {
+      "path": "frasi/frasi-hsk7-07.json",
+      "type": "frasi",
+      "level": 7,
       "count": 160,
-      "sha256": "c8293911e41b4f507101d62fd8181792869cd0dda308531162efc75a2389832d"
+      "sha256": "dcf108e618d0d49d6e286452878071d807031f4210c2df9f00758dc2c88be6aa"
     },
     {
       "path": "grammatica/grammatica-hsk1-01.json",
@@ -580,8 +594,15 @@
       "path": "lemmi/lemmi-hsk7-03.json",
       "type": "lemmi",
       "level": 7,
+      "count": 300,
+      "sha256": "892d919a8a9a31d499273bfd026458145cd9729fee9db05cb06b17c09c66fadb"
+    },
+    {
+      "path": "lemmi/lemmi-hsk7-04.json",
+      "type": "lemmi",
+      "level": 7,
       "count": 80,
-      "sha256": "240c96a93fcb7f1fae86fd1bd72c19231a6ffbb807f4d0cf95525fb4fcc71178"
+      "sha256": "4db47b224a85a9bbbca85434e74dbe5e5b955fd1f0f4c8946ccb53e76d1c5956"
     },
     {
       "path": "testi/testi-hsk1-01.json",
