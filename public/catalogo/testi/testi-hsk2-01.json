@@ -1,0 +1,399 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "testi",
+  "level": 2,
+  "items": [
+    {
+      "id": "txt-hsk2-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "我的邻居王爷爷",
+        "pinyin": "Wǒ de línjū Wáng yéye",
+        "it": "Nonno Wang, il mio vicino"
+      },
+      "paragraphs": [
+        {
+          "zh": "我楼下住着一位王爷爷。他七十五岁了，身体还特别好。早晨六点，他就去公园运动。",
+          "pinyin": "Wǒ lóuxià zhùzhe yí wèi Wáng yéye. Tā qīshíwǔ suì le, shēntǐ hái tèbié hǎo. Zǎochén liù diǎn, tā jiù qù gōngyuán yùndòng.",
+          "it": "Sotto di me abita nonno Wang. Ha settantacinque anni ed è ancora in ottima forma. Alle sei di mattina è già al parco a fare ginnastica."
+        },
+        {
+          "zh": "王爷爷以前是修自行车的。现在他不工作了，但是谁的车坏了，他都愿意帮忙，而且不要钱。",
+          "pinyin": "Wáng yéye yǐqián shì xiū zìxíngchē de. Xiànzài tā bù gōngzuò le, dànshì shéi de chē huài le, tā dōu yuànyì bāngmáng, érqiě bú yào qián.",
+          "it": "Prima nonno Wang riparava biciclette. Adesso non lavora più, ma se a qualcuno si rompe la bici è sempre pronto ad aiutare, e non vuole soldi."
+        },
+        {
+          "zh": "上周我的车也坏了。他修得又快又好。我送给他一些水果，他笑着说：“好，那咱们一起吃！”",
+          "pinyin": "Shàngzhōu wǒ de chē yě huài le. Tā xiū de yòu kuài yòu hǎo. Wǒ sònggěi tā yìxiē shuǐguǒ, tā xiàozhe shuō: “Hǎo, nà zánmen yìqǐ chī!”",
+          "it": "La settimana scorsa si è rotta anche la mia. L’ha sistemata bene e in fretta. Gli ho portato della frutta e lui, sorridendo, ha detto: «Bene, allora mangiamola insieme!»."
+        }
+      ],
+      "words": [
+        "爷爷",
+        "早晨",
+        "公园",
+        "自行车",
+        "帮助"
+      ],
+      "grammarIds": [
+        "gram-de-grado"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa faceva prima nonno Wang?",
+          "options": [
+            "Riparava biciclette",
+            "Vendeva frutta",
+            "Insegnava ginnastica"
+          ],
+          "answer": "Riparava biciclette",
+          "why": "王爷爷以前是修自行车的 Wáng yéye yǐqián shì xiū zìxíngchē de."
+        },
+        {
+          "q": "Come reagisce alla frutta?",
+          "options": [
+            "La rifiuta",
+            "Propone di mangiarla insieme",
+            "La regala a un vicino"
+          ],
+          "answer": "Propone di mangiarla insieme",
+          "why": "Dice 那咱们一起吃 nà zánmen yìqǐ chī."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk2-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "没有手机的一天",
+        "pinyin": "Méiyǒu shǒujī de yì tiān",
+        "it": "Un giorno senza cellulare"
+      },
+      "paragraphs": [
+        {
+          "zh": "昨天早上我出门太急，忘了带手机。坐上地铁以后我才发现。",
+          "pinyin": "Zuótiān zǎoshang wǒ chūmén tài jí, wàngle dài shǒujī. Zuò shàng dìtiě yǐhòu wǒ cái fāxiàn.",
+          "it": "Ieri mattina sono uscito di fretta e ho dimenticato il cellulare. Me ne sono accorto solo in metro."
+        },
+        {
+          "zh": "开始的时候我很急：不能听音乐，不能看新闻，也不能查地图。到了站，我只能问路。一个学生带我走到了公司门口。",
+          "pinyin": "Kāishǐ de shíhou wǒ hěn jí: bù néng tīng yīnyuè, bù néng kàn xīnwén, yě bù néng chá dìtú. Dàole zhàn, wǒ zhǐnéng wènlù. Yí ge xuésheng dài wǒ zǒu dàole gōngsī ménkǒu.",
+          "it": "All’inizio è stato terribile: niente musica, niente notizie, niente mappa. Arrivato alla fermata ho potuto solo chiedere la strada. Uno studente mi ha accompagnato fino all’ingresso dell’azienda."
+        },
+        {
+          "zh": "中午我没看手机，跟同事说了很多话。晚上回家，我看了半本小说。原来没有手机的一天也挺好。",
+          "pinyin": "Zhōngwǔ wǒ méi kàn shǒujī, gēn tóngshì shuōle hěn duō huà. Wǎnshang huíjiā, wǒ kànle bàn běn xiǎoshuō. Yuánlái méiyǒu shǒujī de yì tiān yě tǐng hǎo.",
+          "it": "A pranzo, senza guardare il telefono, ho chiacchierato a lungo con i colleghi. La sera, a casa, ho letto mezzo romanzo. In fondo un giorno senza cellulare non è affatto male."
+        }
+      ],
+      "words": [
+        "手机",
+        "忘",
+        "地铁",
+        "问路",
+        "朋友"
+      ],
+      "grammarIds": [
+        "gram-cai-jiu"
+      ],
+      "questions": [
+        {
+          "q": "Quando si accorge di non avere il cellulare?",
+          "options": [
+            "A casa",
+            "In metropolitana",
+            "In ufficio"
+          ],
+          "answer": "In metropolitana",
+          "why": "坐上地铁以后我才发现 zuò shàng dìtiě yǐhòu wǒ cái fāxiàn."
+        },
+        {
+          "q": "Come arriva in azienda?",
+          "options": [
+            "Lo accompagna uno studente",
+            "Con la mappa",
+            "In taxi"
+          ],
+          "answer": "Lo accompagna uno studente",
+          "why": "一个学生带我走到了公司门口 yí ge xuésheng dài wǒ zǒu dàole gōngsī ménkǒu."
+        },
+        {
+          "q": "Che cosa pensa alla fine?",
+          "options": [
+            "È stata una giornata orribile",
+            "Non è stata una brutta giornata",
+            "Vuole comprare un altro telefono"
+          ],
+          "answer": "Non è stata una brutta giornata",
+          "why": "没有手机的一天也挺好 méiyǒu shǒujī de yì tiān yě tǐng hǎo."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk2-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "春节",
+        "pinyin": "Chūnjié",
+        "it": "Il Capodanno cinese"
+      },
+      "paragraphs": [
+        {
+          "zh": "春节是中国最重要的节日。快要过年的时候，在外地工作的人都想回家，火车票很难买。",
+          "pinyin": "Chūnjié shì Zhōngguó zuì zhòngyào de jiérì. Kuàiyào guònián de shíhou, zài wàidì gōngzuò de rén dōu xiǎng huíjiā, huǒchēpiào hěn nán mǎi.",
+          "it": "La Festa di Primavera è la festività più importante della Cina. Quando il Capodanno si avvicina, chi lavora lontano vuole tornare a casa e i biglietti del treno sono difficili da trovare."
+        },
+        {
+          "zh": "新年前一天晚上，全家一起吃饭。北方人一般要吃饺子，南方人要吃鱼。孩子们最开心，因为大人会给他们钱和新衣服。",
+          "pinyin": "Xīnnián qián yì tiān wǎnshang, quánjiā yìqǐ chīfàn. Běifāng rén yìbān yào chī jiǎozi, nánfāng rén yào chī yú. Háizimen zuì kāixīn, yīnwèi dàren huì gěi tāmen qián hé xīn yīfu.",
+          "it": "La sera della vigilia tutta la famiglia mangia insieme. Al nord di solito si mangiano i ravioli, al sud il pesce. I più felici sono i bambini, perché gli adulti regalano loro soldi e vestiti nuovi."
+        },
+        {
+          "zh": "现在有些人不回家过年，他们带着家人去旅行。过年的方法不同了，但是大家都想跟家人在一起。",
+          "pinyin": "Xiànzài yǒuxiē rén bù huíjiā guònián, tāmen dàizhe jiārén qù lǚxíng. Guònián de fāngfǎ bùtóng le, dànshì dàjiā dōu xiǎng gēn jiārén zài yìqǐ.",
+          "it": "Oggi alcuni non tornano a casa e partono in viaggio con la famiglia. Il modo di festeggiare è cambiato, ma tutti vogliono stare con i propri cari."
+        }
+      ],
+      "words": [
+        "春节",
+        "回家",
+        "饺子",
+        "全家",
+        "过年"
+      ],
+      "grammarIds": [
+        "gram-kuaiyao-le"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa si mangia di solito al nord?",
+          "options": [
+            "I ravioli",
+            "Il pesce",
+            "Gli spaghetti"
+          ],
+          "answer": "I ravioli",
+          "why": "北方人一般要吃饺子 běifāng rén yìbān yào chī jiǎozi."
+        },
+        {
+          "q": "Che cosa non è cambiato?",
+          "options": [
+            "Il desiderio di stare in famiglia",
+            "Il modo di festeggiare",
+            "Il luogo della festa"
+          ],
+          "answer": "Il desiderio di stare in famiglia",
+          "why": "大家都想跟家人在一起 dàjiā dōu xiǎng gēn jiārén zài yìqǐ."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk2-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "学骑自行车",
+        "pinyin": "Xué qí zìxíngchē",
+        "it": "Imparare ad andare in bici"
+      },
+      "paragraphs": [
+        {
+          "zh": "我三十岁才学骑自行车。小时候我骑车倒了一次，以后就一直很怕。",
+          "pinyin": "Wǒ sānshí suì cái xué qí zìxíngchē. Xiǎo shíhou wǒ qíchē dǎole yí cì, yǐhòu jiù yìzhí hěn pà.",
+          "it": "Ho imparato ad andare in bicicletta solo a trent’anni. Da piccola ero caduta una volta e da allora avevo sempre avuto paura."
+        },
+        {
+          "zh": "今年春天，公司离开了市中心，没有地铁，骑车最方便。我的同事小王说：“别怕，我教你。”",
+          "pinyin": "Jīnnián chūntiān, gōngsī líkāile shì zhōngxīn, méiyǒu dìtiě, qíchē zuì fāngbiàn. Wǒ de tóngshì Xiǎo Wáng shuō: “Bié pà, wǒ jiāo nǐ.”",
+          "it": "Questa primavera l’azienda si è spostata dal centro, dove la metro non arriva: la bici è il mezzo più comodo. Il mio collega Xiao Wang mi ha detto: «Non aver paura, ti insegno io»."
+        },
+        {
+          "zh": "我们在公园练了两个周末。第一天我倒了五次，腿很疼。第二周，我忽然发现小王没有跟着我——我已经会骑了！",
+          "pinyin": "Wǒmen zài gōngyuán liànle liǎng ge zhōumò. Dì-yī tiān wǒ dǎole wǔ cì, tuǐ hěn téng. Dì-èr zhōu, wǒ hūrán fāxiàn Xiǎo Wáng méiyǒu gēnzhe wǒ – wǒ yǐjīng huì qí le!",
+          "it": "Ci siamo esercitati al parco per due fine settimana. Il primo giorno sono caduta cinque volte e mi facevano male le gambe. La seconda settimana mi sono accorta all’improvviso che Xiao Wang non mi stava più dietro: sapevo già andare da sola!"
+        }
+      ],
+      "words": [
+        "骑",
+        "自行车",
+        "怕",
+        "倒",
+        "练习"
+      ],
+      "grammarIds": [
+        "gram-complemento-risultato"
+      ],
+      "questions": [
+        {
+          "q": "Perché ha imparato così tardi?",
+          "options": [
+            "Da piccola era caduta e aveva paura",
+            "Non aveva una bici",
+            "Non le serviva"
+          ],
+          "answer": "Da piccola era caduta e aveva paura",
+          "why": "小时候我骑车倒了一次，以后就一直很怕 xiǎo shíhou wǒ qíchē dǎole yí cì, yǐhòu jiù yìzhí hěn pà."
+        },
+        {
+          "q": "Perché adesso le serve la bici?",
+          "options": [
+            "L’azienda si è trasferita dove non c’è la metro",
+            "Vuole fare sport",
+            "Il collega gliene ha regalata una"
+          ],
+          "answer": "L’azienda si è trasferita dove non c’è la metro",
+          "why": "公司离开了市中心，没有地铁 gōngsī líkāile shì zhōngxīn, méiyǒu dìtiě."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk2-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "南方和北方",
+        "pinyin": "Nánfāng hé běifāng",
+        "it": "Nord e sud"
+      },
+      "paragraphs": [
+        {
+          "zh": "我是南方人，我爱人是北方人。我们的习惯很不同。",
+          "pinyin": "Wǒ shì nánfāng rén, wǒ àiren shì běifāng rén. Wǒmen de xíguàn hěn bùtóng.",
+          "it": "Io sono del sud, mio marito è del nord. Abbiamo abitudini molto diverse."
+        },
+        {
+          "zh": "我喜欢吃米饭，他喜欢吃面。所以我们家今天吃米饭，明天吃面。",
+          "pinyin": "Wǒ xǐhuan chī mǐfàn, tā xǐhuan chī miàn. Suǒyǐ wǒmen jiā jīntiān chī mǐfàn, míngtiān chī miàn.",
+          "it": "A me piace il riso, a lui gli spaghetti. Così a casa nostra un giorno si mangia riso e il giorno dopo pasta."
+        },
+        {
+          "zh": "北方的冬天比南方冷得多，可是房间里很热。去年冬天他第一次去我父母家，说：“外边不冷，家里怎么这么冷？”他一直穿着大衣吃饭，大家都笑了。",
+          "pinyin": "Běifāng de dōngtiān bǐ nánfāng lěng de duō, kěshì fángjiān lǐ hěn rè. Qùnián dōngtiān tā dì-yī cì qù wǒ fùmǔ jiā, shuō: “Wàibian bù lěng, jiālǐ zěnme zhème lěng?” Tā yìzhí chuānzhe dàyī chīfàn, dàjiā dōu xiào le.",
+          "it": "D’inverno al nord fa molto più freddo che al sud, ma in casa si sta al caldo. L’inverno scorso è andato per la prima volta dai miei genitori e ha detto: «Fuori non fa freddo, ma come mai in casa si gela?». Ha mangiato tutto il tempo con il cappotto addosso, e abbiamo riso tutti."
+        }
+      ],
+      "words": [
+        "南方",
+        "北方",
+        "冬天",
+        "面",
+        "米饭"
+      ],
+      "grammarIds": [
+        "bi"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa piace mangiare al marito?",
+          "options": [
+            "Il riso",
+            "Gli spaghetti",
+            "I ravioli"
+          ],
+          "answer": "Gli spaghetti",
+          "why": "他喜欢吃面 tā xǐhuan chī miàn."
+        },
+        {
+          "q": "Perché mangia con il cappotto?",
+          "options": [
+            "In casa, al sud, fa freddo",
+            "Fuori nevica",
+            "Deve uscire subito"
+          ],
+          "answer": "In casa, al sud, fa freddo",
+          "why": "Chiede 家里怎么这么冷 jiālǐ zěnme zhème lěng."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk2-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "一只小猫",
+        "pinyin": "Yì zhī xiǎo māo",
+        "it": "Un gattino"
+      },
+      "paragraphs": [
+        {
+          "zh": "上个月的一天晚上，雨下得很大。我下班回家，听到路边有很小的声音。原来是一只小猫，全身都是水。",
+          "pinyin": "Shàng ge yuè de yì tiān wǎnshang, yǔ xià de hěn dà. Wǒ xiàbān huíjiā, tīngdào lùbiān yǒu hěn xiǎo de shēngyīn. Yuánlái shì yì zhī xiǎo māo, quánshēn dōu shì shuǐ.",
+          "it": "Una sera del mese scorso pioveva a dirotto. Tornando dal lavoro ho sentito un verso debole sul bordo della strada: era un gattino, bagnato fradicio."
+        },
+        {
+          "zh": "我带它回家，给它一点儿鱼。它吃完就睡了。第二天我在楼下和网上都发了通知，但是没有人来找它。",
+          "pinyin": "Wǒ dài tā huíjiā, gěi tā yìdiǎnr yú. Tā chī wán jiù shuì le. Dì-èr tiān wǒ zài lóuxià hé wǎngshàng dōu fāle tōngzhī, dànshì méiyǒu rén lái zhǎo tā.",
+          "it": "L’ho portato a casa e gli ho dato un po’ di pesce. Ha mangiato e si è addormentato. Il giorno dopo ho messo un avviso sotto casa e uno online, ma nessuno è venuto a cercarlo."
+        },
+        {
+          "zh": "现在它已经是我家的猫了。它是在雨里来的，所以名字叫“小雨”。我一开门，它就跑过来，我一天的累都没有了。",
+          "pinyin": "Xiànzài tā yǐjīng shì wǒ jiā de māo le. Tā shì zài yǔ lǐ lái de, suǒyǐ míngzi jiào “xiǎo yǔ”. Wǒ yì kāi mén, tā jiù pǎo guòlái, wǒ yì tiān de lèi dōu méiyǒu le.",
+          "it": "Ormai è il nostro gatto. È arrivato con la pioggia, perciò si chiama Xiaoyu, «Pioggerella». Appena apro la porta mi corre incontro, e la stanchezza della giornata sparisce."
+        }
+      ],
+      "words": [
+        "猫",
+        "路边",
+        "可爱",
+        "名字",
+        "开心"
+      ],
+      "grammarIds": [],
+      "questions": [
+        {
+          "q": "Perché il gatto si chiama così?",
+          "options": [
+            "È stato trovato sotto la pioggia",
+            "È grigio",
+            "Gli piace l’acqua"
+          ],
+          "answer": "È stato trovato sotto la pioggia",
+          "why": "它是在雨里来的，所以名字叫“小雨” tā shì zài yǔ lǐ lái de, suǒyǐ míngzi jiào “xiǎo yǔ”."
+        },
+        {
+          "q": "Che cosa fa il narratore il giorno dopo?",
+          "options": [
+            "Cerca il padrone con degli avvisi",
+            "Porta il gatto dal veterinario",
+            "Lo regala a un collega"
+          ],
+          "answer": "Cerca il padrone con degli avvisi",
+          "why": "我在楼下和网上都发了通知 wǒ zài lóuxià hé wǎngshàng dōu fāle tōngzhī."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,520 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "errori",
+  "level": 2,
+  "items": [
+    {
+      "id": "err-hsk2-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我说汉语很好。",
+      "wrongPinyin": "Wǒ shuō Hànyǔ hěn hǎo.",
+      "right": "我汉语说得很好。",
+      "rightPinyin": "Wǒ Hànyǔ shuō de hěn hǎo.",
+      "why": {
+        "it": "Per valutare come si fa un’azione serve 得 de dopo il verbo. L’oggetto va anticipato, oppure si ripete il verbo: 我说汉语说得很好 wǒ shuō Hànyǔ shuō de hěn hǎo."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-de-grado",
+      "words": [
+        "得",
+        "说"
+      ]
+    },
+    {
+      "id": "err-hsk2-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我找我的手机了，它在包里。",
+      "wrongPinyin": "Wǒ zhǎo wǒ de shǒujī le, tā zài bāo lǐ.",
+      "right": "我找到我的手机了，它在包里。",
+      "rightPinyin": "Wǒ zhǎodào wǒ de shǒujī le, tā zài bāo lǐ.",
+      "why": {
+        "it": "找 zhǎo significa solo «cercare». Per «trovare» serve il risultato: 找到 zhǎodào."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": "gram-complemento-risultato",
+      "words": [
+        "找到",
+        "找"
+      ]
+    },
+    {
+      "id": "err-hsk2-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "因为我很累，但是我睡觉了。",
+      "wrongPinyin": "Yīnwèi wǒ hěn lèi, dànshì wǒ shuìjiào le.",
+      "right": "因为我很累，所以我睡觉了。",
+      "rightPinyin": "Yīnwèi wǒ hěn lèi, suǒyǐ wǒ shuìjiào le.",
+      "why": {
+        "it": "因为 yīnwèi si completa con 所以 suǒyǐ, non con 但是 dànshì, che introduce un contrasto."
+      },
+      "errorCategory": "logic",
+      "grammarId": "yinwei-suoyi",
+      "words": [
+        "因为",
+        "所以",
+        "但是"
+      ]
+    },
+    {
+      "id": "err-hsk2-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我家从学校很近。",
+      "wrongPinyin": "Wǒ jiā cóng xuéxiào hěn jìn.",
+      "right": "我家离学校很近。",
+      "rightPinyin": "Wǒ jiā lí xuéxiào hěn jìn.",
+      "why": {
+        "it": "La distanza tra due punti si esprime con 离 lí. 从 cóng indica il punto di partenza di un movimento."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": "gram-li-distanza",
+      "words": [
+        "离",
+        "近"
+      ]
+    },
+    {
+      "id": "err-hsk2-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他比我很高。",
+      "wrongPinyin": "Tā bǐ wǒ hěn gāo.",
+      "right": "他比我高。",
+      "rightPinyin": "Tā bǐ wǒ gāo.",
+      "why": {
+        "it": "Nel confronto con 比 bǐ non si usano 很 hěn o 非常 fēicháng. Per dire «molto più alto» si dice 高很多 gāo hěn duō."
+      },
+      "errorCategory": "logic",
+      "grammarId": "bi",
+      "words": [
+        "比",
+        "高"
+      ]
+    },
+    {
+      "id": "err-hsk2-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我没看了这个电影。",
+      "wrongPinyin": "Wǒ méi kànle zhège diànyǐng.",
+      "right": "我没看这个电影。",
+      "rightPinyin": "Wǒ méi kàn zhège diànyǐng.",
+      "why": {
+        "it": "Con 没 méi il verbo perde 了 le: la negazione dice già che l’azione non è avvenuta."
+      },
+      "errorCategory": "particle",
+      "grammarId": "le",
+      "words": [
+        "没",
+        "看"
+      ]
+    },
+    {
+      "id": "err-hsk2-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我去北京过。",
+      "wrongPinyin": "Wǒ qù Běijīng guo.",
+      "right": "我去过北京。",
+      "rightPinyin": "Wǒ qùguo Běijīng.",
+      "why": {
+        "it": "过 guo segue direttamente il verbo; l’oggetto o il luogo viene dopo."
+      },
+      "errorCategory": "order",
+      "grammarId": "guo",
+      "words": [
+        "去",
+        "过"
+      ]
+    },
+    {
+      "id": "err-hsk2-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "如果你来，就我很高兴。",
+      "wrongPinyin": "Rúguǒ nǐ lái, jiù wǒ hěn gāoxìng.",
+      "right": "如果你来，我就很高兴。",
+      "rightPinyin": "Rúguǒ nǐ lái, wǒ jiù hěn gāoxìng.",
+      "why": {
+        "it": "就 jiù è un avverbio: sta dopo il soggetto e prima del predicato."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-ruguo-jiu",
+      "words": [
+        "如果",
+        "就"
+      ]
+    },
+    {
+      "id": "err-hsk2-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这件衣服有点儿漂亮。",
+      "wrongPinyin": "Zhè jiàn yīfu yǒudiǎnr piàoliang.",
+      "right": "这件衣服挺漂亮的。",
+      "rightPinyin": "Zhè jiàn yīfu tǐng piàoliang de.",
+      "why": {
+        "it": "Davanti a un aggettivo 有点儿 yǒudiǎnr indica di solito qualcosa di sgradito («un po’ troppo»). Per un complimento si usa 挺 tǐng o 很 hěn."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "有点儿",
+        "挺",
+        "漂亮"
+      ]
+    },
+    {
+      "id": "err-hsk2-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "今天一点儿冷。",
+      "wrongPinyin": "Jīntiān yìdiǎnr lěng.",
+      "right": "今天有点儿冷。",
+      "rightPinyin": "Jīntiān yǒudiǎnr lěng.",
+      "why": {
+        "it": "Prima dell’aggettivo «un po’» è 有点儿 yǒudiǎnr. 一点儿 yìdiǎnr sta dopo l’aggettivo nei confronti, 冷一点儿 lěng yìdiǎnr, o davanti a un nome."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "有点儿",
+        "一点儿",
+        "冷"
+      ]
+    },
+    {
+      "id": "err-hsk2-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我想问你一件问题。",
+      "wrongPinyin": "Wǒ xiǎng wèn nǐ yí jiàn wèntí.",
+      "right": "我想问你一个问题。",
+      "rightPinyin": "Wǒ xiǎng wèn nǐ yí ge wèntí.",
+      "why": {
+        "it": "问题 wèntí vuole il classificatore 个 ge. 件 jiàn si usa per 事情 shìqing e per i vestiti."
+      },
+      "errorCategory": "classifier",
+      "grammarId": "classificatori",
+      "words": [
+        "问题",
+        "个"
+      ]
+    },
+    {
+      "id": "err-hsk2-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他昨天才来了。",
+      "wrongPinyin": "Tā zuótiān cái lái le.",
+      "right": "他昨天才来。",
+      "rightPinyin": "Tā zuótiān cái lái.",
+      "why": {
+        "it": "才 cái mette in evidenza che è successo tardi e non vuole 了 le in fondo."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-cai-jiu",
+      "words": [
+        "才",
+        "来"
+      ]
+    },
+    {
+      "id": "err-hsk2-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我见面了我的老师。",
+      "wrongPinyin": "Wǒ jiànmiànle wǒ de lǎoshī.",
+      "right": "我见到了我的老师。",
+      "rightPinyin": "Wǒ jiàndàole wǒ de lǎoshī.",
+      "why": {
+        "it": "见面 jiànmiàn non regge un oggetto. Si dice 见到老师 jiàndào lǎoshī oppure 跟老师见面 gēn lǎoshī jiànmiàn."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "见到",
+        "见面"
+      ]
+    },
+    {
+      "id": "err-hsk2-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我不可以说汉语，我没学过。",
+      "wrongPinyin": "Wǒ bù kěyǐ shuō Hànyǔ, wǒ méi xuéguo.",
+      "right": "我不会说汉语，我没学过。",
+      "rightPinyin": "Wǒ bú huì shuō Hànyǔ, wǒ méi xuéguo.",
+      "why": {
+        "it": "«Non posso» perché non si è imparato è 不会 bú huì. 不可以 bù kěyǐ significa «non è permesso»."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": "gram-hui-neng",
+      "words": [
+        "会",
+        "可以"
+      ]
+    },
+    {
+      "id": "err-hsk2-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我睡觉了八个小时。",
+      "wrongPinyin": "Wǒ shuìjiàole bā ge xiǎoshí.",
+      "right": "我睡了八个小时。",
+      "rightPinyin": "Wǒ shuìle bā ge xiǎoshí.",
+      "why": {
+        "it": "睡觉 shuìjiào è formato da verbo e oggetto: 了 le e la durata seguono solo il verbo 睡 shuì. Si può dire anche 睡了八个小时觉 shuìle bā ge xiǎoshí jiào."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "睡",
+        "睡觉",
+        "小时"
+      ]
+    },
+    {
+      "id": "err-hsk2-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我很喜欢音乐，也我喜欢运动。",
+      "wrongPinyin": "Wǒ hěn xǐhuan yīnyuè, yě wǒ xǐhuan yùndòng.",
+      "right": "我很喜欢音乐，也喜欢运动。",
+      "rightPinyin": "Wǒ hěn xǐhuan yīnyuè, yě xǐhuan yùndòng.",
+      "why": {
+        "it": "也 yě sta davanti al verbo, mai davanti al soggetto. Se il soggetto è lo stesso, nella seconda parte si omette."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-ye-dou",
+      "words": [
+        "也",
+        "喜欢"
+      ]
+    },
+    {
+      "id": "err-hsk2-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "虽然天气很冷，所以他出门了。",
+      "wrongPinyin": "Suīrán tiānqì hěn lěng, suǒyǐ tā chūmén le.",
+      "right": "虽然天气很冷，但是他出门了。",
+      "rightPinyin": "Suīrán tiānqì hěn lěng, dànshì tā chūmén le.",
+      "why": {
+        "it": "虽然 suīrán annuncia un contrasto e si completa con 但是 dànshì o 可是 kěshì, non con 所以 suǒyǐ."
+      },
+      "errorCategory": "logic",
+      "grammarId": "suiran-danshi",
+      "words": [
+        "虽然",
+        "但是"
+      ]
+    },
+    {
+      "id": "err-hsk2-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我比你一样大。",
+      "wrongPinyin": "Wǒ bǐ nǐ yíyàng dà.",
+      "right": "我跟你一样大。",
+      "rightPinyin": "Wǒ gēn nǐ yíyàng dà.",
+      "why": {
+        "it": "L’uguaglianza si esprime con 跟 gēn…一样 yíyàng. 比 bǐ indica sempre una differenza."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-gen-yiyang",
+      "words": [
+        "跟",
+        "一样",
+        "比"
+      ]
+    },
+    {
+      "id": "err-hsk2-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我给礼物他。",
+      "wrongPinyin": "Wǒ gěi lǐwù tā.",
+      "right": "我给他礼物。",
+      "rightPinyin": "Wǒ gěi tā lǐwù.",
+      "why": {
+        "it": "Con 给 gěi prima si dice la persona, poi la cosa: 给 gěi + chi + che cosa."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "给",
+        "礼物"
+      ]
+    },
+    {
+      "id": "err-hsk2-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "请你等我在门口。",
+      "wrongPinyin": "Qǐng nǐ děng wǒ zài ménkǒu.",
+      "right": "请你在门口等我。",
+      "rightPinyin": "Qǐng nǐ zài ménkǒu děng wǒ.",
+      "why": {
+        "it": "Il luogo dell’azione, con 在 zài, va prima del verbo, anche nelle richieste."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-ordine-tempo-luogo",
+      "words": [
+        "在",
+        "门口",
+        "等"
+      ]
+    },
+    {
+      "id": "err-hsk2-0021",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他是很有名作家。",
+      "wrongPinyin": "Tā shì hěn yǒumíng zuòjiā.",
+      "right": "他是很有名的作家。",
+      "rightPinyin": "Tā shì hěn yǒumíng de zuòjiā.",
+      "why": {
+        "it": "Un aggettivo preceduto da 很 hěn si lega al nome con 的 de."
+      },
+      "errorCategory": "particle",
+      "grammarId": "de-attributivo",
+      "words": [
+        "有名",
+        "的",
+        "作家"
+      ]
+    },
+    {
+      "id": "err-hsk2-0022",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "天气越来越非常热。",
+      "wrongPinyin": "Tiānqì yuè lái yuè fēicháng rè.",
+      "right": "天气越来越热了。",
+      "rightPinyin": "Tiānqì yuè lái yuè rè le.",
+      "why": {
+        "it": "越来越 yuè lái yuè contiene già il grado: non si aggiungono 很 hěn o 非常 fēicháng. Il 了 le finale sottolinea il cambiamento."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-yue-lai-yue",
+      "words": [
+        "越来越",
+        "热"
+      ]
+    }
+  ]
+}
