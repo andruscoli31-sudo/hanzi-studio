@@ -1,0 +1,5142 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "frasi",
+  "level": 4,
+  "items": [
+    {
+      "id": "fra-hsk4-0301",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他爷爷以前是一个大官。",
+      "pinyin": "Tā yéye yǐqián shì yí ge dà guān.",
+      "it": "Suo nonno era un alto funzionario.",
+      "words": [
+        "官"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0302",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他不想当官，只想当老师。",
+      "pinyin": "Tā bù xiǎng dāng guān, zhǐ xiǎng dāng lǎoshī.",
+      "it": "Non vuole fare il funzionario, vuole solo insegnare.",
+      "words": [
+        "官"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0303",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你能替我拿一下儿包吗？",
+      "pinyin": "Nǐ néng tì wǒ ná yíxiàr bāo ma?",
+      "it": "Mi tieni un attimo la borsa?",
+      "words": [
+        "替"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0304",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他病了，我替他上课。",
+      "pinyin": "Tā bìng le, wǒ tì tā shàngkè.",
+      "it": "È malato, faccio lezione al posto suo.",
+      "words": [
+        "替"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0305",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "孩子们兴奋得睡不着。",
+      "pinyin": "Háizimen xīngfèn de shuì bu zháo.",
+      "it": "I bambini sono così eccitati che non riescono a dormire.",
+      "words": [
+        "兴奋"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0306",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "听到这个消息，她非常兴奋。",
+      "pinyin": "Tīngdào zhège xiāoxi, tā fēicháng xīngfèn.",
+      "it": "Alla notizia era emozionatissima.",
+      "words": [
+        "兴奋"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0307",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他对什么都没有兴趣。",
+      "pinyin": "Tā duì shénme dōu méiyǒu xìngqù.",
+      "it": "Non ha interesse per niente.",
+      "words": [
+        "兴趣"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0308",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你看人家多努力！",
+      "pinyin": "Nǐ kàn rénjia duō nǔlì!",
+      "it": "Guarda gli altri come si impegnano!",
+      "words": [
+        "人家"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0309",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "人家不想说，你就别问了。",
+      "pinyin": "Rénjia bù xiǎng shuō, nǐ jiù bié wèn le.",
+      "it": "Se lui non ne vuole parlare, smettila di chiedere.",
+      "words": [
+        "人家"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0310",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "桌子上摆着很多菜。",
+      "pinyin": "Zhuōzi shàng bǎizhe hěn duō cài.",
+      "it": "La tavola è piena di piatti.",
+      "words": [
+        "摆"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0311",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请把椅子摆整齐。",
+      "pinyin": "Qǐng bǎ yǐzi bǎi zhěngqí.",
+      "it": "Metti in ordine le sedie.",
+      "words": [
+        "摆"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0312",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种花有三色。",
+      "pinyin": "Zhè zhǒng huā yǒu sān sè.",
+      "it": "Questo fiore ha tre colori.",
+      "words": [
+        "色"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0313",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他总是穿深色的衣服。",
+      "pinyin": "Tā zǒngshì chuān shēn sè de yīfu.",
+      "it": "Veste sempre di scuro.",
+      "words": [
+        "色"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0314",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这是公司内部的事，不能公开。",
+      "pinyin": "Zhè shì gōngsī nèibù de shì, bù néng gōngkāi.",
+      "it": "È una questione interna dell’azienda, non può essere resa pubblica.",
+      "words": [
+        "内部"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0315",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这台机器的内部很复杂。",
+      "pinyin": "Zhè tái jīqì de nèibù hěn fùzá.",
+      "it": "L’interno di questa macchina è complesso.",
+      "words": [
+        "内部"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0316",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "问题在于我们没有时间。",
+      "pinyin": "Wèntí zàiyú wǒmen méiyǒu shíjiān.",
+      "it": "Il problema sta nel fatto che non abbiamo tempo.",
+      "words": [
+        "在于"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0317",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "生活的快乐在于简单。",
+      "pinyin": "Shēnghuó de kuàilè zàiyú jiǎndān.",
+      "it": "La gioia di vivere sta nella semplicità.",
+      "words": [
+        "在于"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0318",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他在比赛中发挥得很好。",
+      "pinyin": "Tā zài bǐsài zhōng fāhuī de hěn hǎo.",
+      "it": "In gara ha reso molto bene.",
+      "words": [
+        "发挥"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0319",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这份工作能发挥他的才能。",
+      "pinyin": "Zhè fèn gōngzuò néng fāhuī tā de cáinéng.",
+      "it": "Questo lavoro gli permette di mettere a frutto il suo talento.",
+      "words": [
+        "发挥"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0320",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种做法不符合规则。",
+      "pinyin": "Zhè zhǒng zuòfǎ bù fúhé guīzé.",
+      "it": "Questo modo di fare non è conforme alle regole.",
+      "words": [
+        "符合",
+        "规则"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0321",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你的条件很符合我们的要求。",
+      "pinyin": "Nǐ de tiáojiàn hěn fúhé wǒmen de yāoqiú.",
+      "it": "I Suoi requisiti corrispondono a quello che cerchiamo.",
+      "words": [
+        "符合"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0322",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "奶奶会用草编小动物。",
+      "pinyin": "Nǎinai huì yòng cǎo biān xiǎo dòngwù.",
+      "it": "La nonna sa intrecciare animaletti con l’erba.",
+      "words": [
+        "编"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0323",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他每天给孩子编一个故事。",
+      "pinyin": "Tā měi tiān gěi háizi biān yí ge gùshi.",
+      "it": "Ogni giorno inventa una storia per il bambino.",
+      "words": [
+        "编"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0324",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她从小就很独立。",
+      "pinyin": "Tā cóngxiǎo jiù hěn dúlì.",
+      "it": "È indipendente fin da piccola.",
+      "words": [
+        "独立"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0325",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个国家是哪年独立的？",
+      "pinyin": "Zhège guójiā shì nǎ nián dúlì de?",
+      "it": "In che anno è diventato indipendente questo paese?",
+      "words": [
+        "独立"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0326",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "看他的表情就知道，他生气了。",
+      "pinyin": "Kàn tā de biǎoqíng jiù zhīdào, tā shēngqì le.",
+      "it": "Basta guardarlo in faccia per capire che è arrabbiato.",
+      "words": [
+        "表情"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0327",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "照片上每个人的表情都不一样。",
+      "pinyin": "Zhàopiàn shàng měi ge rén de biǎoqíng dōu bù yíyàng.",
+      "it": "Nella foto ognuno ha un’espressione diversa.",
+      "words": [
+        "表情"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0328",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我喜欢躺在草地上看云。",
+      "pinyin": "Wǒ xǐhuan tǎng zài cǎodì shàng kàn yún.",
+      "it": "Mi piace stare sdraiato sull’erba a guardare le nuvole.",
+      "words": [
+        "躺"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0329",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他病了，在床上躺了三天。",
+      "pinyin": "Tā bìng le, zài chuáng shàng tǎngle sān tiān.",
+      "it": "Si è ammalato ed è rimasto a letto tre giorni.",
+      "words": [
+        "躺"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0330",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "记者想采访那位总统。",
+      "pinyin": "Jìzhě xiǎng cǎifǎng nà wèi zǒngtǒng.",
+      "it": "Il giornalista vuole intervistare quel presidente.",
+      "words": [
+        "采访",
+        "总统"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0331",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他从来不接受采访。",
+      "pinyin": "Tā cónglái bù jiēshòu cǎifǎng.",
+      "it": "Non concede mai interviste.",
+      "words": [
+        "采访"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0332",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个产品针对年轻人。",
+      "pinyin": "Zhège chǎnpǐn zhēnduì niánqīng rén.",
+      "it": "Questo prodotto si rivolge ai giovani.",
+      "words": [
+        "产品",
+        "针对"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0333",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我说的话不是针对你。",
+      "pinyin": "Wǒ shuō de huà bú shì zhēnduì nǐ.",
+      "it": "Quello che ho detto non era rivolto a te.",
+      "words": [
+        "针对"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0334",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "比赛即将开始，请大家坐好。",
+      "pinyin": "Bǐsài jíjiāng kāishǐ, qǐng dàjiā zuò hǎo.",
+      "it": "La gara sta per cominciare, prendete posto.",
+      "words": [
+        "即将"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0335",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "新学期即将开始。",
+      "pinyin": "Xīn xuéqī jíjiāng kāishǐ.",
+      "it": "Sta per iniziare il nuovo semestre.",
+      "words": [
+        "即将"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0336",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "对我来说，这些书都是宝。",
+      "pinyin": "Duì wǒ lái shuō, zhèxiē shū dōu shì bǎo.",
+      "it": "Per me questi libri sono tutti tesori.",
+      "words": [
+        "宝"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0337",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他把这张邮票当宝。",
+      "pinyin": "Tā bǎ zhè zhāng yóupiào dāng bǎo.",
+      "it": "Considera questo francobollo un tesoro.",
+      "words": [
+        "宝"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0338",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这道题的答案是什么？",
+      "pinyin": "Zhè dào tí de dá'àn shì shénme?",
+      "it": "Qual è la risposta a questa domanda?",
+      "words": [
+        "答案"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0339",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你还不知道比赛规则吗？",
+      "pinyin": "Nǐ hái bù zhīdào bǐsài guīzé ma?",
+      "it": "Non conosci ancora le regole della gara?",
+      "words": [
+        "规则"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0340",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她激动得说不出话来。",
+      "pinyin": "Tā jīdòng de shuō bu chū huà lái.",
+      "it": "Era così commossa da non riuscire a parlare.",
+      "words": [
+        "激动"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0341",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "十年过去了，她依然那么漂亮。",
+      "pinyin": "Shí nián guòqù le, tā yīrán nàme piàoliang.",
+      "it": "Sono passati dieci anni ed è ancora bella come prima.",
+      "words": [
+        "依然"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0342",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "虽然很累，他依然微笑着。",
+      "pinyin": "Suīrán hěn lèi, tā yīrán wēixiàozhe.",
+      "it": "Anche se è stanco continua a sorridere.",
+      "words": [
+        "依然",
+        "微笑"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0343",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "学习语言要经过不同的阶段。",
+      "pinyin": "Xuéxí yǔyán yào jīngguò bùtóng de jiēduàn.",
+      "it": "Per imparare una lingua si passa per varie fasi.",
+      "words": [
+        "阶段"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0344",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请把桌子擦一擦。",
+      "pinyin": "Qǐng bǎ zhuōzi cā yi ca.",
+      "it": "Pulisci il tavolo, per favore.",
+      "words": [
+        "擦"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0345",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "老师把黑板擦干净了。",
+      "pinyin": "Lǎoshī bǎ hēibǎn cā gānjìng le.",
+      "it": "L’insegnante ha cancellato la lavagna.",
+      "words": [
+        "老师",
+        "擦"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0346",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "一个人在家太无聊了。",
+      "pinyin": "Yí ge rén zài jiā tài wúliáo le.",
+      "it": "Da solo in casa ci si annoia troppo.",
+      "words": [
+        "无聊"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0347",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这部电影太无聊，我只看了一半。",
+      "pinyin": "Zhè bù diànyǐng tài wúliáo, wǒ zhǐ kànle yíbàn.",
+      "it": "Questo film è troppo noioso, ne ho visto solo metà.",
+      "words": [
+        "无聊"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0348",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们的意见完全一致。",
+      "pinyin": "Wǒmen de yìjiàn wánquán yízhì.",
+      "it": "Siamo completamente d’accordo.",
+      "words": [
+        "一致"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0349",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种运动又刺激又安全。",
+      "pinyin": "Zhè zhǒng yùndòng yòu cìjī yòu ānquán.",
+      "it": "Questo sport è elettrizzante e allo stesso tempo sicuro.",
+      "words": [
+        "刺激"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0350",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "政府想办法刺激经济。",
+      "pinyin": "Zhèngfǔ xiǎng bànfǎ cìjī jīngjì.",
+      "it": "Il governo cerca il modo di stimolare l’economia.",
+      "words": [
+        "政府",
+        "刺激"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0351",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "宝宝刚会走路。",
+      "pinyin": "Bǎobao gāng huì zǒulù.",
+      "it": "Il bimbo ha appena imparato a camminare.",
+      "words": [
+        "宝宝"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0352",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请在信封上贴一张邮票。",
+      "pinyin": "Qǐng zài xìnfēng shàng tiē yì zhāng yóupiào.",
+      "it": "Attacchi un francobollo sulla busta.",
+      "words": [
+        "贴"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0353",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "墙上贴着一张世界地图。",
+      "pinyin": "Qiáng shàng tiēzhe yì zhāng shìjiè dìtú.",
+      "it": "Al muro è attaccata una carta del mondo.",
+      "words": [
+        "贴"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0354",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种药物的效果很显著。",
+      "pinyin": "Zhè zhǒng yàowù de xiàoguǒ hěn xiǎnzhù.",
+      "it": "L’effetto di questo farmaco è notevole.",
+      "words": [
+        "药物",
+        "显著"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0355",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他的汉语水平有了显著的提高。",
+      "pinyin": "Tā de Hànyǔ shuǐpíng yǒule xiǎnzhù de tígāo.",
+      "it": "Il suo livello di cinese è migliorato notevolmente.",
+      "words": [
+        "显著"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0356",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "那位美女是一名演员。",
+      "pinyin": "Nà wèi měinǚ shì yì míng yǎnyuán.",
+      "it": "Quella bella donna è un’attrice.",
+      "words": [
+        "美女"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0357",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "照片上的美女是我奶奶年轻的时候。",
+      "pinyin": "Zhàopiàn shàng de měinǚ shì wǒ nǎinai niánqīng de shíhou.",
+      "it": "La bella donna nella foto è mia nonna da giovane.",
+      "words": [
+        "美女"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0358",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请尽快给我回电话。",
+      "pinyin": "Qǐng jǐnkuài gěi wǒ huí diànhuà.",
+      "it": "Richiamami il prima possibile.",
+      "words": [
+        "尽快"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0359",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们会尽快解决这个问题。",
+      "pinyin": "Wǒmen huì jǐnkuài jiějué zhège wèntí.",
+      "it": "Risolveremo il problema al più presto.",
+      "words": [
+        "尽快"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0360",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "医生说不能长期用这种药物。",
+      "pinyin": "Yīshēng shuō bù néng chángqī yòng zhè zhǒng yàowù.",
+      "it": "Il medico dice che questo farmaco non si può usare a lungo.",
+      "words": [
+        "药物"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0361",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这张桌子太重，很难移动。",
+      "pinyin": "Zhè zhāng zhuōzi tài zhòng, hěn nán yídòng.",
+      "it": "Questo tavolo è troppo pesante, è difficile da spostare.",
+      "words": [
+        "移动"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0362",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "云在天空中慢慢移动。",
+      "pinyin": "Yún zài tiānkōng zhōng mànmàn yídòng.",
+      "it": "Le nuvole si muovono lentamente nel cielo.",
+      "words": [
+        "移动"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0363",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她从事销售工作。",
+      "pinyin": "Tā cóngshì xiāoshòu gōngzuò.",
+      "it": "Lavora nelle vendite.",
+      "words": [
+        "销售"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0364",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这里空气不好，呼吸很难受。",
+      "pinyin": "Zhèlǐ kōngqì bù hǎo, hūxī hěn nánshòu.",
+      "it": "Qui l’aria è cattiva, si respira male.",
+      "words": [
+        "呼吸"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0365",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我喜欢早上去公园呼吸好空气。",
+      "pinyin": "Wǒ xǐhuan zǎoshang qù gōngyuán hūxī hǎo kōngqì.",
+      "it": "Mi piace andare al parco la mattina a respirare aria buona.",
+      "words": [
+        "呼吸"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0366",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他是一名出色的律师。",
+      "pinyin": "Tā shì yì míng chūsè de lǜshī.",
+      "it": "È un avvocato eccellente.",
+      "words": [
+        "出色",
+        "律师"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0367",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你们的工作完成得很出色。",
+      "pinyin": "Nǐmen de gōngzuò wánchéng de hěn chūsè.",
+      "it": "Avete svolto il lavoro in modo eccellente.",
+      "words": [
+        "出色"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0368",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我的可乐不要加冰。",
+      "pinyin": "Wǒ de kělè búyào jiā bīng.",
+      "it": "Nella mia cola niente ghiaccio.",
+      "words": [
+        "冰"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0369",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "冬天，湖面上都是冰。",
+      "pinyin": "Dōngtiān, hú miàn shàng dōu shì bīng.",
+      "it": "D’inverno la superficie del lago è tutta ghiaccio.",
+      "words": [
+        "冰"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0370",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "两条线要结在一起。",
+      "pinyin": "Liǎng tiáo xiàn yào jié zài yìqǐ.",
+      "it": "I due fili vanno annodati insieme.",
+      "words": [
+        "结"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0371",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "冬天这条河会结冰。",
+      "pinyin": "Dōngtiān zhè tiáo hé huì jié bīng.",
+      "it": "D’inverno questo fiume ghiaccia.",
+      "words": [
+        "结",
+        "冰"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0372",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这件衣服的材料很舒服。",
+      "pinyin": "Zhè jiàn yīfu de cáiliào hěn shūfu.",
+      "it": "Il tessuto di questo vestito è comodo.",
+      "words": [
+        "材料"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0373",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "别转移话题！",
+      "pinyin": "Bié zhuǎnyí huàtí!",
+      "it": "Non cambiare argomento!",
+      "words": [
+        "转移"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0374",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他们把病人转移到了别的医院。",
+      "pinyin": "Tāmen bǎ bìngrén zhuǎnyí dào le biéde yīyuàn.",
+      "it": "Hanno trasferito i pazienti in un altro ospedale.",
+      "words": [
+        "转移"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0375",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我现在很烦，别跟我说话。",
+      "pinyin": "Wǒ xiànzài hěn fán, bié gēn wǒ shuōhuà.",
+      "it": "Adesso sono nervoso, non parlarmi.",
+      "words": [
+        "烦"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0376",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "别烦他，他在工作。",
+      "pinyin": "Bié fán tā, tā zài gōngzuò.",
+      "it": "Non disturbarlo, sta lavorando.",
+      "words": [
+        "烦"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0377",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "父母为孩子付出了很多。",
+      "pinyin": "Fùmǔ wèi háizi fùchūle hěn duō.",
+      "it": "I genitori hanno dato molto per i figli.",
+      "words": [
+        "付出"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0378",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "成功需要付出时间和努力。",
+      "pinyin": "Chénggōng xūyào fùchū shíjiān hé nǔlì.",
+      "it": "Il successo richiede tempo e impegno.",
+      "words": [
+        "付出"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0379",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他把地图卷起来放进包里。",
+      "pinyin": "Tā bǎ dìtú juǎn qǐlai fàng jìn bāo lǐ.",
+      "it": "Ha arrotolato la mappa e l’ha messa nella borsa.",
+      "words": [
+        "卷"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0380",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "家里还有两卷纸。",
+      "pinyin": "Jiālǐ hái yǒu liǎng juǎn zhǐ.",
+      "it": "In casa ci sono ancora due rotoli di carta.",
+      "words": [
+        "卷"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0381",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "苹果已经红透了。",
+      "pinyin": "Píngguǒ yǐjīng hóng tòu le.",
+      "it": "Le mele sono diventate tutte rosse.",
+      "words": [
+        "透"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0382",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种纸不透水。",
+      "pinyin": "Zhè zhǒng zhǐ bú tòu shuǐ.",
+      "it": "Questa carta non lascia passare l’acqua.",
+      "words": [
+        "透"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0383",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种病能治好吗？",
+      "pinyin": "Zhè zhǒng bìng néng zhì hǎo ma?",
+      "it": "Questa malattia si può guarire?",
+      "words": [
+        "治"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0384",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这位大夫很会治感冒。",
+      "pinyin": "Zhè wèi dàifu hěn huì zhì gǎnmào.",
+      "it": "Questo dottore è bravo a curare i raffreddori.",
+      "words": [
+        "治"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0385",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "学校采取措施，保护学生的安全。",
+      "pinyin": "Xuéxiào cǎiqǔ cuòshī, bǎohù xuésheng de ānquán.",
+      "it": "La scuola prende provvedimenti per la sicurezza degli studenti.",
+      "words": [
+        "措施"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0386",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这次比赛的结果让人很失望。",
+      "pinyin": "Zhè cì bǐsài de jiéguǒ ràng rén hěn shīwàng.",
+      "it": "Il risultato di questa gara è deludente.",
+      "words": [
+        "失望"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0387",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "别让父母失望。",
+      "pinyin": "Bié ràng fùmǔ shīwàng.",
+      "it": "Non deludere i tuoi genitori.",
+      "words": [
+        "失望"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0388",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你的手机号码是多少？",
+      "pinyin": "Nǐ de shǒujī hàomǎ shì duōshao?",
+      "it": "Qual è il tuo numero di cellulare?",
+      "words": [
+        "号码"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0389",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "不要只考虑自己的利益。",
+      "pinyin": "Búyào zhǐ kǎolǜ zìjǐ de lìyì.",
+      "it": "Non pensare solo al tuo interesse.",
+      "words": [
+        "考虑",
+        "利益"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0390",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "律师保护我们的利益。",
+      "pinyin": "Lǜshī bǎohù wǒmen de lìyì.",
+      "it": "L’avvocato tutela i nostri interessi.",
+      "words": [
+        "律师",
+        "利益"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0391",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "经理选择了第二个方案。",
+      "pinyin": "Jīnglǐ xuǎnzéle dì-èr ge fāng'àn.",
+      "it": "Il direttore ha scelto la seconda proposta.",
+      "words": [
+        "选择",
+        "方案"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0392",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天会议的主题是环境保护。",
+      "pinyin": "Jīntiān huìyì de zhǔtí shì huánjìng bǎohù.",
+      "it": "Il tema della riunione di oggi è la tutela dell’ambiente.",
+      "words": [
+        "主题"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0393",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这部小说的主题是爱情。",
+      "pinyin": "Zhè bù xiǎoshuō de zhǔtí shì àiqíng.",
+      "it": "Il tema di questo romanzo è l’amore.",
+      "words": [
+        "主题"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0394",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "为了避免错误，请再检查一遍。",
+      "pinyin": "Wèile bìmiǎn cuòwù, qǐng zài jiǎnchá yí biàn.",
+      "it": "Per evitare errori ricontrollate un’altra volta.",
+      "words": [
+        "避免"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0395",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们要避免同样的问题。",
+      "pinyin": "Wǒmen yào bìmiǎn tóngyàng de wèntí.",
+      "it": "Dobbiamo evitare di avere lo stesso problema.",
+      "words": [
+        "避免"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0396",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "先量一下儿桌子有多长。",
+      "pinyin": "Xiān liáng yíxiàr zhuōzi yǒu duō cháng.",
+      "it": "Prima misura quanto è lungo il tavolo.",
+      "words": [
+        "量"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0397",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "医生给他量了身高。",
+      "pinyin": "Yīshēng gěi tā liángle shēngāo.",
+      "it": "Il medico gli ha misurato la statura.",
+      "words": [
+        "量"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0398",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这位女士，请问您找谁？",
+      "pinyin": "Zhè wèi nǚshì, qǐngwèn nín zhǎo shéi?",
+      "it": "Signora, chi cerca, scusi?",
+      "words": [
+        "女士"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0399",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "穿红衣服的女士是我们的校长。",
+      "pinyin": "Chuān hóng yīfu de nǚshì shì wǒmen de xiàozhǎng.",
+      "it": "La signora vestita di rosso è la nostra preside.",
+      "words": [
+        "女士"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0400",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "别闹了，宝宝在睡觉。",
+      "pinyin": "Bié nào le, bǎobao zài shuìjiào.",
+      "it": "Basta chiasso, il bimbo dorme.",
+      "words": [
+        "闹",
+        "宝宝"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0401",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "孩子们又哭又闹。",
+      "pinyin": "Háizimen yòu kū yòu nào.",
+      "it": "I bambini piangono e strepitano.",
+      "words": [
+        "闹"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0402",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个系列的小说有七本。",
+      "pinyin": "Zhège xìliè de xiǎoshuō yǒu qī běn.",
+      "it": "Questa serie di romanzi conta sette volumi.",
+      "words": [
+        "系列"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0403",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "公司开展了一系列活动。",
+      "pinyin": "Gōngsī kāizhǎnle yí xìliè huódòng.",
+      "it": "L’azienda ha avviato una serie di iniziative.",
+      "words": [
+        "系列"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0404",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他是一个有原则的人。",
+      "pinyin": "Tā shì yí ge yǒu yuánzé de rén.",
+      "it": "È una persona di principi.",
+      "words": [
+        "原则"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0405",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这是我做人的原则。",
+      "pinyin": "Zhè shì wǒ zuò rén de yuánzé.",
+      "it": "È il mio principio di vita.",
+      "words": [
+        "原则"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0406",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他们打算在村里盖新房子。",
+      "pinyin": "Tāmen dǎsuàn zài cūn lǐ gài xīn fángzi.",
+      "it": "Pensano di costruire una casa nuova al villaggio.",
+      "words": [
+        "盖"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0407",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "晚上冷，盖好被子。",
+      "pinyin": "Wǎnshang lěng, gài hǎo bèizi.",
+      "it": "Di notte fa freddo, copriti bene.",
+      "words": [
+        "盖"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0408",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这些食品都经过了严格的检测。",
+      "pinyin": "Zhèxiē shípǐn dōu jīngguòle yángé de jiǎncè.",
+      "it": "Questi alimenti sono stati tutti sottoposti a controlli rigorosi.",
+      "words": [
+        "严格",
+        "检测"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0409",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "专家正在检测这种水。",
+      "pinyin": "Zhuānjiā zhèngzài jiǎncè zhè zhǒng shuǐ.",
+      "it": "Gli esperti stanno analizzando quest’acqua.",
+      "words": [
+        "检测"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0410",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她的作品获得了大奖。",
+      "pinyin": "Tā de zuòpǐn huòdéle dà jiǎng.",
+      "it": "Le sue opere hanno ottenuto un premio importante.",
+      "words": [
+        "获得",
+        "奖"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0411",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "第一名的奖是一台电脑。",
+      "pinyin": "Dì-yī míng de jiǎng shì yì tái diànnǎo.",
+      "it": "Il premio per il primo classificato è un computer.",
+      "words": [
+        "奖"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0412",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她总是微笑着跟大家说话。",
+      "pinyin": "Tā zǒngshì wēixiàozhe gēn dàjiā shuōhuà.",
+      "it": "Parla con tutti sempre sorridendo.",
+      "words": [
+        "微笑"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0413",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他的微笑让人觉得很温暖。",
+      "pinyin": "Tā de wēixiào ràng rén juéde hěn wēnnuǎn.",
+      "it": "Il suo sorriso trasmette calore.",
+      "words": [
+        "微笑"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0414",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请列出你需要的东西。",
+      "pinyin": "Qǐng liè chū nǐ xūyào de dōngxi.",
+      "it": "Elenca le cose che ti servono.",
+      "words": [
+        "列"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0415",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "一列火车从桥上开过。",
+      "pinyin": "Yí liè huǒchē cóng qiáo shàng kāiguò.",
+      "it": "Un treno passa sul ponte.",
+      "words": [
+        "列"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0416",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他们之间有良好的关系。",
+      "pinyin": "Tāmen zhījiān yǒu liánghǎo de guānxi.",
+      "it": "Tra loro c’è un buon rapporto.",
+      "words": [
+        "之间",
+        "良好"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0417",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "早睡早起是良好的习惯。",
+      "pinyin": "Zǎo shuì zǎo qǐ shì liánghǎo de xíguàn.",
+      "it": "Andare a letto e alzarsi presto è una buona abitudine.",
+      "words": [
+        "良好"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0418",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他思考了很久才回答。",
+      "pinyin": "Tā sīkǎole hěn jiǔ cái huídá.",
+      "it": "Ha riflettuto a lungo prima di rispondere.",
+      "words": [
+        "思考"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0419",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这位是王夫人。",
+      "pinyin": "Zhè wèi shì Wáng fūren.",
+      "it": "Questa è la signora Wang.",
+      "words": [
+        "夫人"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0420",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "总统和夫人一起参加了晚会。",
+      "pinyin": "Zǒngtǒng hé fūren yìqǐ cānjiāle wǎnhuì.",
+      "it": "Il presidente e la consorte hanno partecipato insieme alla serata.",
+      "words": [
+        "总统",
+        "夫人"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0421",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个小村只有二十户人家。",
+      "pinyin": "Zhège xiǎo cūn zhǐyǒu èrshí hù rénjiā.",
+      "it": "In questo piccolo villaggio ci sono solo venti famiglie.",
+      "words": [
+        "户"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0422",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这层楼住着四户。",
+      "pinyin": "Zhè céng lóu zhùzhe sì hù.",
+      "it": "Su questo piano abitano quattro famiglie.",
+      "words": [
+        "户"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0423",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "离婚以后，孩子归谁？",
+      "pinyin": "Líhūn yǐhòu, háizi guī shéi?",
+      "it": "Dopo il divorzio a chi vanno i figli?",
+      "words": [
+        "归"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0424",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "新来的教练非常严格。",
+      "pinyin": "Xīn lái de jiàoliàn fēicháng yángé.",
+      "it": "Il nuovo allenatore è molto severo.",
+      "words": [
+        "严格"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0425",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "快一点儿，不然就赶不上飞机了。",
+      "pinyin": "Kuài yìdiǎnr, bùrán jiù gǎn bu shàng fēijī le.",
+      "it": "Sbrigati, se no perdiamo l’aereo.",
+      "words": [
+        "不然"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0426",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "记在本子上，不然你会忘的。",
+      "pinyin": "Jì zài běnzi shàng, bùrán nǐ huì wàng de.",
+      "it": "Scrivilo sul quaderno, altrimenti te ne dimentichi.",
+      "words": [
+        "不然"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0427",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这家企业有三千名职工。",
+      "pinyin": "Zhè jiā qǐyè yǒu sānqiān míng zhígōng.",
+      "it": "Questa impresa ha tremila dipendenti.",
+      "words": [
+        "企业"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0428",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "小企业也需要政府的支持。",
+      "pinyin": "Xiǎo qǐyè yě xūyào zhèngfǔ de zhīchí.",
+      "it": "Anche le piccole imprese hanno bisogno del sostegno del governo.",
+      "words": [
+        "企业",
+        "政府"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0429",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "每个人都有追求快乐的权利。",
+      "pinyin": "Měi ge rén dōu yǒu zhuīqiú kuàilè de quánlì.",
+      "it": "Ognuno ha il diritto di cercare la felicità.",
+      "words": [
+        "追求",
+        "权利"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0430",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他追求她两年了。",
+      "pinyin": "Tā zhuīqiú tā liǎng nián le.",
+      "it": "La corteggia da due anni.",
+      "words": [
+        "追求"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0431",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "进屋子请脱鞋。",
+      "pinyin": "Jìn wūzi qǐng tuō xié.",
+      "it": "Togliersi le scarpe prima di entrare, per favore.",
+      "words": [
+        "脱"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0432",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "房间里热，把大衣脱了吧。",
+      "pinyin": "Fángjiān lǐ rè, bǎ dàyī tuō le ba.",
+      "it": "Nella stanza fa caldo, togliti il cappotto.",
+      "words": [
+        "脱"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0433",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你帮我挑一件衬衫吧。",
+      "pinyin": "Nǐ bāng wǒ tiāo yí jiàn chènshān ba.",
+      "it": "Aiutami a scegliere una camicia.",
+      "words": [
+        "挑"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0434",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她挑了半天，什么也没买。",
+      "pinyin": "Tā tiāole bàntiān, shénme yě méi mǎi.",
+      "it": "Ha passato un sacco di tempo a scegliere e non ha comprato niente.",
+      "words": [
+        "挑"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0435",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "周末我想好好放松一下儿。",
+      "pinyin": "Zhōumò wǒ xiǎng hǎohǎo fàngsōng yíxiàr.",
+      "it": "Nel fine settimana voglio rilassarmi per bene.",
+      "words": [
+        "放松"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0436",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "听音乐能让人放松。",
+      "pinyin": "Tīng yīnyuè néng ràng rén fàngsōng.",
+      "it": "Ascoltare musica aiuta a rilassarsi.",
+      "words": [
+        "放松"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0437",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "没有人能阻止他。",
+      "pinyin": "Méiyǒu rén néng zǔzhǐ tā.",
+      "it": "Nessuno può fermarlo.",
+      "words": [
+        "阻止"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0438",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我想阻止他们吵架。",
+      "pinyin": "Wǒ xiǎng zǔzhǐ tāmen chǎojià.",
+      "it": "Vorrei impedire loro di litigare.",
+      "words": [
+        "阻止"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0439",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我老公今天做饭。",
+      "pinyin": "Wǒ lǎogōng jīntiān zuòfàn.",
+      "it": "Oggi cucina mio marito.",
+      "words": [
+        "老公"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0440",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她老公是一家企业的经理。",
+      "pinyin": "Tā lǎogōng shì yì jiā qǐyè de jīnglǐ.",
+      "it": "Suo marito è il direttore di un’impresa.",
+      "words": [
+        "老公",
+        "企业"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0441",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "水是很重要的自然资源。",
+      "pinyin": "Shuǐ shì hěn zhòngyào de zìrán zīyuán.",
+      "it": "L’acqua è una risorsa naturale molto importante.",
+      "words": [
+        "资源"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0442",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个地区的石油资源很丰富。",
+      "pinyin": "Zhège dìqū de shíyóu zīyuán hěn fēngfù.",
+      "it": "Questa regione è ricca di risorse petrolifere.",
+      "words": [
+        "资源"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0443",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请主席先发言。",
+      "pinyin": "Qǐng zhǔxí xiān fāyán.",
+      "it": "Il presidente prenda la parola per primo.",
+      "words": [
+        "主席"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0444",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "国家主席明天出国访问。",
+      "pinyin": "Guójiā zhǔxí míngtiān chūguó fǎngwèn.",
+      "it": "Domani il presidente dello Stato parte per una visita all’estero.",
+      "words": [
+        "主席"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0445",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种药很苦。",
+      "pinyin": "Zhè zhǒng yào hěn kǔ.",
+      "it": "Questa medicina è molto amara.",
+      "words": [
+        "苦"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0446",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "那时候的生活很苦，常常吃不饱。",
+      "pinyin": "Nà shíhou de shēnghuó hěn kǔ, chángcháng chī bu bǎo.",
+      "it": "A quei tempi la vita era dura e spesso non si mangiava a sufficienza.",
+      "words": [
+        "苦"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0447",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请吸一大口气。",
+      "pinyin": "Qǐng xī yí dà kǒu qì.",
+      "it": "Faccia un respiro profondo.",
+      "words": [
+        "吸"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0448",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种衣服很吸水。",
+      "pinyin": "Zhè zhǒng yīfu hěn xī shuǐ.",
+      "it": "Questo vestito assorbe molto l’acqua.",
+      "words": [
+        "吸"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0449",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我买了一箱啤酒。",
+      "pinyin": "Wǒ mǎile yì xiāng píjiǔ.",
+      "it": "Ho comprato una cassa di birra.",
+      "words": [
+        "箱"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0450",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他给我们送了一箱苹果。",
+      "pinyin": "Tā gěi wǒmen sòngle yì xiāng píngguǒ.",
+      "it": "Ci ha portato una cassetta di mele.",
+      "words": [
+        "箱"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0451",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你在哪个行业工作？",
+      "pinyin": "Nǐ zài nǎge hángyè gōngzuò?",
+      "it": "In che settore lavori?",
+      "words": [
+        "行业"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0452",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "旅游行业发展得很快。",
+      "pinyin": "Lǚyóu hángyè fāzhǎn de hěn kuài.",
+      "it": "Il settore turistico si sviluppa in fretta.",
+      "words": [
+        "行业"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0453",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "士兵们站得很整齐。",
+      "pinyin": "Shìbīngmen zhàn de hěn zhěngqí.",
+      "it": "I soldati sono schierati in ordine.",
+      "words": [
+        "士兵"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0454",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "此时，外面突然下起雨来。",
+      "pinyin": "Cǐ shí, wàimiàn tūrán xià qǐ yǔ lái.",
+      "it": "In quel momento fuori si è messo a piovere all’improvviso.",
+      "words": [
+        "此"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0455",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "出了问题，由我承担责任。",
+      "pinyin": "Chū le wèntí, yóu wǒ chéngdān zérèn.",
+      "it": "Se ci sono problemi me ne assumo io la responsabilità.",
+      "words": [
+        "承担"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0456",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "公司承担所有的费用。",
+      "pinyin": "Gōngsī chéngdān suǒyǒu de fèiyòng.",
+      "it": "L’azienda si fa carico di tutte le spese.",
+      "words": [
+        "承担"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0457",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这家企业面临巨大的困难。",
+      "pinyin": "Zhè jiā qǐyè miànlín jùdà de kùnnan.",
+      "it": "Questa impresa si trova di fronte a enormi difficoltà.",
+      "words": [
+        "面临"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0458",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "毕业后，我们都面临新的选择。",
+      "pinyin": "Bìyè hòu, wǒmen dōu miànlín xīn de xuǎnzé.",
+      "it": "Dopo la laurea ci troviamo tutti davanti a nuove scelte.",
+      "words": [
+        "面临"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0459",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他是一个很神秘的人。",
+      "pinyin": "Tā shì yí ge hěn shénmì de rén.",
+      "it": "È un uomo molto misterioso.",
+      "words": [
+        "神秘"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0460",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她神秘地笑了笑。",
+      "pinyin": "Tā shénmì de xiàole xiao.",
+      "it": "Ha sorriso con aria misteriosa.",
+      "words": [
+        "神秘"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0461",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今年出生人口继续下降。",
+      "pinyin": "Jīnnián chūshēng rénkǒu jìxù xiàjiàng.",
+      "it": "Quest’anno le nascite continuano a calare.",
+      "words": [
+        "下降"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0462",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "气温下降得很快。",
+      "pinyin": "Qìwēn xiàjiàng de hěn kuài.",
+      "it": "La temperatura scende in fretta.",
+      "words": [
+        "下降"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0463",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请先在门口登记。",
+      "pinyin": "Qǐng xiān zài ménkǒu dēngjì.",
+      "it": "Prima si registri all’ingresso, per favore.",
+      "words": [
+        "登记"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0464",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "住旅馆要用护照登记。",
+      "pinyin": "Zhù lǚguǎn yào yòng hùzhào dēngjì.",
+      "it": "Per stare in albergo ci si registra con il passaporto.",
+      "words": [
+        "登记"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0465",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个消息的来源可靠吗？",
+      "pinyin": "Zhège xiāoxi de láiyuán kěkào ma?",
+      "it": "La fonte di questa notizia è attendibile?",
+      "words": [
+        "来源"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0466",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "旅游是这里最大的收入来源。",
+      "pinyin": "Lǚyóu shì zhèlǐ zuì dà de shōurù láiyuán.",
+      "it": "Il turismo è la principale fonte di reddito qui.",
+      "words": [
+        "来源"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0467",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "考试前要有充分的准备。",
+      "pinyin": "Kǎoshì qián yào yǒu chōngfèn de zhǔnbèi.",
+      "it": "Prima dell’esame serve una preparazione adeguata.",
+      "words": [
+        "充分"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0468",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他没有充分运用自己的能力。",
+      "pinyin": "Tā méiyǒu chōngfèn yùnyòng zìjǐ de nénglì.",
+      "it": "Non ha messo a frutto pienamente le sue capacità.",
+      "words": [
+        "充分",
+        "运用"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0469",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "第一批学生已经到了。",
+      "pinyin": "Dì-yī pī xuésheng yǐjīng dào le.",
+      "it": "Il primo gruppo di studenti è già arrivato.",
+      "words": [
+        "批"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0470",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这批产品质量很好。",
+      "pinyin": "Zhè pī chǎnpǐn zhìliàng hěn hǎo.",
+      "it": "Questa partita di prodotti è di ottima qualità.",
+      "words": [
+        "批",
+        "质量"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0471",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这是一部经典电影。",
+      "pinyin": "Zhè shì yí bù jīngdiǎn diànyǐng.",
+      "it": "È un film classico.",
+      "words": [
+        "经典"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0472",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "年轻人也应该读一些经典。",
+      "pinyin": "Niánqīng rén yě yīnggāi dú yìxiē jīngdiǎn.",
+      "it": "Anche i giovani dovrebbero leggere qualche classico.",
+      "words": [
+        "经典"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0473",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他在法院工作。",
+      "pinyin": "Tā zài fǎyuàn gōngzuò.",
+      "it": "Lavora in tribunale.",
+      "words": [
+        "法院"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0474",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "法院还没有作出最后的决定。",
+      "pinyin": "Fǎyuàn hái méiyǒu zuòchū zuìhòu de juédìng.",
+      "it": "Il tribunale non ha ancora preso la decisione finale.",
+      "words": [
+        "法院",
+        "作出"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0475",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "照片的背景是长城。",
+      "pinyin": "Zhàopiàn de bèijǐng shì Chángchéng.",
+      "it": "Sullo sfondo della foto c’è la Grande Muraglia.",
+      "words": [
+        "背景"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0476",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们需要了解这件事的历史背景。",
+      "pinyin": "Wǒmen xūyào liǎojiě zhè jiàn shì de lìshǐ bèijǐng.",
+      "it": "Dobbiamo conoscere il contesto storico di questa vicenda.",
+      "words": [
+        "背景"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0477",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "下个月，北京要召开一个国际大会。",
+      "pinyin": "Xià gè yuè, Běijīng yào zhàokāi yí ge guójì dàhuì.",
+      "it": "Il mese prossimo a Pechino si terrà un congresso internazionale.",
+      "words": [
+        "召开",
+        "大会"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0478",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他在大会上获得了大家的支持。",
+      "pinyin": "Tā zài dàhuì shàng huòdéle dàjiā de zhīchí.",
+      "it": "All’assemblea ha ottenuto il sostegno di tutti.",
+      "words": [
+        "大会"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0479",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们要减少垃圾。",
+      "pinyin": "Wǒmen yào jiǎnshǎo lājī.",
+      "it": "Dobbiamo ridurre i rifiuti.",
+      "words": [
+        "减少"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0480",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "最近游客减少了很多。",
+      "pinyin": "Zuìjìn yóukè jiǎnshǎo le hěn duō.",
+      "it": "Ultimamente i turisti sono molto diminuiti.",
+      "words": [
+        "减少"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0481",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "坐船让我觉得恶心。",
+      "pinyin": "Zuò chuán ràng wǒ juéde ěxīn.",
+      "it": "Andare in barca mi dà la nausea.",
+      "words": [
+        "恶心"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0482",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种味道真恶心。",
+      "pinyin": "Zhè zhǒng wèidao zhēn ěxīn.",
+      "it": "Questo odore è davvero disgustoso.",
+      "words": [
+        "恶心"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0483",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他年轻时当过三年兵。",
+      "pinyin": "Tā niánqīng shí dāngguo sān nián bīng.",
+      "it": "Da giovane ha fatto tre anni di servizio militare.",
+      "words": [
+        "兵"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0484",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "城门口站着两个兵。",
+      "pinyin": "Chéng ménkǒu zhànzhe liǎng ge bīng.",
+      "it": "Alla porta della città ci sono due soldati.",
+      "words": [
+        "兵"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0485",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请尽快回复我的邮件。",
+      "pinyin": "Qǐng jǐnkuài huífù wǒ de yóujiàn.",
+      "it": "Rispondi presto alla mia mail, per favore.",
+      "words": [
+        "回复"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0486",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我还没收到他的回复。",
+      "pinyin": "Wǒ hái méi shōudào tā de huífù.",
+      "it": "Non ho ancora ricevuto la sua risposta.",
+      "words": [
+        "回复"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0487",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "附近的居民都认识他。",
+      "pinyin": "Fùjìn de jūmín dōu rènshi tā.",
+      "it": "Tutti gli abitanti della zona lo conoscono.",
+      "words": [
+        "居民"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0488",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "很多居民反对在这里建工厂。",
+      "pinyin": "Hěn duō jūmín fǎnduì zài zhèlǐ jiàn gōngchǎng.",
+      "it": "Molti residenti sono contrari a costruire qui una fabbrica.",
+      "words": [
+        "居民"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0489",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这条路限制速度。",
+      "pinyin": "Zhè tiáo lù xiànzhì sùdù.",
+      "it": "Su questa strada c’è un limite di velocità.",
+      "words": [
+        "限制",
+        "速度"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0490",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "报名没有时间限制。",
+      "pinyin": "Bàomíng méiyǒu shíjiān xiànzhì.",
+      "it": "Per iscriversi non ci sono limiti di tempo.",
+      "words": [
+        "限制"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0491",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "带上我的电话号码，万一有事可以找我。",
+      "pinyin": "Dài shàng wǒ de diànhuà hàomǎ, wànyī yǒu shì kěyǐ zhǎo wǒ.",
+      "it": "Prendi il mio numero, nel caso succeda qualcosa puoi chiamarmi.",
+      "words": [
+        "万一"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0492",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "万一他不同意，怎么办？",
+      "pinyin": "Wànyī tā bù tóngyì, zěnme bàn?",
+      "it": "E se per caso non fosse d’accordo, che facciamo?",
+      "words": [
+        "万一"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0493",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "如今的生活比以前方便多了。",
+      "pinyin": "Rújīn de shēnghuó bǐ yǐqián fāngbiàn duō le.",
+      "it": "Oggigiorno la vita è molto più comoda di un tempo.",
+      "words": [
+        "如今"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0494",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "以前的工厂，如今变成了公园。",
+      "pinyin": "Yǐqián de gōngchǎng, rújīn biànchéngle gōngyuán.",
+      "it": "Quella che era una fabbrica oggi è un parco.",
+      "words": [
+        "如今"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0495",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他们去年分手了。",
+      "pinyin": "Tāmen qùnián fēnshǒu le.",
+      "it": "Si sono lasciati l’anno scorso.",
+      "words": [
+        "分手"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0496",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "分手以后，他们还是朋友。",
+      "pinyin": "Fēnshǒu yǐhòu, tāmen háishi péngyou.",
+      "it": "Dopo essersi lasciati sono rimasti amici.",
+      "words": [
+        "分手"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0497",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我的牙很疼。",
+      "pinyin": "Wǒ de yá hěn téng.",
+      "it": "Mi fa molto male un dente.",
+      "words": [
+        "牙"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0498",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "宝宝开始长牙了。",
+      "pinyin": "Bǎobao kāishǐ cháng yá le.",
+      "it": "Il bimbo comincia a mettere i denti.",
+      "words": [
+        "牙"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0499",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她很注意工作中的细节。",
+      "pinyin": "Tā hěn zhùyì gōngzuò zhōng de xìjié.",
+      "it": "Nel lavoro sta molto attenta ai dettagli.",
+      "words": [
+        "细节"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0500",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这些细节以后再讨论吧。",
+      "pinyin": "Zhèxiē xìjié yǐhòu zài tǎolùn ba.",
+      "it": "Di questi dettagli parliamo più avanti.",
+      "words": [
+        "细节"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0501",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他靠打工维持生活。",
+      "pinyin": "Tā kào dǎgōng wéichí shēnghuó.",
+      "it": "Si mantiene facendo lavoretti.",
+      "words": [
+        "维持"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0502",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "两国一直维持良好的关系。",
+      "pinyin": "Liǎng guó yìzhí wéichí liánghǎo de guānxi.",
+      "it": "I due paesi hanno sempre mantenuto buoni rapporti.",
+      "words": [
+        "维持"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0503",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这本书非常有趣。",
+      "pinyin": "Zhè běn shū fēicháng yǒuqù.",
+      "it": "Questo libro è molto divertente.",
+      "words": [
+        "有趣"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0504",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他讲了一件有趣的事。",
+      "pinyin": "Tā jiǎngle yí jiàn yǒuqù de shì.",
+      "it": "Ha raccontato una cosa divertente.",
+      "words": [
+        "有趣"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0505",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "情况迅速发生了变化。",
+      "pinyin": "Qíngkuàng xùnsù fāshēngle biànhuà.",
+      "it": "La situazione è cambiata rapidamente.",
+      "words": [
+        "迅速"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0506",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "警察迅速赶到现场。",
+      "pinyin": "Jǐngchá xùnsù gǎndào xiànchǎng.",
+      "it": "La polizia è arrivata rapidamente sul posto.",
+      "words": [
+        "迅速"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0507",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他高兴得像孩子似的。",
+      "pinyin": "Tā gāoxìng de xiàng háizi shìde.",
+      "it": "Era contento come un bambino.",
+      "words": [
+        "似的"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0508",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天冷得像冬天似的。",
+      "pinyin": "Jīntiān lěng de xiàng dōngtiān shìde.",
+      "it": "Oggi fa freddo come se fosse inverno.",
+      "words": [
+        "似的"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0509",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "总统出席了这次会议。",
+      "pinyin": "Zǒngtǒng chūxíle zhè cì huìyì.",
+      "it": "Il presidente ha presenziato a questa riunione.",
+      "words": [
+        "出席"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0510",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "很多名人出席了他们的婚礼。",
+      "pinyin": "Hěn duō míngrén chūxíle tāmen de hūnlǐ.",
+      "it": "Molti personaggi famosi erano presenti al loro matrimonio.",
+      "words": [
+        "名人",
+        "出席",
+        "婚礼"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0511",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他们的婚礼很简单。",
+      "pinyin": "Tāmen de hūnlǐ hěn jiǎndān.",
+      "it": "Il loro matrimonio è stato semplice.",
+      "words": [
+        "婚礼"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0512",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他没有留下什么财产。",
+      "pinyin": "Tā méiyǒu liúxià shénme cáichǎn.",
+      "it": "Non ha lasciato nessun patrimonio.",
+      "words": [
+        "财产"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0513",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "离婚时，他们为财产吵架。",
+      "pinyin": "Líhūn shí, tāmen wèi cáichǎn chǎojià.",
+      "it": "Al momento del divorzio hanno litigato per i beni.",
+      "words": [
+        "财产"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0514",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种花有刺。",
+      "pinyin": "Zhè zhǒng huā yǒu cì.",
+      "it": "Questo fiore ha le spine.",
+      "words": [
+        "刺"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0515",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "针刺到了她的手指。",
+      "pinyin": "Zhēn cì dào le tā de shǒuzhǐ.",
+      "it": "L’ago le ha punto il dito.",
+      "words": [
+        "针",
+        "刺"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0516",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这项工程明年能完成。",
+      "pinyin": "Zhè xiàng gōngchéng míngnián néng wánchéng.",
+      "it": "Quest’opera sarà completata l’anno prossimo.",
+      "words": [
+        "工程"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0517",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他在大学学工程。",
+      "pinyin": "Tā zài dàxué xué gōngchéng.",
+      "it": "All’università studia ingegneria.",
+      "words": [
+        "工程"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0518",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这块肉太肥了。",
+      "pinyin": "Zhè kuài ròu tài féi le.",
+      "it": "Questo pezzo di carne è troppo grasso.",
+      "words": [
+        "肥"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0519",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我减肥了，裤子都肥了。",
+      "pinyin": "Wǒ jiǎnféi le, kùzi dōu féi le.",
+      "it": "Sono dimagrito e i pantaloni mi stanno tutti larghi.",
+      "words": [
+        "减肥",
+        "肥"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0520",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请看镜头，笑一笑！",
+      "pinyin": "Qǐng kàn jìngtóu, xiào yi xiao!",
+      "it": "Guardate l’obiettivo e sorridete!",
+      "words": [
+        "镜头"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0521",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个镜头拍得很美。",
+      "pinyin": "Zhège jìngtóu pāi de hěn měi.",
+      "it": "Questa inquadratura è molto bella.",
+      "words": [
+        "镜头"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0522",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "新的计划已经开始实施。",
+      "pinyin": "Xīn de jìhuà yǐjīng kāishǐ shíshī.",
+      "it": "Il nuovo piano è già in fase di attuazione.",
+      "words": [
+        "实施"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0523",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这项措施很难实施。",
+      "pinyin": "Zhè xiàng cuòshī hěn nán shíshī.",
+      "it": "Questo provvedimento è difficile da applicare.",
+      "words": [
+        "实施"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0524",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我的鞋全湿了。",
+      "pinyin": "Wǒ de xié quán shī le.",
+      "it": "Ho le scarpe completamente bagnate.",
+      "words": [
+        "湿"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0525",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "下雨了，衣服都湿了。",
+      "pinyin": "Xiàyǔ le, yīfu dōu shī le.",
+      "it": "Ha piovuto e i vestiti si sono bagnati.",
+      "words": [
+        "湿"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0526",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "房间里太暗，开灯吧。",
+      "pinyin": "Fángjiān lǐ tài àn, kāi dēng ba.",
+      "it": "Nella stanza è troppo buio, accendi la luce.",
+      "words": [
+        "暗"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0527",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "天慢慢暗下来了。",
+      "pinyin": "Tiān mànmàn àn xiàlai le.",
+      "it": "A poco a poco si è fatto buio.",
+      "words": [
+        "暗"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0528",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他给女朋友写了一首诗。",
+      "pinyin": "Tā gěi nǚpéngyou xiěle yì shǒu shī.",
+      "it": "Ha scritto una poesia per la sua ragazza.",
+      "words": [
+        "诗"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0529",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这位老师很喜欢古代的诗。",
+      "pinyin": "Zhè wèi lǎoshī hěn xǐhuan gǔdài de shī.",
+      "it": "Questo insegnante ama le poesie antiche.",
+      "words": [
+        "诗"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0530",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你喜欢什么类型的音乐？",
+      "pinyin": "Nǐ xǐhuan shénme lèixíng de yīnyuè?",
+      "it": "Che genere di musica ti piace?",
+      "words": [
+        "类型"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0531",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这两种类型的产品完全不同。",
+      "pinyin": "Zhè liǎng zhǒng lèixíng de chǎnpǐn wánquán bùtóng.",
+      "it": "Questi due tipi di prodotto sono del tutto diversi.",
+      "words": [
+        "类型"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0532",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他是一个很自信的人。",
+      "pinyin": "Tā shì yí ge hěn zìxìn de rén.",
+      "it": "È una persona molto sicura di sé.",
+      "words": [
+        "自信"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0533",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "说外语的时候要自信一点儿。",
+      "pinyin": "Shuō wàiyǔ de shíhou yào zìxìn yìdiǎnr.",
+      "it": "Quando si parla una lingua straniera serve un po’ di sicurezza.",
+      "words": [
+        "自信"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0534",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "每个人都要守规则。",
+      "pinyin": "Měi ge rén dōu yào shǒu guīzé.",
+      "it": "Tutti devono rispettare le regole.",
+      "words": [
+        "守"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0535",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "两个战士守着大门。",
+      "pinyin": "Liǎng ge zhànshì shǒuzhe dàmén.",
+      "it": "Due soldati sorvegliano il portone.",
+      "words": [
+        "战士",
+        "守"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0536",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这台机器操作起来很简单。",
+      "pinyin": "Zhè tái jīqì cāozuò qǐlai hěn jiǎndān.",
+      "it": "Questa macchina è facile da usare.",
+      "words": [
+        "操作"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0537",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请按照说明操作。",
+      "pinyin": "Qǐng ànzhào shuōmíng cāozuò.",
+      "it": "Seguire le istruzioni per l’uso.",
+      "words": [
+        "操作"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0538",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这家店的水果很新鲜。",
+      "pinyin": "Zhè jiā diàn de shuǐguǒ hěn xīnxiān.",
+      "it": "La frutta di questo negozio è molto fresca.",
+      "words": [
+        "新鲜"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0539",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "早上去公园呼吸新鲜空气吧。",
+      "pinyin": "Zǎoshang qù gōngyuán hūxī xīnxiān kōngqì ba.",
+      "it": "La mattina vai al parco a respirare aria fresca.",
+      "words": [
+        "新鲜"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0540",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个标志是什么意思？",
+      "pinyin": "Zhège biāozhì shì shénme yìsi?",
+      "it": "Che cosa significa questo segnale?",
+      "words": [
+        "标志"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0541",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "长城是中国的标志。",
+      "pinyin": "Chángchéng shì Zhōngguó de biāozhì.",
+      "it": "La Grande Muraglia è il simbolo della Cina.",
+      "words": [
+        "标志"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0542",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这些黄金是在海底找到的。",
+      "pinyin": "Zhèxiē huángjīn shì zài hǎi dǐ zhǎodào de.",
+      "it": "Quest’oro è stato trovato in fondo al mare.",
+      "words": [
+        "黄金"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0543",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "黄金的价格又上升了。",
+      "pinyin": "Huángjīn de jiàgé yòu shàngshēng le.",
+      "it": "Il prezzo dell’oro è salito di nuovo.",
+      "words": [
+        "黄金"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0544",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她的小说获了大奖。",
+      "pinyin": "Tā de xiǎoshuō huò le dà jiǎng.",
+      "it": "Il suo romanzo ha vinto un premio importante.",
+      "words": [
+        "获"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0545",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这部电影获三项奖。",
+      "pinyin": "Zhè bù diànyǐng huò sān xiàng jiǎng.",
+      "it": "Questo film ha ottenuto tre premi.",
+      "words": [
+        "获"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0546",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "交警在路口指挥交通。",
+      "pinyin": "Jiāojǐng zài lùkǒu zhǐhuī jiāotōng.",
+      "it": "Il vigile dirige il traffico all’incrocio.",
+      "words": [
+        "指挥"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0547",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他是这个乐队的指挥。",
+      "pinyin": "Tā shì zhège yuèduì de zhǐhuī.",
+      "it": "È il direttore di questa orchestra.",
+      "words": [
+        "指挥"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0548",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们是生意上的伙伴。",
+      "pinyin": "Wǒmen shì shēngyi shàng de huǒbàn.",
+      "it": "Siamo soci in affari.",
+      "words": [
+        "伙伴"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0549",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这只狗是他最好的伙伴。",
+      "pinyin": "Zhè zhǐ gǒu shì tā zuì hǎo de huǒbàn.",
+      "it": "Questo cane è il suo miglior compagno.",
+      "words": [
+        "伙伴"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0550",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请不要摸小动物。",
+      "pinyin": "Qǐng búyào mō xiǎo dòngwù.",
+      "it": "Non toccate gli animaletti, per favore.",
+      "words": [
+        "摸"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0551",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "妈妈摸了摸孩子的头。",
+      "pinyin": "Māma mōle mo háizi de tóu.",
+      "it": "La mamma ha accarezzato la testa del bambino.",
+      "words": [
+        "摸"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0552",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "法官不相信他的话。",
+      "pinyin": "Fǎguān bù xiāngxìn tā de huà.",
+      "it": "Il giudice non crede alle sue parole.",
+      "words": [
+        "法官"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0553",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "那位法官非常公平。",
+      "pinyin": "Nà wèi fǎguān fēicháng gōngpíng.",
+      "it": "Quel giudice è molto equo.",
+      "words": [
+        "法官"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0554",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他的脑袋受伤了。",
+      "pinyin": "Tā de nǎodai shòushāng le.",
+      "it": "È rimasto ferito alla testa.",
+      "words": [
+        "脑袋",
+        "受伤"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0555",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他低着脑袋，沉默着。",
+      "pinyin": "Tā dīzhe nǎodai, chénmòzhe.",
+      "it": "Teneva la testa bassa, in silenzio.",
+      "words": [
+        "脑袋",
+        "沉默"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0556",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "祝福你们，新年快乐！",
+      "pinyin": "Zhùfú nǐmen, xīnnián kuàilè!",
+      "it": "I miei migliori auguri, buon anno!",
+      "words": [
+        "祝福"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0557",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "谢谢大家的祝福。",
+      "pinyin": "Xièxie dàjiā de zhùfú.",
+      "it": "Grazie a tutti per gli auguri.",
+      "words": [
+        "祝福"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0558",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他承受着很大的压力。",
+      "pinyin": "Tā chéngshòuzhe hěn dà de yālì.",
+      "it": "Sopporta una forte pressione.",
+      "words": [
+        "承受"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0559",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这座桥能承受多重的车？",
+      "pinyin": "Zhè zuò qiáo néng chéngshòu duō zhòng de chē?",
+      "it": "Che peso di veicoli può reggere questo ponte?",
+      "words": [
+        "承受"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0560",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我肚子疼，想去卫生间。",
+      "pinyin": "Wǒ dùzi téng, xiǎng qù wèishēngjiān.",
+      "it": "Ho mal di pancia, vorrei andare in bagno.",
+      "words": [
+        "肚子"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0561",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你肚子饿了吗？",
+      "pinyin": "Nǐ dùzi è le ma?",
+      "it": "Hai fame?",
+      "words": [
+        "肚子"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0562",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这双鞋有点儿松。",
+      "pinyin": "Zhè shuāng xié yǒudiǎnr sōng.",
+      "it": "Queste scarpe sono un po’ larghe.",
+      "words": [
+        "松"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0563",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "快要到了，别松手！",
+      "pinyin": "Kuài yào dào le, bié sōng shǒu!",
+      "it": "Ci siamo quasi, non mollare la presa!",
+      "words": [
+        "松"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0564",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "女人的社会地位提高了。",
+      "pinyin": "Nǚrén de shèhuì dìwèi tígāo le.",
+      "it": "La posizione sociale delle donne è migliorata.",
+      "words": [
+        "地位"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0565",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他在公司里地位很高。",
+      "pinyin": "Tā zài gōngsī lǐ dìwèi hěn gāo.",
+      "it": "In azienda ha una posizione importante.",
+      "words": [
+        "地位"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0566",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们明天去登长城。",
+      "pinyin": "Wǒmen míngtiān qù dēng Chángchéng.",
+      "it": "Domani saliamo sulla Grande Muraglia.",
+      "words": [
+        "登"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0567",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他的文章登在报纸上了。",
+      "pinyin": "Tā de wénzhāng dēng zài bàozhǐ shàng le.",
+      "it": "Il suo articolo è stato pubblicato sul giornale.",
+      "words": [
+        "登"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0568",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个句子的结构很复杂。",
+      "pinyin": "Zhège jùzi de jiégòu hěn fùzá.",
+      "it": "La struttura di questa frase è complessa.",
+      "words": [
+        "结构"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0569",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "公司的管理结构需要改变。",
+      "pinyin": "Gōngsī de guǎnlǐ jiégòu xūyào gǎibiàn.",
+      "it": "La struttura gestionale dell’azienda deve cambiare.",
+      "words": [
+        "结构"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0570",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这个菜太辣了！",
+      "pinyin": "Zhège cài tài là le!",
+      "it": "Questo piatto è troppo piccante!",
+      "words": [
+        "辣"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0571",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你能吃辣的吗？",
+      "pinyin": "Nǐ néng chī là de ma?",
+      "it": "Mangi piccante?",
+      "words": [
+        "辣"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0572",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "便宜的东西质量不一定不好。",
+      "pinyin": "Piányi de dōngxi zhìliàng bù yídìng bù hǎo.",
+      "it": "Le cose economiche non sono per forza di cattiva qualità.",
+      "words": [
+        "质量"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0573",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我不在乎别人怎么看我。",
+      "pinyin": "Wǒ bú zàihu biéren zěnme kàn wǒ.",
+      "it": "Non mi importa di come mi vedono gli altri.",
+      "words": [
+        "在乎"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0574",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他很在乎这次机会。",
+      "pinyin": "Tā hěn zàihu zhè cì jīhuì.",
+      "it": "Tiene molto a questa occasione.",
+      "words": [
+        "在乎"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0575",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "在国外遇上老同学，真巧！",
+      "pinyin": "Zài guówài yù shàng lǎo tóngxué, zhēn qiǎo!",
+      "it": "Incontrare un vecchio compagno all’estero, che coincidenza!",
+      "words": [
+        "遇"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0576",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天路上遇大雪，他迟到了一个小时。",
+      "pinyin": "Jīntiān lùshang yù dà xuě, tā chídàole yí ge xiǎoshí.",
+      "it": "Per strada ha trovato una forte nevicata ed è arrivato con un’ora di ritardo.",
+      "words": [
+        "遇"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0577",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我想把这本书寄到意大利。",
+      "pinyin": "Wǒ xiǎng bǎ zhè běn shū jì dào Yìdàlì.",
+      "it": "Vorrei spedire questo libro in Italia.",
+      "words": [
+        "寄"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0578",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "妈妈给我寄了一箱吃的。",
+      "pinyin": "Māma gěi wǒ jìle yì xiāng chī de.",
+      "it": "La mamma mi ha spedito uno scatolone di cose da mangiare.",
+      "words": [
+        "寄"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0579",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这辆车的造型很独特。",
+      "pinyin": "Zhè liàng chē de zàoxíng hěn dútè.",
+      "it": "La linea di questa macchina è molto originale.",
+      "words": [
+        "造型",
+        "独特"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0580",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "她今天换了一个新造型。",
+      "pinyin": "Tā jīntiān huànle yí ge xīn zàoxíng.",
+      "it": "Oggi ha un look nuovo.",
+      "words": [
+        "造型"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0581",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他的话引得大家都笑了。",
+      "pinyin": "Tā de huà yǐn de dàjiā dōu xiào le.",
+      "it": "Le sue parole hanno fatto ridere tutti.",
+      "words": [
+        "引"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0582",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请您引路。",
+      "pinyin": "Qǐng nín yǐn lù.",
+      "it": "Ci faccia strada, per favore.",
+      "words": [
+        "引"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0583",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这里禁止停车。",
+      "pinyin": "Zhèlǐ jìnzhǐ tíngchē.",
+      "it": "Qui è vietato parcheggiare.",
+      "words": [
+        "禁止"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0584",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "飞机上禁止抽烟。",
+      "pinyin": "Fēijī shàng jìnzhǐ chōu yān.",
+      "it": "In aereo è vietato fumare.",
+      "words": [
+        "禁止"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0585",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "气温降到了零度。",
+      "pinyin": "Qìwēn jiàng dào le líng dù.",
+      "it": "La temperatura è scesa a zero gradi.",
+      "words": [
+        "降"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0586",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "这种手机的价格降了很多。",
+      "pinyin": "Zhè zhǒng shǒujī de jiàgé jiàngle hěn duō.",
+      "it": "Il prezzo di questo cellulare è sceso molto.",
+      "words": [
+        "降"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0587",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天晚上的月亮又大又圆。",
+      "pinyin": "Jīntiān wǎnshang de yuèliang yòu dà yòu yuán.",
+      "it": "Stasera la luna è grande e rotonda.",
+      "words": [
+        "圆"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0588",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们买了一张圆桌子。",
+      "pinyin": "Wǒmen mǎile yì zhāng yuán zhuōzi.",
+      "it": "Abbiamo comprato un tavolo rotondo.",
+      "words": [
+        "圆"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0589",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "孩子已经睡着了。",
+      "pinyin": "Háizi yǐjīng shuìzháo le.",
+      "it": "Il bambino si è già addormentato.",
+      "words": [
+        "睡着"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0590",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他在沙发上睡着了。",
+      "pinyin": "Tā zài shāfā shàng shuìzháo le.",
+      "it": "Si è addormentato sul divano.",
+      "words": [
+        "沙发",
+        "睡着"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0591",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我们在海边度过了一个快乐的夏天。",
+      "pinyin": "Wǒmen zài hǎibiān dùguòle yí ge kuàilè de xiàtiān.",
+      "it": "Abbiamo trascorso una bella estate al mare.",
+      "words": [
+        "度过"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0592",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他一个人度过了新年。",
+      "pinyin": "Tā yí ge rén dùguòle xīnnián.",
+      "it": "Ha passato il Capodanno da solo.",
+      "words": [
+        "度过"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0593",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "遇到危险时，一定要冷静。",
+      "pinyin": "Yùdào wēixiǎn shí, yídìng yào lěngjìng.",
+      "it": "Davanti al pericolo bisogna mantenere la calma.",
+      "words": [
+        "冷静"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0594",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你先冷静一下儿，再做决定。",
+      "pinyin": "Nǐ xiān lěngjìng yíxiàr, zài zuò juédìng.",
+      "it": "Prima calmati un attimo, poi decidi.",
+      "words": [
+        "冷静"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0595",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "停车场在地下二层。",
+      "pinyin": "Tíngchēchǎng zài dìxià èr céng.",
+      "it": "Il parcheggio è al secondo piano interrato.",
+      "words": [
+        "地下"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0596",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "地下有很多石油。",
+      "pinyin": "Dìxià yǒu hěn duō shíyóu.",
+      "it": "Nel sottosuolo c’è molto petrolio.",
+      "words": [
+        "地下"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0597",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "天空中有什么东西闪了一下儿。",
+      "pinyin": "Tiānkōng zhōng yǒu shénme dōngxi shǎnle yíxiàr.",
+      "it": "Nel cielo qualcosa ha brillato per un attimo.",
+      "words": [
+        "闪"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0598",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他闪到一边，让车过去。",
+      "pinyin": "Tā shǎn dào yìbiān, ràng chē guòqù.",
+      "it": "Si è scansato per far passare la macchina.",
+      "words": [
+        "闪"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0599",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我买了两袋盐。",
+      "pinyin": "Wǒ mǎile liǎng dài yán.",
+      "it": "Ho comprato due pacchi di sale.",
+      "words": [
+        "袋",
+        "盐"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-0600",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "请给我一袋牛奶。",
+      "pinyin": "Qǐng gěi wǒ yí dài niúnǎi.",
+      "it": "Mi dia una busta di latte, per favore.",
+      "words": [
+        "袋"
+      ],
+      "grammarIds": []
+    }
+  ]
+}
