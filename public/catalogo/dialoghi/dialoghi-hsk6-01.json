@@ -1,0 +1,995 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "dialoghi",
+  "level": 6,
+  "items": [
+    {
+      "id": "dia-hsk6-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "救小猫",
+        "pinyin": "Jiù xiǎo māo",
+        "it": "Il gatto sull’albero"
+      },
+      "scenario": {
+        "it": "Una bambina chiama aiuto per un gattino che non riesce a scendere."
+      },
+      "turns": [
+        {
+          "speaker": "Xiǎo Yǔ",
+          "zh": "叔叔，救命啊！我的小猫在树上，不敢下来。",
+          "pinyin": "Shūshu, jiùmìng a! Wǒ de xiǎo māo zài shù shàng, bù gǎn xiàlai.",
+          "it": "Signore, aiuto! Il mio gattino è sull’albero e non osa scendere."
+        },
+        {
+          "speaker": "Bǎo’ān",
+          "zh": "别哭，慢慢说。它上去多长时间了？",
+          "pinyin": "Bié kū, mànmàn shuō. Tā shàngqù duō cháng shíjiān le?",
+          "it": "Non piangere, spiegami con calma. Da quanto è lassù?"
+        },
+        {
+          "speaker": "Xiǎo Yǔ",
+          "zh": "差不多两个钟头了。一只大狗追它，它就爬上去了。",
+          "pinyin": "Chàbuduō liǎng ge zhōngtóu le. Yì zhǐ dà gǒu zhuī tā, tā jiù pá shàngqù le.",
+          "it": "Quasi due ore. Un cane grosso l’ha rincorso e lui si è arrampicato."
+        },
+        {
+          "speaker": "Bǎo’ān",
+          "zh": "你站远一点儿，免得树枝掉下来打到你。",
+          "pinyin": "Nǐ zhàn yuǎn yìdiǎnr, miǎnde shù zhī diào xiàlai dǎ dào nǐ.",
+          "it": "Mettiti un po’ più in là, così se cade un ramo non ti colpisce."
+        },
+        {
+          "speaker": "Xiǎo Yǔ",
+          "zh": "您要爬上去吗？太危险了！",
+          "pinyin": "Nín yào pá shàngqù ma? Tài wēixiǎn le!",
+          "it": "Vuole salire? È troppo pericoloso!"
+        },
+        {
+          "speaker": "Bǎo’ān",
+          "zh": "不用爬。你家里有没有它最爱吃的东西？",
+          "pinyin": "Búyòng pá. Nǐ jiālǐ yǒu méiyǒu tā zuì ài chī de dōngxi?",
+          "it": "Non serve salire. A casa hai qualcosa che gli piace molto?"
+        },
+        {
+          "speaker": "Xiǎo Yǔ",
+          "zh": "有！它最爱吃鱼。我马上去拿。",
+          "pinyin": "Yǒu! Tā zuì ài chī yú. Wǒ mǎshàng qù ná.",
+          "it": "Sì! Il pesce è il suo preferito. Vado subito a prenderlo."
+        },
+        {
+          "speaker": "Bǎo’ān",
+          "zh": "好，把鱼放在树下，我们走远一点儿，安静地等着。",
+          "pinyin": "Hǎo, bǎ yú fàng zài shù xià, wǒmen zǒu yuǎn yìdiǎnr, ānjìng de děngzhe.",
+          "it": "Bene, metti il pesce sotto l’albero: noi ci allontaniamo e aspettiamo in silenzio."
+        },
+        {
+          "speaker": "Xiǎo Yǔ",
+          "zh": "它动了！它下来了！叔叔，您真聪明！",
+          "pinyin": "Tā dòng le! Tā xiàlai le! Shūshu, nín zhēn cōngming!",
+          "it": "Si è mosso! È sceso! Signore, è stato bravissimo!"
+        },
+        {
+          "speaker": "Bǎo’ān",
+          "zh": "不是我聪明，是它饿了。以后带它出来，要小心狗。",
+          "pinyin": "Bú shì wǒ cōngming, shì tā è le. Yǐhòu dài tā chūlái, yào xiǎoxīn gǒu.",
+          "it": "Non sono bravo io, è lui che aveva fame. La prossima volta che lo porti fuori, attenta ai cani."
+        }
+      ],
+      "words": [
+        "猫",
+        "树",
+        "爬",
+        "鱼",
+        "危险"
+      ],
+      "grammarIds": [
+        "gram-miande-yibian"
+      ],
+      "questions": [
+        {
+          "q": "Perché il gattino è sull’albero?",
+          "options": [
+            "Un cane lo ha inseguito",
+            "Voleva prendere un uccello",
+            "È scappato di casa"
+          ],
+          "answer": "Un cane lo ha inseguito",
+          "why": "一只大狗追它 yì zhǐ dà gǒu zhuī tā."
+        },
+        {
+          "q": "Come lo fanno scendere?",
+          "options": [
+            "Salendo con una scala",
+            "Mettendo del pesce sotto l’albero",
+            "Chiamando la polizia"
+          ],
+          "answer": "Mettendo del pesce sotto l’albero",
+          "why": "把鱼放在树下 bǎ yú fàng zài shù xià."
+        },
+        {
+          "q": "Perché la bambina deve allontanarsi dall’albero?",
+          "options": [
+            "Per non spaventare il cane",
+            "Perché un ramo potrebbe colpirla",
+            "Perché è tardi"
+          ],
+          "answer": "Perché un ramo potrebbe colpirla",
+          "why": "免得树枝掉下来打到你 miǎnde shù zhī diào xiàlai dǎ dào nǐ."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk6-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "谁来当主持人？",
+        "pinyin": "Shéi lái dāng zhǔchírén?",
+        "it": "Chi presenta la serata?"
+      },
+      "scenario": {
+        "it": "Due colleghi si dividono i compiti per la festa aziendale."
+      },
+      "turns": [
+        {
+          "speaker": "Wáng Fāng",
+          "zh": "公司的晚会下周就要举行了，咱们分工准备吧。",
+          "pinyin": "Gōngsī de wǎnhuì xiàzhōu jiùyào jǔxíng le, zánmen fēngōng zhǔnbèi ba.",
+          "it": "La festa aziendale è la settimana prossima: dividiamoci i compiti."
+        },
+        {
+          "speaker": "Lǐ Qiáng",
+          "zh": "好。场地由我来找，礼堂应该没有问题。",
+          "pinyin": "Hǎo. Chǎngdì yóu wǒ lái zhǎo, lǐtáng yīnggāi méiyǒu wèntí.",
+          "it": "Va bene. Allo spazio penso io, per la sala non dovrebbero esserci problemi."
+        },
+        {
+          "speaker": "Wáng Fāng",
+          "zh": "那节目由我负责。已经有六个部门报名了。",
+          "pinyin": "Nà jiémù yóu wǒ fùzé. Yǐjīng yǒu liù ge bùmén bàomíng le.",
+          "it": "Allora del programma mi occupo io. Si sono già iscritti sei reparti."
+        },
+        {
+          "speaker": "Lǐ Qiáng",
+          "zh": "都有什么节目？",
+          "pinyin": "Dōu yǒu shénme jiémù?",
+          "it": "Che numeri ci sono?"
+        },
+        {
+          "speaker": "Wáng Fāng",
+          "zh": "唱歌、舞蹈、演奏，研发部门还要表演一个短剧。",
+          "pinyin": "Chànggē, wǔdǎo, yǎnzòu, yánfā bùmén hái yào biǎoyǎn yí ge duǎn jù.",
+          "it": "Canto, danza, musica, e quelli della ricerca metteranno in scena perfino una commedia breve."
+        },
+        {
+          "speaker": "Lǐ Qiáng",
+          "zh": "真想不到！他们平时话那么少。主持人找谁？",
+          "pinyin": "Zhēn xiǎng bu dào! Tāmen píngshí huà nàme shǎo. Zhǔchírén zhǎo shéi?",
+          "it": "Chi l’avrebbe detto! Di solito sono così silenziosi. E chi presenta?"
+        },
+        {
+          "speaker": "Wáng Fāng",
+          "zh": "我觉得非你不可。你说话幽默，大家都喜欢听。",
+          "pinyin": "Wǒ juéde fēi nǐ bù kě. Nǐ shuōhuà yōumò, dàjiā dōu xǐhuan tīng.",
+          "it": "Secondo me devi farlo proprio tu. Parli in modo spiritoso, piaci a tutti."
+        },
+        {
+          "speaker": "Lǐ Qiáng",
+          "zh": "我？我一上台就紧张，连自己的名字都会忘。",
+          "pinyin": "Wǒ? Wǒ yí shàngtái jiù jǐnzhāng, lián zìjǐ de míngzi dōu huì wàng.",
+          "it": "Io? Appena salgo sul palco mi agito, dimentico perfino come mi chiamo."
+        },
+        {
+          "speaker": "Wáng Fāng",
+          "zh": "我跟你搭档，怎么样？你忘了，我来说。",
+          "pinyin": "Wǒ gēn nǐ dādàng, zěnmeyàng? Nǐ wàng le, wǒ lái shuō.",
+          "it": "E se presentassi insieme a te? Se dimentichi qualcosa, parlo io."
+        },
+        {
+          "speaker": "Lǐ Qiáng",
+          "zh": "那我就放心了。至于笑话，你不用管，我有很多！",
+          "pinyin": "Nà wǒ jiù fàngxīn le. Zhìyú xiàohua, nǐ búyòng guǎn, wǒ yǒu hěn duō!",
+          "it": "Allora sto tranquillo. Quanto alle barzellette, non preoccuparti: ne ho tante!"
+        }
+      ],
+      "words": [
+        "主持人",
+        "晚会",
+        "分工",
+        "节目",
+        "准备"
+      ],
+      "grammarIds": [
+        "gram-you-agente"
+      ],
+      "questions": [
+        {
+          "q": "Chi cerca il posto per la festa?",
+          "options": [
+            "Wang Fang",
+            "Li Qiang",
+            "Il direttore"
+          ],
+          "answer": "Li Qiang",
+          "why": "场地由我来找 chǎngdì yóu wǒ lái zhǎo."
+        },
+        {
+          "q": "Che cosa farà il reparto ricerca?",
+          "options": [
+            "Canterà",
+            "Reciterà una commedia breve",
+            "Suonerà"
+          ],
+          "answer": "Reciterà una commedia breve",
+          "why": "研发部门还要表演一个短剧 yánfā bùmén hái yào biǎoyǎn yí ge duǎn jù."
+        },
+        {
+          "q": "Perché Li Qiang esita a presentare?",
+          "options": [
+            "Sul palco si agita",
+            "Non ha tempo",
+            "Non ama le feste"
+          ],
+          "answer": "Sul palco si agita",
+          "why": "我一上台就紧张 wǒ yí shàngtái jiù jǐnzhāng."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk6-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "一张旧画",
+        "pinyin": "Yì zhāng jiù huà",
+        "it": "Un vecchio quadro"
+      },
+      "scenario": {
+        "it": "Un uomo porta un dipinto di famiglia da un esperto."
+      },
+      "turns": [
+        {
+          "speaker": "Zhào xiānsheng",
+          "zh": "您好，我想请您鉴定一下儿这幅画。",
+          "pinyin": "Nín hǎo, wǒ xiǎng qǐng nín jiàndìng yíxiàr zhè fú huà.",
+          "it": "Buongiorno, vorrei farle valutare questo dipinto."
+        },
+        {
+          "speaker": "Zhuānjiā",
+          "zh": "请坐。这幅画是从哪儿来的？",
+          "pinyin": "Qǐngzuò. Zhè fú huà shì cóng nǎr lái de?",
+          "it": "Si accomodi. Da dove viene?"
+        },
+        {
+          "speaker": "Zhào xiānsheng",
+          "zh": "是祖父留下的。他总说这是一位大师的作品。",
+          "pinyin": "Shì zǔfù liúxià de. Tā zǒng shuō zhè shì yí wèi dàshī de zuòpǐn.",
+          "it": "Me l’ha lasciato mio nonno. Diceva sempre che era opera di un grande maestro."
+        },
+        {
+          "speaker": "Zhuānjiā",
+          "zh": "我先看一看。纸很老，颜色也自然……不过，这里的印有问题。",
+          "pinyin": "Wǒ xiān kàn yi kan. Zhǐ hěn lǎo, yánsè yě zìrán... Búguò, zhèlǐ de yìn yǒu wèntí.",
+          "it": "Vediamo. La carta è antica, anche i colori sono naturali… però qui il sigillo non torna."
+        },
+        {
+          "speaker": "Zhào xiānsheng",
+          "zh": "难道是假的吗？",
+          "pinyin": "Nándào shì jiǎ de ma?",
+          "it": "Non sarà mica un falso?"
+        },
+        {
+          "speaker": "Zhuānjiā",
+          "zh": "不是大师画的，不过也不是普通的假画。这是他学生的作品。",
+          "pinyin": "Bú shì dàshī huà de, búguò yě bú shì pǔtōng de jiǎ huà. Zhè shì tā xuésheng de zuòpǐn.",
+          "it": "Non l’ha dipinto il maestro, ma non è un falso qualunque. È opera di un suo allievo."
+        },
+        {
+          "speaker": "Zhào xiānsheng",
+          "zh": "那它还有价值吗？",
+          "pinyin": "Nà tā hái yǒu jiàzhí ma?",
+          "it": "Allora ha ancora un valore?"
+        },
+        {
+          "speaker": "Zhuānjiā",
+          "zh": "当然。这位学生后来也很出名，他早期的画非常少。",
+          "pinyin": "Dāngrán. Zhè wèi xuésheng hòulái yě hěn chūmíng, tā zǎoqī de huà fēicháng shǎo.",
+          "it": "Certo. Anche quell’allievo poi è diventato famoso, e i suoi primi dipinti sono rarissimi."
+        },
+        {
+          "speaker": "Zhào xiānsheng",
+          "zh": "真没想到！祖父要是知道，一定会很高兴。",
+          "pinyin": "Zhēn méi xiǎngdào! Zǔfù yàoshi zhīdào, yídìng huì hěn gāoxìng.",
+          "it": "Non l’avrei mai detto! Se il nonno lo sapesse ne sarebbe felice."
+        },
+        {
+          "speaker": "Zhuānjiā",
+          "zh": "您打算卖吗？",
+          "pinyin": "Nín dǎsuàn mài ma?",
+          "it": "Pensa di venderlo?"
+        },
+        {
+          "speaker": "Zhào xiānsheng",
+          "zh": "不卖。挂在家里，每天看到它，就仿佛祖父还在。",
+          "pinyin": "Bú mài. Guà zài jiālǐ, měi tiān kàndào tā, jiù fǎngfú zǔfù hái zài.",
+          "it": "No. Lo appendo in casa: vederlo ogni giorno è come avere ancora il nonno con me."
+        }
+      ],
+      "words": [
+        "鉴定",
+        "画",
+        "大师",
+        "祖父",
+        "作品"
+      ],
+      "grammarIds": [
+        "gram-guoran-jingran"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa diceva il nonno del quadro?",
+          "options": [
+            "Che era un falso",
+            "Che era di un grande maestro",
+            "Che l’aveva dipinto lui"
+          ],
+          "answer": "Che era di un grande maestro",
+          "why": "他总说这是一位大师的作品 tā zǒng shuō zhè shì yí wèi dàshī de zuòpǐn."
+        },
+        {
+          "q": "Chi l’ha dipinto davvero?",
+          "options": [
+            "Il maestro",
+            "Un allievo del maestro",
+            "Non si sa"
+          ],
+          "answer": "Un allievo del maestro",
+          "why": "这是他学生的作品 zhè shì tā xuésheng de zuòpǐn."
+        },
+        {
+          "q": "Che cosa farà il signor Zhao?",
+          "options": [
+            "Lo venderà",
+            "Lo donerà a un museo",
+            "Lo terrà in casa"
+          ],
+          "answer": "Lo terrà in casa",
+          "why": "不卖。挂在家里 bú mài. guà zài jiālǐ."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk6-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "半决赛以前",
+        "pinyin": "Bànjuésài yǐqián",
+        "it": "Prima della semifinale"
+      },
+      "scenario": {
+        "it": "L’allenatrice parla con una giocatrice infortunata."
+      },
+      "turns": [
+        {
+          "speaker": "Jiàoliàn",
+          "zh": "医生说你的脚还肿着，今天不能出场。",
+          "pinyin": "Yīshēng shuō nǐ de jiǎo hái zhǒngzhe, jīntiān bù néng chūchǎng.",
+          "it": "Il medico dice che il piede è ancora gonfio: oggi non puoi giocare."
+        },
+        {
+          "speaker": "Lín Yuè",
+          "zh": "教练，这是半决赛！我等了四年，非参加不可。",
+          "pinyin": "Jiàoliàn, zhè shì bànjuésài! Wǒ děngle sì nián, fēi cānjiā bù kě.",
+          "it": "Ma è la semifinale! L’aspetto da quattro anni, devo esserci assolutamente."
+        },
+        {
+          "speaker": "Jiàoliàn",
+          "zh": "我理解你的心情。可是一旦伤得更重，你可能一年都不能打球。",
+          "pinyin": "Wǒ lǐjiě nǐ de xīnqíng. Kěshì yídàn shāng de gèng zhòng, nǐ kěnéng yì nián dōu bù néng dǎqiú.",
+          "it": "Capisco come ti senti. Ma se l’infortunio peggiora, potresti star ferma un anno."
+        },
+        {
+          "speaker": "Lín Yuè",
+          "zh": "少了我，谁来组织进攻？",
+          "pinyin": "Shǎo le wǒ, shéi lái zǔzhī jìngōng?",
+          "it": "E senza di me chi organizza l’attacco?"
+        },
+        {
+          "speaker": "Jiàoliàn",
+          "zh": "小王。你忘了吗？这三个月都是你教她的。",
+          "pinyin": "Xiǎo Wáng. Nǐ wàng le ma? Zhè sān ge yuè dōu shì nǐ jiāo tā de.",
+          "it": "Xiao Wang. L’hai dimenticato? In questi tre mesi le hai insegnato tutto tu."
+        },
+        {
+          "speaker": "Lín Yuè",
+          "zh": "她技术很好，就是容易紧张。",
+          "pinyin": "Tā jìshù hěn hǎo, jiùshì róngyì jǐnzhāng.",
+          "it": "È brava tecnicamente, solo che si agita facilmente."
+        },
+        {
+          "speaker": "Jiàoliàn",
+          "zh": "所以我需要你坐在场边。她只要看见你，就不会害怕。",
+          "pinyin": "Suǒyǐ wǒ xūyào nǐ zuò zài chǎng biān. Tā zhǐyào kànjiàn nǐ, jiù bú huì hàipà.",
+          "it": "Per questo ho bisogno di te a bordo campo. Le basterà vederti per non avere paura."
+        },
+        {
+          "speaker": "Lín Yuè",
+          "zh": "……好吧。那我能跟她谈几分钟吗？",
+          "pinyin": "... Hǎo ba. Nà wǒ néng gēn tā tán jǐ fēnzhōng ma?",
+          "it": "…E va bene. Posso parlarle qualche minuto?"
+        },
+        {
+          "speaker": "Jiàoliàn",
+          "zh": "去吧。告诉她，决赛的时候，你们两个一起出场。",
+          "pinyin": "Qù ba. Gàosu tā, juésài de shíhou, nǐmen liǎng ge yìqǐ chūchǎng.",
+          "it": "Vai. E dille che in finale giocherete insieme."
+        }
+      ],
+      "words": [
+        "半决赛",
+        "肿",
+        "教练",
+        "进攻",
+        "决赛"
+      ],
+      "grammarIds": [
+        "gram-fei-buke"
+      ],
+      "questions": [
+        {
+          "q": "Perché Lin Yue non può giocare?",
+          "options": [
+            "Ha il piede gonfio",
+            "È stata squalificata",
+            "È arrivata in ritardo"
+          ],
+          "answer": "Ha il piede gonfio",
+          "why": "你的脚还肿着 nǐ de jiǎo hái zhǒngzhe."
+        },
+        {
+          "q": "Chi la sostituisce?",
+          "options": [
+            "L’allenatrice",
+            "La compagna a cui ha insegnato",
+            "Nessuno"
+          ],
+          "answer": "La compagna a cui ha insegnato",
+          "why": "这三个月都是你教她的 zhè sān ge yuè dōu shì nǐ jiāo tā de."
+        },
+        {
+          "q": "Che cosa le chiede l’allenatrice?",
+          "options": [
+            "Di tornare a casa",
+            "Di stare a bordo campo",
+            "Di giocare solo nel finale"
+          ],
+          "answer": "Di stare a bordo campo",
+          "why": "我需要你坐在场边 wǒ xūyào nǐ zuò zài chǎng biān."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk6-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "楼上的园地",
+        "pinyin": "Lóushàng de yuándì",
+        "it": "L’orto sul tetto"
+      },
+      "scenario": {
+        "it": "Due vicini discutono di trasformare il tetto in un orto comune."
+      },
+      "turns": [
+        {
+          "speaker": "Sūn dàyé",
+          "zh": "听说你想在楼的最上面种菜？",
+          "pinyin": "Tīngshuō nǐ xiǎng zài lóu de zuì shàngmiàn zhòng cài?",
+          "it": "Ho sentito che vuoi coltivare verdura sul tetto?"
+        },
+        {
+          "speaker": "Xiǎo Hé",
+          "zh": "对，上面那么大的地方，一直空着，多可惜。",
+          "pinyin": "Duì, shàngmiàn nàme dà de dìfang, yìzhí kòngzhe, duō kěxī.",
+          "it": "Sì, lassù c’è tanto spazio sempre vuoto, è un peccato."
+        },
+        {
+          "speaker": "Sūn dàyé",
+          "zh": "想法不错，可是水怎么办？万一流到我家呢？我就住最高一层。",
+          "pinyin": "Xiǎngfǎ búcuò, kěshì shuǐ zěnme bàn? Wànyī liú dào wǒ jiā ne? Wǒ jiù zhù zuì gāo yì céng.",
+          "it": "Bella idea, ma con l’acqua come si fa? E se finisce in casa mia? Io abito all’ultimo piano."
+        },
+        {
+          "speaker": "Xiǎo Hé",
+          "zh": "我咨询过设计师，下面会铺一层膜，水流不下去。",
+          "pinyin": "Wǒ zīxúnguo shèjìshī, xiàmiàn huì pū yì céng mó, shuǐ liú bu xiàqù.",
+          "it": "Ho sentito un progettista: sotto verrà steso un telo, l’acqua non passa."
+        },
+        {
+          "speaker": "Sūn dàyé",
+          "zh": "那谁来管呢？年轻人开始都有激情，过两个月就忘了。",
+          "pinyin": "Nà shéi lái guǎn ne? Niánqīng rén kāishǐ dōu yǒu jīqíng, guò liǎng ge yuè jiù wàng le.",
+          "it": "E chi se ne occupa? I giovani all’inizio sono pieni di entusiasmo, dopo due mesi se ne dimenticano."
+        },
+        {
+          "speaker": "Xiǎo Hé",
+          "zh": "凡是参加的人，每周都要工作一次。",
+          "pinyin": "Fánshì cānjiā de rén, měi zhōu dōu yào gōngzuò yí cì.",
+          "it": "Tutti quelli che partecipano lavorano una volta alla settimana."
+        },
+        {
+          "speaker": "Sūn dàyé",
+          "zh": "种出来的菜怎么分？",
+          "pinyin": "Zhòng chūlái de cài zěnme fēn?",
+          "it": "E la verdura come si divide?"
+        },
+        {
+          "speaker": "Xiǎo Hé",
+          "zh": "大家一起分，老人和孩子先拿。大爷，您以前在农村种过菜吧？",
+          "pinyin": "Dàjiā yìqǐ fēn, lǎorén hé háizi xiān ná. Dàye, nín yǐqián zài nóngcūn zhòngguo cài ba?",
+          "it": "Tra tutti: prima gli anziani e i bambini. Lei in campagna ha coltivato, vero?"
+        },
+        {
+          "speaker": "Sūn dàyé",
+          "zh": "种了三十年！番茄、茄子，什么都会。",
+          "pinyin": "Zhòngle sānshí nián! Fānqié, qiézi, shénme dōu huì.",
+          "it": "Per trent’anni! Pomodori, melanzane, so fare di tutto."
+        },
+        {
+          "speaker": "Xiǎo Hé",
+          "zh": "那您来当我们的老师吧！星期天投票，您会同意吗？",
+          "pinyin": "Nà nín lái dāng wǒmen de lǎoshī ba! Xīngqītiān tóupiào, nín huì tóngyì ma?",
+          "it": "Allora ci faccia da maestro! Domenica si vota: sarà d’accordo?"
+        },
+        {
+          "speaker": "Sūn dàyé",
+          "zh": "同意！不过，凡是听我的，都得早上六点起床！",
+          "pinyin": "Tóngyì! Búguò, fánshì tīng wǒ de, dōu děi zǎoshang liù diǎn qǐchuáng!",
+          "it": "D’accordo! Però chi segue me deve alzarsi alle sei!"
+        }
+      ],
+      "words": [
+        "番茄",
+        "茄子",
+        "膜",
+        "投票",
+        "激情"
+      ],
+      "grammarIds": [
+        "gram-fanshi-dou"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa preoccupa il signor Sun?",
+          "options": [
+            "Il rumore",
+            "L’acqua che potrebbe scendere in casa sua",
+            "Il prezzo"
+          ],
+          "answer": "L’acqua che potrebbe scendere in casa sua",
+          "why": "万一流到我家呢 wànyī liú dào wǒ jiā ne."
+        },
+        {
+          "q": "Che regola vale per chi partecipa?",
+          "options": [
+            "Lavorare una volta alla settimana",
+            "Pagare una quota",
+            "Portare le piante"
+          ],
+          "answer": "Lavorare una volta alla settimana",
+          "why": "凡是参加的人，每周都要工作一次 fánshì cānjiā de rén, měi zhōu dōu yào gōngzuò yí cì."
+        },
+        {
+          "q": "Perché Xiao He vuole il signor Sun come maestro?",
+          "options": [
+            "Abita all’ultimo piano",
+            "Ha coltivato per trent’anni",
+            "È il più anziano"
+          ],
+          "answer": "Ha coltivato per trent’anni",
+          "why": "种了三十年 zhòngle sānshí nián."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk6-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "急救课",
+        "pinyin": "Jíjiù kè",
+        "it": "Il corso di primo soccorso"
+      },
+      "scenario": {
+        "it": "Un’infermiera risponde alle domande dei corsisti."
+      },
+      "turns": [
+        {
+          "speaker": "Hùshi",
+          "zh": "大家好，今天我们学习急救。先问一个问题：有人突然晕倒，你第一步做什么？",
+          "pinyin": "Dàjiā hǎo, jīntiān wǒmen xuéxí jíjiù. Xiān wèn yí ge wèntí: yǒurén tūrán yūn dǎo, nǐ dì-yī bù zuò shénme?",
+          "it": "Buongiorno a tutti, oggi parliamo di primo soccorso. Prima una domanda: qualcuno sviene all’improvviso, che cosa fate per prima cosa?"
+        },
+        {
+          "speaker": "Xuéyuán A",
+          "zh": "马上把他抱起来！",
+          "pinyin": "Mǎshàng bǎ tā bào qǐlai!",
+          "it": "Lo tiro subito su!"
+        },
+        {
+          "speaker": "Hùshi",
+          "zh": "很多人都这么想，其实不对。应该先看周围是不是安全。",
+          "pinyin": "Hěn duō rén dōu zhème xiǎng, qíshí bú duì. Yīnggāi xiān kàn zhōuwéi shì bu shì ānquán.",
+          "it": "Lo pensano in molti, ma è sbagliato. Prima si guarda se intorno è sicuro."
+        },
+        {
+          "speaker": "Xuéyuán B",
+          "zh": "然后叫他，看他有没有反应？",
+          "pinyin": "Ránhòu jiào tā, kàn tā yǒu méiyǒu fǎnyìng?",
+          "it": "E poi lo si chiama, per vedere se reagisce?"
+        },
+        {
+          "speaker": "Hùshi",
+          "zh": "对。如果没有反应，立刻拨打急救电话，说清楚你在哪儿。",
+          "pinyin": "Duì. Rúguǒ méiyǒu fǎnyìng, lìkè bōdǎ jíjiù diànhuà, shuō qīngchu nǐ zài nǎr.",
+          "it": "Giusto. Se non reagisce, si chiama subito il numero di emergenza e si dice con chiarezza dove ci si trova."
+        },
+        {
+          "speaker": "Xuéyuán A",
+          "zh": "等医生的时候，我们能做什么？",
+          "pinyin": "Děng yīshēng de shíhou, wǒmen néng zuò shénme?",
+          "it": "E mentre si aspetta il medico, che cosa possiamo fare?"
+        },
+        {
+          "speaker": "Hùshi",
+          "zh": "听电话里的人怎么说，一步一步地做。这也是我们今天要练习的。",
+          "pinyin": "Tīng diànhuà lǐ de rén zěnme shuō, yí bù yí bù de zuò. Zhè yě shì wǒmen jīntiān yào liànxí de.",
+          "it": "Si seguono passo per passo le indicazioni di chi è al telefono. È quello che proveremo oggi."
+        },
+        {
+          "speaker": "Xuéyuán B",
+          "zh": "我怕做错，反而害了他。",
+          "pinyin": "Wǒ pà zuò cuò, fǎn'ér hàile tā.",
+          "it": "Ho paura di sbagliare e di fargli del male."
+        },
+        {
+          "speaker": "Hùshi",
+          "zh": "所以才要学。去年有一位学员，就在地铁里救了一个人。",
+          "pinyin": "Suǒyǐ cái yào xué. Qùnián yǒu yí wèi xuéyuán, jiù zài dìtiě lǐ jiùle yí ge rén.",
+          "it": "È proprio per questo che si impara. L’anno scorso un nostro corsista ha salvato una persona in metropolitana."
+        },
+        {
+          "speaker": "Xuéyuán A",
+          "zh": "真的吗？我以为只有医生才能救人。",
+          "pinyin": "Zhēnde ma? Wǒ yǐwéi zhǐyǒu yīshēng cái néng jiù rén.",
+          "it": "Davvero? Pensavo che solo i medici potessero salvare qualcuno."
+        },
+        {
+          "speaker": "Hùshi",
+          "zh": "时间就是生命。医生到以前，你就是他的希望。",
+          "pinyin": "Shíjiān jiù shì shēngmìng. Yīshēng dào yǐqián, nǐ jiù shì tā de xīwàng.",
+          "it": "Il tempo è vita. Finché non arriva il medico, la sua speranza sei tu."
+        }
+      ],
+      "words": [
+        "急救",
+        "学员",
+        "晕",
+        "拨打",
+        "反应"
+      ],
+      "grammarIds": [
+        "gram-guoran-jingran"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa si fa per prima cosa?",
+          "options": [
+            "Si solleva la persona",
+            "Si controlla che intorno sia sicuro",
+            "Le si dà da bere"
+          ],
+          "answer": "Si controlla che intorno sia sicuro",
+          "why": "应该先看周围是不是安全 yīnggāi xiān kàn zhōuwéi shì bu shì ānquán."
+        },
+        {
+          "q": "Che cosa bisogna dire al telefono?",
+          "options": [
+            "Dove ci si trova",
+            "Il proprio lavoro",
+            "Che medicine si prendono"
+          ],
+          "answer": "Dove ci si trova",
+          "why": "说清楚你在哪儿 shuō qīngchu nǐ zài nǎr."
+        },
+        {
+          "q": "Che cosa ha fatto un corsista l’anno scorso?",
+          "options": [
+            "È diventato medico",
+            "Ha salvato una persona in metro",
+            "Ha tenuto il corso"
+          ],
+          "answer": "Ha salvato una persona in metro",
+          "why": "在地铁里救了一个人 zài dìtiě lǐ jiùle yí ge rén."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk6-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "奶奶的手机照片",
+        "pinyin": "Nǎinai de shǒujī zhàopiàn",
+        "it": "Le foto della nonna"
+      },
+      "scenario": {
+        "it": "Un ragazzo scopre che la nonna è famosa in rete."
+      },
+      "turns": [
+        {
+          "speaker": "Xiǎo Lèi",
+          "zh": "奶奶，网上有一个视频特别热，里面的人怎么这么像您？",
+          "pinyin": "Nǎinai, wǎngshàng yǒu yí ge shìpín tèbié rè, lǐmiàn de rén zěnme zhème xiàng nín?",
+          "it": "Nonna, in rete c’è un video popolarissimo: com’è che quella persona ti somiglia tanto?"
+        },
+        {
+          "speaker": "Nǎinai",
+          "zh": "哪一个？是做馒头的，还是跳舞的？",
+          "pinyin": "Nǎ yí ge? Shì zuò mántou de, háishi tiàowǔ de?",
+          "it": "Quale? Quello dei panini o quello del ballo?"
+        },
+        {
+          "speaker": "Xiǎo Lèi",
+          "zh": "难道真的是您？",
+          "pinyin": "Nándào zhēnde shì nín?",
+          "it": "Non sarai mica davvero tu?"
+        },
+        {
+          "speaker": "Nǎinai",
+          "zh": "当然是我。我每天拍一个，已经拍了半年了。",
+          "pinyin": "Dāngrán shì wǒ. Wǒ měi tiān pāi yí ge, yǐjīng pāile bànnián le.",
+          "it": "Certo che sono io. Ne faccio uno al giorno, ormai da sei mesi."
+        },
+        {
+          "speaker": "Xiǎo Lèi",
+          "zh": "有八十万人看过！您为什么不告诉我们？",
+          "pinyin": "Yǒu bāshí wàn rén kànguo! Nín wèishénme bú gàosu wǒmen?",
+          "it": "L’hanno visto in ottocentomila! Perché non ce l’hai detto?"
+        },
+        {
+          "speaker": "Nǎinai",
+          "zh": "你们都忙嘛。再说，我只是想把做菜的办法留下来。",
+          "pinyin": "Nǐmen dōu máng ma. Zàishuō, wǒ zhǐshì xiǎng bǎ zuò cài de bànfǎ liú xiàlai.",
+          "it": "Avete sempre da fare. E poi volevo solo che i miei modi di cucinare non andassero persi."
+        },
+        {
+          "speaker": "Xiǎo Lèi",
+          "zh": "下面有很多留言。这个人说，看了您的视频，仿佛回到了小时候。",
+          "pinyin": "Xiàmiàn yǒu hěn duō liúyán. Zhège rén shuō, kànle nín de shìpín, fǎngfú huídàole xiǎo shíhou.",
+          "it": "Sotto ci sono tanti commenti. Questo dice che guardandoti gli sembra di tornare bambino."
+        },
+        {
+          "speaker": "Nǎinai",
+          "zh": "我都看了。有一个姑娘在国外，跟我学包饺子，还发照片给我看。",
+          "pinyin": "Wǒ dōu kànle. Yǒu yí ge gūniang zài guówài, gēn wǒ xué bāo jiǎozi, hái fā zhàopiàn gěi wǒ kàn.",
+          "it": "Li ho letti tutti. C’è una ragazza all’estero che impara da me a fare i ravioli e mi manda le foto."
+        },
+        {
+          "speaker": "Xiǎo Lèi",
+          "zh": "奶奶，周末我帮您拍吧，我会用相机。",
+          "pinyin": "Nǎinai, zhōumò wǒ bāng nín pāi ba, wǒ huì yòng xiàngjī.",
+          "it": "Nonna, nel fine settimana ti aiuto a girare: so usare la macchina."
+        },
+        {
+          "speaker": "Nǎinai",
+          "zh": "好啊！不过有一个要求：你也得学做馒头。",
+          "pinyin": "Hǎo a! Búguò yǒu yí ge yāoqiú: nǐ yě děi xué zuò mántou.",
+          "it": "Volentieri! A una condizione però: devi imparare a fare i panini anche tu."
+        }
+      ],
+      "words": [
+        "视频",
+        "馒头",
+        "跳舞",
+        "留言",
+        "相机"
+      ],
+      "grammarIds": [
+        "gram-nandao"
+      ],
+      "questions": [
+        {
+          "q": "Che video fa la nonna?",
+          "options": [
+            "Di cucina e di ballo",
+            "Di viaggi",
+            "Di canto"
+          ],
+          "answer": "Di cucina e di ballo",
+          "why": "是做馒头的，还是跳舞的 shì zuò mántou de, háishi tiàowǔ de."
+        },
+        {
+          "q": "Perché ha cominciato?",
+          "options": [
+            "Per guadagnare",
+            "Per conservare le sue ricette",
+            "Per noia"
+          ],
+          "answer": "Per conservare le sue ricette",
+          "why": "我只是想把做菜的办法留下来 wǒ zhǐshì xiǎng bǎ zuò cài de bànfǎ liú xiàlai."
+        },
+        {
+          "q": "Che cosa chiede al nipote in cambio?",
+          "options": [
+            "Una macchina nuova",
+            "Di imparare a fare i panini",
+            "Di non dirlo a nessuno"
+          ],
+          "answer": "Di imparare a fare i panini",
+          "why": "你也得学做馒头 nǐ yě děi xué zuò mántou."
+        }
+      ]
+    },
+    {
+      "id": "dia-hsk6-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "海边的垃圾",
+        "pinyin": "Hǎibiān de lājī",
+        "it": "Rifiuti sulla spiaggia"
+      },
+      "scenario": {
+        "it": "Due volontari parlano mentre puliscono la spiaggia."
+      },
+      "turns": [
+        {
+          "speaker": "Ālì",
+          "zh": "你看，才半个小时，我们就捡了三袋塑料瓶。",
+          "pinyin": "Nǐ kàn, cái bàn ge xiǎoshí, wǒmen jiù jiǎnle sān dài sùliào píng.",
+          "it": "Guarda: in appena mezz’ora abbiamo raccolto tre sacchi di bottiglie di plastica."
+        },
+        {
+          "speaker": "Méi",
+          "zh": "上个月我们刚清理过，怎么又这么多？",
+          "pinyin": "Shàng ge yuè wǒmen gāng qīnglǐguo, zěnme yòu zhème duō?",
+          "it": "Il mese scorso avevamo appena pulito, come mai ce n’è di nuovo così tanta?"
+        },
+        {
+          "speaker": "Ālì",
+          "zh": "很多不是游客扔的，是海浪从远方带来的。",
+          "pinyin": "Hěn duō bú shì yóukè rēng de, shì hǎilàng cóng yuǎnfāng dài lái de.",
+          "it": "Molta non la buttano i turisti: la portano le onde da lontano."
+        },
+        {
+          "speaker": "Méi",
+          "zh": "那我们今天捡，明天又有，有什么用处呢？",
+          "pinyin": "Nà wǒmen jīntiān jiǎn, míngtiān yòu yǒu, yǒu shénme yòngchu ne?",
+          "it": "Allora la raccogliamo oggi e domani ce n’è altra: a che serve?"
+        },
+        {
+          "speaker": "Ālì",
+          "zh": "有用处。捡走一个瓶子，海里的鱼就少吃一点儿塑料。",
+          "pinyin": "Yǒu yòngchu. Jiǎn zǒu yí ge píngzi, hǎi lǐ de yú jiù shǎo chī yìdiǎnr sùliào.",
+          "it": "Serve. Per ogni bottiglia che togliamo, i pesci mangiano un po’ meno plastica."
+        },
+        {
+          "speaker": "Méi",
+          "zh": "你说得对。不过，要解决问题，还是要从生活开始。",
+          "pinyin": "Nǐ shuō de duì. Búguò, yào jiějué wèntí, háishi yào cóng shēnghuó kāishǐ.",
+          "it": "Hai ragione. Però per risolvere il problema bisogna partire dalla vita di ogni giorno."
+        },
+        {
+          "speaker": "Ālì",
+          "zh": "所以我现在出门都带自己的水杯，不再买塑料瓶了。",
+          "pinyin": "Suǒyǐ wǒ xiànzài chūmén dōu dài zìjǐ de shuǐ bēi, búzài mǎi sùliào píng le.",
+          "it": "Per questo adesso esco con la mia borraccia e non compro più bottiglie di plastica."
+        },
+        {
+          "speaker": "Méi",
+          "zh": "我也可以做到。至于塑料袋，我早就不用了。",
+          "pinyin": "Wǒ yě kěyǐ zuò dào. Zhìyú sùliào dài, wǒ zǎo jiù bú yòng le.",
+          "it": "Posso farlo anch’io. Quanto ai sacchetti, non li uso già da tempo."
+        },
+        {
+          "speaker": "Ālì",
+          "zh": "你看那边，几个孩子也来帮忙了。",
+          "pinyin": "Nǐ kàn nàbian, jǐ ge háizi yě lái bāngmáng le.",
+          "it": "Guarda là, sono venuti ad aiutare anche dei bambini."
+        },
+        {
+          "speaker": "Méi",
+          "zh": "太好了！快叫他们过来一起捡。",
+          "pinyin": "Tài hǎo le! Kuài jiào tāmen guòlái yìqǐ jiǎn.",
+          "it": "Benissimo! Chiamali, che raccogliamo insieme."
+        }
+      ],
+      "words": [
+        "海浪",
+        "塑料",
+        "捡",
+        "清理",
+        "用处"
+      ],
+      "grammarIds": [
+        "gram-zhiyu"
+      ],
+      "questions": [
+        {
+          "q": "Da dove viene gran parte dei rifiuti?",
+          "options": [
+            "Dai ristoranti",
+            "Dal mare, da lontano",
+            "Dalle fabbriche vicine"
+          ],
+          "answer": "Dal mare, da lontano",
+          "why": "是海浪从远方带来的 shì hǎilàng cóng yuǎnfāng dài lái de."
+        },
+        {
+          "q": "Che cosa ha cambiato Ali nelle sue abitudini?",
+          "options": [
+            "Porta la propria borraccia",
+            "Non va più al mare",
+            "Non mangia pesce"
+          ],
+          "answer": "Porta la propria borraccia",
+          "why": "出门都带自己的水杯 chūmén dōu dài zìjǐ de shuǐ bēi."
+        },
+        {
+          "q": "Che cosa dice Mei dei sacchetti di plastica?",
+          "options": [
+            "Che costano poco",
+            "Che non li usa da tempo",
+            "Che sono comodi"
+          ],
+          "answer": "Che non li usa da tempo",
+          "why": "我早就不用了 wǒ zǎo jiù bú yòng le."
+        }
+      ]
+    }
+  ]
+}

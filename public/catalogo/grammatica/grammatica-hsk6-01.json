@@ -1,0 +1,1487 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "grammatica",
+  "level": 6,
+  "items": [
+    {
+      "id": "gram-fanshi-dou",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "凡是 fánshì…都 dōu…: «tutti quelli che, qualunque»"
+      },
+      "pattern": "凡是 + (condizione + 的) + N，都 + predicato",
+      "patternPinyin": "fánshì + (condizione + de) + N, dōu + predicato",
+      "explanation": {
+        "it": "凡是 fánshì apre la frase e delimita un insieme completo: ciò che segue vale per ogni suo elemento, senza eccezioni. 都 dōu riprende l’insieme nella seconda parte."
+      },
+      "conditions": [
+        {
+          "it": "凡是 fánshì sta sempre all’inizio, davanti al nome o all’espressione con 的 de."
+        },
+        {
+          "it": "Nella seconda parte serve 都 dōu; in frasi negative si usa 都不 dōu bù o 都没 dōu méi."
+        },
+        {
+          "it": "Non si usa per una sola persona o cosa già individuata."
+        }
+      ],
+      "register": {
+        "it": "Neutro, frequente in regole e affermazioni generali."
+      },
+      "examples": [
+        {
+          "zh": "凡是参加比赛的人，都有礼物。",
+          "pinyin": "Fánshì cānjiā bǐsài de rén, dōu yǒu lǐwù.",
+          "tr": {
+            "it": "Tutti quelli che partecipano alla gara ricevono un regalo."
+          }
+        },
+        {
+          "zh": "凡是他说的话，我都相信。",
+          "pinyin": "Fánshì tā shuō de huà, wǒ dōu xiāngxìn.",
+          "tr": {
+            "it": "Credo a qualunque cosa dica."
+          }
+        },
+        {
+          "zh": "凡是有问题的药品，都不能卖。",
+          "pinyin": "Fánshì yǒu wèntí de yàopǐn, dōu bù néng mài.",
+          "tr": {
+            "it": "Nessun farmaco difettoso può essere venduto."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "凡是来的客人，很高兴。",
+          "wrongPinyin": "Fánshì lái de kèrén, hěn gāoxìng.",
+          "right": "凡是来的客人，都很高兴。",
+          "rightPinyin": "Fánshì lái de kèrén, dōu hěn gāoxìng.",
+          "note": {
+            "it": "Manca 都 dōu, che riprende tutto l’insieme."
+          }
+        },
+        {
+          "wrong": "我喜欢凡是他写的书。",
+          "wrongPinyin": "Wǒ xǐhuan fánshì tā xiě de shū.",
+          "right": "凡是他写的书，我都喜欢。",
+          "rightPinyin": "Fánshì tā xiě de shū, wǒ dōu xǐhuan.",
+          "note": {
+            "it": "L’insieme introdotto da 凡是 fánshì va all’inizio, non dopo il verbo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano «tutti quelli che…» può essere oggetto dopo il verbo: in cinese l’espressione con 凡是 fánshì va portata in testa."
+      },
+      "words": [
+        "凡是",
+        "都"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "凡是她做的菜，我都爱吃。",
+            "pinyin": "Fánshì tā zuò de cài, wǒ dōu ài chī.",
+            "correct": true
+          },
+          {
+            "zh": "我都爱吃凡是她做的菜。",
+            "pinyin": "Wǒ dōu ài chī fánshì tā zuò de cài.",
+            "correct": false
+          },
+          {
+            "zh": "凡是她做的菜，我爱吃。",
+            "pinyin": "Fánshì tā zuò de cài, wǒ ài chī.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "凡是",
+          "学生",
+          "都",
+          "可以",
+          "免费",
+          "参观"
+        ],
+        "answers": [
+          "凡是学生都可以免费参观"
+        ],
+        "pinyin": "Fánshì xuésheng, dōu kěyǐ miǎnfèi cānguān."
+      },
+      "translation": {
+        "source": {
+          "it": "Tutti quelli che lo conoscono lo rispettano."
+        },
+        "answers": [
+          "凡是认识他的人都尊敬他",
+          "凡是认识他的人都很尊敬他",
+          "凡是认识他的人都尊重他",
+          "凡是认识他的人都很尊重他"
+        ],
+        "pinyin": "Fánshì rènshi tā de rén, dōu zūnjìng tā."
+      },
+      "production": {
+        "prompt": {
+          "it": "Scrivi una regola che vale per tutti nella tua scuola o nel tuo lavoro."
+        },
+        "required": [
+          [
+            "凡是"
+          ],
+          [
+            "都"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "凡是 fánshì è all’inizio."
+          },
+          {
+            "it": "都 dōu riprende l’insieme."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-zhiyu",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "至于 zhìyú: «quanto a»"
+      },
+      "pattern": "frase 1，至于 + nuovo argomento，commento",
+      "patternPinyin": "frase 1, zhìyú + nuovo argomento, commento",
+      "explanation": {
+        "it": "至于 zhìyú passa a un altro argomento collegato a quello di cui si stava parlando. Segnala che si cambia fuoco, non che si comincia da zero."
+      },
+      "conditions": [
+        {
+          "it": "Serve un contesto precedente: di solito non apre il discorso."
+        },
+        {
+          "it": "Dopo 至于 zhìyú può esserci un nome o una domanda indiretta: 至于他去不去 zhìyú tā qù bú qù."
+        },
+        {
+          "it": "不至于 búzhìyú è un’altra espressione: «non arrivare al punto di»."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我决定去中国，至于什么时候去，还没想好。",
+          "pinyin": "Wǒ juédìng qù Zhōngguó, zhìyú shénme shíhou qù, hái méi xiǎng hǎo.",
+          "tr": {
+            "it": "Ho deciso di andare in Cina; quanto a quando, non ci ho ancora pensato."
+          }
+        },
+        {
+          "zh": "房子不错，至于价格，可以再商量。",
+          "pinyin": "Fángzi búcuò, zhìyú jiàgé, kěyǐ zài shāngliang.",
+          "tr": {
+            "it": "La casa va bene; quanto al prezzo, se ne può riparlare."
+          }
+        },
+        {
+          "zh": "我只负责设计，至于生产，要问工厂。",
+          "pinyin": "Wǒ zhǐ fùzé shèjì, zhìyú shēngchǎn, yào wèn gōngchǎng.",
+          "tr": {
+            "it": "Io mi occupo solo del progetto; per la produzione bisogna chiedere alla fabbrica."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "至于我，叫李明，是学生。",
+          "wrongPinyin": "Zhìyú wǒ, jiào Lǐ Míng, shì xuésheng.",
+          "right": "我叫李明，是学生。",
+          "rightPinyin": "Wǒ jiào Lǐ Míng, shì xuésheng.",
+          "note": {
+            "it": "Per presentarsi non serve 至于 zhìyú: non c’è un argomento precedente."
+          }
+        },
+        {
+          "wrong": "我看了一本至于历史的书。",
+          "wrongPinyin": "Wǒ kànle yì běn zhìyú lìshǐ de shū.",
+          "right": "我看了一本关于历史的书。",
+          "rightPinyin": "Wǒ kànle yì běn guānyú lìshǐ de shū.",
+          "note": {
+            "it": "«Un libro su» si dice con 关于 guānyú."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Riguardo a» in italiano copre più funzioni: l’argomento di un libro è 关于 guānyú, il cambio di argomento è 至于 zhìyú."
+      },
+      "words": [
+        "至于"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我同意去，至于时间，你来决定。",
+            "pinyin": "Wǒ tóngyì qù, zhìyú shíjiān, nǐ lái juédìng.",
+            "correct": true
+          },
+          {
+            "zh": "我同意至于去，时间你来决定。",
+            "pinyin": "Wǒ tóngyì zhìyú qù, shíjiān nǐ lái juédìng.",
+            "correct": false
+          },
+          {
+            "zh": "我同意去，关于至于时间，你来决定。",
+            "pinyin": "Wǒ tóngyì qù, guānyú zhìyú shíjiān, nǐ lái juédìng.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "他",
+          "走",
+          "了",
+          "至于",
+          "原因",
+          "没",
+          "人",
+          "知道"
+        ],
+        "answers": [
+          "他走了至于原因没人知道"
+        ],
+        "pinyin": "Tā zǒu le, zhìyú yuányīn, méi rén zhīdào."
+      },
+      "translation": {
+        "source": {
+          "it": "Il cibo è buono; quanto al servizio, non un granché."
+        },
+        "answers": [
+          "菜很好吃至于服务不怎么样",
+          "菜很好吃至于服务就不怎么样了",
+          "菜不错至于服务不怎么样",
+          "菜很好吃至于服务不太好"
+        ],
+        "pinyin": "Cài hěn hǎochī, zhìyú fúwù, bù zěnmeyàng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ che hai deciso qualcosa e indica un punto ancora da decidere."
+        },
+        "required": [
+          [
+            "至于"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "C’è un argomento precedente."
+          },
+          {
+            "it": "Dopo 至于 zhìyú viene un punto collegato ma diverso."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-yaome",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "要么 yàome…要么 yàome…: «o… o…»"
+      },
+      "pattern": "要么 + opzione A，要么 + opzione B",
+      "patternPinyin": "yàome + opzione A, yàome + opzione B",
+      "explanation": {
+        "it": "要么 yàome ripetuto presenta due o più possibilità che si escludono: bisogna sceglierne una, oppure se ne verifica una sola."
+      },
+      "conditions": [
+        {
+          "it": "要么 yàome si ripete davanti a ogni opzione."
+        },
+        {
+          "it": "Il soggetto comune sta all’inizio; se i soggetti sono diversi, seguono 要么 yàome."
+        },
+        {
+          "it": "Non si usa nelle domande: lì serve 还是 háishi."
+        }
+      ],
+      "register": {
+        "it": "Colloquiale e neutro."
+      },
+      "examples": [
+        {
+          "zh": "周末我要么看书，要么去爬山。",
+          "pinyin": "Zhōumò wǒ yàome kàn shū, yàome qù pá shān.",
+          "tr": {
+            "it": "Nel fine settimana o leggo o vado in montagna."
+          }
+        },
+        {
+          "zh": "要么你来，要么我去。",
+          "pinyin": "Yàome nǐ lái, yàome wǒ qù.",
+          "tr": {
+            "it": "O vieni tu, o vengo io."
+          }
+        },
+        {
+          "zh": "我们要么现在出发，要么就别去了。",
+          "pinyin": "Wǒmen yàome xiànzài chūfā, yàome jiù bié qù le.",
+          "tr": {
+            "it": "O partiamo adesso, o non ci andiamo più."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "你要么喝茶，要么喝咖啡？",
+          "wrongPinyin": "Nǐ yàome hē chá, yàome hē kāfēi?",
+          "right": "你喝茶还是喝咖啡？",
+          "rightPinyin": "Nǐ hē chá háishi hē kāfēi?",
+          "note": {
+            "it": "Nella domanda alternativa si usa 还是 háishi."
+          }
+        },
+        {
+          "wrong": "要么坐火车，或者坐飞机。",
+          "wrongPinyin": "Yàome zuò huǒchē, huòzhě zuò fēijī.",
+          "right": "要么坐火车，要么坐飞机。",
+          "rightPinyin": "Yàome zuò huǒchē, yàome zuò fēijī.",
+          "note": {
+            "it": "I due membri della coppia sono uguali."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«O» in italiano è una sola parola: in cinese si distinguono la domanda (还是 háishi), l’alternativa libera (或者 huòzhě) e quella che esclude (要么 yàome)."
+      },
+      "words": [
+        "要么",
+        "还是",
+        "或者"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他要么在家，要么在公司。",
+            "pinyin": "Tā yàome zài jiā, yàome zài gōngsī.",
+            "correct": true
+          },
+          {
+            "zh": "他要么在家，还是在公司。",
+            "pinyin": "Tā yàome zài jiā, háishi zài gōngsī.",
+            "correct": false
+          },
+          {
+            "zh": "他在家要么，在公司要么。",
+            "pinyin": "Tā zài jiā yàome, zài gōngsī yàome.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "要么",
+          "坐",
+          "地铁",
+          "要么",
+          "骑",
+          "自行车"
+        ],
+        "answers": [
+          "要么坐地铁要么骑自行车"
+        ],
+        "pinyin": "Yàome zuò dìtiě, yàome qí zìxíngchē."
+      },
+      "translation": {
+        "source": {
+          "it": "O studi o lavori: devi scegliere."
+        },
+        "answers": [
+          "你要么学习要么工作必须选一个",
+          "要么学习要么工作你必须选一个",
+          "你要么学习要么工作要选一个",
+          "要么学习要么工作你要选一个"
+        ],
+        "pinyin": "Nǐ yàome xuéxí, yàome gōngzuò, bìxū xuǎn yí ge."
+      },
+      "production": {
+        "prompt": {
+          "it": "Presenta a un amico due possibilità per la serata."
+        },
+        "required": [
+          [
+            "要么"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "要么 yàome compare due volte."
+          },
+          {
+            "it": "Non è una domanda."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-miande-yibian",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "免得 miǎnde e 以便 yǐbiàn: evitare e rendere possibile"
+      },
+      "pattern": "azione，免得 + conseguenza sgradita · azione，以便 + scopo",
+      "patternPinyin": "azione, miǎnde + conseguenza sgradita · azione, yǐbiàn + scopo",
+      "explanation": {
+        "it": "Entrambi aprono la seconda parte della frase e spiegano perché si fa qualcosa. 免得 miǎnde introduce ciò che si vuole evitare, 以便 yǐbiàn ciò che si vuole rendere possibile."
+      },
+      "conditions": [
+        {
+          "it": "Stanno sempre all’inizio della seconda parte."
+        },
+        {
+          "it": "Dopo 免得 miǎnde non si mette la negazione: l’idea di «non» è già contenuta."
+        },
+        {
+          "it": "以便 yǐbiàn è scritto e formale; nel parlato si preferisce 好 hǎo o 这样 zhèyàng."
+        }
+      ],
+      "register": {
+        "it": "免得 miǎnde colloquiale, 以便 yǐbiàn formale."
+      },
+      "examples": [
+        {
+          "zh": "多穿一点儿，免得感冒。",
+          "pinyin": "Duō chuān yìdiǎnr, miǎnde gǎnmào.",
+          "tr": {
+            "it": "Copriti bene, così non ti raffreddi."
+          }
+        },
+        {
+          "zh": "你给妈妈打电话吧，免得她担心。",
+          "pinyin": "Nǐ gěi māma dǎ diànhuà ba, miǎnde tā dānxīn.",
+          "tr": {
+            "it": "Telefona alla mamma, così non si preoccupa."
+          }
+        },
+        {
+          "zh": "请写下您的号码，以便我们跟您联系。",
+          "pinyin": "Qǐng xiě xià nín de hàomǎ, yǐbiàn wǒmen gēn nín liánxì.",
+          "tr": {
+            "it": "Scriva il suo numero, in modo che possiamo contattarla."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "带上雨衣，免得不感冒。",
+          "wrongPinyin": "Dài shàng yǔyī, miǎnde bù gǎnmào.",
+          "right": "带上雨衣，免得感冒。",
+          "rightPinyin": "Dài shàng yǔyī, miǎnde gǎnmào.",
+          "note": {
+            "it": "免得 miǎnde contiene già la negazione."
+          }
+        },
+        {
+          "wrong": "免得迟到，我早起床了。",
+          "wrongPinyin": "Miǎnde chídào, wǒ zǎo qǐchuáng le.",
+          "right": "我早起床了，免得迟到。",
+          "rightPinyin": "Wǒ zǎo qǐchuáng le, miǎnde chídào.",
+          "note": {
+            "it": "La parte con 免得 miǎnde viene per seconda."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Per non…» porta ad aggiungere un 不 bù dopo 免得 miǎnde, che rovescerebbe il senso."
+      },
+      "words": [
+        "免得",
+        "以便"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "早一点儿走，免得堵车。",
+            "pinyin": "Zǎo yìdiǎnr zǒu, miǎnde dǔchē.",
+            "correct": true
+          },
+          {
+            "zh": "早一点儿走，免得不堵车。",
+            "pinyin": "Zǎo yìdiǎnr zǒu, miǎnde bù dǔchē.",
+            "correct": false
+          },
+          {
+            "zh": "免得堵车，早一点儿走。",
+            "pinyin": "Miǎnde dǔchē, zǎo yìdiǎnr zǒu.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "小声",
+          "一点儿",
+          "免得",
+          "打扰",
+          "别人"
+        ],
+        "answers": [
+          "小声一点儿免得打扰别人"
+        ],
+        "pinyin": "Xiǎoshēng yìdiǎnr, miǎnde dǎrǎo biéren."
+      },
+      "translation": {
+        "source": {
+          "it": "Scrivilo, così non te lo dimentichi."
+        },
+        "answers": [
+          "你写下来免得忘了",
+          "写下来免得忘了",
+          "把它写下来免得忘了",
+          "你把它写下来免得忘了",
+          "写下来吧免得忘了"
+        ],
+        "pinyin": "Nǐ xiě xiàlai, miǎnde wàng le."
+      },
+      "production": {
+        "prompt": {
+          "it": "Dai un consiglio a chi parte per un viaggio e spiega che cosa eviterà."
+        },
+        "required": [
+          [
+            "免得"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Dopo 免得 miǎnde c’è la conseguenza sgradita, senza negazione."
+          },
+          {
+            "it": "La parte con 免得 miǎnde è la seconda."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-fei-buke",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "非 fēi…不可 bù kě: «assolutamente, per forza»"
+      },
+      "pattern": "S + 非 + verbo / persona + 不可",
+      "patternPinyin": "S + fēi + V / persona + bùkě",
+      "explanation": {
+        "it": "Due negazioni incorniciano l’azione: «se non si fa questo, non va». Il risultato è un obbligo o una volontà molto forti."
+      },
+      "conditions": [
+        {
+          "it": "Dopo 非 fēi può esserci 要 yào: 非要去不可 fēi yào qù bù kě."
+        },
+        {
+          "it": "Tra 非 fēi e 不可 bù kě può stare anche una persona: 非你不可 fēi nǐ bù kě «ci vuoi proprio tu»."
+        },
+        {
+          "it": "Nel parlato 不可 bù kě può mancare quando c’è 要 yào: 他非要去 tā fēi yào qù."
+        }
+      ],
+      "register": {
+        "it": "Colloquiale ed enfatico."
+      },
+      "examples": [
+        {
+          "zh": "这件事非今天做完不可。",
+          "pinyin": "Zhè jiàn shì fēi jīntiān zuò wán bù kě.",
+          "tr": {
+            "it": "Questa cosa va finita assolutamente oggi."
+          }
+        },
+        {
+          "zh": "他不听我的话，非去不可。",
+          "pinyin": "Tā bù tīng wǒ de huà, fēi qù bù kě.",
+          "tr": {
+            "it": "Non mi ascolta, vuole andarci per forza."
+          }
+        },
+        {
+          "zh": "这么晚还不睡，你明天非迟到不可。",
+          "pinyin": "Zhème wǎn hái bú shuì, nǐ míngtiān fēi chídào bù kě.",
+          "tr": {
+            "it": "A quest’ora sei ancora sveglio: domani farai di sicuro tardi."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我非去。",
+          "wrongPinyin": "Wǒ fēi qù.",
+          "right": "我非去不可。",
+          "rightPinyin": "Wǒ fēi qù bù kě.",
+          "note": {
+            "it": "Senza 要 yào, la seconda parte 不可 bù kě è necessaria."
+          }
+        },
+        {
+          "wrong": "你非不去不可。",
+          "wrongPinyin": "Nǐ fēi bú qù bù kě.",
+          "right": "你不去不行。",
+          "rightPinyin": "Nǐ bú qù bù xíng.",
+          "note": {
+            "it": "Tra 非 fēi e 不可 bù kě non si aggiunge un’altra negazione."
+          }
+        }
+      ],
+      "interference": {
+        "it": "Gli obblighi italiani hanno un solo verbo, «dovere»: qui il senso nasce da due negazioni e non va tradotto parola per parola."
+      },
+      "words": [
+        "非"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我非见到他不可。",
+            "pinyin": "Wǒ fēi jiàndào tā bù kě.",
+            "correct": true
+          },
+          {
+            "zh": "我非见到他可。",
+            "pinyin": "Wǒ fēi jiàndào tā kě.",
+            "correct": false
+          },
+          {
+            "zh": "我不可非见到他。",
+            "pinyin": "Wǒ bù kě fēi jiàndào tā.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "她",
+          "非",
+          "买",
+          "这",
+          "件",
+          "衣服",
+          "不",
+          "可"
+        ],
+        "answers": [
+          "她非买这件衣服不可"
+        ],
+        "pinyin": "Tā fēi mǎi zhè jiàn yīfu bù kě."
+      },
+      "translation": {
+        "source": {
+          "it": "Devi assolutamente andare in ospedale."
+        },
+        "answers": [
+          "你非去医院不可",
+          "你非要去医院不可",
+          "你非得去医院不可"
+        ],
+        "pinyin": "Nǐ fēi qù yīyuàn bù kě."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta una cosa che volevi fare a tutti i costi."
+        },
+        "required": [
+          [
+            "非"
+          ],
+          [
+            "不可"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Ci sono entrambe le parti, 非 fēi e 不可 bù kě."
+          },
+          {
+            "it": "Non c’è una terza negazione."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-nandao",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "难道 nándào…吗 ma?: la domanda retorica"
+      },
+      "pattern": "难道 + S + frase + 吗？ · S + 难道 + frase + 吗？",
+      "patternPinyin": "nándào + S + frase + ma? · S + nándào + frase + ma?",
+      "explanation": {
+        "it": "难道 nándào trasforma la frase in una domanda di cui chi parla conosce già la risposta, che è il contrario di ciò che viene detto. Esprime stupore, protesta o rimprovero."
+      },
+      "conditions": [
+        {
+          "it": "Sta all’inizio o subito dopo il soggetto."
+        },
+        {
+          "it": "In fondo c’è spesso 吗 ma, che può mancare."
+        },
+        {
+          "it": "Se la frase è negativa, la risposta attesa è affermativa: 难道你不知道吗 nándào nǐ bù zhīdào ma «non lo sai, forse?»."
+        }
+      ],
+      "register": {
+        "it": "Colloquiale; con persone di riguardo può suonare aggressivo."
+      },
+      "examples": [
+        {
+          "zh": "难道你忘了今天是什么日子吗？",
+          "pinyin": "Nándào nǐ wàng le jīntiān shì shénme rìzi ma?",
+          "tr": {
+            "it": "Non ti sarai mica dimenticato che giorno è oggi?"
+          }
+        },
+        {
+          "zh": "这么简单的问题，难道没人会吗？",
+          "pinyin": "Zhème jiǎndān de wèntí, nándào méi rén huì ma?",
+          "tr": {
+            "it": "Una domanda così semplice: possibile che nessuno sappia rispondere?"
+          }
+        },
+        {
+          "zh": "他难道不是你最好的朋友吗？",
+          "pinyin": "Tā nándào bú shì nǐ zuì hǎo de péngyou ma?",
+          "tr": {
+            "it": "Ma non è il tuo migliore amico?"
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "难道你叫什么名字？",
+          "wrongPinyin": "Nándào nǐ jiào shénme míngzi?",
+          "right": "你叫什么名字？",
+          "rightPinyin": "Nǐ jiào shénme míngzi?",
+          "note": {
+            "it": "难道 nándào non si usa con le domande vere, con 什么 shénme o 谁 shéi."
+          }
+        },
+        {
+          "wrong": "难道你去还是不去？",
+          "wrongPinyin": "Nándào nǐ qù háishi bú qù?",
+          "right": "难道你不去吗？",
+          "rightPinyin": "Nándào nǐ bú qù ma?",
+          "note": {
+            "it": "La domanda retorica non propone un’alternativa."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano bastano il tono o «mica, possibile che»: in cinese 难道 nándào rende esplicita la retorica."
+      },
+      "words": [
+        "难道",
+        "吗"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "难道我说错了吗？",
+            "pinyin": "Nándào wǒ shuō cuò le ma?",
+            "correct": true
+          },
+          {
+            "zh": "难道我说错了什么？",
+            "pinyin": "Nándào wǒ shuō cuò le shénme?",
+            "correct": false
+          },
+          {
+            "zh": "我说错了难道吗？",
+            "pinyin": "Wǒ shuō cuò le nándào ma?",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "难道",
+          "你",
+          "不",
+          "相信",
+          "我",
+          "吗"
+        ],
+        "answers": [
+          "难道你不相信我吗"
+        ],
+        "pinyin": "Nándào nǐ bù xiāngxìn wǒ ma?"
+      },
+      "translation": {
+        "source": {
+          "it": "Possibile che tu non l’abbia sentito?"
+        },
+        "answers": [
+          "难道你没听见吗",
+          "难道你没有听见吗",
+          "你难道没听见吗",
+          "难道你没听到吗",
+          "你难道没有听见吗",
+          "难道你没有听到吗"
+        ],
+        "pinyin": "Nándào nǐ méi tīngjiàn ma?"
+      },
+      "production": {
+        "prompt": {
+          "it": "Protesta con un amico che ha dimenticato una promessa."
+        },
+        "required": [
+          [
+            "难道"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La risposta è già ovvia per chi parla."
+          },
+          {
+            "it": "Non ci sono parole interrogative come 什么 shénme."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-yu-scritto",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "于 yú dopo il verbo o l’aggettivo"
+      },
+      "pattern": "V + 于 + luogo / tempo · Agg + 于 + termine di paragone",
+      "patternPinyin": "V + yú + luogo / tempo · Agg + yú + termine di paragone",
+      "explanation": {
+        "it": "Nella lingua scritta 于 yú segue verbi e aggettivi e introduce luogo, tempo, origine o termine di paragone. Nel parlato gli corrispondono 在 zài, 从 cóng e 比 bǐ."
+      },
+      "conditions": [
+        {
+          "it": "Luogo e tempo: 生于一九九零年 shēng yú yījiǔjiǔlíng nián «nato nel 1990», 位于北方 wèi yú běifāng «situato al nord»."
+        },
+        {
+          "it": "Confronto: 高于 gāo yú, 低于 dī yú, 大于 dà yú, 小于 xiǎo yú, 等于 děngyú «superiore, inferiore, maggiore, minore, uguale a»."
+        },
+        {
+          "it": "A differenza di 在 zài e 比 bǐ, sta dopo il verbo o l’aggettivo."
+        }
+      ],
+      "register": {
+        "it": "Scritto e formale."
+      },
+      "examples": [
+        {
+          "zh": "这所大学成立于一百年前。",
+          "pinyin": "Zhè suǒ dàxué chénglì yú yìbǎi nián qián.",
+          "tr": {
+            "it": "Questa università è stata fondata cento anni fa."
+          }
+        },
+        {
+          "zh": "今年的收入高于去年。",
+          "pinyin": "Jīnnián de shōurù gāo yú qùnián.",
+          "tr": {
+            "it": "Le entrate di quest’anno superano quelle dell’anno scorso."
+          }
+        },
+        {
+          "zh": "成功来自于努力。",
+          "pinyin": "Chénggōng láizì yú nǔlì.",
+          "tr": {
+            "it": "Il successo nasce dall’impegno."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "他于去年高。",
+          "wrongPinyin": "Tā yú qùnián gāo.",
+          "right": "他比去年高。",
+          "rightPinyin": "Tā bǐ qùnián gāo.",
+          "note": {
+            "it": "Nel confronto quotidiano si usa 比 bǐ prima dell’aggettivo."
+          }
+        },
+        {
+          "wrong": "我吃饭于餐厅。",
+          "wrongPinyin": "Wǒ chīfàn yú cāntīng.",
+          "right": "我在餐厅吃饭。",
+          "rightPinyin": "Wǒ zài cāntīng chīfàn.",
+          "note": {
+            "it": "Con le azioni di ogni giorno il luogo va prima del verbo, con 在 zài."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’ordine «nato a, fondato nel» coincide con quello italiano e invita a usare 于 yú dovunque: resta invece limitato allo scritto e a pochi verbi."
+      },
+      "words": [
+        "于",
+        "在",
+        "比"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "这座桥建于二十年前。",
+            "pinyin": "Zhè zuò qiáo jiàn yú èrshí nián qián.",
+            "correct": true
+          },
+          {
+            "zh": "这座桥于建二十年前。",
+            "pinyin": "Zhè zuò qiáo yú jiàn èrshí nián qián.",
+            "correct": false
+          },
+          {
+            "zh": "这座桥建二十年前于。",
+            "pinyin": "Zhè zuò qiáo jiàn èrshí nián qián yú.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "今天",
+          "的",
+          "气温",
+          "低",
+          "于",
+          "昨天"
+        ],
+        "answers": [
+          "今天的气温低于昨天"
+        ],
+        "pinyin": "Jīntiān de qìwēn dī yú zuótiān."
+      },
+      "translation": {
+        "source": {
+          "it": "Questa rivista è nata a Pechino (usa 于)."
+        },
+        "answers": [
+          "这本杂志诞生于北京",
+          "这本杂志创办于北京",
+          "这个杂志诞生于北京"
+        ],
+        "pinyin": "Zhè běn zázhì dànshēng yú Běijīng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Scrivi una breve presentazione formale di un’istituzione: quando e dove è nata."
+        },
+        "required": [
+          [
+            "于"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "于 yú segue il verbo o l’aggettivo."
+          },
+          {
+            "it": "Il registro è scritto."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-you-agente",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "由 yóu: chi se ne occupa"
+      },
+      "pattern": "(cosa) + 由 + persona + verbo",
+      "patternPinyin": "(cosa) + yóu + persona + V",
+      "explanation": {
+        "it": "由 yóu indica chi ha il compito o la responsabilità di un’azione. Mette in primo piano la persona incaricata, non ciò che la cosa subisce, come invece fa 被 bèi."
+      },
+      "conditions": [
+        {
+          "it": "La cosa di cui ci si occupa sta di solito all’inizio."
+        },
+        {
+          "it": "I verbi sono spesso 负责 fùzé, 决定 juédìng, 组织 zǔzhī, 主持 zhǔchí."
+        },
+        {
+          "it": "由 yóu…组成 zǔchéng significa «essere composto da»."
+        }
+      ],
+      "register": {
+        "it": "Neutro e formale."
+      },
+      "examples": [
+        {
+          "zh": "这件事由我负责。",
+          "pinyin": "Zhè jiàn shì yóu wǒ fùzé.",
+          "tr": {
+            "it": "Di questo mi occupo io."
+          }
+        },
+        {
+          "zh": "晚会由王老师主持。",
+          "pinyin": "Wǎnhuì yóu Wáng lǎoshī zhǔchí.",
+          "tr": {
+            "it": "La serata è presentata dal professor Wang."
+          }
+        },
+        {
+          "zh": "这个团队由八个人组成。",
+          "pinyin": "Zhège tuánduì yóu bā ge rén zǔchéng.",
+          "tr": {
+            "it": "Questa squadra è composta da otto persone."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "这件事被我负责。",
+          "wrongPinyin": "Zhè jiàn shì bèi wǒ fùzé.",
+          "right": "这件事由我负责。",
+          "rightPinyin": "Zhè jiàn shì yóu wǒ fùzé.",
+          "note": {
+            "it": "Un incarico non è qualcosa di subito: serve 由 yóu."
+          }
+        },
+        {
+          "wrong": "我的手机由小偷儿偷走了。",
+          "wrongPinyin": "Wǒ de shǒujī yóu xiǎotōur tōu zǒu le.",
+          "right": "我的手机被小偷儿偷走了。",
+          "rightPinyin": "Wǒ de shǒujī bèi xiǎotōur tōu zǒu le.",
+          "note": {
+            "it": "Un danno subito si esprime con 被 bèi."
+          }
+        }
+      ],
+      "interference": {
+        "it": "Il «da» del passivo italiano corrisponde a 被 bèi o a 由 yóu secondo il senso: subire oppure incaricarsi."
+      },
+      "words": [
+        "由",
+        "被",
+        "负责"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "会议时间由经理决定。",
+            "pinyin": "Huìyì shíjiān yóu jīnglǐ juédìng.",
+            "correct": true
+          },
+          {
+            "zh": "会议时间被经理负责决定。",
+            "pinyin": "Huìyì shíjiān bèi jīnglǐ fùzé juédìng.",
+            "correct": false
+          },
+          {
+            "zh": "由会议时间经理决定。",
+            "pinyin": "Yóu huìyì shíjiān jīnglǐ juédìng.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "这",
+          "次",
+          "活动",
+          "由",
+          "学生",
+          "组织"
+        ],
+        "answers": [
+          "这次活动由学生组织"
+        ],
+        "pinyin": "Zhè cì huódòng yóu xuésheng zǔzhī."
+      },
+      "translation": {
+        "source": {
+          "it": "Il pranzo lo prepara il papà."
+        },
+        "answers": [
+          "午饭由爸爸准备",
+          "午饭由爸爸来准备",
+          "午饭由爸爸做",
+          "午饭由爸爸来做"
+        ],
+        "pinyin": "Wǔfàn yóu bàba zhǔnbèi."
+      },
+      "production": {
+        "prompt": {
+          "it": "Spiega come sono divisi i compiti in casa tua."
+        },
+        "required": [
+          [
+            "由"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "由 yóu precede la persona incaricata."
+          },
+          {
+            "it": "Non si tratta di un danno subito."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-suo-verbo-de",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "所 suǒ + verbo + 的 de: «ciò che»"
+      },
+      "pattern": "S + 所 + verbo + 的 (+ N)",
+      "patternPinyin": "S + suǒ + V + de (+ N)",
+      "explanation": {
+        "it": "所 suǒ davanti al verbo sottolinea che si parla dell’oggetto dell’azione: 我所知道的 wǒ suǒ zhīdào de «ciò che so». La frase funziona anche senza 所 suǒ, ma diventa meno formale."
+      },
+      "conditions": [
+        {
+          "it": "Il verbo è transitivo e il suo oggetto è il nome che segue 的 de, espresso o sottinteso."
+        },
+        {
+          "it": "Non si usa quando il nome che segue è il soggetto del verbo: 来的人 lái de rén, non 所来的人 suǒ lái de rén."
+        },
+        {
+          "it": "È frequente con 知道 zhīdào, 了解 liǎojiě, 需要 xūyào, 说 shuō, 做 zuò."
+        }
+      ],
+      "register": {
+        "it": "Scritto o parlato curato."
+      },
+      "examples": [
+        {
+          "zh": "这就是我所知道的。",
+          "pinyin": "Zhè jiù shì wǒ suǒ zhīdào de.",
+          "tr": {
+            "it": "È tutto ciò che so."
+          }
+        },
+        {
+          "zh": "他所说的话都是真的。",
+          "pinyin": "Tā suǒ shuō de huà dōu shì zhēn de.",
+          "tr": {
+            "it": "Tutto ciò che ha detto è vero."
+          }
+        },
+        {
+          "zh": "我们所需要的是时间。",
+          "pinyin": "Wǒmen suǒ xūyào de shì shíjiān.",
+          "tr": {
+            "it": "Quello di cui abbiamo bisogno è il tempo."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "所来的客人都很高兴。",
+          "wrongPinyin": "Suǒ lái de kèrén dōu hěn gāoxìng.",
+          "right": "来的客人都很高兴。",
+          "rightPinyin": "Lái de kèrén dōu hěn gāoxìng.",
+          "note": {
+            "it": "Gli ospiti sono il soggetto di «venire»: 所 suǒ non si può usare."
+          }
+        },
+        {
+          "wrong": "我所知道不多。",
+          "wrongPinyin": "Wǒ suǒ zhīdào bù duō.",
+          "right": "我所知道的不多。",
+          "rightPinyin": "Wǒ suǒ zhīdào de bù duō.",
+          "note": {
+            "it": "La costruzione si chiude con 的 de."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Ciò che, quello che» in italiano precede la frase: in cinese il segnale è doppio, 所 suǒ prima del verbo e 的 de dopo."
+      },
+      "words": [
+        "所",
+        "的"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他所做的一切都是为了孩子。",
+            "pinyin": "Tā suǒ zuò de yíqiè dōu shì wèile háizi.",
+            "correct": true
+          },
+          {
+            "zh": "所他做的一切都是为了孩子。",
+            "pinyin": "Suǒ tā zuò de yíqiè dōu shì wèile háizi.",
+            "correct": false
+          },
+          {
+            "zh": "他做所的一切都是为了孩子。",
+            "pinyin": "Tā zuò suǒ de yíqiè dōu shì wèile háizi.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "这",
+          "就",
+          "是",
+          "我们",
+          "所",
+          "需要",
+          "的"
+        ],
+        "answers": [
+          "这就是我们所需要的"
+        ],
+        "pinyin": "Zhè jiù shì wǒmen suǒ xūyào de."
+      },
+      "translation": {
+        "source": {
+          "it": "Ciò che ha visto è molto interessante (usa 所)."
+        },
+        "answers": [
+          "他所看到的很有意思",
+          "她所看到的很有意思",
+          "他所看见的很有意思",
+          "她所看见的很有意思",
+          "他所看到的非常有意思"
+        ],
+        "pinyin": "Tā suǒ kàndào de hěn yǒu yìsi."
+      },
+      "production": {
+        "prompt": {
+          "it": "Scrivi una frase formale su ciò di cui la tua città ha bisogno."
+        },
+        "required": [
+          [
+            "所"
+          ],
+          [
+            "的"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "所 suǒ sta tra soggetto e verbo."
+          },
+          {
+            "it": "La costruzione si chiude con 的 de."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-guoran-jingran",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "果然 guǒrán e 竟然 jìngrán: previsto e imprevisto"
+      },
+      "pattern": "S + 果然 + fatto previsto · S + 竟然 / 居然 + fatto inatteso",
+      "patternPinyin": "S + guǒrán + fatto previsto · S + jìngrán / jūrán + fatto inatteso",
+      "explanation": {
+        "it": "I due avverbi confrontano un fatto con le aspettative. 果然 guǒrán dice che è andata come si pensava, 竟然 jìngrán e 居然 jūrán che è successo qualcosa di inatteso."
+      },
+      "conditions": [
+        {
+          "it": "Stanno dopo il soggetto; 果然 guǒrán può stare anche all’inizio."
+        },
+        {
+          "it": "Il fatto è già avvenuto o accertato, non futuro."
+        },
+        {
+          "it": "Con 果然 guǒrán di solito la previsione è stata detta prima."
+        }
+      ],
+      "register": {
+        "it": "Neutro; 居然 jūrán è più colloquiale."
+      },
+      "examples": [
+        {
+          "zh": "天气预报说会下雨，果然下了。",
+          "pinyin": "Tiānqì yùbào shuō huì xiàyǔ, guǒrán xià le.",
+          "tr": {
+            "it": "Le previsioni davano pioggia, e infatti è piovuto."
+          }
+        },
+        {
+          "zh": "他竟然忘了自己的生日。",
+          "pinyin": "Tā jìngrán wàng le zìjǐ de shēngrì.",
+          "tr": {
+            "it": "Si è perfino dimenticato del proprio compleanno."
+          }
+        },
+        {
+          "zh": "这么难的题，她居然做对了。",
+          "pinyin": "Zhème nán de tí, tā jūrán zuò duì le.",
+          "tr": {
+            "it": "Una domanda così difficile, eppure l’ha azzeccata."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我没想到他果然来了。",
+          "wrongPinyin": "Wǒ méi xiǎngdào tā guǒrán lái le.",
+          "right": "我没想到他竟然来了。",
+          "rightPinyin": "Wǒ méi xiǎngdào tā jìngrán lái le.",
+          "note": {
+            "it": "Se non te l’aspettavi, serve 竟然 jìngrán."
+          }
+        },
+        {
+          "wrong": "我就知道他会迟到，竟然迟到了。",
+          "wrongPinyin": "Wǒ jiù zhīdào tā huì chídào, jìngrán chídào le.",
+          "right": "我就知道他会迟到，果然迟到了。",
+          "rightPinyin": "Wǒ jiù zhīdào tā huì chídào, guǒrán chídào le.",
+          "note": {
+            "it": "La previsione si è avverata: serve 果然 guǒrán."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Infatti» in italiano spiega un motivo: 果然 guǒrán conferma una previsione e non introduce una causa."
+      },
+      "words": [
+        "果然",
+        "竟然",
+        "居然"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "大家都说这部电影好看，果然不错。",
+            "pinyin": "Dàjiā dōu shuō zhè bù diànyǐng hǎokàn, guǒrán búcuò.",
+            "correct": true
+          },
+          {
+            "zh": "大家都说这部电影好看，竟然不错。",
+            "pinyin": "Dàjiā dōu shuō zhè bù diànyǐng hǎokàn, jìngrán búcuò.",
+            "correct": false
+          },
+          {
+            "zh": "大家果然都说这部电影好看，不错。",
+            "pinyin": "Dàjiā guǒrán dōu shuō zhè bù diànyǐng hǎokàn, búcuò.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "他",
+          "竟然",
+          "一",
+          "个",
+          "人",
+          "吃",
+          "完",
+          "了"
+        ],
+        "answers": [
+          "他竟然一个人吃完了"
+        ],
+        "pinyin": "Tā jìngrán yí ge rén chī wán le."
+      },
+      "translation": {
+        "source": {
+          "it": "Non pensavo che avrebbe davvero rifiutato."
+        },
+        "answers": [
+          "我没想到他竟然拒绝了",
+          "没想到他竟然拒绝了",
+          "我没想到她竟然拒绝了",
+          "没想到他居然拒绝了",
+          "我没想到他居然拒绝了"
+        ],
+        "pinyin": "Wǒ méi xiǎngdào tā jìngrán jùjué le."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta un fatto che ti ha sorpreso e uno che avevi previsto."
+        },
+        "required": [
+          [
+            "果然"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "果然 guǒrán conferma una previsione."
+          },
+          {
+            "it": "竟然 jìngrán segnala una sorpresa."
+          }
+        ]
+      }
+    }
+  ]
+}

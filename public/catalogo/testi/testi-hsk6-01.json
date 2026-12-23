@@ -1,0 +1,481 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "testi",
+  "level": 6,
+  "items": [
+    {
+      "id": "txt-hsk6-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "最后一班车",
+        "pinyin": "Zuìhòu yì bān chē",
+        "it": "L’ultima corsa"
+      },
+      "paragraphs": [
+        {
+          "zh": "十一点半，最后一班公交车从车站出发。凡是坐这趟车的人，都有自己的故事：刚下班的护士，学习到很晚的学生，还有刚做完蛋糕的厨师。",
+          "pinyin": "Shíyī diǎn bàn, zuìhòu yì bān gōngjiāochē cóng chēzhàn chūfā. Fánshì zuò zhè tàng chē de rén, dōu yǒu zìjǐ de gùshi: gāng xiàbān de hùshi, xuéxí dào hěn wǎn de xuésheng, háiyǒu gāng zuò wán dàngāo de chúshī.",
+          "it": "Alle undici e mezza l’ultimo autobus parte dalla stazione. Chi prende questa corsa ha sempre una sua storia: l’infermiera che ha appena finito il turno, lo studente rimasto sui libri fino a tardi, il cuoco che ha appena sfornato i dolci."
+        },
+        {
+          "zh": "老张开这趟车已经十五年了。他记得很多乘客在哪一站下车。有人睡着了，他就停下来，小声叫醒他：“到家了。”",
+          "pinyin": "Lǎo Zhāng kāi zhè tàng chē yǐjīng shíwǔ nián le. Tā jìde hěn duō chéngkè zài nǎ yí zhàn xiàchē. Yǒurén shuì zháo le, tā jiù tíng xiàlai, xiǎoshēng jiào xǐng tā: “Dào jiā le.”",
+          "it": "Il vecchio Zhang guida questo autobus da quindici anni. Ricorda a quale fermata scendono molti passeggeri. Se qualcuno si addormenta, lui si ferma e lo sveglia piano: «Sei arrivato a casa»."
+        },
+        {
+          "zh": "有一年冬天，雪下得很大，一个女孩儿跑到车站时，车已经开走了。她正要哭，却看见车慢慢停了下来。老张打开门，说：“我看了看，今天少了你。”",
+          "pinyin": "Yǒu yì nián dōngtiān, xuě xià de hěn dà, yí ge nǚháir pǎo dào chēzhàn shí, chē yǐjīng kāi zǒu le. Tā zhèng yào kū, què kànjiàn chē mànmàn tíng le xiàlai. Lǎo Zhāng dǎkāi mén, shuō: “Wǒ kàn le kàn, jīntiān shǎo le nǐ.”",
+          "it": "Un inverno nevicava forte e una ragazza arrivò di corsa alla fermata quando l’autobus era già partito. Stava per piangere, ma lo vide rallentare e fermarsi. Zhang aprì la porta e disse: «Ho dato un’occhiata: oggi mancavi tu»."
+        },
+        {
+          "zh": "上个月，老张退休了。最后一天，车上坐满了人。其实，那天很多人都不需要坐车。",
+          "pinyin": "Shàng ge yuè, lǎo Zhāng tuìxiū le. Zuìhòu yì tiān, chē shàng zuò mǎnle rén. Qíshí, nà tiān hěn duō rén dōu bù xūyào zuò chē.",
+          "it": "Il mese scorso Zhang è andato in pensione. L’ultimo giorno l’autobus era pieno. In realtà quel giorno molti non avevano bisogno di prenderlo."
+        }
+      ],
+      "words": [
+        "公交车",
+        "乘客",
+        "车站",
+        "厨师",
+        "退休"
+      ],
+      "grammarIds": [
+        "gram-fanshi-dou"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa fa Zhang se un passeggero si addormenta?",
+          "options": [
+            "Lo sveglia alla sua fermata",
+            "Lo porta al capolinea",
+            "Accende la radio"
+          ],
+          "answer": "Lo sveglia alla sua fermata",
+          "why": "他就停下来，小声叫醒他 tā jiù tíng xiàlai, xiǎoshēng jiào xǐng tā."
+        },
+        {
+          "q": "Perché l’autobus si fermò quella sera d’inverno?",
+          "options": [
+            "Per la neve",
+            "Per un guasto",
+            "Per aspettare una ragazza"
+          ],
+          "answer": "Per aspettare una ragazza",
+          "why": "今天少了你 jīntiān shǎo le nǐ."
+        },
+        {
+          "q": "Perché l’ultimo giorno l’autobus era pieno?",
+          "options": [
+            "I passeggeri volevano salutare Zhang",
+            "Non c’era la metro",
+            "Il biglietto era gratis"
+          ],
+          "answer": "I passeggeri volevano salutare Zhang",
+          "why": "那天很多人都不需要坐车 nà tiān hěn duō rén dōu bù xūyào zuò chē: erano lì per lui."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk6-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "会修东西的咖啡馆",
+        "pinyin": "Huì xiū dōngxi de kāfēiguǎn",
+        "it": "Il caffè delle riparazioni"
+      },
+      "paragraphs": [
+        {
+          "zh": "城区有一家特别的咖啡馆。每个星期天，桌子上放的不是蛋糕，而是坏了的台灯、录音机和电动玩具。来这里的人，一边喝咖啡，一边学习怎么修东西。",
+          "pinyin": "Chéngqū yǒu yì jiā tèbié de kāfēiguǎn. Měi ge xīngqītiān, zhuōzi shàng fàng de bú shì dàngāo, érshì huài le de táidēng, lùyīnjī hé diàndòng wánjù. Lái zhèlǐ de rén, yìbiān hē kāfēi, yìbiān xuéxí zěnme xiū dōngxi.",
+          "it": "In città c’è un caffè particolare. La domenica sui tavoli non ci sono torte, ma lampade, registratori e giocattoli elettrici rotti. Chi ci va beve il caffè e intanto impara a ripararli."
+        },
+        {
+          "zh": "这个主意是一位退休的工程师想出来的。他说，现在的人太容易扔东西了。很多电器只是一个小地方坏了，修一修还能用很多年。",
+          "pinyin": "Zhège zhǔyi shì yí wèi tuìxiū de gōngchéngshī xiǎng chūlái de. Tā shuō, xiànzài de rén tài róngyì rēng dōngxi le. Hěn duō diànqì zhǐshì yí ge xiǎo dìfang huài le, xiū yi xiu hái néng yòng hěn duō nián.",
+          "it": "L’idea è di un ingegnere in pensione. Dice che oggi si buttano via le cose con troppa facilità: spesso un apparecchio ha solo un piccolo guasto e, riparato, può durare ancora molti anni."
+        },
+        {
+          "zh": "在这里，修东西是免费的，但是有一个条件：你要自己动手，老师只在旁边教你。有一位奶奶带来了五十年前结婚时买的台灯。灯重新亮起来的时候，全咖啡馆的人都鼓掌了。",
+          "pinyin": "Zài zhèlǐ, xiū dōngxi shì miǎnfèi de, dànshì yǒu yí ge tiáojiàn: nǐ yào zìjǐ dòngshǒu, lǎoshī zhǐ zài pángbiān jiāo nǐ. Yǒu yí wèi nǎinai dài lái le wǔshí nián qián jiéhūn shí mǎi de táidēng. Dēng chóngxīn liàng qǐlai de shíhou, quán kāfēiguǎn de rén dōu gǔzhǎng le.",
+          "it": "Qui riparare è gratis, ma a una condizione: devi farlo con le tue mani, l’insegnante ti sta solo accanto. Un’anziana ha portato una lampada comprata cinquant’anni prima, quando si era sposata. Quando si è riaccesa, tutto il caffè ha applaudito."
+        },
+        {
+          "zh": "工程师说：“我们所修的不只是东西，还有人和东西之间的感情。”",
+          "pinyin": "Gōngchéngshī shuō: “Wǒmen suǒ xiū de bù zhǐshì dōngxi, háiyǒu rén hé dōngxi zhījiān de gǎnqíng.”",
+          "it": "L’ingegnere dice: «Quello che ripariamo non sono solo gli oggetti, ma anche il legame tra le persone e le loro cose»."
+        }
+      ],
+      "words": [
+        "修",
+        "电器",
+        "台灯",
+        "扔",
+        "工程师"
+      ],
+      "grammarIds": [
+        "gram-suo-verbo-de"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa si trova sui tavoli la domenica?",
+          "options": [
+            "Torte",
+            "Oggetti rotti",
+            "Libri usati"
+          ],
+          "answer": "Oggetti rotti",
+          "why": "坏了的台灯、录音机和电动玩具 huài le de táidēng, lùyīnjī hé diàndòng wánjù."
+        },
+        {
+          "q": "A quale condizione la riparazione è gratuita?",
+          "options": [
+            "Bisogna comprare un caffè",
+            "Bisogna ripararla da sé",
+            "Bisogna essere anziani"
+          ],
+          "answer": "Bisogna ripararla da sé",
+          "why": "你要自己动手 nǐ yào zìjǐ dòngshǒu."
+        },
+        {
+          "q": "Che cosa si ripara, secondo l’ingegnere, oltre agli oggetti?",
+          "options": [
+            "L’ambiente",
+            "Il legame tra le persone e le cose",
+            "Il rapporto tra vicini"
+          ],
+          "answer": "Il legame tra le persone e le cose",
+          "why": "人和东西之间的感情 rén hé dōngxi zhījiān de gǎnqíng."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk6-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "没有时间的岛",
+        "pinyin": "Méiyǒu shíjiān de dǎo",
+        "it": "L’isola senza orologi"
+      },
+      "paragraphs": [
+        {
+          "zh": "在很远的北方，有一个小岛。夏天的时候，太阳两个多月都不下山，夜里十二点，天空还像白天一样亮。",
+          "pinyin": "Zài hěn yuǎn de běifāng, yǒu yí ge xiǎo dǎo. Xiàtiān de shíhou, tàiyang liǎng ge duō yuè dōu bú xià shān, yèli shí'èr diǎn, tiānkōng hái xiàng báitiān yíyàng liàng.",
+          "it": "Nel lontano nord c’è un’isoletta. D’estate per più di due mesi il sole non tramonta: a mezzanotte il cielo è chiaro come di giorno."
+        },
+        {
+          "zh": "岛上的居民有一个有趣的习惯：夏天不看手表。孩子们夜里两点还在外面踢球，大人半夜去海边捕鱼。饿了就吃，累了就睡。至于现在几点，没有人关心。",
+          "pinyin": "Dǎo shàng de jūmín yǒu yí ge yǒuqù de xíguàn: xiàtiān bú kàn shǒubiǎo. Háizimen yèli liǎng diǎn hái zài wàimiàn tī qiú, dàren bànyè qù hǎibiān bǔ yú. È le jiù chī, lèi le jiù shuì. Zhìyú xiànzài jǐ diǎn, méiyǒu rén guānxīn.",
+          "it": "Gli abitanti hanno un’abitudine curiosa: d’estate non guardano l’orologio. Alle due di notte i bambini giocano ancora a pallone, gli adulti vanno a pesca a mezzanotte. Si mangia quando si ha fame, si dorme quando si è stanchi. Quanto all’ora, non interessa a nessuno."
+        },
+        {
+          "zh": "可是冬天完全相反。两个多月看不见太阳，外面总是黑夜。这时，时间又变得很重要：大家约定好几点一起吃饭、唱歌，免得有人感到孤独。",
+          "pinyin": "Kěshì dōngtiān wánquán xiāngfǎn. Liǎng ge duō yuè kàn bu jiàn tàiyang, wàimiàn zǒngshì hēiyè. Zhè shí, shíjiān yòu biàn de hěn zhòngyào: dàjiā yuēdìng hǎo jǐ diǎn yìqǐ chīfàn, chànggē, miǎnde yǒurén gǎndào gūdú.",
+          "it": "D’inverno, però, è tutto il contrario. Per più di due mesi il sole non si vede e fuori è sempre notte. Allora il tempo torna importante: ci si accorda sull’ora in cui mangiare e cantare insieme, perché nessuno si senta solo."
+        },
+        {
+          "zh": "一位老居民说：“夏天，我们属于太阳，冬天，我们属于彼此。”",
+          "pinyin": "Yí wèi lǎo jūmín shuō: “Xiàtiān, wǒmen shǔyú tàiyang, dōngtiān, wǒmen shǔyú bǐcǐ.”",
+          "it": "Un vecchio abitante dice: «D’estate apparteniamo al sole, d’inverno apparteniamo gli uni agli altri»."
+        }
+      ],
+      "words": [
+        "岛",
+        "时间",
+        "太阳",
+        "手表",
+        "居民"
+      ],
+      "grammarIds": [
+        "gram-zhiyu"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa succede d’estate sull’isola?",
+          "options": [
+            "Piove sempre",
+            "Il sole non tramonta per più di due mesi",
+            "Arrivano molti turisti"
+          ],
+          "answer": "Il sole non tramonta per più di due mesi",
+          "why": "太阳两个多月都不下山 tàiyang liǎng ge duō yuè dōu bú xià shān."
+        },
+        {
+          "q": "Come vivono gli abitanti d’estate?",
+          "options": [
+            "Senza guardare l’orologio",
+            "Senza uscire di casa",
+            "Lavorando di notte"
+          ],
+          "answer": "Senza guardare l’orologio",
+          "why": "夏天不看手表 xiàtiān bú kàn shǒubiǎo."
+        },
+        {
+          "q": "Perché d’inverno fissano degli orari?",
+          "options": [
+            "Per lavorare meglio",
+            "Per risparmiare luce",
+            "Per stare insieme e non sentirsi soli"
+          ],
+          "answer": "Per stare insieme e non sentirsi soli",
+          "why": "免得有人感到孤独 miǎnde yǒurén gǎndào gūdú."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk6-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "一封写错地址的信",
+        "pinyin": "Yì fēng xiě cuò dìzhǐ de xìn",
+        "it": "La lettera all’indirizzo sbagliato"
+      },
+      "paragraphs": [
+        {
+          "zh": "十年前，我搬进新家不久，收到了一封奇怪的信。地址是我家的，名字却不是我的。",
+          "pinyin": "Shí nián qián, wǒ bān jìn xīn jiā bùjiǔ, shōudàole yì fēng qíguài de xìn. Dìzhǐ shì wǒ jiā de, míngzi què bú shì wǒ de.",
+          "it": "Dieci anni fa, poco dopo essermi trasferito nella casa nuova, ricevetti una strana lettera. L’indirizzo era il mio, il nome no."
+        },
+        {
+          "zh": "我打开看了，是一位老人写给老战友的。他说自己眼睛越来越不好，写字很慢，但是每年春节都想给战友写一封信。我问了邻居才知道，那位战友两年前就去世了。",
+          "pinyin": "Wǒ dǎkāi kànle, shì yí wèi lǎorén xiě gěi lǎo zhànyǒu de. Tā shuō zìjǐ yǎnjing yuè lái yuè bù hǎo, xiě zì hěn màn, dànshì měi nián Chūnjié dōu xiǎng gěi zhànyǒu xiě yì fēng xìn. Wǒ wènle línjū cái zhīdào, nà wèi zhànyǒu liǎng nián qián jiù qùshì le.",
+          "it": "La aprii: l’aveva scritta un anziano a un vecchio compagno d’armi. Diceva che ci vedeva sempre meno e scriveva piano, ma che ogni anno a Capodanno voleva mandargli una lettera. Chiesi ai vicini e seppi che l’amico era morto da due anni."
+        },
+        {
+          "zh": "我考虑了很久，决定给他回一封信，告诉他真相。我说：“您的朋友已经不在了，但是如果您愿意，可以继续给我写信。”",
+          "pinyin": "Wǒ kǎolǜle hěn jiǔ, juédìng gěi tā huí yì fēng xìn, gàosu tā zhēnxiàng. Wǒ shuō: “Nín de péngyou yǐjīng bú zài le, dànshì rúguǒ nín yuànyì, kěyǐ jìxù gěi wǒ xiě xìn.”",
+          "it": "Ci pensai a lungo e decisi di rispondergli e di dirgli la verità: «Il suo amico non c’è più, ma se vuole può continuare a scrivere a me»."
+        },
+        {
+          "zh": "一个月以后，我竟然收到了回信。从那以后，每年春节我们都写信。今年，他的儿子替他写了信：“爸爸看不见了，但是他说，跟您的约定不能忘。”",
+          "pinyin": "Yí ge yuè yǐhòu, wǒ jìngrán shōudàole huíxìn. Cóng nà yǐhòu, měi nián Chūnjié wǒmen dōu xiě xìn. Jīnnián, tā de érzi tì tā xiěle xìn: “Bàba kàn bu jiàn le, dànshì tā shuō, gēn nín de yuēdìng bù néng wàng.”",
+          "it": "Un mese dopo, incredibilmente, arrivò la risposta. Da allora ci scriviamo ogni Capodanno. Quest’anno ha scritto per lui il figlio: «Papà non vede più, ma dice che l’accordo con lei non si può dimenticare»."
+        }
+      ],
+      "words": [
+        "信",
+        "地址",
+        "战友",
+        "真相",
+        "约定"
+      ],
+      "grammarIds": [
+        "gram-guoran-jingran"
+      ],
+      "questions": [
+        {
+          "q": "A chi era indirizzata la lettera?",
+          "options": [
+            "A chi racconta",
+            "A un vecchio compagno d’armi",
+            "Al vicino"
+          ],
+          "answer": "A un vecchio compagno d’armi",
+          "why": "写给老战友的 xiě gěi lǎo zhànyǒu de."
+        },
+        {
+          "q": "Che cosa fa chi racconta?",
+          "options": [
+            "Butta la lettera",
+            "La rimanda indietro",
+            "Risponde e dice la verità"
+          ],
+          "answer": "Risponde e dice la verità",
+          "why": "决定给他回一封信，告诉他真相 juédìng gěi tā huí yì fēng xìn, gàosu tā zhēnxiàng."
+        },
+        {
+          "q": "Perché quest’anno scrive il figlio?",
+          "options": [
+            "L’anziano non vede più",
+            "L’anziano è morto",
+            "Il figlio vuole conoscerlo"
+          ],
+          "answer": "L’anziano non vede più",
+          "why": "爸爸看不见了 bàba kàn bu jiàn le."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk6-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "为什么要有图书馆？",
+        "pinyin": "Wèishénme yào yǒu túshūguǎn?",
+        "it": "A che servono le biblioteche?"
+      },
+      "paragraphs": [
+        {
+          "zh": "有人问：现在什么都可以在手机上查到，难道我们还需要图书馆吗？",
+          "pinyin": "Yǒurén wèn: xiànzài shénme dōu kěyǐ zài shǒujī shàng chá dào, nándào wǒmen hái xūyào túshūguǎn ma?",
+          "it": "Qualcuno chiede: oggi si trova tutto sul telefono, abbiamo davvero ancora bisogno delle biblioteche?"
+        },
+        {
+          "zh": "首先，图书馆给我们的不仅仅是书。冬天，没有暖气的老人来这里看报，放学以后，父母还没下班的孩子来这里写作业。在这里，你不用花一分钱，也没有人问你为什么来。",
+          "pinyin": "Shǒuxiān, túshūguǎn gěi wǒmen de bùjǐnjǐn shì shū. Dōngtiān, méiyǒu nuǎnqì de lǎorén lái zhèlǐ kàn bào, fàngxué yǐhòu, fùmǔ hái méi xiàbān de háizi lái zhèlǐ xiě zuòyè. Zài zhèlǐ, nǐ búyòng huā yì fēn qián, yě méiyǒu rén wèn nǐ wèishénme lái.",
+          "it": "Prima di tutto, la biblioteca non ci offre solo libri. D’inverno ci vengono a leggere il giornale gli anziani che non hanno il riscaldamento; dopo la scuola ci fanno i compiti i bambini con i genitori ancora al lavoro. Qui non si spende un centesimo e nessuno chiede perché sei venuto."
+        },
+        {
+          "zh": "其次，在手机上，我们看到的多半是自己已经感兴趣的东西。走在图书馆里，你却可能恰好看见一本意想不到的书，从而发现一个新的世界。",
+          "pinyin": "Qícì, zài shǒujī shàng, wǒmen kàndào de duōbàn shì zìjǐ yǐjīng gǎnxìngqù de dōngxi. Zǒu zài túshūguǎn lǐ, nǐ què kěnéng qiàhǎo kànjiàn yì běn yìxiǎng bu dào de shū, cóng'ér fāxiàn yí ge xīn de shìjiè.",
+          "it": "In secondo luogo, sul telefono vediamo per lo più cose che ci interessano già. Camminando in biblioteca, invece, può capitarti sotto gli occhi un libro inatteso, e così scopri un mondo nuovo."
+        },
+        {
+          "zh": "当然，图书馆也要改变。它可以开讲座，可以教老人上网。但是有一点不能变：它的门必须对每个人打开。",
+          "pinyin": "Dāngrán, túshūguǎn yě yào gǎibiàn. Tā kěyǐ kāi jiǎngzuò, kěyǐ jiāo lǎorén shàngwǎng. Dànshì yǒu yì diǎn bù néng biàn: tā de mén bìxū duì měi ge rén dǎkāi.",
+          "it": "Certo, anche la biblioteca deve cambiare: può organizzare incontri, può insegnare agli anziani a usare internet. Ma una cosa non deve cambiare: la sua porta dev’essere aperta a tutti."
+        }
+      ],
+      "words": [
+        "图书馆",
+        "手机",
+        "讲座",
+        "恰好",
+        "意想不到"
+      ],
+      "grammarIds": [
+        "gram-nandao"
+      ],
+      "questions": [
+        {
+          "q": "Perché alcuni anziani vanno in biblioteca d’inverno?",
+          "options": [
+            "Per incontrare i nipoti",
+            "Perché a casa non hanno il riscaldamento",
+            "Per usare il computer"
+          ],
+          "answer": "Perché a casa non hanno il riscaldamento",
+          "why": "没有暖气的老人来这里看报 méiyǒu nuǎnqì de lǎorén lái zhèlǐ kàn bào."
+        },
+        {
+          "q": "Che differenza c’è tra telefono e biblioteca, secondo il testo?",
+          "options": [
+            "In biblioteca si trovano libri inattesi",
+            "Il telefono è più lento",
+            "La biblioteca ha più libri"
+          ],
+          "answer": "In biblioteca si trovano libri inattesi",
+          "why": "可能恰好看见一本意想不到的书 kěnéng qiàhǎo kànjiàn yì běn yìxiǎng bu dào de shū."
+        },
+        {
+          "q": "Che cosa non deve cambiare?",
+          "options": [
+            "Il silenzio",
+            "I libri di carta",
+            "La porta aperta a tutti"
+          ],
+          "answer": "La porta aperta a tutti",
+          "why": "它的门必须对每个人打开 tā de mén bìxū duì měi ge rén dǎkāi."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk6-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "学做面包的将军",
+        "pinyin": "Xué zuò miànbāo de jiāngjūn",
+        "it": "Il generale fornaio"
+      },
+      "paragraphs": [
+        {
+          "zh": "村里有一家小面包店，老板以前是一位将军。退休以后，大家都以为他会写书，他却说：“我非学会做面包不可。”",
+          "pinyin": "Cūn lǐ yǒu yì jiā xiǎo miànbāo diàn, lǎobǎn yǐqián shì yí wèi jiāngjūn. Tuìxiū yǐhòu, dàjiā dōu yǐwéi tā huì xiě shū, tā què shuō: “Wǒ fēi xuéhuì zuò miànbāo bù kě.”",
+          "it": "In paese c’è un piccolo panificio: il padrone una volta era un generale. Quando andò in pensione tutti pensavano che avrebbe scritto un libro, e invece disse: «Devo assolutamente imparare a fare il pane»."
+        },
+        {
+          "zh": "一开始，他像管士兵一样管面包：几点几分做什么，都写在墙上。可是面包不听命令。天气冷的时候，它长得慢，天气热的时候，它又长得太快。他失败了几十次。",
+          "pinyin": "Yì kāishǐ, tā xiàng guǎn shìbīng yíyàng guǎn miànbāo: jǐ diǎn jǐ fēn zuò shénme, dōu xiě zài qiáng shàng. Kěshì miànbāo bù tīng mìnglìng. Tiānqì lěng de shíhou, tā zhǎng de màn, tiānqì rè de shíhou, tā yòu zhǎng de tài kuài. Tā shībàile jǐ shí cì.",
+          "it": "All’inizio comandava il pane come comandava i soldati: scriveva sul muro che cosa fare, a che ora e a che minuto. Ma il pane non obbedisce agli ordini. Con il freddo cresceva piano, con il caldo cresceva troppo in fretta. Fallì decine di volte."
+        },
+        {
+          "zh": "教他的师父是一位八十岁的奶奶。她说：“你不要命令它，要等它。”将军听了，想了很久。",
+          "pinyin": "Jiāo tā de shīfu shì yí wèi bāshí suì de nǎinai. Tā shuō: “Nǐ búyào mìnglìng tā, yào děng tā.” Jiāngjūn tīngle, xiǎng le hěn jiǔ.",
+          "it": "La sua maestra era una signora di ottant’anni. Gli disse: «Non devi dargli ordini, devi aspettarlo». Il generale ci pensò a lungo."
+        },
+        {
+          "zh": "现在，他的面包是全镇最好吃的。有记者问他，管部队难还是做面包难。他笑着说：“都难。不过做面包，早上起来，大家都高兴。”",
+          "pinyin": "Xiànzài, tā de miànbāo shì quán zhèn zuì hǎochī de. Yǒu jìzhě wèn tā, guǎn bùduì nán háishi zuò miànbāo nán. Tā xiàozhe shuō: “Dōu nán. Búguò zuò miànbāo, zǎoshang qǐlai, dàjiā dōu gāoxìng.”",
+          "it": "Oggi il suo pane è il più buono della cittadina. Un giornalista gli ha chiesto se sia più difficile guidare un esercito o fare il pane. Lui ha risposto ridendo: «Tutte e due. Però, con il pane, la mattina sono tutti contenti»."
+        }
+      ],
+      "words": [
+        "将军",
+        "面包",
+        "退休",
+        "士兵",
+        "失败"
+      ],
+      "grammarIds": [
+        "gram-fei-buke"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa si aspettavano tutti dal generale?",
+          "options": [
+            "Che tornasse nell’esercito",
+            "Che scrivesse un libro",
+            "Che aprisse un ristorante"
+          ],
+          "answer": "Che scrivesse un libro",
+          "why": "大家都以为他会写书 dàjiā dōu yǐwéi tā huì xiě shū."
+        },
+        {
+          "q": "Qual era il suo errore all’inizio?",
+          "options": [
+            "Usava poca farina",
+            "Trattava il pane come i soldati",
+            "Si alzava tardi"
+          ],
+          "answer": "Trattava il pane come i soldati",
+          "why": "他像管士兵一样管面包 tā xiàng guǎn shìbīng yíyàng guǎn miànbāo."
+        },
+        {
+          "q": "Che cosa gli insegna la maestra?",
+          "options": [
+            "La pazienza",
+            "Una ricetta segreta",
+            "A scrivere gli orari"
+          ],
+          "answer": "La pazienza",
+          "why": "你不要命令它，要等它 nǐ búyào mìnglìng tā, yào děng tā."
+        }
+      ]
+    }
+  ]
+}
