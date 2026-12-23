@@ -1,0 +1,4894 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "lemmi",
+  "level": 7,
+  "items": [
+    {
+      "id": "lem-hsk7-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "之",
+      "pinyin": "zhī",
+      "meaningsIt": [
+        "di (scritto, equivale a 的)",
+        "ciò, esso"
+      ],
+      "partOfSpeech": "particle"
+    },
+    {
+      "id": "lem-hsk7-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "以",
+      "pinyin": "yǐ",
+      "meaningsIt": [
+        "con, per mezzo di",
+        "allo scopo di"
+      ],
+      "partOfSpeech": "preposition"
+    },
+    {
+      "id": "lem-hsk7-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "哦",
+      "pinyin": "ò",
+      "meaningsIt": [
+        "oh, ah (si capisce qualcosa)"
+      ],
+      "partOfSpeech": "other"
+    },
+    {
+      "id": "lem-hsk7-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "及",
+      "pinyin": "jí",
+      "meaningsIt": [
+        "e, nonché",
+        "raggiungere"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "lem-hsk7-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "未",
+      "pinyin": "wèi",
+      "meaningsIt": [
+        "non ancora (scritto)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "主",
+      "pinyin": "zhǔ",
+      "meaningsIt": [
+        "padrone, ospite",
+        "principale"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "感",
+      "pinyin": "gǎn",
+      "meaningsIt": [
+        "sentire",
+        "senso, sensazione"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "则",
+      "pinyin": "zé",
+      "meaningsIt": [
+        "allora, invece (scritto)",
+        "classificatore per notizie e testi brevi"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "lem-hsk7-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "情",
+      "pinyin": "qíng",
+      "meaningsIt": [
+        "sentimento, affetto",
+        "situazione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "德",
+      "pinyin": "dé",
+      "meaningsIt": [
+        "virtù, moralità"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "同志",
+      "pinyin": "tóngzhì",
+      "meaningsIt": [
+        "compagno"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "而已",
+      "pinyin": "éryǐ",
+      "meaningsIt": [
+        "soltanto, nient’altro (a fine frase)"
+      ],
+      "partOfSpeech": "particle"
+    },
+    {
+      "id": "lem-hsk7-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "文",
+      "pinyin": "wén",
+      "meaningsIt": [
+        "scritto, testo",
+        "lettere"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "经",
+      "pinyin": "jīng",
+      "meaningsIt": [
+        "passare per, attraverso"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "不知",
+      "pinyin": "bùzhī",
+      "meaningsIt": [
+        "non sapere, ignorare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "即",
+      "pinyin": "jí",
+      "meaningsIt": [
+        "cioè, essere",
+        "subito"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "唯",
+      "pinyin": "wéi",
+      "meaningsIt": [
+        "soltanto, unicamente"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "丝",
+      "pinyin": "sī",
+      "meaningsIt": [
+        "seta",
+        "filo, un briciolo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "所谓",
+      "pinyin": "suǒwèi",
+      "meaningsIt": [
+        "cosiddetto",
+        "ciò che si chiama"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "案件",
+      "pinyin": "ànjiàn",
+      "meaningsIt": [
+        "caso giudiziario"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0021",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "恐怖",
+      "pinyin": "kǒngbù",
+      "meaningsIt": [
+        "terrificante",
+        "terrore"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0022",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "需",
+      "pinyin": "xū",
+      "meaningsIt": [
+        "occorrere, avere bisogno"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0023",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "罗",
+      "pinyin": "luó",
+      "meaningsIt": [
+        "rete",
+        "garza di seta",
+        "cognome Luo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0024",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "委员会",
+      "pinyin": "wěiyuánhuì",
+      "meaningsIt": [
+        "comitato, commissione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0025",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "格",
+      "pinyin": "gé",
+      "meaningsIt": [
+        "casella, riquadro",
+        "norma"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0026",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "有所",
+      "pinyin": "yǒusuǒ",
+      "meaningsIt": [
+        "avere in una certa misura, un po’"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0027",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "时尚",
+      "pinyin": "shíshàng",
+      "meaningsIt": [
+        "moda",
+        "alla moda"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0028",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "家伙",
+      "pinyin": "jiāhuo",
+      "meaningsIt": [
+        "tipo, tizio",
+        "arnese"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0029",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "袭击",
+      "pinyin": "xíjī",
+      "meaningsIt": [
+        "assalire",
+        "attacco"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0030",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "感染",
+      "pinyin": "gǎnrǎn",
+      "meaningsIt": [
+        "infettare",
+        "contagiare (un’emozione)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0031",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "一一",
+      "pinyin": "yīyī",
+      "meaningsIt": [
+        "uno per uno"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0032",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "灵",
+      "pinyin": "líng",
+      "meaningsIt": [
+        "efficace",
+        "agile, sveglio"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0033",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "砸",
+      "pinyin": "zá",
+      "meaningsIt": [
+        "colpire, schiacciare",
+        "mandare a monte"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0034",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "许",
+      "pinyin": "xǔ",
+      "meaningsIt": [
+        "permettere, promettere",
+        "forse"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0035",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "婚姻",
+      "pinyin": "hūnyīn",
+      "meaningsIt": [
+        "matrimonio, vita coniugale"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0036",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "哎",
+      "pinyin": "āi",
+      "meaningsIt": [
+        "ehi",
+        "ahi"
+      ],
+      "partOfSpeech": "other"
+    },
+    {
+      "id": "lem-hsk7-0037",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "生物",
+      "pinyin": "shēngwù",
+      "meaningsIt": [
+        "essere vivente",
+        "biologia"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0038",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "娘",
+      "pinyin": "niáng",
+      "meaningsIt": [
+        "madre, mamma"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0039",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "且",
+      "pinyin": "qiě",
+      "meaningsIt": [
+        "per ora",
+        "inoltre"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0040",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "推荐",
+      "pinyin": "tuījiàn",
+      "meaningsIt": [
+        "raccomandare, consigliare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0041",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "注",
+      "pinyin": "zhù",
+      "meaningsIt": [
+        "versare, iniettare",
+        "nota"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0042",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "毫无",
+      "pinyin": "háowú",
+      "meaningsIt": [
+        "non avere affatto"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0043",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "制",
+      "pinyin": "zhì",
+      "meaningsIt": [
+        "sistema",
+        "fabbricare"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0044",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "供",
+      "pinyin": "gōng",
+      "meaningsIt": [
+        "fornire, essere a disposizione per"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0045",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "探",
+      "pinyin": "tàn",
+      "meaningsIt": [
+        "esplorare, sondare",
+        "fare visita"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0046",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "嫁",
+      "pinyin": "jià",
+      "meaningsIt": [
+        "sposarsi (detto della donna)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0047",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "并非",
+      "pinyin": "bìngfēi",
+      "meaningsIt": [
+        "non essere affatto"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0048",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "非法",
+      "pinyin": "fēifǎ",
+      "meaningsIt": [
+        "illegale"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0049",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "狼",
+      "pinyin": "láng",
+      "meaningsIt": [
+        "lupo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0050",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "领域",
+      "pinyin": "lǐngyù",
+      "meaningsIt": [
+        "campo, settore"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0051",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "盯",
+      "pinyin": "dīng",
+      "meaningsIt": [
+        "fissare, tenere d’occhio"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0052",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "恭喜",
+      "pinyin": "gōngxǐ",
+      "meaningsIt": [
+        "congratularsi"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0053",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "尸体",
+      "pinyin": "shītǐ",
+      "meaningsIt": [
+        "cadavere"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0054",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "粉",
+      "pinyin": "fěn",
+      "meaningsIt": [
+        "polvere, farina",
+        "rosa"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0055",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "曲",
+      "pinyin": "qǔ",
+      "meaningsIt": [
+        "canzone, melodia"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0056",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "唉",
+      "pinyin": "ài",
+      "meaningsIt": [
+        "ah, ahimè (sospiro)"
+      ],
+      "partOfSpeech": "other"
+    },
+    {
+      "id": "lem-hsk7-0057",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "设",
+      "pinyin": "shè",
+      "meaningsIt": [
+        "istituire, allestire"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0058",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "一面",
+      "pinyin": "yīmiàn",
+      "meaningsIt": [
+        "un lato, un aspetto",
+        "mentre, da una parte"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0059",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "拨",
+      "pinyin": "bō",
+      "meaningsIt": [
+        "spostare con le dita, comporre (un numero)",
+        "assegnare (fondi)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0060",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "艘",
+      "pinyin": "sōu",
+      "meaningsIt": [
+        "classificatore per navi"
+      ],
+      "partOfSpeech": "measure"
+    },
+    {
+      "id": "lem-hsk7-0061",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "粉丝",
+      "pinyin": "fěnsī",
+      "meaningsIt": [
+        "fan, ammiratore",
+        "spaghettini di fecola"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0062",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "灵魂",
+      "pinyin": "línghún",
+      "meaningsIt": [
+        "anima"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0063",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "患",
+      "pinyin": "huàn",
+      "meaningsIt": [
+        "ammalarsi di"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0064",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "枚",
+      "pinyin": "méi",
+      "meaningsIt": [
+        "classificatore per monete, medaglie e piccoli oggetti"
+      ],
+      "partOfSpeech": "measure"
+    },
+    {
+      "id": "lem-hsk7-0065",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "凌晨",
+      "pinyin": "língchén",
+      "meaningsIt": [
+        "prime ore del mattino, dopo mezzanotte"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0066",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "勒",
+      "pinyin": "lēi",
+      "meaningsIt": [
+        "stringere forte, legare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0067",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "他人",
+      "pinyin": "tārén",
+      "meaningsIt": [
+        "gli altri"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0068",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "素",
+      "pinyin": "sù",
+      "meaningsIt": [
+        "semplice, sobrio",
+        "vegetariano"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0069",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "淘汰",
+      "pinyin": "táotài",
+      "meaningsIt": [
+        "eliminare (da una gara), scartare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0070",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "释放",
+      "pinyin": "shìfàng",
+      "meaningsIt": [
+        "liberare, rilasciare",
+        "sprigionare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0071",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "获胜",
+      "pinyin": "huòshèng",
+      "meaningsIt": [
+        "vincere"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0072",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "撒",
+      "pinyin": "sā",
+      "meaningsIt": [
+        "allentare, lasciare andare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0073",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "家族",
+      "pinyin": "jiāzú",
+      "meaningsIt": [
+        "clan, stirpe"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0074",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "魅力",
+      "pinyin": "mèilì",
+      "meaningsIt": [
+        "fascino"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0075",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "单身",
+      "pinyin": "dānshēn",
+      "meaningsIt": [
+        "single, non sposato"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0076",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "嘿",
+      "pinyin": "hēi",
+      "meaningsIt": [
+        "ehi"
+      ],
+      "partOfSpeech": "other"
+    },
+    {
+      "id": "lem-hsk7-0077",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "哼",
+      "pinyin": "hēng",
+      "meaningsIt": [
+        "canticchiare",
+        "gemere"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0078",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "真心",
+      "pinyin": "zhēnxīn",
+      "meaningsIt": [
+        "sincerità",
+        "sincero"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0079",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "剂",
+      "pinyin": "jì",
+      "meaningsIt": [
+        "preparato, sostanza",
+        "dose"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0080",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "率",
+      "pinyin": "lǜ",
+      "meaningsIt": [
+        "tasso, percentuale"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0081",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "半场",
+      "pinyin": "bànchǎng",
+      "meaningsIt": [
+        "un tempo (di partita)"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0082",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "吻",
+      "pinyin": "wěn",
+      "meaningsIt": [
+        "baciare",
+        "bacio"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0083",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "主义",
+      "pinyin": "zhǔyì",
+      "meaningsIt": [
+        "dottrina, -ismo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0084",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "从未",
+      "pinyin": "cóngwèi",
+      "meaningsIt": [
+        "mai (al passato, scritto)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0085",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "业",
+      "pinyin": "yè",
+      "meaningsIt": [
+        "settore, attività"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0086",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "码",
+      "pinyin": "mǎ",
+      "meaningsIt": [
+        "numero, codice",
+        "taglia"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0087",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "惊",
+      "pinyin": "jīng",
+      "meaningsIt": [
+        "spaventarsi, trasalire"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0088",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "情报",
+      "pinyin": "qíngbào",
+      "meaningsIt": [
+        "informazione riservata"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0089",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "尿",
+      "pinyin": "niào",
+      "meaningsIt": [
+        "urina",
+        "urinare"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0090",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "金属",
+      "pinyin": "jīnshǔ",
+      "meaningsIt": [
+        "metallo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0091",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "眼神",
+      "pinyin": "yǎnshén",
+      "meaningsIt": [
+        "sguardo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0092",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "灰",
+      "pinyin": "huī",
+      "meaningsIt": [
+        "cenere, polvere",
+        "grigio"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0093",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "计",
+      "pinyin": "jì",
+      "meaningsIt": [
+        "contare, calcolare",
+        "piano"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0094",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "斗",
+      "pinyin": "dòu",
+      "meaningsIt": [
+        "lottare, combattere"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0095",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "公寓",
+      "pinyin": "gōngyù",
+      "meaningsIt": [
+        "appartamento, residence"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0096",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "产",
+      "pinyin": "chǎn",
+      "meaningsIt": [
+        "produrre",
+        "partorire"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0097",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "基因",
+      "pinyin": "jīyīn",
+      "meaningsIt": [
+        "gene"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0098",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "革命",
+      "pinyin": "gémìng",
+      "meaningsIt": [
+        "rivoluzione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0099",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "官员",
+      "pinyin": "guānyuán",
+      "meaningsIt": [
+        "funzionario"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0100",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "尴尬",
+      "pinyin": "gāngà",
+      "meaningsIt": [
+        "imbarazzante, imbarazzato"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0101",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "穿着",
+      "pinyin": "chuānzhuó",
+      "meaningsIt": [
+        "modo di vestire"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0102",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "婴儿",
+      "pinyin": "yīng'ér",
+      "meaningsIt": [
+        "neonato"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0103",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "耍",
+      "pinyin": "shuǎ",
+      "meaningsIt": [
+        "giocare, scherzare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0104",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "置",
+      "pinyin": "zhì",
+      "meaningsIt": [
+        "collocare, porre"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0105",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "告",
+      "pinyin": "gào",
+      "meaningsIt": [
+        "denunciare, fare causa",
+        "informare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0106",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "原本",
+      "pinyin": "yuánběn",
+      "meaningsIt": [
+        "in origine, inizialmente"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0107",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "武装",
+      "pinyin": "wǔzhuāng",
+      "meaningsIt": [
+        "armi, forze armate",
+        "armare"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0108",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "跟踪",
+      "pinyin": "gēnzōng",
+      "meaningsIt": [
+        "seguire, pedinare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0109",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "望",
+      "pinyin": "wàng",
+      "meaningsIt": [
+        "guardare lontano",
+        "sperare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0110",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "惹",
+      "pinyin": "rě",
+      "meaningsIt": [
+        "provocare, tirarsi addosso"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0111",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "也就是说",
+      "pinyin": "yě jiùshì shuō",
+      "meaningsIt": [
+        "vale a dire"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "lem-hsk7-0112",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "丁",
+      "pinyin": "dīng",
+      "meaningsIt": [
+        "cubetto, dadino",
+        "quarto (di una serie)"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0113",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "惊讶",
+      "pinyin": "jīngyà",
+      "meaningsIt": [
+        "stupito"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0114",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "肿瘤",
+      "pinyin": "zhǒngliú",
+      "meaningsIt": [
+        "tumore"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0115",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "核",
+      "pinyin": "hé",
+      "meaningsIt": [
+        "nucleo",
+        "nucleare"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0116",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "得知",
+      "pinyin": "dézhī",
+      "meaningsIt": [
+        "venire a sapere"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0117",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "拳",
+      "pinyin": "quán",
+      "meaningsIt": [
+        "pugno"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0118",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "结局",
+      "pinyin": "jiéjú",
+      "meaningsIt": [
+        "finale, conclusione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0119",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "创",
+      "pinyin": "chuàng",
+      "meaningsIt": [
+        "creare, stabilire (per primo)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0120",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "竟",
+      "pinyin": "jìng",
+      "meaningsIt": [
+        "inaspettatamente"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0121",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "之所以",
+      "pinyin": "zhīsuǒyǐ",
+      "meaningsIt": [
+        "il motivo per cui"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "lem-hsk7-0122",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "致",
+      "pinyin": "zhì",
+      "meaningsIt": [
+        "rivolgere (un saluto)",
+        "causare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0123",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "醒来",
+      "pinyin": "xǐnglái",
+      "meaningsIt": [
+        "svegliarsi"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0124",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "烤",
+      "pinyin": "kǎo",
+      "meaningsIt": [
+        "arrostire, cuocere al forno"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0125",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "天使",
+      "pinyin": "tiānshǐ",
+      "meaningsIt": [
+        "angelo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0126",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "老大",
+      "pinyin": "lǎodà",
+      "meaningsIt": [
+        "primogenito",
+        "capo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0127",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "怀孕",
+      "pinyin": "huáiyùn",
+      "meaningsIt": [
+        "essere incinta"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0128",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "一阵",
+      "pinyin": "yīzhèn",
+      "meaningsIt": [
+        "una raffica, un breve momento"
+      ],
+      "partOfSpeech": "measure"
+    },
+    {
+      "id": "lem-hsk7-0129",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "即便",
+      "pinyin": "jíbiàn",
+      "meaningsIt": [
+        "anche se, quand’anche"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "lem-hsk7-0130",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "幕",
+      "pinyin": "mù",
+      "meaningsIt": [
+        "sipario, schermo",
+        "atto"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0131",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "失踪",
+      "pinyin": "shīzōng",
+      "meaningsIt": [
+        "scomparire, risultare disperso"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0132",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "执法",
+      "pinyin": "zhífǎ",
+      "meaningsIt": [
+        "far rispettare la legge"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0133",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "监控",
+      "pinyin": "jiānkòng",
+      "meaningsIt": [
+        "sorvegliare con telecamere",
+        "videosorveglianza"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0134",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "抢劫",
+      "pinyin": "qiǎngjié",
+      "meaningsIt": [
+        "rapinare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0135",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "奇迹",
+      "pinyin": "qíjì",
+      "meaningsIt": [
+        "miracolo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0136",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "蛮",
+      "pinyin": "mán",
+      "meaningsIt": [
+        "piuttosto, abbastanza"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0137",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "钥匙",
+      "pinyin": "yàoshi",
+      "meaningsIt": [
+        "chiave"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0138",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "栋",
+      "pinyin": "dòng",
+      "meaningsIt": [
+        "classificatore per edifici"
+      ],
+      "partOfSpeech": "measure"
+    },
+    {
+      "id": "lem-hsk7-0139",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "引发",
+      "pinyin": "yǐnfā",
+      "meaningsIt": [
+        "provocare, innescare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0140",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "恐惧",
+      "pinyin": "kǒngjù",
+      "meaningsIt": [
+        "paura, terrore"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0141",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "砍",
+      "pinyin": "kǎn",
+      "meaningsIt": [
+        "tagliare (con l’accetta)",
+        "ridurre (un prezzo)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0142",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "完毕",
+      "pinyin": "wánbì",
+      "meaningsIt": [
+        "terminare, essere concluso"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0143",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "扯",
+      "pinyin": "chě",
+      "meaningsIt": [
+        "tirare, strappare",
+        "chiacchierare a vuoto"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0144",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "监狱",
+      "pinyin": "jiānyù",
+      "meaningsIt": [
+        "prigione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0145",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "孤单",
+      "pinyin": "gūdān",
+      "meaningsIt": [
+        "solo, solitario"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0146",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "房地产",
+      "pinyin": "fángdìchǎn",
+      "meaningsIt": [
+        "beni immobili, settore immobiliare"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0147",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "能源",
+      "pinyin": "néngyuán",
+      "meaningsIt": [
+        "energia, fonte di energia"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0148",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "持",
+      "pinyin": "chí",
+      "meaningsIt": [
+        "tenere in mano",
+        "sostenere (un’opinione)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0149",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "保障",
+      "pinyin": "bǎozhàng",
+      "meaningsIt": [
+        "garantire",
+        "garanzia"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0150",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "吼",
+      "pinyin": "hǒu",
+      "meaningsIt": [
+        "ruggire, urlare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0151",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "汁",
+      "pinyin": "zhī",
+      "meaningsIt": [
+        "succo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0152",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "皆",
+      "pinyin": "jiē",
+      "meaningsIt": [
+        "tutti (scritto)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0153",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "善",
+      "pinyin": "shàn",
+      "meaningsIt": [
+        "buono, benevolo",
+        "essere bravo in"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0154",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "当事人",
+      "pinyin": "dāngshìrén",
+      "meaningsIt": [
+        "parte in causa, interessato"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0155",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "开口",
+      "pinyin": "kāikǒu",
+      "meaningsIt": [
+        "aprire bocca, parlare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0156",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "温柔",
+      "pinyin": "wēnróu",
+      "meaningsIt": [
+        "dolce, tenero"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0157",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "恶",
+      "pinyin": "è",
+      "meaningsIt": [
+        "malvagio",
+        "male"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0158",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "伴",
+      "pinyin": "bàn",
+      "meaningsIt": [
+        "compagno",
+        "accompagnare"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0159",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "抛",
+      "pinyin": "pāo",
+      "meaningsIt": [
+        "lanciare",
+        "abbandonare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0160",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "注定",
+      "pinyin": "zhùdìng",
+      "meaningsIt": [
+        "essere destinato a"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0161",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "诉讼",
+      "pinyin": "sùsòng",
+      "meaningsIt": [
+        "causa legale"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0162",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "脖子",
+      "pinyin": "bózi",
+      "meaningsIt": [
+        "collo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0163",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "夜晚",
+      "pinyin": "yèwǎn",
+      "meaningsIt": [
+        "notte"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0164",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "联邦",
+      "pinyin": "liánbāng",
+      "meaningsIt": [
+        "federazione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0165",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "寂寞",
+      "pinyin": "jìmò",
+      "meaningsIt": [
+        "solo, che sente solitudine"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0166",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "董事会",
+      "pinyin": "dǒngshìhuì",
+      "meaningsIt": [
+        "consiglio di amministrazione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0167",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "堂",
+      "pinyin": "táng",
+      "meaningsIt": [
+        "sala",
+        "classificatore per lezioni"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0168",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "人体",
+      "pinyin": "réntǐ",
+      "meaningsIt": [
+        "corpo umano"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0169",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "桶",
+      "pinyin": "tǒng",
+      "meaningsIt": [
+        "secchio, botte"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0170",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "港",
+      "pinyin": "gǎng",
+      "meaningsIt": [
+        "porto",
+        "Hong Kong"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0171",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "寻",
+      "pinyin": "xún",
+      "meaningsIt": [
+        "cercare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0172",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "豪华",
+      "pinyin": "háohuá",
+      "meaningsIt": [
+        "lussuoso"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0173",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "改革开放",
+      "pinyin": "gǎigé kāifàng",
+      "meaningsIt": [
+        "riforma e apertura (dal 1978)"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0174",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "独",
+      "pinyin": "dú",
+      "meaningsIt": [
+        "solo, da solo"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0175",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "判决",
+      "pinyin": "pànjué",
+      "meaningsIt": [
+        "emettere una sentenza",
+        "sentenza"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0176",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "粘",
+      "pinyin": "zhān",
+      "meaningsIt": [
+        "incollare, appiccicarsi"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0177",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "荣誉",
+      "pinyin": "róngyù",
+      "meaningsIt": [
+        "onore, onorificenza"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0178",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "甩",
+      "pinyin": "shuǎi",
+      "meaningsIt": [
+        "agitare, scrollare",
+        "piantare in asso"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0179",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "相对",
+      "pinyin": "xiāngduì",
+      "meaningsIt": [
+        "relativo",
+        "essere di fronte"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0180",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "基于",
+      "pinyin": "jīyú",
+      "meaningsIt": [
+        "in base a"
+      ],
+      "partOfSpeech": "preposition"
+    },
+    {
+      "id": "lem-hsk7-0181",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "感激",
+      "pinyin": "gǎnjī",
+      "meaningsIt": [
+        "essere grato"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0182",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "涂",
+      "pinyin": "tú",
+      "meaningsIt": [
+        "spalmare, verniciare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0183",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "乖",
+      "pinyin": "guāi",
+      "meaningsIt": [
+        "ubbidiente, bravo (bambino)"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0184",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "逮捕",
+      "pinyin": "dàibǔ",
+      "meaningsIt": [
+        "arrestare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0185",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "瞬间",
+      "pinyin": "shùnjiān",
+      "meaningsIt": [
+        "istante"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0186",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "瓦",
+      "pinyin": "wǎ",
+      "meaningsIt": [
+        "tegola",
+        "watt"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0187",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "依",
+      "pinyin": "yī",
+      "meaningsIt": [
+        "secondo",
+        "appoggiarsi a"
+      ],
+      "partOfSpeech": "preposition"
+    },
+    {
+      "id": "lem-hsk7-0188",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "杀手",
+      "pinyin": "shāshǒu",
+      "meaningsIt": [
+        "killer"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0189",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "轿车",
+      "pinyin": "jiàochē",
+      "meaningsIt": [
+        "automobile, berlina"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0190",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "审判",
+      "pinyin": "shěnpàn",
+      "meaningsIt": [
+        "processare, giudicare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0191",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "财务",
+      "pinyin": "cáiwù",
+      "meaningsIt": [
+        "finanze, contabilità"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0192",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "损伤",
+      "pinyin": "sǔnshāng",
+      "meaningsIt": [
+        "danneggiare",
+        "lesione"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0193",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "标",
+      "pinyin": "biāo",
+      "meaningsIt": [
+        "contrassegnare",
+        "segno"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0194",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "娶",
+      "pinyin": "qǔ",
+      "meaningsIt": [
+        "sposare (detto dell’uomo)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0195",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "发型",
+      "pinyin": "fàxíng",
+      "meaningsIt": [
+        "acconciatura"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0196",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "折磨",
+      "pinyin": "zhémó",
+      "meaningsIt": [
+        "tormentare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0197",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "慈善",
+      "pinyin": "císhàn",
+      "meaningsIt": [
+        "benefico, caritatevole"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0198",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "顺便",
+      "pinyin": "shùnbiàn",
+      "meaningsIt": [
+        "già che ci si è, di passaggio"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0199",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "贼",
+      "pinyin": "zéi",
+      "meaningsIt": [
+        "ladro"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0200",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "啦啦队",
+      "pinyin": "lālāduì",
+      "meaningsIt": [
+        "squadra di tifosi, cheerleader"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0201",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "尚",
+      "pinyin": "shàng",
+      "meaningsIt": [
+        "ancora (scritto)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0202",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "授权",
+      "pinyin": "shòuquán",
+      "meaningsIt": [
+        "autorizzare, delegare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0203",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "预算",
+      "pinyin": "yùsuàn",
+      "meaningsIt": [
+        "preventivo, budget"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0204",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "冒险",
+      "pinyin": "màoxiǎn",
+      "meaningsIt": [
+        "correre un rischio",
+        "avventura"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0205",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "行政",
+      "pinyin": "xíngzhèng",
+      "meaningsIt": [
+        "amministrazione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0206",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "司法",
+      "pinyin": "sīfǎ",
+      "meaningsIt": [
+        "giustizia, potere giudiziario"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0207",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "宇宙",
+      "pinyin": "yǔzhòu",
+      "meaningsIt": [
+        "universo, cosmo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0208",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "传奇",
+      "pinyin": "chuánqí",
+      "meaningsIt": [
+        "leggenda",
+        "leggendario"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0209",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "要不",
+      "pinyin": "yàobù",
+      "meaningsIt": [
+        "altrimenti",
+        "e se…?"
+      ],
+      "partOfSpeech": "conjunction"
+    },
+    {
+      "id": "lem-hsk7-0210",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "呈现",
+      "pinyin": "chéngxiàn",
+      "meaningsIt": [
+        "presentare, manifestare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0211",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "无比",
+      "pinyin": "wúbǐ",
+      "meaningsIt": [
+        "incomparabilmente"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0212",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "评委",
+      "pinyin": "píngwěi",
+      "meaningsIt": [
+        "membro della giuria"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0213",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "不准",
+      "pinyin": "bùzhǔn",
+      "meaningsIt": [
+        "non permettere"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0214",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "少女",
+      "pinyin": "shàonǚ",
+      "meaningsIt": [
+        "ragazza, adolescente"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0215",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "免",
+      "pinyin": "miǎn",
+      "meaningsIt": [
+        "esentare, evitare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0216",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "瞎",
+      "pinyin": "xiā",
+      "meaningsIt": [
+        "diventare cieco",
+        "a casaccio"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0217",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "坑",
+      "pinyin": "kēng",
+      "meaningsIt": [
+        "buca, fossa",
+        "imbrogliare"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0218",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "导弹",
+      "pinyin": "dǎodàn",
+      "meaningsIt": [
+        "missile"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0219",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "勋章",
+      "pinyin": "xūnzhāng",
+      "meaningsIt": [
+        "medaglia, decorazione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0220",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "玫瑰",
+      "pinyin": "méiguī",
+      "meaningsIt": [
+        "rosa"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0221",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "头部",
+      "pinyin": "tóubù",
+      "meaningsIt": [
+        "testa, capo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0222",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "挥",
+      "pinyin": "huī",
+      "meaningsIt": [
+        "agitare, sventolare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0223",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "亦",
+      "pinyin": "yì",
+      "meaningsIt": [
+        "anche (scritto)"
+      ],
+      "partOfSpeech": "adverb"
+    },
+    {
+      "id": "lem-hsk7-0224",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "回归",
+      "pinyin": "huíguī",
+      "meaningsIt": [
+        "ritornare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0225",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "宗",
+      "pinyin": "zōng",
+      "meaningsIt": [
+        "classificatore per casi e affari",
+        "antenato"
+      ],
+      "partOfSpeech": "measure"
+    },
+    {
+      "id": "lem-hsk7-0226",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "绑架",
+      "pinyin": "bǎngjià",
+      "meaningsIt": [
+        "rapire",
+        "sequestro di persona"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0227",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "诱惑",
+      "pinyin": "yòuhuò",
+      "meaningsIt": [
+        "tentare, sedurre",
+        "tentazione"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0228",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "实话",
+      "pinyin": "shíhuà",
+      "meaningsIt": [
+        "verità, parole sincere"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0229",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "情人",
+      "pinyin": "qíngrén",
+      "meaningsIt": [
+        "innamorato",
+        "amante"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0230",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "烦恼",
+      "pinyin": "fánnǎo",
+      "meaningsIt": [
+        "preoccupato, afflitto",
+        "cruccio"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0231",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "趁",
+      "pinyin": "chèn",
+      "meaningsIt": [
+        "approfittando di"
+      ],
+      "partOfSpeech": "preposition"
+    },
+    {
+      "id": "lem-hsk7-0232",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "嫉妒",
+      "pinyin": "jídù",
+      "meaningsIt": [
+        "invidiare, essere geloso"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0233",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "财政",
+      "pinyin": "cáizhèng",
+      "meaningsIt": [
+        "finanza pubblica"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0234",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "迹象",
+      "pinyin": "jìxiàng",
+      "meaningsIt": [
+        "segno, indizio"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0235",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "秩序",
+      "pinyin": "zhìxù",
+      "meaningsIt": [
+        "ordine"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0236",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "贱",
+      "pinyin": "jiàn",
+      "meaningsIt": [
+        "a buon mercato",
+        "spregevole"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0237",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "兼",
+      "pinyin": "jiān",
+      "meaningsIt": [
+        "svolgere allo stesso tempo (due incarichi)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0238",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "何时",
+      "pinyin": "héshí",
+      "meaningsIt": [
+        "quando (scritto)"
+      ],
+      "partOfSpeech": "pronoun"
+    },
+    {
+      "id": "lem-hsk7-0239",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "签署",
+      "pinyin": "qiānshǔ",
+      "meaningsIt": [
+        "firmare (un documento ufficiale)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0240",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "欺骗",
+      "pinyin": "qīpiàn",
+      "meaningsIt": [
+        "ingannare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0241",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "质疑",
+      "pinyin": "zhìyí",
+      "meaningsIt": [
+        "mettere in dubbio"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0242",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "都会",
+      "pinyin": "dūhuì",
+      "meaningsIt": [
+        "metropoli"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0243",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "攻",
+      "pinyin": "gōng",
+      "meaningsIt": [
+        "attaccare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0244",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "痕迹",
+      "pinyin": "hénjì",
+      "meaningsIt": [
+        "traccia, segno"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0245",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "移植",
+      "pinyin": "yízhí",
+      "meaningsIt": [
+        "trapiantare",
+        "trapianto"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0246",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "事务所",
+      "pinyin": "shìwùsuǒ",
+      "meaningsIt": [
+        "studio (legale, professionale)"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0247",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "借口",
+      "pinyin": "jièkǒu",
+      "meaningsIt": [
+        "pretesto, scusa"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0248",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "肾",
+      "pinyin": "shèn",
+      "meaningsIt": [
+        "rene"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0249",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "清晰",
+      "pinyin": "qīngxī",
+      "meaningsIt": [
+        "chiaro, nitido"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0250",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "拯救",
+      "pinyin": "zhěngjiù",
+      "meaningsIt": [
+        "salvare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0251",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "崩溃",
+      "pinyin": "bēngkuì",
+      "meaningsIt": [
+        "crollare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0252",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "民众",
+      "pinyin": "mínzhòng",
+      "meaningsIt": [
+        "la gente, la popolazione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0253",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "穿越",
+      "pinyin": "chuānyuè",
+      "meaningsIt": [
+        "attraversare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0254",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "抛弃",
+      "pinyin": "pāoqì",
+      "meaningsIt": [
+        "abbandonare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0255",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "临床",
+      "pinyin": "línchuáng",
+      "meaningsIt": [
+        "clinico"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0256",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "优雅",
+      "pinyin": "yōuyǎ",
+      "meaningsIt": [
+        "elegante, raffinato"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0257",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "欲望",
+      "pinyin": "yùwàng",
+      "meaningsIt": [
+        "desiderio, brama"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0258",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "浪",
+      "pinyin": "làng",
+      "meaningsIt": [
+        "onda"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0259",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "美味",
+      "pinyin": "měiwèi",
+      "meaningsIt": [
+        "bontà, cibo squisito",
+        "delizioso"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0260",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "狮子",
+      "pinyin": "shīzi",
+      "meaningsIt": [
+        "leone"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0261",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "议员",
+      "pinyin": "yìyuán",
+      "meaningsIt": [
+        "parlamentare, deputato"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0262",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "邪恶",
+      "pinyin": "xié'è",
+      "meaningsIt": [
+        "malvagio"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0263",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "应付",
+      "pinyin": "yìngfu",
+      "meaningsIt": [
+        "far fronte a",
+        "fare tanto per fare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0264",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "购",
+      "pinyin": "gòu",
+      "meaningsIt": [
+        "acquistare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0265",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "雾",
+      "pinyin": "wù",
+      "meaningsIt": [
+        "nebbia"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0266",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "芯片",
+      "pinyin": "xīnpiàn",
+      "meaningsIt": [
+        "microchip"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0267",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "惩罚",
+      "pinyin": "chéngfá",
+      "meaningsIt": [
+        "punire",
+        "punizione"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0268",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "附",
+      "pinyin": "fù",
+      "meaningsIt": [
+        "allegare, aggiungere"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0269",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "事务",
+      "pinyin": "shìwù",
+      "meaningsIt": [
+        "affari, faccende (d’ufficio)"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0270",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "在意",
+      "pinyin": "zàiyì",
+      "meaningsIt": [
+        "dare importanza, prendersela"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0271",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "驾",
+      "pinyin": "jià",
+      "meaningsIt": [
+        "guidare, condurre"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0272",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "讨",
+      "pinyin": "tǎo",
+      "meaningsIt": [
+        "chiedere",
+        "suscitare (simpatia, antipatia)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0273",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "生涯",
+      "pinyin": "shēngyá",
+      "meaningsIt": [
+        "carriera, vita (professionale)"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0274",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "熬",
+      "pinyin": "áo",
+      "meaningsIt": [
+        "cuocere a lungo",
+        "resistere, sopportare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0275",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "货车",
+      "pinyin": "huòchē",
+      "meaningsIt": [
+        "camion, treno merci"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0276",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "拍卖",
+      "pinyin": "pāimài",
+      "meaningsIt": [
+        "vendere all’asta"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0277",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "化妆",
+      "pinyin": "huàzhuāng",
+      "meaningsIt": [
+        "truccarsi"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0278",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "桩",
+      "pinyin": "zhuāng",
+      "meaningsIt": [
+        "palo",
+        "classificatore per faccende"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0279",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "角落",
+      "pinyin": "jiǎoluò",
+      "meaningsIt": [
+        "angolo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0280",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "口味",
+      "pinyin": "kǒuwèi",
+      "meaningsIt": [
+        "gusto, sapore"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0281",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "姿势",
+      "pinyin": "zīshì",
+      "meaningsIt": [
+        "postura, posizione"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0282",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "体系",
+      "pinyin": "tǐxì",
+      "meaningsIt": [
+        "sistema"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0283",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "谨慎",
+      "pinyin": "jǐnshèn",
+      "meaningsIt": [
+        "prudente"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0284",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "陌生",
+      "pinyin": "mòshēng",
+      "meaningsIt": [
+        "sconosciuto, estraneo"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0285",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "穿过",
+      "pinyin": "chuānguò",
+      "meaningsIt": [
+        "passare attraverso"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0286",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "车祸",
+      "pinyin": "chēhuò",
+      "meaningsIt": [
+        "incidente stradale"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0287",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "脆弱",
+      "pinyin": "cuìruò",
+      "meaningsIt": [
+        "fragile"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0288",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "引擎",
+      "pinyin": "yǐnqíng",
+      "meaningsIt": [
+        "motore"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0289",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "爹",
+      "pinyin": "diē",
+      "meaningsIt": [
+        "papà, babbo"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0290",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "窝",
+      "pinyin": "wō",
+      "meaningsIt": [
+        "nido, tana"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0291",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "肩膀",
+      "pinyin": "jiānbǎng",
+      "meaningsIt": [
+        "spalla"
+      ],
+      "partOfSpeech": "noun"
+    },
+    {
+      "id": "lem-hsk7-0292",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "上场",
+      "pinyin": "shàngchǎng",
+      "meaningsIt": [
+        "entrare in campo, in scena"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0293",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "祈祷",
+      "pinyin": "qídǎo",
+      "meaningsIt": [
+        "pregare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0294",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "羡慕",
+      "pinyin": "xiànmù",
+      "meaningsIt": [
+        "invidiare (con ammirazione)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0295",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "弥补",
+      "pinyin": "míbǔ",
+      "meaningsIt": [
+        "rimediare, compensare"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0296",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "残",
+      "pinyin": "cán",
+      "meaningsIt": [
+        "incompleto, menomato"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0297",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "天生",
+      "pinyin": "tiānshēng",
+      "meaningsIt": [
+        "innato, per natura"
+      ],
+      "partOfSpeech": "adjective"
+    },
+    {
+      "id": "lem-hsk7-0298",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "须",
+      "pinyin": "xū",
+      "meaningsIt": [
+        "dovere (scritto)"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0299",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "催",
+      "pinyin": "cuī",
+      "meaningsIt": [
+        "sollecitare, mettere fretta"
+      ],
+      "partOfSpeech": "verb"
+    },
+    {
+      "id": "lem-hsk7-0300",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "simplified": "怪物",
+      "pinyin": "guàiwu",
+      "meaningsIt": [
+        "mostro"
+      ],
+      "partOfSpeech": "noun"
+    }
+  ]
+}
