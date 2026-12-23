@@ -1,0 +1,481 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "testi",
+  "level": 5,
+  "items": [
+    {
+      "id": "txt-hsk5-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "慢递",
+        "pinyin": "Màn dì",
+        "it": "Una lettera al futuro"
+      },
+      "paragraphs": [
+        {
+          "zh": "在我家乡的一条老街上，有一家特别的邮局。在这里寄信，不是越快越好，而是越慢越好。你可以选择一年、五年，甚至十年以后再送到。",
+          "pinyin": "Zài wǒ jiāxiāng de yì tiáo lǎo jiē shàng, yǒu yì jiā tèbié de yóujú. Zài zhèlǐ jì xìn, bú shì yuè kuài yuè hǎo, érshì yuè màn yuè hǎo. Nǐ kěyǐ xuǎnzé yì nián, wǔ nián, shènzhì shí nián yǐhòu zài sòngdào.",
+          "it": "In una vecchia via della mia città c’è un ufficio postale particolare. Qui le lettere non devono arrivare in fretta, ma il più lentamente possibile: si può scegliere di farle consegnare dopo un anno, cinque o perfino dieci."
+        },
+        {
+          "zh": "很多人写信给未来的自己。十八岁那年，我也写了一封。随着时间的过去，我上了大学，换了三个城市，早就忘了这件事。",
+          "pinyin": "Hěn duō rén xiě xìn gěi wèilái de zìjǐ. Shíbā suì nà nián, wǒ yě xiěle yì fēng. Suízhe shíjiān de guòqù, wǒ shàngle dàxué, huànle sān ge chéngshì, zǎo jiù wàngle zhè jiàn shì.",
+          "it": "Molti scrivono al sé stesso del futuro. A diciotto anni l’ho fatto anch’io. Con il passare del tempo sono andato all’università, ho cambiato tre città e me ne sono completamente dimenticato."
+        },
+        {
+          "zh": "上个月，妈妈打电话说：“有你一封信。”信里只有三句话：“你现在做的是你喜欢的工作吗？你常常给妈妈打电话吗？如果不是，现在改变还来得及。”",
+          "pinyin": "Shàng ge yuè, māma dǎ diànhuà shuō: “Yǒu nǐ yì fēng xìn.” Xìn lǐ zhǐyǒu sān jù huà: “Nǐ xiànzài zuò de shì nǐ xǐhuan de gōngzuò ma? Nǐ chángcháng gěi māma dǎ diànhuà ma? Rúguǒ bú shì, xiànzài gǎibiàn hái láidejí.”",
+          "it": "Il mese scorso la mamma mi ha telefonato: «C’è una lettera per te». Conteneva solo tre frasi: «Il lavoro che fai ti piace? Telefoni spesso alla mamma? Se la risposta è no, sei ancora in tempo per cambiare»."
+        },
+        {
+          "zh": "我看了很久，然后买了一张回家的车票。",
+          "pinyin": "Wǒ kànle hěn jiǔ, ránhòu mǎile yì zhāng huíjiā de chē piào.",
+          "it": "L’ho guardata a lungo, poi ho comprato un biglietto per tornare a casa."
+        }
+      ],
+      "words": [
+        "邮局",
+        "信",
+        "未来",
+        "选择",
+        "改变"
+      ],
+      "grammarIds": [
+        "gram-suizhe"
+      ],
+      "questions": [
+        {
+          "q": "Che cos’ha di speciale questo ufficio postale?",
+          "options": [
+            "È il più antico della città",
+            "Consegna le lettere anche dopo anni",
+            "Accetta solo lettere d’amore"
+          ],
+          "answer": "Consegna le lettere anche dopo anni",
+          "why": "越慢越好 yuè màn yuè hǎo."
+        },
+        {
+          "q": "A chi aveva scritto chi racconta?",
+          "options": [
+            "Alla madre",
+            "A un amico",
+            "A sé stesso"
+          ],
+          "answer": "A sé stesso",
+          "why": "很多人写信给未来的自己。我也写了一封 hěn duō rén xiě xìn gěi wèilái de zìjǐ. wǒ yě xiěle yì fēng."
+        },
+        {
+          "q": "Che effetto ha avuto la lettera?",
+          "options": [
+            "È tornato a casa",
+            "Ha scritto un’altra lettera",
+            "Ha cambiato città"
+          ],
+          "answer": "È tornato a casa",
+          "why": "买了一张回家的车票 mǎile yì zhāng huíjiā de chē piào."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk5-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "不会说话的朋友",
+        "pinyin": "Bú huì shuōhuà de péngyou",
+        "it": "Un amico che non parla"
+      },
+      "paragraphs": [
+        {
+          "zh": "每个星期天下午，这家医院都会来一位特殊的客人。它有四条腿，一条长尾巴，名字叫“土豆”。",
+          "pinyin": "Měi ge xīngqītiān xiàwǔ, zhè jiā yīyuàn dōu huì lái yí wèi tèshū de kèrén. Tā yǒu sì tiáo tuǐ, yì tiáo cháng wěiba, míngzi jiào “Tǔdòu”.",
+          "it": "Ogni domenica pomeriggio in questo ospedale arriva un ospite speciale. Ha quattro zampe, una lunga coda e si chiama Patata."
+        },
+        {
+          "zh": "土豆是一只受过训练的狗。它不会看病，也不会打针，可是病人没有不喜欢它的。孩子们摸着它的耳朵，忘了痛苦，老人们跟它说话，一说就是半个小时。",
+          "pinyin": "Tǔdòu shì yì zhǐ shòuguo xùnliàn de gǒu. Tā bú huì kànbìng, yě bú huì dǎzhēn, kěshì bìngrén méiyǒu bù xǐhuan tā de. Háizimen mōzhe tā de ěrduo, wàngle tòngkǔ, lǎorénmen gēn tā shuōhuà, yì shuō jiù shì bàn ge xiǎoshí.",
+          "it": "Patata è un cane addestrato. Non sa visitare né fare iniezioni, ma non c’è paziente a cui non piaccia. I bambini gli accarezzano le orecchie e dimenticano il dolore; gli anziani gli parlano, anche per mezz’ora."
+        },
+        {
+          "zh": "有一位老人，妻子去世以后，半年没有跟任何人说过话。那天，土豆把头放在他的腿上，安静地看着他。老人的眼泪流了下来，他小声说：“你也想她，对吗？”",
+          "pinyin": "Yǒu yí wèi lǎorén, qīzi qùshì yǐhòu, bàn nián méiyǒu gēn rènhé rén shuōguo huà. Nà tiān, Tǔdòu bǎ tóu fàng zài tā de tuǐ shàng, ānjìng de kànzhe tā. Lǎorén de yǎnlèi liúle xiàlai, tā xiǎoshēng shuō: “Nǐ yě xiǎng tā, duì ma?”",
+          "it": "C’era un anziano che dopo la morte della moglie non aveva parlato con nessuno per sei mesi. Quel giorno Patata gli posò la testa sulle gambe e lo guardò in silenzio. Al vecchio scesero le lacrime e disse piano: «Manca anche a te, vero?»."
+        },
+        {
+          "zh": "护士说，那是她见过的最好的治疗。",
+          "pinyin": "Hùshi shuō, nà shì tā jiànguo de zuì hǎo de zhìliáo.",
+          "it": "L’infermiera dice che è stata la cura migliore che abbia mai visto."
+        }
+      ],
+      "words": [
+        "狗",
+        "病人",
+        "训练",
+        "眼泪",
+        "治疗"
+      ],
+      "grammarIds": [
+        "gram-doppia-negazione"
+      ],
+      "questions": [
+        {
+          "q": "Chi è Patata?",
+          "options": [
+            "Un medico",
+            "Un cane addestrato",
+            "Un bambino ricoverato"
+          ],
+          "answer": "Un cane addestrato",
+          "why": "土豆是一只受过训练的狗 Tǔdòu shì yì zhǐ shòuguo xùnliàn de gǒu."
+        },
+        {
+          "q": "Che cosa era successo all’anziano?",
+          "options": [
+            "Non parlava da mesi dopo la morte della moglie",
+            "Aveva perso il cane",
+            "Non poteva camminare"
+          ],
+          "answer": "Non parlava da mesi dopo la morte della moglie",
+          "why": "半年没有跟任何人说过话 bàn nián méiyǒu gēn rènhé rén shuōguo huà."
+        },
+        {
+          "q": "Perché l’infermiera parla di «cura»?",
+          "options": [
+            "Il cane porta le medicine",
+            "La sua presenza ha aiutato l’uomo ad aprirsi",
+            "L’anziano è uscito dall’ospedale"
+          ],
+          "answer": "La sua presenza ha aiutato l’uomo ad aprirsi",
+          "why": "Il cane non cura nel senso medico: è la sua vicinanza a far parlare l’anziano."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk5-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "便宜的代价",
+        "pinyin": "Piányi de dàijià",
+        "it": "Il prezzo del conveniente"
+      },
+      "paragraphs": [
+        {
+          "zh": "一件衬衫只要二十块，一双鞋只要五十块。看到这样的价格，很多人会忍不住买下来。可是，你有没有想过，为什么能这么便宜？",
+          "pinyin": "Yí jiàn chènshān zhǐyào èrshí kuài, yì shuāng xié zhǐyào wǔshí kuài. Kàndào zhèyàng de jiàgé, hěn duō rén huì rěnbúzhù mǎi xiàlai. Kěshì, nǐ yǒu méiyǒu xiǎngguo, wèishénme néng zhème piányi?",
+          "it": "Una camicia a venti yuan, un paio di scarpe a cinquanta. Davanti a prezzi così molti non resistono e comprano. Ma vi siete mai chiesti perché costino così poco?"
+        },
+        {
+          "zh": "有些工厂为了降低成本，用质量差的材料，从而造成污染，有些工厂让工人每天工作十四个小时，却只给很少的钱。价格低，不是因为没有代价，而是因为代价由别人承担了。",
+          "pinyin": "Yǒuxiē gōngchǎng wèile jiàngdī chéngběn, yòng zhìliàng chà de cáiliào, cóng'ér zàochéng wūrǎn, yǒuxiē gōngchǎng ràng gōngrén měi tiān gōngzuò shísì ge xiǎoshí, què zhǐ gěi hěn shǎo de qián. Jiàgé dī, bú shì yīnwèi méiyǒu dàijià, érshì yīnwèi dàijià yóu biéren chéngdān le.",
+          "it": "Alcune fabbriche, per ridurre i costi, usano materiali scadenti e così inquinano; altre fanno lavorare gli operai quattordici ore al giorno pagandoli pochissimo. Il prezzo è basso non perché non ci sia un costo, ma perché lo paga qualcun altro."
+        },
+        {
+          "zh": "当然，不是所有便宜的东西都不好，也不是贵的就一定好。作为消费者，我们可以少买一点儿，买好一点儿，穿久一点儿。",
+          "pinyin": "Dāngrán, bú shì suǒyǒu piányi de dōngxi dōu bù hǎo, yě bú shì guì de jiù yídìng hǎo. Zuòwéi xiāofèizhě, wǒmen kěyǐ shǎo mǎi yìdiǎnr, mǎi hǎo yìdiǎnr, chuān jiǔ yìdiǎnr.",
+          "it": "Certo, non tutto ciò che costa poco è cattivo e non tutto ciò che è caro è buono. Come consumatori possiamo comprare meno, comprare meglio e usare le cose più a lungo."
+        },
+        {
+          "zh": "下次看到“只要二十块”的时候，可以先问一问自己：我真的需要它吗？",
+          "pinyin": "Xiàcì kàndào “zhǐyào èrshí kuài” de shíhou, kěyǐ xiān wèn yi wen zìjǐ: wǒ zhēnde xūyào tā ma?",
+          "it": "La prossima volta che vedete «solo venti yuan», provate a chiedervi: mi serve davvero?"
+        }
+      ],
+      "words": [
+        "价格",
+        "成本",
+        "质量",
+        "消费者",
+        "便宜"
+      ],
+      "grammarIds": [
+        "gram-conger-yiner"
+      ],
+      "questions": [
+        {
+          "q": "Secondo il testo perché certi prodotti costano così poco?",
+          "options": [
+            "Perché sono vecchi",
+            "Perché qualcun altro ne paga il costo",
+            "Perché lo Stato li sovvenziona"
+          ],
+          "answer": "Perché qualcun altro ne paga il costo",
+          "why": "代价由别人承担了 dàijià yóu biéren chéngdān le."
+        },
+        {
+          "q": "Che cosa consiglia l’autore?",
+          "options": [
+            "Comprare solo cose costose",
+            "Comprare meno e meglio",
+            "Non comprare vestiti"
+          ],
+          "answer": "Comprare meno e meglio",
+          "why": "少买一点儿，买好一点儿，穿久一点儿 shǎo mǎi yìdiǎnr, mǎi hǎo yìdiǎnr, chuān jiǔ yìdiǎnr."
+        },
+        {
+          "q": "Qual è la posizione dell’autore sui prodotti cari?",
+          "options": [
+            "Sono sempre migliori",
+            "Non sono per forza buoni",
+            "Sono sempre una truffa"
+          ],
+          "answer": "Non sono per forza buoni",
+          "why": "也不是贵的就一定好 yě bú shì guì de jiù yídìng hǎo."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk5-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "会讲故事的出租车司机",
+        "pinyin": "Huì jiǎng gùshi de chūzūchē sījī",
+        "it": "Il tassista che racconta storie"
+      },
+      "paragraphs": [
+        {
+          "zh": "我在上海工作的时候，有一次很晚才打车回家。司机问我：“您想听高兴的故事，还是悲伤的故事？”我很吃惊，说：“高兴的吧。”",
+          "pinyin": "Wǒ zài Shànghǎi gōngzuò de shíhou, yǒu yí cì hěn wǎn cái dǎ chē huíjiā. Sījī wèn wǒ: “Nín xiǎng tīng gāoxìng de gùshi, háishi bēishāng de gùshi?” Wǒ hěn chījīng, shuō: “Gāoxìng de ba.”",
+          "it": "Quando lavoravo a Shanghai, una volta presi un taxi a notte fonda. L’autista mi chiese: «Vuole una storia allegra o una triste?». Stupito, risposi: «Allegra»."
+        },
+        {
+          "zh": "他开始讲一个乘客的故事。那位女士上车时一直在哭，因为她刚失去了工作。他没有安慰她，只是说：“我开了二十年车，发现一件事：红灯再长，也会变绿。”她忍不住笑了。",
+          "pinyin": "Tā kāishǐ jiǎng yí ge chéngkè de gùshi. Nà wèi nǚshì shàngchē shí yìzhí zài kū, yīnwèi tā gāng shīqùle gōngzuò. Tā méiyǒu ānwèi tā, zhǐshì shuō: “Wǒ kāile èrshí nián chē, fāxiàn yí jiàn shì: hóng dēng zài cháng, yě huì biàn lǜ.” Tā rěnbúzhù xiào le.",
+          "it": "Cominciò a raccontare di una passeggera. La signora piangeva da quando era salita, perché aveva appena perso il lavoro. Lui non la consolò, disse solo: «In vent’anni di guida ho scoperto una cosa: per quanto sia lungo il rosso, prima o poi diventa verde». Lei non riuscì a non ridere."
+        },
+        {
+          "zh": "“一年后，”他接着说，“她又坐上了我的车。她说自己开了一家小公司，公司的名字就叫绿灯。”",
+          "pinyin": "“Yì nián hòu,” tā jiēzhe shuō, “tā yòu zuò shàng le wǒ de chē. Tā shuō zìjǐ kāile yì jiā xiǎo gōngsī, gōngsī de míngzi jiù jiào lǜ dēng.”",
+          "it": "«Un anno dopo», proseguì, «è risalita sul mio taxi. Mi ha detto che aveva aperto una piccola azienda. E l’ha chiamata Luce Verde.»"
+        },
+        {
+          "zh": "下车的时候，我问他：“那悲伤的故事呢？”他笑着说：“悲伤的是，她再也不用坐我的车了，她自己买车了。”",
+          "pinyin": "Xiàchē de shíhou, wǒ wèn tā: “Nà bēishāng de gùshi ne?” Tā xiàozhe shuō: “Bēishāng de shì, tā zàiyě búyòng zuò wǒ de chē le, tā zìjǐ mǎi chē le.”",
+          "it": "Scendendo gli chiesi: «E la storia triste?». Rispose ridendo: «Quella triste è che non prende più il mio taxi: si è comprata la macchina»."
+        }
+      ],
+      "words": [
+        "司机",
+        "出租车",
+        "故事",
+        "乘客",
+        "悲伤"
+      ],
+      "grammarIds": [
+        "gram-jishi-ye"
+      ],
+      "questions": [
+        {
+          "q": "Perché la passeggera piangeva?",
+          "options": [
+            "Aveva perso il lavoro",
+            "Si era persa",
+            "Aveva litigato con il marito"
+          ],
+          "answer": "Aveva perso il lavoro",
+          "why": "她刚失去了工作 tā gāng shīqùle gōngzuò."
+        },
+        {
+          "q": "Che cosa voleva dire l’autista con la frase sul semaforo?",
+          "options": [
+            "Che il traffico è inevitabile",
+            "Che i momenti difficili passano",
+            "Che bisogna rispettare le regole"
+          ],
+          "answer": "Che i momenti difficili passano",
+          "why": "红灯再长，也会变绿 hóng dēng zài cháng, yě huì biàn lǜ."
+        },
+        {
+          "q": "Perché la storia «triste» fa sorridere?",
+          "options": [
+            "È triste solo per l’autista, che ha perso una cliente",
+            "La donna è di nuovo disoccupata",
+            "L’autista si è ammalato"
+          ],
+          "answer": "È triste solo per l’autista, che ha perso una cliente",
+          "why": "她自己买车了 tā zìjǐ mǎi chē le: in realtà è un’altra buona notizia."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk5-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "一分钟的沉默",
+        "pinyin": "Yì fēnzhōng de chénmò",
+        "it": "Un minuto di silenzio"
+      },
+      "paragraphs": [
+        {
+          "zh": "我们公司开会的时候总是很热闹。一个人还没说完，别人就开始说了。明明大家都在讨论，却没有人在听。",
+          "pinyin": "Wǒmen gōngsī kāihuì de shíhou zǒngshì hěn rènao. Yí ge rén hái méi shuō wán, biéren jiù kāishǐ shuō le. Míngmíng dàjiā dōu zài tǎolùn, què méiyǒu rén zài tīng.",
+          "it": "Le riunioni della nostra azienda erano sempre animate. Uno non aveva ancora finito e un altro già cominciava. Era evidente che tutti discutevano, eppure nessuno ascoltava."
+        },
+        {
+          "zh": "新来的主管提出一个奇怪的规则：每个人发言以后，所有人必须沉默一分钟。第一次实行的时候，大家都觉得那一分钟特别漫长，有人看手表，有人偷偷笑。",
+          "pinyin": "Xīn lái de zhǔguǎn tíchū yí ge qíguài de guīzé: měi ge rén fāyán yǐhòu, suǒyǒu rén bìxū chénmò yì fēnzhōng. Dì-yī cì shíxíng de shíhou, dàjiā dōu juéde nà yì fēnzhōng tèbié màncháng, yǒurén kàn shǒubiǎo, yǒurén tōutōu xiào.",
+          "it": "La nuova responsabile propose una regola bizzarra: dopo ogni intervento, un minuto di silenzio per tutti. La prima volta quel minuto sembrò lunghissimo: chi guardava l’orologio, chi ridacchiava di nascosto."
+        },
+        {
+          "zh": "可是几周以后，变化出现了。因为有时间思考，大家的回答越来越有深度，吵架也少了。最让人吃惊的是，会议的时间不但没有变长，反而短了一半。",
+          "pinyin": "Kěshì jǐ zhōu yǐhòu, biànhuà chūxiàn le. Yīnwèi yǒu shíjiān sīkǎo, dàjiā de huídá yuè lái yuè yǒu shēndù, chǎojià yě shǎo le. Zuì ràng rén chījīng de shì, huìyì de shíjiān búdàn méiyǒu biàn cháng, fǎn'ér duǎnle yíbàn.",
+          "it": "Ma dopo qualche settimana qualcosa cambiò. Con il tempo di riflettere le risposte erano sempre più profonde e si litigava di meno. La cosa più sorprendente è che le riunioni non si allungarono, anzi, si dimezzarono."
+        },
+        {
+          "zh": "主管说：“会说话的人很多，会听的人很少。沉默不是没有话说，而是给别人的话一点儿空间。”",
+          "pinyin": "Zhǔguǎn shuō: “Huì shuōhuà de rén hěn duō, huì tīng de rén hěn shǎo. Chénmò bú shì méiyǒu huà shuō, érshì gěi biéren de huà yìdiǎnr kōngjiān.”",
+          "it": "La responsabile disse: «Chi sa parlare è tanta gente, chi sa ascoltare è poca. Il silenzio non è non avere niente da dire: è dare un po’ di spazio alle parole degli altri»."
+        }
+      ],
+      "words": [
+        "沉默",
+        "会议",
+        "发言",
+        "规则",
+        "思考"
+      ],
+      "grammarIds": [
+        "gram-mingming-que"
+      ],
+      "questions": [
+        {
+          "q": "Qual era il problema delle riunioni?",
+          "options": [
+            "Erano noiose",
+            "Nessuno ascoltava",
+            "Mancavano le persone"
+          ],
+          "answer": "Nessuno ascoltava",
+          "why": "却没有人在听 què méiyǒu rén zài tīng."
+        },
+        {
+          "q": "Che regola introduce la responsabile?",
+          "options": [
+            "Un minuto di silenzio dopo ogni intervento",
+            "Riunioni di un minuto",
+            "Parlare uno alla volta per dieci minuti"
+          ],
+          "answer": "Un minuto di silenzio dopo ogni intervento",
+          "why": "每个人发言以后，所有人必须沉默一分钟 měi ge rén fāyán yǐhòu, suǒyǒu rén bìxū chénmò yì fēnzhōng."
+        },
+        {
+          "q": "Che risultato inatteso ha avuto?",
+          "options": [
+            "Le riunioni sono durate la metà",
+            "Nessuno parlava più",
+            "Le riunioni si sono allungate"
+          ],
+          "answer": "Le riunioni sono durate la metà",
+          "why": "会议的时间不但没有变长，反而短了一半 huìyì de shíjiān búdàn méiyǒu biàn cháng, fǎn'ér duǎnle yíbàn."
+        }
+      ]
+    },
+    {
+      "id": "txt-hsk5-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "zh": "胡同儿里的清晨",
+        "pinyin": "Hútòngr lǐ de qīngchén",
+        "it": "Mattina in un hutong"
+      },
+      "paragraphs": [
+        {
+          "zh": "清晨五点半，北京还没完全醒，这条三百米长的胡同儿已经热闹起来了。第一个出来的是卖早饭的老李，他的小车一响，大家就知道该起床了。",
+          "pinyin": "Qīngchén wǔ diǎn bàn, Běijīng hái méi wánquán xǐng, zhè tiáo sānbǎi mǐ cháng de hútòngr yǐjīng rènao qǐlai le. Dì-yī ge chūlái de shì mài zǎofàn de lǎo Lǐ, tā de xiǎo chē yì xiǎng, dàjiā jiù zhīdào gāi qǐchuáng le.",
+          "it": "Alle cinque e mezza Pechino non è ancora del tutto sveglia, ma questo hutong di trecento metri è già in movimento. Il primo a comparire è il vecchio Li, che vende colazioni: quando si sente il suo carretto, tutti sanno che è ora di alzarsi."
+        },
+        {
+          "zh": "六点，大爷们带着小鸟去公园，大妈们站在门口谈昨天的新闻。孩子们带着书包从她们身边跑过去，总会听到一句：“慢一点儿，别摔倒！”",
+          "pinyin": "Liù diǎn, dàyemen dàizhe xiǎo niǎo qù gōngyuán, dàmāmen zhàn zài ménkǒu tán zuótiān de xīnwén. Háizimen dàizhe shūbāo cóng tāmen shēnbiān pǎo guòqù, zǒng huì tīngdào yí jù: “Màn yìdiǎnr, bié shuāidǎo!”",
+          "it": "Alle sei i vecchietti vanno al parco con i loro uccellini e le signore, sulla porta, commentano le notizie del giorno prima. I bambini con lo zaino sfrecciano accanto a loro e si sentono immancabilmente dire: «Più piano, non cadere!»."
+        },
+        {
+          "zh": "我在这里住了三年。胡同儿的房子又旧又小，冬天还特别冷，但是谁家做了好吃的，都会给邻居送一盘。",
+          "pinyin": "Wǒ zài zhèlǐ zhùle sān nián. Hútòngr de fángzi yòu jiù yòu xiǎo, dōngtiān hái tèbié lěng, dànshì shéi jiā zuòle hǎochī de, dōu huì gěi línjū sòng yì pán.",
+          "it": "Ho vissuto qui tre anni. Le case dell’hutong sono vecchie, piccole e d’inverno gelide, ma chi cucina qualcosa di buono ne porta sempre un piatto ai vicini."
+        },
+        {
+          "zh": "后来我搬进了大楼，电梯又快又安静。只是，再也没有人对我说：“慢一点儿，别摔倒。”",
+          "pinyin": "Hòulái wǒ bān jìnle dàlóu, diàntī yòu kuài yòu ānjìng. Zhǐshì, zàiyě méiyǒu rén duì wǒ shuō: “Màn yìdiǎnr, bié shuāidǎo.”",
+          "it": "Poi mi sono trasferito in un palazzo. L’ascensore è veloce e silenzioso. Solo che nessuno mi dice più: «Più piano, non cadere»."
+        }
+      ],
+      "words": [
+        "胡同儿",
+        "清晨",
+        "邻居",
+        "电梯",
+        "摔倒"
+      ],
+      "grammarIds": [
+        "gram-zaiye-bu"
+      ],
+      "questions": [
+        {
+          "q": "Che cosa segnala l’ora di alzarsi?",
+          "options": [
+            "Il carretto delle colazioni",
+            "Il canto degli uccelli",
+            "La sveglia dei vicini"
+          ],
+          "answer": "Il carretto delle colazioni",
+          "why": "他的小车一响，大家就知道该起床了 tā de xiǎo chē yì xiǎng, dàjiā jiù zhīdào gāi qǐchuáng le."
+        },
+        {
+          "q": "Quali sono i difetti dell’hutong?",
+          "options": [
+            "È pericoloso",
+            "Le case sono vecchie, piccole e fredde",
+            "È lontano dal centro"
+          ],
+          "answer": "Le case sono vecchie, piccole e fredde",
+          "why": "房子又旧又小，冬天还特别冷 fángzi yòu jiù yòu xiǎo, dōngtiān hái tèbié lěng."
+        },
+        {
+          "q": "Che cosa manca a chi racconta nel nuovo palazzo?",
+          "options": [
+            "L’ascensore",
+            "Il silenzio",
+            "Il calore dei vicini"
+          ],
+          "answer": "Il calore dei vicini",
+          "why": "La frase finale, 再也没有人对我说 zàiyě méiyǒu rén duì wǒ shuō, dice la nostalgia per i vicini."
+        }
+      ]
+    }
+  ]
+}

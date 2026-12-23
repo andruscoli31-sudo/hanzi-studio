@@ -1,6 +1,6 @@
 {
   "schema": "hanzi-studio/catalogo-manifest@1",
-  "version": "f59cf429aee6",
+  "version": "f156aec93b3e",
   "files": [
     {
       "path": "dialoghi/dialoghi-hsk1-01.json",
@@ -31,6 +31,13 @@
       "sha256": "9c4ad15f37fdde81689d063ee682c28a29ac01b3a4d8e88d5c6be4730d00f819"
     },
     {
+      "path": "dialoghi/dialoghi-hsk5-01.json",
+      "type": "dialoghi",
+      "level": 5,
+      "count": 8,
+      "sha256": "3cdfc153ca9b98c81492b354c9eb81fb22f3fe9a744fc92d93b9a9ff7a60bb5f"
+    },
+    {
       "path": "errori/errori-hsk1-01.json",
       "type": "errori",
       "level": 1,
@@ -57,6 +64,13 @@
       "level": 4,
       "count": 20,
       "sha256": "3fcf0c65202972eec1001e9a74796ba45e0a43491da87158822d11a29b7a0bc9"
+    },
+    {
+      "path": "errori/errori-hsk5-01.json",
+      "type": "errori",
+      "level": 5,
+      "count": 20,
+      "sha256": "8a134d35634e76af16cbd4a3a2c94c29aff7d0271a1db106ee8d6358543584d9"
     },
     {
       "path": "frasi/frasi-hsk1-01.json",
@@ -210,7 +224,7 @@
       "type": "frasi",
       "level": 5,
       "count": 300,
-      "sha256": "a9d219f040ebfb807e9106c8618902a2a1a51afe855cf06aa610f624ee36b283"
+      "sha256": "5328578109bf6ff2acfb6235514636253291119e18c5b11eb10b1341f5917e02"
     },
     {
       "path": "frasi/frasi-hsk5-02.json",
@@ -224,7 +238,7 @@
       "type": "frasi",
       "level": 5,
       "count": 300,
-      "sha256": "9a4a92f9a3ee2a4eb6efc50a36739f5a705c21bd9fdf59be3e8126fbacbcda86"
+      "sha256": "42a39b93abb1a03bc62ff793f09b305c8c594a4b9994ed73ef390ae22c09aa34"
     },
     {
       "path": "frasi/frasi-hsk5-04.json",
@@ -237,8 +251,22 @@
       "path": "frasi/frasi-hsk5-05.json",
       "type": "frasi",
       "level": 5,
-      "count": 157,
-      "sha256": "c7f18c100f517fe656fcb76baf1f6a373ee84a257a648a371ffef70e981a4f77"
+      "count": 300,
+      "sha256": "a4afce5656fb0b90ef611d03f13193a60897e6a57d0a75b2b887ee7728caebd4"
+    },
+    {
+      "path": "frasi/frasi-hsk5-06.json",
+      "type": "frasi",
+      "level": 5,
+      "count": 300,
+      "sha256": "ed966fe9c0547de736efb8ccb041e2a5673cfd3ae074830449d743c81350768b"
+    },
+    {
+      "path": "frasi/frasi-hsk5-07.json",
+      "type": "frasi",
+      "level": 5,
+      "count": 277,
+      "sha256": "af15ec6558ea31dec5feecb4e05ddb63077ce3556147c231ef7be75ab92a01dc"
     },
     {
       "path": "grammatica/grammatica-hsk1-01.json",
@@ -267,6 +295,13 @@
       "level": 4,
       "count": 11,
       "sha256": "26475988b371c678099e06f5867c679206bacda566f6740582774619b15f8e83"
+    },
+    {
+      "path": "grammatica/grammatica-hsk5-01.json",
+      "type": "grammatica",
+      "level": 5,
+      "count": 10,
+      "sha256": "d72b87d51a02b2b7be306212ee5ba8fcc3d3f5a67e4cd47a14bc4d41ff5fb045"
     },
     {
       "path": "lemmi/lemmi-hsk1-01.json",
@@ -371,14 +406,21 @@
       "type": "lemmi",
       "level": 5,
       "count": 300,
-      "sha256": "ee8cffda6088aa331d7b245ed73425c42c784ad4b4447045fe0cf188f72851ad"
+      "sha256": "ebd407409ac6f314bf8fb3f05c9f6d7da297dc70b03edfc49944f70927c8a12b"
     },
     {
       "path": "lemmi/lemmi-hsk5-03.json",
       "type": "lemmi",
       "level": 5,
-      "count": 93,
-      "sha256": "245ad069f3526c301e378330b54add55342be6af9876445d7451a3820acfc8ca"
+      "count": 300,
+      "sha256": "c3ecb4586eca850ae348cfa559b7a24dce76ec984a4fd0bd109b99abec4d7e1c"
+    },
+    {
+      "path": "lemmi/lemmi-hsk5-04.json",
+      "type": "lemmi",
+      "level": 5,
+      "count": 159,
+      "sha256": "3aef6350651693567d14d524996ba17349c5bc0528900754fb06a22f4b2b25d9"
     },
     {
       "path": "testi/testi-hsk1-01.json",
@@ -407,6 +449,13 @@
       "level": 4,
       "count": 6,
       "sha256": "19a23c1827eab23e4fefe13c08c54ccfdff2d48dc9d32d8d609b8e3a6620fc9c"
+    },
+    {
+      "path": "testi/testi-hsk5-01.json",
+      "type": "testi",
+      "level": 5,
+      "count": 6,
+      "sha256": "49f4d95590832b7a5f2f3e07a2d8354f386da31e2a4aa785e22fdefecd830c4f"
     }
   ]
 }
