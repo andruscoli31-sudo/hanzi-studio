@@ -116,8 +116,12 @@ function toUnits(word: string): Unit[] | null {
   return units;
 }
 
-/** Divide una parola in sillabe, preferendo le più lunghe e tornando indietro se serve. */
-function segment(units: Unit[], start: number): Syllable[] | null {
+/**
+ * Divide una parola in sillabe, preferendo le più lunghe e tornando indietro se serve. Con `strict` una sillaba
+ * interna non può iniziare per vocale né essere una nasale sola: l'ortografia vuole l'apostrofo (nǚ'ér), quindi
+ * kěnéng è kě + néng e non kěn + éng. Dopo un tono scritto in cifre il confine è già chiaro.
+ */
+function segment(units: Unit[], start: number, strict: boolean): Syllable[] | null {
   if (start === units.length) return [];
   if (units[start].digit) return null;
   const maxLen = Math.min(MAX_SYLLABLE_LENGTH, units.length - start);
@@ -126,6 +130,13 @@ function segment(units: Unit[], start: number): Syllable[] | null {
     if (slice.some((u) => u.digit)) continue;
     const base = slice.map((u) => u.ch).join('');
     if (!SYLLABLES.has(base)) continue;
+    if (
+      strict &&
+      start > 0 &&
+      !units[start - 1].digit &&
+      /^([aeo]|h?ng?$|h?m$)/.test(base)
+    )
+      continue;
     const marks = slice.filter((u) => u.tone !== null);
     if (marks.length > 1) continue;
     let tone: Tone | null = marks.length ? marks[0].tone : null;
@@ -137,7 +148,7 @@ function segment(units: Unit[], start: number): Syllable[] | null {
       next += 1;
     }
     if (base === 'r' && tone !== null) continue; // l'erhua non ha tono
-    const rest = segment(units, next);
+    const rest = segment(units, next, strict);
     if (rest) return [{ kind: 'syllable', base, tone, upper: slice[0].upper }, ...rest];
   }
   return null;
@@ -178,7 +189,10 @@ export function parsePinyin(input: string): ParsedPinyin {
       continue;
     }
     const units = toUnits(m[0]!);
-    const syllables = units ? segment(units, 0) : null;
+    // Senza apostrofo (nǚér) la divisione stretta può non esistere: allora vale quella libera.
+    const syllables = units
+      ? (segment(units, 0, true) ?? segment(units, 0, false))
+      : null;
     if (!syllables) {
       valid = false;
       tokens.push({ kind: 'separator', text: m[0]!.normalize('NFC') });

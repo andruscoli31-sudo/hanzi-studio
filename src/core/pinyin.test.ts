@@ -160,3 +160,20 @@ describe('pinyinPlain e pinyinMatcher', () => {
     expect(pinyinMatcher('  ')).toBeNull();
   });
 });
+
+describe('divisione in sillabe', () => {
+  it.each([
+    ['kěnéng', 'ke3neng2'],
+    ['gānggang', 'gang1gang5'],
+    ['bàngōngshì', 'ban4gong1shi4'],
+    ['dàngāo', 'dan4gao1'],
+    ['shēngāo', 'shen1gao1'],
+    ["nǚ'ér", 'nv3er2'],
+    ['nǚér', 'nv3er2'],
+    ["Xī'ān", 'Xi1an1'],
+    ['xi1an1', 'xi1an1'],
+    ['yìdiǎnr', 'yi4dian3r'],
+  ])('%s → %s', (input, out) => {
+    expect(pinyinToNumeric(input)).toBe(out);
+  });
+});
