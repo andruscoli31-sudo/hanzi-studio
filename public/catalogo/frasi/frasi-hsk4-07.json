@@ -1,0 +1,131 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "frasi",
+  "level": 4,
+  "items": [
+    {
+      "id": "fra-hsk4-1801",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "下个月我就要毕业了。",
+      "pinyin": "Xià ge yuè wǒ jiù yào bìyè le.",
+      "it": "Il mese prossimo mi laureo.",
+      "words": [
+        "下个月",
+        "毕业"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-1802",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "他从来不买名牌儿。",
+      "pinyin": "Tā cónglái bù mǎi míngpáir.",
+      "it": "Non compra mai prodotti di marca.",
+      "words": [
+        "名牌儿"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-1803",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "你有微信吗？",
+      "pinyin": "Nǐ yǒu Wēixìn ma?",
+      "it": "Hai WeChat?",
+      "words": [
+        "微信"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-1804",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "吃饱了才有劲儿干活儿。",
+      "pinyin": "Chī bǎo le cái yǒujìnr gànhuór.",
+      "it": "A pancia piena si ha la forza di lavorare.",
+      "words": [
+        "有劲儿",
+        "干活儿"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-1805",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "真没想到你也在这儿！",
+      "pinyin": "Zhēn méi xiǎngdào nǐ yě zài zhèr!",
+      "it": "Non mi aspettavo proprio di trovarti qui!",
+      "words": [
+        "没想到"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-1806",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "我没想到考试这么难。",
+      "pinyin": "Wǒ méi xiǎngdào kǎoshì zhème nán.",
+      "it": "Non mi aspettavo che l’esame fosse così difficile.",
+      "words": [
+        "没想到",
+        "考试"
+      ],
+      "grammarIds": []
+    },
+    {
+      "id": "fra-hsk4-1807",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "zh": "今天外面既打雷又下雨。",
+      "pinyin": "Jīntiān wàimiàn jì dǎléi yòu xiàyǔ.",
+      "it": "Oggi fuori tuona e piove.",
+      "words": [
+        "既",
+        "打雷",
+        "下雨"
+      ],
+      "grammarIds": []
+    }
+  ]
+}

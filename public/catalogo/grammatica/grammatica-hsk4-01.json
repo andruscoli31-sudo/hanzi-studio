@@ -164,6 +164,1508 @@
           }
         ]
       }
+    },
+    {
+      "id": "gram-buguan-dou",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "不管 bùguǎn / 无论 wúlùn…都 dōu…: «qualunque cosa, comunque»"
+      },
+      "pattern": "不管 / 无论 + domanda，S + 都 / 也 + verbo",
+      "patternPinyin": "bùguǎn / wúlùn + domanda, S + dōu / yě + V",
+      "explanation": {
+        "it": "La prima parte lascia aperta ogni possibilità, la seconda dice che il risultato non cambia. Dopo 不管 bùguǎn o 无论 wúlùn serve sempre una forma aperta: una parola interrogativa, un’alternativa o 多 duō + aggettivo."
+      },
+      "conditions": [
+        {
+          "it": "Forme possibili: 不管谁 bùguǎn shéi, 不管去不去 bùguǎn qù bu qù, 不管多贵 bùguǎn duō guì."
+        },
+        {
+          "it": "Nella seconda parte c’è quasi sempre 都 dōu o 也 yě, dopo il soggetto."
+        },
+        {
+          "it": "不管 bùguǎn è colloquiale; davanti a 是否 shìfǒu si preferisce 无论 wúlùn."
+        }
+      ],
+      "register": {
+        "it": "不管 bùguǎn colloquiale, 无论 wúlùn più formale."
+      },
+      "examples": [
+        {
+          "zh": "不管天气怎么样，他都去跑步。",
+          "pinyin": "Bùguǎn tiānqì zěnmeyàng, tā dōu qù pǎobù.",
+          "tr": {
+            "it": "Con qualsiasi tempo va a correre."
+          }
+        },
+        {
+          "zh": "无论你同意不同意，我都要去。",
+          "pinyin": "Wúlùn nǐ tóngyì bu tóngyì, wǒ dōu yào qù.",
+          "tr": {
+            "it": "Che tu sia d’accordo o no, io ci vado."
+          }
+        },
+        {
+          "zh": "不管多忙，她也给妈妈打电话。",
+          "pinyin": "Bùguǎn duō máng, tā yě gěi māma dǎ diànhuà.",
+          "tr": {
+            "it": "Per quanto sia occupata, telefona alla mamma."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "不管很贵，我都买。",
+          "wrongPinyin": "Bùguǎn hěn guì, wǒ dōu mǎi.",
+          "right": "不管多贵，我都买。",
+          "rightPinyin": "Bùguǎn duō guì, wǒ dōu mǎi.",
+          "note": {
+            "it": "很 hěn chiude la frase su un solo grado: serve la forma aperta 多 duō."
+          }
+        },
+        {
+          "wrong": "无论下雨，我们都去。",
+          "wrongPinyin": "Wúlùn xiàyǔ, wǒmen dōu qù.",
+          "right": "无论下雨不下雨，我们都去。",
+          "rightPinyin": "Wúlùn xiàyǔ bu xiàyǔ, wǒmen dōu qù.",
+          "note": {
+            "it": "Serve un’alternativa; con un fatto solo si usa 虽然 suīrán o 就是 jiùshì."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Anche se è caro» e «per quanto sia caro» in italiano sono vicini; in cinese il primo è 虽然 suīrán, il secondo 不管多 bùguǎn duō."
+      },
+      "words": [
+        "不管",
+        "无论"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "不管谁来，我们都欢迎。",
+            "pinyin": "Bùguǎn shéi lái, wǒmen dōu huānyíng.",
+            "correct": true
+          },
+          {
+            "zh": "不管他来，我们都欢迎。",
+            "pinyin": "Bùguǎn tā lái, wǒmen dōu huānyíng.",
+            "correct": false
+          },
+          {
+            "zh": "不管谁来，都我们欢迎。",
+            "pinyin": "Bùguǎn shéi lái, dōu wǒmen huānyíng.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "无论",
+          "遇到",
+          "什么",
+          "困难",
+          "他",
+          "都",
+          "不",
+          "着急"
+        ],
+        "answers": [
+          "无论遇到什么困难他都不着急"
+        ],
+        "pinyin": "Wúlùn yùdào shénme kùnnan, tā dōu bù zháojí."
+      },
+      "translation": {
+        "source": {
+          "it": "Per quanto sia difficile, voglio imparare il cinese."
+        },
+        "answers": [
+          "不管多难我都要学汉语",
+          "无论多难我都要学汉语",
+          "不管多难我也要学汉语",
+          "无论多难我也要学汉语",
+          "不管多难我都想学汉语",
+          "无论多难我都想学汉语",
+          "不管多难我都要学好汉语",
+          "无论多难我都要学好汉语"
+        ],
+        "pinyin": "Bùguǎn duō nán, wǒ dōu yào xué Hànyǔ."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ una cosa che fai ogni giorno, qualunque cosa succeda."
+        },
+        "required": [
+          [
+            "不管",
+            "无论"
+          ],
+          [
+            "都",
+            "也"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Dopo 不管 bùguǎn c’è una forma aperta."
+          },
+          {
+            "it": "都 dōu o 也 yě è dopo il soggetto."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-bushi-ershi",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "不是 bú shì…而是 érshì…: «non… ma»"
+      },
+      "pattern": "不是 A，而是 B",
+      "patternPinyin": "bú shì A, érshì B",
+      "explanation": {
+        "it": "Si corregge un’idea: si nega A e si afferma B. A e B hanno la stessa forma: due nomi, due verbi o due frasi."
+      },
+      "conditions": [
+        {
+          "it": "A e B si escludono: per «non solo… ma anche» si usa 不但 búdàn…而且 érqiě…."
+        },
+        {
+          "it": "Da non confondere con 不是 bú shì…就是 jiùshì…, «o A o B»."
+        },
+        {
+          "it": "Se il soggetto è diverso nelle due parti, 不是 bú shì e 而是 érshì vanno davanti ai soggetti."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "他不是老师，而是学生。",
+          "pinyin": "Tā bú shì lǎoshī, érshì xuésheng.",
+          "tr": {
+            "it": "Non è un insegnante, è uno studente."
+          }
+        },
+        {
+          "zh": "我不是不想去，而是没有钱。",
+          "pinyin": "Wǒ bú shì bù xiǎng qù, érshì méiyǒu qián.",
+          "tr": {
+            "it": "Non è che non voglia andare, è che non ho soldi."
+          }
+        },
+        {
+          "zh": "不是我不帮你，而是我真的没办法。",
+          "pinyin": "Bú shì wǒ bù bāng nǐ, érshì wǒ zhēnde méi bànfǎ.",
+          "tr": {
+            "it": "Non è che non ti aiuti, è che davvero non posso."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "他不是累，但是生病了。",
+          "wrongPinyin": "Tā bú shì lèi, dànshì shēngbìng le.",
+          "right": "他不是累，而是生病了。",
+          "rightPinyin": "Tā bú shì lèi, érshì shēngbìng le.",
+          "note": {
+            "it": "Dopo una negazione che corregge, «ma» è 而是 érshì, non 但是 dànshì."
+          }
+        },
+        {
+          "wrong": "这不是你的错，就是我的错。",
+          "wrongPinyin": "Zhè bú shì nǐ de cuò, jiùshì wǒ de cuò.",
+          "right": "这不是你的错，而是我的错。",
+          "rightPinyin": "Zhè bú shì nǐ de cuò, érshì wǒ de cuò.",
+          "note": {
+            "it": "Con 就是 jiùshì la frase significa «o è colpa tua o è colpa mia»."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano usa «ma» sia per correggere sia per opporre: il cinese distingue 而是 érshì da 但是 dànshì."
+      },
+      "words": [
+        "而是"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "问题不是钱，而是时间。",
+            "pinyin": "Wèntí bú shì qián, érshì shíjiān.",
+            "correct": true
+          },
+          {
+            "zh": "问题不是钱，但是时间。",
+            "pinyin": "Wèntí bú shì qián, dànshì shíjiān.",
+            "correct": false
+          },
+          {
+            "zh": "问题是不钱，而是时间。",
+            "pinyin": "Wèntí shì bù qián, érshì shíjiān.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "不",
+          "是",
+          "生气",
+          "而是",
+          "担心",
+          "你"
+        ],
+        "answers": [
+          "我不是生气而是担心你"
+        ],
+        "pinyin": "Wǒ bú shì shēngqì, érshì dānxīn nǐ."
+      },
+      "translation": {
+        "source": {
+          "it": "Non è un regalo, è un premio."
+        },
+        "answers": [
+          "这不是礼物而是奖",
+          "这不是礼物而是奖金",
+          "它不是礼物而是奖"
+        ],
+        "pinyin": "Zhè bú shì lǐwù, érshì jiǎng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Correggi un’idea sbagliata che molti hanno del tuo paese."
+        },
+        "required": [
+          [
+            "不是"
+          ],
+          [
+            "而是"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "A e B hanno la stessa forma."
+          },
+          {
+            "it": "B sostituisce A, non si aggiunge."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-ji-you",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "既 jì…又 yòu / 也 yě…: «sia… sia»"
+      },
+      "pattern": "S + 既 + A + 又 / 也 + B",
+      "patternPinyin": "S + jì + A + yòu / yě + B",
+      "explanation": {
+        "it": "Allo stesso soggetto si attribuiscono due qualità o due azioni insieme. È vicino a 又 yòu…又 yòu…, ma più ordinato e un po’ più formale."
+      },
+      "conditions": [
+        {
+          "it": "Il soggetto è uno solo e viene prima di 既 jì."
+        },
+        {
+          "it": "A e B hanno una struttura simile: due aggettivi o due verbi."
+        },
+        {
+          "it": "Con 也 yě la seconda parte suona come un’aggiunta; con 又 yòu le due parti hanno lo stesso peso."
+        }
+      ],
+      "register": {
+        "it": "Un po’ più formale di 又 yòu…又 yòu…."
+      },
+      "examples": [
+        {
+          "zh": "这家饭馆既便宜又干净。",
+          "pinyin": "Zhè jiā fànguǎn jì piányi yòu gānjìng.",
+          "tr": {
+            "it": "Questo ristorante è sia economico sia pulito."
+          }
+        },
+        {
+          "zh": "她既会说英语，也会说汉语。",
+          "pinyin": "Tā jì huì shuō Yīngyǔ, yě huì shuō Hànyǔ.",
+          "tr": {
+            "it": "Sa parlare sia l’inglese sia il cinese."
+          }
+        },
+        {
+          "zh": "他既不抽烟，也不喝酒。",
+          "pinyin": "Tā jì bù chōuyān, yě bù hē jiǔ.",
+          "tr": {
+            "it": "Non fuma e non beve."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "既我喜欢唱歌，又喜欢跳舞。",
+          "wrongPinyin": "Jì wǒ xǐhuan chànggē, yòu xǐhuan tiàowǔ.",
+          "right": "我既喜欢唱歌，又喜欢跳舞。",
+          "rightPinyin": "Wǒ jì xǐhuan chànggē, yòu xǐhuan tiàowǔ.",
+          "note": {
+            "it": "Il soggetto precede 既 jì."
+          }
+        },
+        {
+          "wrong": "既他又我都去。",
+          "wrongPinyin": "Jì tā yòu wǒ dōu qù.",
+          "right": "他和我都去。",
+          "rightPinyin": "Tā hé wǒ dōu qù.",
+          "note": {
+            "it": "既 jì…又 yòu… unisce qualità o azioni, non soggetti."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Sia Marco sia Anna» unisce due persone: in cinese lì si usa 和 hé…都 dōu."
+      },
+      "words": [
+        "既",
+        "又"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "这种方法既简单又有效。",
+            "pinyin": "Zhè zhǒng fāngfǎ jì jiǎndān yòu yǒuxiào.",
+            "correct": true
+          },
+          {
+            "zh": "既这种方法简单又有效。",
+            "pinyin": "Jì zhè zhǒng fāngfǎ jiǎndān yòu yǒuxiào.",
+            "correct": false
+          },
+          {
+            "zh": "这种方法既简单和有效。",
+            "pinyin": "Zhè zhǒng fāngfǎ jì jiǎndān hé yǒuxiào.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "她",
+          "既",
+          "能干",
+          "又",
+          "努力"
+        ],
+        "answers": [
+          "她既能干又努力"
+        ],
+        "pinyin": "Tā jì nénggàn yòu nǔlì."
+      },
+      "translation": {
+        "source": {
+          "it": "Questa stanza è sia grande sia confortevole."
+        },
+        "answers": [
+          "这个房间既大又舒适",
+          "这个房间又大又舒适",
+          "这间屋子既大又舒适",
+          "这间屋子又大又舒适",
+          "这个房间既大又舒服",
+          "这个房间又大又舒服"
+        ],
+        "pinyin": "Zhège fángjiān jì dà yòu shūshì."
+      },
+      "production": {
+        "prompt": {
+          "it": "Descrivi una persona che ammiri con due qualità."
+        },
+        "required": [
+          [
+            "既"
+          ],
+          [
+            "又",
+            "也"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il soggetto è prima di 既 jì."
+          },
+          {
+            "it": "Le due parti hanno la stessa struttura."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-napa",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "哪怕 nǎpà…也 yě / 都 dōu…: «anche se, perfino se»"
+      },
+      "pattern": "哪怕 + ipotesi estrema，S + 也 / 都 + verbo",
+      "patternPinyin": "nǎpà + ipotesi estrema, S + yě / dōu + V",
+      "explanation": {
+        "it": "哪怕 nǎpà presenta un caso limite, spesso solo immaginato, e afferma che il risultato resta uguale. 虽然 suīrán invece presenta un fatto vero."
+      },
+      "conditions": [
+        {
+          "it": "La seconda parte contiene 也 yě o 都 dōu."
+        },
+        {
+          "it": "Dopo 哪怕 nǎpà può esserci anche solo una quantità minima: 哪怕一分钟 nǎpà yì fēnzhōng."
+        },
+        {
+          "it": "La frase con 哪怕 nǎpà può venire anche per seconda: 我要试一试，哪怕失败 wǒ yào shì yi shì, nǎpà shībài."
+        }
+      ],
+      "register": {
+        "it": "Colloquiale."
+      },
+      "examples": [
+        {
+          "zh": "哪怕明天下大雪，我也要去。",
+          "pinyin": "Nǎpà míngtiān xià dà xuě, wǒ yě yào qù.",
+          "tr": {
+            "it": "Anche se domani nevicasse forte, ci andrei."
+          }
+        },
+        {
+          "zh": "哪怕只有一个人来，我们也开始。",
+          "pinyin": "Nǎpà zhǐ yǒu yí ge rén lái, wǒmen yě kāishǐ.",
+          "tr": {
+            "it": "Anche se venisse una sola persona, cominceremmo."
+          }
+        },
+        {
+          "zh": "他哪怕一分钟都不休息。",
+          "pinyin": "Tā nǎpà yì fēnzhōng dōu bù xiūxi.",
+          "tr": {
+            "it": "Non si riposa nemmeno un minuto."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "哪怕昨天下雨了，我们还是去了。",
+          "wrongPinyin": "Nǎpà zuótiān xiàyǔ le, wǒmen háishi qù le.",
+          "right": "虽然昨天下雨了，我们还是去了。",
+          "rightPinyin": "Suīrán zuótiān xiàyǔ le, wǒmen háishi qù le.",
+          "note": {
+            "it": "Per un fatto già avvenuto si usa 虽然 suīrán."
+          }
+        },
+        {
+          "wrong": "哪怕很累，他要工作。",
+          "wrongPinyin": "Nǎpà hěn lèi, tā yào gōngzuò.",
+          "right": "哪怕很累，他也要工作。",
+          "rightPinyin": "Nǎpà hěn lèi, tā yě yào gōngzuò.",
+          "note": {
+            "it": "Manca 也 yě."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Anche se» in italiano vale sia per i fatti sia per le ipotesi: il cinese li separa."
+      },
+      "words": [
+        "哪怕",
+        "也"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "哪怕再贵，我也要买。",
+            "pinyin": "Nǎpà zài guì, wǒ yě yào mǎi.",
+            "correct": true
+          },
+          {
+            "zh": "哪怕再贵，也我要买。",
+            "pinyin": "Nǎpà zài guì, yě wǒ yào mǎi.",
+            "correct": false
+          },
+          {
+            "zh": "哪怕再贵，我要买。",
+            "pinyin": "Nǎpà zài guì, wǒ yào mǎi.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "哪怕",
+          "大家",
+          "都",
+          "反对",
+          "我",
+          "也",
+          "支持",
+          "你"
+        ],
+        "answers": [
+          "哪怕大家都反对我也支持你"
+        ],
+        "pinyin": "Nǎpà dàjiā dōu fǎnduì, wǒ yě zhīchí nǐ."
+      },
+      "translation": {
+        "source": {
+          "it": "Anche se fallissi, continuerei a provare."
+        },
+        "answers": [
+          "哪怕失败我也要继续试",
+          "哪怕失败了我也要继续试",
+          "哪怕失败我也会继续试",
+          "哪怕失败了我也会继续试"
+        ],
+        "pinyin": "Nǎpà shībài, wǒ yě yào jìxù shì."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ una cosa a cui non rinunceresti nemmeno in un caso estremo."
+        },
+        "required": [
+          [
+            "哪怕"
+          ],
+          [
+            "也",
+            "都"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "L’ipotesi è estrema, non un fatto avvenuto."
+          },
+          {
+            "it": "C’è 也 yě o 都 dōu dopo il soggetto."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-que",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "却 què: «invece, eppure»"
+      },
+      "pattern": "…，S + 却 + verbo / aggettivo",
+      "patternPinyin": "…, S + què + V / Adj",
+      "explanation": {
+        "it": "却 què segnala un contrasto con quello che ci si aspetta. È un avverbio: sta dopo il soggetto, non all’inizio della frase come 但是 dànshì."
+      },
+      "conditions": [
+        {
+          "it": "Si può unire a 但是 dànshì o 可是 kěshì: 但是他却没来 dànshì tā què méi lái."
+        },
+        {
+          "it": "Se il soggetto è lo stesso, 却 què apre direttamente la seconda parte."
+        },
+        {
+          "it": "Sta prima della negazione e dei verbi modali."
+        }
+      ],
+      "register": {
+        "it": "Neutro, frequente nello scritto."
+      },
+      "examples": [
+        {
+          "zh": "大家都很高兴，他却不说话。",
+          "pinyin": "Dàjiā dōu hěn gāoxìng, tā què bù shuōhuà.",
+          "tr": {
+            "it": "Sono tutti contenti, lui invece non parla."
+          }
+        },
+        {
+          "zh": "我有很多话想说，却不知道怎么开始。",
+          "pinyin": "Wǒ yǒu hěn duō huà xiǎng shuō, què bù zhīdào zěnme kāishǐ.",
+          "tr": {
+            "it": "Avevo tante cose da dire, eppure non sapevo come cominciare."
+          }
+        },
+        {
+          "zh": "房子不大，但是却很舒适。",
+          "pinyin": "Fángzi bú dà, dànshì què hěn shūshì.",
+          "tr": {
+            "it": "La casa non è grande, eppure è confortevole."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我等了他很久，却他没来。",
+          "wrongPinyin": "Wǒ děngle tā hěn jiǔ, què tā méi lái.",
+          "right": "我等了他很久，他却没来。",
+          "rightPinyin": "Wǒ děngle tā hěn jiǔ, tā què méi lái.",
+          "note": {
+            "it": "却 què segue il soggetto."
+          }
+        },
+        {
+          "wrong": "他很努力，却成绩不好。",
+          "wrongPinyin": "Tā hěn nǔlì, què chéngjì bù hǎo.",
+          "right": "他很努力，成绩却不好。",
+          "rightPinyin": "Tā hěn nǔlì, chéngjì què bù hǎo.",
+          "note": {
+            "it": "Il nuovo soggetto 成绩 chéngjì precede 却 què."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Invece» in italiano è mobile e spesso apre la frase: 却 què ha un posto fisso."
+      },
+      "words": [
+        "却"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "外面很冷，屋子里却很暖和。",
+            "pinyin": "Wàimiàn hěn lěng, wūzi lǐ què hěn nuǎnhuo.",
+            "correct": true
+          },
+          {
+            "zh": "外面很冷，却屋子里很暖和。",
+            "pinyin": "Wàimiàn hěn lěng, què wūzi lǐ hěn nuǎnhuo.",
+            "correct": false
+          },
+          {
+            "zh": "外面很冷，屋子里很却暖和。",
+            "pinyin": "Wàimiàn hěn lěng, wūzi lǐ hěn què nuǎnhuo.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "叫",
+          "他",
+          "他",
+          "却",
+          "没",
+          "听见"
+        ],
+        "answers": [
+          "我叫他他却没听见"
+        ],
+        "pinyin": "Wǒ jiào tā, tā què méi tīngjiàn."
+      },
+      "translation": {
+        "source": {
+          "it": "Mio fratello maggiore ama lo sport, io invece no."
+        },
+        "answers": [
+          "我哥哥喜欢运动我却不喜欢",
+          "哥哥喜欢运动我却不喜欢",
+          "我哥哥喜欢运动我却不喜欢运动",
+          "我哥哥爱运动我却不爱",
+          "我哥哥喜欢体育我却不喜欢"
+        ],
+        "pinyin": "Wǒ gēge xǐhuan yùndòng, wǒ què bù xǐhuan."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta una situazione finita in modo diverso da come ti aspettavi."
+        },
+        "required": [
+          [
+            "却"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "却 què è dopo il soggetto."
+          },
+          {
+            "it": "Tra le due parti c’è un vero contrasto."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-ba-cheng",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "把 bǎ A + verbo + 成 chéng B: trasformare, scambiare"
+      },
+      "pattern": "S + 把 + A + verbo + 成 + B",
+      "patternPinyin": "S + bǎ + A + V + chéng + B",
+      "explanation": {
+        "it": "Con 成 chéng dopo il verbo si dice in che cosa si trasforma A, oppure per che cosa lo si scambia. Poiché ci sono due oggetti, A va davanti con 把 bǎ."
+      },
+      "conditions": [
+        {
+          "it": "Verbi frequenti: 翻译成 fānyì chéng, 切成 qiē chéng, 变成 biàn chéng, 换成 huàn chéng, 写成 xiě chéng, 看成 kàn chéng."
+        },
+        {
+          "it": "La negazione e i verbi modali stanno prima di 把 bǎ."
+        },
+        {
+          "it": "Con 当成 dāng chéng il senso è «considerare, trattare come»."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "请把这句话翻译成汉语。",
+          "pinyin": "Qǐng bǎ zhè jù huà fānyì chéng Hànyǔ.",
+          "tr": {
+            "it": "Traduci questa frase in cinese."
+          }
+        },
+        {
+          "zh": "我想把美元换成人民币。",
+          "pinyin": "Wǒ xiǎng bǎ Měiyuán huàn chéng rénmínbì.",
+          "tr": {
+            "it": "Vorrei cambiare dollari in renminbi."
+          }
+        },
+        {
+          "zh": "他把“大”字写成“太”了。",
+          "pinyin": "Tā bǎ “dà” zì xiě chéng “tài” le.",
+          "tr": {
+            "it": "Ha scritto «tài» al posto di «dà»."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "请翻译这本书成汉语。",
+          "wrongPinyin": "Qǐng fānyì zhè běn shū chéng Hànyǔ.",
+          "right": "请把这本书翻译成汉语。",
+          "rightPinyin": "Qǐng bǎ zhè běn shū fānyì chéng Hànyǔ.",
+          "note": {
+            "it": "Con due oggetti il primo va prima del verbo, introdotto da 把 bǎ."
+          }
+        },
+        {
+          "wrong": "我把苹果没切成小块。",
+          "wrongPinyin": "Wǒ bǎ píngguǒ méi qiē chéng xiǎo kuài.",
+          "right": "我没把苹果切成小块。",
+          "rightPinyin": "Wǒ méi bǎ píngguǒ qiē chéng xiǎo kuài.",
+          "note": {
+            "it": "La negazione precede 把 bǎ."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano mette entrambi gli elementi dopo il verbo: «tradurre un libro in cinese»."
+      },
+      "words": [
+        "把",
+        "翻译",
+        "切"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他把房间变成了办公室。",
+            "pinyin": "Tā bǎ fángjiān biàn chéngle bàngōngshì.",
+            "correct": true
+          },
+          {
+            "zh": "他变成了房间办公室。",
+            "pinyin": "Tā biàn chéngle fángjiān bàngōngshì.",
+            "correct": false
+          },
+          {
+            "zh": "他房间把变成了办公室。",
+            "pinyin": "Tā fángjiān bǎ biàn chéngle bàngōngshì.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "她",
+          "把",
+          "旧",
+          "衣服",
+          "改",
+          "成了",
+          "包"
+        ],
+        "answers": [
+          "她把旧衣服改成了包"
+        ],
+        "pinyin": "Tā bǎ jiù yīfu gǎi chéngle bāo."
+      },
+      "translation": {
+        "source": {
+          "it": "Taglia l’anguria a pezzetti."
+        },
+        "answers": [
+          "把西瓜切成小块",
+          "请把西瓜切成小块",
+          "你把西瓜切成小块"
+        ],
+        "pinyin": "Bǎ xīguā qiē chéng xiǎo kuài."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta di una volta in cui hai scambiato una parola o una persona per un’altra."
+        },
+        "required": [
+          [
+            "把"
+          ],
+          [
+            "成"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "A è dopo 把 bǎ, B dopo 成 chéng."
+          },
+          {
+            "it": "La negazione è prima di 把 bǎ."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-duiyu-guanyu",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "对于 duìyú e 关于 guānyú: due modi di dire «riguardo a»"
+      },
+      "pattern": "对于 + persona / cosa，… · 关于 + argomento，…",
+      "patternPinyin": "duìyú + persona / cosa, … · guānyú + argomento, …",
+      "explanation": {
+        "it": "关于 guānyú indica l’argomento di cui si parla. 对于 duìyú indica la persona o la cosa verso cui c’è un atteggiamento, un giudizio o un effetto."
+      },
+      "conditions": [
+        {
+          "it": "关于 guānyú può precedere un nome, con 的 de: 一本关于历史的书 yì běn guānyú lìshǐ de shū. 对于 duìyú no."
+        },
+        {
+          "it": "关于 guānyú in funzione di avverbiale sta solo all’inizio della frase; 对于 duìyú può stare prima o dopo il soggetto."
+        },
+        {
+          "it": "«Per me, secondo me» è 对我来说 duì wǒ lái shuō o 对于我来说 duìyú wǒ lái shuō."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "关于这件事，我什么都不知道。",
+          "pinyin": "Guānyú zhè jiàn shì, wǒ shénme dōu bù zhīdào.",
+          "tr": {
+            "it": "Di questa faccenda non so niente."
+          }
+        },
+        {
+          "zh": "他对于学习非常认真。",
+          "pinyin": "Tā duìyú xuéxí fēicháng rènzhēn.",
+          "tr": {
+            "it": "È molto serio nello studio."
+          }
+        },
+        {
+          "zh": "我买了一本关于中国历史的书。",
+          "pinyin": "Wǒ mǎile yì běn guānyú Zhōngguó lìshǐ de shū.",
+          "tr": {
+            "it": "Ho comprato un libro sulla storia cinese."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我看了一部对于战争的电影。",
+          "wrongPinyin": "Wǒ kànle yí bù duìyú zhànzhēng de diànyǐng.",
+          "right": "我看了一部关于战争的电影。",
+          "rightPinyin": "Wǒ kànle yí bù guānyú zhànzhēng de diànyǐng.",
+          "note": {
+            "it": "L’argomento di un film o di un libro è introdotto da 关于 guānyú."
+          }
+        },
+        {
+          "wrong": "关于我来说，健康最重要。",
+          "wrongPinyin": "Guānyú wǒ lái shuō, jiànkāng zuì zhòngyào.",
+          "right": "对于我来说，健康最重要。",
+          "rightPinyin": "Duìyú wǒ lái shuō, jiànkāng zuì zhòngyào.",
+          "note": {
+            "it": "La persona dal cui punto di vista si parla vuole 对 duì o 对于 duìyú."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Su, riguardo a, per» si sovrappongono in italiano e portano a usare una sola delle due forme."
+      },
+      "words": [
+        "对于",
+        "关于"
+      ],
+      "errorCategory": "particle",
+      "recognition": {
+        "options": [
+          {
+            "zh": "这是一个关于梦想的故事。",
+            "pinyin": "Zhè shì yí ge guānyú mèngxiǎng de gùshi.",
+            "correct": true
+          },
+          {
+            "zh": "这是一个对于梦想的故事。",
+            "pinyin": "Zhè shì yí ge duìyú mèngxiǎng de gùshi.",
+            "correct": false
+          },
+          {
+            "zh": "这是关于一个梦想故事的。",
+            "pinyin": "Zhè shì guānyú yí ge mèngxiǎng gùshi de.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "关于",
+          "这个",
+          "问题",
+          "我们",
+          "明天",
+          "再",
+          "讨论"
+        ],
+        "answers": [
+          "关于这个问题我们明天再讨论"
+        ],
+        "pinyin": "Guānyú zhège wèntí, wǒmen míngtiān zài tǎolùn."
+      },
+      "translation": {
+        "source": {
+          "it": "Per i bambini dormire è molto importante."
+        },
+        "answers": [
+          "对于孩子来说睡觉很重要",
+          "对孩子来说睡觉很重要",
+          "对于孩子睡觉很重要",
+          "睡觉对孩子很重要",
+          "对于孩子来说睡觉非常重要",
+          "对孩子来说睡觉非常重要",
+          "睡觉对孩子来说很重要"
+        ],
+        "pinyin": "Duìyú háizi lái shuō, shuìjiào hěn zhòngyào."
+      },
+      "production": {
+        "prompt": {
+          "it": "Consiglia a un amico un libro o un film e digli di che cosa parla."
+        },
+        "required": [
+          [
+            "关于"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "L’argomento è introdotto da 关于 guānyú."
+          },
+          {
+            "it": "Se segue un nome c’è 的 de."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-bei-fenzhi",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "Multipli e frazioni: 倍 bèi e 分之 fēn zhī"
+      },
+      "pattern": "A 是 B 的 + numero + 倍 · 分母 + 分之 + 分子",
+      "patternPinyin": "A shì B de + numero + bèi · denominatore + fēn zhī + numeratore",
+      "explanation": {
+        "it": "倍 bèi esprime i multipli. Le frazioni e le percentuali si leggono dal basso: prima il totale, poi la parte. 三分之一 sān fēn zhī yī è «un terzo», 百分之二十 bǎi fēn zhī èrshí è «venti per cento»."
+      },
+      "conditions": [
+        {
+          "it": "是 shì…的两倍 de liǎng bèi significa «il doppio di»."
+        },
+        {
+          "it": "增加了一倍 zēngjiāle yí bèi significa «è raddoppiato»: si conta solo la parte aggiunta. 增加了两倍 zēngjiāle liǎng bèi è quindi «è triplicato»."
+        },
+        {
+          "it": "Dopo la frazione si usa 的 de davanti al nome: 三分之二的学生 sān fēn zhī èr de xuésheng."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "这个房间是那个的两倍大。",
+          "pinyin": "Zhège fángjiān shì nàge de liǎng bèi dà.",
+          "tr": {
+            "it": "Questa stanza è grande il doppio di quella."
+          }
+        },
+        {
+          "zh": "我们班三分之二的学生是女生。",
+          "pinyin": "Wǒmen bān sān fēn zhī èr de xuésheng shì nǚshēng.",
+          "tr": {
+            "it": "Due terzi degli studenti della nostra classe sono ragazze."
+          }
+        },
+        {
+          "zh": "今年的收入比去年增加了百分之十。",
+          "pinyin": "Jīnnián de shōurù bǐ qùnián zēngjiāle bǎi fēn zhī shí.",
+          "tr": {
+            "it": "Le entrate di quest’anno sono aumentate del dieci per cento rispetto all’anno scorso."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "一分之三的人没来。",
+          "wrongPinyin": "Yì fēn zhī sān de rén méi lái.",
+          "right": "三分之一的人没来。",
+          "rightPinyin": "Sān fēn zhī yī de rén méi lái.",
+          "note": {
+            "it": "Prima il totale (tre), poi la parte (uno)."
+          }
+        },
+        {
+          "wrong": "人口从一百万增加到两百万，增加了两倍。",
+          "wrongPinyin": "Rénkǒu cóng yìbǎi wàn zēngjiā dào liǎngbǎi wàn, zēngjiāle liǎng bèi.",
+          "right": "人口从一百万增加到两百万，增加了一倍。",
+          "rightPinyin": "Rénkǒu cóng yìbǎi wàn zēngjiā dào liǎngbǎi wàn, zēngjiāle yí bèi.",
+          "note": {
+            "it": "Da uno a due milioni l’aumento è di una volta: 一倍 yí bèi."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano nomina prima la parte («due terzi») e dice «è raddoppiato» dove il cinese conta 一倍 yí bèi."
+      },
+      "words": [
+        "倍",
+        "分之"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "四分之一的学生病了。",
+            "pinyin": "Sì fēn zhī yī de xuésheng bìng le.",
+            "correct": true
+          },
+          {
+            "zh": "一分之四的学生病了。",
+            "pinyin": "Yì fēn zhī sì de xuésheng bìng le.",
+            "correct": false
+          },
+          {
+            "zh": "四的分之一学生病了。",
+            "pinyin": "Sì de fēn zhī yī xuésheng bìng le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "这里",
+          "的",
+          "价格",
+          "是",
+          "那里",
+          "的",
+          "三",
+          "倍"
+        ],
+        "answers": [
+          "这里的价格是那里的三倍"
+        ],
+        "pinyin": "Zhèlǐ de jiàgé shì nàli de sān bèi."
+      },
+      "translation": {
+        "source": {
+          "it": "Un quinto dei libri è in cinese."
+        },
+        "answers": [
+          "五分之一的书是中文的",
+          "五分之一的书是汉语的",
+          "有五分之一的书是中文的"
+        ],
+        "pinyin": "Wǔ fēn zhī yī de shū shì Zhōngwén de."
+      },
+      "production": {
+        "prompt": {
+          "it": "Descrivi la tua classe o la tua famiglia usando una frazione."
+        },
+        "required": [
+          [
+            "分之",
+            "倍"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il totale è prima di 分之 fēn zhī, la parte dopo."
+          },
+          {
+            "it": "Con 增加 zēngjiā si conta solo la parte aggiunta."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-fouze",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "否则 fǒuzé e 不然 bùrán: «altrimenti»"
+      },
+      "pattern": "frase 1，否则 / 不然 + conseguenza",
+      "patternPinyin": "frase 1, fǒuzé / bùrán + conseguenza",
+      "explanation": {
+        "it": "La prima frase dà un consiglio, un obbligo o una deduzione; 否则 fǒuzé o 不然 bùrán introduce che cosa succederebbe nel caso contrario."
+      },
+      "conditions": [
+        {
+          "it": "Stanno all’inizio della seconda frase, prima del soggetto."
+        },
+        {
+          "it": "Nella conseguenza sono frequenti 就 jiù e 会 huì."
+        },
+        {
+          "it": "不然 bùrán può essere seguito da 的话 de huà."
+        }
+      ],
+      "register": {
+        "it": "不然 bùrán colloquiale, 否则 fǒuzé più formale."
+      },
+      "examples": [
+        {
+          "zh": "快走吧，不然就来不及了。",
+          "pinyin": "Kuài zǒu ba, bùrán jiù láibují le.",
+          "tr": {
+            "it": "Sbrighiamoci, altrimenti non facciamo in tempo."
+          }
+        },
+        {
+          "zh": "你要事先预订，否则没有位置。",
+          "pinyin": "Nǐ yào shìxiān yùdìng, fǒuzé méiyǒu wèizhi.",
+          "tr": {
+            "it": "Devi prenotare prima, altrimenti non c’è posto."
+          }
+        },
+        {
+          "zh": "他一定很忙，不然会给我回电话的。",
+          "pinyin": "Tā yídìng hěn máng, bùrán huì gěi wǒ huí diànhuà de.",
+          "tr": {
+            "it": "Dev’essere molto occupato, altrimenti mi avrebbe richiamato."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "你多穿一点儿，你否则会感冒。",
+          "wrongPinyin": "Nǐ duō chuān yìdiǎnr, nǐ fǒuzé huì gǎnmào.",
+          "right": "你多穿一点儿，否则你会感冒。",
+          "rightPinyin": "Nǐ duō chuān yìdiǎnr, fǒuzé nǐ huì gǎnmào.",
+          "note": {
+            "it": "否则 fǒuzé precede il soggetto."
+          }
+        },
+        {
+          "wrong": "如果你不努力，否则会失败。",
+          "wrongPinyin": "Rúguǒ nǐ bù nǔlì, fǒuzé huì shībài.",
+          "right": "如果你不努力，就会失败。",
+          "rightPinyin": "Rúguǒ nǐ bù nǔlì, jiù huì shībài.",
+          "note": {
+            "it": "Dopo 如果 rúguǒ la conseguenza vuole 就 jiù: 否则 fǒuzé ripeterebbe la condizione."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Se no» in italiano può chiudere la frase: 否则 fǒuzé e 不然 bùrán la aprono sempre."
+      },
+      "words": [
+        "否则",
+        "不然"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "记下来，不然你会忘的。",
+            "pinyin": "Jì xiàlai, bùrán nǐ huì wàng de.",
+            "correct": true
+          },
+          {
+            "zh": "记下来，你不然会忘的。",
+            "pinyin": "Jì xiàlai, nǐ bùrán huì wàng de.",
+            "correct": false
+          },
+          {
+            "zh": "记下来，你会忘的不然。",
+            "pinyin": "Jì xiàlai, nǐ huì wàng de bùrán.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "带",
+          "上",
+          "伞",
+          "否则",
+          "你",
+          "会",
+          "全湿"
+        ],
+        "answers": [
+          "带上伞否则你会全湿"
+        ],
+        "pinyin": "Dài shàng sǎn, fǒuzé nǐ huì quán shī."
+      },
+      "translation": {
+        "source": {
+          "it": "Parla più piano, altrimenti sveglierai il bimbo."
+        },
+        "answers": [
+          "小声一点儿不然会吵醒宝宝",
+          "小声一点儿否则会吵醒宝宝",
+          "说话小声一点儿不然会吵醒宝宝",
+          "说话小声一点儿否则会吵醒宝宝",
+          "小声一点儿不然你会吵醒宝宝",
+          "小声一点儿否则你会吵醒宝宝"
+        ],
+        "pinyin": "Xiǎoshēng yìdiǎnr, bùrán huì chǎo xǐng bǎobao."
+      },
+      "production": {
+        "prompt": {
+          "it": "Dai un avvertimento a un amico che parte per un viaggio."
+        },
+        "required": [
+          [
+            "否则",
+            "不然"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "否则 fǒuzé o 不然 bùrán apre la seconda frase."
+          },
+          {
+            "it": "La prima frase non contiene 如果 rúguǒ."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-faner",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "反而 fǎn'ér: «anzi, al contrario»"
+      },
+      "pattern": "(不但 没…，) 反而 + risultato inatteso",
+      "patternPinyin": "(búdàn méi…,) fǎn’ér + risultato inatteso",
+      "explanation": {
+        "it": "反而 fǎn'ér introduce un risultato opposto a quello che era logico aspettarsi. Spesso la prima parte nega l’effetto atteso."
+      },
+      "conditions": [
+        {
+          "it": "È un avverbio: sta dopo il soggetto, prima del verbo o dell’aggettivo."
+        },
+        {
+          "it": "Si accompagna spesso a 不但不 búdàn bù o 不但没 búdàn méi."
+        },
+        {
+          "it": "Non mette a confronto due soggetti diversi: per quello si usa 却 què."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "雨不但没停，反而更大了。",
+          "pinyin": "Yǔ búdàn méi tíng, fǎn'ér gèng dà le.",
+          "tr": {
+            "it": "La pioggia non è cessata, anzi è aumentata."
+          }
+        },
+        {
+          "zh": "休息了一天，我反而更累了。",
+          "pinyin": "Xiūxile yì tiān, wǒ fǎn'ér gèng lèi le.",
+          "tr": {
+            "it": "Dopo un giorno di riposo sono, al contrario, più stanco."
+          }
+        },
+        {
+          "zh": "我帮了他，他反而生气了。",
+          "pinyin": "Wǒ bāngle tā, tā fǎn'ér shēngqì le.",
+          "tr": {
+            "it": "L’ho aiutato e lui, invece di ringraziarmi, si è arrabbiato."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "吃了药，反而他更难受了。",
+          "wrongPinyin": "Chīle yào, fǎn'ér tā gèng nánshòu le.",
+          "right": "吃了药，他反而更难受了。",
+          "rightPinyin": "Chīle yào, tā fǎn'ér gèng nánshòu le.",
+          "note": {
+            "it": "反而 fǎn'ér segue il soggetto."
+          }
+        },
+        {
+          "wrong": "姐姐喜欢唱歌，我反而喜欢画画儿。",
+          "wrongPinyin": "Jiějie xǐhuan chànggē, wǒ fǎn'ér xǐhuan huà huàr.",
+          "right": "姐姐喜欢唱歌，我却喜欢画画儿。",
+          "rightPinyin": "Jiějie xǐhuan chànggē, wǒ què xǐhuan huà huàr.",
+          "note": {
+            "it": "Qui c’è solo una differenza tra due persone, non un risultato inatteso: serve 却 què."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Invece» copre sia la differenza tra due persone sia il risultato inatteso: 反而 fǎn'ér vale solo per il secondo."
+      },
+      "words": [
+        "反而"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他不但没生气，反而笑了。",
+            "pinyin": "Tā búdàn méi shēngqì, fǎn'ér xiào le.",
+            "correct": true
+          },
+          {
+            "zh": "他不但没生气，笑反而了。",
+            "pinyin": "Tā búdàn méi shēngqì, xiào fǎn'ér le.",
+            "correct": false
+          },
+          {
+            "zh": "反而他不但没生气，笑了。",
+            "pinyin": "Fǎn'ér tā búdàn méi shēngqì, xiào le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "减肥",
+          "以后",
+          "她",
+          "反而",
+          "更",
+          "胖",
+          "了"
+        ],
+        "answers": [
+          "减肥以后她反而更胖了"
+        ],
+        "pinyin": "Jiǎnféi yǐhòu, tā fǎn'ér gèng pàng le."
+      },
+      "translation": {
+        "source": {
+          "it": "Il prezzo non è sceso, anzi è salito."
+        },
+        "answers": [
+          "价格没有降反而升了",
+          "价格没降反而升了",
+          "价格不但没降反而升了",
+          "价格不但没有降反而升了",
+          "价格没有下降反而上升了",
+          "价格不但没有下降反而上升了",
+          "价格没下降反而上升了"
+        ],
+        "pinyin": "Jiàgé méiyǒu jiàng, fǎn'ér shēng le."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta una soluzione che ha peggiorato il problema."
+        },
+        "required": [
+          [
+            "反而"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il risultato è l’opposto di quello atteso."
+          },
+          {
+            "it": "反而 fǎn'ér è dopo il soggetto."
+          }
+        ]
+      }
     }
   ]
 }

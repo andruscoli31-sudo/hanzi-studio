@@ -1,0 +1,466 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "errori",
+  "level": 4,
+  "items": [
+    {
+      "id": "err-hsk4-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "不管天气很冷，他都去跑步。",
+      "wrongPinyin": "Bùguǎn tiānqì hěn lěng, tā dōu qù pǎobù.",
+      "right": "不管天气多冷，他都去跑步。",
+      "rightPinyin": "Bùguǎn tiānqì duō lěng, tā dōu qù pǎobù.",
+      "why": {
+        "it": "Dopo 不管 bùguǎn serve una forma aperta. «Per quanto faccia freddo» è 不管天气多冷 bùguǎn tiānqì duō lěng."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-buguan-dou",
+      "words": [
+        "不管",
+        "冷"
+      ]
+    },
+    {
+      "id": "err-hsk4-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我不是累，但是无聊。",
+      "wrongPinyin": "Wǒ bú shì lèi, dànshì wúliáo.",
+      "right": "我不是累，而是无聊。",
+      "rightPinyin": "Wǒ bú shì lèi, érshì wúliáo.",
+      "why": {
+        "it": "Quando «ma» corregge quello che si è appena negato si usa 而是 érshì."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-bushi-ershi",
+      "words": [
+        "而是",
+        "无聊"
+      ]
+    },
+    {
+      "id": "err-hsk4-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我对中国文化很有感兴趣。",
+      "wrongPinyin": "Wǒ duì Zhōngguó wénhuà hěn yǒu gǎnxìngqù.",
+      "right": "我对中国文化很感兴趣。",
+      "rightPinyin": "Wǒ duì Zhōngguó wénhuà hěn gǎnxìngqù.",
+      "why": {
+        "it": "感兴趣 gǎnxìngqù è già un verbo. Le due forme corrette sono 对 duì…感兴趣 gǎnxìngqù e 对 duì…有兴趣 yǒu xìngqù."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "感兴趣",
+        "文化"
+      ]
+    },
+    {
+      "id": "err-hsk4-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我毕业大学了。",
+      "wrongPinyin": "Wǒ bìyè dàxué le.",
+      "right": "我大学毕业了。",
+      "rightPinyin": "Wǒ dàxué bìyè le.",
+      "why": {
+        "it": "毕业 bìyè non regge un oggetto: si dice 大学毕业 dàxué bìyè o 从大学毕业 cóng dàxué bìyè."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "毕业",
+        "大学"
+      ]
+    },
+    {
+      "id": "err-hsk4-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他却很忙，但是来帮我。",
+      "wrongPinyin": "Tā què hěn máng, dànshì lái bāng wǒ.",
+      "right": "他很忙，却来帮我。",
+      "rightPinyin": "Tā hěn máng, què lái bāng wǒ.",
+      "why": {
+        "it": "却 què sta nella seconda parte, quella che contraddice le attese."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-que",
+      "words": [
+        "却",
+        "忙"
+      ]
+    },
+    {
+      "id": "err-hsk4-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我担心关于考试。",
+      "wrongPinyin": "Wǒ dānxīn guānyú kǎoshì.",
+      "right": "我担心考试。",
+      "rightPinyin": "Wǒ dānxīn kǎoshì.",
+      "why": {
+        "it": "担心 dānxīn regge direttamente l’oggetto. «Preoccuparsi per» non si traduce con 关于 guānyú."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "担心",
+        "考试"
+      ]
+    },
+    {
+      "id": "err-hsk4-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "请你解释我这个词。",
+      "wrongPinyin": "Qǐng nǐ jiěshì wǒ zhège cí.",
+      "right": "请你给我解释一下儿这个词。",
+      "rightPinyin": "Qǐng nǐ gěi wǒ jiěshì yíxiàr zhège cí.",
+      "why": {
+        "it": "解释 jiěshì non può avere due oggetti: la persona va prima del verbo, introdotta da 给 gěi."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "解释",
+        "词"
+      ]
+    },
+    {
+      "id": "err-hsk4-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他迟到会议了。",
+      "wrongPinyin": "Tā chídào huìyì le.",
+      "right": "他开会迟到了。",
+      "rightPinyin": "Tā kāihuì chídào le.",
+      "why": {
+        "it": "迟到 chídào non regge un oggetto. La situazione va prima: 开会迟到 kāihuì chídào, 上课迟到 shàngkè chídào."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "迟到",
+        "开会"
+      ]
+    },
+    {
+      "id": "err-hsk4-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "昨天我遇到了跟老同学。",
+      "wrongPinyin": "Zuótiān wǒ yùdàole gēn lǎo tóngxué.",
+      "right": "昨天我遇到了老同学。",
+      "rightPinyin": "Zuótiān wǒ yùdàole lǎo tóngxué.",
+      "why": {
+        "it": "遇到 yùdào regge direttamente la persona, senza 跟 gēn."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "遇到",
+        "同学"
+      ]
+    },
+    {
+      "id": "err-hsk4-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我翻译了这篇文章在汉语。",
+      "wrongPinyin": "Wǒ fānyìle zhè piān wénzhāng zài Hànyǔ.",
+      "right": "我把这篇文章翻译成了汉语。",
+      "rightPinyin": "Wǒ bǎ zhè piān wénzhāng fānyì chéngle Hànyǔ.",
+      "why": {
+        "it": "La lingua di arrivo si introduce con 成 chéng e il testo va prima del verbo con 把 bǎ."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-ba-cheng",
+      "words": [
+        "翻译",
+        "文章"
+      ]
+    },
+    {
+      "id": "err-hsk4-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "除了我以外，他们还毕业了。",
+      "wrongPinyin": "Chúle wǒ yǐwài, tāmen hái bìyè le.",
+      "right": "除了我以外，他们都毕业了。",
+      "rightPinyin": "Chúle wǒ yǐwài, tāmen dōu bìyè le.",
+      "why": {
+        "it": "Se io sono l’eccezione serve 都 dōu. Con 还 hái la frase vorrebbe dire «oltre a me»."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-chule",
+      "words": [
+        "毕业",
+        "都"
+      ]
+    },
+    {
+      "id": "err-hsk4-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这里的冬天是冷极了。",
+      "wrongPinyin": "Zhèlǐ de dōngtiān shì lěng jí le.",
+      "right": "这里的冬天冷极了。",
+      "rightPinyin": "Zhèlǐ de dōngtiān lěng jí le.",
+      "why": {
+        "it": "L’aggettivo cinese fa già da predicato: 是 shì non serve."
+      },
+      "errorCategory": "other",
+      "grammarId": null,
+      "words": [
+        "冬天",
+        "极"
+      ]
+    },
+    {
+      "id": "err-hsk4-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他戴着一件帽子。",
+      "wrongPinyin": "Tā dàizhe yí jiàn màozi.",
+      "right": "他戴着一顶帽子。",
+      "rightPinyin": "Tā dàizhe yì dǐng màozi.",
+      "why": {
+        "it": "Il classificatore di 帽子 màozi è 顶 dǐng. 件 jiàn si usa per giacche, camicie e fatti."
+      },
+      "errorCategory": "classifier",
+      "grammarId": null,
+      "words": [
+        "帽子",
+        "顶"
+      ]
+    },
+    {
+      "id": "err-hsk4-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "路旁边有三根树。",
+      "wrongPinyin": "Lù pángbiān yǒu sān gēn shù.",
+      "right": "路旁边有三棵树。",
+      "rightPinyin": "Lù pángbiān yǒu sān kē shù.",
+      "why": {
+        "it": "Per alberi e piante si usa 棵 kē; 根 gēn vale per cose lunghe e sottili come capelli o bastoncini."
+      },
+      "errorCategory": "classifier",
+      "grammarId": null,
+      "words": [
+        "棵",
+        "树"
+      ]
+    },
+    {
+      "id": "err-hsk4-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "她今天穿着一双眼镜。",
+      "wrongPinyin": "Tā jīntiān chuānzhe yì shuāng yǎnjìng.",
+      "right": "她今天戴着眼镜。",
+      "rightPinyin": "Tā jīntiān dàizhe yǎnjìng.",
+      "why": {
+        "it": "Occhiali, cappelli e guanti «si portano» con 戴 dài, non con 穿 chuān, che vale per vestiti e scarpe."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "戴",
+        "眼镜"
+      ]
+    },
+    {
+      "id": "err-hsk4-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我赞成和你的意见。",
+      "wrongPinyin": "Wǒ zànchéng hé nǐ de yìjiàn.",
+      "right": "我赞成你的意见。",
+      "rightPinyin": "Wǒ zànchéng nǐ de yìjiàn.",
+      "why": {
+        "it": "赞成 zànchéng regge direttamente l’oggetto: «essere d’accordo con» non richiede 和 hé."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "赞成",
+        "意见"
+      ]
+    },
+    {
+      "id": "err-hsk4-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "虽然他失败了，他就继续努力。",
+      "wrongPinyin": "Suīrán tā shībài le, tā jiù jìxù nǔlì.",
+      "right": "虽然他失败了，但是他继续努力。",
+      "rightPinyin": "Suīrán tā shībài le, dànshì tā jìxù nǔlì.",
+      "why": {
+        "it": "虽然 suīrán vuole un connettivo di contrasto come 但是 dànshì, non 就 jiù."
+      },
+      "errorCategory": "logic",
+      "grammarId": "suiran-danshi",
+      "words": [
+        "失败",
+        "努力"
+      ]
+    },
+    {
+      "id": "err-hsk4-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他很着急地等结果在门口。",
+      "wrongPinyin": "Tā hěn zháojí de děng jiéguǒ zài ménkǒu.",
+      "right": "他在门口着急地等结果。",
+      "rightPinyin": "Tā zài ménkǒu zháojí de děng jiéguǒ.",
+      "why": {
+        "it": "Il luogo con 在 zài va prima del verbo. In questo caso 着急地 zháojí de descrive come aspetta."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "着急",
+        "结果"
+      ]
+    },
+    {
+      "id": "err-hsk4-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "你究竟去上海吗？",
+      "wrongPinyin": "Nǐ jiūjìng qù Shànghǎi ma?",
+      "right": "你究竟去不去上海？",
+      "rightPinyin": "Nǐ jiūjìng qù bu qù Shànghǎi?",
+      "why": {
+        "it": "究竟 jiūjìng rafforza una domanda aperta o con alternativa; con 吗 ma non si usa."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "究竟"
+      ]
+    },
+    {
+      "id": "err-hsk4-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我等你的回复已经三天。",
+      "wrongPinyin": "Wǒ děng nǐ de huífù yǐjīng sān tiān.",
+      "right": "我等你的回复已经三天了。",
+      "rightPinyin": "Wǒ děng nǐ de huífù yǐjīng sān tiān le.",
+      "why": {
+        "it": "Per una durata che arriva fino a ora serve 了 le in fondo."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-durata",
+      "words": [
+        "回复",
+        "已经"
+      ]
+    }
+  ]
+}
