@@ -1,0 +1,501 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "errori",
+  "level": 3,
+  "items": [
+    {
+      "id": "err-hsk3-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我放书在桌子上了。",
+      "wrongPinyin": "Wǒ fàng shū zài zhuōzi shàng le.",
+      "right": "我把书放在桌子上了。",
+      "rightPinyin": "Wǒ bǎ shū fàng zài zhuōzi shàng le.",
+      "why": {
+        "it": "Quando si sposta una cosa precisa in un luogo si usa 把 bǎ: l’oggetto va prima del verbo e il luogo dopo."
+      },
+      "errorCategory": "order",
+      "grammarId": "ba",
+      "words": [
+        "把",
+        "放"
+      ]
+    },
+    {
+      "id": "err-hsk3-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我把他认识。",
+      "wrongPinyin": "Wǒ bǎ tā rènshi.",
+      "right": "我认识他。",
+      "rightPinyin": "Wǒ rènshi tā.",
+      "why": {
+        "it": "把 bǎ richiede un’azione che produca un effetto sull’oggetto. I verbi di stato o conoscenza come 认识 rènshi, 喜欢 xǐhuan e 知道 zhīdào non lo ammettono."
+      },
+      "errorCategory": "logic",
+      "grammarId": "ba",
+      "words": [
+        "把",
+        "认识"
+      ]
+    },
+    {
+      "id": "err-hsk3-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我把作业做。",
+      "wrongPinyin": "Wǒ bǎ zuòyè zuò.",
+      "right": "我把作业做完了。",
+      "rightPinyin": "Wǒ bǎ zuòyè zuò wán le.",
+      "why": {
+        "it": "Dopo 把 bǎ il verbo non resta mai solo: serve un risultato, una direzione o almeno 了 le."
+      },
+      "errorCategory": "particle",
+      "grammarId": "ba",
+      "words": [
+        "把",
+        "作业",
+        "完"
+      ]
+    },
+    {
+      "id": "err-hsk3-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这本书被我喜欢。",
+      "wrongPinyin": "Zhè běn shū bèi wǒ xǐhuan.",
+      "right": "我喜欢这本书。",
+      "rightPinyin": "Wǒ xǐhuan zhè běn shū.",
+      "why": {
+        "it": "Il passivo con 被 bèi descrive un’azione subita, spesso spiacevole. Un sentimento come 喜欢 xǐhuan non si mette al passivo."
+      },
+      "errorCategory": "logic",
+      "grammarId": "bei",
+      "words": [
+        "被",
+        "喜欢"
+      ]
+    },
+    {
+      "id": "err-hsk3-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "信被写好了。",
+      "wrongPinyin": "Xìn bèi xiě hǎo le.",
+      "right": "信写好了。",
+      "rightPinyin": "Xìn xiě hǎo le.",
+      "why": {
+        "it": "Quando è ovvio che la cosa non può agire da sola, il cinese non usa 被 bèi: il soggetto e il risultato bastano. In italiano invece il passivo è normale."
+      },
+      "errorCategory": "logic",
+      "grammarId": "bei",
+      "words": [
+        "被",
+        "信"
+      ]
+    },
+    {
+      "id": "err-hsk3-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他昨天睡觉得很晚。",
+      "wrongPinyin": "Tā zuótiān shuìjiào de hěn wǎn.",
+      "right": "他昨天睡得很晚。",
+      "rightPinyin": "Tā zuótiān shuì de hěn wǎn.",
+      "why": {
+        "it": "睡觉 shuìjiào contiene già un oggetto. 得 de deve seguire il solo verbo: 睡得 shuì de."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-de-grado",
+      "words": [
+        "睡觉",
+        "得",
+        "晚"
+      ]
+    },
+    {
+      "id": "err-hsk3-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我学中文从去年。",
+      "wrongPinyin": "Wǒ xué Zhōngwén cóng qùnián.",
+      "right": "我从去年开始学中文。",
+      "rightPinyin": "Wǒ cóng qùnián kāishǐ xué Zhōngwén.",
+      "why": {
+        "it": "Il punto di partenza nel tempo va prima del verbo e si completa con 开始 kāishǐ: 从 cóng…开始 kāishǐ."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "从",
+        "开始",
+        "学"
+      ]
+    },
+    {
+      "id": "err-hsk3-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我对音乐喜欢。",
+      "wrongPinyin": "Wǒ duì yīnyuè xǐhuan.",
+      "right": "我喜欢音乐。",
+      "rightPinyin": "Wǒ xǐhuan yīnyuè.",
+      "why": {
+        "it": "喜欢 xǐhuan regge direttamente l’oggetto. 对 duì serve con espressioni come 对 duì…好奇 hàoqí o 对 duì…满意 mǎnyì."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "对",
+        "喜欢",
+        "音乐"
+      ]
+    },
+    {
+      "id": "err-hsk3-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他比我跑很快。",
+      "wrongPinyin": "Tā bǐ wǒ pǎo hěn kuài.",
+      "right": "他比我跑得快。",
+      "rightPinyin": "Tā bǐ wǒ pǎo de kuài.",
+      "why": {
+        "it": "Nel confronto tra azioni serve 得 de dopo il verbo e non si usa 很 hěn."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-bi-differenza",
+      "words": [
+        "比",
+        "跑",
+        "快"
+      ]
+    },
+    {
+      "id": "err-hsk3-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我结婚他。",
+      "wrongPinyin": "Wǒ jiéhūn tā.",
+      "right": "我跟他结婚。",
+      "rightPinyin": "Wǒ gēn tā jiéhūn.",
+      "why": {
+        "it": "结婚 jiéhūn non regge un oggetto: la persona va prima, introdotta da 跟 gēn o 和 hé."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "结婚",
+        "跟"
+      ]
+    },
+    {
+      "id": "err-hsk3-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我要帮忙他搬家。",
+      "wrongPinyin": "Wǒ yào bāngmáng tā bānjiā.",
+      "right": "我要帮他搬家。",
+      "rightPinyin": "Wǒ yào bāng tā bānjiā.",
+      "why": {
+        "it": "帮忙 bāngmáng ha già il suo oggetto interno. Con una persona si usa 帮 bāng."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "帮忙",
+        "帮",
+        "搬家"
+      ]
+    },
+    {
+      "id": "err-hsk3-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这是我见过的很好的电影。",
+      "wrongPinyin": "Zhè shì wǒ jiànguo de hěn hǎo de diànyǐng.",
+      "right": "这是我看过的最好的电影。",
+      "rightPinyin": "Zhè shì wǒ kànguo de zuì hǎo de diànyǐng.",
+      "why": {
+        "it": "Il superlativo è 最 zuì. Inoltre un film «si guarda» 看 kàn, mentre 见过 jiànguo si usa per persone e cose incontrate."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "最",
+        "电影",
+        "见过"
+      ]
+    },
+    {
+      "id": "err-hsk3-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我没有知道这件事。",
+      "wrongPinyin": "Wǒ méiyǒu zhīdào zhè jiàn shì.",
+      "right": "我不知道这件事。",
+      "rightPinyin": "Wǒ bù zhīdào zhè jiàn shì.",
+      "why": {
+        "it": "知道 zhīdào indica uno stato e si nega con 不 bù, anche al passato."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-bu-mei",
+      "words": [
+        "知道",
+        "不"
+      ]
+    },
+    {
+      "id": "err-hsk3-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "一到北京，我给你就打电话。",
+      "wrongPinyin": "Yí dào Běijīng, wǒ gěi nǐ jiù dǎ diànhuà.",
+      "right": "一到北京，我就给你打电话。",
+      "rightPinyin": "Yí dào Běijīng, wǒ jiù gěi nǐ dǎ diànhuà.",
+      "why": {
+        "it": "就 jiù sta dopo il soggetto e prima di tutto il predicato, compreso 给你 gěi nǐ."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-yi-jiu",
+      "words": [
+        "就",
+        "给"
+      ]
+    },
+    {
+      "id": "err-hsk3-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这个房间又大和干净。",
+      "wrongPinyin": "Zhège fángjiān yòu dà hé gānjìng.",
+      "right": "这个房间又大又干净。",
+      "rightPinyin": "Zhège fángjiān yòu dà yòu gānjìng.",
+      "why": {
+        "it": "Due qualità dello stesso soggetto si uniscono con 又 yòu…又 yòu…. 和 hé collega nomi, non aggettivi."
+      },
+      "errorCategory": "logic",
+      "grammarId": null,
+      "words": [
+        "又",
+        "和",
+        "干净"
+      ]
+    },
+    {
+      "id": "err-hsk3-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "你要咖啡或者茶？",
+      "wrongPinyin": "Nǐ yào kāfēi huòzhě chá?",
+      "right": "你要咖啡还是茶？",
+      "rightPinyin": "Nǐ yào kāfēi háishi chá?",
+      "why": {
+        "it": "Nelle domande in cui si deve scegliere «o» è 还是 háishi. 或者 huòzhě si usa nelle affermazioni."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-haishi-huozhe",
+      "words": [
+        "还是",
+        "或者"
+      ]
+    },
+    {
+      "id": "err-hsk3-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我能说汉语一点儿。",
+      "wrongPinyin": "Wǒ néng shuō Hànyǔ yìdiǎnr.",
+      "right": "我能说一点儿汉语。",
+      "rightPinyin": "Wǒ néng shuō yìdiǎnr Hànyǔ.",
+      "why": {
+        "it": "一点儿 yìdiǎnr sta davanti al nome che quantifica: 一点儿汉语 yìdiǎnr Hànyǔ."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "一点儿",
+        "汉语"
+      ]
+    },
+    {
+      "id": "err-hsk3-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我每天都三个小时学习。",
+      "wrongPinyin": "Wǒ měi tiān dōu sān ge xiǎoshí xuéxí.",
+      "right": "我每天都学习三个小时。",
+      "rightPinyin": "Wǒ měi tiān dōu xuéxí sān ge xiǎoshí.",
+      "why": {
+        "it": "La durata si dice dopo il verbo. Prima del verbo va solo il momento: 每天 měi tiān."
+      },
+      "errorCategory": "order",
+      "grammarId": "gram-durata",
+      "words": [
+        "每",
+        "学习",
+        "小时"
+      ]
+    },
+    {
+      "id": "err-hsk3-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "除了他，大家来了。",
+      "wrongPinyin": "Chúle tā, dàjiā lái le.",
+      "right": "除了他，大家都来了。",
+      "rightPinyin": "Chúle tā, dàjiā dōu lái le.",
+      "why": {
+        "it": "Quando 除了 chúle esclude qualcuno, nella seconda parte serve 都 dōu."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-chule",
+      "words": [
+        "除了",
+        "都"
+      ]
+    },
+    {
+      "id": "err-hsk3-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他的汉语水平比我的不高。",
+      "wrongPinyin": "Tā de Hànyǔ shuǐpíng bǐ wǒ de bù gāo.",
+      "right": "他的汉语水平没有我的高。",
+      "rightPinyin": "Tā de Hànyǔ shuǐpíng méiyǒu wǒ de gāo.",
+      "why": {
+        "it": "Per dire «meno… di» si usa 没有 méiyǒu: A 没有 méiyǒu B + aggettivo. La negazione non va mai davanti all’aggettivo in una frase con 比 bǐ."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-bi-differenza",
+      "words": [
+        "没有",
+        "水平",
+        "高"
+      ]
+    },
+    {
+      "id": "err-hsk3-0021",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我想见面你的家人。",
+      "wrongPinyin": "Wǒ xiǎng jiànmiàn nǐ de jiārén.",
+      "right": "我想跟你的家人见面。",
+      "rightPinyin": "Wǒ xiǎng gēn nǐ de jiārén jiànmiàn.",
+      "why": {
+        "it": "见面 jiànmiàn non regge un oggetto: la persona è introdotta da 跟 gēn e sta prima del verbo."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "见面",
+        "跟",
+        "家人"
+      ]
+    }
+  ]
+}
