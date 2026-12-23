@@ -458,6 +458,1492 @@
           }
         ]
       }
+    },
+    {
+      "id": "gram-lian-dou",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "连 lián…都 dōu / 也 yě…: «perfino, nemmeno»"
+      },
+      "pattern": "连 + elemento + 都 / 也 + verbo",
+      "patternPinyin": "lián + elemento + dōu / yě + V",
+      "explanation": {
+        "it": "连 lián introduce un caso estremo e 都 dōu o 也 yě lo riprende davanti al verbo. Il senso è: se vale per questo, vale a maggior ragione per il resto."
+      },
+      "conditions": [
+        {
+          "it": "L’elemento messo in evidenza può essere il soggetto, l’oggetto o un verbo, e viene spostato prima di 都 dōu o 也 yě."
+        },
+        {
+          "it": "Nelle frasi negative significa «nemmeno»: 连水都没喝 lián shuǐ dōu méi hē."
+        },
+        {
+          "it": "连 lián si può omettere nel parlato, 都 dōu e 也 yě no."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "连孩子都知道这件事。",
+          "pinyin": "Lián háizi dōu zhīdào zhè jiàn shì.",
+          "tr": {
+            "it": "Questa cosa la sanno perfino i bambini."
+          }
+        },
+        {
+          "zh": "他忙得连饭也没吃。",
+          "pinyin": "Tā máng de lián fàn yě méi chī.",
+          "tr": {
+            "it": "Era così occupato che non ha nemmeno mangiato."
+          }
+        },
+        {
+          "zh": "我连他的名字都不知道。",
+          "pinyin": "Wǒ lián tā de míngzi dōu bù zhīdào.",
+          "tr": {
+            "it": "Non so nemmeno come si chiama."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "连他不认识这个字。",
+          "wrongPinyin": "Lián tā bú rènshi zhège zì.",
+          "right": "连他都不认识这个字。",
+          "rightPinyin": "Lián tā dōu bú rènshi zhège zì.",
+          "note": {
+            "it": "Senza 都 dōu o 也 yě la frase è incompleta."
+          }
+        },
+        {
+          "wrong": "我都没吃连饭。",
+          "wrongPinyin": "Wǒ dōu méi chī lián fàn.",
+          "right": "我连饭都没吃。",
+          "rightPinyin": "Wǒ lián fàn dōu méi chī.",
+          "note": {
+            "it": "L’oggetto con 连 lián va prima di 都 dōu e del verbo."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano «nemmeno» basta da solo e l’oggetto resta dopo il verbo: in cinese servono due elementi e l’oggetto si sposta."
+      },
+      "words": [
+        "连"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他连自己的生日都忘了。",
+            "pinyin": "Tā lián zìjǐ de shēngrì dōu wàng le.",
+            "correct": true
+          },
+          {
+            "zh": "他连自己的生日忘了。",
+            "pinyin": "Tā lián zìjǐ de shēngrì wàng le.",
+            "correct": false
+          },
+          {
+            "zh": "他都忘了连自己的生日。",
+            "pinyin": "Tā dōu wàng le lián zìjǐ de shēngrì.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "连",
+          "一个字",
+          "都",
+          "没",
+          "写"
+        ],
+        "answers": [
+          "我连一个字都没写"
+        ],
+        "pinyin": "Wǒ lián yí ge zì dōu méi xiě."
+      },
+      "translation": {
+        "source": {
+          "it": "Perfino l’insegnante non conosce questo carattere."
+        },
+        "answers": [
+          "连老师都不认识这个字",
+          "连老师也不认识这个字",
+          "这个字连老师都不认识",
+          "这个字连老师也不认识"
+        ],
+        "pinyin": "Lián lǎoshī dōu bú rènshi zhège zì."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta una giornata così piena che non hai avuto tempo per una cosa semplicissima."
+        },
+        "required": [
+          [
+            "连"
+          ],
+          [
+            "都",
+            "也"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Dopo 连 lián c’è il caso estremo."
+          },
+          {
+            "it": "都 dōu o 也 yě sta subito prima della negazione o del verbo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-chule",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "除了 chúle…: «oltre a» o «tranne»"
+      },
+      "pattern": "除了 A (以外)，还 / 也 / 都…",
+      "patternPinyin": "chúle A (yǐwài), hái / yě / dōu…",
+      "explanation": {
+        "it": "Il significato di 除了 chúle dipende dall’avverbio che segue. Con 还 hái o 也 yě A è compreso: «oltre ad A, anche…». Con 都 dōu A è escluso: «tranne A, tutti…»."
+      },
+      "conditions": [
+        {
+          "it": "以外 yǐwài dopo A è facoltativo."
+        },
+        {
+          "it": "还 hái, 也 yě e 都 dōu stanno dopo il soggetto della seconda parte."
+        },
+        {
+          "it": "A può essere un nome, un pronome o un’azione."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "除了汉语，她还会说英语。",
+          "pinyin": "Chúle Hànyǔ, tā hái huì shuō Yīngyǔ.",
+          "tr": {
+            "it": "Oltre al cinese parla anche inglese."
+          }
+        },
+        {
+          "zh": "除了他以外，大家都来了。",
+          "pinyin": "Chúle tā yǐwài, dàjiā dōu lái le.",
+          "tr": {
+            "it": "Sono venuti tutti tranne lui."
+          }
+        },
+        {
+          "zh": "除了看书，我也喜欢游泳。",
+          "pinyin": "Chúle kàn shū, wǒ yě xǐhuan yóuyǒng.",
+          "tr": {
+            "it": "Oltre a leggere, mi piace anche nuotare."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "除了星期天，我每天还上班。",
+          "wrongPinyin": "Chúle xīngqītiān, wǒ měi tiān hái shàngbān.",
+          "right": "除了星期天，我每天都上班。",
+          "rightPinyin": "Chúle xīngqītiān, wǒ měi tiān dōu shàngbān.",
+          "note": {
+            "it": "Per escludere la domenica serve 都 dōu; 还 hái la comprenderebbe."
+          }
+        },
+        {
+          "wrong": "除了咖啡，还我喝茶。",
+          "wrongPinyin": "Chúle kāfēi, hái wǒ hē chá.",
+          "right": "除了咖啡，我还喝茶。",
+          "rightPinyin": "Chúle kāfēi, wǒ hái hē chá.",
+          "note": {
+            "it": "还 hái va dopo il soggetto."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano usa due espressioni diverse («oltre a» e «tranne»); in cinese la prima parte è identica e decide l’avverbio."
+      },
+      "words": [
+        "除了"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "除了我，他们都会游泳。",
+            "pinyin": "Chúle wǒ, tāmen dōu huì yóuyǒng.",
+            "correct": true
+          },
+          {
+            "zh": "除了我，都他们会游泳。",
+            "pinyin": "Chúle wǒ, dōu tāmen huì yóuyǒng.",
+            "correct": false
+          },
+          {
+            "zh": "除了我，他们会都游泳。",
+            "pinyin": "Chúle wǒ, tāmen huì dōu yóuyǒng.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "除了",
+          "苹果",
+          "我",
+          "还",
+          "买了",
+          "香蕉"
+        ],
+        "answers": [
+          "除了苹果我还买了香蕉"
+        ],
+        "pinyin": "Chúle píngguǒ, wǒ hái mǎile xiāngjiāo."
+      },
+      "translation": {
+        "source": {
+          "it": "Tranne lui, sono tutti studenti."
+        },
+        "answers": [
+          "除了他大家都是学生",
+          "除了他以外大家都是学生",
+          "除了他他们都是学生",
+          "除了他以外他们都是学生",
+          "除了他都是学生"
+        ],
+        "pinyin": "Chúle tā, dàjiā dōu shì xuésheng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ che cosa sai fare oltre a parlare cinese."
+        },
+        "required": [
+          [
+            "除了"
+          ],
+          [
+            "还",
+            "也",
+            "都"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "L’avverbio corrisponde al senso: 还 hái include, 都 dōu esclude."
+          },
+          {
+            "it": "L’avverbio è dopo il soggetto."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-zhiyou-cai",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "只有 zhǐyǒu…才 cái…: «solo se»"
+      },
+      "pattern": "只有 + condizione necessaria，(S) 才 + risultato",
+      "patternPinyin": "zhǐyǒu + condizione, (S) cái + risultato",
+      "explanation": {
+        "it": "只有 zhǐyǒu presenta l’unica condizione che rende possibile il risultato, introdotto da 才 cái. Senza quella condizione il risultato non c’è."
+      },
+      "conditions": [
+        {
+          "it": "Si distingue da 只要 zhǐyào…就 jiù…, che indica una condizione sufficiente: «basta che»."
+        },
+        {
+          "it": "才 cái sta dopo il soggetto e prima del verbo."
+        },
+        {
+          "it": "Il verbo della seconda parte è spesso preceduto da 能 néng o 会 huì."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "只有多练习，才能说得流利。",
+          "pinyin": "Zhǐyǒu duō liànxí, cái néng shuō de liúlì.",
+          "tr": {
+            "it": "Solo esercitandosi molto si parla in modo fluente."
+          }
+        },
+        {
+          "zh": "只有会员才能进去。",
+          "pinyin": "Zhǐyǒu huìyuán cái néng jìnqù.",
+          "tr": {
+            "it": "Possono entrare solo i soci."
+          }
+        },
+        {
+          "zh": "只有周末，他才有时间做饭。",
+          "pinyin": "Zhǐyǒu zhōumò, tā cái yǒu shíjiān zuòfàn.",
+          "tr": {
+            "it": "Ha tempo di cucinare solo nel fine settimana."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "只有努力，就能成功。",
+          "wrongPinyin": "Zhǐyǒu nǔlì, jiù néng chénggōng.",
+          "right": "只有努力，才能成功。",
+          "rightPinyin": "Zhǐyǒu nǔlì, cái néng chénggōng.",
+          "note": {
+            "it": "只有 zhǐyǒu vuole 才 cái; con 就 jiù si usa 只要 zhǐyào."
+          }
+        },
+        {
+          "wrong": "只有你去，才我去。",
+          "wrongPinyin": "Zhǐyǒu nǐ qù, cái wǒ qù.",
+          "right": "只有你去，我才去。",
+          "rightPinyin": "Zhǐyǒu nǐ qù, wǒ cái qù.",
+          "note": {
+            "it": "才 cái va dopo il soggetto."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Solo se» e «basta che» in italiano si scambiano facilmente nel parlato; in cinese cambiano entrambe le parole della coppia."
+      },
+      "words": [
+        "只有",
+        "才"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "只有坐飞机，才能及时赶到。",
+            "pinyin": "Zhǐyǒu zuò fēijī, cái néng jíshí gǎndào.",
+            "correct": true
+          },
+          {
+            "zh": "只有坐飞机，就能及时赶到。",
+            "pinyin": "Zhǐyǒu zuò fēijī, jiù néng jíshí gǎndào.",
+            "correct": false
+          },
+          {
+            "zh": "只要坐飞机，才能及时赶到。",
+            "pinyin": "Zhǐyào zuò fēijī, cái néng jíshí gǎndào.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "只有",
+          "经理",
+          "同意",
+          "我们",
+          "才",
+          "能",
+          "开始"
+        ],
+        "answers": [
+          "只有经理同意我们才能开始"
+        ],
+        "pinyin": "Zhǐyǒu jīnglǐ tóngyì, wǒmen cái néng kāishǐ."
+      },
+      "translation": {
+        "source": {
+          "it": "Solo lui può risolvere questo problema."
+        },
+        "answers": [
+          "只有他才能解决这个问题",
+          "只有他能解决这个问题",
+          "这个问题只有他才能解决",
+          "这个问题只有他能解决"
+        ],
+        "pinyin": "Zhǐyǒu tā cái néng jiějué zhège wèntí."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ qual è, secondo te, l’unico modo per imparare bene i caratteri."
+        },
+        "required": [
+          [
+            "只有"
+          ],
+          [
+            "才"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La condizione è davvero indispensabile."
+          },
+          {
+            "it": "Nella seconda parte c’è 才 cái, non 就 jiù."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-zhiyao-jiu",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "只要 zhǐyào…就 jiù…: «basta che»"
+      },
+      "pattern": "只要 + condizione sufficiente，(S) 就 + risultato",
+      "patternPinyin": "zhǐyào + condizione, (S) jiù + risultato",
+      "explanation": {
+        "it": "只要 zhǐyào indica una condizione che da sola basta a ottenere il risultato, introdotto da 就 jiù."
+      },
+      "conditions": [
+        {
+          "it": "只要 zhǐyào può stare prima o dopo il soggetto: 只要你愿意 zhǐyào nǐ yuànyì / 你只要愿意 nǐ zhǐyào yuànyì."
+        },
+        {
+          "it": "就 jiù sta dopo il soggetto della seconda parte."
+        },
+        {
+          "it": "Non esclude altre strade; per una condizione indispensabile si usa 只有 zhǐyǒu…才 cái…."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "只要有时间，我就去看你。",
+          "pinyin": "Zhǐyào yǒu shíjiān, wǒ jiù qù kàn nǐ.",
+          "tr": {
+            "it": "Appena ho tempo, vengo a trovarti."
+          }
+        },
+        {
+          "zh": "只要不下雨，比赛就继续。",
+          "pinyin": "Zhǐyào bú xiàyǔ, bǐsài jiù jìxù.",
+          "tr": {
+            "it": "Purché non piova, la partita continua."
+          }
+        },
+        {
+          "zh": "你只要给他打个电话就行。",
+          "pinyin": "Nǐ zhǐyào gěi tā dǎ ge diànhuà jiù xíng.",
+          "tr": {
+            "it": "Basta che tu gli telefoni."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "只要你来，我才高兴。",
+          "wrongPinyin": "Zhǐyào nǐ lái, wǒ cái gāoxìng.",
+          "right": "只要你来，我就高兴。",
+          "rightPinyin": "Zhǐyào nǐ lái, wǒ jiù gāoxìng.",
+          "note": {
+            "it": "Con 只要 zhǐyào si usa 就 jiù."
+          }
+        },
+        {
+          "wrong": "只要努力，就你能成功。",
+          "wrongPinyin": "Zhǐyào nǔlì, jiù nǐ néng chénggōng.",
+          "right": "只要努力，你就能成功。",
+          "rightPinyin": "Zhǐyào nǔlì, nǐ jiù néng chénggōng.",
+          "note": {
+            "it": "就 jiù segue il soggetto."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Purché» e «solo se» sembrano vicini: 只要 zhǐyào apre una possibilità, 只有 zhǐyǒu la restringe."
+      },
+      "words": [
+        "只要",
+        "就"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "只要坚持，你就会进步。",
+            "pinyin": "Zhǐyào jiānchí, nǐ jiù huì jìnbù.",
+            "correct": true
+          },
+          {
+            "zh": "只要坚持，你才会进步。",
+            "pinyin": "Zhǐyào jiānchí, nǐ cái huì jìnbù.",
+            "correct": false
+          },
+          {
+            "zh": "只要坚持，就你会进步。",
+            "pinyin": "Zhǐyào jiānchí, jiù nǐ huì jìnbù.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "只要",
+          "你",
+          "同意",
+          "我们",
+          "就",
+          "出发"
+        ],
+        "answers": [
+          "只要你同意我们就出发"
+        ],
+        "pinyin": "Zhǐyào nǐ tóngyì, wǒmen jiù chūfā."
+      },
+      "translation": {
+        "source": {
+          "it": "Basta riposare due giorni e starai bene."
+        },
+        "answers": [
+          "只要休息两天你就会好",
+          "你只要休息两天就会好",
+          "只要休息两天就会好",
+          "只要休息两天你就好了",
+          "只要休息两天就好了",
+          "只要你休息两天就会好",
+          "你只要休息两天就好了"
+        ],
+        "pinyin": "Zhǐyào xiūxi liǎng tiān, nǐ jiù huì hǎo."
+      },
+      "production": {
+        "prompt": {
+          "it": "Dai un consiglio a un amico che ha paura di un esame."
+        },
+        "required": [
+          [
+            "只要"
+          ],
+          [
+            "就"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La condizione è sufficiente, non indispensabile."
+          },
+          {
+            "it": "就 jiù è prima del verbo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-yi-jiu",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "一 yī…就 jiù…: «appena… subito»"
+      },
+      "pattern": "S + 一 + verbo 1，(S) 就 + verbo 2",
+      "patternPinyin": "S + yī + V1, (S) jiù + V2",
+      "explanation": {
+        "it": "Due azioni si susseguono immediatamente: appena succede la prima, segue la seconda. Vale per un episodio singolo o per un’abitudine."
+      },
+      "conditions": [
+        {
+          "it": "一 yī sta subito prima del primo verbo, 就 jiù subito prima del secondo."
+        },
+        {
+          "it": "I soggetti possono essere diversi: 老师一说，我就明白了 lǎoshī yì shuō, wǒ jiù míngbai le."
+        },
+        {
+          "it": "Se il fatto è già avvenuto, in fondo c’è di solito 了 le."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "我一到家就给你打电话。",
+          "pinyin": "Wǒ yí dào jiā jiù gěi nǐ dǎ diànhuà.",
+          "tr": {
+            "it": "Appena arrivo a casa ti telefono."
+          }
+        },
+        {
+          "zh": "他一喝酒，脸就红。",
+          "pinyin": "Tā yì hē jiǔ, liǎn jiù hóng.",
+          "tr": {
+            "it": "Appena beve gli diventa la faccia rossa."
+          }
+        },
+        {
+          "zh": "老师一进来，大家就安静了。",
+          "pinyin": "Lǎoshī yí jìnlái, dàjiā jiù ānjìng le.",
+          "tr": {
+            "it": "Appena è entrato l’insegnante hanno fatto tutti silenzio."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "一我到家就睡觉了。",
+          "wrongPinyin": "Yì wǒ dào jiā jiù shuìjiào le.",
+          "right": "我一到家就睡觉了。",
+          "rightPinyin": "Wǒ yí dào jiā jiù shuìjiào le.",
+          "note": {
+            "it": "一 yī sta davanti al verbo, non al soggetto."
+          }
+        },
+        {
+          "wrong": "我一看见他，就我笑了。",
+          "wrongPinyin": "Wǒ yí kànjiàn tā, jiù wǒ xiào le.",
+          "right": "我一看见他，就笑了。",
+          "rightPinyin": "Wǒ yí kànjiàn tā, jiù xiào le.",
+          "note": {
+            "it": "就 jiù precede il verbo; se il soggetto è lo stesso non si ripete."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Appena» in italiano può aprire la frase: 一 yī deve restare attaccata al verbo."
+      },
+      "words": [
+        "就"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "他一下课就走了。",
+            "pinyin": "Tā yí xiàkè jiù zǒu le.",
+            "correct": true
+          },
+          {
+            "zh": "一他下课就走了。",
+            "pinyin": "Yì tā xiàkè jiù zǒu le.",
+            "correct": false
+          },
+          {
+            "zh": "他一下课走就了。",
+            "pinyin": "Tā yí xiàkè zǒu jiù le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "孩子",
+          "一",
+          "看见",
+          "妈妈",
+          "就",
+          "笑了"
+        ],
+        "answers": [
+          "孩子一看见妈妈就笑了",
+          "妈妈一看见孩子就笑了"
+        ],
+        "pinyin": "Háizi yí kànjiàn māma jiù xiào le."
+      },
+      "translation": {
+        "source": {
+          "it": "Appena mi alzo bevo un caffè."
+        },
+        "answers": [
+          "我一起床就喝咖啡",
+          "我一起床就喝一杯咖啡"
+        ],
+        "pinyin": "Wǒ yì qǐchuáng jiù hē kāfēi."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ che cosa fai appena torni a casa la sera."
+        },
+        "required": [
+          [
+            "一"
+          ],
+          [
+            "就"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "一 yī è subito prima del primo verbo."
+          },
+          {
+            "it": "就 jiù è subito prima del secondo verbo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-complemento-potenziale",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "Verbo + 得 de / 不 bu + risultato: riuscire o no"
+      },
+      "pattern": "verbo + 得 / 不 + risultato o direzione",
+      "patternPinyin": "V + de / bu + risultato o direzione",
+      "explanation": {
+        "it": "Tra il verbo e il suo risultato si inserisce 得 de per dire che il risultato è raggiungibile, 不 bu per dire che non lo è: 看得懂 kàn de dǒng «riesco a capire leggendo», 看不懂 kàn bu dǒng «non riesco»."
+      },
+      "conditions": [
+        {
+          "it": "La forma negativa è molto più frequente di quella affermativa, che si usa soprattutto nelle domande e nelle risposte."
+        },
+        {
+          "it": "L’oggetto va dopo il risultato, oppure all’inizio: 这本书我看不懂 zhè běn shū wǒ kàn bu dǒng."
+        },
+        {
+          "it": "Riguarda la possibilità di riuscire, non il permesso: per quello si usa 不能 bù néng."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "你听得懂吗？",
+          "pinyin": "Nǐ tīng de dǒng ma?",
+          "tr": {
+            "it": "Riesci a capire (ascoltando)?"
+          }
+        },
+        {
+          "zh": "我看不清楚黑板上的字。",
+          "pinyin": "Wǒ kàn bu qīngchu hēibǎn shàng de zì.",
+          "tr": {
+            "it": "Non riesco a vedere bene le scritte sulla lavagna."
+          }
+        },
+        {
+          "zh": "这么多菜，我们吃不完。",
+          "pinyin": "Zhème duō cài, wǒmen chī bu wán.",
+          "tr": {
+            "it": "Con tutti questi piatti, non riusciamo a finirli."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我不听懂他的话。",
+          "wrongPinyin": "Wǒ bù tīng dǒng tā de huà.",
+          "right": "我听不懂他的话。",
+          "rightPinyin": "Wǒ tīng bu dǒng tā de huà.",
+          "note": {
+            "it": "La negazione sta tra il verbo e il risultato."
+          }
+        },
+        {
+          "wrong": "这里停不车。",
+          "wrongPinyin": "Zhèlǐ tíng bu chē.",
+          "right": "这里不能停车。",
+          "rightPinyin": "Zhèlǐ bù néng tíngchē.",
+          "note": {
+            "it": "Un divieto si esprime con 不能 bù néng, non con il complemento potenziale."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano dice «non riesco a capire» con un verbo a parte, perciò si tende a dire 不能听懂 bù néng tīng dǒng, che suona poco naturale."
+      },
+      "words": [
+        "得",
+        "不"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "门太小，车进不去。",
+            "pinyin": "Mén tài xiǎo, chē jìn bu qù.",
+            "correct": true
+          },
+          {
+            "zh": "门太小，车不进去得。",
+            "pinyin": "Mén tài xiǎo, chē bú jìn qù de.",
+            "correct": false
+          },
+          {
+            "zh": "门太小，车进去不。",
+            "pinyin": "Mén tài xiǎo, chē jìn qù bu.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "找",
+          "不",
+          "到",
+          "我的",
+          "钱包"
+        ],
+        "answers": [
+          "我找不到我的钱包"
+        ],
+        "pinyin": "Wǒ zhǎo bu dào wǒ de qiánbāo."
+      },
+      "translation": {
+        "source": {
+          "it": "Non riesco a leggere questo libro. (è troppo difficile da capire)"
+        },
+        "answers": [
+          "这本书我看不懂",
+          "我看不懂这本书",
+          "我看不懂这本书的内容"
+        ],
+        "pinyin": "Zhè běn shū wǒ kàn bu dǒng."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ una cosa in cinese che ancora non riesci a fare bene."
+        },
+        "required": [
+          [
+            "不"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "不 bu è tra il verbo e il risultato."
+          },
+          {
+            "it": "Si parla di capacità di riuscire, non di divieto."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-qilai-xiaqu",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "起来 qǐlai e 下去 xiàqù: cominciare e continuare"
+      },
+      "pattern": "verbo / aggettivo + 起来 / 下去",
+      "patternPinyin": "V / Adj + qǐlai / xiàqu",
+      "explanation": {
+        "it": "Dopo un verbo o un aggettivo 起来 qǐlai segnala che un’azione o uno stato comincia e si sviluppa; 下去 xiàqù che un’azione già in corso continua."
+      },
+      "conditions": [
+        {
+          "it": "Con un oggetto 起来 qǐlai si divide: 唱起歌来 chàng qǐ gē lái."
+        },
+        {
+          "it": "起来 qǐlai mantiene anche il senso di movimento verso l’alto: 站起来 zhàn qǐlai."
+        },
+        {
+          "it": "Con verbi di percezione 起来 qǐlai introduce un’impressione: 看起来很累 kàn qǐlai hěn lèi «ha l’aria stanca»."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "听到这个消息，大家都高兴起来。",
+          "pinyin": "Tīngdào zhège xiāoxi, dàjiā dōu gāoxìng qǐlai.",
+          "tr": {
+            "it": "A questa notizia si sono rallegrati tutti."
+          }
+        },
+        {
+          "zh": "孩子突然哭起来了。",
+          "pinyin": "Háizi tūrán kū qǐlai le.",
+          "tr": {
+            "it": "Il bambino è scoppiato a piangere all’improvviso."
+          }
+        },
+        {
+          "zh": "请你继续说下去。",
+          "pinyin": "Qǐng nǐ jìxù shuō xiàqù.",
+          "tr": {
+            "it": "Continua pure a parlare."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "他唱歌起来。",
+          "wrongPinyin": "Tā chànggē qǐlai.",
+          "right": "他唱起歌来。",
+          "rightPinyin": "Tā chàng qǐ gē lái.",
+          "note": {
+            "it": "L’oggetto sta tra 起 qǐ e 来 lái."
+          }
+        },
+        {
+          "wrong": "虽然很累，他坚持工作起来。",
+          "wrongPinyin": "Suīrán hěn lèi, tā jiānchí gōngzuò qǐlai.",
+          "right": "虽然很累，他坚持工作下去。",
+          "rightPinyin": "Suīrán hěn lèi, tā jiānchí gōngzuò xiàqù.",
+          "note": {
+            "it": "Per «continuare» serve 下去 xiàqù."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano usa verbi come «mettersi a» e «continuare a» prima dell’azione: in cinese l’informazione segue il verbo."
+      },
+      "words": [
+        "起来",
+        "下去"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "天气慢慢热起来了。",
+            "pinyin": "Tiānqì mànmàn rè qǐlai le.",
+            "correct": true
+          },
+          {
+            "zh": "天气慢慢起来热了。",
+            "pinyin": "Tiānqì mànmàn qǐlai rè le.",
+            "correct": false
+          },
+          {
+            "zh": "天气慢慢热下来去了。",
+            "pinyin": "Tiānqì mànmàn rè xiàlai qù le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "他们",
+          "突然",
+          "笑",
+          "起来",
+          "了"
+        ],
+        "answers": [
+          "他们突然笑起来了",
+          "突然他们笑起来了"
+        ],
+        "pinyin": "Tāmen tūrán xiào qǐlai le."
+      },
+      "translation": {
+        "source": {
+          "it": "Voglio continuare a studiare (e non smettere)."
+        },
+        "answers": [
+          "我要学习下去",
+          "我想学习下去",
+          "我要学下去",
+          "我想学下去",
+          "我要继续学习下去",
+          "我想继续学习下去",
+          "我要坚持学习下去",
+          "我想坚持学习下去"
+        ],
+        "pinyin": "Wǒ yào xuéxí xiàqù."
+      },
+      "production": {
+        "prompt": {
+          "it": "Racconta il momento in cui durante una festa tutti hanno cominciato a fare qualcosa."
+        },
+        "required": [
+          [
+            "起来",
+            "下去"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "Il complemento è dopo il verbo."
+          },
+          {
+            "it": "起来 qǐlai per l’inizio, 下去 xiàqù per la continuazione."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-durata",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "La durata: dopo il verbo"
+      },
+      "pattern": "S + verbo + (了) + durata (+ oggetto)",
+      "patternPinyin": "S + V + (le) + durata (+ O)",
+      "explanation": {
+        "it": "Quanto dura un’azione si dice dopo il verbo, non prima. Con 了 le solo dopo il verbo l’azione è conclusa; con un secondo 了 le in fondo dura ancora."
+      },
+      "conditions": [
+        {
+          "it": "Con un oggetto si può ripetere il verbo, 我看书看了两个小时 wǒ kàn shū kànle liǎng ge xiǎoshí, o mettere la durata prima dell’oggetto: 我看了两个小时书 wǒ kànle liǎng ge xiǎoshí shū."
+        },
+        {
+          "it": "Se l’oggetto è una persona, la durata va dopo: 我等了他十分钟 wǒ děngle tā shí fēnzhōng."
+        },
+        {
+          "it": "我学了三年汉语 wǒ xuéle sān nián Hànyǔ «ho studiato tre anni»; 我学了三年汉语了 wǒ xuéle sān nián Hànyǔ le «studio da tre anni»."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "他每天睡七个小时。",
+          "pinyin": "Tā měi tiān shuì qī ge xiǎoshí.",
+          "tr": {
+            "it": "Dorme sette ore al giorno."
+          }
+        },
+        {
+          "zh": "我们谈了一个晚上。",
+          "pinyin": "Wǒmen tánle yí ge wǎnshang.",
+          "tr": {
+            "it": "Abbiamo parlato per tutta la sera."
+          }
+        },
+        {
+          "zh": "我在这里住了五年了。",
+          "pinyin": "Wǒ zài zhèlǐ zhùle wǔ nián le.",
+          "tr": {
+            "it": "Abito qui da cinque anni."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "我三个小时学习了。",
+          "wrongPinyin": "Wǒ sān ge xiǎoshí xuéxíle.",
+          "right": "我学习了三个小时。",
+          "rightPinyin": "Wǒ xuéxíle sān ge xiǎoshí.",
+          "note": {
+            "it": "La durata segue il verbo."
+          }
+        },
+        {
+          "wrong": "我等了十分钟他。",
+          "wrongPinyin": "Wǒ děngle shí fēnzhōng tā.",
+          "right": "我等了他十分钟。",
+          "rightPinyin": "Wǒ děngle tā shí fēnzhōng.",
+          "note": {
+            "it": "Il pronome personale viene prima della durata."
+          }
+        }
+      ],
+      "interference": {
+        "it": "«Per tre ore» e «da tre anni» in italiano sono due costruzioni diverse e possono precedere il verbo: in cinese la durata sta dopo e decide il 了 le finale."
+      },
+      "words": [
+        "小时",
+        "年"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "昨天我走了两个小时。",
+            "pinyin": "Zuótiān wǒ zǒule liǎng ge xiǎoshí.",
+            "correct": true
+          },
+          {
+            "zh": "昨天我两个小时走了。",
+            "pinyin": "Zuótiān wǒ liǎng ge xiǎoshí zǒu le.",
+            "correct": false
+          },
+          {
+            "zh": "昨天两个小时我走了。",
+            "pinyin": "Zuótiān liǎng ge xiǎoshí wǒ zǒu le.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "我",
+          "等了",
+          "你",
+          "半个",
+          "小时"
+        ],
+        "answers": [
+          "我等了你半个小时",
+          "你等了我半个小时"
+        ],
+        "pinyin": "Wǒ děngle nǐ bàn ge xiǎoshí."
+      },
+      "translation": {
+        "source": {
+          "it": "Ho lavorato in Cina due anni. (ora non più)"
+        },
+        "answers": [
+          "我在中国工作了两年",
+          "我在中国工作过两年",
+          "我在中国上了两年班"
+        ],
+        "pinyin": "Wǒ zài Zhōngguó gōngzuòle liǎng nián."
+      },
+      "production": {
+        "prompt": {
+          "it": "Di’ da quanto tempo studi il cinese."
+        },
+        "required": [
+          [
+            "了"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La durata è dopo il verbo."
+          },
+          {
+            "it": "Se l’azione continua, c’è 了 le anche in fondo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-bi-differenza",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "比 bǐ: di quanto è diverso"
+      },
+      "pattern": "A 比 B + aggettivo + 一点儿 / 得多 / 多了 / quantità",
+      "patternPinyin": "A bǐ B + Adj + yìdiǎnr / de duō / duō le / quantità",
+      "explanation": {
+        "it": "La misura della differenza sta dopo l’aggettivo: 一点儿 yìdiǎnr «un po’», 得多 de duō e 多了 duō le «molto», oppure una quantità precisa."
+      },
+      "conditions": [
+        {
+          "it": "Davanti all’aggettivo sono ammessi solo 更 gèng e 还 hái, mai 很 hěn o 非常 fēicháng."
+        },
+        {
+          "it": "Con i verbi serve 得 de: 他比我跑得快 tā bǐ wǒ pǎo de kuài."
+        },
+        {
+          "it": "La negazione corrente è 没有 méiyǒu: 我没有他高 wǒ méiyǒu tā gāo."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "今天比昨天冷一点儿。",
+          "pinyin": "Jīntiān bǐ zuótiān lěng yìdiǎnr.",
+          "tr": {
+            "it": "Oggi fa un po’ più freddo di ieri."
+          }
+        },
+        {
+          "zh": "坐地铁比开车快得多。",
+          "pinyin": "Zuò dìtiě bǐ kāichē kuài de duō.",
+          "tr": {
+            "it": "In metro si fa molto prima che in macchina."
+          }
+        },
+        {
+          "zh": "她比我大三岁。",
+          "pinyin": "Tā bǐ wǒ dà sān suì.",
+          "tr": {
+            "it": "Ha tre anni più di me."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "他比我一点儿高。",
+          "wrongPinyin": "Tā bǐ wǒ yìdiǎnr gāo.",
+          "right": "他比我高一点儿。",
+          "rightPinyin": "Tā bǐ wǒ gāo yìdiǎnr.",
+          "note": {
+            "it": "La misura segue l’aggettivo."
+          }
+        },
+        {
+          "wrong": "这件比那件非常贵。",
+          "wrongPinyin": "Zhè jiàn bǐ nà jiàn fēicháng guì.",
+          "right": "这件比那件贵得多。",
+          "rightPinyin": "Zhè jiàn bǐ nà jiàn guì de duō.",
+          "note": {
+            "it": "«Molto più caro» è 贵得多 guì de duō o 贵多了 guì duō le."
+          }
+        }
+      ],
+      "interference": {
+        "it": "In italiano «un po’» e «molto» precedono «più caro»: in cinese vanno dopo."
+      },
+      "words": [
+        "比",
+        "一点儿"
+      ],
+      "errorCategory": "order",
+      "recognition": {
+        "options": [
+          {
+            "zh": "我哥哥比我高得多。",
+            "pinyin": "Wǒ gēge bǐ wǒ gāo de duō.",
+            "correct": true
+          },
+          {
+            "zh": "我哥哥比我很高。",
+            "pinyin": "Wǒ gēge bǐ wǒ hěn gāo.",
+            "correct": false
+          },
+          {
+            "zh": "我哥哥比我多高。",
+            "pinyin": "Wǒ gēge bǐ wǒ duō gāo.",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "苹果",
+          "比",
+          "香蕉",
+          "贵",
+          "一点儿"
+        ],
+        "answers": [
+          "苹果比香蕉贵一点儿",
+          "香蕉比苹果贵一点儿"
+        ],
+        "pinyin": "Píngguǒ bǐ xiāngjiāo guì yìdiǎnr."
+      },
+      "translation": {
+        "source": {
+          "it": "Questo cellulare è molto più caro di quello."
+        },
+        "answers": [
+          "这个手机比那个贵得多",
+          "这个手机比那个贵多了",
+          "这个手机比那个手机贵得多",
+          "这个手机比那个手机贵多了",
+          "这部手机比那部贵得多",
+          "这部手机比那部贵多了"
+        ],
+        "pinyin": "Zhège shǒujī bǐ nàge guì de duō."
+      },
+      "production": {
+        "prompt": {
+          "it": "Confronta il clima di due città e di’ di quanto è diverso."
+        },
+        "required": [
+          [
+            "比"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La misura è dopo l’aggettivo."
+          },
+          {
+            "it": "Non c’è 很 hěn davanti all’aggettivo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "gram-haishi-huozhe",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "title": {
+        "it": "还是 háishi e 或者 huòzhě: due modi di dire «o»"
+      },
+      "pattern": "domanda: A 还是 B？ / affermazione: A 或者 B",
+      "patternPinyin": "domanda: A háishi B? / affermazione: A huòzhě B",
+      "explanation": {
+        "it": "还是 háishi chiede di scegliere fra due possibilità; 或者 huòzhě le presenta come entrambe possibili in un’affermazione."
+      },
+      "conditions": [
+        {
+          "it": "Con 还是 háishi non si aggiunge 吗 ma."
+        },
+        {
+          "it": "Dopo espressioni come «non so» o «non ho deciso» si usa 还是 háishi, perché dentro c’è una domanda: 我不知道去还是不去 wǒ bù zhīdào qù háishi bú qù."
+        },
+        {
+          "it": "还是 háishi…吧 ba ha anche un altro uso, il consiglio: 还是坐地铁吧 háishi zuò dìtiě ba «è meglio prendere la metro»."
+        }
+      ],
+      "register": {
+        "it": "Neutro."
+      },
+      "examples": [
+        {
+          "zh": "你喝茶还是咖啡？",
+          "pinyin": "Nǐ hē chá háishi kāfēi?",
+          "tr": {
+            "it": "Bevi tè o caffè?"
+          }
+        },
+        {
+          "zh": "周末我看书或者看电影。",
+          "pinyin": "Zhōumò wǒ kàn shū huòzhě kàn diànyǐng.",
+          "tr": {
+            "it": "Nel fine settimana leggo o guardo un film."
+          }
+        },
+        {
+          "zh": "我还没决定去北京还是上海。",
+          "pinyin": "Wǒ hái méi juédìng qù Běijīng háishi Shànghǎi.",
+          "tr": {
+            "it": "Non ho ancora deciso se andare a Pechino o a Shanghai."
+          }
+        }
+      ],
+      "contrastive": [
+        {
+          "wrong": "你今天去或者明天去？",
+          "wrongPinyin": "Nǐ jīntiān qù huòzhě míngtiān qù?",
+          "right": "你今天去还是明天去？",
+          "rightPinyin": "Nǐ jīntiān qù háishi míngtiān qù?",
+          "note": {
+            "it": "In una domanda di scelta si usa 还是 háishi."
+          }
+        },
+        {
+          "wrong": "我们可以坐火车还是飞机。",
+          "wrongPinyin": "Wǒmen kěyǐ zuò huǒchē háishi fēijī.",
+          "right": "我们可以坐火车或者飞机。",
+          "rightPinyin": "Wǒmen kěyǐ zuò huǒchē huòzhě fēijī.",
+          "note": {
+            "it": "In un’affermazione si usa 或者 huòzhě."
+          }
+        }
+      ],
+      "interference": {
+        "it": "L’italiano ha un solo «o», nelle domande come nelle affermazioni."
+      },
+      "words": [
+        "还是",
+        "或者"
+      ],
+      "errorCategory": "logic",
+      "recognition": {
+        "options": [
+          {
+            "zh": "你要红的还是白的？",
+            "pinyin": "Nǐ yào hóng de háishi bái de?",
+            "correct": true
+          },
+          {
+            "zh": "你要红的或者白的呢吗？",
+            "pinyin": "Nǐ yào hóng de huòzhě bái de ne ma?",
+            "correct": false
+          },
+          {
+            "zh": "你要红的还是白的吗？",
+            "pinyin": "Nǐ yào hóng de háishi bái de ma?",
+            "correct": false
+          }
+        ]
+      },
+      "reorder": {
+        "segments": [
+          "你",
+          "想",
+          "吃",
+          "米饭",
+          "还是",
+          "面条儿"
+        ],
+        "answers": [
+          "你想吃米饭还是面条儿",
+          "你想吃面条儿还是米饭"
+        ],
+        "pinyin": "Nǐ xiǎng chī mǐfàn háishi miàntiáor?"
+      },
+      "translation": {
+        "source": {
+          "it": "Vieni oggi o domani?"
+        },
+        "answers": [
+          "你今天来还是明天来",
+          "你今天还是明天来",
+          "您今天来还是明天来",
+          "您今天还是明天来",
+          "你是今天来还是明天来"
+        ],
+        "pinyin": "Nǐ jīntiān lái háishi míngtiān lái?"
+      },
+      "production": {
+        "prompt": {
+          "it": "Offri a un ospite la scelta fra due bevande."
+        },
+        "required": [
+          [
+            "还是"
+          ]
+        ],
+        "checklist": [
+          {
+            "it": "La domanda contiene 还是 háishi, non 或者 huòzhě."
+          },
+          {
+            "it": "In fondo non c’è 吗 ma."
+          }
+        ]
+      }
     }
   ]
 }
