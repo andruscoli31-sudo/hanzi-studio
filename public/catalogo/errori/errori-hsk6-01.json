@@ -1,0 +1,467 @@
+{
+  "schema": "hanzi-studio/catalogo@1",
+  "type": "errori",
+  "level": 6,
+  "items": [
+    {
+      "id": "err-hsk6-0001",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "凡是我的朋友，来参加了我的婚礼。",
+      "wrongPinyin": "Fánshì wǒ de péngyou, lái cānjiā le wǒ de hūnlǐ.",
+      "right": "凡是我的朋友，都来参加了我的婚礼。",
+      "rightPinyin": "Fánshì wǒ de péngyou, dōu lái cānjiā le wǒ de hūnlǐ.",
+      "why": {
+        "it": "L’insieme aperto da 凡是 fánshì va ripreso con 都 dōu."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-fanshi-dou",
+      "words": [
+        "凡是",
+        "婚礼"
+      ]
+    },
+    {
+      "id": "err-hsk6-0002",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他写了很多至于海洋的文章。",
+      "wrongPinyin": "Tā xiěle hěn duō zhìyú hǎiyáng de wénzhāng.",
+      "right": "他写了很多关于海洋的文章。",
+      "rightPinyin": "Tā xiěle hěn duō guānyú hǎiyáng de wénzhāng.",
+      "why": {
+        "it": "L’argomento di un testo si introduce con 关于 guānyú. 至于 zhìyú serve a passare a un altro punto."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": "gram-zhiyu",
+      "words": [
+        "海洋",
+        "文章"
+      ]
+    },
+    {
+      "id": "err-hsk6-0003",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "你要么去，要么不去？",
+      "wrongPinyin": "Nǐ yàome qù, yàome bú qù?",
+      "right": "你去还是不去？",
+      "rightPinyin": "Nǐ qù háishi bú qù?",
+      "why": {
+        "it": "In una domanda con due alternative si usa 还是 háishi."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-yaome",
+      "words": [
+        "还是",
+        "去"
+      ]
+    },
+    {
+      "id": "err-hsk6-0004",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "小心一点儿，免得不受伤。",
+      "wrongPinyin": "Xiǎoxīn yìdiǎnr, miǎnde bú shòushāng.",
+      "right": "小心一点儿，免得受伤。",
+      "rightPinyin": "Xiǎoxīn yìdiǎnr, miǎnde shòushāng.",
+      "why": {
+        "it": "免得 miǎnde significa già «per non»: la negazione in più rovescia il senso."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-miande-yibian",
+      "words": [
+        "免得",
+        "受伤"
+      ]
+    },
+    {
+      "id": "err-hsk6-0005",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这个问题被经理负责解决。",
+      "wrongPinyin": "Zhège wèntí bèi jīnglǐ fùzé jiějué.",
+      "right": "这个问题由经理负责解决。",
+      "rightPinyin": "Zhège wèntí yóu jīnglǐ fùzé jiějué.",
+      "why": {
+        "it": "La persona incaricata è introdotta da 由 yóu, non da 被 bèi."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-you-agente",
+      "words": [
+        "由",
+        "负责"
+      ]
+    },
+    {
+      "id": "err-hsk6-0006",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我向他道歉了我的错误。",
+      "wrongPinyin": "Wǒ xiàng tā dàoqiàn le wǒ de cuòwù.",
+      "right": "我为我的错误向他道歉了。",
+      "rightPinyin": "Wǒ wèi wǒ de cuòwù xiàng tā dàoqiàn le.",
+      "why": {
+        "it": "道歉 dàoqiàn non regge un oggetto: la persona vuole 向 xiàng, il motivo vuole 为 wèi, e stanno prima del verbo."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "道歉",
+        "错误"
+      ]
+    },
+    {
+      "id": "err-hsk6-0007",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我想咨询跟律师。",
+      "wrongPinyin": "Wǒ xiǎng zīxún gēn lǜshī.",
+      "right": "我想咨询律师。",
+      "rightPinyin": "Wǒ xiǎng zīxún lǜshī.",
+      "why": {
+        "it": "咨询 zīxún regge direttamente la persona a cui si chiede consiglio."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "咨询",
+        "律师"
+      ]
+    },
+    {
+      "id": "err-hsk6-0008",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这件事没有涉及到跟我。",
+      "wrongPinyin": "Zhè jiàn shì méiyǒu shèjí dào gēn wǒ.",
+      "right": "这件事不涉及我。",
+      "rightPinyin": "Zhè jiàn shì bú shèjí wǒ.",
+      "why": {
+        "it": "涉及 shèjí regge l’oggetto senza preposizione."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "涉及",
+        "事"
+      ]
+    },
+    {
+      "id": "err-hsk6-0009",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我错过你很多。",
+      "wrongPinyin": "Wǒ cuòguò nǐ hěn duō.",
+      "right": "我很想你。",
+      "rightPinyin": "Wǒ hěn xiǎng nǐ.",
+      "why": {
+        "it": "«Mi manchi» si dice 想 xiǎng. 错过 cuòguò è perdere un treno o un’occasione."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "想",
+        "错过"
+      ]
+    },
+    {
+      "id": "err-hsk6-0010",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我参加了投票他。",
+      "wrongPinyin": "Wǒ cānjiā le tóupiào tā.",
+      "right": "我投票选了他。",
+      "rightPinyin": "Wǒ tóupiào xuǎnle tā.",
+      "why": {
+        "it": "投票 tóupiào contiene già l’oggetto 票 piào: chi si vota segue un altro verbo, come 选 xuǎn."
+      },
+      "errorCategory": "order",
+      "grammarId": null,
+      "words": [
+        "投票",
+        "选"
+      ]
+    },
+    {
+      "id": "err-hsk6-0011",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他给灾区捐款了一万块钱。",
+      "wrongPinyin": "Tā gěi zāiqū juānkuǎn le yí wàn kuài qián.",
+      "right": "他给灾区捐了一万块钱。",
+      "rightPinyin": "Tā gěi zāiqū juānle yí wàn kuài qián.",
+      "why": {
+        "it": "捐款 juānkuǎn contiene già «denaro»: se si dice la somma con 钱 qián basta 捐 juān."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "捐",
+        "灾区"
+      ]
+    },
+    {
+      "id": "err-hsk6-0012",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我一看见他就不禁不笑。",
+      "wrongPinyin": "Wǒ yí kànjiàn tā jiù bùjīn bú xiào.",
+      "right": "我一看见他就不禁笑了。",
+      "rightPinyin": "Wǒ yí kànjiàn tā jiù bùjīn xiào le.",
+      "why": {
+        "it": "不禁 bùjīn contiene già la negazione, «non potersi trattenere da»: segue il verbo affermativo."
+      },
+      "errorCategory": "logic",
+      "grammarId": null,
+      "words": [
+        "不禁",
+        "笑"
+      ]
+    },
+    {
+      "id": "err-hsk6-0013",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我从没迟到，以后也从没迟到。",
+      "wrongPinyin": "Wǒ cóngméi chídào, yǐhòu yě cóngméi chídào.",
+      "right": "我从没迟到过，以后也不会迟到。",
+      "rightPinyin": "Wǒ cóngméi chídàoguo, yǐhòu yě bú huì chídào.",
+      "why": {
+        "it": "从没 cóngméi parla del passato e vuole di solito 过 guo. Per il futuro si usa 不会 bú huì."
+      },
+      "errorCategory": "logic",
+      "grammarId": null,
+      "words": [
+        "从没",
+        "迟到"
+      ]
+    },
+    {
+      "id": "err-hsk6-0014",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "父母骄傲你。",
+      "wrongPinyin": "Fùmǔ jiāo'ào nǐ.",
+      "right": "父母为你感到骄傲。",
+      "rightPinyin": "Fùmǔ wèi nǐ gǎndào jiāo'ào.",
+      "why": {
+        "it": "骄傲 jiāo'ào è un aggettivo e non regge un oggetto: «essere fieri di» è 为 wèi…感到骄傲 gǎndào jiāo'ào."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "骄傲",
+        "父母"
+      ]
+    },
+    {
+      "id": "err-hsk6-0015",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我学会开车，但是还不会。",
+      "wrongPinyin": "Wǒ xuéhuì kāichē, dànshì hái bú huì.",
+      "right": "我学过开车，但是还不会。",
+      "rightPinyin": "Wǒ xuéguo kāichē, dànshì hái bú huì.",
+      "why": {
+        "it": "学会 xuéhuì indica che si è già imparato. Per dire solo «ho studiato» si usa 学 xué con 过 guo."
+      },
+      "errorCategory": "vocabulary",
+      "grammarId": null,
+      "words": [
+        "学会",
+        "开车"
+      ]
+    },
+    {
+      "id": "err-hsk6-0016",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "他们两国是同一语言。",
+      "wrongPinyin": "Tāmen liǎng guó shì tóngyī yǔyán.",
+      "right": "他们两国说同一种语言。",
+      "rightPinyin": "Tāmen liǎng guó shuō tóngyī zhǒng yǔyán.",
+      "why": {
+        "it": "Dopo 同一 tóngyī serve il classificatore, qui 种 zhǒng."
+      },
+      "errorCategory": "classifier",
+      "grammarId": null,
+      "words": [
+        "同一",
+        "语言"
+      ]
+    },
+    {
+      "id": "err-hsk6-0017",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "墙上挂着一把剑和一把海报。",
+      "wrongPinyin": "Qiáng shàng guàzhe yì bǎ jiàn hé yì bǎ hǎibào.",
+      "right": "墙上挂着一把剑和一张海报。",
+      "rightPinyin": "Qiáng shàng guàzhe yì bǎ jiàn hé yì zhāng hǎibào.",
+      "why": {
+        "it": "把 bǎ è per gli oggetti con impugnatura. Per i fogli e i manifesti si usa 张 zhāng."
+      },
+      "errorCategory": "classifier",
+      "grammarId": null,
+      "words": [
+        "海报",
+        "剑"
+      ]
+    },
+    {
+      "id": "err-hsk6-0018",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "昨天我聊天儿他。",
+      "wrongPinyin": "Zuótiān wǒ liáotiānr tā.",
+      "right": "昨天我跟他聊天儿了。",
+      "rightPinyin": "Zuótiān wǒ gēn tā liáotiānr le.",
+      "why": {
+        "it": "聊天儿 liáotiānr contiene già un oggetto: la persona è introdotta da 跟 gēn e sta prima del verbo."
+      },
+      "errorCategory": "particle",
+      "grammarId": null,
+      "words": [
+        "聊天儿",
+        "昨天"
+      ]
+    },
+    {
+      "id": "err-hsk6-0019",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "这所大学在成立于北京。",
+      "wrongPinyin": "Zhè suǒ dàxué zài chénglì yú Běijīng.",
+      "right": "这所大学成立于北京。",
+      "rightPinyin": "Zhè suǒ dàxué chénglì yú Běijīng.",
+      "why": {
+        "it": "于 yú introduce già il luogo: 在 zài è di troppo."
+      },
+      "errorCategory": "particle",
+      "grammarId": "gram-yu-scritto",
+      "words": [
+        "成立",
+        "大学"
+      ]
+    },
+    {
+      "id": "err-hsk6-0020",
+      "source": {
+        "kind": "ai",
+        "author": "Claude Code",
+        "license": "Tutti i diritti riservati",
+        "review": "toVerify",
+        "reference": null
+      },
+      "wrong": "我果然没想到他会赢。",
+      "wrongPinyin": "Wǒ guǒrán méi xiǎngdào tā huì yíng.",
+      "right": "我没想到他竟然赢了。",
+      "rightPinyin": "Wǒ méi xiǎngdào tā jìngrán yíng le.",
+      "why": {
+        "it": "Un fatto inatteso si segnala con 竟然 jìngrán. 果然 guǒrán conferma una previsione."
+      },
+      "errorCategory": "logic",
+      "grammarId": "gram-guoran-jingran",
+      "words": [
+        "竟然",
+        "赢"
+      ]
+    }
+  ]
+}
