@@ -1,3 +1,10 @@
+## Non rilasciato — Resoconto per il tutor
+
+- **Resoconto per il tutor** in Archivio → Importa / esporta: un file Markdown per il giorno scelto, con un blocco JSON finale (`schemaVersion: 1`), da scaricare o copiare negli appunti. Contiene solo conteggi, impostazioni di studio e parole di studio con i loro esiti (`docs/resoconto-tutor.md`).
+- Statistiche e Approfondimento usano due misure con nome e definizione unici: **retention** (voto da «Difficile» in su) e **quality** (voto da «Bene» in su). Il grafico «Ritenzione per competenza» mostrava in realtà la seconda: ora mostra la prima, quindi i valori salgono.
+- Le risposte di ascolto salvano la fonte dell'audio; quelle di prima risultano «sconosciute». Nessuna migrazione dei dati.
+- Corretto il tempo di risposta quando si vota con lo swipe senza girare la carta: restava quello della carta precedente.
+
 ## Non rilasciato — Divisione del pinyin in sillabe
 
 - Il pinyin scritto unito si divide come vuole l'ortografia: kěnéng è kě + néng (prima kěn + éng), bàngōngshì è bàn + gōng + shì. Così la griglia HSK riconosce anche parole come 可能.

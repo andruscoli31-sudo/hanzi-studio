@@ -98,6 +98,12 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Interfaccia** (`src/features/catalog/`): pagina `/archivio/catalogo` con livello, tipo e ricerca nell'indirizzo; elenchi virtualizzati o a pagine; ogni voce `toVerify` porta l'etichetta «da verificare»; una frase sbagliata è sempre scritta come tale.
 - **Id stabili**: mai cambiati né riusati; una voce si ritira con `retired`. Le 12 schede di grammatica iniziali (`INITIAL_GRAMMAR_IDS`) conservano l'id di prima, a cui sono legati stati e cronologia.
 
+## Resoconto per il tutor (da rispettare)
+
+- **Contratto** (`docs/resoconto-tutor.md`): un solo file Markdown con blocco JSON finale, `schemaVersion: 1`; se cambia il significato o il nome di un campo, la versione sale. Calcoli in `src/core/dailyReport.ts`, testo in `src/core/dailyReportMarkdown.ts`, dati da `loadDailyReportData()`.
+- **Privacy**: solo conteggi, impostazioni di studio e parole di studio con i loro esiti. Niente testi del lettore, materiali IA, audio, note libere, risposte scritte, identificativi di dispositivo o account.
+- **Due misure, un solo nome ciascuna** (`src/core/outcomes.ts`): `retention` = voto ≥ 2, `quality` = voto ≥ 3. Mai «accuratezza» da sola.
+
 ## Regole di lavoro
 
 1. Leggere `docs/specifica.md` prima di lavorare. Se una scelta la contraddice, fermarsi e chiedere conferma.
