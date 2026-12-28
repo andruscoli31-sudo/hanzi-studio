@@ -2,7 +2,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
-import { accuracyByCompetency, barHeights } from '../../core/approfondimento';
+import { outcomesByCompetency, barHeights } from '../../core/approfondimento';
 import { computeStats } from '../../core/stats';
 import type { ArchiveRepository } from '../../data/repository';
 
@@ -14,7 +14,7 @@ async function loadDeep(repo: ArchiveRepository) {
   const data = await repo.loadStatsData(now);
   return {
     summary: computeStats(data, now),
-    accuracy: accuracyByCompetency(data.reviews),
+    outcomes: outcomesByCompetency(data.reviews),
   };
 }
 
@@ -78,12 +78,12 @@ export function ApprofondimentoPage() {
       </div>
 
       <div className="card">
-        <h2>{t('stats.deep.accuracy')}</h2>
-        {data.accuracy.length === 0 ? (
+        <h2>{t('stats.deep.quality')}</h2>
+        {data.outcomes.length === 0 ? (
           <p>{t('stats.deep.none')}</p>
         ) : (
-          <ul className="plain-list" data-testid="chart-accuracy">
-            {data.accuracy.map((row) => (
+          <ul className="plain-list" data-testid="chart-quality">
+            {data.outcomes.map((row) => (
               <li key={row.competency} className="bar-row">
                 <span className="bar-row__label">
                   {t(`study.competency.${row.competency}`)}
@@ -94,7 +94,7 @@ export function ApprofondimentoPage() {
                   className="bar-row__svg"
                   role="img"
                   aria-label={t('stats.deep.barLabel', {
-                    percent: row.percent,
+                    percent: row.quality,
                     total: row.total,
                   })}
                 >
@@ -102,19 +102,19 @@ export function ApprofondimentoPage() {
                   <rect
                     x="0"
                     y="0"
-                    width={row.percent}
+                    width={row.quality}
                     height="10"
                     className="chart__fill"
                   />
                 </svg>
                 <span className="bar-row__value">
-                  {t('stats.deep.barValue', { percent: row.percent, total: row.total })}
+                  {t('stats.deep.barValue', { percent: row.quality, total: row.total })}
                 </span>
               </li>
             ))}
           </ul>
         )}
-        <p className="muted small">{t('stats.deep.accuracyHint')}</p>
+        <p className="muted small">{t('stats.deep.qualityHint')}</p>
       </div>
 
       <div className="card">

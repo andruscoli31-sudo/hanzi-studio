@@ -9,7 +9,7 @@ const NOW = new Date('2026-06-15T12:00:00Z');
 const summary = {
   lemmas: { total: 4, active: 3, archived: 1 },
   counts: { today: 0, last7: 0, last30: 12 },
-  accuracy: { percent: 80, trials: 10 },
+  quality: { percent: 80, trials: 10 },
   due: { overdue: 2, next7: 0 },
   streak: 5,
   minutes7: 30,
@@ -67,7 +67,7 @@ describe('summaryTiles', () => {
   it('senza risposte le percentuali sono «–»', () => {
     const empty = {
       ...summary,
-      accuracy: { percent: null, trials: 0 },
+      quality: { percent: null, trials: 0 },
       production: { total: 0, correct: 0, wrong: 0, unverified: 0, contests: 0 },
     } as unknown as StatsSummary;
     const tiles = summaryTiles(empty, [], [], NOW);

@@ -910,6 +910,21 @@
     "audioSize_one": "With {{count}} audio item the file grows by about {{size}}.",
     "audioSize_other": "With the {{count}} audio items the file grows by about {{size}}."
   },
+  "tutorReport": {
+    "title": "Tutor report",
+    "hint": "One Markdown file (in Italian) with the day's study, the last weeks, the state of your words and weak points, plus the same data as JSON. It holds only counts, study settings and words: no texts, notes, audio or account.",
+    "date": "Report day",
+    "timeZone": "Days are counted in the {{zone}} time zone.",
+    "pastHint": "For a past day, due cards, word states and weak points are still the current ones.",
+    "download": "Download the report",
+    "copy": "Copy report",
+    "busy": "Preparing the report…",
+    "downloaded": "Report downloaded.",
+    "copied": "Report copied to the clipboard.",
+    "copyError": "Copy failed: open the text below, select it and copy it by hand.",
+    "error": "Report failed: {{message}}",
+    "preview": "Report text"
+  },
   "restore": {
     "title": "Restore from a JSON file",
     "hint": "Choose a JSON file exported by this app. The file is checked and you see a preview: nothing changes until you confirm. A safety copy is made before the archive is replaced.",
@@ -1335,8 +1350,8 @@
       "today": "Answers today",
       "last7": "Last 7 days",
       "last30": "Last 30 days",
-      "accuracy": "Correct answers (Good or Easy, 30 days)",
-      "accuracyValue": "{{percent}}% of {{count}} answers",
+      "quality": "Quality: Good or Easy (30 days)",
+      "qualityValue": "{{percent}}% of {{count}} answers",
       "insufficient": "not enough data ({{count}} answers so far)",
       "overdue": "Cards already due",
       "next7": "Cards due in the next 7 days",
@@ -1392,18 +1407,18 @@
     },
     "backToStats": "Back to statistics",
     "deep": {
-      "open": "Deep dive: charts and accuracy by competency",
+      "open": "Deep dive: charts and quality by competency",
       "title": "Deep dive",
       "intro": "Charts drawn directly on the page, without external libraries.",
       "perDay": "Answers per day (last 30 days)",
       "perDayLabel": "Answers per day over the last 30 days: {{total}} in total",
       "perDayHint": "Each bar is a day. Hover or tap a bar to see the date and the number.",
       "today": "today",
-      "accuracy": "Accuracy by competency (last 30 days)",
+      "quality": "Quality by competency (last 30 days)",
       "none": "No answers in the last 30 days.",
-      "barLabel": "{{percent}}% correct out of {{total}} answers",
+      "barLabel": "Quality {{percent}}% of {{total}} answers",
       "barValue": "{{percent}}% ({{total}})",
-      "accuracyHint": "Correct = Good or Easy.",
+      "qualityHint": "Quality = Good or Easy answers. Retention, in Statistics, also counts Hard.",
       "gridTitle": "Why the grid can look empty",
       "gridText": "The consistency grid counts the days you answered, both in normal review and in extra review. A day with only extra review shows up and does not break the streak."
     },
@@ -1421,7 +1436,7 @@
       "known": "consolidated",
       "overdue": "due",
       "toRecover": "to recover",
-      "srsCorrect": "SRS correct",
+      "srsCorrect": "SRS quality",
       "exerciseCorrect": "exercises correct",
       "forgotten": "forgotten",
       "learned7": "learned 7 days",
@@ -1435,7 +1450,8 @@
         "legend": "Ink: remembered (today in red) · Ochre: forgotten"
       },
       "retention": {
-        "title": "Retention by competency"
+        "title": "Retention by competency",
+        "hint": "Remembered answers, even with difficulty: Hard, Good or Easy."
       },
       "infinite": {
         "title": "Infinite review",

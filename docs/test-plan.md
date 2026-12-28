@@ -372,7 +372,7 @@ Da fare sul telefono.
 Da fare sul telefono.
 
 1. Apri **Statistiche** e tocca «Approfondimento». Il primo grafico mostra una barra per giorno negli ultimi 30 giorni; la barra più a destra è oggi. Tocca una barra per la data e il numero.
-2. «Esiti per competenza» mostra una barra per ogni competenza: la percentuale di risposte Bene o Facile.
+2. «Qualità per competenza» mostra una barra per ogni competenza: la percentuale di risposte Bene o Facile.
 3. «Perché la griglia può sembrare vuota» spiega la griglia di costanza.
 4. Un giorno in cui hai fatto solo ripasso infinito ora compare nella griglia e non interrompe la serie. Prima non compariva.
 5. Apri una parola senza audio importato: sotto c'è «Ascolta (voce sintetica)». La scritta accanto dice che è la voce del dispositivo, non una registrazione. Se il telefono non ha la voce, il pulsante non c'è.
@@ -455,7 +455,7 @@ Automatici: `src/core/statsTiles.test.ts` (13 riquadri nell'ordine, percentuali,
 Da provare dal telefono:
 
 1. Apri Statistiche: in alto ci sono due schede, Andamento (attiva) e Parole HSK.
-2. In Andamento: 13 riquadri in tre colonne, nell'ordine totali, nuove, in apprendimento, consolidate, da ripassare, da recuperare, corrette SRS, corrette esercizi, dimenticate, apprese 7 giorni, apprese 30 giorni, giorni di serie, saltate per ora.
+2. In Andamento: 13 riquadri in tre colonne, nell'ordine totali, nuove, in apprendimento, consolidate, da ripassare, da recuperare, qualità SRS, corrette esercizi, dimenticate, apprese 7 giorni, apprese 30 giorni, giorni di serie, saltate per ora.
 3. Sotto i riquadri: «Tempo di studio (ultimi 7 giorni): N min · risposte negli ultimi 30 giorni: N».
 4. In Parole HSK: livelli HSK e parole per stato.
 
@@ -484,7 +484,7 @@ Da provare dal telefono:
 2. Tocca di nuovo il riquadro per chiudere l'elenco.
 3. Sopra il grafico «Ripassi per giorno» c'è il menu «Periodo»: Mese (predefinito), ultimi 14 o 7 giorni.
 
-Fuori da questa PR: riquadri «corrette SRS %», «corrette esercizi %», «giorni di serie» e «saltate per ora» (non hanno un elenco di parole); il periodo non cambia i riquadri del riepilogo, solo il grafico dei ripassi per giorno.
+Fuori da questa PR: riquadri «qualità SRS %», «corrette esercizi %», «giorni di serie» e «saltate per ora» (non hanno un elenco di parole); il periodo non cambia i riquadri del riepilogo, solo il grafico dei ripassi per giorno.
 
 ## 41. Foglio della parola: ripasso per versione e note (PR N2)
 
@@ -551,3 +551,13 @@ Da provare dal telefono:
 4. **Dialogo**: accendi e spegni pinyin e traduzione, rispondi alla domanda, poi «Apri nel lettore». Rifallo: in Immersione il testo è uno solo.
 5. **Errori tipici**: la frase sbagliata è in rosso con scritto «Frase sbagliata».
 6. **Offline**: chiudi l'app dopo circa un minuto dal primo avvio, attiva la modalità aereo e riapri: il catalogo si legge.
+
+## 47. Resoconto per il tutor
+
+Automatici: `src/core/dailyReport.test.ts`, `src/data/dailyReport.test.ts`, `e2e/resoconto.spec.ts`.
+
+Da provare dal telefono:
+
+1. **Archivio → Importa / esporta → Resoconto per il tutor**: premi «Scarica il resoconto»; il file si chiama `hanzi-studio-report-` più la data di oggi.
+2. **Copia**: premi «Copia resoconto» e incolla in un'altra app: il testo è completo, fino al blocco JSON.
+3. **Giorno passato**: scegli ieri; tra le avvertenze c'è scritto che scadenze e istantanea sono quelle di adesso.

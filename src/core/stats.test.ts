@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { Lemma, ReviewRecord, SrsState, StudySession } from './model';
 import {
-  accuracyLast30,
+  qualityLast30,
   activeDaysIn,
   activityGrid,
   computeStats,
@@ -170,38 +170,38 @@ describe('reviewCounts', () => {
   });
 });
 
-describe('accuracyLast30', () => {
-  it('conta Bene e Facile come corrette', () => {
+describe('qualityLast30', () => {
+  it('conta Bene e Facile come ricordate bene', () => {
     const reviews = [
       ...Array.from({ length: 6 }, () => review('a', at(-1), 3)),
       ...Array.from({ length: 4 }, () => review('a', at(-2), 4)),
-      ...Array.from({ length: 5 }, () => review('a', at(-3), 2)), // Difficile non è corretta
+      ...Array.from({ length: 5 }, () => review('a', at(-3), 2)), // Difficile non conta nella qualità
       ...Array.from({ length: 5 }, () => review('a', at(-3), 1)),
     ];
-    expect(accuracyLast30(reviews, NOW)).toEqual({
+    expect(qualityLast30(reviews, NOW)).toEqual({
       trials: 20,
-      correct: 10,
+      wellRemembered: 10,
       percent: 50,
     });
   });
   it('sotto la soglia di prove non dà la percentuale', () => {
     const reviews = Array.from({ length: 19 }, () => review('a', at(-1), 3));
-    expect(accuracyLast30(reviews, NOW)).toEqual({
+    expect(qualityLast30(reviews, NOW)).toEqual({
       trials: 19,
-      correct: 19,
+      wellRemembered: 19,
       percent: null,
     });
   });
   it('ignora le risposte oltre i 30 giorni', () => {
     const reviews = [review('a', at(-30, 12), 3), review('a', at(-1), 1)];
-    expect(accuracyLast30(reviews, NOW, 1)).toEqual({
+    expect(qualityLast30(reviews, NOW, 1)).toEqual({
       trials: 1,
-      correct: 0,
+      wellRemembered: 0,
       percent: 0,
     });
   });
   it('nessuna risposta: percentuale assente, niente divisione per zero', () => {
-    expect(accuracyLast30([], NOW, 0).percent).toBeNull();
+    expect(qualityLast30([], NOW, 0).percent).toBeNull();
   });
 });
 
@@ -349,7 +349,7 @@ describe('computeStats', () => {
     );
     expect(stats.lemmas).toEqual({ total: 2, active: 1, archived: 1 });
     expect(stats.counts).toEqual({ today: 1, last7: 2, last30: 2 });
-    expect(stats.accuracy.percent).toBeNull();
+    expect(stats.quality.percent).toBeNull();
     expect(stats.due.next7).toBe(1);
     expect(stats.streak).toBe(2);
     expect(stats.activeDays).toBe(2);

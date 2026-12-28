@@ -18,7 +18,7 @@ L'area **Archivio** è il tuo archivio personale di parole cinesi (lemmi), utili
 - ogni parola ha il livello **HSK 3.0** dalla lista ufficiale (o «fuori lista»); la **griglia HSK** mostra cosa hai già e cosa manca, e le **Bozze** raccolgono le parole da completare (anche con l'aiuto di un'AI: copi un prompt, incolli la risposta e controlli l'anteprima);
 - **ripassi** i lemmi ogni giorno, in cinque modalità, con un piano nella schermata **Oggi** (vedi «Come funziona il ripasso»).
 
-Immersione e Statistiche sono ancora segnaposto. I dati restano **sul dispositivo** (nel browser): nessun server è necessario per studiare.
+L'area **Statistiche** mostra padronanza, andamento, retention e quality dei ripassi e carico previsto; l'area **Immersione** raccoglie i tuoi testi e il lettore. I dati restano **sul dispositivo** (nel browser): nessun server è necessario per studiare.
 
 ## Cosa serve prima di iniziare
 
@@ -73,13 +73,13 @@ Il pulsante **Pinyin** in alto mostra o nasconde il pinyin in tutta l'app. La di
 
 **Le cinque modalità.** Ogni lemma ha uno stato di memoria _separato_ per ogni modalità: puoi essere solido nel riconoscimento e fragile nell'ascolto.
 
-| Modalità         | Che cosa fai                                                                                                      |
-| ---------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Riconoscimento   | Vedi i caratteri, pensi al significato, rivela e valuta.                                                          |
-| Recupero         | Vedi il significato e scegli i caratteri tra 4 opzioni (oppure rivela e valuta).                                  |
-| Ascolto          | Senti la parola (audio tuo se c'è, altrimenti voce del dispositivo) e scegli tra 4 opzioni.                       |
-| Pinyin           | Vedi i caratteri e scegli il pinyin con i toni tra 4 opzioni.                                                     |
-| Frase con lacuna | Una frase d'esempio con la parola tolta: scegli la parola. Solo per i lemmi con una frase che contiene la parola. |
+| Modalità         | Che cosa fai                                                                                                          |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Riconoscimento   | Vedi i caratteri, pensi al significato, rivela e valuta.                                                              |
+| Recupero         | Vedi il significato e scegli i caratteri tra 4 opzioni (oppure rivela e valuta).                                      |
+| Ascolto          | Senti la parola dall'audio che hai importato tu, poi la scegli tra 4 opzioni o la scrivi. Solo per i lemmi con audio. |
+| Pinyin           | Vedi i caratteri e scegli il pinyin con i toni tra 4 opzioni.                                                         |
+| Frase con lacuna | Una frase d'esempio con la parola tolta: scegli la parola. Solo per i lemmi con una frase che contiene la parola.     |
 
 Le opzioni sbagliate sono altri lemmi dell'archivio dello stesso livello HSK o della stessa categoria, non parole a caso. Il **pinyin resta nascosto** durante la domanda e compare dopo la risposta; il pulsante **Pinyin** in alto lo nasconde sempre.
 
@@ -119,6 +119,10 @@ La carta successiva compare subito dopo il voto; il salvataggio sul dispositivo 
 5. **Copie di sicurezza**: prima di ogni ripristino e di ogni import da Hanzi SRS l'app salva una copia dell'archivio, audio compresi. Da qui puoi ripristinarla, scaricarla o eliminarla. Le copie occupano spazio sul dispositivo e non si cancellano da sole.
 
 Ogni 7 giorni senza export compare un promemoria: "Scarica un backup del tuo archivio".
+
+## Resoconto per il tutor
+
+In **Archivio → Importa / esporta → Resoconto per il tutor** scegli il giorno e premi **Scarica il resoconto** (un file `hanzi-studio-report-AAAA-MM-GG.md`) o **Copia resoconto**. Contiene solo conteggi, impostazioni di studio e parole con i loro esiti: niente note, testi, audio o account. Definizioni e limiti in [docs/resoconto-tutor.md](docs/resoconto-tutor.md).
 
 ## Backup remoto (Supabase)
 

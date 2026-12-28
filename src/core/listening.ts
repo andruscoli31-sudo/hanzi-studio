@@ -52,6 +52,9 @@ export function listeningKind(rotation: number): ListeningKind {
   return rotation % 2 === 0 ? 'choice' : 'dictation';
 }
 
+/** Da dove viene il suono di una risposta di ascolto: file importato dall'utente o voce sintetica del dispositivo. */
+export type AudioSource = 'imported' | 'tts';
+
 /** Tipologia degli errori di ascolto (specifica, «Ascolto e fonologia»). */
 export type ListeningErrorKind = 'empty' | 'tone' | 'syllable' | 'lexical';
 

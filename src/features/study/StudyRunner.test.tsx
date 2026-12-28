@@ -193,6 +193,21 @@ describe('StudyRunner: tastiera uguale allo swipe', () => {
     expect(await ratings()).toHaveLength(1);
   });
 
+  it('lo swipe dal fronte registra il tempo della sua carta, non quello della carta prima', async () => {
+    await setup();
+    fireEvent.keyDown(window, { key: ' ' });
+    await screen.findByRole('group', { name: 'Come è andata?' });
+    fireEvent.keyDown(window, { key: '3' });
+    await waitFor(() => expect(progress()).toContain('1/'));
+    await new Promise((r) => setTimeout(r, 400));
+    await swipe(120, 100);
+    await waitFor(() => expect(progress()).toContain('2/'));
+    await waitFor(async () => expect(await repo.db.reviews.count()).toBe(2));
+    const [first, second] = await repo.db.reviews.orderBy('answeredAt').toArray();
+    expect(second.responseMs).not.toBe(first.responseMs);
+    expect(second.responseMs).toBeGreaterThanOrEqual(350);
+  });
+
   it('uno swipe troppo corto non vota', async () => {
     await setup();
     fireEvent.keyDown(window, { key: ' ' });

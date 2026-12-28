@@ -1,6 +1,7 @@
 // Statistiche di base calcolate in locale: funzioni pure (niente React, niente database), con l'orologio passato come parametro.
 import { HSK_LEVELS } from './model';
 import type { Lemma, ReviewRecord, SrsState, StudySession } from './model';
+import { isWellRemembered, percentOf } from './outcomes';
 import { startOfLocalDay } from './studyQueue';
 
 /** Numero minimo di prove sotto il quale la percentuale non si mostra ("dati insufficienti"). */
@@ -123,30 +124,30 @@ export function reviewCounts(
   return counts;
 }
 
-export interface Accuracy {
+/** Qualità: risposte ricordate bene (Bene o Facile, vedi core/outcomes.ts). */
+export interface Quality {
   trials: number;
-  correct: number;
+  wellRemembered: number;
   /** Percentuale intera, oppure null se le prove sono meno della soglia di affidabilità. */
   percent: number | null;
 }
 
-/** Percentuale di risposte Bene o Facile negli ultimi 30 giorni; sotto la soglia di prove non si mostra. */
-export function accuracyLast30(
+/** Qualità: percentuale di risposte Bene o Facile negli ultimi 30 giorni; sotto la soglia di prove non si mostra. */
+export function qualityLast30(
   reviews: readonly Pick<ReviewRecord, 'answeredAt' | 'rating'>[],
   now: Date,
   minTrials: number = MIN_TRIALS_FOR_PERCENT,
-): Accuracy {
+): Quality {
   const range = windowRange(now, MONTH_DAYS);
   let trials = 0;
-  let correct = 0;
+  let wellRemembered = 0;
   for (const r of reviews) {
     if (!inRange(r.answeredAt, range)) continue;
     trials += 1;
-    if (r.rating >= 3) correct += 1;
+    if (isWellRemembered(r.rating)) wellRemembered += 1;
   }
-  const percent =
-    trials >= minTrials && trials > 0 ? Math.round((correct / trials) * 100) : null;
-  return { trials, correct, percent };
+  const percent = trials >= minTrials ? percentOf(wellRemembered, trials) : null;
+  return { trials, wellRemembered, percent };
 }
 
 export interface DueSummary {
@@ -363,7 +364,7 @@ export interface StatsSummary {
   lemmas: LemmaSummary;
   hsk: ReturnType<typeof hskBreakdown>;
   counts: ReviewCounts;
-  accuracy: Accuracy;
+  quality: Quality;
   due: DueSummary;
   streak: number;
   grid: ActivityDay[];
@@ -384,7 +385,7 @@ export function computeStats(input: StatsInput, now: Date): StatsSummary {
     lemmas: lemmaSummary(input.lemmas),
     hsk: hskBreakdown(input.lemmas, input.states),
     counts: reviewCounts(input.reviews, now),
-    accuracy: accuracyLast30(input.reviews, now),
+    quality: qualityLast30(input.reviews, now),
     due: dueSummary(input.states, input.lemmas, now),
     streak: studyStreak(input.reviewTimestamps, now),
     grid,

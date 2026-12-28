@@ -910,6 +910,21 @@
     "audioSize_one": "Con {{count}} audio il file cresce di circa {{size}}.",
     "audioSize_other": "Con i {{count}} audio il file cresce di circa {{size}}."
   },
+  "tutorReport": {
+    "title": "Resoconto per il tutor",
+    "hint": "Un solo file Markdown con lo studio del giorno, le ultime settimane, lo stato delle parole e i punti deboli, più gli stessi dati in JSON. Contiene solo conteggi, impostazioni di studio e parole: niente testi, note, audio o account.",
+    "date": "Giorno del resoconto",
+    "timeZone": "I giorni si contano nel fuso {{zone}}.",
+    "pastHint": "Per un giorno passato, scadenze, stato delle parole e punti deboli restano quelli di adesso.",
+    "download": "Scarica il resoconto",
+    "copy": "Copia resoconto",
+    "busy": "Preparo il resoconto…",
+    "downloaded": "Resoconto scaricato.",
+    "copied": "Resoconto copiato negli appunti.",
+    "copyError": "Copia non riuscita: apri il testo qui sotto, selezionalo e copialo a mano.",
+    "error": "Resoconto non riuscito: {{message}}",
+    "preview": "Testo del resoconto"
+  },
   "restore": {
     "title": "Ripristina da un file JSON",
     "hint": "Scegli un file JSON esportato da questa app. Il file viene controllato e vedi un'anteprima: niente cambia finché non confermi. Prima di sostituire l'archivio viene fatta una copia di sicurezza.",
@@ -1335,8 +1350,8 @@
       "today": "Risposte di oggi",
       "last7": "Ultimi 7 giorni",
       "last30": "Ultimi 30 giorni",
-      "accuracy": "Risposte corrette (Bene o Facile, 30 giorni)",
-      "accuracyValue": "{{percent}}% su {{count}} risposte",
+      "quality": "Qualità: Bene o Facile (30 giorni)",
+      "qualityValue": "{{percent}}% su {{count}} risposte",
       "insufficient": "dati insufficienti ({{count}} risposte finora)",
       "overdue": "Carte già scadute",
       "next7": "Carte in scadenza nei prossimi 7 giorni",
@@ -1399,11 +1414,11 @@
       "perDayLabel": "Risposte per giorno negli ultimi 30 giorni: {{total}} in totale",
       "perDayHint": "Ogni barra è un giorno. Passa il dito o il mouse su una barra per vedere data e numero.",
       "today": "oggi",
-      "accuracy": "Esiti per competenza (ultimi 30 giorni)",
+      "quality": "Qualità per competenza (ultimi 30 giorni)",
       "none": "Nessuna risposta negli ultimi 30 giorni.",
-      "barLabel": "{{percent}}% corrette su {{total}} risposte",
+      "barLabel": "Qualità {{percent}}% su {{total}} risposte",
       "barValue": "{{percent}}% ({{total}})",
-      "accuracyHint": "Corretta = Bene o Facile.",
+      "qualityHint": "Qualità = risposte Bene o Facile. La ritenzione, in Statistiche, conta anche Difficile.",
       "gridTitle": "Perché la griglia può sembrare vuota",
       "gridText": "La griglia di costanza conta i giorni in cui hai risposto, sia nel ripasso normale sia nel ripasso infinito. Un giorno con solo ripasso infinito compare, e non interrompe la serie."
     },
@@ -1421,7 +1436,7 @@
       "known": "consolidate",
       "overdue": "da ripassare",
       "toRecover": "da recuperare",
-      "srsCorrect": "corrette SRS",
+      "srsCorrect": "qualità SRS",
       "exerciseCorrect": "corrette esercizi",
       "forgotten": "dimenticate",
       "learned7": "apprese 7 giorni",
@@ -1435,7 +1450,8 @@
         "legend": "Inchiostro: ricordate (oggi in rosso) · Ocra: non ricordate"
       },
       "retention": {
-        "title": "Ritenzione per competenza"
+        "title": "Ritenzione per competenza",
+        "hint": "Risposte ricordate, anche con difficoltà: Difficile, Bene o Facile."
       },
       "infinite": {
         "title": "Ripasso infinito",

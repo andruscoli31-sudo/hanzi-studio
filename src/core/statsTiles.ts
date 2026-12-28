@@ -25,7 +25,7 @@ export function summaryTiles(
     { key: 'toRecover', value: String(s.toRecoverIds.length) },
     {
       key: 'srsCorrect',
-      value: s.accuracy.percent === null ? '–' : `${s.accuracy.percent}%`,
+      value: s.quality.percent === null ? '–' : `${s.quality.percent}%`,
     },
     { key: 'exerciseCorrect', value: pct(prod.correct, prodTotal) },
     { key: 'forgotten', value: String(lapsed.size) },

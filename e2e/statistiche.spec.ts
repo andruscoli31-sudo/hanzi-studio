@@ -96,7 +96,7 @@ test('importa 3 lemmi, fa 2 ripassi e le statistiche tornano', async ({ page }) 
   await expect(page.getByTestId('reviews-today')).toHaveText('2');
   await expect(page.getByTestId('reviews-7')).toHaveText('2');
   await expect(page.getByTestId('reviews-30')).toHaveText('2');
-  await expect(page.getByTestId('accuracy')).toContainText('dati insufficienti');
+  await expect(page.getByTestId('quality')).toContainText('dati insufficienti');
   // Le 2 carte iniziate sono scadute o in scadenza a breve: in totale 2.
   const overdue = Number(await page.getByTestId('due-overdue').innerText());
   const next7 = Number(await page.getByTestId('due-next7').innerText());

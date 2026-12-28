@@ -19,7 +19,7 @@ import { useState } from 'react';
 import type { HskRow, StatsSummary } from '../../core/stats';
 import type { Lemma, ReviewRecord, SrsState } from '../../core/model';
 import { COMPETENCIES } from '../../core/model';
-import { accuracyByCompetency } from '../../core/approfondimento';
+import { outcomesByCompetency } from '../../core/approfondimento';
 import { dailyOutcomes } from '../../core/statsCharts';
 import { DailyOutcomesChart, HorizontalBars } from './StatsCharts';
 import type { BarRow } from './StatsCharts';
@@ -598,17 +598,18 @@ export function StatsPage() {
               <HorizontalBars
                 title={t('stats.charts.retention.title')}
                 rows={COMPETENCIES.map((c) => {
-                  const row = accuracyByCompetency(reviews).find(
+                  const row = outcomesByCompetency(reviews).find(
                     (a) => a.competency === c,
                   );
                   return {
                     label: t(`study.competency.${c}`),
-                    percent: row ? row.percent : null,
-                    detail: row ? `${row.percent}%` : '–',
+                    percent: row ? row.retention : null,
+                    detail: row ? `${row.retention}%` : '–',
                     color: `var(--comp-${c})`,
                   };
                 })}
               />
+              <p className="muted small">{t('stats.charts.retention.hint')}</p>
             </section>
 
             <section className="card" aria-labelledby="chart-infinite">
@@ -744,13 +745,13 @@ export function StatsPage() {
                 <dd data-testid="reviews-7">{s.counts.last7}</dd>
                 <dt>{t('stats.review.last30')}</dt>
                 <dd data-testid="reviews-30">{s.counts.last30}</dd>
-                <dt>{t('stats.review.accuracy')}</dt>
-                <dd data-testid="accuracy">
-                  {s.accuracy.percent === null
-                    ? t('stats.review.insufficient', { count: s.accuracy.trials })
-                    : t('stats.review.accuracyValue', {
-                        percent: s.accuracy.percent,
-                        count: s.accuracy.trials,
+                <dt>{t('stats.review.quality')}</dt>
+                <dd data-testid="quality">
+                  {s.quality.percent === null
+                    ? t('stats.review.insufficient', { count: s.quality.trials })
+                    : t('stats.review.qualityValue', {
+                        percent: s.quality.percent,
+                        count: s.quality.trials,
                       })}
                 </dd>
                 <dt>{t('stats.review.overdue')}</dt>

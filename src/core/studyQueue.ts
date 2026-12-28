@@ -98,11 +98,11 @@ const isWritable = (s: string) =>
 const COMP_INDEX = new Map(COMPETENCIES.map((c, i) => [c, i]));
 
 /** Modalità in cui si può proporre il lemma. */
-function isEligible(
+export function isEligible(
   lemma: Lemma,
   competency: Competency,
-  data: StudyData,
-  opts: QueueOptions,
+  data: Pick<StudyData, 'clozeLemmaIds' | 'audioLemmaIds'>,
+  opts: Pick<QueueOptions, 'enabled'>,
 ): boolean {
   if (!opts.enabled.includes(competency)) return false;
   if (competency === 'cloze') return data.clozeLemmaIds.has(lemma.id);
