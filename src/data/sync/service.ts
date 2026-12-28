@@ -6,6 +6,7 @@ import { ServerDaPreparare } from '../../ponte/remoto';
 import type { BridgeService } from '../bridge';
 import type { RemoteBackupService } from '../backup/remote';
 import type { ArchiveRepository } from '../repository';
+import { SETTING_LAST_SYNC } from '../settingKeys';
 
 export type SyncPhase =
   | 'disabled' // variabili Supabase assenti
@@ -25,7 +26,6 @@ export interface SyncStatus {
   detail: string | null;
 }
 
-export const SETTING_LAST_SYNC = 'sync.lastAt';
 /** Tra una modifica e l'invio; e tempo minimo tra due giri. */
 const DELAY_MS = 10_000;
 const MIN_GAP_MS = 60_000;

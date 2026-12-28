@@ -22,7 +22,8 @@ import type {
 } from '../core/model';
 import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
 import type { SearchParams } from '../core/search';
-import type { ListeningOutcome } from '../core/listening';
+import type { AudioSource, ListeningOutcome } from '../core/listening';
+import type { DailyReportData } from '../core/dailyReport';
 import type { AudioMeta } from '../core/audio';
 import type { RestorePreview } from '../core/archiveBackup';
 import type { SafetyCopyInfo, SafetyCopyReason } from './safetyCopies';
@@ -134,6 +135,8 @@ export interface ReviewInput {
   production?: ProductionOutcome;
   /** Esito dell'ascolto (scelta o dettato), solo per la competenza `listening`. */
   listening?: ListeningOutcome;
+  /** Fonte del suono, solo per la competenza `listening`. */
+  audioSource?: AudioSource;
   /**
    * Ripasso infinito con «aggiorna lo stato» attivo: la risposta aggiorna lo stato come le altre e,
    * nella stessa transazione, scrive anche l'evento `review.extra` (così si conta tra le extra).
@@ -332,6 +335,8 @@ export interface ArchiveRepository {
   getStreakDays(now?: Date): Promise<number>;
   /** Legge i dati per la pagina Statistiche, usando gli indici per leggere solo le finestre recenti. */
   loadStatsData(now?: Date): Promise<StatsData>;
+  /** Dati del resoconto per il tutor (core/dailyReport.ts). Nessuna scrittura; niente testi, materiali o dispositivo. */
+  loadDailyReportData(): Promise<DailyReportData>;
   /** Azzera stati e storico del ripasso (non l'archivio); lascia un evento "srs.reset". */
   resetSrs(): Promise<{ states: number; reviews: number }>;
 

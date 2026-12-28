@@ -4,7 +4,7 @@ import type { WritingOutcome } from './handwriting';
 import type { ProductionOutcome } from './production';
 import type { ReadingText } from './reader';
 import type { AudioLicense } from './audio';
-import type { ListeningOutcome } from './listening';
+import type { AudioSource, ListeningOutcome } from './listening';
 import type { GrammarReview, GrammarState } from './grammar';
 
 export const PARTS_OF_SPEECH = [
@@ -309,6 +309,8 @@ export interface ReviewRecord {
   production?: ProductionOutcome;
   /** Esito dell'ascolto (fase 7b): scelta o dettato, risposta, tipo di errore, velocità. Non indicizzato. */
   listening?: ListeningOutcome;
+  /** Fonte del suono, solo per l'ascolto. Assente nelle risposte di prima: la fonte è sconosciuta. Non indicizzato. */
+  audioSource?: AudioSource;
 }
 
 /** 'extra' = ripasso infinito (fase 6). */

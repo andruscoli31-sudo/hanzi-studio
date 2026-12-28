@@ -13,7 +13,8 @@ import { scheduleGrammar } from '../core/grammar';
 import type { GrammarReview, GrammarState } from '../core/grammar';
 import { cleanLemmaInput } from '../core/lemmaValidation';
 import { assignHsk, assignHskToLemmas, listPinyin } from '../core/hskList';
-import { streakDays } from '../core/homeProgress';
+import { SETTING_WRITING_GOAL, readWritingGoal, streakDays } from '../core/homeProgress';
+import type { DailyReportData, ExtraAnswer } from '../core/dailyReport';
 import type { HomeProgress } from '../core/homeProgress';
 import {
   HSK_AUTO_BATCH,
@@ -143,7 +144,7 @@ export const SETTING_LAST_EXPORT = 'export.lastAt';
 export const SETTING_SAFETY_COPY = 'backup.safetyCopy';
 /** Identificativo con cui quella copia compare nell'elenco. */
 const PREVIOUS_COPY_ID = 'previous';
-import { SETTING_AUDIO_MAX_MB } from './settingKeys';
+import { SETTING_AUDIO_MAX_MB, SETTING_LAST_SYNC } from './settingKeys';
 
 interface Cache {
   indexed: IndexedLemma[];
@@ -1710,6 +1711,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
           ...(input.listening && input.competency === 'listening'
             ? { listening: input.listening }
             : {}),
+          ...(input.audioSource && input.competency === 'listening'
+            ? { audioSource: input.audioSource }
+            : {}),
         };
         await db.srsStates.put(state);
         await db.reviews.add(review);
@@ -1756,6 +1760,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
                 },
               }
             : {}),
+          ...(review.audioSource ? { audioSource: review.audioSource } : {}),
           due: state.due,
           first: previous === null,
         });
@@ -1851,6 +1856,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
           updatesState: false,
           ...(input.production ? { production: input.production } : {}),
           ...(input.listening ? { listening: input.listening } : {}),
+          ...(input.audioSource ? { audioSource: input.audioSource } : {}),
         });
         return ev.id;
       },
@@ -2036,6 +2042,58 @@ export class DexieArchiveRepository implements ArchiveRepository {
     };
   }
 
+  async loadDailyReportData(): Promise<DailyReportData> {
+    const [study, lemmas, hsk, catalog] = await Promise.all([
+      this.loadStudyData(),
+      this.db.lemmas.toArray(),
+      loadHskIndex(),
+      this.catalog.grammar().catch(() => null),
+    ]);
+    const [reviews, sessions, grammarReviews, extra, resets] = await Promise.all([
+      this.db.reviews.toArray(),
+      this.db.sessions.toArray(),
+      this.db.grammarReviews.toArray(),
+      this.extraSince(''),
+      this.db.events.where('type').equals('srs.reset').toArray(),
+    ]);
+    return {
+      lemmas,
+      states: study.states,
+      reviews,
+      sessions,
+      grammarReviews,
+      grammarCards:
+        catalog?.map((c) => ({
+          id: c.id,
+          title: c.title.it,
+          level: c.level,
+          verified: c.status === 'verified',
+        })) ?? null,
+      extra: extra.map((e) => {
+        const p = e.payload as Omit<ExtraAnswer, 'at'>;
+        return {
+          at: e.createdAt,
+          competency: p.competency,
+          rating: p.rating,
+          sessionId: p.sessionId ?? null,
+          ...(p.audioSource ? { audioSource: p.audioSource } : {}),
+          ...(p.reviewId ? { reviewId: p.reviewId } : {}),
+        };
+      }),
+      hsk,
+      clozeLemmaIds: study.clozeLemmaIds,
+      audioLemmaIds: study.audioLemmaIds,
+      hskAuto: await this.hskAutoSettings(),
+      writingGoalPerDay: readWritingGoal(await this.getSetting(SETTING_WRITING_GOAL)),
+      lastSyncAt: (await this.getSetting<string>(SETTING_LAST_SYNC)) ?? null,
+      srsResetAt:
+        resets
+          .map((e) => e.createdAt)
+          .sort()
+          .at(-1) ?? null,
+    };
+  }
+
   async resetSrs(): Promise<{ states: number; reviews: number }> {
     await this.getDeviceId();
     const db = this.db;
@@ -2165,13 +2223,21 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return this.autoAddRunning;
   }
 
-  private async runAutoAdd(): Promise<HskAutoAddSummary | null> {
-    if ((await this.getSetting<boolean>(SETTING_HSK_AUTO)) === false) return null;
+  /** Aggiunta automatica delle parole HSK: accesa salvo scelta contraria, con la soglia nei limiti. */
+  private async hskAutoSettings(): Promise<{ enabled: boolean; threshold: number }> {
     const stored = await this.getSetting<number>(SETTING_HSK_AUTO_THRESHOLD);
-    const threshold =
-      typeof stored === 'number' && stored >= HSK_AUTO_THRESHOLD.min
-        ? Math.min(stored, HSK_AUTO_THRESHOLD.max)
-        : HSK_AUTO_THRESHOLD.default;
+    return {
+      enabled: (await this.getSetting<boolean>(SETTING_HSK_AUTO)) !== false,
+      threshold:
+        typeof stored === 'number' && stored >= HSK_AUTO_THRESHOLD.min
+          ? Math.min(stored, HSK_AUTO_THRESHOLD.max)
+          : HSK_AUTO_THRESHOLD.default,
+    };
+  }
+
+  private async runAutoAdd(): Promise<HskAutoAddSummary | null> {
+    const { enabled, threshold } = await this.hskAutoSettings();
+    if (!enabled) return null;
     const [lemmas, states] = await Promise.all([
       this.db.lemmas.toArray(),
       this.db.srsStates.toArray(),
