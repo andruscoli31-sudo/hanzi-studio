@@ -19,7 +19,7 @@ import type {
   ReviewRecord,
   StudySession,
 } from '../../core/model';
-import type { ListeningOutcome } from '../../core/listening';
+import type { AudioSource, ListeningOutcome } from '../../core/listening';
 import { wordAudio } from '../../core/audio';
 import type { QueueItem, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
@@ -414,6 +414,9 @@ export function StudyRunner({
     ): void => {
       if (committedFor.current === keyRef.current) return;
       committedFor.current = keyRef.current;
+      // L'ascolto suona sempre il file importato dell'esercizio (mai la voce sintetica): la fonte resta nella risposta.
+      const audioSource: AudioSource | undefined =
+        item.competency === 'listening' && exercise?.listening ? 'imported' : undefined;
       const entry: HistoryEntry = {
         item,
         rating,
@@ -432,6 +435,7 @@ export function StudyRunner({
           ...(writing ? { writing } : {}),
           ...(production ? { production } : {}),
           ...(listening ? { listening } : {}),
+          ...(audioSource ? { audioSource } : {}),
         },
       };
       history.current.push(entry);
@@ -445,7 +449,7 @@ export function StudyRunner({
       }));
       startWrite(entry);
     },
-    [session.id, extra, startWrite],
+    [session.id, extra, exercise, startWrite],
   );
 
   /** Passa all'elemento successivo, o chiude la sessione se la coda è finita o il tempo è scaduto. */
@@ -557,6 +561,9 @@ export function StudyRunner({
       if (!head || busy) return;
       if (!canRatePhase(phase) && !(fromFront && canSwipeFromFront(phase, exercise)))
         return;
+      // Dal fronte la carta non è mai stata girata: il tempo si misura ora (altrimenti resta quello della carta prima).
+      if (phase.kind === 'question')
+        answerMs.current = performance.now() - shownAt.current;
       lockUntil.current = Date.now() + DOUBLE_TAP_LOCK_MS;
       commit(
         head,

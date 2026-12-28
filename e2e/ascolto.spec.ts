@@ -35,7 +35,11 @@ const reviewsOf = (page: Page) =>
   page.evaluate(
     () =>
       new Promise<
-        { competency: string; listening?: { errorKind?: string; correct: boolean } }[]
+        {
+          competency: string;
+          audioSource?: string;
+          listening?: { errorKind?: string; correct: boolean };
+        }[]
       >((resolve, reject) => {
         const r = indexedDB.open('hanzi-studio');
         r.onerror = () => reject(r.error);
@@ -143,6 +147,7 @@ test('ascolto: import con fonte e licenza, lettore, dettato, lemma senza audio',
     'ok',
     'tone',
   ]);
+  expect(listening.map((r) => r.audioSource)).toEqual(['imported', 'imported']);
 
   // Il lemma senza audio lo dice chiaramente.
   await page.goto('/archivio/lemma/lemma-00002');
