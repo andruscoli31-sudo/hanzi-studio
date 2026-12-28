@@ -1,34 +1,35 @@
 // Dati dei grafici di Approfondimento: esiti per competenza e geometria delle barre SVG (funzioni pure, senza librerie).
 import { COMPETENCIES } from './model';
 import type { Competency, ReviewRecord } from './model';
+import { isRemembered, isWellRemembered, percentOf } from './outcomes';
 
-export interface CompetencyAccuracy {
+export interface CompetencyOutcomes {
   competency: Competency;
   total: number;
-  /** Risposte Bene o Facile (voto 3 o 4). */
-  good: number;
-  percent: number;
+  /** Percentuale ricordata, anche con difficoltà (voto 2, 3 o 4). */
+  retention: number;
+  /** Percentuale ricordata bene (voto 3 o 4). */
+  quality: number;
 }
 
 /** Esiti per competenza (solo quelle con almeno una risposta), nell'ordine standard. */
-export function accuracyByCompetency(
+export function outcomesByCompetency(
   reviews: readonly Pick<ReviewRecord, 'competency' | 'rating'>[],
-): CompetencyAccuracy[] {
-  const totals = new Map<Competency, { total: number; good: number }>();
-  for (const r of reviews) {
-    const row = totals.get(r.competency) ?? { total: 0, good: 0 };
-    row.total += 1;
-    if (r.rating >= 3) row.good += 1;
-    totals.set(r.competency, row);
-  }
-  return COMPETENCIES.filter((c) => totals.has(c)).map((c) => {
-    const row = totals.get(c)!;
-    return {
-      competency: c,
-      total: row.total,
-      good: row.good,
-      percent: Math.round((row.good * 100) / row.total),
-    };
+): CompetencyOutcomes[] {
+  return COMPETENCIES.flatMap((competency) => {
+    const ratings = reviews
+      .filter((r) => r.competency === competency)
+      .map((r) => r.rating);
+    const total = ratings.length;
+    if (!total) return [];
+    return [
+      {
+        competency,
+        total,
+        retention: percentOf(ratings.filter(isRemembered).length, total)!,
+        quality: percentOf(ratings.filter(isWellRemembered).length, total)!,
+      },
+    ];
   });
 }
 

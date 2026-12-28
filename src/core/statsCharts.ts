@@ -1,11 +1,12 @@
 // Dati dei grafici di Statistiche (P2): ripassi per giorno con esito, e serie per le barre. Funzioni pure, senza I/O.
 import type { ReviewRecord } from './model';
+import { isRemembered } from './outcomes';
 import { localDayKey } from './stats';
 
 export interface DayOutcome {
   /** Giorno locale AAAA-MM-GG. */
   date: string;
-  /** Ricordate: Bene o Facile (voto 2–4 in questa scala). */
+  /** Ricordate, anche con difficoltà: Difficile, Bene o Facile (numeratore della ritenzione). */
   remembered: number;
   /** Non ricordate: Di nuovo. */
   forgotten: number;
@@ -28,8 +29,8 @@ export function dailyOutcomes(
   for (const r of reviews) {
     const row = index.get(localDayKey(new Date(r.answeredAt)));
     if (!row) continue;
-    if (r.rating === 1) row.forgotten += 1;
-    else row.remembered += 1;
+    if (isRemembered(r.rating)) row.remembered += 1;
+    else row.forgotten += 1;
   }
   return out;
 }
