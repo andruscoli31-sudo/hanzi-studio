@@ -1,4 +1,4 @@
-// Import ed export dell'archivio: CSV (Excel) e JSON completo; import CSV con anteprima, deduplica e report.
+// Import ed export dell'archivio: CSV (Excel), JSON completo e resoconto per il tutor; import CSV con anteprima, deduplica e report.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -12,6 +12,7 @@ import { SEED_RELATIONS, SEED_SOURCE } from '../../core/relationSeedData';
 import type { SeedPair } from '../../core/relationSeed';
 import type { SavedRelationKind } from '../../core/model';
 import { RestoreSection } from './RestoreSection';
+import { TutorReportSection } from './TutorReportSection';
 
 const PREVIEW_ROWS = 200;
 
@@ -170,6 +171,8 @@ export function ImportExportPage() {
           {exported}
         </p>
       </section>
+
+      <TutorReportSection />
 
       <RestoreSection />
 
