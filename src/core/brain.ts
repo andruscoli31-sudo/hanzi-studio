@@ -1,6 +1,7 @@
 // Brain: raccolta dei dati di studio, scelte dello studente (intensità, materiali) e prompt per l'IA.
 import { COMPETENCIES } from './model';
 import type { Competency, Lemma, ReviewRecord, SrsState } from './model';
+import { isRemembered, isWellRemembered } from './outcomes';
 import { masteryOf } from './mastery';
 import { AI_PATTERN } from './aiImport';
 
@@ -73,7 +74,12 @@ export interface BrainAnalysis {
   totals: { lemmas: number; notStarted: number; learning: number; diamonds: number };
   byCompetency: Record<
     string,
-    { reviews: number; accuracy: number | null; avgSeconds: number | null }
+    {
+      reviews: number;
+      retention: number | null;
+      quality: number | null;
+      avgSeconds: number | null;
+    }
   >;
   /** Parole da rafforzare: risposte sbagliate nel periodo o stabilità bassa. */
   weakest: {
@@ -120,11 +126,13 @@ export function buildBrainAnalysis(
   const byCompetency: BrainAnalysis['byCompetency'] = {};
   for (const c of comps) {
     const rs = reviews.filter((r) => r.competency === c);
-    const good = rs.filter((r) => r.rating >= 3).length;
+    const share = (n: number) =>
+      rs.length ? Math.round((n / rs.length) * 100) / 100 : null;
     const ms = rs.reduce((acc, r) => acc + r.responseMs, 0);
     byCompetency[c] = {
       reviews: rs.length,
-      accuracy: rs.length ? Math.round((good / rs.length) * 100) / 100 : null,
+      retention: share(rs.filter((r) => isRemembered(r.rating)).length),
+      quality: share(rs.filter((r) => isWellRemembered(r.rating)).length),
       avgSeconds: rs.length ? Math.round((ms / rs.length / 1000) * 10) / 10 : null,
     };
   }
@@ -228,7 +236,7 @@ export function buildBrainPrompt(
     `- Ogni testo cinese ha il pinyin con i toni. Le spiegazioni sono in italiano e in inglese, in campi separati.`,
     `- Non inventare livelli HSK: se non sei sicuro, usa null e una nota.`,
     `- Tutto il materiale generato ha "status": "toVerify".`,
-    `- Non ripetere parole già presenti nei dati; concentrati sulle parole più deboli e sulle aree con accuratezza bassa.`,
+    `- Non ripetere parole già presenti nei dati; concentrati sulle parole più deboli e sulle aree con "retention" bassa (quota di risposte ricordate, voto ≥ 2; "quality" è la quota di risposte buone, voto ≥ 3).`,
     `- Rispetta le quantità elencate sopra.`,
     ``,
     `Interessi scelti dallo studente: ${interests || 'nessuna preferenza specifica'}.`,

@@ -2,6 +2,8 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { LemmaInput, Rating } from '../../core/model';
+import { readTutorImport } from '../../core/activityImport';
+import { TUTOR_EXAMPLE } from '../../core/tutorPrompt';
 import { scheduleReview } from '../../core/srs';
 import { MotoreSincro } from '../../ponte/sincro';
 import type { Remoto, RigaRemota } from '../../ponte/sincro';
@@ -135,6 +137,37 @@ describe('sincronizzazione di Studio', () => {
     expect(await b.repo.listStatesForLemma(l.id)).toHaveLength(1);
     expect((await a.sync()).inviate).toBe(0);
     expect((await b.sync()).inviate).toBe(0);
+  });
+
+  it('porta contenuti dell’AI, risposte e giorni', async () => {
+    const [{ activity }] = await a.repo.importActivities(
+      readTutorImport(JSON.stringify(TUTOR_EXAMPLE)).activities,
+    );
+    await align();
+    await b.repo.setActivityStep(activity.id, 1, 1000);
+    await b.repo.answerActivity(activity.id, {
+      questionId: 'q1',
+      choice: 0,
+      correct: false,
+      ms: 500,
+      answeredAt: now().toISOString(),
+    });
+    await b.db.days.put({
+      id: '2026-12-01',
+      dueAtStart: 4,
+      goal: 100,
+      points: 9,
+      createdAt: now().toISOString(),
+      updatedAt: now().toISOString(),
+    });
+    await align();
+    expect(await content(a)).toEqual(await content(b));
+    expect((await a.repo.getActivity(activity.id))?.progress).toMatchObject({
+      step: 1,
+      ms: 1500,
+      answers: [{ questionId: 'q1' }],
+    });
+    expect((await a.db.days.get('2026-12-01'))?.points).toBe(9);
   });
 
   it('i ripassi fatti senza rete su due dispositivi si sommano in ordine di data', async () => {

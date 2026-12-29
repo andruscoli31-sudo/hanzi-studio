@@ -61,7 +61,8 @@ describe('buildBrainAnalysis', () => {
     expect(r.totals.lemmas).toBe(1);
     expect(r.byCompetency.recognition).toEqual({
       reviews: 2,
-      accuracy: 0.5,
+      retention: 0.5,
+      quality: 0.5,
       avgSeconds: 2,
     });
     expect(r.byCompetency.recall.reviews).toBe(0);

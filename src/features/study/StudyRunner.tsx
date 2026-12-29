@@ -58,6 +58,8 @@ interface Props {
   resumed?: Pick<SessionPoint, 'stats' | 'reviewed'> | null;
   /** Ripasso infinito (fase 6): risposte extra; lo stato cambia solo se l'impostazione lo prevede. */
   extra?: { updatesState: boolean } | null;
+  /** Contenuto dell'AI da mostrare a metà delle carte o alla fine. */
+  interlude?: { atEnd: boolean; render: (cards: boolean) => ReactNode } | null;
   /** Attese (ms) tra i tentativi quando il salvataggio fallisce; dopo l'ultima si avvisa. Prova: `[0, 0]`. */
   saveRetryDelaysMs?: readonly number[];
 }
@@ -169,6 +171,7 @@ export function StudyRunner({
   onRestart,
   resumed = null,
   extra = null,
+  interlude,
   saveRetryDelaysMs = SAVE_RETRY_DELAYS_MS,
 }: Props) {
   const { t } = useTranslation();
@@ -788,10 +791,23 @@ export function StudyRunner({
     }
   }, [repo, busy, t]);
 
+  // A metà delle carte, con una carta nuova già pronta: la sessione resta com'è, nascosta sotto il contenuto.
+  const [half] = useState(() => Math.ceil(initialQueue.length / 2));
+  const inBetween =
+    !!interlude &&
+    !interlude.atEnd &&
+    !done &&
+    stats.seen >= half &&
+    phase.kind === 'question';
+  useEffect(() => {
+    // Il tempo passato a leggere non conta come tempo di risposta della carta.
+    if (!inBetween) shownAt.current = performance.now();
+  }, [inBetween]);
+
   // Tastiera: Spazio o Invio girano (o proseguono), 1-4 scelgono o votano, Backspace, Z o Ctrl/Cmd+Z annullano.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (isTextTarget(e.target) || e.altKey) return;
+      if (inBetween || isTextTarget(e.target) || e.altKey) return;
       if (isUndoKey(e)) {
         e.preventDefault();
         void undo();
@@ -817,7 +833,7 @@ export function StudyRunner({
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [undo, done, exercise, phase, toggleFace, reveal, next, choose, rate]);
+  }, [undo, done, inBetween, exercise, phase, toggleFace, reveal, next, choose, rate]);
 
   // Swipe diagonale (acceso di default): una direzione per voto; vale quando la carta è girata.
   useEffect(() => {
@@ -924,6 +940,7 @@ export function StudyRunner({
     else reveal();
   };
 
+  if (done && interlude) return interlude.render(false);
   if (done) {
     return (
       <>
@@ -961,232 +978,238 @@ export function StudyRunner({
   const total = stats.seen + queue.length;
 
   return (
-    <section
-      className="session"
-      aria-labelledby="session-title"
-      data-mode={exercise?.competency}
-    >
-      <h1 id="session-title" className="sr-only">
-        {t('study.title')}
-      </h1>
-      <div className="session__bar">
-        <div className="session__top">
-          <button
-            type="button"
-            className="button session__end"
-            onClick={() => void endAndHome()}
-          >
-            <Square aria-hidden="true" /> {t('study.end')}
-          </button>
-          <p className="session__progress" aria-live="off">
-            {t('study.progress', { done: stats.seen, total })}
-          </p>
-        </div>
-        {header}
-        <progress
-          value={stats.seen}
-          max={Math.max(1, total)}
-          aria-label={t('study.progressLabel')}
-        />
-      </div>
-
-      <div
-        ref={cardRef}
-        className="card session__card"
-        tabIndex={-1}
-        data-swipe={
-          settings.enableSwipe && (canRate || canSwipeFromFront(phase, exercise))
-            ? 'on'
-            : 'off'
-        }
-        onClick={onCardClick}
+    <>
+      {inBetween && interlude?.render(true)}
+      <section
+        className="session"
+        style={inBetween ? { display: 'none' } : undefined}
+        aria-labelledby="session-title"
+        data-mode={exercise?.competency}
       >
-        {head?.matching && matchingRound ? (
-          <MatchingCard
-            key={key}
-            round={matchingRound}
-            onDone={(outcomes) => {
-              if (!head) return;
-              commitMatching(head, outcomes, performance.now() - shownAt.current);
-              advance();
-            }}
-          />
-        ) : head?.matching ? (
-          // Giro senza due parole utilizzabili: si passa oltre.
-          <div className="matching__actions">
-            <button type="button" className="btn btn--primary" onClick={advance}>
-              {t('study.matching.next')}
-            </button>
-          </div>
-        ) : exercise ? (
-          <ExerciseCard
-            exercise={exercise}
-            phase={phase}
-            onReveal={reveal}
-            onChoose={choose}
-            wordAudio={wordAudioAsset}
-            onPlayed={(rate) => {
-              if (playback.current.key !== key)
-                playback.current = { key, rate, plays: 0 };
-              playback.current.rate = rate;
-              playback.current.plays += 1;
-            }}
-            playback={() => ({
-              rate: playback.current.rate,
-              plays: playback.current.plays,
-            })}
-            onDictated={dictated}
-            onWritten={written}
-            writingPool={writingPool}
-            pinyinOf={pinyinOf}
-            archive={archive}
-            onProduced={produced}
-            onContest={() => void contest()}
-            onAdmitWrong={admitWrong}
-            busy={busy}
-          />
-        ) : (
-          <p>{t('common.loading')}</p>
-        )}
-      </div>
-
-      {ask && phase.kind === 'question' && (
-        <ConfusionStrip
-          key={ask.lemma.id}
-          lemma={ask.lemma}
-          candidates={ask.candidates}
-          archive={archive}
-          onPick={(l) => void markConfused(l)}
-          onClose={() => setAsk(null)}
-        />
-      )}
-      <div role="status" aria-live="polite" className="session__feedback">
-        {phase.kind === 'chosen' && phase.correct && <p>{t('study.feedback.correct')}</p>}
-        {phase.kind === 'written' && phase.outcome.correct && (
-          <p>{t('study.feedback.correct')}</p>
-        )}
-        {handWrong && exercise && (
-          <p>
-            {t('writing.feedbackWrong', {
-              word: exercise.lemma.simplified,
-              pinyin: exercise.lemma.pinyin,
-            })}
-          </p>
-        )}
-        {wrong && exercise && (
-          <p>
-            {t('study.feedback.wrong', {
-              chosen: chosen?.lemma.simplified ?? '',
-              pinyin: chosen?.lemma.pinyin ?? '',
-              meaning: chosen ? meaningText(chosen.lemma) : '',
-              word: exercise.lemma.simplified,
-              answerPinyin: exercise.lemma.pinyin,
-              answerMeaning: meaningText(exercise.lemma),
-            })}
-          </p>
-        )}
-        {message && <p>{message}</p>}
-      </div>
-      {saveIssue && <SaveIssue issue={saveIssue} onRetry={retryFailed} />}
-
-      {treeLemma && (
-        <RelationSheet lemma={treeLemma} onClose={() => setTreeLemma(null)} />
-      )}
-      {deepenLemma && (
-        <DeepenSheet
-          key={deepenLemma.id}
-          lemma={deepenLemma}
-          onClose={() => setDeepenLemma(null)}
-          beforeLeave={async () => {
-            // Le risposte già date si salvano prima di uscire; la carta corrente torna per prima.
-            await writeChain.current;
-            // Una carta già votata (scelta sbagliata) non si ripropone.
-            const rest = committedFor.current === key ? queue.slice(1) : queue;
-            return saveSessionPoint({ session, queue: rest, stats, reviewed });
-          }}
-        />
-      )}
-      {sheetLemma && (
-        <LemmaSheet
-          lemma={sheetLemma}
-          onClose={() => setSheetLemma(null)}
-          onArchived={(lemmaId) => {
-            // La parola archiviata non si ripropone: si passa alla carta successiva, se c'è.
-            setSheetLemma(null);
-            // Via da questa sessione tutte le schede della parola; la successiva diventa la corrente.
-            setQueue((q) => q.filter((item) => item.lemmaId !== lemmaId));
-            setPresentation((p) => p + 1);
-            setMessage('');
-          }}
-        />
-      )}
-      {canRate && <RatingBar onRate={(r) => rate(r)} disabled={busy} />}
-      {exercise && (
-        <div className="session__actions" data-testid="session-actions">
-          <button
-            type="button"
-            className="session__deepen"
-            onClick={() => setDeepenLemma(exercise.lemma)}
-          >
-            {t('study.sheet.deepen')}
-          </button>
-          <button
-            type="button"
-            className="session__deepen"
-            onClick={() => setTreeLemma(exercise.lemma)}
-          >
-            {t('study.sheet.network')}
-          </button>
-          <div className="session__orbs">
-            <Link
-              className="session__orb session__orb--edit"
-              to={`/archivio/lemma/${exercise.lemma.id}/modifica`}
-              aria-label={t('study.sessionActions.note')}
-            >
-              <Pencil aria-hidden="true" />
-            </Link>
+        <h1 id="session-title" className="sr-only">
+          {t('study.title')}
+        </h1>
+        <div className="session__bar">
+          <div className="session__top">
             <button
               type="button"
-              className="session__orb session__orb--fav"
-              aria-pressed={favorite}
-              aria-label={t('study.sheet.favorite')}
-              onClick={() => void toggleFavorite()}
+              className="button session__end"
+              onClick={() => void endAndHome()}
             >
-              <Star aria-hidden="true" fill={favorite ? 'currentColor' : 'none'} />
+              <Square aria-hidden="true" /> {t('study.end')}
             </button>
-            <button
-              type="button"
-              className="session__orb session__orb--skip"
-              onClick={skip}
-              disabled={queue.length < 2 || busy}
-              aria-label={t('study.skip')}
-            >
-              <SkipForward aria-hidden="true" />
-            </button>
+            <p className="session__progress" aria-live="off">
+              {t('study.progress', { done: stats.seen, total })}
+            </p>
           </div>
-          <button
-            type="button"
-            className="button button--secondary session__undo"
-            onClick={() => void undo()}
-            disabled={historyCount === 0 || busy}
-            aria-keyshortcuts="Control+Z Meta+Z Backspace Z"
-          >
-            <Undo2 aria-hidden="true" /> {t('study.undo')}
-          </button>
+          {header}
+          <progress
+            value={stats.seen}
+            max={Math.max(1, total)}
+            aria-label={t('study.progressLabel')}
+          />
         </div>
-      )}
-      {(wrong || writtenWrong) && (
-        <button
-          type="button"
-          className="button"
-          onClick={next}
-          disabled={busy}
-          aria-keyshortcuts="Space Enter"
+
+        <div
+          ref={cardRef}
+          className="card session__card"
+          tabIndex={-1}
+          data-swipe={
+            settings.enableSwipe && (canRate || canSwipeFromFront(phase, exercise))
+              ? 'on'
+              : 'off'
+          }
+          onClick={onCardClick}
         >
-          {t('study.next')}
-        </button>
-      )}
-      <p className="muted small">{t('study.shortcuts')}</p>
-    </section>
+          {head?.matching && matchingRound ? (
+            <MatchingCard
+              key={key}
+              round={matchingRound}
+              onDone={(outcomes) => {
+                if (!head) return;
+                commitMatching(head, outcomes, performance.now() - shownAt.current);
+                advance();
+              }}
+            />
+          ) : head?.matching ? (
+            // Giro senza due parole utilizzabili: si passa oltre.
+            <div className="matching__actions">
+              <button type="button" className="btn btn--primary" onClick={advance}>
+                {t('study.matching.next')}
+              </button>
+            </div>
+          ) : exercise ? (
+            <ExerciseCard
+              exercise={exercise}
+              phase={phase}
+              onReveal={reveal}
+              onChoose={choose}
+              wordAudio={wordAudioAsset}
+              onPlayed={(rate) => {
+                if (playback.current.key !== key)
+                  playback.current = { key, rate, plays: 0 };
+                playback.current.rate = rate;
+                playback.current.plays += 1;
+              }}
+              playback={() => ({
+                rate: playback.current.rate,
+                plays: playback.current.plays,
+              })}
+              onDictated={dictated}
+              onWritten={written}
+              writingPool={writingPool}
+              pinyinOf={pinyinOf}
+              archive={archive}
+              onProduced={produced}
+              onContest={() => void contest()}
+              onAdmitWrong={admitWrong}
+              busy={busy}
+            />
+          ) : (
+            <p>{t('common.loading')}</p>
+          )}
+        </div>
+
+        {ask && phase.kind === 'question' && (
+          <ConfusionStrip
+            key={ask.lemma.id}
+            lemma={ask.lemma}
+            candidates={ask.candidates}
+            archive={archive}
+            onPick={(l) => void markConfused(l)}
+            onClose={() => setAsk(null)}
+          />
+        )}
+        <div role="status" aria-live="polite" className="session__feedback">
+          {phase.kind === 'chosen' && phase.correct && (
+            <p>{t('study.feedback.correct')}</p>
+          )}
+          {phase.kind === 'written' && phase.outcome.correct && (
+            <p>{t('study.feedback.correct')}</p>
+          )}
+          {handWrong && exercise && (
+            <p>
+              {t('writing.feedbackWrong', {
+                word: exercise.lemma.simplified,
+                pinyin: exercise.lemma.pinyin,
+              })}
+            </p>
+          )}
+          {wrong && exercise && (
+            <p>
+              {t('study.feedback.wrong', {
+                chosen: chosen?.lemma.simplified ?? '',
+                pinyin: chosen?.lemma.pinyin ?? '',
+                meaning: chosen ? meaningText(chosen.lemma) : '',
+                word: exercise.lemma.simplified,
+                answerPinyin: exercise.lemma.pinyin,
+                answerMeaning: meaningText(exercise.lemma),
+              })}
+            </p>
+          )}
+          {message && <p>{message}</p>}
+        </div>
+        {saveIssue && <SaveIssue issue={saveIssue} onRetry={retryFailed} />}
+
+        {treeLemma && (
+          <RelationSheet lemma={treeLemma} onClose={() => setTreeLemma(null)} />
+        )}
+        {deepenLemma && (
+          <DeepenSheet
+            key={deepenLemma.id}
+            lemma={deepenLemma}
+            onClose={() => setDeepenLemma(null)}
+            beforeLeave={async () => {
+              // Le risposte già date si salvano prima di uscire; la carta corrente torna per prima.
+              await writeChain.current;
+              // Una carta già votata (scelta sbagliata) non si ripropone.
+              const rest = committedFor.current === key ? queue.slice(1) : queue;
+              return saveSessionPoint({ session, queue: rest, stats, reviewed });
+            }}
+          />
+        )}
+        {sheetLemma && (
+          <LemmaSheet
+            lemma={sheetLemma}
+            onClose={() => setSheetLemma(null)}
+            onArchived={(lemmaId) => {
+              // La parola archiviata non si ripropone: si passa alla carta successiva, se c'è.
+              setSheetLemma(null);
+              // Via da questa sessione tutte le schede della parola; la successiva diventa la corrente.
+              setQueue((q) => q.filter((item) => item.lemmaId !== lemmaId));
+              setPresentation((p) => p + 1);
+              setMessage('');
+            }}
+          />
+        )}
+        {canRate && <RatingBar onRate={(r) => rate(r)} disabled={busy} />}
+        {exercise && (
+          <div className="session__actions" data-testid="session-actions">
+            <button
+              type="button"
+              className="session__deepen"
+              onClick={() => setDeepenLemma(exercise.lemma)}
+            >
+              {t('study.sheet.deepen')}
+            </button>
+            <button
+              type="button"
+              className="session__deepen"
+              onClick={() => setTreeLemma(exercise.lemma)}
+            >
+              {t('study.sheet.network')}
+            </button>
+            <div className="session__orbs">
+              <Link
+                className="session__orb session__orb--edit"
+                to={`/archivio/lemma/${exercise.lemma.id}/modifica`}
+                aria-label={t('study.sessionActions.note')}
+              >
+                <Pencil aria-hidden="true" />
+              </Link>
+              <button
+                type="button"
+                className="session__orb session__orb--fav"
+                aria-pressed={favorite}
+                aria-label={t('study.sheet.favorite')}
+                onClick={() => void toggleFavorite()}
+              >
+                <Star aria-hidden="true" fill={favorite ? 'currentColor' : 'none'} />
+              </button>
+              <button
+                type="button"
+                className="session__orb session__orb--skip"
+                onClick={skip}
+                disabled={queue.length < 2 || busy}
+                aria-label={t('study.skip')}
+              >
+                <SkipForward aria-hidden="true" />
+              </button>
+            </div>
+            <button
+              type="button"
+              className="button button--secondary session__undo"
+              onClick={() => void undo()}
+              disabled={historyCount === 0 || busy}
+              aria-keyshortcuts="Control+Z Meta+Z Backspace Z"
+            >
+              <Undo2 aria-hidden="true" /> {t('study.undo')}
+            </button>
+          </div>
+        )}
+        {(wrong || writtenWrong) && (
+          <button
+            type="button"
+            className="button"
+            onClick={next}
+            disabled={busy}
+            aria-keyshortcuts="Space Enter"
+          >
+            {t('study.next')}
+          </button>
+        )}
+        <p className="muted small">{t('study.shortcuts')}</p>
+      </section>
+    </>
   );
 }

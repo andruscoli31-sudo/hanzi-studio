@@ -1,4 +1,5 @@
 // Database locale IndexedDB gestito con Dexie: tabelle, indici e versione dello schema.
+import type { ActivityProgress, DayRecord, TutorActivity } from '../core/activities';
 import type { AiItemRecord } from '../core/aiImport';
 import Dexie from 'dexie';
 import type { PromiseExtended, Table } from 'dexie';
@@ -33,7 +34,7 @@ import type {
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 12;
+export const SCHEMA_VERSION = 13;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -132,6 +133,14 @@ export const SCHEMA_V12 = {
   externalWords: 'id, simplified',
 } as const;
 
+/** Schema versione 13: contenuti dell'AI, avanzamento (separato: reimportare non tocca le risposte) e giorni. Tabelle nuove. */
+export const SCHEMA_V13 = {
+  ...SCHEMA_V12,
+  activities: 'id, day',
+  activityProgress: 'id',
+  days: 'id',
+} as const;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -148,6 +157,9 @@ export class HanziDb extends Dexie {
   grammarStates!: Table<GrammarState, string>;
   grammarReviews!: Table<GrammarReview, string>;
   aiItems!: Table<AiItemRecord, string>;
+  activities!: Table<TutorActivity, string>;
+  activityProgress!: Table<ActivityProgress, string>;
+  days!: Table<DayRecord, string>;
   lemmaRelations!: Table<LemmaRelation, string>;
   externalWords!: Table<ExternalWord, string>;
 
@@ -165,6 +177,7 @@ export class HanziDb extends Dexie {
     this.version(10).stores(SCHEMA_V10);
     this.version(11).stores(SCHEMA_V11);
     this.version(12).stores(SCHEMA_V12);
+    this.version(13).stores(SCHEMA_V13);
   }
 
   private prepared: Promise<void> | null = null;

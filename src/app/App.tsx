@@ -9,7 +9,9 @@ import { SettingsValuesProvider } from './SettingsValuesProvider';
 import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
 import { BrainPage } from '../features/brain/BrainPage';
-import { ImportPage } from '../features/brain/ImportPage';
+import { ActivityPage } from '../features/activities/ActivityPage';
+import { AddContentPage } from '../features/activities/AddContentPage';
+import { ContentsPage } from '../features/activities/ContentsPage';
 import { MaterialsPage } from '../features/materials/MaterialsPage';
 import { WritingTrainPage } from '../features/train/WritingTrainPage';
 import { TrainPage } from '../features/train';
@@ -85,7 +87,10 @@ export function App() {
                   <Route path="immersione/*" element={<ImmersionPage />} />
                   <Route path="bozze" element={<DraftsPage />} />
                   <Route path="brain" element={<BrainPage />} />
-                  <Route path="brain/importa" element={<ImportPage />} />
+                  <Route path="brain/importa" element={<AddContentPage />} />
+                  <Route path="attivita/:id" element={<ActivityPage />} />
+                  <Route path="contenuti" element={<ContentsPage />} />
+                  <Route path="contenuti/aggiungi" element={<AddContentPage />} />
                   <Route path="materiale/:section" element={<MaterialsPage />} />
                   <Route path="archivio/*" element={<ArchiveRoutes />} />
                   <Route path="statistiche" element={<StatsPage />} />

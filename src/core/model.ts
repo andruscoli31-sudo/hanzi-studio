@@ -1,4 +1,5 @@
 // Tipi del modello dati: lemma, frase d'esempio, categoria, tag, audio, ripasso SRS, evento, istantanea dell'archivio.
+import type { ActivityProgress, DayRecord, TutorActivity } from './activities';
 import type { AiItemRecord } from './aiImport';
 import type { WritingOutcome } from './handwriting';
 import type { ProductionOutcome } from './production';
@@ -156,6 +157,10 @@ export type EventType =
   | 'production.contest'
   /** Grammatica (fase 7c): risposta alla sequenza di esercizi di una struttura. */
   | 'grammar.answered'
+  /** Contenuti preparati dall'AI: arrivo, risposta a una domanda, fine. Non toccano mai gli stati SRS. */
+  | 'activity.imported'
+  | 'activity.answered'
+  | 'activity.completed'
   /** Relazioni salvate (sinonimi, contrari, derivati, confusi): creazione e archiviazione logica. */
   | 'relation.create'
   | 'relation.archive'
@@ -177,6 +182,8 @@ export type EntityType =
   | 'text'
   /** Strutture grammaticali (fase 7c). */
   | 'grammar'
+  /** Contenuti preparati dall'AI. */
+  | 'activity'
   /** Relazioni salvate tra lemmi. */
   | 'relation'
   /** Parole esterne (fase 8). */
@@ -351,6 +358,9 @@ export const ARCHIVE_TABLES = [
   'lemmaRelations',
   'externalWords',
   'aiItems',
+  'activities',
+  'activityProgress',
+  'days',
   'settings',
 ] as const;
 export type ArchiveTable = (typeof ARCHIVE_TABLES)[number];
@@ -391,6 +401,10 @@ export interface ArchiveSnapshot {
     externalWords?: ExternalWord[];
     /** Materiali creati dall'IA (formato 2). */
     aiItems?: AiItemRecord[];
+    /** Contenuti dell'AI, risposte e giorni (schema 13): assenti nei backup delle versioni precedenti. */
+    activities?: TutorActivity[];
+    activityProgress?: ActivityProgress[];
+    days?: DayRecord[];
     /** Solo le chiavi classificate come preferenze (formato 2, core/settingsClassification.ts). */
     settings?: SettingEntry[];
   };

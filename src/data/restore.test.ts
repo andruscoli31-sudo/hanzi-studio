@@ -2,6 +2,8 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest';
 import { BackupFormatError, sealSnapshot } from '../core/archiveBackup';
+import { readTutorImport } from '../core/activityImport';
+import { TUTOR_EXAMPLE } from '../core/tutorPrompt';
 import { ARCHIVE_TABLES } from '../core/model';
 import type { ArchiveSnapshot } from '../core/model';
 import { HanziDb, SCHEMA_VERSION } from './db';
@@ -99,6 +101,16 @@ async function fill(repo: DexieArchiveRepository) {
     data: { title: 'prova' },
     importedAt: '2026-01-01T00:00:00.000Z',
   } as never);
+  await repo.importActivities(readTutorImport(JSON.stringify(TUTOR_EXAMPLE)).activities);
+  await repo.postponeActivity(TUTOR_EXAMPLE.activities[0].id);
+  await repo.db.days.put({
+    id: '2026-01-01',
+    dueAtStart: 3,
+    goal: 100,
+    points: 12,
+    createdAt: '2026-01-01T00:00:00.000Z',
+    updatedAt: '2026-01-01T00:00:00.000Z',
+  });
   await repo.setSetting('srs.newCardsPerDay', 7);
   await repo.setSetting('ui.settings.profile', 'custom');
   await repo.setSetting('backup.lastAt', '2026-01-01T00:00:00.000Z');
@@ -300,6 +312,9 @@ describe('formato 1', () => {
       'lemmaRelations',
       'externalWords',
       'aiItems',
+      'activities',
+      'activityProgress',
+      'days',
       'settings',
     ]);
     await repo.restoreSnapshot(snapshot, 'file');

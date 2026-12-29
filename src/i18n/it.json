@@ -599,6 +599,13 @@
       "about": "Versione e diagnostica",
       "licenses": "Dati, servizi, librerie",
       "interactive": "Mondo reale, sincronizzazione"
+    },
+    "tutorMoment": {
+      "title": "Contenuto dell’AI nella sessione",
+      "start": "All’inizio",
+      "middle": "Tra le carte",
+      "end": "Alla fine",
+      "hint": "Vale solo nei giorni in cui hai un contenuto pronto. Puoi sempre rimandarlo a più tardi."
     }
   },
   "update": {
@@ -968,7 +975,10 @@
       "lemmaRelations": "Relazioni",
       "externalWords": "Parole esterne",
       "aiItems": "Materiali dell'IA",
-      "settings": "Preferenze"
+      "settings": "Preferenze",
+      "activities": "Contenuti dell'IA",
+      "activityProgress": "Risposte ai contenuti",
+      "days": "Giorni"
     },
     "error": {
       "notJson": "Il file non è un JSON leggibile: può essere troncato o di un altro tipo.",
@@ -2316,27 +2326,13 @@
     "preparing": "Preparo il documento…",
     "ready": "Tutto pronto.",
     "backHome": "Torna alla home",
-    "import": "Importa la risposta dell'IA"
+    "import": "Importa la risposta dell'IA",
+    "remembered": "{{percent}}% ricordate"
   },
   "aiImport": {
-    "title": "Importa la risposta dell'IA",
-    "intro": "Incolla qui la risposta dell'IA. Controlliamo ogni elemento prima di salvarlo: quelli non validi restano fuori, con il motivo.",
-    "pattern": "Pattern per l'IA",
-    "copyPattern": "Copia il pattern",
-    "paste": "Risposta dell'IA",
-    "check": "Controlla",
-    "preview": "Anteprima",
-    "rejected": "Non importati ({{count}})",
-    "save": "Salva nelle sezioni",
     "saved": "Salvati {{count}} elementi.",
     "skipped": "Già presenti nell'archivio, non modificati: {{words}}.",
     "backToBrain": "Torna a Brain",
-    "error": {
-      "noJson": "Nel testo non trovo un JSON.",
-      "badJson": "Il JSON non è leggibile: controlla virgole e parentesi.",
-      "badSchema": "Lo schema non è hanzi-studio/import@1.",
-      "noItems": "Manca la lista items."
-    },
     "reason": {
       "notObject": "non è un oggetto",
       "unknownKind": "tipo di elemento sconosciuto",
@@ -2806,7 +2802,23 @@
     "start": "Comincia",
     "resume": "Riprendi",
     "more_one": "C’è un altro contenuto per oggi",
-    "more_other": "Ci sono altri {{count}} contenuti per oggi"
+    "more_other": "Ci sono altri {{count}} contenuti per oggi",
+    "notFound": "Questo contenuto non è più in archivio.",
+    "home": "Torna alla Home",
+    "all": "Tutti i contenuti",
+    "done": "Letto fino in fondo",
+    "score": "Risposte giuste: {{right}} su {{total}}.",
+    "time_one": "{{count}} minuto.",
+    "time_other": "{{count}} minuti.",
+    "exit": "Esci",
+    "toCards": "Vai alle carte",
+    "continue": "Continua",
+    "another": "Ancora: {{title}}",
+    "prepare": "Prepara un testo con la tua AI",
+    "prepareHint": "Letture, dialoghi e domande sulle tue parole.",
+    "archive": "Archivio dei contenuti",
+    "missed_one": "{{count}} contenuto da riprendere",
+    "missed_other": "{{count}} contenuti da riprendere"
   },
   "confusion": {
     "title": "Parole confuse",
@@ -2821,5 +2833,94 @@
     "search": "Cerca la parola confusa",
     "searchHint": "caratteri o pinyin",
     "saved": "Segnato: {{word}} confusa con {{other}}."
+  },
+  "contents": {
+    "title": "Contenuti",
+    "intro": "Testi, dialoghi e grammatica preparati dalla tua AI.",
+    "add": "Aggiungi contenuti",
+    "empty": "Ancora niente qui. Copia le istruzioni in un’AI, incolla la risposta e il testo entra nella sessione.",
+    "shelf": {
+      "today": "Oggi",
+      "missed": "Da riprendere",
+      "coming": "In arrivo",
+      "done": "Completati"
+    },
+    "missedHint": "Non c’è fretta: restano qui finché vuoi.",
+    "showMore": "Mostra altri",
+    "started": "passo {{step}} di {{total}}"
+  },
+  "tutorImport": {
+    "title": "Nuovi contenuti",
+    "intro": "Funziona con Muse e con qualsiasi AI: copi, incolli, leggi.",
+    "step1": "1. Chiedi alla tua AI",
+    "when": "Per quando",
+    "today": "Oggi",
+    "tomorrow": "Domani",
+    "length": "Quanto",
+    "lengths": {
+      "short": "Breve",
+      "normal": "Normale",
+      "long": "Lungo"
+    },
+    "withReport": "Allega il resoconto di oggi: parole, errori, ritmo",
+    "copy": "Copia le istruzioni",
+    "copied": "Copiato. Incollalo nella chat della tua AI.",
+    "readPrompt": "Leggi il testo copiato",
+    "step2": "2. Porta qui la risposta",
+    "paste": "Incolla",
+    "file": "Apri un file",
+    "answer": "Risposta dell’AI",
+    "pasteBlocked": "Il telefono non permette di leggere gli appunti: tieni premuto nel riquadro e scegli Incolla.",
+    "add": "Aggiungi subito",
+    "check": "Controlla",
+    "ready": "Pronto da aggiungere",
+    "characters_one": "{{count}} carattere",
+    "characters_other": "{{count}} caratteri",
+    "questions_one": "{{count}} domanda",
+    "questions_other": "{{count}} domande",
+    "closedHint": "La risposta finiva senza chiudere le parentesi: controlla che non manchi una domanda.",
+    "outcome": {
+      "new": "Aggiunto per {{day}}",
+      "updated": "Aggiornato, per {{day}}",
+      "same": "C’era già, per {{day}}"
+    },
+    "open": "Apri",
+    "move": "Sposta a {{day}}",
+    "wrong": "La risposta ha qualcosa da correggere",
+    "someWrong": "Una parte non è entrata",
+    "sendBack": "Non devi correggere tu: copia questo messaggio e rimandalo all’AI.",
+    "copyMessage": "Copia il messaggio per l’AI",
+    "messageCopied": "Messaggio copiato.",
+    "readMessage": "Leggi il messaggio",
+    "moreProblems_one": "E un altro punto, compreso nel messaggio.",
+    "moreProblems_other": "E altri {{count}} punti, compresi nel messaggio.",
+    "problem": {
+      "noJson": "Qui non c’è il materiale: l’AI ha risposto a parole. Incolla la risposta intera.",
+      "badJson": "Il blocco di dati è rovinato e non si riesce a leggere.",
+      "cut": "La risposta si interrompe a metà. Succede con le risposte lunghe.",
+      "badSchema": "L’AI ha usato un formato diverso da quello chiesto.",
+      "empty": "Il formato è giusto, ma non contiene attività.",
+      "notObject": "Un’attività non è scritta nel modo giusto.",
+      "badKind": "Il tipo di attività non è tra i quattro previsti.",
+      "badId": "Manca il codice che la distingue dalle altre.",
+      "noTitle": "Manca il titolo in italiano.",
+      "noLines": "Manca il testo cinese diviso in frasi.",
+      "badLine": "La frase {{n}} non contiene cinese.",
+      "noPinyin": "Alla frase {{n}} manca il pinyin.",
+      "noTranslation": "Alla frase {{n}} manca la traduzione.",
+      "noSpeakers": "Nel dialogo non è sempre scritto chi parla.",
+      "noFormula": "Manca la formula grammaticale o la sua spiegazione.",
+      "noExamples": "La formula è senza esempi.",
+      "noQuestions": "Mancano le domande.",
+      "badQuestionType": "La domanda {{n}} non è né a scelta multipla né vero/falso.",
+      "noQuestionText": "La domanda {{n}} è vuota.",
+      "badOptions": "La domanda {{n}} non ha almeno due risposte tra cui scegliere.",
+      "sameOptions": "La domanda {{n}} ha due risposte uguali.",
+      "badAnswer": "Nella domanda {{n}} non si capisce qual è la risposta giusta.",
+      "noReason": "Alla domanda {{n}} manca la motivazione.",
+      "noExplanation": "Alla domanda {{n}} manca la spiegazione.",
+      "twice": "Ha lo stesso codice di un’altra attività diversa.",
+      "item": "Elemento {{n}}: {{reason}}."
+    }
   }
 }

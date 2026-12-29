@@ -15,6 +15,7 @@ import { SELF_GRADES } from '../../core/activities';
 import { TonedPinyin } from '../../app/Pinyin';
 import { LineText } from './LineText';
 import type { WordToken, WordTools } from './LineText';
+import type { Place } from './place';
 
 export interface OpenWord {
   token: WordToken;
@@ -29,6 +30,9 @@ interface Props {
   tools: WordTools;
   /** Pinyin visibile all'inizio (preferenza generale dell'app). */
   pinyinDefault: boolean;
+  /** Punto esatto in cui ci si era fermati. */
+  place?: Place;
+  onPlace?: (place: Place) => void;
   /** Voce sintetica del dispositivo; assente se non c'è una voce cinese. */
   speak?: (text: string) => void;
   onStep: (step: number, ms: number) => void;
@@ -46,6 +50,8 @@ export function ActivityPlayer({
   progress,
   tools,
   pinyinDefault,
+  place,
+  onPlace,
   speak,
   onStep,
   onAnswer,
@@ -75,6 +81,8 @@ export function ActivityPlayer({
     top.current?.focus();
     window.scrollTo(0, 0);
   }, [step]);
+
+  usePlace(step === 0, place?.line, onPlace);
 
   const answers = useMemo(
     () => new Map(progress.answers.map((a) => [a.questionId, a])),
@@ -149,6 +157,10 @@ export function ActivityPlayer({
           total={activity.questions.length}
           question={question}
           saved={answers.get(question.id) ?? null}
+          draft={place?.draft?.questionId === question.id ? place.draft : undefined}
+          onDraft={(choice, reason) =>
+            onPlace?.({ draft: { questionId: question.id, choice, reason } })
+          }
           onAnswer={(a) => onAnswer({ ...a, ms: clock.read() }, step, clock.take())}
           onSelfGrade={(g) => onSelfGrade(question.id, g)}
           text={
@@ -264,7 +276,7 @@ function ActivityBody({
           <p>{formula.explanation}</p>
           <ol className="act-rows">
             {formula.examples.map((l, i) => (
-              <li key={i}>
+              <li key={i} data-line={1000 + i}>
                 <LineText {...lineProps(l, 1000 + i)} />
                 <span className="act-rows__it">{l.it}</span>
               </li>
@@ -275,7 +287,11 @@ function ActivityBody({
       {kind === 'dialogue' ? (
         <ol className="act-talk">
           {lines.map((l, i) => (
-            <li key={i} data-side={speakers.indexOf(l.speaker ?? '') % 2 ? 'b' : 'a'}>
+            <li
+              key={i}
+              data-line={i}
+              data-side={speakers.indexOf(l.speaker ?? '') % 2 ? 'b' : 'a'}
+            >
               {l.speaker && l.speaker !== lines[i - 1]?.speaker && (
                 <span className="act-talk__who" lang="zh-CN">
                   {l.speaker}
@@ -295,7 +311,7 @@ function ActivityBody({
             {paragraphs(lines).map((p) => (
               <p key={p[0].i}>
                 {p.map(({ line, i }) => (
-                  <span key={i} className="act-sentence">
+                  <span key={i} className="act-sentence" data-line={i}>
                     <LineText {...lineProps(line, i)} />
                     {translate && <span className="act-it">{line.it}</span>}
                   </span>
@@ -323,6 +339,8 @@ function Question({
   total,
   question,
   saved,
+  draft,
+  onDraft,
   onAnswer,
   onSelfGrade,
   onNext,
@@ -333,6 +351,8 @@ function Question({
   total: number;
   question: ActivityQuestion;
   saved: ActivityAnswer | null;
+  draft?: Place['draft'];
+  onDraft: (choice: number | null, reason: string) => void;
   onAnswer: (a: Omit<ActivityAnswer, 'ms'>) => void;
   onSelfGrade: (g: SelfGrade) => void;
   onNext: () => void;
@@ -340,8 +360,10 @@ function Question({
   last: boolean;
 }) {
   const { t } = useTranslation();
-  const [picked, setPicked] = useState<number | null>(saved?.choice ?? null);
-  const [reason, setReason] = useState(saved?.reason ?? '');
+  const [picked, setPicked] = useState<number | null>(
+    saved?.choice ?? draft?.choice ?? null,
+  );
+  const [reason, setReason] = useState(saved?.reason ?? draft?.reason ?? '');
   const options =
     question.type === 'choice'
       ? question.options.map((o, i) => ({ value: i, text: o.text, pinyin: o.pinyin }))
@@ -364,6 +386,7 @@ function Question({
     if (saved) return;
     setPicked(value);
     if (question.type === 'choice') answer(value);
+    else onDraft(value, reason);
   };
   const isHan = (s: string) => /\p{Script=Han}/u.test(s);
   const needsGrade = question.type === 'trueFalse' && saved?.reason && !saved.selfGrade;
@@ -432,7 +455,10 @@ function Question({
               className="input"
               rows={3}
               value={reason}
-              onChange={(e) => setReason(e.target.value)}
+              onChange={(e) => {
+                setReason(e.target.value);
+                onDraft(picked, e.target.value);
+              }}
               placeholder={t('activities.whyPlaceholder')}
             />
           </label>
@@ -497,6 +523,46 @@ function Question({
     </section>
   );
 }
+
+/** Ricorda la prima frase visibile e, riaprendo, la riporta in cima. */
+function usePlace(
+  reading: boolean,
+  line: number | undefined,
+  onPlace?: Props['onPlace'],
+) {
+  const save = useRef(onPlace);
+  useEffect(() => {
+    save.current = onPlace;
+  });
+  const restored = useRef(false);
+  useEffect(() => {
+    if (!reading) return;
+    const frame = requestAnimationFrame(() => {
+      if (!restored.current && line)
+        document.querySelector(`.act [data-line="${line}"]`)?.scrollIntoView();
+      restored.current = true;
+    });
+    let timer = 0;
+    const onScroll = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        const first = [
+          ...document.querySelectorAll<HTMLElement>('.act [data-line]'),
+        ].find((el) => el.getBoundingClientRect().bottom > TOP_PX);
+        if (first) save.current?.({ line: Number(first.dataset.line) });
+      }, 250);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(timer);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, [reading, line]);
+}
+
+/** Altezza dell'intestazione, che copre le prime righe. */
+const TOP_PX = 90;
 
 /** Cronometro del passo: conta solo con la pagina visibile. `take` legge e riparte da zero. */
 function useActiveClock(key: unknown) {

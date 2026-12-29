@@ -599,6 +599,13 @@
       "about": "Version and diagnostics",
       "licenses": "Data, services, libraries",
       "interactive": "Real world, sync"
+    },
+    "tutorMoment": {
+      "title": "AI content in the session",
+      "start": "At the start",
+      "middle": "Between cards",
+      "end": "At the end",
+      "hint": "Only on days when you have content ready. You can always put it off until later."
     }
   },
   "update": {
@@ -968,7 +975,10 @@
       "lemmaRelations": "Relations",
       "externalWords": "External words",
       "aiItems": "AI materials",
-      "settings": "Preferences"
+      "settings": "Preferences",
+      "activities": "AI content",
+      "activityProgress": "Answers to content",
+      "days": "Days"
     },
     "error": {
       "notJson": "The file is not readable JSON: it may be truncated or of another type.",
@@ -2316,27 +2326,13 @@
     "preparing": "Preparing the document…",
     "ready": "All set.",
     "backHome": "Back to home",
-    "import": "Import the AI answer"
+    "import": "Import the AI answer",
+    "remembered": "{{percent}}% remembered"
   },
   "aiImport": {
-    "title": "Import the AI answer",
-    "intro": "Paste the AI answer here. We check every item before saving; invalid ones stay out, with the reason.",
-    "pattern": "Pattern for the AI",
-    "copyPattern": "Copy the pattern",
-    "paste": "AI answer",
-    "check": "Check",
-    "preview": "Preview",
-    "rejected": "Not imported ({{count}})",
-    "save": "Save to sections",
     "saved": "Saved {{count}} items.",
     "skipped": "Already in the archive, not changed: {{words}}.",
     "backToBrain": "Back to Brain",
-    "error": {
-      "noJson": "No JSON found in the text.",
-      "badJson": "The JSON cannot be read: check commas and brackets.",
-      "badSchema": "The schema is not hanzi-studio/import@1.",
-      "noItems": "The items list is missing."
-    },
     "reason": {
       "notObject": "not an object",
       "unknownKind": "unknown item type",
@@ -2806,7 +2802,23 @@
     "start": "Start",
     "resume": "Resume",
     "more_one": "There is one more item for today",
-    "more_other": "There are {{count}} more items for today"
+    "more_other": "There are {{count}} more items for today",
+    "notFound": "This piece is no longer in your archive.",
+    "home": "Back to Home",
+    "all": "All content",
+    "done": "Read to the end",
+    "score": "Right answers: {{right}} of {{total}}.",
+    "time_one": "{{count}} minute.",
+    "time_other": "{{count}} minutes.",
+    "exit": "Exit",
+    "toCards": "Go to the cards",
+    "continue": "Continue",
+    "another": "One more: {{title}}",
+    "prepare": "Prepare a text with your AI",
+    "prepareHint": "Readings, dialogues and questions on your words.",
+    "archive": "Content archive",
+    "missed_one": "{{count}} piece to pick up again",
+    "missed_other": "{{count}} pieces to pick up again"
   },
   "confusion": {
     "title": "Mixed-up words",
@@ -2821,5 +2833,94 @@
     "search": "Search for the word you mixed up",
     "searchHint": "characters or pinyin",
     "saved": "Noted: {{word}} mixed up with {{other}}."
+  },
+  "contents": {
+    "title": "Content",
+    "intro": "Texts, dialogues and grammar prepared by your AI.",
+    "add": "Add content",
+    "empty": "Nothing here yet. Copy the instructions into an AI, paste its answer, and the text joins your session.",
+    "shelf": {
+      "today": "Today",
+      "missed": "To pick up again",
+      "coming": "Coming up",
+      "done": "Completed"
+    },
+    "missedHint": "No rush: they stay here as long as you like.",
+    "showMore": "Show more",
+    "started": "step {{step}} of {{total}}"
+  },
+  "tutorImport": {
+    "title": "New content",
+    "intro": "Works with Muse and any other AI: copy, paste, read.",
+    "step1": "1. Ask your AI",
+    "when": "For when",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "length": "How much",
+    "lengths": {
+      "short": "Short",
+      "normal": "Normal",
+      "long": "Long"
+    },
+    "withReport": "Attach today’s report: words, mistakes, pace",
+    "copy": "Copy the instructions",
+    "copied": "Copied. Paste it into your AI chat.",
+    "readPrompt": "Read the copied text",
+    "step2": "2. Bring the answer here",
+    "paste": "Paste",
+    "file": "Open a file",
+    "answer": "The AI’s answer",
+    "pasteBlocked": "Your phone does not let the app read the clipboard: press and hold in the box and choose Paste.",
+    "add": "Add now",
+    "check": "Check",
+    "ready": "Ready to add",
+    "characters_one": "{{count}} character",
+    "characters_other": "{{count}} characters",
+    "questions_one": "{{count}} question",
+    "questions_other": "{{count}} questions",
+    "closedHint": "The answer ended without closing its brackets: check that no question is missing.",
+    "outcome": {
+      "new": "Added for {{day}}",
+      "updated": "Updated, for {{day}}",
+      "same": "Already here, for {{day}}"
+    },
+    "open": "Open",
+    "move": "Move to {{day}}",
+    "wrong": "Something in the answer needs fixing",
+    "someWrong": "Part of it was not added",
+    "sendBack": "You don’t have to fix it: copy this message and send it back to the AI.",
+    "copyMessage": "Copy the message for the AI",
+    "messageCopied": "Message copied.",
+    "readMessage": "Read the message",
+    "moreProblems_one": "And one more point, included in the message.",
+    "moreProblems_other": "And {{count}} more points, included in the message.",
+    "problem": {
+      "noJson": "There is no material here: the AI answered in plain words. Paste the whole answer.",
+      "badJson": "The data block is damaged and cannot be read.",
+      "cut": "The answer stops halfway. It happens with long answers.",
+      "badSchema": "The AI used a different format from the one requested.",
+      "empty": "The format is right, but there are no activities in it.",
+      "notObject": "One activity is not written the right way.",
+      "badKind": "The kind of activity is not one of the four expected.",
+      "badId": "The code that tells it apart from the others is missing.",
+      "noTitle": "The Italian title is missing.",
+      "noLines": "The Chinese text split into sentences is missing.",
+      "badLine": "Sentence {{n}} has no Chinese.",
+      "noPinyin": "Sentence {{n}} has no pinyin.",
+      "noTranslation": "Sentence {{n}} has no translation.",
+      "noSpeakers": "The dialogue does not always say who is speaking.",
+      "noFormula": "The grammar pattern or its explanation is missing.",
+      "noExamples": "The pattern has no examples.",
+      "noQuestions": "There are no questions.",
+      "badQuestionType": "Question {{n}} is neither multiple choice nor true/false.",
+      "noQuestionText": "Question {{n}} is empty.",
+      "badOptions": "Question {{n}} does not have at least two answers to choose from.",
+      "sameOptions": "Question {{n}} has two identical answers.",
+      "badAnswer": "Question {{n}} does not make clear which answer is right.",
+      "noReason": "Question {{n}} has no model reason.",
+      "noExplanation": "Question {{n}} has no explanation.",
+      "twice": "It has the same code as a different activity.",
+      "item": "Item {{n}}: {{reason}}."
+    }
   }
 }

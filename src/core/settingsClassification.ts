@@ -1,4 +1,5 @@
 // Classificazione delle chiavi della tabella `settings`: quali entrano nei backup, quali restano sul dispositivo, quali sono da decidere.
+import { SETTING_TUTOR_MOMENT } from './activities';
 import { SETTINGS, settingStorageKey } from './settingsRegistry';
 import { storageKeyOf } from './settingsStorage';
 import {
@@ -22,8 +23,9 @@ import {
  */
 export type SettingClass = 'preference' | 'device' | 'undecided';
 
-/** Preferenze del ripasso (`srs.*`), elencate una per una. */
+/** Preferenze del ripasso (`srs.*`) e dei contenuti del tutor, elencate una per una. */
 const SRS_PREFERENCES = [
+  SETTING_TUTOR_MOMENT,
   SETTING_NEW_PER_DAY,
   SETTING_SESSION_MINUTES,
   SETTING_SWIPE,

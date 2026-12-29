@@ -2,14 +2,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ClipboardCopy, Download } from 'lucide-react';
-import { getAppInfo } from '../../app/appInfo';
 import { copyTextWhenReady } from '../../app/clipboard';
 import { useData } from '../../app/DataContext';
+import { prepareReport } from '../../app/dailyReportText';
 import { downloadText } from '../../app/download';
-import { spokenListeningReady } from '../../app/speech';
-import { loadStudySettings } from '../../app/useStudySettings';
-import { REPORT_TIME_ZONE, buildDailyReport, dayKeyIn } from '../../core/dailyReport';
-import { reportFileName, reportMarkdown } from '../../core/dailyReportMarkdown';
+import { REPORT_TIME_ZONE, dayKeyIn } from '../../core/dailyReport';
+import { reportFileName } from '../../core/dailyReportMarkdown';
 import { errorMessage } from '../../core/errorMessage';
 
 const reportToday = () => dayKeyIn(REPORT_TIME_ZONE)(new Date());
@@ -26,34 +24,12 @@ export function TutorReportSection() {
   const today = reportToday();
   const date = chosen || today;
 
-  const prepare = async (): Promise<string> => {
-    const [data, settings] = await Promise.all([
-      repo.loadDailyReportData(),
-      loadStudySettings(repo),
-    ]);
-    const syntheticVoice = await spokenListeningReady(settings);
-    const { version, commit } = getAppInfo();
-    return reportMarkdown(
-      buildDailyReport(
-        { ...data, syntheticVoice },
-        {
-          date,
-          timeZone: REPORT_TIME_ZONE,
-          now: new Date(),
-          app: { version, commit },
-          settings,
-          syncPhase: sync.getStatus().phase,
-        },
-      ),
-    );
-  };
-
   const run = async (deliver: (report: Promise<string>) => Promise<boolean>) => {
     setBusy(true);
     setNote(t('tutorReport.busy'));
     setError('');
     try {
-      const report = prepare();
+      const report = prepareReport({ repo, sync }, date);
       const [ok, ready] = await Promise.all([deliver(report), report]);
       setText(ready);
       return ok;

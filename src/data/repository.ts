@@ -22,6 +22,13 @@ import type {
 } from '../core/model';
 import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
 import type { SearchParams } from '../core/search';
+import type {
+  ActivityAnswer,
+  ActivityProgress,
+  SelfGrade,
+  ShelvedActivity,
+} from '../core/activities';
+import type { ActivityDraft, PlannedActivity } from '../core/activityImport';
 import type { ConfusionPair } from '../core/confusions';
 import type { AudioSource, ListeningOutcome } from '../core/listening';
 import type { DailyReportData } from '../core/dailyReport';
@@ -317,6 +324,22 @@ export interface ArchiveRepository {
   // Ripasso SRS (fase 2)
   /** Legge i dati per costruire la coda del giorno. */
   loadStudyData(now?: Date): Promise<StudyData>;
+  /** Contenuti dell'AI, dal più recente, con avanzamento e scaffale rispetto a oggi. */
+  listActivities(): Promise<ShelvedActivity[]>;
+  getActivity(id: string): Promise<ShelvedActivity | null>;
+  /** Aggiunge o aggiorna le attività controllate; le risposte già date restano. */
+  importActivities(drafts: readonly ActivityDraft[]): Promise<PlannedActivity[]>;
+  moveActivity(id: string, day: string): Promise<void>;
+  /** «Più tardi oggi»: resta nella giornata ma non si propone più all'inizio. */
+  postponeActivity(id: string): Promise<void>;
+  /** Passo raggiunto; quando supera l'ultima domanda l'attività è completata. */
+  setActivityStep(id: string, step: number, ms: number): Promise<ActivityProgress>;
+  answerActivity(id: string, answer: ActivityAnswer): Promise<ActivityProgress>;
+  gradeActivityReason(
+    id: string,
+    questionId: string,
+    grade: SelfGrade,
+  ): Promise<ActivityProgress>;
   /** Segna (o toglie) la parola confusa in una risposta già registrata. Il voto non cambia. */
   setConfusion(reviewId: string, confusedWith: string | null): Promise<void>;
   /** Coppie di parole confuse, dalla più frequente. */
