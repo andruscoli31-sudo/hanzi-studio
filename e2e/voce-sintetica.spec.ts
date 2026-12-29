@@ -57,9 +57,7 @@ test('senza voce cinese lo dice e spiega come installarla', async ({ page }) => 
     withStates: { count: 3, competencies: ['recognition'], dueOffsetMs: 5 * 86_400_000 },
   });
   await page.goto('/allenamento/ascolto');
-  await expect(page.getByTestId('voice-missing')).toContainText(
-    'non dichiara una voce cinese',
-  );
+  await expect(page.getByTestId('voice-missing')).toContainText('manca o non si sente');
   await expect(
     page.getByTestId('voice-missing').getByRole('listitem').first(),
   ).toBeVisible();
@@ -123,4 +121,8 @@ test('prova guidata: se non si sente passa a un altro modo e lo ricorda', async 
   await check.getByRole('button', { name: 'Sì, si sente' }).click();
   await expect(check).toContainText('mancano i dati della voce cinese');
   await expect(check.getByRole('button', { name: 'Copia i dettagli' })).toBeVisible();
+  // Voce muta: l'app lo ricorda e non la propone più per l'ascolto.
+  expect(await page.evaluate(() => localStorage.getItem('hanzi-studio.voce-muta'))).toBe(
+    '1',
+  );
 });

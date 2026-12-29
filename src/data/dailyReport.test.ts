@@ -61,10 +61,16 @@ describe('loadDailyReportData', () => {
 
     const report = buildDailyReport(await repo.loadDailyReportData(), fakeOptions(NOW));
     expect(report.today.outcomes.answers).toBe(2);
-    expect(report.today.listeningBySource).toEqual({ imported: 1, tts: 0, unknown: 1 });
+    expect(report.today.listeningBySource).toEqual({
+      imported: 1,
+      recorded: 0,
+      tts: 0,
+      unknown: 1,
+    });
     expect(report.extraReview.today.answers).toBe(1);
     expect(report.extraReview.today.listeningBySource).toEqual({
       imported: 0,
+      recorded: 0,
       tts: 1,
       unknown: 0,
     });

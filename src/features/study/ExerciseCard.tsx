@@ -119,10 +119,12 @@ function AnswerBlock({
 function FrontAudio({
   audio,
   text,
+  pinyin,
   autoPlay = false,
 }: {
   audio: MediaAsset | null;
   text: string;
+  pinyin: string;
   autoPlay?: boolean;
 }) {
   if (audio) {
@@ -139,7 +141,12 @@ function FrontAudio({
   }
   return (
     <div className="exercise__speaker">
-      <SyntheticVoiceButton text={text} variant="icon" autoPlay={autoPlay} />
+      <SyntheticVoiceButton
+        text={text}
+        pinyin={pinyin}
+        variant="icon"
+        autoPlay={autoPlay}
+      />
     </div>
   );
 }
@@ -191,6 +198,7 @@ export function ExerciseCard({
             key={lemma.id}
             audio={wordAudio}
             text={lemma.simplified}
+            pinyin={lemma.pinyin}
             autoPlay={autoPlay === 'front' && phase.kind === 'question'}
           />
         </>
@@ -230,6 +238,7 @@ export function ExerciseCard({
               <SyntheticPlayer
                 key={lemma.id}
                 text={exercise.listening.target.chinese}
+                pinyin={exercise.listening.target.pinyin}
                 autoPlay
                 onPlayed={onPlayed}
               />
@@ -254,7 +263,9 @@ export function ExerciseCard({
             </div>
             <EntryMeta level={lemma.hskLevel} />
           </div>
-          {!answered && <FrontAudio audio={wordAudio} text={lemma.simplified} />}
+          {!answered && (
+            <FrontAudio audio={wordAudio} text={lemma.simplified} pinyin={lemma.pinyin} />
+          )}
         </>
       )}
       {competency === 'cloze' && cloze && (
@@ -414,7 +425,12 @@ export function ExerciseCard({
                 autoPlay={speakBack}
               />
             ) : (
-              <FrontAudio audio={null} text={lemma.simplified} autoPlay={speakBack} />
+              <FrontAudio
+                audio={null}
+                text={lemma.simplified}
+                pinyin={lemma.pinyin}
+                autoPlay={speakBack}
+              />
             ))}
         </div>
       )}

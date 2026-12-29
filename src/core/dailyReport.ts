@@ -118,6 +118,7 @@ export interface DailyReportData {
   audioLemmaIds: ReadonlySet<string>;
   /** Il dispositivo ha una voce cinese e l'ascolto può usarla. */
   syntheticVoice?: boolean;
+  recordedLemmaIds?: ReadonlySet<string>;
   hskAuto: { enabled: boolean; threshold: number };
   writingGoalPerDay: number;
   lastSyncAt: string | null;
@@ -173,6 +174,8 @@ export interface SessionStats {
 
 export interface AudioSourceCounts {
   imported: number;
+  /** Registrazioni di una persona distribuite con l'app. */
+  recorded: number;
   tts: number;
   unknown: number;
 }
@@ -484,7 +487,7 @@ const minutesOf = (sessions: readonly StudySession[]) =>
 function sourceCounts(
   answers: readonly { competency: Competency; audioSource?: AudioSource }[],
 ): AudioSourceCounts {
-  const out: AudioSourceCounts = { imported: 0, tts: 0, unknown: 0 };
+  const out: AudioSourceCounts = { imported: 0, recorded: 0, tts: 0, unknown: 0 };
   for (const a of answers)
     if (a.competency === 'listening') out[a.audioSource ?? 'unknown'] += 1;
   return out;
@@ -1110,9 +1113,9 @@ function warningsFor(
     `Parole studiate e poi archiviate: ${x.archivedStarted}. Le loro risposte sono contate, ma non sono nell’istantanea né nelle scadenze.`,
   );
   add(
-    !data.audioLemmaIds.size && !data.syntheticVoice,
+    !data.audioLemmaIds.size && !data.recordedLemmaIds?.size && !data.syntheticVoice,
     'noListening',
-    'Nessun audio importato e nessuna voce cinese sul dispositivo (o voce sintetica spenta): l’app non propone l’ascolto. La padronanza conta l’ascolto come zero, quindi non supera l’86% e i diamanti non sono raggiungibili.',
+    'Nessun audio importato, nessuna registrazione e nessuna voce cinese sul dispositivo (o voce sintetica spenta): l’app non propone l’ascolto. La padronanza conta l’ascolto come zero, quindi non supera l’86% e i diamanti non sono raggiungibili.',
   );
   add(
     r.today.due.nowNotSchedulable,

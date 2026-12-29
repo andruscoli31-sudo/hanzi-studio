@@ -10,6 +10,7 @@ import {
   methodsHere,
   noteComparison,
   rememberMethod,
+  rememberMute,
   speakItalianSample,
   speakSynthetic,
   stopSpeaking,
@@ -60,6 +61,7 @@ export function VoiceCheck() {
       return setStep(
         heard ? { kind: 'compare', what: 'italian' } : { kind: 'none', cause: 'volume' },
       );
+    rememberMute(true);
     setStep({ kind: 'none', cause: heard ? 'chinese' : 'engine' });
   };
   // Volume: uguale per tutti. Motore e voce cinese: i passi dipendono dal telefono.

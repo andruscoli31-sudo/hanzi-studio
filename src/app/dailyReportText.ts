@@ -4,7 +4,7 @@ import type { DailyReport } from '../core/dailyReport';
 import { reportMarkdown } from '../core/dailyReportMarkdown';
 import type { DataServices } from '../data';
 import { getAppInfo } from './appInfo';
-import { spokenListeningReady } from './speech';
+import { listeningSources } from './wordRecordings';
 import { loadStudySettings } from './useStudySettings';
 
 /** Le due parti facoltative: si scelgono prima di copiare. */
@@ -22,10 +22,10 @@ export async function loadReport(
     repo.loadDailyReportData(),
     loadStudySettings(repo),
   ]);
-  const syntheticVoice = await spokenListeningReady(settings);
+  const sources = await listeningSources(data.lemmas, settings);
   const { version, commit } = getAppInfo();
   return buildDailyReport(
-    { ...data, syntheticVoice },
+    { ...data, ...sources },
     {
       date,
       // Lo stesso confine di giorno del resto dell'app: quello del dispositivo.

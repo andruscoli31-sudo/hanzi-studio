@@ -81,10 +81,17 @@ const manual = [
     kind: 'dato',
   },
   {
-    name: 'Audio-CMN di Yue Tan, Nicolas Vion e Hugo Pierre Lopez (registrazioni delle parole)',
+    name: 'Audio-CMN di Chen Wang, Yue Tan, Nicolas Vion e Hugo Pierre Lopez (registrazioni delle parole)',
     version: '2015',
     license: 'CC BY-SA 4.0 (materiale derivato sotto la stessa licenza)',
     url: 'https://github.com/hugolpz/audio-cmn',
+    kind: 'dato',
+  },
+  {
+    name: 'Kokoro v1.1-zh di hexgrad (voce sintetica delle parole senza registrazione)',
+    version: '1.1-zh',
+    license: 'Apache-2.0',
+    url: 'https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh',
     kind: 'dato',
   },
   {

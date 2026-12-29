@@ -110,7 +110,7 @@ function outcomeCells(o: OutcomeStats): (string | number)[] {
 }
 
 const sources = (c: AudioSourceCounts) =>
-  `audio importato ${c.imported}, voce sintetica (TTS) ${c.tts}, fonte sconosciuta ${c.unknown}`;
+  `audio importato ${c.imported}, registrazione dell’app ${c.recorded}, voce sintetica (TTS) ${c.tts}, fonte sconosciuta ${c.unknown}`;
 
 function windowSection(w: WindowStats): string {
   return [

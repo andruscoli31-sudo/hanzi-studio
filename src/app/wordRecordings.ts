@@ -1,45 +1,85 @@
-// Registrazioni vere delle parole, servite dallo stesso sito dell'app: elenco, riproduzione e ripiego sulla voce del dispositivo.
+// Registrazioni delle parole, servite dallo stesso sito dell'app: elenco, riproduzione e ripiego sulla voce del dispositivo.
 import { useEffect, useState } from 'react';
-import { canSpeak, preferredSpeechRate, speakSynthetic, stopSpeaking } from './speech';
+import type { StudySettings } from '../core/studySettings';
+import type { Lemma } from '../core/model';
+import { NO_RECORDINGS, findRecording, parseRecordingIndex } from '../core/recordings';
+import type { Recording, RecordingIndex } from '../core/recordings';
+import {
+  canSpeak,
+  preferredSpeechRate,
+  speakSynthetic,
+  spokenListeningReady,
+  stopSpeaking,
+} from './speech';
 import type { SpeakOptions } from './speech';
 
 const folder = `${import.meta.env.BASE_URL}voci/`;
-let words = new Set<string>();
-let loading: Promise<ReadonlySet<string>> | null = null;
+let index: RecordingIndex = NO_RECORDINGS;
+let loading: Promise<RecordingIndex> | null = null;
 let playing: HTMLAudioElement | null = null;
 
-/** Parole con una registrazione. Se l'elenco non arriva si riprova la volta dopo e vale la voce del dispositivo. */
-export function loadRecordings(): Promise<ReadonlySet<string>> {
+/** Elenco delle registrazioni. Se non arriva si riprova la volta dopo e vale la voce del dispositivo. */
+export function loadRecordings(): Promise<RecordingIndex> {
   loading ??= fetch(`${folder}indice.json`)
-    .then((r) => (r.ok ? (r.json() as Promise<{ parole?: unknown }>) : null))
-    .then((data) => {
-      if (Array.isArray(data?.parole))
-        words = new Set(data.parole.filter((w): w is string => typeof w === 'string'));
+    .then((r) => (r.ok ? (r.json() as Promise<unknown>) : null))
+    .then((raw) => {
+      const parsed = parseRecordingIndex(raw);
+      if (parsed) index = parsed;
       else loading = null;
-      return words;
+      return index;
     })
     .catch(() => {
       loading = null;
-      return words;
+      return index;
     });
   return loading;
 }
 
-/** Vero se la parola ha una registrazione; `undefined` finché l'elenco non è letto. */
-export function useHasRecording(text: string): boolean | undefined {
-  const [known, setKnown] = useState<ReadonlySet<string> | undefined>(
-    words.size ? words : undefined,
+export const recordingOf = (text: string, pinyin?: string): Recording | null =>
+  findRecording(index, text, pinyin);
+
+/** Registrazione della parola, `null` se non c'è; `undefined` finché l'elenco non è letto. */
+export function useRecording(
+  text: string,
+  pinyin?: string,
+): Recording | null | undefined {
+  const [known, setKnown] = useState<RecordingIndex | undefined>(
+    index === NO_RECORDINGS ? undefined : index,
   );
   useEffect(() => {
     let alive = true;
-    void loadRecordings().then((w) => {
-      if (alive) setKnown(w);
+    void loadRecordings().then((x) => {
+      if (alive) setKnown(x);
     });
     return () => {
       alive = false;
     };
   }, []);
-  return known?.has(text);
+  return known && findRecording(known, text, pinyin);
+}
+
+/** Testo che dice di chi è la voce: persona, voce creata al computer o voce del dispositivo. */
+export const sourceKey = (r: Recording | null | undefined) =>
+  r?.source === 'person' ? 'voice.recorded' : r ? 'voice.generated' : 'voice.disclaimer';
+
+/** Con che cosa si può proporre l'ascolto delle parole senza un audio importato. */
+export async function listeningSources(
+  lemmas: readonly Lemma[],
+  settings: Pick<StudySettings, 'competencies' | 'listeningVoice'>,
+  asked = false,
+): Promise<{ syntheticVoice: boolean; recordedLemmaIds: ReadonlySet<string> }> {
+  if (!asked && !settings.competencies.includes('listening'))
+    return { syntheticVoice: false, recordedLemmaIds: new Set() };
+  const [syntheticVoice, known] = await Promise.all([
+    spokenListeningReady(settings, asked),
+    loadRecordings(),
+  ]);
+  // Con la voce sintetica spenta restano le registrazioni di una persona.
+  const usable = lemmas.filter((l) => {
+    const r = findRecording(known, l.simplified, l.pinyin);
+    return r && (r.source === 'person' || settings.listeningVoice);
+  });
+  return { syntheticVoice, recordedLemmaIds: new Set(usable.map((l) => l.id)) };
 }
 
 export function stopWord(): void {
@@ -49,13 +89,17 @@ export function stopWord(): void {
 }
 
 /** Pronuncia una parola: la registrazione se c'è, altrimenti (o se il file non arriva) la voce del dispositivo. */
-export function speakWord(text: string, options: SpeakOptions = {}): void {
+export function speakWord(
+  text: string,
+  options: SpeakOptions & { pinyin?: string } = {},
+): void {
   stopWord();
-  if (!words.has(text)) {
+  const recording = recordingOf(text, options.pinyin);
+  if (!recording) {
     speakSynthetic(text, options);
     return;
   }
-  const audio = new Audio(`${folder}${encodeURIComponent(text)}.mp3`);
+  const audio = new Audio(`${folder}${encodeURIComponent(recording.file)}.mp3`);
   playing = audio;
   audio.playbackRate = options.rate ?? preferredSpeechRate();
   audio.onended = () => options.onEnd?.();

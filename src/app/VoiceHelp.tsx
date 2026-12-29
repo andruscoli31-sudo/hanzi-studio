@@ -19,7 +19,7 @@ export function VoiceHelp({
     return (
       <div className="voice-help" data-testid="voice-ready">
         <p>{t('voice.readyText')}</p>
-        <VoiceCheck />
+        <VoiceCheck key="check" />
       </div>
     );
   const steps = t(
@@ -33,7 +33,8 @@ export function VoiceHelp({
       </p>
       {/* Alcuni telefoni hanno la voce ma non la elencano: si può provare lo stesso. */}
       <p>{t('voice.tryAnyway')}</p>
-      {withCheck && <VoiceCheck />}
+      {/* Stessa chiave nei due casi: la prova in corso resta aperta anche se scopre che la voce è muta. */}
+      {withCheck && <VoiceCheck key="check" />}
       <p>{t('voice.installIntro')}</p>
       <ol>
         {steps.map((s) => (

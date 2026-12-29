@@ -1,3 +1,10 @@
+## 0.12.0 — Registrazioni delle parole
+
+- **Audio per tutte le parole HSK del catalogo**, senza passare dalla voce del telefono: 4.961 file con la voce di una persona (Audio-CMN, CC BY-SA 4.0) e 1.386 con una voce sintetica (Kokoro, Apache 2.0). Si scaricano al primo ascolto e poi funzionano senza rete. La fonte è sempre scritta.
+- I caratteri con più letture (觉, 得, 长) suonano solo con quella della scheda.
+- Le registrazioni valgono per 🔊, riproduzione automatica, esercizi di ascolto e parole dei testi. Il resoconto conta a parte la voce di una persona (`recorded`).
+- Se «Prova la voce» scopre che la voce del telefono è muta, l'app non la propone più per l'ascolto. Dettagli in `docs/registrazioni.md`.
+
 ## 0.11.3 — Prova delle registrazioni vere
 
 - 20 parole hanno una registrazione vera (Audio-CMN, CC BY-SA 4.0), usata dal pulsante 🔊 e dalla riproduzione automatica al posto della voce del dispositivo. In Impostazioni → Audio si provano una per una. Dettagli in `docs/registrazioni.md`.

@@ -3,15 +3,18 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Volume2 } from 'lucide-react';
 import { canSpeak, speechUnlocked } from './speech';
-import { speakWord, stopWord, useHasRecording } from './wordRecordings';
+import { sourceKey, speakWord, stopWord, useRecording } from './wordRecordings';
 
 /** Solo l'emoji 🔊 sulla carta (variante «icon»); altrove il pulsante con testo. */
 export function SyntheticVoiceButton({
   text,
+  pinyin,
   variant = 'text',
   autoPlay = false,
 }: {
   text: string;
+  /** Serve ai caratteri con più letture, per scegliere quella giusta. */
+  pinyin?: string;
   variant?: 'text' | 'icon';
   /** Legge da sola appena compare, se il browser lo permette. */
   autoPlay?: boolean;
@@ -19,12 +22,12 @@ export function SyntheticVoiceButton({
   const { t } = useTranslation();
   const [problem, setProblem] = useState<'blocked' | 'failed' | null>(null);
   const spoke = useRef(false);
-  const recorded = useHasRecording(text);
-  const source = t(recorded ? 'voice.recorded' : 'voice.disclaimer');
+  const recorded = useRecording(text, pinyin);
+  const source = t(sourceKey(recorded));
   const play = () => {
     setProblem(null);
     spoke.current = true;
-    speakWord(text, { onProblem: setProblem });
+    speakWord(text, { pinyin, onProblem: setProblem });
   };
   useEffect(() => {
     // Prima si sa se c'è la registrazione, poi si parla.
@@ -34,12 +37,12 @@ export function SyntheticVoiceButton({
     queueMicrotask(() => {
       if (!alive) return;
       spoke.current = true;
-      speakWord(text, { onProblem: setProblem });
+      speakWord(text, { pinyin, onProblem: setProblem });
     });
     return () => {
       alive = false;
     };
-  }, [autoPlay, text, recorded]);
+  }, [autoPlay, text, pinyin, recorded]);
   useEffect(
     () => () => {
       if (spoke.current) stopWord();

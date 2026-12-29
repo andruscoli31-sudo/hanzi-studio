@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { usePreferences } from '../../app/PreferencesProvider';
+import { recordingOf, speakWord } from '../../app/wordRecordings';
 import { speakSynthetic, stopSpeaking, useVoiceStatus } from '../../app/speech';
 import { emptyProgress } from '../../core/activities';
 import type { ActivityProgress } from '../../core/activities';
@@ -94,8 +95,8 @@ export function ActivityRunner({
             word={word}
             words={words}
             onSpeak={
-              voice === 'ready'
-                ? () => void speakSynthetic(word.token.text, { rate: rate ?? 1 })
+              voice === 'ready' || recordingOf(word.token.text)
+                ? () => speakWord(word.token.text, { rate: rate ?? 1 })
                 : undefined
             }
             onClose={close}

@@ -6,6 +6,7 @@ vi.mock('./speech', () => ({
   canSpeak: () => true,
   preferredSpeechRate: () => 0.8,
   speakSynthetic: (...a: unknown[]) => speakSynthetic(...a) as unknown,
+  spokenListeningReady: () => Promise.resolve(false),
   stopSpeaking: () => undefined,
 }));
 
@@ -29,7 +30,7 @@ beforeEach(() => {
     },
   );
   vi.stubGlobal('fetch', () =>
-    Promise.resolve(new Response(JSON.stringify({ parole: ['朋友'] }))),
+    Promise.resolve(new Response(JSON.stringify({ persona: ['朋友'] }))),
   );
 });
 afterEach(() => vi.unstubAllGlobals());
