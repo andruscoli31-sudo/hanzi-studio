@@ -104,6 +104,11 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Privacy**: solo conteggi, impostazioni di studio e parole di studio con i loro esiti. Niente testi del lettore, materiali IA, audio, note libere, risposte scritte, identificativi di dispositivo o account.
 - **Due misure, un solo nome ciascuna** (`src/core/outcomes.ts`): `retention` = voto ≥ 2, `quality` = voto ≥ 3. Mai «accuratezza» da sola.
 
+## Parole simili e confuse (da rispettare)
+
+- **Solo l'ordine** (`docs/parole-simili.md`): `spaceSimilar` distanzia le parole simili dopo che la coda è scelta; non cambia mai quali carte entrano né le date FSRS. Niente esercizi di confronto tra parole simili.
+- **Confusione**: `review.confusedWith` (id del lemma) sulla risposta, evento `review.confused`; il voto resta quello dato.
+
 ## Punti e dinastie (da rispettare)
 
 - **Strumento parallelo**: i punti sono ammessi, ma non modificano mai FSRS o la padronanza, non sostituiscono le statistiche e si possono nascondere dalle impostazioni.

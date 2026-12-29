@@ -7,6 +7,7 @@ import { Pinyin } from '../../app/Pinyin';
 import { AudioSection } from './AudioSection';
 import { ExamplesSection } from './ExamplesSection';
 import { HistorySection } from './HistorySection';
+import { ConfusedPairs } from '../stats/ConfusedPairs';
 import { RelationsSection } from './RelationsSection';
 import { categoryLabel } from './labels';
 import { meaningText } from '../../core/lemmaText';
@@ -166,6 +167,8 @@ export function LemmaDetailPage() {
       </section>
 
       <EncountersSection zh={lemma.simplified} />
+
+      <ConfusedPairs lemmaId={lemma.id} />
 
       <RelationsSection lemma={lemma} tags={tags} />
 

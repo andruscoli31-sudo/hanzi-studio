@@ -2807,5 +2807,19 @@
     "resume": "Riprendi",
     "more_one": "C’è un altro contenuto per oggi",
     "more_other": "Ci sono altri {{count}} contenuti per oggi"
+  },
+  "confusion": {
+    "title": "Parole confuse",
+    "withTitle": "Confusa con",
+    "hint": "Contano le volte in cui hai scritto una parola al posto dell’altra, o l’hai indicato tu dopo «Di nuovo».",
+    "empty": "Ancora nessuna coppia confusa.",
+    "times_one": "{{count}} volta",
+    "times_other": "{{count}} volte",
+    "ask": "Con quale parola l’hai confusa? Se vuoi, tocca.",
+    "other": "Altra…",
+    "close": "Chiudi la domanda",
+    "search": "Cerca la parola confusa",
+    "searchHint": "caratteri o pinyin",
+    "saved": "Segnato: {{word}} confusa con {{other}}."
   }
 }

@@ -419,12 +419,18 @@ export function portaStudio(db: HanziDb, options: StudioPortOptions = {}): Porta
     await move(db.mediaAssets, ['lemmaId']);
     for (const r of await db.reviews.toArray()) {
       const before = r.previousState;
-      if (!aliases.has(r.lemmaId) && !(before && aliases.has(before.lemmaId))) continue;
+      if (
+        !aliases.has(r.lemmaId) &&
+        !(before && aliases.has(before.lemmaId)) &&
+        !(r.confusedWith && aliases.has(r.confusedWith))
+      )
+        continue;
       const lemmaId = to(r.lemmaId);
       await db.reviews.put({
         ...r,
         lemmaId,
         previousState: before && { ...before, lemmaId },
+        ...(r.confusedWith ? { confusedWith: to(r.confusedWith) } : {}),
       });
       changed = true;
     }

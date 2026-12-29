@@ -2,6 +2,8 @@
 import type { Table } from 'dexie';
 import { SECTION_OF } from '../core/aiImport';
 import type { AiImportItem, AiItemRecord } from '../core/aiImport';
+import { confusionPairs } from '../core/confusions';
+import type { ConfusionPair } from '../core/confusions';
 import { contestedForm } from '../core/production';
 import { convertHsk2Levels } from '../core/hskModel';
 import { archiveToCsv, planCsvImport } from '../core/archiveCsv';
@@ -1644,13 +1646,14 @@ export class DexieArchiveRepository implements ArchiveRepository {
     const cache = await this.load();
     const lemmas = cache.indexed.filter((i) => !i.lemma.archived).map((i) => i.lemma);
     const cutoff = new Date(now.getTime() - ERROR_WINDOW_MS).toISOString();
-    const [states, recent, last, examples, audioIds] = await Promise.all([
+    const [states, recent, last, examples, audioIds, relations] = await Promise.all([
       this.db.srsStates.toArray(),
       this.db.reviews.where('answeredAt').aboveOrEqual(cutoff).toArray(),
       this.db.reviews.orderBy('answeredAt').reverse().limit(200).toArray(),
       this.db.examples.toArray(),
       // Ascolto (fase 7b): solo gli audio con fonte e licenza.
       this.db.mediaAssets.filter((a) => hasAudioMeta(a)).toArray(),
+      this.db.lemmaRelations.toArray(),
     ]);
     const reviews = [...new Map([...recent, ...last].map((r) => [r.id, r])).values()];
     const clozeLemmaIds = new Set<string>();
@@ -1666,6 +1669,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
       reviews,
       clozeLemmaIds,
       audioLemmaIds: new Set(audioIds.map((a) => a.lemmaId)),
+      similarPairs: relations
+        .filter((x) => !x.archived && (x.kind === 'synonym' || x.kind === 'confusable'))
+        .map((x) => [x.fromId, x.toId] as const),
     };
   }
 
@@ -1714,6 +1720,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
           ...(input.audioSource && input.competency === 'listening'
             ? { audioSource: input.audioSource }
             : {}),
+          ...(input.confusedWith ? { confusedWith: input.confusedWith } : {}),
         };
         await db.srsStates.put(state);
         await db.reviews.add(review);
@@ -1761,6 +1768,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
               }
             : {}),
           ...(review.audioSource ? { audioSource: review.audioSource } : {}),
+          ...(review.confusedWith ? { confusedWith: review.confusedWith } : {}),
           due: state.due,
           first: previous === null,
         });
@@ -1830,6 +1838,36 @@ export class DexieArchiveRepository implements ArchiveRepository {
     this.notify();
   }
 
+  async setConfusion(reviewId: string, confusedWith: string | null): Promise<void> {
+    await this.getDeviceId();
+    const db = this.db;
+    await db.transaction('rw', [db.reviews, db.events], async () => {
+      const review = await db.reviews.get(reviewId);
+      if (!review) throw new Error('Risposta non trovata');
+      const next: ReviewRecord = { ...review };
+      if (confusedWith) next.confusedWith = confusedWith;
+      else delete next.confusedWith;
+      await db.reviews.put(next);
+      await this.log('review.confused', 'review', review.lemmaId, {
+        reviewId,
+        confusedWith,
+        previous: review.confusedWith ?? null,
+      });
+    });
+    this.notify();
+  }
+
+  async confusionPairs(): Promise<ConfusionPair[]> {
+    const cache = await this.load();
+    const reviews = await this.db.reviews
+      .filter((r) => !!r.confusedWith || !!r.production)
+      .toArray();
+    return confusionPairs(
+      reviews,
+      cache.indexed.map((i) => i.lemma),
+    );
+  }
+
   async recordExtraReview(input: ReviewInput): Promise<ExtraReviewResult> {
     if (![1, 2, 3, 4].includes(input.rating)) throw new Error('Valutazione non valida');
     if (!COMPETENCIES.includes(input.competency)) throw new Error('Modalità non valida');
@@ -1857,6 +1895,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
           ...(input.production ? { production: input.production } : {}),
           ...(input.listening ? { listening: input.listening } : {}),
           ...(input.audioSource ? { audioSource: input.audioSource } : {}),
+          ...(input.confusedWith ? { confusedWith: input.confusedWith } : {}),
         });
         return ev.id;
       },

@@ -2,6 +2,9 @@
 import { charsToWrite } from './handwriting';
 import { COMPETENCIES } from './model';
 import type { Competency, Lemma, ReviewRecord, SrsState } from './model';
+import { buildSimilarity } from './similarity';
+import type { SimilarPair, Similarity } from './similarity';
+import { SIMILAR_GAP, spaceOut } from './spacing';
 
 export type Bucket = 'due' | 'error' | 'weak' | 'new';
 /** Ordine di priorità: i primi hanno la precedenza assoluta sugli ultimi (nessun peso numerico). */
@@ -29,6 +32,10 @@ export interface StudyData {
   audioLemmaIds: ReadonlySet<string>;
   /** Vero se il dispositivo ha una voce cinese da usare per l'ascolto dove manca un audio importato. */
   syntheticVoice?: boolean;
+  /** Tutti i lemmi, quando `lemmas` è ristretto da un filtro: serve per riconoscere le parole confuse. */
+  archive?: Lemma[];
+  /** Coppie collegate da una relazione di somiglianza salvata dall'utente. */
+  similarPairs?: SimilarPair[];
 }
 
 export interface QueueOptions {
@@ -295,7 +302,7 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
     a.sort - b.sort || a.sort2 - b.sort2 || a.lemmaId.localeCompare(b.lemmaId);
   const ordered: Candidate[] = BUCKET_ORDER.flatMap((b) => buckets[b].sort(order));
 
-  const { items, appliedShare } = arrange(ordered, maxItems);
+  const { items, appliedShare } = arrange(ordered, maxItems, similarityOf(data));
 
   const plannedByBucket: Record<Bucket, number> = { due: 0, error: 0, weak: 0, new: 0 };
   const errorLemmaIds = new Set<string>();
@@ -374,8 +381,39 @@ export function buildExtraQueue(
     remainingToday,
     maxItemsFor(opts.sessionMinutes, averageResponseMs(data.reviews)),
   );
-  const { items } = arrange(ordered, max);
+  const { items } = arrange(ordered, max, similarityOf(data));
   return { items, available: ordered.length, remainingToday };
+}
+
+/** Parole simili dell'archivio, comprese le coppie confuse di recente. */
+export function similarityOf(data: StudyData): Similarity {
+  const confused = data.reviews.flatMap((r): SimilarPair[] =>
+    r.confusedWith ? [[r.lemmaId, r.confusedWith]] : [],
+  );
+  return buildSimilarity(data.archive ?? data.lemmas, [
+    ...(data.similarPairs ?? []),
+    ...confused,
+  ]);
+}
+
+/**
+ * Distanzia le carte simili di una coda (almeno `SIMILAR_GAP` carte in mezzo, o il massimo possibile),
+ * tenendo alternate le modalità. Un giro di accoppiamento conta con tutte le sue parole.
+ */
+export function spaceSimilar(
+  items: readonly QueueItem[],
+  similarity: Similarity,
+): QueueItem[] {
+  return spaceOut(items, (it) => {
+    const ids = it.matching?.lemmaIds ?? [it.lemmaId];
+    const similar = new Set(ids.flatMap((id) => similarity.keysOf(id)));
+    return [
+      { key: `lane:${it.matching ? 'matching' : it.competency}`, distance: 2, weight: 3 },
+      // La stessa parola di seguito è il caso peggiore: due pesi.
+      ...ids.map((id) => ({ key: `lemma:${id}`, distance: SIMILAR_GAP + 1, weight: 20 })),
+      ...[...similar].map((key) => ({ key, distance: SIMILAR_GAP + 1, weight: 10 })),
+    ];
+  });
 }
 
 /**
@@ -385,6 +423,7 @@ export function buildExtraQueue(
 function arrange(
   ordered: Candidate[],
   maxItems: number,
+  similarity: Similarity,
 ): { items: QueueItem[]; appliedShare: number } {
   const target = Math.min(maxItems, ordered.length);
   if (!target) return { items: [], appliedShare: MAX_COMPETENCY_SHARE };
@@ -450,5 +489,6 @@ function arrange(
     lastLemma = chosen.c.lemmaId;
     lastComp = chosen.c.competency;
   }
-  return { items: out, appliedShare: share };
+  // 3) Parole simili lontane tra loro: cambia solo l'ordine.
+  return { items: spaceSimilar(out, similarity), appliedShare: share };
 }

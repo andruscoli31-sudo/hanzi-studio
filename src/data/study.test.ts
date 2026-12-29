@@ -278,3 +278,49 @@ describe('backup e ripristino con il ripasso', () => {
     expect(await repo.db.reviews.count()).toBe(1);
   });
 });
+
+describe('parola confusa', () => {
+  it('si segna su una risposta già data senza cambiare voto e stato, con un evento', async () => {
+    const a = await repo.createLemma(input('买', { pinyin: 'mai3' }));
+    const b = await repo.createLemma(input('卖', { pinyin: 'mai4' }));
+    const { review, state } = await answer(a.id, 'recognition', 1);
+    await repo.setConfusion(review.id, b.id);
+    expect(await repo.db.reviews.get(review.id)).toEqual({
+      ...review,
+      confusedWith: b.id,
+    });
+    expect(await repo.db.srsStates.get(state.id)).toEqual(state);
+    expect(await repo.confusionPairs()).toMatchObject([{ count: 1 }]);
+    const ev = (await repo.listEvents(a.id)).find((e) => e.type === 'review.confused');
+    expect(ev?.payload).toEqual({
+      reviewId: review.id,
+      confusedWith: b.id,
+      previous: null,
+    });
+    await repo.setConfusion(review.id, null);
+    expect(await repo.confusionPairs()).toEqual([]);
+  });
+
+  it('due parole con un carattere in comune non stanno vicine nella sessione', async () => {
+    const words = ['天气', '天空', '老师', '水果', '电影', '朋友', '医院', '书店'];
+    for (const [i, w] of words.entries()) {
+      const l = await repo.createLemma(
+        input(w, { pinyin: 'ma1 ma1', meaningsIt: [`senso ${i}`] }),
+      );
+      await answer(l.id);
+    }
+    tick(60 * 24 * 40);
+    const plan = buildSessionPlan(await repo.loadStudyData(clock), {
+      now: clock,
+      newPerDay: 0,
+      sessionMinutes: 30,
+      enabled: ['recognition'],
+    });
+    const lemmas = new Map(
+      (await repo.loadStudyData(clock)).lemmas.map((l) => [l.id, l]),
+    );
+    const order = plan.items.map((x) => lemmas.get(x.lemmaId)!.simplified);
+    expect(order).toHaveLength(8);
+    expect(Math.abs(order.indexOf('天气') - order.indexOf('天空'))).toBeGreaterThan(5);
+  });
+});

@@ -22,6 +22,7 @@ import type {
 } from '../core/model';
 import type { ReadingSuggestion, ReadingText, TextInput } from '../core/reader';
 import type { SearchParams } from '../core/search';
+import type { ConfusionPair } from '../core/confusions';
 import type { AudioSource, ListeningOutcome } from '../core/listening';
 import type { DailyReportData } from '../core/dailyReport';
 import type { AudioMeta } from '../core/audio';
@@ -137,6 +138,8 @@ export interface ReviewInput {
   listening?: ListeningOutcome;
   /** Fonte del suono, solo per la competenza `listening`. */
   audioSource?: AudioSource;
+  /** Parola dell'archivio scritta al posto di quella giusta. */
+  confusedWith?: string;
   /**
    * Ripasso infinito con «aggiorna lo stato» attivo: la risposta aggiorna lo stato come le altre e,
    * nella stessa transazione, scrive anche l'evento `review.extra` (così si conta tra le extra).
@@ -314,6 +317,10 @@ export interface ArchiveRepository {
   // Ripasso SRS (fase 2)
   /** Legge i dati per costruire la coda del giorno. */
   loadStudyData(now?: Date): Promise<StudyData>;
+  /** Segna (o toglie) la parola confusa in una risposta già registrata. Il voto non cambia. */
+  setConfusion(reviewId: string, confusedWith: string | null): Promise<void>;
+  /** Coppie di parole confuse, dalla più frequente. */
+  confusionPairs(): Promise<ConfusionPair[]>;
   /** Registra una risposta: aggiorna lo stato, scrive lo storico e l'evento nella stessa transazione. */
   recordReview(input: ReviewInput): Promise<ReviewResult>;
   /** Annulla una risposta (solo l'ultima della coppia): ripristina lo stato precedente e cancella la riga. */

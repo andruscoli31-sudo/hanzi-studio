@@ -67,6 +67,7 @@ export function matchingPool(
 function mixWords(
   pool: { new: PoolWord[]; old: PoolWord[]; hard: PoolWord[] },
   used: Set<string>,
+  similar: (a: string, b: string) => boolean,
 ): string[] {
   const queues = [pool.new, pool.old, pool.hard].map((q) =>
     q.filter((w) => !used.has(w.lemmaId)),
@@ -80,8 +81,13 @@ function mixWords(
   ) {
     for (const q of queues) {
       if (picked.length >= MATCHING_PAIRS) break;
-      const next = q.shift();
-      if (next && !picked.includes(next.lemmaId)) picked.push(next.lemmaId);
+      // Due parole simili nello stesso giro diventerebbero un esercizio di confronto: si passa alla prossima.
+      const i = q.findIndex((w) => !picked.some((id) => similar(id, w.lemmaId)));
+      if (i < 0) {
+        q.length = 0;
+        continue;
+      }
+      picked.push(q.splice(i, 1)[0].lemmaId);
     }
   }
   return picked;
@@ -99,6 +105,7 @@ export function planMatchingRounds(
     old: PoolWord[];
     hard: PoolWord[];
   },
+  similar: (a: string, b: string) => boolean = (a, b) => a === b,
 ): QueueItem[] {
   const total = items.length;
   const wanted = Math.min(
@@ -112,7 +119,7 @@ export function planMatchingRounds(
   for (let r = 0; r < wanted; r++) {
     const variant: MatchingVariant = r % 2 === 0 ? 'meaning' : 'pinyin';
     // Solo parole che hanno il testo di quella variante: altrimenti il giro non si può costruire.
-    const ids = mixWords(poolFor(variant), used);
+    const ids = mixWords(poolFor(variant), used, similar);
     if (ids.length < 2) break;
     ids.forEach((id) => used.add(id));
     rounds.push({
