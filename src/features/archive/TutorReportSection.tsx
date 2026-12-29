@@ -6,11 +6,13 @@ import { copyTextWhenReady } from '../../app/clipboard';
 import { useData } from '../../app/DataContext';
 import { prepareReport } from '../../app/dailyReportText';
 import { downloadText } from '../../app/download';
-import { REPORT_TIME_ZONE, dayKeyIn } from '../../core/dailyReport';
+import { useToday } from '../../app/useToday';
+import { ReportParts } from '../tutor/ReportParts';
+import { useReportParts } from '../tutor/useReportParts';
 import { reportFileName } from '../../core/dailyReportMarkdown';
 import { errorMessage } from '../../core/errorMessage';
 
-const reportToday = () => dayKeyIn(REPORT_TIME_ZONE)(new Date());
+const TIME_ZONE = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 export function TutorReportSection() {
   const { t } = useTranslation();
@@ -21,15 +23,16 @@ export function TutorReportSection() {
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
-  const today = reportToday();
+  const today = useToday();
   const date = chosen || today;
+  const parts = useReportParts(date);
 
   const run = async (deliver: (report: Promise<string>) => Promise<boolean>) => {
     setBusy(true);
     setNote(t('tutorReport.busy'));
     setError('');
     try {
-      const report = prepareReport({ repo, sync }, date);
+      const report = prepareReport({ repo, sync }, date, parts.include);
       const [ok, ready] = await Promise.all([deliver(report), report]);
       setText(ready);
       return ok;
@@ -81,10 +84,11 @@ export function TutorReportSection() {
           }}
         />
         <p className="field__hint">
-          {t('tutorReport.timeZone', { zone: REPORT_TIME_ZONE })}
+          {t('tutorReport.timeZone', { zone: TIME_ZONE })}
           {date !== today && ` ${t('tutorReport.pastHint')}`}
         </p>
       </div>
+      <ReportParts key={date} date={date} parts={parts} />
       <div className="toolbar">
         <button
           type="button"

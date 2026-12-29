@@ -920,7 +920,7 @@
   },
   "tutorReport": {
     "title": "Tutor report",
-    "hint": "One Markdown file (in Italian) with the day's study, the last weeks, the state of your words and weak points, plus the same data as JSON. It holds only counts, study settings and words: no texts, notes, audio or account.",
+    "hint": "One file with the day’s study, recent weeks, word status, weak points and, if you like, your answers to the content and a note.",
     "date": "Report day",
     "timeZone": "Days are counted in the {{zone}} time zone.",
     "pastHint": "For a past day, due cards, word states and weak points are still the current ones.",
@@ -2868,7 +2868,9 @@
     "prepareHint": "Readings, dialogues and questions on your words.",
     "archive": "Content archive",
     "missed_one": "{{count}} piece to pick up again",
-    "missed_other": "{{count}} pieces to pick up again"
+    "missed_other": "{{count}} pieces to pick up again",
+    "prepareTomorrow": "Prepare tomorrow’s text",
+    "readyTomorrow": "{{title}} is ready for tomorrow."
   },
   "confusion": {
     "title": "Mixed-up words",
@@ -2972,5 +2974,23 @@
       "twice": "It has the same code as a different activity.",
       "item": "Item {{n}}: {{reason}}."
     }
+  },
+  "reportParts": {
+    "what": "What is inside:",
+    "answersLoading": "My answers to the content",
+    "words_one": "{{count}} answer",
+    "words_other": "{{count}} answers",
+    "wrong_one": "{{count}} word missed",
+    "wrong_other": "{{count}} words missed",
+    "confused_one": "{{count}} mixed-up pair",
+    "confused_other": "{{count}} mixed-up pairs",
+    "points_one": "{{count}} point",
+    "points_other": "{{count}} points",
+    "never": "Never reader texts, card notes, audio or accounts.",
+    "answers_zero": "My answers to the content (none today)",
+    "answers_one": "My answers to the content ({{count}})",
+    "answers_other": "My answers to the content ({{count}})",
+    "note": "My note for the tutor",
+    "placeholder": "How did it go? What would you like tomorrow?"
   }
 }

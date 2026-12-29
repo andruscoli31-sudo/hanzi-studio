@@ -1,4 +1,8 @@
 // Resoconto per il tutor: aggregazione pura dei dati di studio per giorno, nel fuso dichiarato. La stesura è in dailyReportMarkdown.ts.
+import type { ActivityKind, DayRecord, SelfGrade, ShelvedActivity } from './activities';
+import { confusionPairs } from './confusions';
+import { sumPoints } from './points';
+import type { PointRow, Scored } from './points';
 import type { AudioSource } from './listening';
 import type { GrammarErrorCategory, GrammarReview } from './grammar';
 import { planAutoAdd, HSK_AUTO_BATCH } from './hskAuto';
@@ -13,12 +17,14 @@ import { MIN_TRIALS_FOR_PERCENT, MONTH_DAYS, WEEK_DAYS } from './stats';
 import { DAY_MS, isEligible } from './studyQueue';
 import type { StudySettings } from './studySettings';
 
-export const REPORT_SCHEMA_VERSION = 1;
-/** Fuso del resoconto: è scritto nei metadati e non dipende dal dispositivo. */
-export const REPORT_TIME_ZONE = 'Europe/Rome';
+/** 2: aggiunge parole sbagliate, coppie confuse, risposte ai contenuti dell'AI, punti e nota. */
+export const REPORT_SCHEMA_VERSION = 2;
 /** Sotto questo numero di risposte le percentuali delle finestre non si mostrano. */
 export const REPORT_MIN_SAMPLE = MIN_TRIALS_FOR_PERCENT;
 export const WEAK_WORDS_LIMIT = 20;
+export const WRONG_WORDS_LIMIT = 60;
+export const CONFUSIONS_LIMIT = 15;
+export const NOTE_MAX = 2000;
 /** Oltre questa durata una sessione chiusa è probabilmente rimasta aperta: si segnala. */
 export const LONG_SESSION_MS = 3 * 60 * 60_000;
 
@@ -115,6 +121,10 @@ export interface DailyReportData {
   hskAuto: { enabled: boolean; threshold: number };
   writingGoalPerDay: number;
   lastSyncAt: string | null;
+  /** Contenuti dell'AI con le risposte dello studente. */
+  activities: ShelvedActivity[];
+  /** Punti: righe delle ultime settimane e giorni salvati; null se lo studente li ha nascosti. */
+  points: { scored: Scored[]; days: DayRecord[] } | null;
   /** Ultimo azzeramento degli stati di ripasso, che cancella lo storico delle risposte. */
   srsResetAt: string | null;
 }
@@ -128,6 +138,8 @@ export interface DailyReportOptions {
   settings: StudySettings;
   /** Stato della sincronizzazione, senza dettagli né account. */
   syncPhase: string;
+  /** Le sole due parti con testo dello studente: si possono togliere una per una. */
+  include?: { answers: boolean; note: string };
 }
 
 // ---------- resoconto ----------
@@ -238,6 +250,43 @@ export interface WeakWord {
   due: string;
 }
 
+export interface WordRef {
+  simplified: string;
+  pinyin: string;
+  meaning: string;
+}
+
+/** Parola con almeno un «Di nuovo» nel giorno del resoconto. */
+export interface WrongWord extends WordRef {
+  level: ReportLevel;
+  times: number;
+  competencies: Competency[];
+}
+
+/** Due parole scritte o indicate una al posto dell'altra, in un senso o nell'altro. */
+export interface Confusion {
+  words: [WordRef, WordRef];
+  count: number;
+}
+
+export interface ReportActivity {
+  title: string;
+  kind: ActivityKind;
+  completed: boolean;
+  minutes: number;
+  words: string[];
+  answers: {
+    question: string;
+    /** Risposta scelta, come testo. */
+    given: string;
+    expected: string;
+    correct: boolean;
+    /** Motivazione scritta dallo studente e come l'ha giudicata. */
+    reason?: string;
+    selfGrade?: SelfGrade;
+  }[];
+}
+
 export interface ErrorCounts {
   writing: {
     answers: number;
@@ -303,7 +352,15 @@ export interface DailyReport {
     };
     listeningBySource: AudioSourceCounts;
     grammar: { answers: number; structures: GrammarStructureStats[] };
+    wrongWords: WrongWord[];
   };
+  confusions: { today: Confusion[]; last30: Confusion[] };
+  /** null se lo studente ha tolto le sue risposte dal resoconto. */
+  aiActivities: ReportActivity[] | null;
+  /** null se i punti sono nascosti. */
+  points: { total: number; goal: number | null; rows: PointRow[] } | null;
+  /** Nota scritta apposta per questo resoconto; null se manca o è stata tolta. */
+  note: string | null;
   extraReview: {
     today: {
       answers: number;
@@ -753,6 +810,34 @@ export function buildDailyReport(
   const extraRatings = { 1: 0, 2: 0, 3: 0, 4: 0 };
   for (const e of extraToday) extraRatings[e.rating as 1 | 2 | 3 | 4] += 1;
 
+  // ----- parole sbagliate e confuse -----
+  const wordRef = (l: Lemma): WordRef => ({
+    simplified: l.simplified,
+    pinyin: l.pinyin,
+    meaning: meaningText(l),
+  });
+  const wrong = new Map<string, WrongWord>();
+  for (const r of reviewsToday) {
+    const lemma = lemmaById.get(r.lemmaId);
+    if (r.rating !== 1 || !lemma) continue;
+    const row = wrong.get(lemma.id) ?? {
+      ...wordRef(lemma),
+      level: levelOf(lemma),
+      times: 0,
+      competencies: [],
+    };
+    row.times += 1;
+    if (!row.competencies.includes(r.competency)) row.competencies.push(r.competency);
+    wrong.set(lemma.id, row);
+  }
+  const confusions = (reviews: readonly ReviewRecord[]): Confusion[] =>
+    confusionPairs(reviews, data.lemmas)
+      .slice(0, CONFUSIONS_LIMIT)
+      .map((p) => ({
+        words: [wordRef(lemmaById.get(p.a)!), wordRef(lemmaById.get(p.b)!)],
+        count: p.count,
+      }));
+
   const last7 = windowStats(WEEK_DAYS);
   const last30 = windowStats(MONTH_DAYS);
   const report: DailyReport = {
@@ -821,7 +906,17 @@ export function buildDailyReport(
           (a, b) => b.errors - a.errors || a.id.localeCompare(b.id),
         ),
       },
+      wrongWords: [...wrong.values()]
+        .sort((a, b) => b.times - a.times)
+        .slice(0, WRONG_WORDS_LIMIT),
     },
+    confusions: { today: confusions(reviewsToday), last30: confusions(reviews30) },
+    aiActivities:
+      options.include?.answers === false
+        ? null
+        : reportActivities(data.activities, date, dayOf),
+    points: reportPoints(data.points, date),
+    note: options.include?.note.trim().slice(0, NOTE_MAX) || null,
     extraReview: {
       today: {
         answers: extraToday.length,
@@ -888,6 +983,56 @@ export function buildDailyReport(
     resetDay: data.srsResetAt ? dayOf(data.srsResetAt) : null,
   });
   return report;
+}
+
+/** Attività su cui si è lavorato nel giorno: titolo, domande a cui si è risposto e risposte. Il testo dell'AI non esce. */
+function reportActivities(
+  rows: readonly ShelvedActivity[],
+  date: string,
+  dayOf: DayKeyOf,
+): ReportActivity[] {
+  return rows.flatMap(({ activity: a, progress: p }) => {
+    if (!p) return [];
+    const answers = p.answers.filter((x) => dayOf(x.answeredAt) === date);
+    const completed = !!p.completedAt && dayOf(p.completedAt) === date;
+    if (!answers.length && !completed) return [];
+    return [
+      {
+        title: [a.title.zh, a.title.it].filter(Boolean).join(' · '),
+        kind: a.kind,
+        completed,
+        minutes: Math.round(p.ms / 60_000),
+        words: a.words,
+        answers: answers.flatMap((x) => {
+          const q = a.questions.find((y) => y.id === x.questionId);
+          if (!q) return [];
+          const text = (choice: number) =>
+            q.type === 'choice'
+              ? (q.options[choice]?.text ?? '')
+              : choice === 1
+                ? 'Vero'
+                : 'Falso';
+          return [
+            {
+              question: q.it || q.zh || '',
+              given: text(x.choice),
+              expected: text(Number(q.answer)),
+              correct: x.correct,
+              ...(x.reason ? { reason: x.reason } : {}),
+              ...(x.selfGrade ? { selfGrade: x.selfGrade } : {}),
+            },
+          ];
+        }),
+      },
+    ];
+  });
+}
+
+function reportPoints(points: DailyReportData['points'], date: string) {
+  if (!points) return null;
+  const day = points.days.find((d) => d.id === date);
+  const { total, rows } = sumPoints(points.scored.filter((s) => s.day === date));
+  return { total: Math.max(total, day?.points ?? 0), goal: day?.goal ?? null, rows };
 }
 
 function warningsFor(
