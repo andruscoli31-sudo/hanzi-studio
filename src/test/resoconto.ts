@@ -13,6 +13,7 @@ import type {
   SrsState,
   StudySession,
 } from '../core/model';
+import { scoreAnswers } from '../core/points';
 import { scheduleReview } from '../core/srs';
 import { readStudySettings } from '../core/studySettings';
 
@@ -120,6 +121,8 @@ export function fakeData(over: Partial<DailyReportData> = {}): DailyReportData {
     hskAuto: { enabled: true, threshold: 10 },
     writingGoalPerDay: 10,
     lastSyncAt: null,
+    activities: [],
+    points: { scored: [], days: [] },
     srsResetAt: null,
     ...over,
   };
@@ -277,8 +280,110 @@ export function exampleStudy(): { data: DailyReportData; options: DailyReportOpt
       },
     },
   ];
+  // Una coppia confusa, un testo dell'AI con due risposte e i punti di oggi.
+  const confused = reviews.filter((r) => r.rating === 1).at(-1);
+  if (confused) confused.confusedWith = lemmas.find((l) => l.id !== confused.lemmaId)!.id;
+  const at = '2026-03-30T19:25:00.000Z';
+  data.activities = [
+    {
+      shelf: 'done',
+      activity: {
+        id: '2026-03-30-tram',
+        kind: 'reading',
+        title: {
+          zh: '第一次坐电车',
+          pinyin: 'dì yī cì zuò diànchē',
+          it: 'La prima volta in tram',
+        },
+        day: '2026-03-30',
+        minutes: 8,
+        ai: 'Esempio',
+        intro: '',
+        lines: [
+          {
+            zh: '结果，我忘记下车了！',
+            pinyin: 'jiéguǒ, wǒ wàngjì xià chē le!',
+            it: 'Risultato: mi sono dimenticata di scendere!',
+          },
+        ],
+        formula: null,
+        glossary: [],
+        words: ['忘记'],
+        questions: [
+          {
+            type: 'choice',
+            id: 'q1',
+            it: 'Perché la protagonista prende il tram?',
+            options: [{ text: 'Costa meno' }, { text: 'Ha perso l’autobus' }],
+            answer: 1,
+            explanation: '',
+          },
+          {
+            type: 'trueFalse',
+            id: 'q2',
+            it: 'Alla fine arriva puntuale.',
+            answer: false,
+            reason: '',
+            explanation: '',
+          },
+        ],
+        importedAt: at,
+        updatedAt: at,
+      },
+      progress: {
+        id: '2026-03-30-tram',
+        step: 3,
+        answers: [
+          { questionId: 'q1', choice: 0, correct: false, ms: 20_000, answeredAt: at },
+          {
+            questionId: 'q2',
+            choice: 0,
+            correct: true,
+            reason: 'Si dimentica di scendere',
+            selfGrade: 'right',
+            ms: 40_000,
+            answeredAt: at,
+          },
+        ],
+        ms: 420_000,
+        laterOn: null,
+        startedAt: at,
+        completedAt: at,
+        updatedAt: at,
+      },
+    },
+  ];
+  const firsts = new Map<string, string>();
+  for (const r of reviews) if (!firsts.has(r.lemmaId)) firsts.set(r.lemmaId, r.id);
+  data.points = {
+    days: [
+      {
+        id: '2026-03-30',
+        dueAtStart: 84,
+        goal: 100,
+        points: null,
+        createdAt: at,
+        updatedAt: at,
+      },
+    ],
+    scored: scoreAnswers({
+      reviews,
+      extraReviewIds: new Set(),
+      extra: [],
+      grammarReviews: data.grammarReviews,
+      activities: data.activities,
+      wordOf: (id) => lemmas.find((l) => l.id === id)!.simplified,
+      introductions: new Set(firsts.values()),
+      dueAtStart: () => 84,
+    }),
+  };
   data.states = [...states.values()];
   data.reviews = reviews;
   data.sessions = sessions;
-  return { data, options: fakeOptions(now.toISOString()) };
+  return {
+    data,
+    options: fakeOptions(now.toISOString(), {
+      include: { answers: true, note: 'Le parole con 重 mi sembrano tutte uguali.' },
+    }),
+  };
 }

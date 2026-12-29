@@ -2255,6 +2255,13 @@ export class DexieArchiveRepository implements ArchiveRepository {
     };
   }
 
+  private async reportPoints(): Promise<DailyReportData['points']> {
+    const { all, days, today } = await this.pointsFrom(
+      addDays(dayKey(this.now()), 1 - POINTS_HISTORY_DAYS),
+    );
+    return today.shown ? { scored: all, days } : null;
+  }
+
   async getPointsToday(): Promise<PointsToday> {
     return (await this.pointsFrom(dayKey(this.now()))).today;
   }
@@ -2352,6 +2359,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
       hskAuto: await this.hskAutoSettings(),
       writingGoalPerDay: readWritingGoal(await this.getSetting(SETTING_WRITING_GOAL)),
       lastSyncAt: (await this.getSetting<string>(SETTING_LAST_SYNC)) ?? null,
+      activities: await this.listActivities(),
+      points: await this.reportPoints(),
       srsResetAt:
         resets
           .map((e) => e.createdAt)

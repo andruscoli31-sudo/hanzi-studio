@@ -4,7 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { useToday } from '../../app/useToday';
-import { pendingToday } from '../../core/activities';
+import { addDays } from '../../core/day';
+import { EVENING, pendingToday } from '../../core/activities';
 import { ActivityCard } from './ActivityCard';
 
 export function TodayContent() {
@@ -27,12 +28,22 @@ export function TodayContent() {
         }
       />
     );
+  const tomorrow = rows.find(
+    (r) => r.shelf === 'coming' && r.activity.day === addDays(today, 1),
+  );
+  const evening = new Date().getHours() >= EVENING;
   const missed = rows.filter((r) => r.shelf === 'missed').length;
   return (
     <p className="home-content" data-testid="home-content">
       <Link to="/contenuti/aggiungi">
-        <b>{t('activities.prepare')}</b>
-        <span>{t('activities.prepareHint')}</span>
+        <b>{t(evening ? 'activities.prepareTomorrow' : 'activities.prepare')}</b>
+        <span>
+          {tomorrow
+            ? t('activities.readyTomorrow', {
+                title: tomorrow.activity.title.zh || tomorrow.activity.title.it,
+              })
+            : t('activities.prepareHint')}
+        </span>
         <ArrowRight aria-hidden="true" size={20} />
       </Link>
       {rows.length > 0 && (

@@ -920,7 +920,7 @@
   },
   "tutorReport": {
     "title": "Resoconto per il tutor",
-    "hint": "Un solo file Markdown con lo studio del giorno, le ultime settimane, lo stato delle parole e i punti deboli, più gli stessi dati in JSON. Contiene solo conteggi, impostazioni di studio e parole: niente testi, note, audio o account.",
+    "hint": "Un solo file con lo studio del giorno, le ultime settimane, lo stato delle parole, i punti deboli e, se vuoi, le tue risposte ai contenuti e una nota.",
     "date": "Giorno del resoconto",
     "timeZone": "I giorni si contano nel fuso {{zone}}.",
     "pastHint": "Per un giorno passato, scadenze, stato delle parole e punti deboli restano quelli di adesso.",
@@ -2868,7 +2868,9 @@
     "prepareHint": "Letture, dialoghi e domande sulle tue parole.",
     "archive": "Archivio dei contenuti",
     "missed_one": "{{count}} contenuto da riprendere",
-    "missed_other": "{{count}} contenuti da riprendere"
+    "missed_other": "{{count}} contenuti da riprendere",
+    "prepareTomorrow": "Prepara il testo di domani",
+    "readyTomorrow": "Per domani c’è già {{title}}."
   },
   "confusion": {
     "title": "Parole confuse",
@@ -2972,5 +2974,23 @@
       "twice": "Ha lo stesso codice di un’altra attività diversa.",
       "item": "Elemento {{n}}: {{reason}}."
     }
+  },
+  "reportParts": {
+    "what": "Che cosa c’è dentro:",
+    "answersLoading": "Le mie risposte ai contenuti",
+    "words_one": "{{count}} risposta",
+    "words_other": "{{count}} risposte",
+    "wrong_one": "{{count}} parola sbagliata",
+    "wrong_other": "{{count}} parole sbagliate",
+    "confused_one": "{{count}} coppia confusa",
+    "confused_other": "{{count}} coppie confuse",
+    "points_one": "{{count}} punto",
+    "points_other": "{{count}} punti",
+    "never": "Mai testi del lettore, note delle schede, audio o account.",
+    "answers_zero": "Le mie risposte ai contenuti (oggi nessuna)",
+    "answers_one": "Le mie risposte ai contenuti ({{count}})",
+    "answers_other": "Le mie risposte ai contenuti ({{count}})",
+    "note": "La mia nota per il tutor",
+    "placeholder": "Com’è andata? Che cosa vorresti domani?"
   }
 }

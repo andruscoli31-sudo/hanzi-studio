@@ -2,7 +2,7 @@
 
 ## Metadati
 
-- schemaVersion: 1
+- schemaVersion: 2
 - Data del resoconto: 2026-03-30
 - Fuso orario: Europe/Rome (giorni da mezzanotte a mezzanotte)
 - Generato: 30/03/26, 21:30:00 (2026-03-30T19:30:00.000Z)
@@ -17,6 +17,10 @@
 
 - Sessioni non chiuse oggi: 1, con 2 risposte. Le risposte sono contate, il loro tempo di studio no.
 - Fonte audio sconosciuta per 44 risposte di ascolto degli ultimi 30 giorni: sono precedenti alla registrazione della fonte.
+
+## Nota dello studente
+
+> Le parole con 重 mi sembrano tutte uguali.
 
 ## Oggi
 
@@ -49,6 +53,19 @@ Risposte: 79; lemmi distinti: 67; dimenticanze («Di nuovo»): 8
 
 \* meno di 20 risposte: percentuale solo indicativa. Le dimenticanze per competenza sono nella colonna «Di nuovo (1)».
 
+### Parole sbagliate
+
+| Parola | Livello | Volte | Competenze |
+| --- | --- | --- | --- |
+| 者 (zhě, (after a verb or adjective) one who (is) ...) | HSK 3 | 1 | Riconoscimento |
+| 双 (shuāng, two) | HSK 3 | 1 | Recupero |
+| 支 (zhī, classifier for pens and long thin things) | HSK 3 | 1 | Riconoscimento |
+| 把 (bǎ, to hold; to grasp) | HSK 3 | 1 | Frase con lacuna |
+| 管 (guǎn, to take care (of)) | HSK 3 | 1 | Pinyin |
+| 联系 (lián xì, connection) | HSK 3 | 1 | Pinyin |
+| 面对 (miàn duì, to face; to confront) | HSK 3 | 1 | Recupero |
+| 安排 (ān pái, to arrange) | HSK 3 | 1 | Pinyin |
+
 ### Scadenze (carte = parola × competenza)
 
 - Scadute adesso: 68, di cui non proponibili ora: 0
@@ -69,6 +86,30 @@ Risposte: audio importato 9, voce sintetica (TTS) 0, fonte sconosciuta 0. Un aud
 - Ultimi 7 giorni: 4; ultimi 30 giorni: 4
 - Ascolto: audio importato 0, voce sintetica (TTS) 0, fonte sconosciuta 0
 - Aggiorna gli stati di ripasso: no
+
+## Contenuti preparati dall’AI (risposte)
+
+La motivazione è corretta dallo studente stesso con la soluzione davanti. Queste risposte non cambiano le date di ripasso.
+
+### 第一次坐电车 · La prima volta in tram (testo, completato, 7 min)
+
+- Perché la protagonista prende il tram? — risposta: Costa meno, sbagliata (era: Ha perso l’autobus)
+- Alla fine arriva puntuale. — risposta: Falso, giusta; motivazione: «Si dimentica di scendere»; giudicata dallo studente: giusta
+
+## Punti
+
+Totale: 167; obiettivo: 100. Misurano l’attività svolta, non la padronanza.
+
+- Riconoscimento: 21 (21)
+- Recupero: 40 (20)
+- Dettato: 27 (9)
+- Pinyin: 21 (21)
+- Frase con lacuna: 12 (6)
+- Scrittura (produzione): 10 (2)
+- Esercizi di grammatica: 3 (1)
+- Testi e dialoghi: 20 (1)
+- Extra parole nuove: 10 (5)
+- Extra parole difficili: 3 (3)
 
 Serie attuale di giorni consecutivi: **12** (solo ripasso regolare; se oggi non hai ancora studiato si conta da ieri).
 
@@ -197,6 +238,16 @@ Nessuna parola introdotta.
 | 支 | zhī | classifier for pens and long thin things | HSK 3 | Riconoscimento | 1 | 2 | 1.1 | 2026-03-30 |
 | 把 | bǎ | to hold; to grasp | HSK 3 | Frase con lacuna | 1 | 2 | 1.3 | 2026-03-30 |
 
+### Parole confuse tra loro
+
+Oggi:
+
+- 把 (bǎ, to hold; to grasp) ↔ 安排 (ān pái, to arrange): 1
+
+Ultimi 30 giorni:
+
+- 把 (bǎ, to hold; to grasp) ↔ 安排 (ān pái, to arrange): 1
+
 ### Errori per tipo
 
 | Tipo | Oggi | Ultimi 30 giorni |
@@ -232,9 +283,13 @@ Sincronizzazione: attiva (done); ultima riuscita: 30/03/26, 21:25:00.
 
 ```json
 {
-"schemaVersion": 1,
+"schemaVersion": 2,
 "metadata": {"date":"2026-03-30","timeZone":"Europe/Rome","generatedAt":"2026-03-30T19:30:00.000Z","app":{"version":"0.0.0","commit":"esempio"},"period":{"from":"2026-03-01","to":"2026-03-30"},"snapshotAt":"2026-03-30T19:30:00.000Z","hskList":"HSK 3.0, lista non ufficiale inclusa nell’app: parole distinte per caratteri, ognuna contata solo nel suo livello più basso (non cumulativa); 7-9 è una fascia unica.","warnings":[{"code":"openSessions","message":"Sessioni non chiuse oggi: 1, con 2 risposte. Le risposte sono contate, il loro tempo di studio no."},{"code":"unknownAudioSource","message":"Fonte audio sconosciuta per 44 risposte di ascolto degli ultimi 30 giorni: sono precedenti alla registrazione della fonte."}]},
-"today": {"sessions":{"sessions":2,"plannedCards":89,"completedCards":79,"studyMinutes":18,"openSessions":1,"answersInOpenSessions":2},"responseTime":{"measured":79,"totalMs":557465,"medianMs":7137},"newWords":{"total":5,"byLevel":[{"level":"3","count":5}]},"outcomes":{"answers":79,"words":67,"ratings":{"1":8,"2":10,"3":51,"4":10},"remembered":71,"wellRemembered":61,"retention":90,"quality":77,"smallSample":false},"byCompetency":{"recognition":{"answers":21,"words":21,"ratings":{"1":2,"2":3,"3":15,"4":1},"remembered":19,"wellRemembered":16,"retention":90,"quality":76,"smallSample":false},"recall":{"answers":20,"words":20,"ratings":{"1":2,"2":4,"3":13,"4":1},"remembered":18,"wellRemembered":14,"retention":90,"quality":70,"smallSample":false},"listening":{"answers":9,"words":9,"ratings":{"1":0,"2":0,"3":6,"4":3},"remembered":9,"wellRemembered":9,"retention":100,"quality":100,"smallSample":true},"pinyin":{"answers":21,"words":21,"ratings":{"1":3,"2":2,"3":11,"4":5},"remembered":18,"wellRemembered":16,"retention":86,"quality":76,"smallSample":false},"cloze":{"answers":6,"words":6,"ratings":{"1":1,"2":1,"3":4,"4":0},"remembered":5,"wellRemembered":4,"retention":83,"quality":67,"smallSample":true},"writing":{"answers":0,"words":0,"ratings":{"1":0,"2":0,"3":0,"4":0},"remembered":0,"wellRemembered":0,"retention":null,"quality":null,"smallSample":true},"production":{"answers":2,"words":2,"ratings":{"1":0,"2":0,"3":2,"4":0},"remembered":2,"wellRemembered":2,"retention":100,"quality":100,"smallSample":true}},"byLevel":[{"level":"3","outcomes":{"answers":79,"words":67,"ratings":{"1":8,"2":10,"3":51,"4":10},"remembered":71,"wellRemembered":61,"retention":90,"quality":77,"smallSample":false}}],"forgotten":{"total":8,"byCompetency":{"recognition":2,"recall":2,"listening":0,"pinyin":3,"cloze":1,"writing":0,"production":0}},"due":{"now":68,"nowNotSchedulable":0,"laterToday":0,"next7Days":[{"date":"2026-03-31","count":23},{"date":"2026-04-01","count":29},{"date":"2026-04-02","count":25},{"date":"2026-04-03","count":26},{"date":"2026-04-04","count":24},{"date":"2026-04-05","count":22},{"date":"2026-04-06","count":18}],"overdueMoreThan7Days":0},"listeningBySource":{"imported":9,"tts":0,"unknown":0},"grammar":{"answers":1,"structures":[{"id":"ba","title":"Frase con 把","level":3,"verified":false,"answers":1,"errors":1,"errorCategories":{"order":1}}]}},
+"today": {"sessions":{"sessions":2,"plannedCards":89,"completedCards":79,"studyMinutes":18,"openSessions":1,"answersInOpenSessions":2},"responseTime":{"measured":79,"totalMs":557465,"medianMs":7137},"newWords":{"total":5,"byLevel":[{"level":"3","count":5}]},"outcomes":{"answers":79,"words":67,"ratings":{"1":8,"2":10,"3":51,"4":10},"remembered":71,"wellRemembered":61,"retention":90,"quality":77,"smallSample":false},"byCompetency":{"recognition":{"answers":21,"words":21,"ratings":{"1":2,"2":3,"3":15,"4":1},"remembered":19,"wellRemembered":16,"retention":90,"quality":76,"smallSample":false},"recall":{"answers":20,"words":20,"ratings":{"1":2,"2":4,"3":13,"4":1},"remembered":18,"wellRemembered":14,"retention":90,"quality":70,"smallSample":false},"listening":{"answers":9,"words":9,"ratings":{"1":0,"2":0,"3":6,"4":3},"remembered":9,"wellRemembered":9,"retention":100,"quality":100,"smallSample":true},"pinyin":{"answers":21,"words":21,"ratings":{"1":3,"2":2,"3":11,"4":5},"remembered":18,"wellRemembered":16,"retention":86,"quality":76,"smallSample":false},"cloze":{"answers":6,"words":6,"ratings":{"1":1,"2":1,"3":4,"4":0},"remembered":5,"wellRemembered":4,"retention":83,"quality":67,"smallSample":true},"writing":{"answers":0,"words":0,"ratings":{"1":0,"2":0,"3":0,"4":0},"remembered":0,"wellRemembered":0,"retention":null,"quality":null,"smallSample":true},"production":{"answers":2,"words":2,"ratings":{"1":0,"2":0,"3":2,"4":0},"remembered":2,"wellRemembered":2,"retention":100,"quality":100,"smallSample":true}},"byLevel":[{"level":"3","outcomes":{"answers":79,"words":67,"ratings":{"1":8,"2":10,"3":51,"4":10},"remembered":71,"wellRemembered":61,"retention":90,"quality":77,"smallSample":false}}],"forgotten":{"total":8,"byCompetency":{"recognition":2,"recall":2,"listening":0,"pinyin":3,"cloze":1,"writing":0,"production":0}},"due":{"now":68,"nowNotSchedulable":0,"laterToday":0,"next7Days":[{"date":"2026-03-31","count":23},{"date":"2026-04-01","count":29},{"date":"2026-04-02","count":25},{"date":"2026-04-03","count":26},{"date":"2026-04-04","count":24},{"date":"2026-04-05","count":22},{"date":"2026-04-06","count":18}],"overdueMoreThan7Days":0},"listeningBySource":{"imported":9,"tts":0,"unknown":0},"grammar":{"answers":1,"structures":[{"id":"ba","title":"Frase con 把","level":3,"verified":false,"answers":1,"errors":1,"errorCategories":{"order":1}}]},"wrongWords":[{"simplified":"者","pinyin":"zhě","meaning":"(after a verb or adjective) one who (is) ...","level":"3","times":1,"competencies":["recognition"]},{"simplified":"双","pinyin":"shuāng","meaning":"two","level":"3","times":1,"competencies":["recall"]},{"simplified":"支","pinyin":"zhī","meaning":"classifier for pens and long thin things","level":"3","times":1,"competencies":["recognition"]},{"simplified":"把","pinyin":"bǎ","meaning":"to hold; to grasp","level":"3","times":1,"competencies":["cloze"]},{"simplified":"管","pinyin":"guǎn","meaning":"to take care (of)","level":"3","times":1,"competencies":["pinyin"]},{"simplified":"联系","pinyin":"lián xì","meaning":"connection","level":"3","times":1,"competencies":["pinyin"]},{"simplified":"面对","pinyin":"miàn duì","meaning":"to face; to confront","level":"3","times":1,"competencies":["recall"]},{"simplified":"安排","pinyin":"ān pái","meaning":"to arrange","level":"3","times":1,"competencies":["pinyin"]}]},
+"confusions": {"today":[{"words":[{"simplified":"把","pinyin":"bǎ","meaning":"to hold; to grasp"},{"simplified":"安排","pinyin":"ān pái","meaning":"to arrange"}],"count":1}],"last30":[{"words":[{"simplified":"把","pinyin":"bǎ","meaning":"to hold; to grasp"},{"simplified":"安排","pinyin":"ān pái","meaning":"to arrange"}],"count":1}]},
+"aiActivities": [{"title":"第一次坐电车 · La prima volta in tram","kind":"reading","completed":true,"minutes":7,"words":["忘记"],"answers":[{"question":"Perché la protagonista prende il tram?","given":"Costa meno","expected":"Ha perso l’autobus","correct":false},{"question":"Alla fine arriva puntuale.","given":"Falso","expected":"Falso","correct":true,"reason":"Si dimentica di scendere","selfGrade":"right"}]}],
+"points": {"total":167,"goal":100,"rows":[{"key":"recognition","count":21,"points":21},{"key":"recall","count":20,"points":40},{"key":"dictation","count":9,"points":27},{"key":"pinyin","count":21,"points":21},{"key":"cloze","count":6,"points":12},{"key":"production","count":2,"points":10},{"key":"grammar","count":1,"points":3},{"key":"reading","count":1,"points":20},{"key":"newWord","count":5,"points":10},{"key":"hardWord","count":3,"points":3}]},
+"note": "Le parole con 重 mi sembrano tutte uguali.",
 "extraReview": {"today":{"answers":4,"ratings":{"1":1,"2":1,"3":2,"4":0},"studyMinutes":0,"listeningBySource":{"imported":0,"tts":0,"unknown":0}},"last7":4,"last30":4,"updatesState":false},
 "currentStreak": 12,
 "last7": {"days":7,"from":"2026-03-24","to":"2026-03-30","activeDays":7,"longestStreak":7,"newWords":35,"newWordsPerDay":5,"outcomes":{"answers":452,"words":169,"ratings":{"1":43,"2":62,"3":278,"4":69},"remembered":409,"wellRemembered":347,"retention":90,"quality":77,"smallSample":false},"byCompetency":{"recognition":{"answers":147,"words":92,"ratings":{"1":13,"2":26,"3":85,"4":23},"remembered":134,"wellRemembered":108,"retention":91,"quality":73,"smallSample":false},"recall":{"answers":137,"words":85,"ratings":{"1":12,"2":13,"3":90,"4":22},"remembered":125,"wellRemembered":112,"retention":91,"quality":82,"smallSample":false},"listening":{"answers":35,"words":20,"ratings":{"1":6,"2":1,"3":21,"4":7},"remembered":29,"wellRemembered":28,"retention":83,"quality":80,"smallSample":false},"pinyin":{"answers":118,"words":69,"ratings":{"1":11,"2":18,"3":74,"4":15},"remembered":107,"wellRemembered":89,"retention":91,"quality":75,"smallSample":false},"cloze":{"answers":13,"words":9,"ratings":{"1":1,"2":4,"3":6,"4":2},"remembered":12,"wellRemembered":8,"retention":null,"quality":null,"smallSample":true},"writing":{"answers":0,"words":0,"ratings":{"1":0,"2":0,"3":0,"4":0},"remembered":0,"wellRemembered":0,"retention":null,"quality":null,"smallSample":true},"production":{"answers":2,"words":2,"ratings":{"1":0,"2":0,"3":2,"4":0},"remembered":2,"wellRemembered":2,"retention":null,"quality":null,"smallSample":true}},"studyMinutes":107,"openSessions":1},

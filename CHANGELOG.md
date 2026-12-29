@@ -1,3 +1,9 @@
+## Non rilasciato — Resoconto per il tutor, versione 2
+
+- Parole sbagliate, coppie confuse, risposte ai contenuti dell'AI, punti del giorno e una nota libera (`schemaVersion: 2`).
+- Prima di copiare, un riepilogo dice che cosa esce; risposte e nota si possono togliere una per una.
+- La sera la Home propone di preparare il testo di domani: nota, copia, incolla, pronto.
+
 ## Non rilasciato — Punti del giorno
 
 - Punti calcolati dalle risposte già registrate, che ripartono da zero ogni giorno: totale in Home, pagina `/punti` con la provenienza, obiettivo modificabile, grafico in Statistiche, riga a fine sessione (`docs/punti.md`).

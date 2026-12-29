@@ -2,6 +2,9 @@
 import { GRAMMAR_ERROR_CATEGORIES } from './grammar';
 import { MASTERY_BANDS, REPORT_MIN_SAMPLE, STABILITY_BANDS } from './dailyReport';
 import type {
+  Confusion,
+  ReportActivity,
+  WordRef,
   AudioSourceCounts,
   DailyReport,
   ErrorCounts,
@@ -10,6 +13,8 @@ import type {
   ReportLevel,
   WindowStats,
 } from './dailyReport';
+import type { ActivityKind, SelfGrade } from './activities';
+import type { PointKey } from './points';
 import { COMPETENCIES } from './model';
 import type { Competency } from './model';
 
@@ -21,6 +26,29 @@ const COMPETENCY: Record<Competency, string> = {
   cloze: 'Frase con lacuna',
   writing: 'Scrittura a mano',
   production: 'Scrittura (produzione)',
+};
+const ACTIVITY: Record<ActivityKind, string> = {
+  reading: 'testo',
+  dialogue: 'dialogo',
+  grammar: 'grammatica',
+  weakness: 'punti deboli',
+};
+const SELF_GRADE: Record<SelfGrade, string> = {
+  right: 'giusta',
+  partly: 'in parte',
+  wrong: 'sbagliata',
+};
+const POINT: Record<PointKey, string> = {
+  ...COMPETENCY,
+  dictation: 'Dettato',
+  matching: 'Giri di accoppiamento',
+  grammar: 'Esercizi di grammatica',
+  formula: 'Formule grammaticali complete',
+  reading: 'Testi e dialoghi',
+  repeat: 'Carte ripetute',
+  newWord: 'Extra parole nuove',
+  longWord: 'Extra parole lunghe',
+  hardWord: 'Extra parole difficili',
 };
 const GRAMMAR_ERROR = {
   order: 'ordine',
@@ -146,6 +174,36 @@ function errorRows(e: ErrorCounts): string[] {
   ];
 }
 
+const word = (w: WordRef) =>
+  `${cell(w.simplified)} (${[w.pinyin, w.meaning].map(cell).filter(Boolean).join(', ')})`;
+
+const confusionList = (pairs: readonly Confusion[]) =>
+  pairs.length
+    ? list(pairs.map((p) => `${p.words.map(word).join(' ↔ ')}: ${p.count}`))
+    : 'Nessuna.';
+
+/** Risposte ai contenuti dell'AI. Il testo libero va in citazione: non può diventare un titolo o un blocco. */
+function activitySection(a: ReportActivity): string {
+  const out = [
+    `### ${cell(a.title)} (${ACTIVITY[a.kind]}, ${a.completed ? 'completato' : 'non finito'}, ${a.minutes} min)`,
+  ];
+  if (a.answers.length)
+    out.push(
+      list(
+        a.answers.map((x) => {
+          const parts = [
+            `${cell(x.question)} — risposta: ${cell(x.given)}, ${x.correct ? 'giusta' : `sbagliata (era: ${cell(x.expected)})`}`,
+          ];
+          if (x.reason) parts.push(`motivazione: «${cell(x.reason)}»`);
+          if (x.selfGrade)
+            parts.push(`giudicata dallo studente: ${SELF_GRADE[x.selfGrade]}`);
+          return parts.join('; ');
+        }),
+      ),
+    );
+  return out.join('\n\n');
+}
+
 /** Una riga per sezione: compatto da incollare in chat e ancora ispezionabile. */
 export function reportJson(report: DailyReport): string {
   const rows = Object.entries(report).map(
@@ -175,6 +233,15 @@ export function reportMarkdown(r: DailyReport): string {
     '### Avvertenze sulla qualità dei dati',
     m.warnings.length ? list(m.warnings.map((w) => w.message)) : 'Nessuna.',
 
+    ...(r.note
+      ? [
+          '## Nota dello studente',
+          r.note
+            .split('\n')
+            .map((line) => `> ${line.trim()}`)
+            .join('\n'),
+        ]
+      : []),
     '## Oggi',
     '### Sessioni e tempo',
     list([
@@ -200,6 +267,18 @@ export function reportMarkdown(r: DailyReport): string {
       ],
     ),
     `\\* meno di ${REPORT_MIN_SAMPLE} risposte: percentuale solo indicativa. Le dimenticanze per competenza sono nella colonna «Di nuovo (1)».`,
+    '### Parole sbagliate',
+    t.wrongWords.length
+      ? table(
+          ['Parola', 'Livello', 'Volte', 'Competenze'],
+          t.wrongWords.map((w) => [
+            word(w),
+            levelName(w.level),
+            w.times,
+            w.competencies.map((c) => COMPETENCY[c]).join(', '),
+          ]),
+        )
+      : 'Nessuna.',
     '### Scadenze (carte = parola × competenza)',
     list([
       `Scadute adesso: ${t.due.now}, di cui non proponibili ora: ${t.due.nowNotSchedulable}`,
@@ -219,6 +298,29 @@ export function reportMarkdown(r: DailyReport): string {
       `Ascolto: ${sources(x.today.listeningBySource)}`,
       `Aggiorna gli stati di ripasso: ${yesNo(x.updatesState)}`,
     ]),
+
+    ...(r.aiActivities
+      ? [
+          '## Contenuti preparati dall’AI (risposte)',
+          'La motivazione è corretta dallo studente stesso con la soluzione davanti. Queste risposte non cambiano le date di ripasso.',
+          ...(r.aiActivities.length
+            ? r.aiActivities.map(activitySection)
+            : ['Nessun contenuto svolto.']),
+        ]
+      : []),
+    ...(r.points
+      ? [
+          '## Punti',
+          `Totale: ${r.points.total}${r.points.goal === null ? '' : `; obiettivo: ${r.points.goal}`}. Misurano l’attività svolta, non la padronanza.`,
+          ...(r.points.rows.length
+            ? [
+                list(
+                  r.points.rows.map((x) => `${POINT[x.key]}: ${x.points} (${x.count})`),
+                ),
+              ]
+            : []),
+        ]
+      : []),
 
     `Serie attuale di giorni consecutivi: **${r.currentStreak}** (solo ripasso regolare; se oggi non hai ancora studiato si conta da ieri).`,
     windowSection(r.last7),
@@ -275,6 +377,11 @@ export function reportMarkdown(r: DailyReport): string {
           ]),
         )
       : 'Nessuna parola con dimenticanze recenti o lapse.',
+    '### Parole confuse tra loro',
+    'Oggi:',
+    confusionList(r.confusions.today),
+    'Ultimi 30 giorni:',
+    confusionList(r.confusions.last30),
     '### Errori per tipo',
     (() => {
       const now = errorRows(r.errorsByType.today);

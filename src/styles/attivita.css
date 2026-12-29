@@ -663,5 +663,20 @@
   display: block;
 }
 .add-content .toolbar + .field {
+  display: block;
   margin-top: var(--space-4);
+}
+
+/* ---- Che cosa esce con il resoconto ---- */
+.report-parts {
+  margin: var(--space-2) 0 var(--space-4);
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--color-accent);
+}
+.report-parts .settings-check,
+.add-content .settings-check {
+  padding-inline: 0;
+}
+.report-parts__what {
+  margin: 0 0 var(--space-2);
 }

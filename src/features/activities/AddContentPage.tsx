@@ -6,8 +6,10 @@ import { ClipboardCopy, ClipboardPaste, FileUp } from 'lucide-react';
 import { copyText, copyTextWhenReady } from '../../app/clipboard';
 import { prepareReport } from '../../app/dailyReportText';
 import { useData, useRepoQuery } from '../../app/DataContext';
+import { ReportParts } from '../tutor/ReportParts';
+import { useReportParts } from '../tutor/useReportParts';
 import { useToday } from '../../app/useToday';
-import { activityCharacters } from '../../core/activities';
+import { EVENING, activityCharacters } from '../../core/activities';
 import { messageForAi, readTutorImport } from '../../core/activityImport';
 import type { PlannedActivity, Problem, TutorImport } from '../../core/activityImport';
 import { addDays, dayDate } from '../../core/day';
@@ -16,8 +18,6 @@ import { TUTOR_LENGTHS, buildTutorPrompt } from '../../core/tutorPrompt';
 import type { TutorLength } from '../../core/tutorPrompt';
 
 const RECENT_TITLES = 12;
-/** Dalle 17 in poi si prepara di solito il giorno dopo. */
-const EVENING = 17;
 
 interface Done {
   planned: PlannedActivity[];
@@ -45,6 +45,7 @@ function Instructions() {
   const [tomorrow, setTomorrow] = useState(() => new Date().getHours() >= EVENING);
   const [length, setLength] = useState<TutorLength>('normal');
   const [withReport, setWithReport] = useState(true);
+  const parts = useReportParts(today);
   const [note, setNote] = useState('');
   const [text, setText] = useState('');
 
@@ -55,7 +56,9 @@ function Instructions() {
       recentTitles: (rows ?? [])
         .slice(0, RECENT_TITLES)
         .map((r) => r.activity.title.it || r.activity.title.zh),
-      ...(withReport ? { report: await prepareReport({ repo, sync }, today) } : {}),
+      ...(withReport
+        ? { report: await prepareReport({ repo, sync }, today, parts.include) }
+        : {}),
     });
 
   const copy = async () => {
@@ -115,6 +118,7 @@ function Instructions() {
         />
         {t('tutorImport.withReport')}
       </label>
+      {withReport && <ReportParts date={today} parts={parts} />}
       <button type="button" className="button" onClick={() => void copy()}>
         <ClipboardCopy aria-hidden="true" size={18} /> {t('tutorImport.copy')}
       </button>

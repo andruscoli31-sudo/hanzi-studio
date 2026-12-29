@@ -119,6 +119,54 @@ test('tra le carte: il testo arriva a metà e poi si continua dalla stessa carta
   await expect(page.locator('.session__progress')).toContainText('2/4');
 });
 
+test('giro serale: nota, copia con il resoconto, incolla e domani è pronto', async ({
+  page,
+}) => {
+  await cards(page);
+  await add(page, risposta(testo()));
+  await expect(page.getByTestId('import-done')).toBeVisible();
+  // Una risposta sbagliata di oggi al contenuto.
+  await page.goto('/allenamento/sessione');
+  await page.getByRole('button', { name: 'Vai alle domande' }).click();
+  await page.getByRole('button', { name: 'Costa meno' }).click();
+  await expect(page.getByText('Sbagliato')).toBeVisible();
+
+  const evening = new Date();
+  evening.setHours(21, 0, 0, 0);
+  await page.clock.setFixedTime(evening);
+  await page.goto('/contenuti/aggiungi');
+  await expect(page.getByRole('radio', { name: 'Domani' })).toBeChecked();
+  const parts = page.getByTestId('report-parts');
+  await expect(parts).toContainText('Le mie risposte ai contenuti (1)');
+  await parts.getByRole('textbox').fill('Domani vorrei un dialogo');
+  const copy = page.getByRole('button', { name: 'Copia le istruzioni' });
+  const copied = () => page.evaluate(() => navigator.clipboard.readText());
+  await copy.click();
+  await expect.poll(copied).toContain('> Domani vorrei un dialogo');
+  expect(await copied()).toContain('risposta: Costa meno');
+  expect(await copied()).toContain(giorno(1));
+
+  // Ognuna delle due parti si toglie da sola.
+  await parts.getByText('Le mie risposte ai contenuti').click();
+  await copy.click();
+  await expect.poll(copied).not.toContain('risposta: Costa meno');
+  expect(await copied()).toContain('Domani vorrei un dialogo');
+  await parts.getByText('La mia nota per il tutor').click();
+  await copy.click();
+  await expect.poll(copied).not.toContain('Domani vorrei un dialogo');
+
+  const next = {
+    ...testo(giorno(1)),
+    title: { ...testo().title, zh: '新的朋友' },
+    sentences: testo().sentences.slice(2),
+  };
+  await page.getByLabel('Risposta dell’AI').fill(risposta(next));
+  await page.getByRole('button', { name: 'Aggiungi subito' }).click();
+  await expect(page.getByTestId('import-done')).toContainText('Aggiunto per domani');
+  await page.goto('/contenuti');
+  await expect(page.getByTestId('contents-coming')).toContainText('新的朋友');
+});
+
 test('un contenuto non fatto passa in archivio; una risposta sbagliata si spiega', async ({
   page,
 }) => {

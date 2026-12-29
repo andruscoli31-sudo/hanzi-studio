@@ -464,9 +464,9 @@ describe('file finale', () => {
   const report = buildDailyReport(data, options);
   const md = reportMarkdown(report);
 
-  it('il JSON è valido, ha schemaVersion 1 e i numeri del Markdown', () => {
+  it('il JSON è valido, ha schemaVersion 2 e i numeri del Markdown', () => {
     const json = jsonOf(md);
-    expect(json.schemaVersion).toBe(1);
+    expect(json.schemaVersion).toBe(2);
     expect(json).toEqual(report);
     const o = json.today.outcomes;
     expect(o.answers).toBeGreaterThan(REPORT_MIN_SAMPLE);
@@ -490,7 +490,49 @@ describe('file finale', () => {
     for (const w of json.metadata.warnings) expect(text).toContain(w.message);
   });
 
-  it('niente note, risposte scritte o identificativi interni', () => {
+  it('parole sbagliate, confusioni, risposte ai contenuti, punti e nota', () => {
+    expect(report.today.wrongWords.reduce((n, w) => n + w.times, 0)).toBe(
+      report.today.forgotten.total,
+    );
+    expect(report.confusions.last30[0]).toMatchObject({ count: 1 });
+    expect(report.aiActivities![0]).toMatchObject({
+      completed: true,
+      answers: [
+        { given: 'Costa meno', expected: 'Ha perso l’autobus', correct: false },
+        { given: 'Falso', correct: true, reason: 'Si dimentica di scendere' },
+      ],
+    });
+    const { total, rows, goal } = report.points!;
+    expect(goal).toBe(100);
+    expect(rows.reduce((n, x) => n + x.points, 0)).toBe(total);
+    expect(md).toContain('> Le parole con 重 mi sembrano tutte uguali.');
+    // Il testo scritto dall'AI non esce, solo titolo, domande e risposte.
+    expect(md).not.toContain('我忘记下车了');
+  });
+
+  it('risposte e nota si tolgono una per una; punti nascosti non escono', () => {
+    const without = (include: { answers: boolean; note: string }) => {
+      const x = buildDailyReport({ ...data, points: null }, { ...options, include });
+      return { x, text: reportMarkdown(x) };
+    };
+    const a = without({ answers: false, note: 'ciao' });
+    expect(a.x).toMatchObject({ aiActivities: null, note: 'ciao', points: null });
+    expect(a.text).not.toMatch(/dimentica di|Costa meno|Obiettivo di punti|## Punti\n/);
+    const b = without({ answers: true, note: '  ' });
+    expect(b.x.note).toBeNull();
+    expect(b.text).not.toContain('Nota dello studente');
+  });
+
+  it('una nota con titoli o blocchi di codice non rompe il documento', () => {
+    const note = '# titolo\n```\n| a |';
+    const text = reportMarkdown(
+      buildDailyReport(data, { ...options, include: { answers: true, note } }),
+    );
+    expect(jsonOf(text).note).toBe(note);
+    expect(text).toContain('> # titolo\n> ```\n> | a |');
+  });
+
+  it('niente note delle schede, risposte degli esercizi o identificativi interni', () => {
     expect(md).not.toMatch(/PRIVATA|parola-\d|risposta-\d|sessione-\d|deviceId/);
   });
 

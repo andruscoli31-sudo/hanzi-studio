@@ -163,6 +163,9 @@ export function pendingToday(
     .map((x) => x.r);
 }
 
+/** Da quest'ora si prepara di solito il giorno dopo. */
+export const EVENING = 17;
+
 /** Quando proporre il contenuto nella sessione di oggi. */
 export const TUTOR_MOMENTS = ['start', 'middle', 'end'] as const;
 export type TutorMoment = (typeof TUTOR_MOMENTS)[number];
