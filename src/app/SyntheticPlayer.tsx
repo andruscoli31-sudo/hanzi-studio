@@ -1,13 +1,15 @@
-// Lettore con la voce sintetica del dispositivo: ascolta, più lento, velocità. Sempre dichiarata come sintetica.
+// Lettore di una parola o di una frase senza audio importato (registrazione, o voce del dispositivo): ascolta, più lento, velocità. La voce è sempre dichiarata.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Snail, Volume2 } from 'lucide-react';
 import { useData, useRepoQuery } from './DataContext';
-import { speakSynthetic, speechUnlocked, stopSpeaking } from './speech';
+import { speechUnlocked } from './speech';
+import { sourceKey, speakWord, stopWord, useRecording } from './wordRecordings';
 import { PLAYBACK_RATE, SETTING_AUDIO_RATE, clampRate } from '../core/listening';
 
 interface Props {
   text: string;
+  pinyin?: string;
   /** Parte da solo, ma solo se il browser ha già lasciato suonare la voce dopo un tocco. */
   autoPlay?: boolean;
   onPlayed?: (rate: number) => void;
@@ -16,9 +18,11 @@ interface Props {
 /** Quanto rallenta il pulsante «Più lento» rispetto alla velocità scelta. */
 const SLOW = 0.6;
 
-export function SyntheticPlayer({ text, autoPlay = false, onPlayed }: Props) {
+export function SyntheticPlayer({ text, pinyin, autoPlay = false, onPlayed }: Props) {
   const { t, i18n } = useTranslation();
   const { repo } = useData();
+  const recording = useRecording(text, pinyin);
+  const source = t(sourceKey(recording));
   const { data: saved } = useRepoQuery(
     async (r) =>
       (await r.getSetting<number>(SETTING_AUDIO_RATE)) ?? PLAYBACK_RATE.default,
@@ -33,7 +37,8 @@ export function SyntheticPlayer({ text, autoPlay = false, onPlayed }: Props) {
   const play = (r: number) => {
     setProblem(null);
     started.current = true;
-    speakSynthetic(text, {
+    speakWord(text, {
+      pinyin,
       rate: r,
       onStart: () => {
         setPlaying(true);
@@ -46,18 +51,25 @@ export function SyntheticPlayer({ text, autoPlay = false, onPlayed }: Props) {
 
   // La prima volta serve un tocco; poi, letta la velocità salvata, ogni carta suona da sola.
   useEffect(() => {
-    if (!autoPlay || saved === undefined || started.current || !speechUnlocked()) return;
+    if (
+      !autoPlay ||
+      recording === undefined ||
+      saved === undefined ||
+      started.current ||
+      !speechUnlocked()
+    )
+      return;
     play(rate);
-    // Solo quando la velocità salvata è pronta.
+    // Solo quando la velocità salvata e l'elenco delle registrazioni sono pronti.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [saved]);
-  useEffect(() => stopSpeaking, []);
+  }, [saved, recording === undefined]);
+  useEffect(() => stopWord, []);
 
   return (
     <div
       className="player player--voice"
       role="group"
-      aria-label={t('voice.disclaimer')}
+      aria-label={source}
       data-testid="synthetic-player"
     >
       <button type="button" className="button" onClick={() => play(rate)}>
@@ -90,7 +102,7 @@ export function SyntheticPlayer({ text, autoPlay = false, onPlayed }: Props) {
           }}
         />
       </label>
-      <p className="player__source muted small">{t('voice.disclaimer')}</p>
+      <p className="player__source muted small">{source}</p>
       {problem && (
         <p role="status" className="small">
           {t(`voice.${problem}`)}

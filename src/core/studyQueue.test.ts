@@ -323,6 +323,13 @@ describe('modalità poco esercitate e stati fragili', () => {
 
     it('senza voce non si propone; con la voce entrano poche parole al giorno', () => {
       expect(listening({ ...base, syntheticVoice: false })).toHaveLength(0);
+      // Con le registrazioni dell'app l'ascolto c'è anche se il telefono è muto, con gli stessi limiti.
+      const recorded = {
+        ...base,
+        syntheticVoice: false,
+        recordedLemmaIds: new Set(lemmas.map((l) => l.id)),
+      };
+      expect(listening(recorded)).toHaveLength(listening(base).length);
       expect(listening(base)).toHaveLength(LISTENING_INTRO_PER_DAY);
     });
 

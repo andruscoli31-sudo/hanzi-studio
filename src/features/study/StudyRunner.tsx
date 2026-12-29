@@ -10,6 +10,7 @@ import type { Exercise, ExerciseOption } from '../../core/exercises';
 import { charPinyinMap } from '../../core/handwriting';
 import type { WritingOutcome } from '../../core/handwriting';
 import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
+import { recordingOf } from '../../app/wordRecordings';
 import { settingStorageKey } from '../../core/settingsRegistry';
 import { isTapMove, swipeRating } from '../../core/gesture';
 import { isFlipKey, isUndoKey, ratingFromKey } from '../../core/studyKeys';
@@ -336,6 +337,7 @@ export function StudyRunner({
         rotation: reps,
         audio,
         spoken: data.syntheticVoice === true,
+        recorded: data.recordedLemmaIds?.has(target.id) === true,
       });
       setLoadedMap((m) => {
         const next = {
@@ -467,12 +469,17 @@ export function StudyRunner({
               ? listening.answer
               : null;
       const confusedWith = typed && writtenLemmaId(typed, item.lemmaId, archive);
-      // La fonte del suono resta nella risposta: file importato o voce sintetica del dispositivo.
+      // La fonte del suono resta nella risposta: file importato, registrazione di una persona o voce sintetica.
       const audioSource: AudioSource | undefined =
         item.competency === 'listening' && exercise?.listening
           ? exercise.listening.asset
             ? 'imported'
-            : 'tts'
+            : recordingOf(
+                  exercise.listening.target.chinese,
+                  exercise.listening.target.pinyin,
+                )?.source === 'person'
+              ? 'recorded'
+              : 'tts'
           : undefined;
       const entry: HistoryEntry = {
         item,

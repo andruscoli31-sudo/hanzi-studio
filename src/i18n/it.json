@@ -2236,8 +2236,8 @@
     "blocked": "Il browser aspetta un tocco: premi «Ascolta».",
     "failed": "La voce non è partita. Vai in Impostazioni, Audio, e premi «Prova la voce».",
     "readyText": "La voce cinese del dispositivo c’è. Ogni giorno entrano poche parole nuove da ascoltare; le scadute vengono sempre prima.",
-    "missingTitle": "Il dispositivo non dichiara una voce cinese.",
-    "missingText": "Finché non la trovo, gli esercizi di ascolto usano solo gli audio importati da te.",
+    "missingTitle": "La voce cinese del dispositivo manca o non si sente.",
+    "missingText": "Finché non la trovo, l’ascolto usa le registrazioni dell’app e gli audio importati da te.",
     "install": {
       "android": [
         "Apri le Impostazioni del telefono e cerca «sintesi vocale».",
@@ -2319,12 +2319,13 @@
     },
     "tryAnyway": "Se l’hai già scaricata, prova lo stesso: alcuni telefoni hanno la voce ma non la dichiarano all’app.",
     "installIntro": "Per aggiungerla:",
-    "recorded": "Ascolta la registrazione (voce vera)",
+    "recorded": "Voce di una persona (registrazione).",
     "trial": {
-      "title": "Registrazioni vere.",
-      "text": "Tocca una parola: la senti? Queste non usano la voce del telefono.",
-      "credit": "Audio-CMN (CC BY-SA 4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez."
-    }
+      "title": "Registrazioni delle parole.",
+      "text": "{{person}} con la voce di una persona, {{generated}} con una voce sintetica. Si scaricano al primo ascolto e poi funzionano senza rete. Tocca una parola per provare:",
+      "credit": "Audio-CMN (CC BY-SA 4.0, 2015), Chen Wang, Yue Tan, Nicolas Vion, Hugo Pierre Lopez. Voce sintetica: Kokoro v1.1-zh di hexgrad (Apache 2.0)."
+    },
+    "generated": "Voce sintetica creata al computer: non è una registrazione."
   },
   "selection": {
     "addDraft": "Aggiungi alle bozze",

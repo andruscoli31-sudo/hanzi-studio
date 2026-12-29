@@ -32,6 +32,8 @@ export interface StudyData {
   audioLemmaIds: ReadonlySet<string>;
   /** Vero se il dispositivo ha una voce cinese da usare per l'ascolto dove manca un audio importato. */
   syntheticVoice?: boolean;
+  /** Lemmi con una registrazione distribuita con l'app: si ascoltano anche se la voce del dispositivo manca. */
+  recordedLemmaIds?: ReadonlySet<string>;
   /** Tutti i lemmi, quando `lemmas` è ristretto da un filtro: serve per riconoscere le parole confuse. */
   archive?: Lemma[];
   /** Coppie collegate da una relazione di somiglianza salvata dall'utente. */
@@ -116,7 +118,10 @@ const COMP_INDEX = new Map(COMPETENCIES.map((c, i) => [c, i]));
 export function isEligible(
   lemma: Lemma,
   competency: Competency,
-  data: Pick<StudyData, 'clozeLemmaIds' | 'audioLemmaIds' | 'syntheticVoice'>,
+  data: Pick<
+    StudyData,
+    'clozeLemmaIds' | 'audioLemmaIds' | 'syntheticVoice' | 'recordedLemmaIds'
+  >,
   opts: Pick<QueueOptions, 'enabled'>,
 ): boolean {
   if (!opts.enabled.includes(competency)) return false;
@@ -124,9 +129,13 @@ export function isEligible(
   // Scrittura: solo lemmi fatti tutti di caratteri cinesi (i dati dei tratti esistono solo per quelli).
   if (competency === 'writing' || competency === 'production')
     return isWritable(lemma.simplified);
-  // Ascolto: l'audio importato ha la precedenza; senza, la voce sintetica del dispositivo (se c'è).
+  // Ascolto: l'audio importato ha la precedenza; senza, la registrazione dell'app o la voce del dispositivo (se c'è).
   if (competency === 'listening')
-    return data.audioLemmaIds.has(lemma.id) || data.syntheticVoice === true;
+    return (
+      data.audioLemmaIds.has(lemma.id) ||
+      data.recordedLemmaIds?.has(lemma.id) === true ||
+      data.syntheticVoice === true
+    );
   return true;
 }
 
@@ -273,9 +282,14 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
   // Nuovi lemmi: senza alcuno stato, nel limite giornaliero.
   const newLeft = Math.max(0, opts.newPerDay - introducedToday);
   const intro = (lemma: Lemma): Competency | null =>
-    // Una parola mai vista non si incontra per la prima volta con la sola voce sintetica.
+    // Una parola mai vista non si incontra per la prima volta solo ascoltandola.
     COMPETENCIES.find((c) =>
-      isEligible(lemma, c, { ...data, syntheticVoice: false }, opts),
+      isEligible(
+        lemma,
+        c,
+        { ...data, syntheticVoice: false, recordedLemmaIds: undefined },
+        opts,
+      ),
     ) ?? null;
   const newPool: { lemma: Lemma; competency: Competency }[] = [];
   for (const lemma of data.lemmas) {

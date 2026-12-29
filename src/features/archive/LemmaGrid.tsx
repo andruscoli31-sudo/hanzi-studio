@@ -122,7 +122,11 @@ export function LemmaGrid({
               </Link>
               <span className="vcard__cat">{cat ?? t('archive.grid.noCategory')}</span>
               <span className="vcard__voice">
-                <SyntheticVoiceButton text={lemma.simplified} variant="icon" />
+                <SyntheticVoiceButton
+                  text={lemma.simplified}
+                  pinyin={lemma.pinyin}
+                  variant="icon"
+                />
               </span>
             </div>
           );

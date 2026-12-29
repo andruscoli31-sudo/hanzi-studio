@@ -29,7 +29,7 @@ const base = process.env.VITE_BASE ?? '/';
 function catalogoDiProva(): Plugin {
   const serve: Connect.NextHandleFunction = (req, res, next) => {
     const path = (req.url ?? '').split('?')[0];
-    const at = path.indexOf('/catalogo/');
+    const at = Math.max(path.indexOf('/catalogo/'), path.indexOf('/voci/indice.json'));
     const file = new URL(`./src/test/fixtures${path.slice(at)}`, import.meta.url);
     if (at < 0 || !path.endsWith('.json') || !existsSync(file)) return next();
     res.setHeader('Content-Type', 'application/json');

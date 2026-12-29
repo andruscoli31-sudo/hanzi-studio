@@ -41,7 +41,7 @@ export interface ListeningExercise {
 /**
  * Esercizio di ascolto: alterna scelta (serve l'audio della parola) e dettato (frase con audio, se c'è,
  * altrimenti la parola). Gli audio importati con fonte e licenza hanno la precedenza; senza, si usa la
- * voce sintetica se `spoken` è vero. Null se non c'è né l'uno né l'altra.
+ * registrazione dell'app (`recorded`) o la voce del dispositivo (`spoken`). Null se non c'è né l'uno né l'altra.
  */
 export function buildListening(
   lemma: Lemma,
@@ -49,6 +49,7 @@ export function buildListening(
   examples: readonly Example[],
   rotation: number,
   spoken = false,
+  recorded = false,
 ): ListeningExercise | null {
   const usable = audio.filter((a) => hasAudioMeta(a) && !a.needsMetadata);
   const word = usable.filter((a) => !a.exampleId);
@@ -67,7 +68,11 @@ export function buildListening(
       target: { chinese: ex.chinese, pinyin: ex.pinyin },
     };
   }
-  if (!word.length) return spoken ? spokenListening(lemma, examples, rotation) : null;
+  // Le registrazioni sono di parole: le frasi si dettano solo se c'è la voce del dispositivo.
+  if (!word.length)
+    return spoken || recorded
+      ? spokenListening(lemma, spoken ? examples : [], rotation)
+      : null;
   return {
     kind,
     asset: word[word.length - 1],
@@ -222,6 +227,8 @@ export interface BuildExerciseInput {
   audio?: readonly MediaAsset[];
   /** Ascolto senza audio importato: si può usare la voce sintetica del dispositivo. */
   spoken?: boolean;
+  /** La parola ha una registrazione distribuita con l'app. */
+  recorded?: boolean;
 }
 
 export function buildExercise(input: BuildExerciseInput): Exercise {
@@ -255,6 +262,7 @@ export function buildExercise(input: BuildExerciseInput): Exercise {
       input.examples ?? [],
       input.rotation ?? 0,
       input.spoken,
+      input.recorded,
     );
     if (listening && !listening.sentence)
       listening.target.homophones = pool

@@ -60,11 +60,33 @@ function readMethod(): SpeechMethod | null {
   }
 }
 
+/** La prova guidata ha stabilito che qui la voce del dispositivo non si sente: non si propone più, si può riprovare. */
+const MUTE_KEY = 'hanzi-studio.voce-muta';
+let mute = ((): boolean => {
+  try {
+    return localStorage.getItem(MUTE_KEY) === '1';
+  } catch {
+    return false;
+  }
+})();
+
+export function rememberMute(value: boolean): void {
+  mute = value;
+  try {
+    if (value) localStorage.setItem(MUTE_KEY, '1');
+    else localStorage.removeItem(MUTE_KEY);
+  } catch {
+    // Senza localStorage vale finché la pagina resta aperta.
+  }
+  window.dispatchEvent(new Event(METHOD_EVENT));
+}
+
 /** Evento della finestra: l'utente ha confermato o tolto il modo che funziona. */
 const METHOD_EVENT = 'hanzi-studio-voce';
 
 /** L'utente ha sentito la voce con questo modo (o vuole ricominciare: null). */
 export function rememberMethod(m: SpeechMethod | null): void {
+  if (mute) rememberMute(false);
   method = m;
   try {
     if (m) localStorage.setItem(METHOD_KEY, JSON.stringify(m));
@@ -140,7 +162,7 @@ export async function spokenListeningReady(
   settings: Pick<StudySettings, 'competencies' | 'listeningVoice'>,
   asked = false,
 ): Promise<boolean> {
-  if (!settings.listeningVoice) return false;
+  if (!settings.listeningVoice || mute) return false;
   if (!asked && !settings.competencies.includes('listening')) return false;
   return method !== null || (await chineseVoice()) !== null;
 }
@@ -154,7 +176,7 @@ export function useVoiceStatus(): VoiceStatus {
     let alive = true;
     const check = () =>
       void chineseVoice().then((v) => {
-        if (alive) setStatus(v || method ? 'ready' : 'missing');
+        if (alive) setStatus(!mute && (v || method) ? 'ready' : 'missing');
       });
     check();
     if (!canSpeak()) return () => void (alive = false);

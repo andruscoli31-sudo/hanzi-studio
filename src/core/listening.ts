@@ -53,7 +53,7 @@ export function listeningKind(rotation: number): ListeningKind {
 }
 
 /** Da dove viene il suono di una risposta di ascolto: file importato dall'utente o voce sintetica del dispositivo. */
-export type AudioSource = 'imported' | 'tts';
+export type AudioSource = 'imported' | 'recorded' | 'tts';
 
 /** Con la voce sintetica il dettato passa alla frase solo se è breve. */
 export const SPOKEN_SENTENCE_MAX = 14;

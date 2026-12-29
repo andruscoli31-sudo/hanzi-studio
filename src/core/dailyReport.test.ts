@@ -301,6 +301,7 @@ describe('ascolto per fonte', () => {
         reviews: [
           fakeReview('书', NOW, 3, { ...l, audioSource: 'imported' }),
           fakeReview('书', NOW, 3, { ...l, audioSource: 'imported' }),
+          fakeReview('书', NOW, 3, { ...l, audioSource: 'recorded' }),
           fakeReview('书', NOW, 3, { ...l, audioSource: 'tts' }),
           fakeReview('书', NOW, 1, l),
           fakeReview('书', NOW, 3), // non è ascolto
@@ -308,7 +309,12 @@ describe('ascolto per fonte', () => {
       }),
       fakeOptions(NOW),
     );
-    expect(r.today.listeningBySource).toEqual({ imported: 2, tts: 1, unknown: 1 });
+    expect(r.today.listeningBySource).toEqual({
+      imported: 2,
+      recorded: 1,
+      tts: 1,
+      unknown: 1,
+    });
     expect(codes(r)).toContain('unknownAudioSource');
   });
 });

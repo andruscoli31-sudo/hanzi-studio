@@ -23,7 +23,7 @@ Riferimento: specifica, sezione «Ascolto e fonologia». Versione 0.7.2.
 ## Decisioni
 
 - **Voce sintetica dove manca un audio** (decisione del titolare, sostituisce le due righe qui sotto): se una parola non ha un audio importato valido, l'esercizio di ascolto usa la voce del dispositivo, sempre dichiarata come sintetica. Gli audio importati hanno la precedenza.
-  - **Fonte salvata** in ogni risposta (`audioSource`: `imported` o `tts`): il resoconto le conta separate.
+  - **Fonte salvata** in ogni risposta (`audioSource`: `imported`, `recorded` o `tts`): il resoconto le conta separate.
   - **Scelta della voce** (`src/core/voices.ts`, `src/app/speech.ts`): solo mandarino, mai cantonese; prima la Cina continentale e le voci offline; la voce scelta in Impostazioni vale se c'è ancora. L'elenco si aspetta fino a 1,5 secondi perché su molti telefoni arriva in ritardo.
   - **Se la voce manca** l'app lo dice, spiega come installarla sul sistema in uso e non propone l'ascolto.
   - **Più modi di chiedere la voce** (`speechMethods`): voce migliore, sola lingua `zh-CN`, altre voci. Se il suono non parte entro 3 secondi si passa al successivo. «Prova la voce» (`VoiceCheck`) chiede all'utente se ha sentito e salva il modo in localStorage (`hanzi-studio.voce`, solo su questo dispositivo): un modo confermato basta per proporre l'ascolto anche se il telefono non elenca voci.
