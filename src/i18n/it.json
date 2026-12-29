@@ -2318,7 +2318,13 @@
       }
     },
     "tryAnyway": "Se l’hai già scaricata, prova lo stesso: alcuni telefoni hanno la voce ma non la dichiarano all’app.",
-    "installIntro": "Per aggiungerla:"
+    "installIntro": "Per aggiungerla:",
+    "recorded": "Ascolta la registrazione (voce vera)",
+    "trial": {
+      "title": "Registrazioni vere.",
+      "text": "Tocca una parola: la senti? Queste non usano la voce del telefono.",
+      "credit": "Audio-CMN (CC BY-SA 4.0, 2015), Yue Tan, Nicolas Vion, Hugo Pierre Lopez."
+    }
   },
   "selection": {
     "addDraft": "Aggiungi alle bozze",

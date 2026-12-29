@@ -106,6 +106,22 @@ export default defineConfig({
               expiration: { maxEntries: 2 },
             },
           },
+          // Registrazioni delle parole (un file per parola): alla prima lettura, poi offline.
+          {
+            urlPattern: ({ url }) => /\/voci\/.*\.mp3$/.test(url.pathname),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'hanzi-voci',
+              expiration: { maxEntries: 12000 },
+              cacheableResponse: { statuses: [200] },
+              rangeRequests: true,
+            },
+          },
+          {
+            urlPattern: ({ url }) => url.pathname.endsWith('/voci/indice.json'),
+            handler: 'StaleWhileRevalidate',
+            options: { cacheName: 'hanzi-voci-indice' },
+          },
           {
             urlPattern: ({ url }) => url.pathname.includes('/strokes/'),
             handler: 'CacheFirst',

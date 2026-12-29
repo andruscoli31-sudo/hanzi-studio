@@ -83,6 +83,8 @@ export const setPreferredRate = (rate: number): void => {
   preferredRate = rate;
 };
 
+export const preferredSpeechRate = (): number => preferredRate;
+
 /** Vero se il browser lascia partire la voce senza un nuovo tocco. */
 export const speechUnlocked = (): boolean =>
   unlocked ||

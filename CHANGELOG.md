@@ -1,3 +1,7 @@
+## 0.11.3 — Prova delle registrazioni vere
+
+- 20 parole hanno una registrazione vera (Audio-CMN, CC BY-SA 4.0), usata dal pulsante 🔊 e dalla riproduzione automatica al posto della voce del dispositivo. In Impostazioni → Audio si provano una per una. Dettagli in `docs/registrazioni.md`.
+
 ## 0.11.2 — Causa della voce muta
 
 - **Voce muta riconosciuta**: Chrome su Android elenca le lingue che il motore dichiara anche se i dati non sono scaricati, e dice «partita» e «finita» pur senza suono. Una frase finita troppo presto per essere stata letta ora conta come non riuscita: l'app prova altri modi (Taiwan prima di Singapore) e avvisa.

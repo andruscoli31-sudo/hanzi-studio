@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettingsValues } from '../../app/useSettingsValues';
 import { setPreferredVoice, rememberMethod, useVoiceStatus } from '../../app/speech';
+import { RecordingTrial } from '../../app/RecordingTrial';
 import { VoiceCheck } from '../../app/VoiceCheck';
 import { VoiceHelp } from '../../app/VoiceHelp';
 import { mandarinVoices } from '../../core/voices';
@@ -467,6 +468,7 @@ function VoiceControl({
       </select>
       <VoiceHelp withCheck={false} />
       <VoiceCheck />
+      <RecordingTrial />
     </div>
   );
 }
