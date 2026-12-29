@@ -6,8 +6,9 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.11.1',
+  version: '0.11.2',
   it: [
+    '«Prova la voce» ora trova la causa quando non si sente niente: volume, motore vocale del telefono o voce cinese mancante.',
     'Voce del telefono più affidabile: se un modo non suona, l’app ne prova altri. In Impostazioni → Audio c’è «Prova la voce».',
     'La «Riproduzione automatica» ora funziona in tutte le modalità di ripasso.',
     'Testi dalla tua AI: copi le istruzioni, incolli la risposta e la lettura entra nella sessione, con pinyin, traduzione e domande.',
@@ -17,6 +18,7 @@ export const RELEASE_NOTES: ReleaseNotes = {
     'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
+    '“Test the voice” now finds the cause when nothing is heard: volume, the phone’s speech engine or a missing Chinese voice.',
     'More reliable phone voice: if one way is silent, the app tries others. Settings → Audio now has “Test the voice”.',
     'Autoplay now works in every review mode.',
     'Texts from your AI: copy the instructions, paste the answer and the reading joins your session, with pinyin, translation and questions.',

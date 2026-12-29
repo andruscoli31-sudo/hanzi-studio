@@ -47,6 +47,11 @@ beforeEach(() => {
       spoken.push(u);
       const result = engine(u);
       if (result === 'silent') return;
+      if (result === 'mute') {
+        setTimeout(() => u.onstart?.(), 5);
+        setTimeout(() => u.onend?.(), 15);
+        return;
+      }
       if (result !== 'ok')
         return void setTimeout(() => u.onerror?.({ error: result }), 5);
       setTimeout(() => {
@@ -116,6 +121,19 @@ describe('voce del dispositivo', () => {
     expect(spoken).toHaveLength(1);
     await vi.advanceTimersByTimeAsync(150);
     expect(spoken.map((u) => u.text)).toEqual(['书', '人']);
+  });
+
+  it('una frase che finisce subito è muta: prova altri modi e alla fine lo dice', async () => {
+    const s = await load();
+    engine = () => 'mute';
+    const onProblem = vi.fn();
+    s.speakSynthetic('我们开始吧', { onProblem });
+    await vi.advanceTimersByTimeAsync(2000);
+    expect(spoken).toHaveLength(2);
+    expect(onProblem).toHaveBeenCalledExactlyOnceWith('failed');
+    s.noteComparison('Voce italiana', true);
+    expect(s.voiceReport()).toContain('finita subito, muta');
+    expect(s.voiceReport()).toContain('Voce italiana: si sente');
   });
 
   it('blocco del browser e guasto totale si dicono', async () => {

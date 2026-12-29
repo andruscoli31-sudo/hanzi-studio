@@ -1,7 +1,13 @@
 // Voce sintetica del dispositivo (Web Speech API): dichiarata come sintetica, mai presentata come registrazione reale.
 import { useEffect, useState } from 'react';
 import type { StudySettings } from '../core/studySettings';
-import { pickVoice, speechChunks, speechMethods, voicePlatform } from '../core/voices';
+import {
+  minSpeechMs,
+  pickVoice,
+  speechChunks,
+  speechMethods,
+  voicePlatform,
+} from '../core/voices';
 import type { SpeechMethod } from '../core/voices';
 
 export function canSpeak(): boolean {
@@ -194,7 +200,7 @@ export interface SpeakOptions {
 
 const note = (m: SpeechMethod, result: string) => {
   trace.push(`${m.voice ?? 'solo lingua'} (${m.lang}): ${result}`);
-  if (trace.length > 12) trace.shift();
+  if (trace.length > 24) trace.shift();
 };
 
 /** Modi di chiedere la voce su questo dispositivo, dal più promettente. */
@@ -235,6 +241,7 @@ export function speakSynthetic(text: string, options: SpeakOptions = {}): boolea
     if (voice) utterance.voice = voice;
     utterance.lang = m.lang;
     utterance.rate = options.rate ?? preferredRate;
+    const askedAt = Date.now();
     let settled = false;
     const live = () => mine === job && !settled;
     const next = (result: string) => {
@@ -267,7 +274,14 @@ export function speakSynthetic(text: string, options: SpeakOptions = {}): boolea
     };
     utterance.onend = () => {
       if (!live()) return;
+      const ms = Date.now() - askedAt;
+      // Android dice «finito» anche quando la voce cinese non è scaricata e non si è sentito nulla.
+      if (chunk === 0 && ms < minSpeechMs(chunks[chunk], utterance.rate)) {
+        started = false;
+        return next(`finita subito, muta (${ms} ms)`);
+      }
       begin();
+      note(m, `finita dopo ${ms} ms`);
       settled = true;
       if (chunk + 1 < chunks.length) say(chunk + 1, attempt);
       else finish();
@@ -291,6 +305,25 @@ export function speakSynthetic(text: string, options: SpeakOptions = {}): boolea
   return true;
 }
 
+/** Risposte alle prove di confronto (suono semplice, voce italiana), per i dettagli da copiare. */
+const comparisons = new Map<string, boolean>();
+export const noteComparison = (what: string, heard: boolean): void => {
+  comparisons.set(what, heard);
+};
+
+/** Voce italiana, solo per confronto: se si sente, il motore vocale funziona e manca la voce cinese. */
+export function speakItalianSample(): void {
+  if (!canSpeak()) return;
+  stopSpeaking();
+  const u = new SpeechSynthesisUtterance('Ciao, questa è la voce italiana.');
+  u.lang = 'it-IT';
+  const done = () => speaking.delete(u);
+  u.onend = done;
+  u.onerror = done;
+  speaking.add(u);
+  setTimeout(() => window.speechSynthesis.speak(u), AFTER_CANCEL_MS);
+}
+
 /** Dettagli per capire un problema: solo dati della voce, li copia l'utente se vuole. */
 export function voiceReport(): string {
   const voices = canSpeak() ? window.speechSynthesis.getVoices() : [];
@@ -304,6 +337,9 @@ export function voiceReport(): string {
         `- ${v.name} | ${v.lang} | ${v.localService ? 'sul dispositivo' : 'in rete'}`,
     ),
     `Scelta: ${preferred || 'automatica'}; confermata: ${method ? `${method.voice ?? 'solo lingua'} (${method.lang})` : 'no'}`,
+    ...[...comparisons].map(
+      ([k, heard]) => `${k}: ${heard ? 'si sente' : 'non si sente'}`,
+    ),
     'Tentativi:',
     ...(trace.length ? trace.map((x) => `- ${x}`) : ['- nessuno']),
   ].join('\n');
