@@ -65,6 +65,26 @@ describe('punti del giorno', () => {
     expect(history.days.map((d) => d.points)).toEqual([3, null]);
   });
 
+  it('i giorni di studio di prima entrano nella collezione, una volta e senza togliere quelli veri', async () => {
+    const book = await repo.createLemma(lemma('书', 'shū'));
+    await answer(book.id);
+    clock = new Date(2026, 2, 11, 9);
+    await answer(book.id);
+    clock = new Date(2026, 2, 13, 9);
+    await repo.openDay();
+    const days = await db.days.toArray();
+    expect(days.map((d) => [d.id, d.points, d.dueAtStart])).toEqual([
+      ['2026-03-10', 1, null],
+      ['2026-03-11', 1, null],
+      ['2026-03-13', null, 0],
+    ]);
+    // Cambiare l'obiettivo non cambia i giorni passati.
+    await repo.setPointsGoal(300);
+    clock = new Date(2026, 2, 14, 9);
+    await repo.openDay();
+    expect((await db.days.get('2026-03-10'))!.goal).toBe(100);
+  });
+
   it('le scadute del mattino restano quelle anche dopo aver ripassato', async () => {
     const book = await repo.createLemma(lemma('书', 'shū'));
     await answer(book.id, 1);
@@ -76,7 +96,11 @@ describe('punti del giorno', () => {
     expect((await repo.openDay()).createdAt).toBe(
       (await db.days.get('2026-03-12'))!.createdAt,
     );
-    expect(await db.days.count()).toBe(1);
+    // Più il giorno della prima risposta, recuperato dallo storico.
+    expect((await db.days.toArray()).map((d) => d.id)).toEqual([
+      '2026-03-10',
+      '2026-03-12',
+    ]);
   });
 
   it('aprire il giorno due volte insieme crea una riga sola', async () => {

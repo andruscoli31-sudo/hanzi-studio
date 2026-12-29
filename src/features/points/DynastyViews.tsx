@@ -89,6 +89,7 @@ export function DynastyLadder({
               className={`dy dy--${d.id} dy-step dy-step--${state}`}
               data-testid={`dynasty-${d.id}`}
               data-state={state}
+              data-owned={times > 0}
               onClick={() => onOpen(d.id)}
             >
               <span className="dy-step__pattern">

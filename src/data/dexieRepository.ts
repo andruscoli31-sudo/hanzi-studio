@@ -2164,6 +2164,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
     const found = await db.days.get(id);
     if (found) return found;
     await this.savePoints(id);
+    await this.recoverDays(id);
     const cache = await this.load();
     const active = new Set(
       cache.indexed.filter((i) => !i.lemma.archived).map((i) => i.lemma.id),
@@ -2203,6 +2204,32 @@ export class DexieArchiveRepository implements ArchiveRepository {
     await db.days.put(day);
     this.notify();
     return day;
+  }
+
+  /**
+   * Giorni di studio precedenti alla tabella dei giorni: la collezione delle dinastie parte dallo storico.
+   * Si fa quando manca il primo giorno con risposte, quindi una volta sola (o dopo un ripristino).
+   */
+  private async recoverDays(today: string): Promise<void> {
+    const first = await this.db.reviews.orderBy('answeredAt').first();
+    const from = first && dayKey(new Date(first.answeredAt));
+    if (!from || from >= today || (await this.db.days.get(from))) return;
+    const [days, setting] = await Promise.all([
+      this.db.days.toArray(),
+      this.getSetting(SETTING_POINTS_GOAL),
+    ]);
+    const known = new Set(days.map((d) => d.id));
+    const goal = readPointsGoal(setting);
+    const totals = pointsByDay(await this.scoredSince(from, days));
+    await this.db.days.bulkPut(
+      [...totals]
+        .filter(([id]) => id < today && !known.has(id))
+        .map(([id, points]) => {
+          // Data di quel giorno: nella sincronizzazione una riga vera vince su questa.
+          const at = startOfLocalDay(dayDate(id)).toISOString();
+          return { id, dueAtStart: null, goal, points, createdAt: at, updatedAt: at };
+        }),
+    );
   }
 
   /** Salva i punti dei giorni già aperti e non ancora chiusi (fino a `before` escluso), prima che lo storico possa mancare. */
@@ -2278,6 +2305,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
       ...today,
       byDay,
       days,
+      history: all,
       consolidated: wordStateCounts(
         cache.indexed.map((i) => i.lemma),
         states,

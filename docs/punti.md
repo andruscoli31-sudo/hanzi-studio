@@ -32,6 +32,8 @@ Extra: parola nuova +2 (solo con meno di 100 scadute a inizio giornata), 3 o pi√
 
 Tabella `days`, una riga per giorno: scadute alla prima apertura (`dueAtStart`), obiettivo, punti del giorno quando si chiude, parole consolidate. Le ultime sei settimane si ricalcolano sempre dalle risposte; per i giorni pi√π vecchi, o dopo un azzeramento del ripasso, valgono i punti salvati. Il giorno finisce a mezzanotte del dispositivo (`src/core/day.ts`), come nel resto dell'app.
 
+I giorni di studio precedenti ai punti si ricostruiscono una volta dalle risposte (senza l'extra delle parole nuove) e si salvano con l'obiettivo di allora: la collezione delle dinastie parte dallo storico e non cambia se poi cambia l'obiettivo.
+
 ## Controllo sui tempi
 
 Nel repository non ci sono tempi reali dello studente: i dati di prova sono inventati. Il controllo usa quindi tempi tipici stimati.

@@ -2743,7 +2743,14 @@
     "locked_one": "La scheda storica si apre quando arrivi qui: serve {{count}} punto in un giorno.",
     "locked_other": "La scheda storica si apre quando arrivi qui: servono {{count}} punti in un giorno.",
     "toNext_one": "Ancora {{count}} per {{char}} {{pinyin}}",
-    "toNext_other": "Ancora {{count}} per {{char}} {{pinyin}}"
+    "toNext_other": "Ancora {{count}} per {{char}} {{pinyin}}",
+    "intro": "Ogni giorno si riparte dagli Shang. A obiettivo raggiunto arrivi ai Tang.",
+    "collection": "La tua collezione",
+    "collected": "Dinastie raggiunte",
+    "best": "Giorno migliore",
+    "reached": "Nuova dinastia di oggi: {{char}} {{pinyin}}.",
+    "read": "Leggi la scheda",
+    "how": "Come si fanno i punti"
   },
   "points": {
     "chart": "Punti al giorno",
@@ -2992,5 +2999,60 @@
     "answers_other": "Le mie risposte ai contenuti ({{count}})",
     "note": "La mia nota per il tutor",
     "placeholder": "Com’è andata? Che cosa vorresti domani?"
+  },
+  "challenges": {
+    "title": "Sfide della settimana",
+    "until": "Fino a domenica {{date}}. Se una settimana salta, si ricomincia e basta.",
+    "done": "Fatta",
+    "reading": {
+      "title_one": "Finisci {{count}} testo o dialogo",
+      "title_other": "Finisci {{count}} testi o dialoghi",
+      "hint": "Domande comprese."
+    },
+    "writing": {
+      "title_one": "Scrivi a mano {{count}} parola",
+      "title_other": "Scrivi a mano {{count}} parole",
+      "hint": "Conta anche quando sbagli un tratto."
+    },
+    "hard": {
+      "title_one": "Recupera {{count}} parola difficile",
+      "title_other": "Recupera {{count}} parole difficili",
+      "hint": "Ricordale con «Bene» o «Facile»."
+    },
+    "goalDays": {
+      "title_one": "Raggiungi i Tang {{count}} giorno",
+      "title_other": "Raggiungi i Tang {{count}} giorni",
+      "hint": "L’obiettivo di punti del giorno."
+    },
+    "recall": {
+      "title_one": "Rispondi a {{count}} carta di recupero",
+      "title_other": "Rispondi a {{count}} carte di recupero",
+      "hint": "Dal significato ai caratteri: contano tutte le risposte."
+    },
+    "grammar": {
+      "title_one": "Fai {{count}} esercizio di grammatica",
+      "title_other": "Fai {{count}} esercizi di grammatica",
+      "hint": "Anche una formula preparata dall’AI."
+    },
+    "listening": {
+      "title_one": "Ascolta e rispondi a {{count}} parola",
+      "title_other": "Ascolta e rispondi a {{count}} parole",
+      "hint": "A scelta o in dettato."
+    },
+    "production": {
+      "title_one": "Scrivi {{count}} frase",
+      "title_other": "Scrivi {{count}} frasi",
+      "hint": "Con le parole che stai studiando."
+    }
+  },
+  "milestones": {
+    "title": "Parole consolidate",
+    "now_one": "Ora ne hai {{count}}.",
+    "now_other": "Ora ne hai {{count}}.",
+    "missing_one": "Ne manca {{count}} per arrivare a {{next}}.",
+    "missing_other": "Ne mancano {{count}} per arrivare a {{next}}.",
+    "nextLabel": "prossimo",
+    "word": "parole",
+    "hint": "Una parola è consolidata quando la sua stabilità media è di almeno 7 giorni. Il numero può scendere, i traguardi raggiunti restano."
   }
 }

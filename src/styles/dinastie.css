@@ -277,6 +277,17 @@
   mask: none;
   border: 1.5px solid currentColor;
 }
+/* Conquistata in un altro giorno: più colore e il sigillo resta pieno. */
+.dy-step--ahead[data-owned='true'] {
+  background: color-mix(in srgb, var(--dy-bg) 42%, var(--color-bg));
+}
+.dy-step--ahead[data-owned='true'] .dy-step__count {
+  background: var(--dy-bg);
+  color: var(--dy-ink);
+  border: 0;
+  -webkit-mask: var(--seal-mask) center / 100% 100% no-repeat;
+  mask: var(--seal-mask) center / 100% 100% no-repeat;
+}
 .dy-step--here {
   min-height: 7rem;
 }
@@ -704,6 +715,30 @@
 }
 .session-points .home-points {
   margin-top: var(--space-2);
+}
+
+/* ---- Pagina delle dinastie ---- */
+.dynasties-page__zh {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.dynasties-page__intro {
+  margin: var(--space-3) 0 0;
+}
+.dynasties-page .dy-ladder {
+  margin-top: var(--space-4);
+}
+.dy-challenge__row small {
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-ok);
+}
+.session-points__reached {
+  margin: var(--space-2) 0 0;
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: no-preference) {
