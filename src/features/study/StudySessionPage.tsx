@@ -10,7 +10,12 @@ import { spokenListeningReady } from '../../app/speech';
 import { loadStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import type { Competency, SessionMode, StudySession } from '../../core/model';
-import { buildExtraQueue, buildSessionPlan } from '../../core/studyQueue';
+import {
+  buildExtraQueue,
+  buildSessionPlan,
+  similarityOf,
+  spaceSimilar,
+} from '../../core/studyQueue';
 import type { QueueItem, SessionPlan, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import { StudyRunner } from './StudyRunner';
@@ -43,6 +48,15 @@ type Boot =
       resumed?: SessionPoint;
     }
   | { kind: 'error'; message: string };
+
+/** Inserisce i giri di accoppiamento e ridistanzia le parole simili, che i giri possono aver avvicinato. */
+function withMatching(
+  items: QueueItem[],
+  similarity: ReturnType<typeof similarityOf>,
+  poolFor: Parameters<typeof planMatchingRounds>[1],
+): QueueItem[] {
+  return spaceSimilar(planMatchingRounds(items, poolFor, similarity.similar), similarity);
+}
 
 /** Segna una misura nel pannello prestazioni del browser (non cambia nulla per l'utente). */
 function measure(name: string, start: number): number {
@@ -119,7 +133,10 @@ function SessionLoader({
         };
         measure('hanzi:study-load', t0);
         // I filtri a chip restringono i dati prima della coda; le risposte restano intere.
-        const data = scopeStudyData(loaded, { hsk: scope.hsk, state: scope.state });
+        const data = {
+          ...scopeStudyData(loaded, { hsk: scope.hsk, state: scope.state }),
+          archive: loaded.lemmas,
+        };
         // Di ritorno da Interactive: stessa sessione, dalla stessa carta.
         const point =
           params.get('riprendi') === '1' ? takeSessionPoint(data.lemmas) : null;
@@ -161,9 +178,10 @@ function SessionLoader({
         measure('hanzi:queue-build', t1);
         if (!plan.items.length) return { kind: 'empty', plan };
         // Accoppiamenti: circa il 15% dei passaggi, con parole nuove, vecchie e difficili.
+        const similarity = similarityOf(data);
         const queueItems = !settings.matching
           ? plan.items
-          : planMatchingRounds(plan.items, (variant) =>
+          : withMatching(plan.items, similarity, (variant) =>
               matchingPool(
                 data.lemmas.filter((l) =>
                   variant === 'meaning'

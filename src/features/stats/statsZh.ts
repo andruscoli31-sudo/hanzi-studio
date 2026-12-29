@@ -22,6 +22,7 @@ export const TITLE_ZH: Record<string, string> = {
   'stats.hero.summary': '概览',
   'stats.charts.daily.title': '每日复习',
   'stats.charts.retention.title': '各项记忆',
+  'confusion.title': '易混词',
   'stats.charts.infinite.title': '无尽复习',
   'stats.charts.hskProgress.title': '汉语水平',
   'stats.charts.byState.title': '词汇状态',

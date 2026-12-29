@@ -147,6 +147,7 @@ export type EventType =
   | 'backup'
   | 'review.answered'
   | 'review.undone'
+  | 'review.confused'
   | 'srs.reset'
   /** Ripasso infinito (fase 6): risposta a una carta non in scadenza. */
   | 'review.extra'
@@ -311,6 +312,8 @@ export interface ReviewRecord {
   listening?: ListeningOutcome;
   /** Fonte del suono, solo per l'ascolto. Assente nelle risposte di prima: la fonte è sconosciuta. Non indicizzato. */
   audioSource?: AudioSource;
+  /** Id della parola scritta, o indicata dallo studente, al posto di quella giusta. Non indicizzato. */
+  confusedWith?: string;
 }
 
 /** 'extra' = ripasso infinito (fase 6). */

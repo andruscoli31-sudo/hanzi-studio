@@ -2807,5 +2807,19 @@
     "resume": "Resume",
     "more_one": "There is one more item for today",
     "more_other": "There are {{count}} more items for today"
+  },
+  "confusion": {
+    "title": "Mixed-up words",
+    "withTitle": "Mixed up with",
+    "hint": "Counts the times you wrote one word for the other, or said so yourself after “Again”.",
+    "empty": "No mixed-up pairs yet.",
+    "times_one": "{{count}} time",
+    "times_other": "{{count}} times",
+    "ask": "Which word did you mix it up with? Tap if you like.",
+    "other": "Other…",
+    "close": "Close the question",
+    "search": "Search for the word you mixed up",
+    "searchHint": "characters or pinyin",
+    "saved": "Noted: {{word}} mixed up with {{other}}."
   }
 }

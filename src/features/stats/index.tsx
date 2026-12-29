@@ -21,6 +21,7 @@ import type { Lemma, ReviewRecord, SrsState } from '../../core/model';
 import { COMPETENCIES } from '../../core/model';
 import { outcomesByCompetency } from '../../core/approfondimento';
 import { dailyOutcomes } from '../../core/statsCharts';
+import { ConfusedPairs } from './ConfusedPairs';
 import { DailyOutcomesChart, HorizontalBars } from './StatsCharts';
 import type { BarRow } from './StatsCharts';
 import type { TFunction } from 'i18next';
@@ -610,6 +611,15 @@ export function StatsPage() {
                 })}
               />
               <p className="muted small">{t('stats.charts.retention.hint')}</p>
+            </section>
+
+            <section className="card" aria-labelledby="stats-confused">
+              <h2 id="stats-confused">
+                {t('confusion.title')}
+                <Zh text={TITLE_ZH['confusion.title']} />
+              </h2>
+              <p className="muted small">{t('confusion.hint')}</p>
+              <ConfusedPairs />
             </section>
 
             <section className="card" aria-labelledby="chart-infinite">

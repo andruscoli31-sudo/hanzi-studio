@@ -20,6 +20,10 @@ import type {
   StudySession,
 } from '../../core/model';
 import type { AudioSource, ListeningOutcome } from '../../core/listening';
+import { writtenLemmaId } from '../../core/confusions';
+import { mostSimilar } from '../../core/similarity';
+import { similarityOf } from '../../core/studyQueue';
+import { ConfusionStrip } from './ConfusionStrip';
 import { wordAudio } from '../../core/audio';
 import type { QueueItem, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
@@ -268,6 +272,31 @@ export function StudyRunner({
     keyRef.current = key;
   }, [key]);
 
+  /** Parola appena sbagliata per cui si può indicare la parola confusa (facoltativo). */
+  const [ask, setAsk] = useState<{
+    entry: HistoryEntry;
+    lemma: Lemma;
+    candidates: Lemma[];
+  } | null>(null);
+  const similarity = useRef<ReturnType<typeof similarityOf> | null>(null);
+  // Tutto l'archivio, anche se la sessione è ristretta da un filtro.
+  const archive = data.archive ?? data.lemmas;
+  const markConfused = async (other: Lemma) => {
+    if (!ask) return;
+    const { entry, lemma: target } = ask;
+    setAsk(null);
+    try {
+      await entry.settled;
+      if (!entry.review) return;
+      await repo.setConfusion(entry.review.id, other.id);
+      setMessage(
+        t('confusion.saved', { word: target.simplified, other: other.simplified }),
+      );
+    } catch (e) {
+      setMessage(t('study.errorSave', { message: errorMessage(e) }));
+    }
+  };
+
   /** Costruisce un esercizio (le frasi d'esempio si leggono solo per la lacuna) e lo tiene per chiave. */
   const loadOne = useCallback(
     async (item: QueueItem, k: string) => {
@@ -412,9 +441,20 @@ export function StudyRunner({
       writing?: WritingOutcome,
       production?: ProductionOutcome,
       listening?: ListeningOutcome,
-    ): void => {
-      if (committedFor.current === keyRef.current) return;
+    ): HistoryEntry | null => {
+      if (committedFor.current === keyRef.current) return null;
       committedFor.current = keyRef.current;
+      setAsk(null);
+      // Scritta un'altra parola dell'archivio al posto di quella giusta: si ricorda quale.
+      const typed =
+        rating !== 1
+          ? null
+          : production && production.kind !== 'translate'
+            ? production.answer
+            : listening?.kind === 'dictation' && listening.target === 'word'
+              ? listening.answer
+              : null;
+      const confusedWith = typed && writtenLemmaId(typed, item.lemmaId, archive);
       // La fonte del suono resta nella risposta: file importato o voce sintetica del dispositivo.
       const audioSource: AudioSource | undefined =
         item.competency === 'listening' && exercise?.listening
@@ -441,6 +481,7 @@ export function StudyRunner({
           ...(production ? { production } : {}),
           ...(listening ? { listening } : {}),
           ...(audioSource ? { audioSource } : {}),
+          ...(confusedWith ? { confusedWith } : {}),
         },
       };
       history.current.push(entry);
@@ -453,8 +494,9 @@ export function StudyRunner({
         extra: s.extra + (extra ? 1 : 0),
       }));
       startWrite(entry);
+      return entry;
     },
-    [session.id, extra, exercise, startWrite],
+    [session.id, extra, exercise, startWrite, archive],
   );
 
   /** Passa all'elemento successivo, o chiude la sessione se la coda è finita o il tempo è scaduto. */
@@ -570,7 +612,7 @@ export function StudyRunner({
       if (phase.kind === 'question')
         answerMs.current = performance.now() - shownAt.current;
       lockUntil.current = Date.now() + DOUBLE_TAP_LOCK_MS;
-      commit(
+      const entry = commit(
         head,
         rating,
         answerMs.current,
@@ -582,9 +624,18 @@ export function StudyRunner({
             ? chosenOutcome(phase.optionId)
             : undefined,
       );
+      // «Di nuovo» dato da sé: sotto la carta dopo si può dire, se si vuole, con quale parola la si è confusa.
+      if (entry && rating === 1 && exercise && !(extra && !extra.updatesState)) {
+        similarity.current ??= similarityOf(data);
+        setAsk({
+          entry,
+          lemma: exercise.lemma,
+          candidates: mostSimilar(exercise.lemma, archive, similarity.current),
+        });
+      }
       advance();
     },
-    [head, busy, phase, exercise, commit, advance, chosenOutcome],
+    [head, busy, phase, exercise, commit, advance, chosenOutcome, extra, data, archive],
   );
 
   const choose = useCallback(
@@ -699,6 +750,7 @@ export function StudyRunner({
   const undo = useCallback(async () => {
     const last = history.current[history.current.length - 1];
     if (!last || busy) return;
+    setAsk(null);
     setBusy(true);
     try {
       await last.settled;
@@ -987,7 +1039,7 @@ export function StudyRunner({
             onWritten={written}
             writingPool={writingPool}
             pinyinOf={pinyinOf}
-            archive={data.lemmas}
+            archive={archive}
             onProduced={produced}
             onContest={() => void contest()}
             onAdmitWrong={admitWrong}
@@ -998,6 +1050,16 @@ export function StudyRunner({
         )}
       </div>
 
+      {ask && phase.kind === 'question' && (
+        <ConfusionStrip
+          key={ask.lemma.id}
+          lemma={ask.lemma}
+          candidates={ask.candidates}
+          archive={archive}
+          onPick={(l) => void markConfused(l)}
+          onClose={() => setAsk(null)}
+        />
+      )}
       <div role="status" aria-live="polite" className="session__feedback">
         {phase.kind === 'chosen' && phase.correct && <p>{t('study.feedback.correct')}</p>}
         {phase.kind === 'written' && phase.outcome.correct && (

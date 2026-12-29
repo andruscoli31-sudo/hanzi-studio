@@ -1,3 +1,9 @@
+## Non rilasciato — Parole simili e parole confuse
+
+- Le parole con un carattere in comune, lo stesso significato o una relazione salvata restano nella stessa sessione, ma lontane: almeno 5 carte in mezzo, o il massimo possibile. Cambia solo l'ordine. Vale anche per il ripasso infinito e i giri di accoppiamento.
+- Scrivere un'altra parola dell'archivio al posto di quella giusta si ricorda come confusione; dopo «Di nuovo» si può indicare la parola confusa con un tocco. Il voto non cambia.
+- Coppie confuse in Statistiche e nella scheda della parola (`docs/parole-simili.md`).
+
 ## Non rilasciato — Ascolto con la voce del dispositivo
 
 - **Ascolto senza audio importato**: legge la voce cinese del dispositivo, sempre dichiarata come sintetica. Gli audio importati hanno la precedenza e la fonte resta in ogni risposta.
