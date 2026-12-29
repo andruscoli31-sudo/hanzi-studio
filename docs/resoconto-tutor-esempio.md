@@ -61,7 +61,7 @@ Risposte: 79; lemmi distinti: 67; dimenticanze («Di nuovo»): 8
 
 ### Ascolto per fonte
 
-Risposte: audio importato 9, voce sintetica (TTS) 0, fonte sconosciuta 0. Oggi l’app usa solo audio importati per gli esercizi di ascolto; la voce sintetica è solo un pulsante sulle carte di riconoscimento e pinyin.
+Risposte: audio importato 9, voce sintetica (TTS) 0, fonte sconosciuta 0. Un audio importato ha la precedenza; senza, l’esercizio usa la voce sintetica del dispositivo, più facile da riconoscere di una voce reale.
 
 ### Ripasso infinito (escluso dalle metriche)
 

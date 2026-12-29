@@ -294,6 +294,7 @@ export function StudyRunner({
         rng: seededRandom(hashString(`${session.id}|${k}`)),
         rotation: reps,
         audio,
+        spoken: data.syntheticVoice === true,
       });
       setLoadedMap((m) => {
         const next = {
@@ -414,9 +415,13 @@ export function StudyRunner({
     ): void => {
       if (committedFor.current === keyRef.current) return;
       committedFor.current = keyRef.current;
-      // L'ascolto suona sempre il file importato dell'esercizio (mai la voce sintetica): la fonte resta nella risposta.
+      // La fonte del suono resta nella risposta: file importato o voce sintetica del dispositivo.
       const audioSource: AudioSource | undefined =
-        item.competency === 'listening' && exercise?.listening ? 'imported' : undefined;
+        item.competency === 'listening' && exercise?.listening
+          ? exercise.listening.asset
+            ? 'imported'
+            : 'tts'
+          : undefined;
       const entry: HistoryEntry = {
         item,
         rating,

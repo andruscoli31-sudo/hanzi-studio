@@ -211,7 +211,7 @@ export function reportMarkdown(r: DailyReport): string {
       [t.due.next7Days.map((d) => d.count)],
     ),
     '### Ascolto per fonte',
-    `Risposte: ${sources(t.listeningBySource)}. Oggi l’app usa solo audio importati per gli esercizi di ascolto; la voce sintetica è solo un pulsante sulle carte di riconoscimento e pinyin.`,
+    `Risposte: ${sources(t.listeningBySource)}. Un audio importato ha la precedenza; senza, l’esercizio usa la voce sintetica del dispositivo, più facile da riconoscere di una voce reale.`,
     '### Ripasso infinito (escluso dalle metriche)',
     list([
       `Risposte oggi: ${x.today.answers} (voti 1/2/3/4: ${x.today.ratings[1]}/${x.today.ratings[2]}/${x.today.ratings[3]}/${x.today.ratings[4]}); minuti: ${x.today.studyMinutes}`,

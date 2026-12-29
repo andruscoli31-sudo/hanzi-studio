@@ -16,6 +16,8 @@ export const SETTING_EXTRA_PER_DAY = 'srs.extraPerDay';
 export const SETTING_EXTRA_UPDATES_STATE = 'srs.extraUpdatesState';
 /** Accoppiamenti nel ripasso: acceso di default. */
 export const SETTING_MATCHING = 'srs.matching';
+/** Ascolto con la voce sintetica dove manca un audio importato: acceso di default. */
+export const SETTING_LISTENING_VOICE = 'srs.listeningVoice';
 /** Schede di grammatica messe o tolte dallo studio: id → sì/no (vedi `isGrammarActive`). */
 export const SETTING_GRAMMAR_ACTIVE = 'srs.grammarActive';
 
@@ -40,6 +42,8 @@ export interface StudySettings {
   extraUpdatesState: boolean;
   /** Giri di accoppiamento nel ripasso (circa il 15% dei passaggi). Predefinito: acceso. */
   matching: boolean;
+  /** Ascolto con la voce sintetica dove manca un audio importato. Predefinito: acceso. */
+  listeningVoice: boolean;
 }
 
 /** Durata predefinita: 15 minuti sul telefono, 30 altrove. */
@@ -99,5 +103,6 @@ export function readStudySettings(
     ),
     extraUpdatesState: get(SETTING_EXTRA_UPDATES_STATE) === true,
     matching: get(SETTING_MATCHING) !== false,
+    listeningVoice: get(SETTING_LISTENING_VOICE) !== false,
   };
 }

@@ -1,3 +1,11 @@
+## Non rilasciato — Ascolto con la voce del dispositivo
+
+- **Ascolto senza audio importato**: legge la voce cinese del dispositivo, sempre dichiarata come sintetica. Gli audio importati hanno la precedenza e la fonte resta in ogni risposta.
+- Se la voce cinese manca, l'app lo dice e spiega come installarla; l'ascolto non si propone.
+- Le parole già studiate cominciano l'ascolto poche al giorno e mai al posto delle scadute.
+- Pulsante «Più lento»; nel dettato di una parola vale anche una parola che suona uguale.
+- Corretti: pinyin colorato con il segno del tono fuori posto, testata della sessione che usciva dallo schermo del telefono.
+
 ## Non rilasciato — Resoconto per il tutor
 
 - **Resoconto per il tutor** in Archivio → Importa / esporta: un file Markdown per il giorno scelto, con un blocco JSON finale (`schemaVersion: 1`), da scaricare o copiare negli appunti. Contiene solo conteggi, impostazioni di studio e parole di studio con i loro esiti (`docs/resoconto-tutor.md`).

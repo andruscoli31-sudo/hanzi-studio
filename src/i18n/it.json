@@ -95,7 +95,8 @@
       "extraPerDay": "Revisioni extra al giorno (ripasso infinito)",
       "extraUpdatesState": "Le revisioni extra aggiornano lo stato delle carte",
       "extraUpdatesStateHint": "Spento (consigliato): le revisioni extra non cambiano le scadenze.",
-      "matching": "Accoppiamenti nel ripasso (circa 1 passaggio su 7)"
+      "matching": "Accoppiamenti nel ripasso (circa 1 passaggio su 7)",
+      "listeningVoice": "Ascolto con la voce sintetica del dispositivo quando manca un audio importato"
     },
     "goals": {
       "title": "Obiettivi del giorno",
@@ -1788,9 +1789,9 @@
     "listEmpty": "Nessun audio importato.",
     "sentenceAudio": "frase",
     "withoutAudio": "Lemmi senza audio: {{count}}",
-    "withoutAudioHint": "Questi lemmi non compaiono negli esercizi di ascolto finché non importi un audio.",
+    "withoutAudioHint": "Con queste parole l’ascolto usa la voce sintetica del dispositivo, se c’è. Un audio importato ha sempre la precedenza.",
     "more": "…e altri {{count}}",
-    "noAudio": "Questo lemma non ha audio.",
+    "noAudio": "Questo lemma non ha audio importato.",
     "importLink": "Importa un audio",
     "uploadHint": "mp3, m4a, ogg o wav, al massimo 5 MB. Fonte e licenza obbligatorie.",
     "missingMeta": "Fonte e licenza mancanti: completale per usarlo negli esercizi",
@@ -1844,7 +1845,9 @@
       "tone": "Confusione tonale: le sillabe sono giuste, i toni no.",
       "syllable": "Sillaba non riconosciuta.",
       "lexical": "Mancato recupero lessicale: non è la parola sentita."
-    }
+    },
+    "lead": "Senti una parola o una frase breve e la riconosci, oppure la scrivi. Se una parola ha un audio importato da te si usa quello, altrimenti legge la voce del dispositivo.",
+    "ownTitle": "I tuoi audio"
   },
   "grammar": {
     "queue": {
@@ -2219,7 +2222,40 @@
   },
   "voice": {
     "listen": "Ascolta (voce sintetica)",
-    "disclaimer": "Voce sintetica del dispositivo: non è una registrazione."
+    "disclaimer": "Voce sintetica del dispositivo: non è una registrazione.",
+    "slower": "Più lento",
+    "blocked": "Il browser aspetta un tocco: premi «Ascolta».",
+    "failed": "La voce non è partita. Controlla il volume e riprova; se non parte, salta la carta.",
+    "readyText": "La voce cinese del dispositivo c’è. Ogni giorno entrano poche parole nuove da ascoltare; le scadute vengono sempre prima.",
+    "missingTitle": "Manca la voce cinese.",
+    "missingText": "Questo dispositivo non ha una voce che legga il mandarino. Finché non c’è, gli esercizi di ascolto usano solo gli audio importati da te. Per aggiungerla:",
+    "install": {
+      "android": [
+        "Apri le Impostazioni del telefono e cerca «sintesi vocale».",
+        "Tocca «Output sintesi vocale» e scegli il motore di Google.",
+        "Tocca la rotellina accanto al motore, poi «Installa dati vocali», e scarica «Cinese (Cina)».",
+        "Chiudi e riapri Hanzi Studio."
+      ],
+      "ios": [
+        "Apri Impostazioni, poi Accessibilità, poi «Contenuto letto ad alta voce» (o «Leggi e parla»).",
+        "Tocca «Voci», poi «Cinese», e scarica una voce «Cinese continentale».",
+        "Chiudi e riapri Hanzi Studio."
+      ],
+      "mac": [
+        "Apri Impostazioni di Sistema, poi Accessibilità, poi «Contenuto letto ad alta voce» (o «Leggi e parla»).",
+        "Accanto a «Voce di sistema» scegli «Gestisci voci», poi scarica una voce cinese.",
+        "Riapri il browser."
+      ],
+      "windows": [
+        "Apri Impostazioni, poi «Data/ora e lingua», poi «Voce».",
+        "In «Gestisci voci» premi «Aggiungi voci» e scegli «Cinese (semplificato, Cina)».",
+        "Riapri il browser."
+      ],
+      "other": [
+        "Nelle impostazioni del sistema cerca «sintesi vocale» e aggiungi una voce cinese (mandarino).",
+        "Riapri il browser."
+      ]
+    }
   },
   "selection": {
     "addDraft": "Aggiungi alle bozze",

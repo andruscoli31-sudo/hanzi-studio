@@ -22,7 +22,15 @@ Riferimento: specifica, sezione «Ascolto e fonologia». Versione 0.7.2.
 
 ## Decisioni
 
-- **Niente sintesi vocale**: la voce del dispositivo usata finora nell'ascolto e nella scheda del lemma è stata tolta (`src/app/speech.ts` rimosso). Si ascoltano solo i file importati.
+- **Voce sintetica dove manca un audio** (decisione del titolare, sostituisce le due righe qui sotto): se una parola non ha un audio importato valido, l'esercizio di ascolto usa la voce del dispositivo, sempre dichiarata come sintetica. Gli audio importati hanno la precedenza.
+  - **Fonte salvata** in ogni risposta (`audioSource`: `imported` o `tts`): il resoconto le conta separate.
+  - **Scelta della voce** (`src/core/voices.ts`, `src/app/speech.ts`): solo mandarino, mai cantonese; prima la Cina continentale e le voci offline; la voce scelta in Impostazioni vale se c'è ancora. L'elenco si aspetta fino a 1,5 secondi perché su molti telefoni arriva in ritardo.
+  - **Se la voce manca** l'app lo dice, spiega come installarla sul sistema in uso e non propone l'ascolto.
+  - **Nessun suono prima di un tocco**: la prima carta aspetta «Ascolta»; dopo il primo suono le altre partono da sole. Velocità da 0,5 a 1,2 e pulsante «Più lento».
+  - **Niente valanga**: le parole già studiate cominciano l'ascolto 5 al giorno (20 in una sessione di solo ascolto), e solo nei posti che le scadute lasciano liberi (`LISTENING_INTRO_PER_DAY` in `src/core/studyQueue.ts`). Una parola mai vista non comincia mai dalla voce sintetica.
+  - **Omofoni** (他, 她): nella scelta non compaiono insieme e nel dettato di una parola valgono entrambi.
+  - Si può spegnere: Impostazioni → «Ascolto con la voce sintetica» (`srs.listeningVoice`).
+- **Niente sintesi vocale** (superata): la voce del dispositivo usata finora nell'ascolto e nella scheda del lemma è stata tolta (`src/app/speech.ts` rimosso). Si ascoltano solo i file importati.
   **Aggiornamento**: `src/app/speech.ts` è tornato come pulsante facoltativo «voce sintetica», dichiarato come tale, sul fronte delle carte di riconoscimento e pinyin senza audio importato. La competenza ascolto continua a usare solo audio importati con fonte e licenza.
 - **Nessun audio nel repository né nei backup remoti**: l'export JSON normale e il backup remoto contengono solo i metadati degli audio. I file sono solo nell'export «con gli audio», che l'utente sceglie dopo averne vista la dimensione, e nelle copie di sicurezza che restano sul dispositivo (`docs/fase1-protezione-dati.md`). Dopo un ripristino su un altro dispositivo, i file vanno reimportati. Un vecchio export che conteneva gli audio in base64 si può ancora ripristinare.
 - **Schema Dexie v7**: indice `exampleId` sugli audio, con la migrazione esplicita `upgradeV6toV7`, testata. Gli audio salvati prima, senza fonte né licenza, ricevono `needsMetadata: true` con un evento `update` ciascuno. Restano ascoltabili nella scheda, ma sono esclusi dagli esercizi finché l'utente non completa fonte e licenza («Fonte e licenza»).

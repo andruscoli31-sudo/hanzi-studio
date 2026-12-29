@@ -6,6 +6,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { RotateCcw } from 'lucide-react';
 import { useData } from '../../app/DataContext';
+import { spokenListeningReady } from '../../app/speech';
 import { loadStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import type { Competency, SessionMode, StudySession } from '../../core/model';
@@ -109,7 +110,13 @@ function SessionLoader({
           ? scope.mode
           : settings.competencies;
         const t0 = performance.now();
-        const loaded = await repo.loadStudyData();
+        const loaded = {
+          ...(await repo.loadStudyData()),
+          syntheticVoice: await spokenListeningReady(
+            settings,
+            enabled.includes('listening'),
+          ),
+        };
         measure('hanzi:study-load', t0);
         // I filtri a chip restringono i dati prima della coda; le risposte restano intere.
         const data = scopeStudyData(loaded, { hsk: scope.hsk, state: scope.state });
