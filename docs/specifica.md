@@ -18,7 +18,7 @@ Principi non negoziabili:
 
 Target: studenti adulti italofoni, da A1 a C1, mandarino standard (putonghua) con caratteri semplificati. I caratteri tradizionali sono rinviati a una fase successiva.
 
-Cosa non deve diventare: un social, un sistema di punti fine a sé stesso, un dizionario con flashcard attaccate, un generatore di contenuti AI non validati.
+Cosa non deve diventare: un social, un sistema di punti fine a sé stesso (i punti sono ammessi solo come strumento parallelo: non modificano mai FSRS o la padronanza, non sostituiscono le statistiche e si possono nascondere dalle impostazioni), un dizionario con flashcard attaccate, un generatore di contenuti AI non validati.
 
 ## Utenti e percorsi di apprendimento
 

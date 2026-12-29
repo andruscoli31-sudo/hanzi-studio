@@ -4,6 +4,8 @@ import { createRoot } from 'react-dom/client';
 import './styles/global.css';
 import './styles/editoriale.css';
 import './styles/ponte.css';
+import './styles/dinastie.css';
+import './styles/attivita.css';
 import './i18n';
 import { App } from './app/App';
 import { disableZoom } from './app/noZoom';

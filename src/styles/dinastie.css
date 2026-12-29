@@ -1,0 +1,645 @@
+/* Punti e dinastie: manifesti colorati, scala della storia, sfide e traguardi. I colori sono fissi nei due temi. */
+
+/* ---- Colori di ogni dinastia ---- */
+.dy {
+  --dy-bg: #1f4f47;
+  --dy-ink: #f5ead0;
+  --dy-accent: #d9a24f;
+  background: var(--dy-bg);
+  color: var(--dy-ink);
+}
+.dy--zhou {
+  --dy-bg: #7a4d10;
+  --dy-ink: #fbeecf;
+  --dy-accent: #f2c14e;
+}
+.dy--qin {
+  --dy-bg: #24201c;
+  --dy-ink: #f3e3cb;
+  --dy-accent: #d9743f;
+}
+.dy--han {
+  --dy-bg: #571323;
+  --dy-ink: #fbe3c6;
+  --dy-accent: #ef6a42;
+}
+.dy--sui {
+  --dy-bg: #1c4a70;
+  --dy-ink: #eaf3f0;
+  --dy-accent: #8ed0cf;
+}
+.dy--tang {
+  --dy-bg: #a8470d;
+  --dy-ink: #fff3d9;
+  --dy-accent: #ffc861;
+}
+.dy--song {
+  --dy-bg: #b6cfc5;
+  --dy-ink: #17393a;
+  --dy-accent: #2f6b64;
+}
+.dy--yuan {
+  --dy-bg: #f3f1e8;
+  --dy-ink: #1b3a8f;
+  --dy-accent: #1b3a8f;
+}
+.dy--ming {
+  --dy-bg: #a81b17;
+  --dy-ink: #ffedc2;
+  --dy-accent: #f7bf3a;
+}
+.dy--qing {
+  --dy-bg: #e6ae22;
+  --dy-ink: #1a2857;
+  --dy-accent: #9c2018;
+}
+
+.dy-emblem {
+  display: block;
+  color: var(--dy-accent);
+  overflow: visible;
+}
+.dy-emblem .dy-a {
+  fill: currentColor;
+}
+.dy-emblem .dy-b {
+  fill: var(--dy-bg);
+}
+.dy-emblem .dy-l,
+.dy-emblem .dy-t {
+  fill: none;
+  stroke: var(--dy-bg);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dy-emblem .dy-t {
+  stroke: currentColor;
+  stroke-width: 3;
+}
+
+/* ---- Manifesto di oggi ---- */
+.dy-poster {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-inline: calc(var(--page-pad, 1rem) * -1);
+  min-height: 29rem;
+  display: flex;
+  flex-direction: column;
+  transition: background 0.5s var(--ease-out);
+}
+.dy-poster__pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  color: var(--dy-accent);
+  opacity: 0.3;
+  -webkit-mask: linear-gradient(200deg, #000 12%, transparent 62%);
+  mask: linear-gradient(200deg, #000 12%, transparent 62%);
+}
+.dy-poster__sun {
+  position: absolute;
+  z-index: -1;
+  right: -3.5rem;
+  bottom: 4.75rem;
+  width: 17rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dy-ink) 13%, transparent);
+}
+.dy-poster__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-4) 0;
+}
+.dy-poster__kick {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.dy-poster__points {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+}
+.dy-poster__points strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.6rem;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+.dy-poster__name {
+  writing-mode: vertical-rl;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.dy-poster__char {
+  position: absolute;
+  left: 0.4rem;
+  bottom: 5.4rem;
+  font-family: var(--font-seal);
+  font-weight: 900;
+  font-size: 13.5rem;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.dy-poster__emblem {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 6.2rem;
+  width: 11.5rem;
+}
+.dy-poster__foot {
+  position: relative;
+  margin-top: auto;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--dy-bg);
+  border-top: 2px solid var(--dy-ink);
+}
+.dy-poster__next {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-2);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.dy-poster__next span[lang] {
+  font-family: var(--font-seal);
+  font-weight: 700;
+}
+.dy-bar {
+  position: relative;
+  height: 0.6rem;
+  border: 1.5px solid var(--dy-ink);
+}
+.dy-bar > i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: var(--dy-ink);
+  transition: width 0.7s var(--ease-out);
+}
+
+/* ---- Scala: dieci fasce, dalla più recente in alto agli Shang in basso ---- */
+.dy-ladder {
+  list-style: none;
+  margin: 0 calc(var(--page-pad, 1rem) * -1);
+  padding: 0;
+}
+.dy-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.6rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 5.4rem;
+  padding: 0 var(--space-4) 0 0;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  isolation: isolate;
+  overflow: hidden;
+}
+.dy-step__pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--dy-accent);
+  opacity: 0.34;
+  -webkit-mask: linear-gradient(90deg, transparent 34%, #000 100%);
+  mask: linear-gradient(90deg, transparent 34%, #000 100%);
+}
+.dy-step__char {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-seal);
+  font-weight: 900;
+  font-size: 2.9rem;
+  line-height: 1;
+}
+.dy-step__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.dy-step__text strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.dy-step__text small {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.dy-step__count {
+  display: grid;
+  place-items: center;
+  min-width: 3.1rem;
+  min-height: 3.1rem;
+  padding: 0 0.3rem;
+  background: var(--dy-ink);
+  color: var(--dy-bg);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  -webkit-mask: var(--seal-mask) center / 100% 100% no-repeat;
+  mask: var(--seal-mask) center / 100% 100% no-repeat;
+}
+/* Non ancora raggiunta oggi: stoffa ripiegata, colore sulla carta. */
+.dy-step--ahead {
+  background: color-mix(in srgb, var(--dy-bg) 20%, var(--color-bg));
+  color: var(--color-text);
+}
+.dy-step--ahead .dy-step__pattern {
+  color: var(--color-text);
+  opacity: 0.13;
+}
+.dy-step--ahead .dy-step__count {
+  background: none;
+  color: inherit;
+  -webkit-mask: none;
+  mask: none;
+  border: 1.5px solid currentColor;
+}
+.dy-step--here {
+  min-height: 7rem;
+}
+.dy-step--here::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.45rem;
+  background: var(--dy-ink);
+}
+.dy-step--here .dy-step__char {
+  padding-left: 0.45rem;
+  font-size: 3.5rem;
+}
+.dy-step:focus-visible {
+  outline: 3px solid var(--dy-ink);
+  outline-offset: -5px;
+}
+
+/* ---- Numeri della collezione ---- */
+.dy-best {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1.5px solid var(--color-rule);
+  margin: 0;
+}
+.dy-best > div {
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+}
+.dy-best > div + div {
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--color-border);
+}
+.dy-best dt {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+.dy-best dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+.dy-best dd small {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ---- Traguardi e sfide ---- */
+.dy-section {
+  margin-top: var(--space-6);
+}
+.dy-section > h2 {
+  margin: 0 0 var(--space-2);
+}
+.dy-challenge {
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+.dy-challenge:first-of-type {
+  border-top: 2px solid var(--color-rule);
+}
+.dy-challenge__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.dy-challenge__row strong {
+  font-size: 1.02rem;
+}
+.dy-challenge__row span {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+.dy-challenge p {
+  margin: 0.1rem 0 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+.dy-ticks {
+  display: flex;
+  gap: 3px;
+}
+.dy-ticks i {
+  flex: 1;
+  height: 0.65rem;
+  background: var(--color-surface-3);
+}
+.dy-ticks i[data-on='true'] {
+  background: var(--vermilion);
+}
+.dy-challenge--done .dy-ticks i {
+  background: var(--color-ok);
+}
+.dy-miles {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  margin: 0 calc(var(--page-pad, 1rem) * -1);
+  padding: 0 var(--space-4) var(--space-2);
+  list-style: none;
+  scrollbar-width: none;
+}
+.dy-mile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 5.2rem;
+  height: 6.4rem;
+  border: 1.5px dashed var(--color-text-muted);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.dy-mile strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+.dy-mile--done {
+  border: 0;
+  background: var(--color-ok);
+  color: var(--color-bg);
+}
+
+/* ---- Scheda storica ---- */
+.dy-sheet {
+  width: min(100%, 34rem);
+  max-width: none;
+  max-height: 92dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  overflow-y: auto;
+}
+.dy-sheet::backdrop {
+  background: rgb(23 21 18 / 60%);
+}
+.dy-sheet__top {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 13rem;
+}
+.dy-sheet__top .dy-poster__char {
+  bottom: 0.6rem;
+  font-size: 10rem;
+}
+.dy-sheet__top .dy-poster__emblem {
+  bottom: 0.8rem;
+  width: 9.5rem;
+}
+.dy-sheet__close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  background: var(--dy-ink);
+  color: var(--dy-bg);
+  cursor: pointer;
+}
+.dy-sheet__body {
+  padding: var(--space-4) var(--space-4) calc(var(--space-6) + var(--safe-bottom));
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+.dy-sheet__body h2 {
+  margin: 0;
+}
+.dy-sheet__years {
+  margin: 0.25rem 0 var(--space-3);
+  font-weight: 700;
+}
+.dy-sheet__terms {
+  margin: var(--space-4) 0 0;
+  border-top: 2px solid var(--color-rule);
+}
+.dy-sheet__terms > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.dy-sheet__terms dt {
+  font-weight: 700;
+}
+.dy-sheet__terms dt [lang='zh-CN'] {
+  display: block;
+  font-size: 1.3rem;
+}
+.dy-sheet__terms dd {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ---- Fascia dei punti nella Home ---- */
+.home-points {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 5.2rem minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-5);
+  min-height: 6.2rem;
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  text-decoration: none;
+}
+.home-points__pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  color: var(--dy-accent);
+  opacity: 0.28;
+  -webkit-mask: linear-gradient(90deg, transparent 25%, #000);
+  mask: linear-gradient(90deg, transparent 25%, #000);
+}
+.home-points__char {
+  font-family: var(--font-seal);
+  font-weight: 900;
+  font-size: 4.2rem;
+  line-height: 1;
+  text-align: right;
+}
+.home-points__text strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+.home-points__text p {
+  margin: 0;
+}
+.home-points__text .dy-bar {
+  display: block;
+  margin-top: 0.5rem;
+  background: var(--dy-bg);
+}
+.home-points__next {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.home-points .dy-emblem {
+  width: 4rem;
+}
+
+/* ---- Contenuto del giorno nella Home ---- */
+.home-activity {
+  position: relative;
+  margin-top: var(--space-5);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-rule);
+}
+.home-activity__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+.home-activity__zh {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-hanzi);
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.25;
+}
+.home-activity__it {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+}
+.home-activity__actions {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+.home-activity__actions > :first-child {
+  flex: 1;
+  justify-content: center;
+}
+
+/* ---- Pagina dei punti ---- */
+.points-total {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 2.5px solid var(--color-rule);
+}
+.points-total strong {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 5.6rem;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+}
+.points-total span {
+  text-align: right;
+  font-weight: 600;
+}
+.points-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.points-table th,
+.points-table td {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  font-weight: 500;
+  vertical-align: baseline;
+}
+.points-table :is(th, td):last-child {
+  text-align: right;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+.points-table small {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dy-poster__char {
+    animation: dy-rise 0.6s var(--ease-out) both;
+  }
+  .dy-poster__emblem {
+    animation: dy-rise 0.6s 0.08s var(--ease-out) both;
+  }
+  @keyframes dy-rise {
+    from {
+      transform: translateY(1.6rem);
+      opacity: 0;
+    }
+  }
+}
+
+.home-activity__more {
+  margin: var(--space-4) 0 0;
+}

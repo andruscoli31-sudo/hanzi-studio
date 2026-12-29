@@ -32,10 +32,13 @@ SERIF_ZH = (
     '信卡可同应来步源片版理用盘管色许证键'
     '待打笔例录看过答常额阅时间'
     '体比误区核已逻辑序虚量级'
+    '商周秦汉隋唐宋元明清朝代分积战课对话勤功力'
 )
 # Ornamenti in corsivo erbaceo: solo caratteri il cui glifo resta la forma semplificata (verificati a vista).
 CAO_ZH = '学字文书永心记'
 LATIN = ''.join(chr(c) for c in range(0x20, 0x7F)) + 'àèéìòóùÀÈÉÌÒÙ«»–—‘’“”…·•→←↑↓×'
+# Pinyin in Fraunces: nomi delle dinastie e titoli.
+PINYIN = 'āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüĀÁǍÀĒÉĚÈŌÓǑÒ'
 
 
 def save(font: TTFont, name: str, text: str) -> None:
@@ -58,7 +61,7 @@ for src, out in [
     f = instancer.instantiateVariableFont(
         TTFont(find(src)), {'SOFT': 0, 'WONK': 0, 'opsz': 72, 'wght': (400, 900)}
     )
-    save(f, out, LATIN)
+    save(f, out, LATIN + PINYIN)
 
 # Noto Serif SC: prima il sottoinsieme (il font intero è grande), poi l'intervallo di pesi.
 f = TTFont(find('NotoSerifSC'), lazy=False)

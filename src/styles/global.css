@@ -25,6 +25,10 @@ body {
 .hanzi {
   font-family: var(--font-hanzi), var(--font-ui);
 }
+/* Il pinyin è scrittura latina: con il font dei caratteri il segno del primo tono cade fuori posto. */
+:lang(zh-Latn) {
+  font-family: var(--font-ui);
+}
 
 .mono {
   font-family: var(--font-mono);
