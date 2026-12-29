@@ -33,10 +33,9 @@ export async function fakeVoice(page: Page) {
           if (u.voice ? u.voice.name !== 'Mandarino' : u.lang !== 'zh-CN')
             throw new Error('voce sbagliata');
           w.spoken.push({ text: u.text, rate: u.rate });
-          setTimeout(() => {
-            u.onstart?.();
-            u.onend?.();
-          }, 10);
+          setTimeout(() => u.onstart?.(), 10);
+          // Durata credibile: una frase finita troppo presto l'app la considera muta.
+          setTimeout(() => u.onend?.(), 20 + (u.text.length * 130) / u.rate);
         },
       },
     });

@@ -116,6 +116,11 @@ test('prova guidata: se non si sente passa a un altro modo e lo ricorda', async 
   await check.getByRole('button', { name: 'Prova la voce' }).click();
   await check.getByRole('button', { name: 'No, prova un altro modo' }).click();
   await check.getByRole('button', { name: 'No, prova un altro modo' }).click();
-  await expect(check).toContainText('Nessun modo ha funzionato');
+  // Due confronti trovano la causa: i suoni e l'italiano si sentono, il cinese no.
+  await check.getByRole('button', { name: 'Suona tre note' }).click();
+  await check.getByRole('button', { name: 'Sì, si sente' }).click();
+  await expect(check).toContainText('la voce italiana');
+  await check.getByRole('button', { name: 'Sì, si sente' }).click();
+  await expect(check).toContainText('mancano i dati della voce cinese');
   await expect(check.getByRole('button', { name: 'Copia i dettagli' })).toBeVisible();
 });

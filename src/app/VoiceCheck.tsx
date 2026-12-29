@@ -1,5 +1,6 @@
 // Prova guidata della voce: la fa partire, chiede se si è sentita e, se no, passa a un altro modo di chiederla.
 import { useState } from 'react';
+import { playTestTones } from '../core/uiSounds';
 import { useTranslation } from 'react-i18next';
 import { Copy, Volume2 } from 'lucide-react';
 import type { SpeechMethod } from '../core/voices';
@@ -7,7 +8,9 @@ import {
   canSpeak,
   devicePlatform,
   methodsHere,
+  noteComparison,
   rememberMethod,
+  speakItalianSample,
   speakSynthetic,
   stopSpeaking,
   voiceReport,
@@ -19,7 +22,10 @@ type Step =
   | { kind: 'idle' }
   | { kind: 'ask'; index: number; started: boolean }
   | { kind: 'heard' }
-  | { kind: 'none' };
+  /** Confronti dopo l'insuccesso: prima un suono semplice, poi la voce italiana. */
+  | { kind: 'compare'; what: 'tone' | 'italian' }
+  /** Causa trovata: volume, motore vocale o voce cinese. */
+  | { kind: 'none'; cause: 'volume' | 'engine' | 'chinese' };
 
 export function VoiceCheck() {
   const { t } = useTranslation();
@@ -32,7 +38,7 @@ export function VoiceCheck() {
   const tryMethod = (list: SpeechMethod[], index: number) => {
     if (index >= list.length) {
       stopSpeaking();
-      return setStep({ kind: 'none' });
+      return setStep({ kind: 'compare', what: 'tone' });
     }
     setStep({ kind: 'ask', index, started: false });
     speakSynthetic(SAMPLE, {
@@ -48,9 +54,25 @@ export function VoiceCheck() {
     tryMethod(list, 0);
   };
 
-  const tips = t(`voice.check.tips.${devicePlatform()}`, {
-    returnObjects: true,
-  }) as string[];
+  const answer = (what: 'tone' | 'italian', heard: boolean) => {
+    noteComparison(what === 'tone' ? 'Suono semplice' : 'Voce italiana', heard);
+    if (what === 'tone')
+      return setStep(
+        heard ? { kind: 'compare', what: 'italian' } : { kind: 'none', cause: 'volume' },
+      );
+    setStep({ kind: 'none', cause: heard ? 'chinese' : 'engine' });
+  };
+  // Volume: uguale per tutti. Motore e voce cinese: i passi dipendono dal telefono.
+  const tips = (cause: 'volume' | 'engine' | 'chinese') => {
+    const platform = devicePlatform();
+    const key =
+      cause === 'volume'
+        ? 'voice.check.volume'
+        : platform === 'android'
+          ? `voice.check.android.${cause}`
+          : `voice.install.${platform}`;
+    return t(key, { returnObjects: true }) as string[];
+  };
   return (
     <div className="voice-check" data-testid="voice-check">
       {(step.kind === 'idle' || step.kind === 'heard') && (
@@ -88,14 +110,46 @@ export function VoiceCheck() {
             </div>
           </>
         )}
+        {step.kind === 'compare' && (
+          <>
+            <p>
+              <strong>{t('voice.check.compareTitle')}</strong>{' '}
+              {t(`voice.check.compare.${step.what}`)}
+            </p>
+            <div className="toolbar">
+              <button
+                type="button"
+                className="button"
+                onClick={step.what === 'tone' ? playTestTones : speakItalianSample}
+              >
+                <Volume2 aria-hidden="true" size={18} />{' '}
+                {t(`voice.check.play.${step.what}`)}
+              </button>
+              <button
+                type="button"
+                className="button button--secondary"
+                onClick={() => answer(step.what, true)}
+              >
+                {t('voice.check.compareYes')}
+              </button>
+              <button
+                type="button"
+                className="button button--secondary"
+                onClick={() => answer(step.what, false)}
+              >
+                {t('voice.check.compareNo')}
+              </button>
+            </div>
+          </>
+        )}
         {step.kind === 'heard' && <p>{t('voice.check.heard')}</p>}
         {step.kind === 'none' && (
           <>
             <p>
-              <strong>{t('voice.check.none')}</strong>
+              <strong>{t(`voice.check.cause.${step.cause}`)}</strong>
             </p>
             <ol>
-              {tips.map((x) => (
+              {tips(step.cause).map((x) => (
                 <li key={x}>{x}</li>
               ))}
             </ol>

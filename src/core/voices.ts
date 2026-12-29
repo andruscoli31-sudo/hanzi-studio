@@ -73,10 +73,15 @@ export function speechMethods<V extends VoiceLike>(
     voice: v.name,
     lang: v.lang.replace(/_/g, '-'),
   }));
+  // Prima una regione diversa (Taiwan): Singapore e Malaysia di solito usano la stessa voce della Cina.
+  const others = withVoice
+    .slice(1)
+    .sort((a, b) => Number(/-tw/i.test(b.lang)) - Number(/-tw/i.test(a.lang)))
+    .slice(0, 2);
   const all: SpeechMethod[] = [
     ...withVoice.slice(0, 1),
     { voice: null, lang: 'zh-CN' },
-    ...withVoice.slice(1, 3),
+    ...others,
   ];
   const first =
     known && (known.voice === null || usable.some((v) => v.name === known.voice))
@@ -86,6 +91,10 @@ export function speechMethods<V extends VoiceLike>(
     (m, i, list) => list.findIndex((x) => same(x, m)) === i,
   );
 }
+
+/** Sotto questo tempo (dalla richiesta alla fine) il testo non può essere stato letto: il motore è rimasto muto. */
+export const minSpeechMs = (text: string, rate: number): number =>
+  ((text.match(/\p{Script=Han}/gu)?.length ?? 0) * 120) / rate;
 
 /** Frasi da leggere una alla volta: alcuni browser interrompono un testo lungo dopo circa 15 secondi. */
 export function speechChunks(text: string): string[] {

@@ -1,3 +1,8 @@
+## 0.11.2 — Causa della voce muta
+
+- **Voce muta riconosciuta**: Chrome su Android elenca le lingue che il motore dichiara anche se i dati non sono scaricati, e dice «partita» e «finita» pur senza suono. Una frase finita troppo presto per essere stata letta ora conta come non riuscita: l'app prova altri modi (Taiwan prima di Singapore) e avvisa.
+- **Prova la voce** fa due confronti, tre note e la voce italiana, e da lì indica la causa (volume, motore vocale, voce cinese) con i passi giusti, compreso il riavvio di Chrome dopo aver scaricato una voce.
+
 ## 0.11.1 — Voce del telefono
 
 - **Riproduzione automatica**: l'impostazione si salvava ma nessuna schermata la leggeva. Ora vale in tutte le modalità di ripasso, con audio importati e voce del dispositivo; dove il fronte svelerebbe la risposta la parola si sente sul retro.

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   isMandarin,
   mandarinVoices,
+  minSpeechMs,
   pickVoice,
   speechChunks,
   speechMethods,
@@ -69,6 +70,17 @@ describe('modi di chiedere la voce', () => {
     expect(speechMethods(list, '', onlyLang)).toHaveLength(3);
     expect(speechMethods(list, '', onlyLang)[0]).toEqual(onlyLang);
     expect(speechMethods(list, '', { voice: 'Z', lang: 'zh-CN' })[0].voice).toBe('A');
+  });
+
+  it('dopo la sola lingua prova Taiwan prima di Singapore', () => {
+    const many = [v('A', 'zh_CN'), v('S', 'zh_SG_#Hans'), v('T', 'zh_TW_#Hant')];
+    expect(speechMethods(many, '').map((m) => m.voice)).toEqual(['A', null, 'T', 'S']);
+  });
+
+  it('tempo minimo di lettura: conta i caratteri e la velocità', () => {
+    expect(minSpeechMs('你好。', 1)).toBe(240);
+    expect(minSpeechMs('你好', 0.5)).toBe(480);
+    expect(minSpeechMs('ciao', 1)).toBe(0);
   });
 
   it('divide un testo lungo in frasi, senza pezzi di sola punteggiatura', () => {

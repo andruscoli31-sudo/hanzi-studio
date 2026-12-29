@@ -65,15 +65,29 @@ function context(): Ctx | null {
   return ctx;
 }
 
+// Più forte dei suoni d'interfaccia: serve a capire se il volume è alzato.
+const TEST_TONES: Tone[] = [0, 0.4, 0.8].map((start) => ({
+  freq: 660,
+  start,
+  dur: 0.35,
+  gain: 0.4,
+}));
+
+/** Tre note di prova, anche se i suoni d'interfaccia sono spenti. */
+export const playTestTones = (): void => playTones(TEST_TONES);
+
 /** Riproduce un suono se l'utente li ha attivati; ignora silenziosamente gli errori. */
 export function playUiSound(name: UiSound): void {
-  if (!readUiSoundsEnabled()) return;
+  if (readUiSoundsEnabled()) playTones(RECIPES[name]);
+}
+
+function playTones(tones: Tone[]): void {
   try {
     const c = context();
     if (!c) return;
     if (c.state === 'suspended') void c.resume();
     const t0 = c.currentTime;
-    for (const tone of RECIPES[name]) {
+    for (const tone of tones) {
       const osc = c.createOscillator();
       const env = c.createGain();
       osc.type = tone.type ?? 'sine';

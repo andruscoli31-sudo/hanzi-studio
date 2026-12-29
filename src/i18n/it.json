@@ -2272,28 +2272,49 @@
       "yes": "Sì, l’ho sentita",
       "no": "No, prova un altro modo",
       "heard": "Perfetto: d’ora in poi l’app usa questo modo su questo dispositivo.",
-      "none": "Nessun modo ha funzionato. Controlla queste cose, poi riprova:",
       "again": "Riprova",
       "copy": "Copia i dettagli",
       "copied": "Copiati",
       "details": "Dettagli tecnici",
       "unsupported": "Questo browser non ha la voce sintetica. Apri l’app con Chrome (Android) o Safari (iPhone).",
-      "tips": {
-        "android": [
-          "Alza il volume dei contenuti multimediali: premi il tasto del volume mentre provi, poi guarda la barra con la nota musicale.",
-          "Apri Impostazioni del telefono, cerca «sintesi vocale», tocca «Output sintesi vocale». Il «Motore preferito» deve essere quello in cui hai scaricato il cinese: di solito «Servizi vocali Google».",
-          "Nella stessa pagina scegli la lingua «Cinese (Cina)» e premi «Riproduci»: se lì non si sente, il problema è nel telefono e non nell’app.",
-          "Chiudi del tutto Hanzi Studio e riaprilo. Usa Chrome."
+      "compareTitle": "Cerchiamo la causa.",
+      "compare": {
+        "tone": "Premi il pulsante: senti tre note?",
+        "italian": "Ora la voce italiana: la senti?"
+      },
+      "play": {
+        "tone": "Suona tre note",
+        "italian": "Voce italiana"
+      },
+      "compareYes": "Sì, si sente",
+      "compareNo": "No, niente",
+      "cause": {
+        "volume": "Non si sente nessun suono: la voce non c’entra, è il volume.",
+        "engine": "I suoni ci sono, ma la voce del telefono è muta in ogni lingua.",
+        "chinese": "La voce italiana funziona, quella cinese no: al telefono mancano i dati della voce cinese."
+      },
+      "volume": [
+        "Premi il tasto del volume e alza la barra con la nota musicale (contenuti multimediali).",
+        "Spegni il silenzioso e la modalità Non disturbare.",
+        "Spegni il Bluetooth: l’audio potrebbe andare a cuffie o altoparlanti collegati.",
+        "Torna qui e premi «Riprova»."
+      ],
+      "android": {
+        "engine": [
+          "Apri le Impostazioni del telefono, cerca «sintesi vocale» e apri «Output sintesi vocale».",
+          "Come «Motore preferito» scegli «Servizi vocali Google». Se manca, installalo dal Play Store; se c’è, aggiornalo.",
+          "Premi «Riproduci»: qui la voce deve sentirsi.",
+          "Tieni premuta l’icona di Chrome, tocca la «i», poi «Arresto forzato»: Chrome resta legato al motore di prima finché non si riavvia.",
+          "Riapri Hanzi Studio e premi «Prova la voce»."
         ],
-        "ios": [
-          "Controlla la levetta o il tasto laterale del silenzioso: con il silenzioso acceso la voce può non sentirsi.",
-          "Alza il volume mentre provi la voce.",
-          "Apri Impostazioni, Accessibilità, «Contenuto letto ad alta voce» (o «Leggi e parla»), Voci, Cinese: la voce scaricata deve essere «Cinese (Cina continentale)».",
-          "Chiudi del tutto Hanzi Studio e riaprilo."
-        ],
-        "mac": ["Controlla il volume e l’uscita audio.", "Riapri il browser."],
-        "windows": ["Controlla il volume e l’uscita audio.", "Riapri il browser."],
-        "other": ["Controlla il volume.", "Riapri il browser."]
+        "chinese": [
+          "Apri le Impostazioni del telefono, cerca «sintesi vocale» e apri «Output sintesi vocale».",
+          "Come «Motore preferito» scegli «Servizi vocali Google».",
+          "Tocca la rotellina accanto al motore, poi «Installa dati vocali», poi «Cinese (Cina)». Scarica una voce e controlla che non resti la freccia del download.",
+          "Torna indietro, scegli la lingua «Cinese (Cina)» e premi «Riproduci»: qui la voce deve sentirsi.",
+          "Tieni premuta l’icona di Chrome, tocca la «i», poi «Arresto forzato»: senza questo passo Chrome non si accorge della voce nuova.",
+          "Riapri Hanzi Studio e premi «Prova la voce»."
+        ]
       }
     },
     "tryAnyway": "Se l’hai già scaricata, prova lo stesso: alcuni telefoni hanno la voce ma non la dichiarano all’app.",

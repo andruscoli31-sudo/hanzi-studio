@@ -2272,28 +2272,49 @@
       "yes": "Yes, I heard it",
       "no": "No, try another way",
       "heard": "Great: from now on the app uses this way on this device.",
-      "none": "Nothing worked. Check these things, then try again:",
       "again": "Try again",
       "copy": "Copy the details",
       "copied": "Copied",
       "details": "Technical details",
       "unsupported": "This browser has no synthetic voice. Open the app in Chrome (Android) or Safari (iPhone).",
-      "tips": {
-        "android": [
-          "Turn up the media volume: press the volume key during the test, then look at the bar with the music note.",
-          "Open the phone’s Settings, search for “text-to-speech” and open “Text-to-speech output”. The preferred engine must be the one where you downloaded Chinese: usually “Speech Services by Google”.",
-          "On the same page choose “Chinese (China)” and press “Play”: if you hear nothing there, the problem is in the phone, not in the app.",
-          "Close Hanzi Studio completely and open it again. Use Chrome."
+      "compareTitle": "Let’s find the cause.",
+      "compare": {
+        "tone": "Press the button: do you hear three notes?",
+        "italian": "Now the Italian voice: do you hear it?"
+      },
+      "play": {
+        "tone": "Play three notes",
+        "italian": "Italian voice"
+      },
+      "compareYes": "Yes, I hear it",
+      "compareNo": "No, nothing",
+      "cause": {
+        "volume": "No sound at all: it is the volume, not the voice.",
+        "engine": "Sounds work, but the phone’s voice is silent in every language.",
+        "chinese": "The Italian voice works, the Chinese one does not: the phone is missing the Chinese voice data."
+      },
+      "volume": [
+        "Press the volume key and raise the bar with the music note (media).",
+        "Turn off silent mode and Do Not Disturb.",
+        "Turn off Bluetooth: sound may be going to connected headphones or speakers.",
+        "Come back here and press “Try again”."
+      ],
+      "android": {
+        "engine": [
+          "Open the phone’s Settings, search for “text-to-speech” and open “Text-to-speech output”.",
+          "As preferred engine choose “Speech Services by Google”. If it is missing, install it from the Play Store; if it is there, update it.",
+          "Press “Play”: you must hear the voice here.",
+          "Press and hold the Chrome icon, tap the “i”, then “Force stop”: Chrome keeps the old engine until it restarts.",
+          "Open Hanzi Studio again and press “Test the voice”."
         ],
-        "ios": [
-          "Check silent mode: with it on, the voice may not be heard.",
-          "Turn up the volume during the test.",
-          "Open Settings, Accessibility, “Read & Speak” (or “Spoken Content”), Voices, Chinese: the downloaded voice must be “Chinese (China mainland)”.",
-          "Close Hanzi Studio completely and open it again."
-        ],
-        "mac": ["Check the volume and the audio output.", "Reopen the browser."],
-        "windows": ["Check the volume and the audio output.", "Reopen the browser."],
-        "other": ["Check the volume.", "Reopen the browser."]
+        "chinese": [
+          "Open the phone’s Settings, search for “text-to-speech” and open “Text-to-speech output”.",
+          "As preferred engine choose “Speech Services by Google”.",
+          "Tap the gear next to the engine, then “Install voice data”, then “Chinese (China)”. Download a voice and check that no download arrow is left.",
+          "Go back, choose “Chinese (China)” as the language and press “Play”: you must hear the voice here.",
+          "Press and hold the Chrome icon, tap the “i”, then “Force stop”: without this Chrome does not notice the new voice.",
+          "Open Hanzi Studio again and press “Test the voice”."
+        ]
       }
     },
     "tryAnyway": "If you already downloaded it, test it anyway: some phones have the voice but do not tell the app.",
