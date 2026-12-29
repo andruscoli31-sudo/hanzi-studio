@@ -27,6 +27,8 @@ export interface StudyData {
   clozeLemmaIds: ReadonlySet<string>;
   /** Lemmi con un audio personale. */
   audioLemmaIds: ReadonlySet<string>;
+  /** Vero se il dispositivo ha una voce cinese da usare per l'ascolto dove manca un audio importato. */
+  syntheticVoice?: boolean;
 }
 
 export interface QueueOptions {
@@ -42,6 +44,12 @@ export interface QueueOptions {
 }
 
 export const DAY_MS = 86_400_000;
+/**
+ * Parole già studiate che ogni giorno cominciano l'ascolto con la voce sintetica: poche, così accendere
+ * l'ascolto non riversa in coda centinaia di carte. Nelle sessioni di solo ascolto se ne accettano di più.
+ */
+export const LISTENING_INTRO_PER_DAY = 5;
+export const LISTENING_INTRO_FOCUSED = 20;
 /** Stabilità (giorni) sotto la quale uno stato è considerato fragile. */
 export const FRAGILE_STABILITY_DAYS = 2;
 export const ERROR_WINDOW_MS = DAY_MS;
@@ -101,7 +109,7 @@ const COMP_INDEX = new Map(COMPETENCIES.map((c, i) => [c, i]));
 export function isEligible(
   lemma: Lemma,
   competency: Competency,
-  data: Pick<StudyData, 'clozeLemmaIds' | 'audioLemmaIds'>,
+  data: Pick<StudyData, 'clozeLemmaIds' | 'audioLemmaIds' | 'syntheticVoice'>,
   opts: Pick<QueueOptions, 'enabled'>,
 ): boolean {
   if (!opts.enabled.includes(competency)) return false;
@@ -109,8 +117,9 @@ export function isEligible(
   // Scrittura: solo lemmi fatti tutti di caratteri cinesi (i dati dei tratti esistono solo per quelli).
   if (competency === 'writing' || competency === 'production')
     return isWritable(lemma.simplified);
-  // Ascolto (fase 7b): solo con un audio importato dall'utente; niente sintesi vocale.
-  if (competency === 'listening') return data.audioLemmaIds.has(lemma.id);
+  // Ascolto: l'audio importato ha la precedenza; senza, la voce sintetica del dispositivo (se c'è).
+  if (competency === 'listening')
+    return data.audioLemmaIds.has(lemma.id) || data.syntheticVoice === true;
   return true;
 }
 
@@ -177,6 +186,8 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
     number
   >;
   const buckets: Record<Bucket, Candidate[]> = { due: [], error: [], weak: [], new: [] };
+  /** Prime volte dell'ascolto con la voce sintetica: entrano poche al giorno (vedi sotto). */
+  const spokenIntro: Candidate[] = [];
   const soonMs = nowMs + DAY_MS;
 
   for (const [lemmaId, m] of statesByLemma) {
@@ -218,7 +229,8 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
     if (introducedAt.get(lemmaId)! >= dayStart) continue;
     for (const competency of COMPETENCIES) {
       if (m.has(competency) || !isEligible(lemma, competency, data, opts)) continue;
-      buckets.weak.push({
+      const spoken = competency === 'listening' && !data.audioLemmaIds.has(lemmaId);
+      (spoken ? spokenIntro : buckets.weak).push({
         lemmaId,
         competency,
         bucket: 'weak',
@@ -229,10 +241,35 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
     }
   }
 
+  const avgResponseMs = averageResponseMs(data.reviews);
+  const maxItems = maxItemsFor(opts.sessionMinutes, avgResponseMs);
+
+  // Ascolto con la voce sintetica: solo nei posti che le scadute lasciano liberi e poche parole al giorno.
+  const spokenToday = data.states.filter(
+    (s) =>
+      s.competency === 'listening' &&
+      !data.audioLemmaIds.has(s.lemmaId) &&
+      new Date(s.createdAt).getTime() >= dayStart,
+  ).length;
+  const focused = opts.enabled.length === 1;
+  const spokenLimit = focused ? LISTENING_INTRO_FOCUSED : LISTENING_INTRO_PER_DAY;
+  const spokenRoom = Math.min(
+    Math.max(0, spokenLimit - spokenToday),
+    Math.max(0, maxItems - buckets.due.length),
+  );
+  buckets.weak.push(
+    ...spokenIntro
+      .sort((a, b) => a.sort - b.sort || a.lemmaId.localeCompare(b.lemmaId))
+      .slice(0, spokenRoom),
+  );
+
   // Nuovi lemmi: senza alcuno stato, nel limite giornaliero.
   const newLeft = Math.max(0, opts.newPerDay - introducedToday);
   const intro = (lemma: Lemma): Competency | null =>
-    COMPETENCIES.find((c) => isEligible(lemma, c, data, opts)) ?? null;
+    // Una parola mai vista non si incontra per la prima volta con la sola voce sintetica.
+    COMPETENCIES.find((c) =>
+      isEligible(lemma, c, { ...data, syntheticVoice: false }, opts),
+    ) ?? null;
   const newPool: { lemma: Lemma; competency: Competency }[] = [];
   for (const lemma of data.lemmas) {
     if (statesByLemma.has(lemma.id)) continue;
@@ -258,8 +295,6 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
     a.sort - b.sort || a.sort2 - b.sort2 || a.lemmaId.localeCompare(b.lemmaId);
   const ordered: Candidate[] = BUCKET_ORDER.flatMap((b) => buckets[b].sort(order));
 
-  const avgResponseMs = averageResponseMs(data.reviews);
-  const maxItems = maxItemsFor(opts.sessionMinutes, avgResponseMs);
   const { items, appliedShare } = arrange(ordered, maxItems);
 
   const plannedByBucket: Record<Bucket, number> = { due: 0, error: 0, weak: 0, new: 0 };

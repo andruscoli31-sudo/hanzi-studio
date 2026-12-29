@@ -5294,3 +5294,53 @@ main,
   margin: 0;
   font-size: 0.9rem;
 }
+
+/* Voce sintetica: lettore nell'esercizio di ascolto e istruzioni quando la voce cinese manca. */
+.player--voice .player__rate {
+  flex: 1 1 100%;
+}
+.player__source {
+  flex: 1 1 100%;
+  margin: 0;
+}
+.player .is-playing {
+  animation: voice-pulse 0.9s ease-in-out infinite;
+}
+@keyframes voice-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player .is-playing {
+    animation: none;
+  }
+}
+.voice-help {
+  margin: var(--space-4) 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--comp-listening);
+  background: var(--color-surface);
+}
+.voice-help > :first-child {
+  margin-top: 0;
+}
+.voice-help ol {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.3rem;
+}
+.voice-help li + li {
+  margin-top: var(--space-1);
+}
+/* La barra dei filtri scorre dentro la riga: senza minimo a zero allargava tutta la testata oltre lo schermo. */
+.session__bar,
+.scope {
+  grid-template-columns: minmax(0, 1fr);
+}
+.scope__pills {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.player input {
+  accent-color: var(--color-accent);
+}

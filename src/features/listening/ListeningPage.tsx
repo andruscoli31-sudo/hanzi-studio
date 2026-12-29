@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Trash2 } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { AudioPlayer } from '../../app/AudioPlayer';
+import { VoiceHelp } from '../../app/VoiceHelp';
 import { formatBytes } from '../../app/download';
 import {
   AUDIO_ACCEPT,
@@ -163,6 +164,17 @@ export function ListeningPage() {
         <Link to="/allenamento">← {t('train.title')}</Link>
       </p>
       <h1>{t('listening.title')}</h1>
+      <p>{t('listening.lead')}</p>
+      <VoiceHelp whenReady />
+      <p>
+        <Link
+          className="button"
+          to="/allenamento/sessione?modo=allenamento&c=listening&nuovi=0"
+        >
+          {t('listening.start')}
+        </Link>
+      </p>
+      <h2>{t('listening.ownTitle')}</h2>
       <p>{t('listening.intro')}</p>
 
       <div className="card">
@@ -200,12 +212,6 @@ export function ListeningPage() {
             {t('listening.saveLimit')}
           </button>
         </form>
-        <Link
-          className="button"
-          to="/allenamento/sessione?modo=allenamento&c=listening&nuovi=0"
-        >
-          {t('listening.start')}
-        </Link>
       </div>
 
       <form

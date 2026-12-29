@@ -14,6 +14,7 @@ import { HomeOverview } from './HomeOverview';
 import { BlackHole } from './BlackHole';
 import { InteractiveCard } from '../bridge/InteractiveCard';
 import { NewsCard } from '../bridge/NewsTour';
+import { spokenListeningReady } from '../../app/speech';
 import { useStudySettings } from '../../app/useStudySettings';
 import { buildSessionPlan } from '../../core/studyQueue';
 import type { SessionPlan } from '../../core/studyQueue';
@@ -31,10 +32,12 @@ async function loadToday(
   settings: StudySettings,
 ): Promise<TodayData> {
   const now = new Date();
-  const [data, stats] = await Promise.all([
+  const [loaded, stats, syntheticVoice] = await Promise.all([
     repo.loadStudyData(now),
     repo.getTodayStats(now),
+    spokenListeningReady(settings),
   ]);
+  const data = { ...loaded, syntheticVoice };
   const plan = buildSessionPlan(data, {
     now,
     newPerDay: settings.newCardsPerDay,

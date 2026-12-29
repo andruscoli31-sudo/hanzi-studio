@@ -4,7 +4,9 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettingsValues } from '../../app/useSettingsValues';
-import { canSpeak, speakSynthetic } from '../../app/speech';
+import { setPreferredVoice, speakSynthetic, useVoiceStatus } from '../../app/speech';
+import { VoiceHelp } from '../../app/VoiceHelp';
+import { mandarinVoices } from '../../core/voices';
 import { SETTINGS, SETTING_SECTIONS } from '../../core/settingsRegistry';
 import type { SettingEntry, SettingSection } from '../../core/settingsRegistry';
 import {
@@ -439,15 +441,18 @@ function VoiceControl({
   onChange: (v: unknown) => void;
 }) {
   const { t } = useTranslation();
-  const voices = canSpeak()
-    ? window.speechSynthesis.getVoices().filter((v) => /^zh/i.test(v.lang))
-    : [];
+  // Le voci possono arrivare dopo: lo stato fa ridisegnare l'elenco quando ci sono.
+  const ready = useVoiceStatus() === 'ready';
+  const voices = ready ? mandarinVoices(window.speechSynthesis.getVoices()) : [];
   return (
     <div className="settings-voice">
       <select
         className="input"
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => {
+          setPreferredVoice(e.target.value);
+          onChange(e.target.value);
+        }}
         aria-label={t('settings.v.voiceLabel')}
       >
         <option value="">{t('settings.v.automatic')}</option>
@@ -457,7 +462,7 @@ function VoiceControl({
           </option>
         ))}
       </select>
-      {voices.length === 0 && <small className="muted">{t('settings.v.noVoice')}</small>}
+      <VoiceHelp />
       <button
         type="button"
         className="button button--secondary"

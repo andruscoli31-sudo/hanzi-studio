@@ -130,10 +130,28 @@ describe('esercizio e velocità', () => {
     expect(listeningKind(0)).toBe('choice');
     expect(listeningKind(1)).toBe('dictation');
     const audio = [asset({ id: 'w' }), asset({ id: 'f', exampleId: 'e1' })];
-    expect(buildListening(nihao, audio, [example], 0)?.asset.id).toBe('w');
+    expect(buildListening(nihao, audio, [example], 0)?.asset?.id).toBe('w');
     const d = buildListening(nihao, audio, [example], 1);
     expect(d).toMatchObject({ kind: 'dictation', sentence: true });
     expect(d?.target.chinese).toBe(example.chinese);
+  });
+
+  it('senza audio importato usa la voce sintetica, se c’è; l’audio importato ha la precedenza', () => {
+    expect(buildListening(nihao, [], [], 0)).toBeNull();
+    expect(buildListening(nihao, [], [], 0, true)).toMatchObject({
+      kind: 'choice',
+      asset: null,
+      target: { chinese: nihao.simplified },
+    });
+    expect(buildListening(nihao, [], [example], 1, true)?.sentence).toBe(false);
+    expect(buildListening(nihao, [], [example], 3, true)?.sentence).toBe(true);
+    expect(buildListening(nihao, [asset({ id: 'w' })], [], 0, true)?.asset?.id).toBe('w');
+  });
+
+  it('nel dettato di una parola vale anche una parola che suona uguale', () => {
+    const target = { chinese: '他', pinyin: 'tā', homophones: ['她'] };
+    expect(checkDictation('她', target)).toEqual({ correct: true, mode: 'chinese' });
+    expect(checkDictation('大', target).correct).toBe(false);
   });
 
   it('senza audio della parola si fa il dettato della frase; senza audio, nulla', () => {

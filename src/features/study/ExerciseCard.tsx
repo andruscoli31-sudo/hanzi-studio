@@ -8,6 +8,7 @@ import type { ListeningOutcome } from '../../core/listening';
 import type { MediaAsset } from '../../core/model';
 import { useTranslation } from 'react-i18next';
 import { Pinyin } from '../../app/Pinyin';
+import { SyntheticPlayer } from '../../app/SyntheticPlayer';
 import { SyntheticVoiceButton } from '../../app/SyntheticVoiceButton';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
 import type { WritingOutcome } from '../../core/handwriting';
@@ -193,13 +194,22 @@ export function ExerciseCard({
       {competency === 'listening' &&
         (exercise.listening ? (
           <div data-listening={exercise.listening.kind}>
-            <AudioPlayer
-              key={exercise.listening.asset.id}
-              blob={exercise.listening.asset.blob}
-              label={exercise.listening.asset.name}
-              autoPlay
-              onPlayed={onPlayed}
-            />
+            {exercise.listening.asset ? (
+              <AudioPlayer
+                key={exercise.listening.asset.id}
+                blob={exercise.listening.asset.blob}
+                label={exercise.listening.asset.name}
+                autoPlay
+                onPlayed={onPlayed}
+              />
+            ) : (
+              <SyntheticPlayer
+                key={lemma.id}
+                text={exercise.listening.target.chinese}
+                autoPlay
+                onPlayed={onPlayed}
+              />
+            )}
             {exercise.listening.kind === 'dictation' && (
               <DictationCard
                 key={lemma.id}
@@ -379,9 +389,7 @@ export function ExerciseCard({
                 label={wordAudio.name}
               />
             ) : (
-              <p className="muted small" data-testid="no-audio">
-                {t('listening.noAudio')}
-              </p>
+              <FrontAudio audio={null} text={lemma.simplified} />
             ))}
         </div>
       )}

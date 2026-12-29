@@ -55,6 +55,9 @@ export function listeningKind(rotation: number): ListeningKind {
 /** Da dove viene il suono di una risposta di ascolto: file importato dall'utente o voce sintetica del dispositivo. */
 export type AudioSource = 'imported' | 'tts';
 
+/** Con la voce sintetica il dettato passa alla frase solo se è breve. */
+export const SPOKEN_SENTENCE_MAX = 14;
+
 /** Tipologia degli errori di ascolto (specifica, «Ascolto e fonologia»). */
 export type ListeningErrorKind = 'empty' | 'tone' | 'syllable' | 'lexical';
 
@@ -63,6 +66,8 @@ export interface DictationTarget {
   chinese: string;
   /** Pinyin atteso (diacritici o numeri). */
   pinyin: string;
+  /** Parole dell'archivio che suonano uguali (他, 她): a orecchio non si distinguono, quindi valgono. */
+  homophones?: readonly string[];
 }
 
 export type DictationVerdict =
@@ -98,7 +103,9 @@ export function checkDictation(
   const raw = answer.trim();
   if (!raw) return { correct: false, errorKind: 'empty' };
   if (HAN.test(raw)) {
-    return normalizeAnswer(raw) === normalizeAnswer(target.chinese)
+    return [target.chinese, ...(target.homophones ?? [])].some(
+      (x) => normalizeAnswer(raw) === normalizeAnswer(x),
+    )
       ? { correct: true, mode: 'chinese' }
       : { correct: false, errorKind: 'lexical' };
   }

@@ -15,7 +15,7 @@ function lemma(id: string, over: Partial<Lemma> = {}): Lemma {
     id,
     simplified: `字${id}`,
     pinyin: `zì${id}`,
-    pinyinNumeric: 'zi4',
+    pinyinNumeric: `zi4 ${id}`,
     pinyinPlain: 'zi',
     meaningsIt: [`senso ${id}`],
     meaningsEn: [],

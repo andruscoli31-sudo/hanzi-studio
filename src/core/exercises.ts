@@ -1,7 +1,7 @@
 // Costruzione degli esercizi: opzioni sbagliate tratte da lemmi reali dello stesso gruppo e frase con lacuna.
 import type { Competency, Example, Lemma, MediaAsset } from './model';
 import { hasAudioMeta } from './audio';
-import { listeningKind } from './listening';
+import { SPOKEN_SENTENCE_MAX, listeningKind } from './listening';
 import type { DictationTarget, ListeningKind } from './listening';
 import { buildProductionExercise } from './production';
 import type { ProductionExercise } from './production';
@@ -30,7 +30,8 @@ export interface Exercise {
 
 export interface ListeningExercise {
   kind: ListeningKind;
-  asset: MediaAsset;
+  /** File importato dall'utente, oppure null: legge la voce sintetica del dispositivo. */
+  asset: MediaAsset | null;
   /** true = audio di una frase d'esempio (dettato della frase). */
   sentence: boolean;
   example: Example | null;
@@ -39,13 +40,15 @@ export interface ListeningExercise {
 
 /**
  * Esercizio di ascolto: alterna scelta (serve l'audio della parola) e dettato (frase con audio, se c'è,
- * altrimenti la parola). Solo audio con fonte e licenza. Null se il lemma non ha audio utilizzabile.
+ * altrimenti la parola). Gli audio importati con fonte e licenza hanno la precedenza; senza, si usa la
+ * voce sintetica se `spoken` è vero. Null se non c'è né l'uno né l'altra.
  */
 export function buildListening(
   lemma: Lemma,
   audio: readonly MediaAsset[],
   examples: readonly Example[],
   rotation: number,
+  spoken = false,
 ): ListeningExercise | null {
   const usable = audio.filter((a) => hasAudioMeta(a) && !a.needsMetadata);
   const word = usable.filter((a) => !a.exampleId);
@@ -64,10 +67,39 @@ export function buildListening(
       target: { chinese: ex.chinese, pinyin: ex.pinyin },
     };
   }
-  if (!word.length) return null;
+  if (!word.length) return spoken ? spokenListening(lemma, examples, rotation) : null;
   return {
     kind,
     asset: word[word.length - 1],
+    sentence: false,
+    example: null,
+    target: { chinese: lemma.simplified, pinyin: lemma.pinyin },
+  };
+}
+
+/** Ascolto con la voce del dispositivo: scelta, dettato della parola e, più avanti, di una frase breve. */
+function spokenListening(
+  lemma: Lemma,
+  examples: readonly Example[],
+  rotation: number,
+): ListeningExercise {
+  const kind = listeningKind(rotation);
+  const short = examples.filter(
+    (e) => e.pinyin.trim() && [...e.chinese].length <= SPOKEN_SENTENCE_MAX,
+  );
+  if (kind === 'dictation' && rotation % 4 === 3 && short.length) {
+    const ex = short[Math.floor(rotation / 4) % short.length];
+    return {
+      kind,
+      asset: null,
+      sentence: true,
+      example: ex,
+      target: { chinese: ex.chinese, pinyin: ex.pinyin },
+    };
+  }
+  return {
+    kind,
+    asset: null,
     sentence: false,
     example: null,
     target: { chinese: lemma.simplified, pinyin: lemma.pinyin },
@@ -131,6 +163,8 @@ export function pickDistractors(
     if (l.id === target.id || l.archived) continue;
     // Stessi caratteri o stesso pinyin della risposta: l'opzione sarebbe ambigua.
     if (optionLabel(competency, l) === targetLabel) continue;
+    // Ascolto: una parola che suona uguale sarebbe una seconda risposta giusta.
+    if (competency === 'listening' && l.pinyinNumeric === target.pinyinNumeric) continue;
     if (competency === 'pinyin' ? false : l.simplified === target.simplified) continue;
     const sameHsk = target.hskLevel !== null && l.hskLevel === target.hskLevel;
     const sameCat = target.categoryId !== null && l.categoryId === target.categoryId;
@@ -186,6 +220,8 @@ export interface BuildExerciseInput {
   rotation?: number;
   /** Audio del lemma (fase 7b), per l'ascolto. */
   audio?: readonly MediaAsset[];
+  /** Ascolto senza audio importato: si può usare la voce sintetica del dispositivo. */
+  spoken?: boolean;
 }
 
 export function buildExercise(input: BuildExerciseInput): Exercise {
@@ -218,7 +254,15 @@ export function buildExercise(input: BuildExerciseInput): Exercise {
       input.audio ?? [],
       input.examples ?? [],
       input.rotation ?? 0,
+      input.spoken,
     );
+    if (listening && !listening.sentence)
+      listening.target.homophones = pool
+        .filter(
+          (l) =>
+            l.id !== lemma.id && !l.archived && l.pinyinNumeric === lemma.pinyinNumeric,
+        )
+        .map((l) => l.simplified);
     if (!listening || listening.kind === 'dictation')
       return { competency, lemma, kind: 'reveal', options: [], cloze, listening };
   }

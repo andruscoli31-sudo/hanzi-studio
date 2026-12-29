@@ -6,6 +6,7 @@ import { getAppInfo } from '../../app/appInfo';
 import { copyTextWhenReady } from '../../app/clipboard';
 import { useData } from '../../app/DataContext';
 import { downloadText } from '../../app/download';
+import { spokenListeningReady } from '../../app/speech';
 import { loadStudySettings } from '../../app/useStudySettings';
 import { REPORT_TIME_ZONE, buildDailyReport, dayKeyIn } from '../../core/dailyReport';
 import { reportFileName, reportMarkdown } from '../../core/dailyReportMarkdown';
@@ -30,16 +31,20 @@ export function TutorReportSection() {
       repo.loadDailyReportData(),
       loadStudySettings(repo),
     ]);
+    const syntheticVoice = await spokenListeningReady(settings);
     const { version, commit } = getAppInfo();
     return reportMarkdown(
-      buildDailyReport(data, {
-        date,
-        timeZone: REPORT_TIME_ZONE,
-        now: new Date(),
-        app: { version, commit },
-        settings,
-        syncPhase: sync.getStatus().phase,
-      }),
+      buildDailyReport(
+        { ...data, syntheticVoice },
+        {
+          date,
+          timeZone: REPORT_TIME_ZONE,
+          now: new Date(),
+          app: { version, commit },
+          settings,
+          syncPhase: sync.getStatus().phase,
+        },
+      ),
     );
   };
 

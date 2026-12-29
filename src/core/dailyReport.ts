@@ -110,6 +110,8 @@ export interface DailyReportData {
   hsk: HskIndex;
   clozeLemmaIds: ReadonlySet<string>;
   audioLemmaIds: ReadonlySet<string>;
+  /** Il dispositivo ha una voce cinese e l'ascolto può usarla. */
+  syntheticVoice?: boolean;
   hskAuto: { enabled: boolean; threshold: number };
   writingGoalPerDay: number;
   lastSyncAt: string | null;
@@ -963,9 +965,9 @@ function warningsFor(
     `Parole studiate e poi archiviate: ${x.archivedStarted}. Le loro risposte sono contate, ma non sono nell’istantanea né nelle scadenze.`,
   );
   add(
-    !data.audioLemmaIds.size,
-    'noImportedAudio',
-    'Nessun audio importato: l’app non propone l’ascolto. La padronanza conta l’ascolto come zero, quindi non supera l’86% e i diamanti non sono raggiungibili.',
+    !data.audioLemmaIds.size && !data.syntheticVoice,
+    'noListening',
+    'Nessun audio importato e nessuna voce cinese sul dispositivo (o voce sintetica spenta): l’app non propone l’ascolto. La padronanza conta l’ascolto come zero, quindi non supera l’86% e i diamanti non sono raggiungibili.',
   );
   add(
     r.today.due.nowNotSchedulable,

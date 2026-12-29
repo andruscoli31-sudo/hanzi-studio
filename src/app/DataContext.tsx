@@ -1,6 +1,8 @@
 // Contesto React che fornisce repository e backup ai componenti, e hook per leggere dati aggiornati.
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
+import { settingStorageKey } from '../core/settingsRegistry';
+import { loadVoices, setPreferredVoice } from './speech';
 import type { DataServices } from '../data';
 import type { ArchiveRepository } from '../data/repository';
 
@@ -13,6 +15,14 @@ export function DataProvider({
   services: DataServices;
   children: ReactNode;
 }) {
+  // Voce scelta nelle impostazioni, e subito la richiesta dell'elenco: su molti telefoni arriva in ritardo.
+  useEffect(() => {
+    void services.repo
+      .getSetting<string>(settingStorageKey('voice'))
+      .then((name) => setPreferredVoice(typeof name === 'string' ? name : ''))
+      .catch(() => undefined);
+    void loadVoices();
+  }, [services]);
   return <DataContext.Provider value={services}>{children}</DataContext.Provider>;
 }
 

@@ -95,7 +95,8 @@
       "extraPerDay": "Extra reviews per day (infinite review)",
       "extraUpdatesState": "Extra reviews update card state",
       "extraUpdatesStateHint": "Off (recommended): extra reviews don't change due dates.",
-      "matching": "Matching pairs in review (about 1 step in 7)"
+      "matching": "Matching pairs in review (about 1 step in 7)",
+      "listeningVoice": "Listening with the device’s synthetic voice when there is no imported audio"
     },
     "goals": {
       "title": "Daily goals",
@@ -1788,9 +1789,9 @@
     "listEmpty": "No imported audio.",
     "sentenceAudio": "sentence",
     "withoutAudio": "Lemmas without audio: {{count}}",
-    "withoutAudioHint": "These lemmas don't appear in listening exercises until you import an audio file.",
+    "withoutAudioHint": "For these words, listening uses the device’s synthetic voice, if there is one. Imported audio always comes first.",
     "more": "…and {{count}} more",
-    "noAudio": "This lemma has no audio.",
+    "noAudio": "This word has no imported audio.",
     "importLink": "Import an audio file",
     "uploadHint": "mp3, m4a, ogg or wav, at most 5 MB. Source and licence required.",
     "missingMeta": "Source and licence missing: complete them to use it in exercises",
@@ -1844,7 +1845,9 @@
       "tone": "Tone confusion: the syllables are right, the tones are not.",
       "syllable": "Syllable not recognised.",
       "lexical": "Lexical retrieval failure: not the word you heard."
-    }
+    },
+    "lead": "You hear a word or a short sentence and recognise it, or write it down. If a word has audio you imported, that is used; otherwise the device voice reads it.",
+    "ownTitle": "Your audio files"
   },
   "grammar": {
     "queue": {
@@ -2219,7 +2222,40 @@
   },
   "voice": {
     "listen": "Listen (synthetic voice)",
-    "disclaimer": "Synthetic voice from the device: it is not a recording."
+    "disclaimer": "Synthetic voice from the device: it is not a recording.",
+    "slower": "Slower",
+    "blocked": "The browser is waiting for a tap: press “Listen”.",
+    "failed": "The voice did not start. Check the volume and try again; if it still doesn’t, skip the card.",
+    "readyText": "The device has a Chinese voice. A few new words to listen to come in each day; due reviews always come first.",
+    "missingTitle": "The Chinese voice is missing.",
+    "missingText": "This device has no voice that reads Mandarin. Until it does, listening exercises only use audio you import. To add one:",
+    "install": {
+      "android": [
+        "Open the phone Settings and search for “text-to-speech”.",
+        "Tap “Text-to-speech output” and choose the Google engine.",
+        "Tap the gear next to the engine, then “Install voice data”, and download “Chinese (China)”.",
+        "Close and reopen Hanzi Studio."
+      ],
+      "ios": [
+        "Open Settings, then Accessibility, then “Spoken Content” (or “Read & Speak”).",
+        "Tap “Voices”, then “Chinese”, and download a “China mainland” voice.",
+        "Close and reopen Hanzi Studio."
+      ],
+      "mac": [
+        "Open System Settings, then Accessibility, then “Spoken Content” (or “Read & Speak”).",
+        "Next to “System voice” choose “Manage Voices”, then download a Chinese voice.",
+        "Reopen the browser."
+      ],
+      "windows": [
+        "Open Settings, then “Time & language”, then “Speech”.",
+        "Under “Manage voices” press “Add voices” and choose “Chinese (Simplified, China)”.",
+        "Reopen the browser."
+      ],
+      "other": [
+        "In your system settings, search for “text-to-speech” and add a Chinese (Mandarin) voice.",
+        "Reopen the browser."
+      ]
+    }
   },
   "selection": {
     "addDraft": "Add to drafts",

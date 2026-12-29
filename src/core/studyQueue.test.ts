@@ -7,6 +7,8 @@ import {
   buildSessionPlan,
   averageResponseMs,
   maxItemsFor,
+  LISTENING_INTRO_FOCUSED,
+  LISTENING_INTRO_PER_DAY,
 } from './studyQueue';
 import type { QueueOptions, StudyData } from './studyQueue';
 
@@ -309,7 +311,47 @@ describe('modalità poco esercitate e stati fragili', () => {
     expect(keys(plan.items)).toEqual(['l2:cloze']);
   });
 
-  it('l’ascolto richiede un audio importato (niente sintesi vocale)', () => {
+  describe('ascolto con la voce sintetica', () => {
+    const lemmas = Array.from({ length: 60 }, (_, i) => lemma(i));
+    const enabled = ['recognition', 'listening'] as Competency[];
+    const known = lemmas.map((l) => state(l.id, 'recognition', { due: iso(10 * D) }));
+    const listening = (d: StudyData, o: Partial<QueueOptions> = {}) =>
+      buildSessionPlan(d, opts({ enabled, includeNew: false, ...o })).items.filter(
+        (x) => x.competency === 'listening',
+      );
+    const base = data({ lemmas, states: known, syntheticVoice: true });
+
+    it('senza voce non si propone; con la voce entrano poche parole al giorno', () => {
+      expect(listening({ ...base, syntheticVoice: false })).toHaveLength(0);
+      expect(listening(base)).toHaveLength(LISTENING_INTRO_PER_DAY);
+    });
+
+    it('conta quelle già cominciate oggi; in una sessione di solo ascolto ne accetta di più', () => {
+      const today = [0, 1, 2].map((i) =>
+        state(`l${i}`, 'listening', { due: iso(3 * D), createdAt: iso(-60_000) }),
+      );
+      const d = { ...base, states: [...known, ...today] };
+      expect(listening(d)).toHaveLength(LISTENING_INTRO_PER_DAY - 3);
+      expect(listening(d, { enabled: ['listening'] })).toHaveLength(
+        LISTENING_INTRO_FOCUSED - 3,
+      );
+    });
+
+    it('non toglie mai il posto a una scaduta', () => {
+      const due = lemmas.map((l) => state(l.id, 'recognition'));
+      expect(listening({ ...base, states: due }, { sessionMinutes: 5 })).toHaveLength(0);
+    });
+
+    it('una parola mai vista non comincia dalla voce sintetica', () => {
+      const plan = buildSessionPlan(
+        data({ lemmas, syntheticVoice: true }),
+        opts({ enabled: ['listening'] }),
+      );
+      expect(plan.items).toHaveLength(0);
+    });
+  });
+
+  it('l’ascolto senza voce sintetica richiede un audio importato', () => {
     const lemmas = [lemma(1), lemma(2)];
     const states = lemmas.map((l) => state(l.id, 'recognition', { due: iso(10 * D) }));
     const base = data({ lemmas, states, audioLemmaIds: new Set(['l1']) });
