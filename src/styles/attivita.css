@@ -680,3 +680,12 @@
 .report-parts__what {
   margin: 0 0 var(--space-2);
 }
+
+/* Parola e punteggiatura non si separano a fine riga. */
+.act-piece {
+  white-space: nowrap;
+}
+.train-new {
+  padding-inline: 0;
+  margin-bottom: var(--space-3);
+}

@@ -6,15 +6,19 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.10.1',
+  version: '0.11.0',
   it: [
-    'Lista HSK: corrette le letture sbagliate di molte parole comuni, per esempio 还 hái e 便宜 piányi.',
-    'Lista HSK: al posto dei cognomi e delle varianti rare ora c’è il significato inglese comune.',
-    'Le parole che hai già in archivio non cambiano: se una ha la lettura sbagliata, correggila dalla sua scheda.',
+    'Testi dalla tua AI: copi le istruzioni, incolli la risposta e la lettura entra nella sessione, con pinyin, traduzione e domande.',
+    'Punti e dinastie: ogni giorno si parte dagli Shang e si sale fino ai Tang e oltre. Sfide della settimana e traguardi. Si possono nascondere dalle Impostazioni.',
+    'Ascolto anche senza audio importato, con la voce cinese del telefono.',
+    'Le parole simili non compaiono più vicine, e l’app ricorda quali confondi.',
+    'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
-    'HSK list: fixed the wrong readings of many common words, for example 还 hái and 便宜 piányi.',
-    'HSK list: the common English meaning now replaces surnames and rare variants.',
-    'Words already in your archive do not change: if one has a wrong reading, fix it from its page.',
+    'Texts from your AI: copy the instructions, paste the answer and the reading joins your session, with pinyin, translation and questions.',
+    'Points and dynasties: each day starts with the Shang and climbs to the Tang and beyond. Weekly challenges and milestones. You can hide them in Settings.',
+    'Listening works without imported audio too, using your phone’s Chinese voice.',
+    'Similar words no longer appear close together, and the app remembers which ones you mix up.',
+    'Tutor report: now with mistakes, mixed-up words, answers to texts, points and your own note.',
   ],
 };

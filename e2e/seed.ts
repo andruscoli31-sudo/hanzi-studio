@@ -42,10 +42,21 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
       r.onsuccess = () => resolve(r.result);
       r.onerror = () => reject(r.error);
     });
+    // L'app apre la giornata da sola all'avvio: si aspetta quella riga e la si toglie,
+    // così la giornata riparte con le impostazioni e le scadute inserite qui.
+    const days = () =>
+      new Promise<number>((resolve, reject) => {
+        const r = db.transaction('days').objectStore('days').count();
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      });
+    for (let i = 0; i < 60 && (await days()) === 0; i++)
+      await new Promise((r) => setTimeout(r, 50));
     const tx = db.transaction(
-      ['lemmas', 'srsStates', 'examples', 'settings'],
+      ['lemmas', 'srsStates', 'examples', 'settings', 'days'],
       'readwrite',
     );
+    tx.objectStore('days').clear();
     tx.objectStore('settings').put({ key: 'hsk.autoAdd', value: o.hskAutoAdd === true });
     tx.objectStore('settings').put({ key: 'srs.matching', value: o.matching === true });
     for (const [key, value] of Object.entries(o.settings ?? {}))

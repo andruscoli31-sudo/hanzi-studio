@@ -87,12 +87,12 @@ export function TrainPage() {
       </fieldset>
 
       <div className="card">
-        <label>
+        <label className="settings-check train-new">
           <input
             type="checkbox"
             checked={includeNew}
             onChange={(e) => setIncludeNew(e.target.checked)}
-          />{' '}
+          />
           {t('train.includeNew', { count: settings.newCardsPerDay })}
         </label>
         <div className="field">

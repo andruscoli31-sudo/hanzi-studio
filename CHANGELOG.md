@@ -1,22 +1,31 @@
-## Non rilasciato — Dinastie, sfide e traguardi
+## 0.11.0 — Tutor, ascolto, punti e dinastie
+
+Aggiornamento in sette parti. Le date di ripasso e i dati già salvati non cambiano.
+
+### Rifinitura
+
+- Nella lettura una riga non comincia più con una virgola.
+- La scheda degli Shang dice che basta il primo punto; descrizione dell'ascolto aggiornata in Allenamento; titolo lungo nell'intestazione accorciato con i puntini.
+
+### Dinastie, sfide e traguardi
 
 - Pagina `/dinastie`: ogni giorno si parte dagli Shang e si sale con i punti fino ai Tang (obiettivo) e oltre. Dieci dinastie con colori, motivo e sagoma originali e una scheda storica con fonti e datazioni discusse (`docs/dinastie.md`).
 - Collezione permanente, giorno migliore e dinastia appena raggiunta a fine sessione. I giorni di studio di prima contano.
 - Tre sfide a settimana calibrate sulle ultime quattro; traguardi sulle parole consolidate, che restano anche se il numero scende.
 
-## Non rilasciato — Resoconto per il tutor, versione 2
+### Resoconto per il tutor, versione 2
 
 - Parole sbagliate, coppie confuse, risposte ai contenuti dell'AI, punti del giorno e una nota libera (`schemaVersion: 2`).
 - Prima di copiare, un riepilogo dice che cosa esce; risposte e nota si possono togliere una per una.
 - La sera la Home propone di preparare il testo di domani: nota, copia, incolla, pronto.
 
-## Non rilasciato — Punti del giorno
+### Punti del giorno
 
 - Punti calcolati dalle risposte già registrate, che ripartono da zero ogni giorno: totale in Home, pagina `/punti` con la provenienza, obiettivo modificabile, grafico in Statistiche, riga a fine sessione (`docs/punti.md`).
 - Una risposta sbagliata vale quanto una giusta. I punti non toccano mai date e padronanza e si possono nascondere dalle impostazioni.
 - Un solo confine di giorno in tutta l'app, resoconto compreso: la mezzanotte del dispositivo.
 
-## Non rilasciato — Contenuti preparati dalla tua AI
+### Contenuti preparati dalla tua AI
 
 - Testi, dialoghi, formule grammaticali e lavoro sui punti deboli preparati da una qualsiasi AI: si copiano le istruzioni, si incolla la risposta e il testo entra nella sessione di oggi (`docs/contenuti-ai.md`).
 - Lettura guidata con pinyin, traduzione e voce a richiesta, significato toccando la parola, «+ Bozze», domande con spiegazione.
@@ -24,13 +33,13 @@
 - Errori della risposta spiegati in parole semplici, con un messaggio pronto da rimandare all'AI. La versione 1 del formato resta valida.
 - Brain distingue le risposte ricordate da quelle buone, come il resto dell'app.
 
-## Non rilasciato — Parole simili e parole confuse
+### Parole simili e parole confuse
 
 - Le parole con un carattere in comune, lo stesso significato o una relazione salvata restano nella stessa sessione, ma lontane: almeno 5 carte in mezzo, o il massimo possibile. Cambia solo l'ordine. Vale anche per il ripasso infinito e i giri di accoppiamento.
 - Scrivere un'altra parola dell'archivio al posto di quella giusta si ricorda come confusione; dopo «Di nuovo» si può indicare la parola confusa con un tocco. Il voto non cambia.
 - Coppie confuse in Statistiche e nella scheda della parola (`docs/parole-simili.md`).
 
-## Non rilasciato — Ascolto con la voce del dispositivo
+### Ascolto con la voce del dispositivo
 
 - **Ascolto senza audio importato**: legge la voce cinese del dispositivo, sempre dichiarata come sintetica. Gli audio importati hanno la precedenza e la fonte resta in ogni risposta.
 - Se la voce cinese manca, l'app lo dice e spiega come installarla; l'ascolto non si propone.
@@ -38,14 +47,14 @@
 - Pulsante «Più lento»; nel dettato di una parola vale anche una parola che suona uguale.
 - Corretti: pinyin colorato con il segno del tono fuori posto, testata della sessione che usciva dallo schermo del telefono.
 
-## Non rilasciato — Resoconto per il tutor
+### Resoconto per il tutor
 
 - **Resoconto per il tutor** in Archivio → Importa / esporta: un file Markdown per il giorno scelto, con un blocco JSON finale (`schemaVersion: 1`), da scaricare o copiare negli appunti. Contiene solo conteggi, impostazioni di studio e parole di studio con i loro esiti (`docs/resoconto-tutor.md`).
 - Statistiche e Approfondimento usano due misure con nome e definizione unici: **retention** (voto da «Difficile» in su) e **quality** (voto da «Bene» in su). Il grafico «Ritenzione per competenza» mostrava in realtà la seconda: ora mostra la prima, quindi i valori salgono.
 - Le risposte di ascolto salvano la fonte dell'audio; quelle di prima risultano «sconosciute». Nessuna migrazione dei dati.
 - Corretto il tempo di risposta quando si vota con lo swipe senza girare la carta: restava quello della carta precedente.
 
-## Non rilasciato — Divisione del pinyin in sillabe
+### Divisione del pinyin in sillabe
 
 - Il pinyin scritto unito si divide come vuole l'ortografia: kěnéng è kě + néng (prima kěn + éng), bàngōngshì è bàn + gōng + shì. Così la griglia HSK riconosce anche parole come 可能.
 
@@ -69,7 +78,7 @@
 - Lettura dei file quando servono e scaricamento in background: il catalogo funziona offline già dalla prima visita.
 - Le 12 schede di grammatica sono ora file del catalogo, con lo stesso id: stati e cronologia restano.
 
-## Non rilasciato — Protezione dei dati (fase 1)
+### Protezione dei dati (fase 1)
 
 - Ripristino da un file JSON con controlli e anteprima; un file danneggiato o più recente si rifiuta senza toccare l'archivio.
 - Formato di backup 2: materiali dell'IA, preferenze, conteggi e codice di controllo SHA-256. Il formato 1 resta leggibile.
@@ -78,60 +87,60 @@
 - Backup remoto: conservazione per dispositivo e per giorno (richiede `supabase/migrations/0003_backups_device.sql`).
 - Lettura dei file .xlsx con la versione 0.20.3 di SheetJS (pacchetto `@e965/xlsx`), che corregge due vulnerabilità della 0.18.5.
 
-## Non rilasciato — PR L3: filtri a chip nella sessione
+### PR L3: filtri a chip nella sessione
 
 - Chip di livello HSK (1–6, 7–9) e di stato (nuove, in apprendimento, consolidate); la sessione si ricostruisce con il filtro.
 
-## Non rilasciato — PR L2: carta della sessione
+### PR L2: carta della sessione
 
 - X quadrata in alto, avanzamento «N/M»; azioni sotto la carta (Gira, Salta, Scheda, Nota, Preferita, Approfondisci, Annulla).
 - La carta segue il dito durante il trascinamento e ruota un poco; esce nella direzione del voto.
 
-## Non rilasciato — PR O2: livelli HSK come pulsanti
+### PR O2: livelli HSK come pulsanti
 
 - Griglia HSK: livelli 1–6 e fascia 7–9 scelti con pulsanti, al posto delle sezioni a fisarmonica.
 
-## Non rilasciato — PR N2: ripasso per versione e note nel foglio
+### PR N2: ripasso per versione e note nel foglio
 
 - Nel foglio della parola: stato di ripasso per competenza e note del lemma.
 
-## Non rilasciato — PR P3: riquadri cliccabili e periodo
+### PR P3: riquadri cliccabili e periodo
 
 - I riquadri con parole aprono l'elenco; il menu «Periodo» (7, 14, 30 giorni) regola il grafico dei ripassi per giorno.
 - Correzione: «da recuperare» conta tutti i lemmi con un «Di nuovo» negli ultimi 30 giorni, senza il tetto dell'elenco.
 
-## Non rilasciato — PR P2: grafici di Statistiche
+### PR P2: grafici di Statistiche
 
 - Ripassi per giorno (verde/rosso), ritenzione per competenza, ripasso infinito, avanzamento HSK, parole per stato e consolidate nel tempo.
 
-## Non rilasciato — PR P1: statistiche, schede e riquadri
+### PR P1: statistiche, schede e riquadri
 
 - Statistiche con due schede (Andamento, Parole HSK) e 13 riquadri nell'ordine della vecchia app, con riga di riepilogo.
 
-## Non rilasciato — PR Q: scrittura in stile vecchia app
+### PR Q: scrittura in stile vecchia app
 
 - Intestazione «Scrittura dei caratteri» con barra nel colore dell'area e pulsante indietro quadrato; pulsanti nel colore della sezione. Nessun cambio di funzione.
 
-## Non rilasciato — PR N: foglio della parola
+### PR N: foglio della parola
 
 - Pressione prolungata sulla carta in sessione: foglio con carattere, pinyin, significato, Modifica, Approfondisci, Preferita e Archivia.
 
-## Non rilasciato — PR O: griglia HSK in stile vecchia app
+### PR O: griglia HSK in stile vecchia app
 
 - Piccoli / Medi / Grandi per le caselle; caselle iniziate verdi con il segno di spunta.
 - Foglio del tocco: fonte del significato e livello HSK 3.0.
 
-## Non rilasciato — PR M: fronte e retro, pinyin per tono
+### PR M: fronte e retro, pinyin per tono
 
 - Pinyin con le sillabe colorate per tono, come nella vecchia app (1 rosso, 2 arancio, 3 verde, 4 blu).
 - Sul fronte di riconoscimento e pinyin, audio della parola o avviso «Questo lemma non ha audio.» con la voce del dispositivo.
 
-## Non rilasciato — PR L: flashcard con colore per modo
+### PR L: flashcard con colore per modo
 
 - Pillola del modo con il nome della competenza e la riga «· HSK n»; il bordo della carta prende il colore del modo.
 - Contatore «N/M»; pulsanti di voto con sottotitolo e colore (di nuovo, la so poco, abbastanza, subito).
 
-## Non rilasciato — PR K: stile della vecchia app
+### PR K: stile della vecchia app
 
 - Palette, colori di sezione e di competenza presi dalla vecchia app (chiaro e scuro); il contrasto resta verificato.
 - Titoli di pagina con barra colorata e pulsante indietro quadrato; tab a pillola; tendine a tutta larghezza.
@@ -140,57 +149,57 @@
 
 # Changelog
 
-## Non rilasciato — PR H: numerazione delle frasi
+### PR H: numerazione delle frasi
 
 - Le risposte a sezioni numerate (TESTO/PINYIN/TRADUZIONE con «1.», «2.») si accoppiano per numero, mai per posizione: un numero mancante blocca la risposta e lo segnala.
 
-## Non rilasciato — PR G: scrittura dei caratteri in Allenamento
+### PR G: scrittura dei caratteri in Allenamento
 
 - Allenamento → Scrittura dei caratteri: prompt per l'AI, risposta letta per ID (niente applicato se c'è un errore), salvataggio come testo o esercizio con pannello di scrittura e confronto finale. Non cambia i ripassi.
 - Immersione: esporta e importa i testi in CSV.
 - Altri esercizi indicati come «in arrivo».
 
-## Non rilasciato — PR F: Statistiche con riquadri e schede HSK cliccabili
+### PR F: Statistiche con riquadri e schede HSK cliccabili
 
 - Riquadri: parole da iniziare, in apprendimento, consolidate (con elenco) e più difficili; colonne per settimana di primo incontro.
 - Per livello HSK: ogni scheda apre l'elenco delle parole con lo stato, filtrabile per testo.
 
-## Non rilasciato — PR E2: dizionario personale
+### PR E2: dizionario personale
 
 - Archivio: stella dei preferiti (campo `favorite`, registrato nel log), filtro «Solo preferiti», icona audio, conteggio delle parole con livello HSK e collegamento ai progressi HSK.
 
-## Non rilasciato — PR E: Archivio, Aggiungi e Leggi un testo
+### PR E: Archivio, Aggiungi e Leggi un testo
 
 - Archivio → «Aggiungi»: testo incollato o allegato (.txt, .md, .csv, .xlsx) e prompt di impaginazione copiabile; salvataggio come testo.
 - Archivio → «Leggi un testo»: parole non in archivio evidenziate, con conteggio e collegamento a Bozze.
 - Nuova dipendenza: `xlsx` 0.18.5 (licenza Apache-2.0, già usata dalla vecchia app).
 
-## Non rilasciato — PR D: Bozze
+### PR D: Bozze
 
 - Bozze: «+» per aggiungere parola, frase o testo; «Copia tutto per l'AI» copia il prompt modificabile; lista con data, matita e cestino.
 - Risposta dell'AI solo nel formato `caratteri;pinyin;tag;traduzione. frase d'esempio`: righe sbagliate indicate con il numero, nessuna modifica finché non è tutto a posto; anteprima e conferma.
 - Il JSON di R2 è tolto.
 
-## Non rilasciato — PR C: Home
+### PR C: Home
 
 - Anello dell'avanzamento di oggi, serie di giorni con almeno un ripasso.
 - Pulsanti «Inizia ripasso», «Ripasso infinito», «Scrittura»; filtro per categoria che dà precedenza alle parole nuove.
 - Obiettivi del giorno (nuove parole, ripassi, scrittura) con target modificabile in Impostazioni (scrittura, predefinito 10).
 - Progressi di oggi: parole imparate e consolidate.
 
-## Non rilasciato — PR B: barra in basso con cinque sezioni
+### PR B: barra in basso con cinque sezioni
 
 - Barra: Allenamento, Home, Bozze, Archivio, Statistiche (in quest'ordine). «Oggi» diventa «Home».
 - L'immersione si apre da Allenamento; i percorsi vecchi restano attivi.
 - Test E2E della navigazione tra le cinque sezioni.
 
-## Non rilasciato — PR A: colori per sezione e competenza
+### PR A: colori per sezione e competenza
 
 - Colori per le cinque sezioni (rosso Allenamento, blu Immersione e Archivio, verde Statistiche, verde-acqua Oggi) e per le otto competenze, presi dalla palette della vecchia app, con varianti scure per il testo dove serve.
 - Barra in basso: la voce attiva prende il colore della sua sezione.
 - Test di contrasto WCAG AA per i nuovi colori in tema chiaro e scuro.
 
-## Non rilasciato — R2: livello HSK su ogni parola e Bozze
+### R2: livello HSK su ogni parola e Bozze
 
 - Lista ufficiale HSK 3.0 (10.969 voci, `src/data/hsk30/`, licenza accanto ai dati) caricata solo quando serve; ogni parola riceve `hskState` («in lista» / «fuori lista») e, se manca, il livello 1–9 (fonte `list`). I livelli già presenti non si toccano.
 - Schema Dexie v9 con migrazione `upgradeV8toV9`, preceduta da una copia di sicurezza automatica in IndexedDB (`hanzi-studio-backup`, ultime 3, scaricabile da Impostazioni); se la copia fallisce la migrazione non parte.
@@ -199,7 +208,7 @@
 - Bozze: parole incomplete, «Copia per l'AI» con prompt modificabile, lettura della risposta con la riga degli errori, anteprima e conferma (formato con punto e virgola, da PR D).
 - Archivio: «Seleziona», «Copia selezionate», «Copia prompt impaginazione», filtro e segno «fuori lista».
 
-## Non rilasciato — R1: ripasso veloce
+### R1: ripasso veloce
 
 - Un tocco sulla carta la gira: tolto il pulsante «Mostra» (resta un pulsante solo per i lettori di schermo).
 - Swipe acceso di default, in diagonale a quattro direzioni (una per voto); direzioni e sensibilità (soglia in pixel, come nella vecchia app) modificabili in Impostazioni → Ripasso (`srs.swipeThreshold`, `srs.swipeGestures`).

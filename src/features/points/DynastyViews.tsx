@@ -220,7 +220,11 @@ export function DynastySheet({
             <p className="muted small">{t('dynasties.times', { count: times })}</p>
           </>
         ) : (
-          <p>{t('dynasties.locked', { count: dynastyThreshold(dynasty, goal) })}</p>
+          <p>
+            {t('dynasties.locked', {
+              count: Math.max(1, dynastyThreshold(dynasty, goal)),
+            })}
+          </p>
         )}
       </div>
     </dialog>
