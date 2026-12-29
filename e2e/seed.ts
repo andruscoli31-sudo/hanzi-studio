@@ -18,6 +18,8 @@ export interface SeedOptions {
   hskAutoAdd?: boolean;
   /** Accoppiamenti nel ripasso: spenti di norma nei test, così le sequenze di carte restano prevedibili. */
   matching?: boolean;
+  /** Altre impostazioni dell'archivio (chiave → valore). */
+  settings?: Record<string, unknown>;
 }
 
 /** L'app crea il database da sola: aprirlo prima dal test ne creerebbe uno vuoto al suo posto. */
@@ -46,6 +48,8 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
     );
     tx.objectStore('settings').put({ key: 'hsk.autoAdd', value: o.hskAutoAdd === true });
     tx.objectStore('settings').put({ key: 'srs.matching', value: o.matching === true });
+    for (const [key, value] of Object.entries(o.settings ?? {}))
+      tx.objectStore('settings').put({ key, value });
     const now = Date.now();
     const iso = (ms: number) => new Date(ms).toISOString();
     const pin = ['shū', 'rén', 'dà', 'xiǎo', 'shuǐ', 'huǒ', 'shān', 'mù', 'kǒu', 'rì'];

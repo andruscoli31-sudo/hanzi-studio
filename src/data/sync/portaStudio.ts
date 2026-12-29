@@ -34,6 +34,9 @@ const PLAIN = {
   lemmaRelations: 'createdAt',
   externalWords: 'createdAt',
   aiItems: 'importedAt',
+  activities: 'updatedAt',
+  activityProgress: 'updatedAt',
+  days: 'updatedAt',
 } as const satisfies Record<string, string | undefined>;
 type PlainTable = keyof typeof PLAIN;
 const PLAIN_NAMES = Object.keys(PLAIN) as PlainTable[];

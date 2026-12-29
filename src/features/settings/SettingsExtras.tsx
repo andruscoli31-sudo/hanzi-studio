@@ -7,6 +7,7 @@ import { usePreferences } from '../../app/PreferencesProvider';
 import { FONT_SIZES } from '../../app/preferences';
 import { LANGUAGES, setLanguage } from '../../i18n';
 import type { Language } from '../../i18n';
+import { TutorMomentSetting } from './TutorMomentSetting';
 import { COMPETENCIES } from '../../core/model';
 import { EXTRA_PER_DAY, SESSION_MINUTES } from '../../core/studySettings';
 
@@ -92,6 +93,7 @@ export function StudyExtras() {
   };
   return (
     <>
+      <TutorMomentSetting />
       <label className="settings-row">
         <span className="settings-row__label">{t('settings.study.sessionMinutes')}</span>
         <input

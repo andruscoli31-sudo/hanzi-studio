@@ -10,6 +10,7 @@ import {
   readWritingGoal,
   SETTING_WRITING_GOAL,
 } from '../../core/homeProgress';
+import { TodayContent } from '../activities/TodayContent';
 import { HomeOverview } from './HomeOverview';
 import { BlackHole } from './BlackHole';
 import { InteractiveCard } from '../bridge/InteractiveCard';
@@ -138,6 +139,7 @@ export function TodayPage() {
     return (
       <section>
         <h1>{greeting}</h1>
+        <TodayContent />
         <CatalogInvite />
         <div className="card">
           <h2>{t('today.emptyArchive.title')}</h2>
@@ -184,6 +186,7 @@ export function TodayPage() {
         </p>
       )}
 
+      <TodayContent />
       {home && data && (
         <HomeOverview
           canStart={data.plan.items.length > 0}

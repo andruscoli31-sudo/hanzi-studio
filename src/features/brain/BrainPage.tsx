@@ -195,8 +195,8 @@ export function BrainPage() {
             return (
               <li key={c}>
                 {t(`study.competency.${c}`)}: {row.reviews}{' '}
-                {row.accuracy !== null
-                  ? `· ${Math.round(row.accuracy * 100)}%`
+                {row.retention !== null
+                  ? `· ${t('brain.remembered', { percent: Math.round(row.retention * 100) })}`
                   : `· ${t('brain.noReviews')}`}
               </li>
             );

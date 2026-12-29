@@ -4,6 +4,16 @@ import { SECTION_OF } from '../core/aiImport';
 import type { AiImportItem, AiItemRecord } from '../core/aiImport';
 import { confusionPairs } from '../core/confusions';
 import type { ConfusionPair } from '../core/confusions';
+import { emptyProgress, shelfOf, stepCount } from '../core/activities';
+import type {
+  ActivityAnswer,
+  ActivityProgress,
+  SelfGrade,
+  ShelvedActivity,
+} from '../core/activities';
+import { planActivities } from '../core/activityImport';
+import type { ActivityDraft, PlannedActivity } from '../core/activityImport';
+import { dayKey } from '../core/day';
 import { contestedForm } from '../core/production';
 import { convertHsk2Levels } from '../core/hskModel';
 import { archiveToCsv, planCsvImport } from '../core/archiveCsv';
@@ -1276,6 +1286,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
         lemmaRelations: await db.lemmaRelations.toArray(),
         externalWords: await db.externalWords.toArray(),
         aiItems: await db.aiItems.toArray(),
+        activities: await db.activities.toArray(),
+        activityProgress: await db.activityProgress.toArray(),
+        days: await db.days.toArray(),
         settings: (await db.settings.toArray()).filter((e) => isBackupSetting(e.key)),
       }),
     );
@@ -2690,6 +2703,150 @@ export class DexieArchiveRepository implements ArchiveRepository {
     }
     this.changed();
     return { saved, skippedWords };
+  }
+
+  async listActivities(): Promise<ShelvedActivity[]> {
+    const today = dayKey(this.now());
+    const [rows, progress] = await Promise.all([
+      this.db.activities.toArray(),
+      this.db.activityProgress.toArray(),
+    ]);
+    const byId = new Map(progress.map((p) => [p.id, p]));
+    return rows
+      .map((activity) => {
+        const p = byId.get(activity.id) ?? null;
+        return { activity, progress: p, shelf: shelfOf(activity, p, today) };
+      })
+      .sort(
+        (a, b) =>
+          (b.activity.day ?? '').localeCompare(a.activity.day ?? '') ||
+          a.activity.importedAt.localeCompare(b.activity.importedAt) ||
+          a.activity.id.localeCompare(b.activity.id),
+      );
+  }
+
+  async getActivity(id: string): Promise<ShelvedActivity | null> {
+    const [activity, progress = null] = await Promise.all([
+      this.db.activities.get(id),
+      this.db.activityProgress.get(id),
+    ]);
+    if (!activity) return null;
+    return { activity, progress, shelf: shelfOf(activity, progress, dayKey(this.now())) };
+  }
+
+  async importActivities(drafts: readonly ActivityDraft[]): Promise<PlannedActivity[]> {
+    await this.getDeviceId();
+    const db = this.db;
+    const planned = await db.transaction(
+      'rw',
+      [db.activities, db.activityProgress, db.events],
+      async () => {
+        const plan = planActivities(
+          drafts,
+          await db.activities.toArray(),
+          new Map((await db.activityProgress.toArray()).map((p) => [p.id, p])),
+          { today: dayKey(this.now()), now: this.iso() },
+        );
+        for (const { outcome, activity } of plan) {
+          if (outcome === 'same') continue;
+          await db.activities.put(activity);
+          await this.log('activity.imported', 'activity', activity.id, {
+            outcome,
+            kind: activity.kind,
+            day: activity.day,
+          });
+        }
+        return plan;
+      },
+    );
+    this.notify();
+    return planned;
+  }
+
+  async moveActivity(id: string, day: string): Promise<void> {
+    await this.db.activities.update(id, { day, updatedAt: this.iso() });
+    this.notify();
+  }
+
+  /** Modifica l'avanzamento nella stessa transazione in cui lo legge. */
+  private async progressOf(
+    id: string,
+    change: (p: ActivityProgress, questions: number) => Promise<ActivityProgress>,
+  ): Promise<ActivityProgress> {
+    await this.getDeviceId();
+    const db = this.db;
+    const next = await db.transaction(
+      'rw',
+      [db.activities, db.activityProgress, db.events],
+      async () => {
+        const activity = await db.activities.get(id);
+        if (!activity) throw new Error('Attività non trovata');
+        const now = this.iso();
+        const old = (await db.activityProgress.get(id)) ?? emptyProgress(id, now);
+        const p = { ...(await change(old, stepCount(activity))), updatedAt: now };
+        await db.activityProgress.put(p);
+        return p;
+      },
+    );
+    this.notify();
+    return next;
+  }
+
+  async postponeActivity(id: string): Promise<void> {
+    await this.progressOf(id, async (p) => ({ ...p, laterOn: dayKey(this.now()) }));
+  }
+
+  setActivityStep(id: string, step: number, ms: number): Promise<ActivityProgress> {
+    return this.progressOf(id, async (p, steps) => {
+      const done = step >= steps && !p.completedAt;
+      const total = p.ms + ms;
+      if (done)
+        await this.log('activity.completed', 'activity', id, {
+          ms: total,
+          answered: p.answers.length,
+          correct: p.answers.filter((a) => a.correct).length,
+        });
+      return {
+        ...p,
+        step: Math.min(step, steps),
+        ms: total,
+        startedAt: p.startedAt ?? this.iso(),
+        completedAt: done ? this.iso() : p.completedAt,
+      };
+    });
+  }
+
+  answerActivity(id: string, answer: ActivityAnswer): Promise<ActivityProgress> {
+    return this.progressOf(id, async (p) => {
+      // La prima risposta resta: un doppio tocco non la cambia.
+      if (p.answers.some((a) => a.questionId === answer.questionId)) return p;
+      await this.log('activity.answered', 'activity', id, { ...answer });
+      return {
+        ...p,
+        ms: p.ms + answer.ms,
+        startedAt: p.startedAt ?? this.iso(),
+        answers: [...p.answers, answer],
+      };
+    });
+  }
+
+  gradeActivityReason(
+    id: string,
+    questionId: string,
+    grade: SelfGrade,
+  ): Promise<ActivityProgress> {
+    return this.progressOf(id, async (p) => {
+      await this.log('activity.answered', 'activity', id, {
+        questionId,
+        selfGrade: grade,
+      });
+      return {
+        ...p,
+        answers: p.answers.map((a) =>
+          a.questionId === questionId ? { ...a, selfGrade: grade } : a,
+        ),
+      };
+    });
   }
 
   async listLemmaRelations(): Promise<LemmaRelation[]> {

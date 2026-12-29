@@ -1,3 +1,11 @@
+## Non rilasciato — Contenuti preparati dalla tua AI
+
+- Testi, dialoghi, formule grammaticali e lavoro sui punti deboli preparati da una qualsiasi AI: si copiano le istruzioni, si incolla la risposta e il testo entra nella sessione di oggi (`docs/contenuti-ai.md`).
+- Lettura guidata con pinyin, traduzione e voce a richiesta, significato toccando la parola, «+ Bozze», domande con spiegazione.
+- «Più tardi oggi», ripresa dal punto esatto e archivio dei contenuti in `/contenuti`.
+- Errori della risposta spiegati in parole semplici, con un messaggio pronto da rimandare all'AI. La versione 1 del formato resta valida.
+- Brain distingue le risposte ricordate da quelle buone, come il resto dell'app.
+
 ## Non rilasciato — Parole simili e parole confuse
 
 - Le parole con un carattere in comune, lo stesso significato o una relazione salvata restano nella stessa sessione, ma lontane: almeno 5 carte in mezzo, o il massimo possibile. Cambia solo l'ordine. Vale anche per il ripasso infinito e i giri di accoppiamento.

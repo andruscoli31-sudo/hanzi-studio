@@ -126,3 +126,60 @@ export function activityCharacters(a: Pick<TutorActivity, 'lines' | 'formula'>):
 export function stepCount(a: Pick<TutorActivity, 'questions'>): number {
   return 1 + a.questions.length;
 }
+
+/** Dove sta un'attività rispetto a oggi. */
+export type ActivityShelf = 'today' | 'coming' | 'missed' | 'done';
+
+export function shelfOf(
+  a: Pick<TutorActivity, 'day'>,
+  progress: ActivityProgress | null,
+  today: string,
+): ActivityShelf {
+  if (progress?.completedAt) return 'done';
+  if (a.day === null || a.day === today) return 'today';
+  return a.day > today ? 'coming' : 'missed';
+}
+
+export interface ShelvedActivity {
+  activity: TutorActivity;
+  progress: ActivityProgress | null;
+  shelf: ActivityShelf;
+}
+
+export const isStarted = (p: ActivityProgress | null): boolean =>
+  !!p && !p.completedAt && (p.step > 0 || p.answers.length > 0);
+
+/** Attività di oggi da proporre: prima quelle iniziate, in fondo quelle rimandate a più tardi. */
+export function pendingToday(
+  rows: readonly ShelvedActivity[],
+  today: string,
+): ShelvedActivity[] {
+  const rank = (r: ShelvedActivity) =>
+    r.progress?.laterOn === today ? 2 : isStarted(r.progress) ? 0 : 1;
+  return rows
+    .filter((r) => r.shelf === 'today')
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => rank(a.r) - rank(b.r) || a.i - b.i)
+    .map((x) => x.r);
+}
+
+/** Quando proporre il contenuto nella sessione di oggi. */
+export const TUTOR_MOMENTS = ['start', 'middle', 'end'] as const;
+export type TutorMoment = (typeof TUTOR_MOMENTS)[number];
+export const SETTING_TUTOR_MOMENT = 'srs.tutorMoment';
+export const readTutorMoment = (value: unknown): TutorMoment =>
+  TUTOR_MOMENTS.find((m) => m === value) ?? 'start';
+
+/** Obiettivo e situazione di un giorno: una riga per giorno, con ciò che dopo non si può ricostruire. */
+export interface DayRecord {
+  /** AAAA-MM-GG, giorno del dispositivo. */
+  id: string;
+  /** Carte scadute alla prima apertura del giorno. */
+  dueAtStart: number | null;
+  /** Obiettivo di punti valido quel giorno. */
+  goal: number | null;
+  /** Punti del giorno all'ultimo calcolo. */
+  points: number | null;
+  createdAt: string;
+  updatedAt: string;
+}

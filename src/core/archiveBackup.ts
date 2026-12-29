@@ -247,6 +247,9 @@ export function findOrphans(data: ArchiveSnapshot['data']): OrphanRow[] {
     check('reviews', r.id, 'lemmaId', r.lemmaId, lemmas);
     check('reviews', r.id, 'sessionId', r.sessionId, sessions);
   }
+  const activities = ids(data.activities);
+  for (const p of data.activityProgress ?? [])
+    check('activityProgress', p.id, 'id', p.id, activities);
   for (const r of data.lemmaRelations ?? [])
     for (const field of ['fromId', 'toId'] as const) {
       const id = r[field];

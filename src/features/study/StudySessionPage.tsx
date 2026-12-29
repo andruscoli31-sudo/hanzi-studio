@@ -18,6 +18,16 @@ import {
 } from '../../core/studyQueue';
 import type { QueueItem, SessionPlan, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
+import {
+  SETTING_TUTOR_MOMENT,
+  isStarted,
+  pendingToday,
+  readTutorMoment,
+} from '../../core/activities';
+import type { TutorMoment } from '../../core/activities';
+import { dayKey } from '../../core/day';
+import type { ArchiveRepository } from '../../data/repository';
+import { SessionActivity } from '../activities/SessionActivity';
 import { StudyRunner } from './StudyRunner';
 import { takeSessionPoint } from './resumeSession';
 import type { SessionPoint } from './resumeSession';
@@ -38,7 +48,12 @@ import type {
 } from '../../core/studyScope';
 
 type Boot =
-  | { kind: 'empty'; plan: SessionPlan | null; extraLimitReached?: boolean }
+  | {
+      kind: 'empty';
+      plan: SessionPlan | null;
+      extraLimitReached?: boolean;
+      tutor?: SessionTutor | null;
+    }
   | {
       kind: 'ready';
       session: StudySession;
@@ -46,8 +61,30 @@ type Boot =
       data: StudyData;
       settings: StudySettings;
       resumed?: SessionPoint;
+      tutor?: SessionTutor | null;
     }
   | { kind: 'error'; message: string };
+
+/** Contenuto dell'AI da proporre in questa sessione, e quando. */
+interface SessionTutor {
+  id: string;
+  moment: TutorMoment;
+}
+
+/** Il prossimo contenuto di oggi. Uno già iniziato si riprende subito, qualunque sia il momento scelto. */
+async function tutorForSession(repo: ArchiveRepository): Promise<SessionTutor | null> {
+  const today = dayKey(new Date());
+  const next = pendingToday(await repo.listActivities(), today).find(
+    (r) => r.progress?.laterOn !== today,
+  );
+  if (!next) return null;
+  return {
+    id: next.activity.id,
+    moment: isStarted(next.progress)
+      ? 'start'
+      : readTutorMoment(await repo.getSetting(SETTING_TUTOR_MOMENT)),
+  };
+}
 
 /** Inserisce i giri di accoppiamento e ridistanzia le parole simili, che i giri possono aver avvicinato. */
 function withMatching(
@@ -101,6 +138,8 @@ function SessionLoader({
   const { repo } = useData();
   const [params, setParams] = useSearchParams();
   const [boot, setBoot] = useState<Boot | null>(null);
+  /** Contenuto del giorno concluso o rimandato in questa sessione. */
+  const [tutorDone, setTutorDone] = useState(false);
   // La stessa preparazione serve ai due avvii del controllo rigoroso di React: una sola sessione creata.
   const pending = useRef<Promise<Boot> | null>(null);
 
@@ -176,7 +215,15 @@ function SessionLoader({
           categoryId,
         });
         measure('hanzi:queue-build', t1);
-        if (!plan.items.length) return { kind: 'empty', plan };
+        // Il contenuto del giorno entra solo nella sessione di oggi senza filtri.
+        const plain =
+          mode === 'today' &&
+          !categoryId &&
+          !scope.hsk.length &&
+          !scope.state.length &&
+          !scope.mode.length;
+        const tutor = plain ? await tutorForSession(repo) : null;
+        if (!plan.items.length) return { kind: 'empty', plan, tutor };
         // Accoppiamenti: circa il 15% dei passaggi, con parole nuove, vecchie e difficili.
         const similarity = similarityOf(data);
         const queueItems = !settings.matching
@@ -192,7 +239,7 @@ function SessionLoader({
               ),
             );
         const session = await repo.startSession(mode, queueItems.length);
-        return { kind: 'ready', session, queue: queueItems, data, settings };
+        return { kind: 'ready', session, queue: queueItems, data, settings, tutor };
       } catch (e) {
         return { kind: 'error', message: e instanceof Error ? e.message : String(e) };
       }
@@ -247,6 +294,11 @@ function SessionLoader({
       </section>
     );
   }
+  const tutor = boot.tutor && !tutorDone ? boot.tutor : null;
+  const activity = (cards: boolean, done: () => void) =>
+    tutor && <SessionActivity id={tutor.id} cards={cards} onDone={done} />;
+  if (tutor && (boot.kind === 'empty' || tutor.moment === 'start'))
+    return activity(boot.kind === 'ready', () => setTutorDone(true));
   if (boot.kind === 'empty') {
     return (
       <section>
@@ -283,6 +335,12 @@ function SessionLoader({
       initialQueue={boot.queue}
       onRestart={onRestart}
       resumed={boot.resumed ?? null}
+      interlude={
+        tutor && {
+          atEnd: tutor.moment === 'end',
+          render: (cards) => activity(cards, () => setTutorDone(true)),
+        }
+      }
       extra={mode === 'extra' ? { updatesState: boot.settings.extraUpdatesState } : null}
     />
   );

@@ -109,6 +109,13 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Solo l'ordine** (`docs/parole-simili.md`): `spaceSimilar` distanzia le parole simili dopo che la coda è scelta; non cambia mai quali carte entrano né le date FSRS. Niente esercizi di confronto tra parole simili.
 - **Confusione**: `review.confusedWith` (id del lemma) sulla risposta, evento `review.confused`; il voto resta quello dato.
 
+## Contenuti dell'AI (da rispettare)
+
+- **Copia e incolla** (`docs/contenuti-ai.md`): nessuna chiamata a servizi AI. Formato `hanzi-studio/import@2` in `src/core/activityImport.ts`, istruzioni in `src/core/tutorPrompt.ts` (l'esempio è provato dai test: cambiano insieme). La versione 1 resta leggibile.
+- **Contenuto e risposte separati**: `activities` e `activityProgress` (schema Dexie v13). Reimportare non crea doppioni e non tocca le risposte date. Le risposte non modificano mai FSRS.
+- **Dati non fidati**: sempre testo, mai HTML.
+- **Un solo confine di giorno**: `src/core/day.ts`, mezzanotte del dispositivo.
+
 ## Punti e dinastie (da rispettare)
 
 - **Strumento parallelo**: i punti sono ammessi, ma non modificano mai FSRS o la padronanza, non sostituiscono le statistiche e si possono nascondere dalle impostazioni.
