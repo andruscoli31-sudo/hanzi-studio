@@ -27,7 +27,10 @@ test('resoconto per il tutor: scarica, copia e giorno passato', async ({
   const file = readFileSync((await download.path())!, 'utf-8');
   const report = jsonOf(file);
   expect(report.schemaVersion).toBe(1);
-  expect(report.metadata).toMatchObject({ date: today, timeZone: 'Europe/Rome' });
+  expect(report.metadata).toMatchObject({
+    date: today,
+    timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+  });
   expect(file).toContain(`# Hanzi Studio — resoconto del ${today}`);
 
   // La copia ha lo stesso contenuto (cambia solo l'ora di generazione).

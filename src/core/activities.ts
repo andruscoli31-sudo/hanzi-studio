@@ -180,6 +180,8 @@ export interface DayRecord {
   goal: number | null;
   /** Punti del giorno all'ultimo calcolo. */
   points: number | null;
+  /** Parole consolidate all'inizio del giorno: servono ai traguardi, che non si perdono. */
+  consolidated?: number;
   createdAt: string;
   updatedAt: string;
 }

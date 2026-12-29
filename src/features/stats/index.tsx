@@ -21,6 +21,7 @@ import type { Lemma, ReviewRecord, SrsState } from '../../core/model';
 import { COMPETENCIES } from '../../core/model';
 import { outcomesByCompetency } from '../../core/approfondimento';
 import { dailyOutcomes } from '../../core/statsCharts';
+import { PointsStats } from '../points/PointsStats';
 import { ConfusedPairs } from './ConfusedPairs';
 import { DailyOutcomesChart, HorizontalBars } from './StatsCharts';
 import type { BarRow } from './StatsCharts';
@@ -591,6 +592,7 @@ export function StatsPage() {
               <DailyOutcomesChart rows={dailyOutcomes(reviews, now, period)} />
             </section>
 
+            <PointsStats />
             <section className="card" aria-labelledby="chart-retention">
               <h2 id="chart-retention">
                 {t('stats.charts.retention.title')}

@@ -321,6 +321,8 @@ export interface ReviewRecord {
   audioSource?: AudioSource;
   /** Id della parola scritta, o indicata dallo studente, al posto di quella giusta. Non indicizzato. */
   confusedWith?: string;
+  /** Codice del giro di accoppiamento, uguale per tutte le sue risposte. Non indicizzato. */
+  roundId?: string;
 }
 
 /** 'extra' = ripasso infinito (fase 6). */

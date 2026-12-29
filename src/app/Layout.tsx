@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Settings, Languages, Moon, Sun } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { AREAS } from './areas';
+import { useStartDay } from './useStartDay';
 import { UpdatePrompt } from './UpdatePrompt';
 import { BackupReminder } from './BackupReminder';
 import { useTheme } from './ThemeProvider';
@@ -18,6 +19,7 @@ interface LayoutProps {
 
 export function Layout({ immersive: forced = false }: LayoutProps) {
   const { t } = useTranslation();
+  useStartDay();
   // Modalità immersiva: durante gli esercizi la barra di navigazione sparisce (meno distrazioni).
   const inSession = useMatch('/allenamento/sessione') !== null;
   const immersive = forced || inSession;

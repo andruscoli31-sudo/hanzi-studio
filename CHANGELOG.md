@@ -1,3 +1,9 @@
+## Non rilasciato — Punti del giorno
+
+- Punti calcolati dalle risposte già registrate, che ripartono da zero ogni giorno: totale in Home, pagina `/punti` con la provenienza, obiettivo modificabile, grafico in Statistiche, riga a fine sessione (`docs/punti.md`).
+- Una risposta sbagliata vale quanto una giusta. I punti non toccano mai date e padronanza e si possono nascondere dalle impostazioni.
+- Un solo confine di giorno in tutta l'app, resoconto compreso: la mezzanotte del dispositivo.
+
 ## Non rilasciato — Contenuti preparati dalla tua AI
 
 - Testi, dialoghi, formule grammaticali e lavoro sui punti deboli preparati da una qualsiasi AI: si copiano le istruzioni, si incolla la risposta e il testo entra nella sessione di oggi (`docs/contenuti-ai.md`).

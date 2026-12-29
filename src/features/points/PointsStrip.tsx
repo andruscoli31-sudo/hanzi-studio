@@ -4,12 +4,20 @@ import { useTranslation } from 'react-i18next';
 import { climb } from '../../core/dynasties';
 import { DynastyEmblem, DynastyPattern } from './dynastyArt';
 
-export function PointsStrip({ points, goal }: { points: number; goal: number }) {
+export function PointsStrip({
+  points,
+  goal,
+  to,
+}: {
+  points: number;
+  goal: number;
+  to: string;
+}) {
   const { t } = useTranslation();
   const c = climb(points, goal);
   return (
     <Link
-      to="/dinastie"
+      to={to}
       className={`dy dy--${c.current.id} home-points`}
       data-testid="home-points"
       data-points={points}

@@ -1,4 +1,5 @@
 // Statistiche di base calcolate in locale: funzioni pure (niente React, niente database), con l'orologio passato come parametro.
+import { dayKey } from './day';
 import { HSK_LEVELS } from './model';
 import type { Lemma, ReviewRecord, SrsState, StudySession } from './model';
 import { isWellRemembered, percentOf } from './outcomes';
@@ -22,12 +23,8 @@ export function addLocalDays(date: Date, days: number): Date {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + days);
 }
 
-/** Chiave del giorno locale, nel formato AAAA-MM-GG. */
-export function localDayKey(date: Date): string {
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
-  return `${date.getFullYear()}-${m}-${d}`;
-}
+/** Giorno locale AAAA-MM-GG: lo stesso confine di tutta l'app. */
+export const localDayKey = dayKey;
 
 /** Primo giorno (mezzanotte locale) di una finestra di `days` giorni che finisce oggi compreso. */
 export function windowStart(now: Date, days: number): Date {

@@ -1,5 +1,5 @@
 // Testo del resoconto per il tutor, pronto da copiare: un solo punto che raccoglie dati, impostazioni e versione.
-import { REPORT_TIME_ZONE, buildDailyReport } from '../core/dailyReport';
+import { buildDailyReport } from '../core/dailyReport';
 import { reportMarkdown } from '../core/dailyReportMarkdown';
 import type { DataServices } from '../data';
 import { getAppInfo } from './appInfo';
@@ -21,7 +21,8 @@ export async function prepareReport(
       { ...data, syntheticVoice },
       {
         date,
-        timeZone: REPORT_TIME_ZONE,
+        // Lo stesso confine di giorno del resto dell'app: quello del dispositivo.
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         now: new Date(),
         app: { version, commit },
         settings,
