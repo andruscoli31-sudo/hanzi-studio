@@ -1,6 +1,13 @@
 // Test della scelta della voce: mandarino e non cantonese, codici lingua diversi, voce preferita, nessuna voce.
 import { describe, expect, it } from 'vitest';
-import { isMandarin, mandarinVoices, pickVoice, voicePlatform } from './voices';
+import {
+  isMandarin,
+  mandarinVoices,
+  pickVoice,
+  speechChunks,
+  speechMethods,
+  voicePlatform,
+} from './voices';
 
 const v = (name: string, lang: string, localService = true) => ({
   name,
@@ -38,5 +45,39 @@ describe('voci cinesi', () => {
     expect(voicePlatform('Mozilla/5.0 (Linux; Android 14)')).toBe('android');
     expect(voicePlatform('Mozilla/5.0 (Macintosh; Intel Mac OS X)', 5)).toBe('ios');
     expect(voicePlatform('Mozilla/5.0 (Macintosh; Intel Mac OS X)')).toBe('mac');
+  });
+});
+
+describe('modi di chiedere la voce', () => {
+  const list = [v('A', 'zh_CN'), v('B', 'zh-TW'), v('C', 'zh-HK')];
+
+  it('voce migliore, poi solo la lingua, poi le altre; mai il cantonese', () => {
+    expect(speechMethods(list, '')).toEqual([
+      { voice: 'A', lang: 'zh-CN' },
+      { voice: null, lang: 'zh-CN' },
+      { voice: 'B', lang: 'zh-TW' },
+    ]);
+    expect(speechMethods(list, 'B')[0].voice).toBe('B');
+  });
+
+  it('senza elenco prova lo stesso con la lingua', () => {
+    expect(speechMethods([], '')).toEqual([{ voice: null, lang: 'zh-CN' }]);
+  });
+
+  it('comincia dal modo che ha già funzionato, se la voce c’è ancora', () => {
+    const onlyLang = { voice: null, lang: 'zh-CN' };
+    expect(speechMethods(list, '', onlyLang)).toHaveLength(3);
+    expect(speechMethods(list, '', onlyLang)[0]).toEqual(onlyLang);
+    expect(speechMethods(list, '', { voice: 'Z', lang: 'zh-CN' })[0].voice).toBe('A');
+  });
+
+  it('divide un testo lungo in frasi, senza pezzi di sola punteggiatura', () => {
+    expect(speechChunks('你好。他说：“走吧！”\n再见')).toEqual([
+      '你好。',
+      '他说：“走吧！”',
+      '再见',
+    ]);
+    expect(speechChunks('书')).toEqual(['书']);
+    expect(speechChunks('……')).toEqual([]);
   });
 });

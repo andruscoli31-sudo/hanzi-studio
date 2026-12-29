@@ -6,8 +6,10 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.11.0',
+  version: '0.11.1',
   it: [
+    'Voce del telefono più affidabile: se un modo non suona, l’app ne prova altri. In Impostazioni → Audio c’è «Prova la voce».',
+    'La «Riproduzione automatica» ora funziona in tutte le modalità di ripasso.',
     'Testi dalla tua AI: copi le istruzioni, incolli la risposta e la lettura entra nella sessione, con pinyin, traduzione e domande.',
     'Punti e dinastie: ogni giorno si parte dagli Shang e si sale fino ai Tang e oltre. Sfide della settimana e traguardi. Si possono nascondere dalle Impostazioni.',
     'Ascolto anche senza audio importato, con la voce cinese del telefono.',
@@ -15,6 +17,8 @@ export const RELEASE_NOTES: ReleaseNotes = {
     'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
+    'More reliable phone voice: if one way is silent, the app tries others. Settings → Audio now has “Test the voice”.',
+    'Autoplay now works in every review mode.',
     'Texts from your AI: copy the instructions, paste the answer and the reading joins your session, with pinyin, translation and questions.',
     'Points and dynasties: each day starts with the Shang and climbs to the Tang and beyond. Weekly challenges and milestones. You can hide them in Settings.',
     'Listening works without imported audio too, using your phone’s Chinese voice.',

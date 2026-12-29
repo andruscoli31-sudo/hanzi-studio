@@ -2,9 +2,16 @@
 import { useTranslation } from 'react-i18next';
 import { voicePlatform } from '../core/voices';
 import { useVoiceStatus } from './speech';
-import { SyntheticVoiceButton } from './SyntheticVoiceButton';
+import { VoiceCheck } from './VoiceCheck';
 
-export function VoiceHelp({ whenReady = false }: { whenReady?: boolean }) {
+export function VoiceHelp({
+  whenReady = false,
+  withCheck = true,
+}: {
+  whenReady?: boolean;
+  /** Falso dove la prova della voce c'è già accanto. */
+  withCheck?: boolean;
+}) {
   const { t } = useTranslation();
   const status = useVoiceStatus();
   if (status === 'loading' || (status === 'ready' && !whenReady)) return null;
@@ -12,7 +19,7 @@ export function VoiceHelp({ whenReady = false }: { whenReady?: boolean }) {
     return (
       <div className="voice-help" data-testid="voice-ready">
         <p>{t('voice.readyText')}</p>
-        <SyntheticVoiceButton text="你好，我们开始吧。" />
+        <VoiceCheck />
       </div>
     );
   const steps = t(
@@ -24,6 +31,10 @@ export function VoiceHelp({ whenReady = false }: { whenReady?: boolean }) {
       <p>
         <strong>{t('voice.missingTitle')}</strong> {t('voice.missingText')}
       </p>
+      {/* Alcuni telefoni hanno la voce ma non la elencano: si può provare lo stesso. */}
+      <p>{t('voice.tryAnyway')}</p>
+      {withCheck && <VoiceCheck />}
+      <p>{t('voice.installIntro')}</p>
       <ol>
         {steps.map((s) => (
           <li key={s}>{s}</li>

@@ -26,7 +26,10 @@ Riferimento: specifica, sezione «Ascolto e fonologia». Versione 0.7.2.
   - **Fonte salvata** in ogni risposta (`audioSource`: `imported` o `tts`): il resoconto le conta separate.
   - **Scelta della voce** (`src/core/voices.ts`, `src/app/speech.ts`): solo mandarino, mai cantonese; prima la Cina continentale e le voci offline; la voce scelta in Impostazioni vale se c'è ancora. L'elenco si aspetta fino a 1,5 secondi perché su molti telefoni arriva in ritardo.
   - **Se la voce manca** l'app lo dice, spiega come installarla sul sistema in uso e non propone l'ascolto.
-  - **Nessun suono prima di un tocco**: la prima carta aspetta «Ascolta»; dopo il primo suono le altre partono da sole. Velocità da 0,5 a 1,2 e pulsante «Più lento».
+  - **Più modi di chiedere la voce** (`speechMethods`): voce migliore, sola lingua `zh-CN`, altre voci. Se il suono non parte entro 3 secondi si passa al successivo. «Prova la voce» (`VoiceCheck`) chiede all'utente se ha sentito e salva il modo in localStorage (`hanzi-studio.voce`, solo su questo dispositivo): un modo confermato basta per proporre l'ascolto anche se il telefono non elenca voci.
+  - **Mai `cancel` a vuoto**, e una pausa di 120 ms dopo uno vero: su alcuni Android altrimenti si perde la frase che segue.
+  - **Riproduzione automatica** (`ui.settings.autoplay`): in ogni modalità; sul fronte solo nel riconoscimento, altrimenti sul retro, per non svelare la risposta.
+  - **Nessun suono prima di un tocco**: se il browser lo permette (la sessione si è aperta con un tocco) anche la prima carta suona da sola; altrimenti aspetta «Ascolta». Velocità da 0,5 a 1,2 e pulsante «Più lento».
   - **Niente valanga**: le parole già studiate cominciano l'ascolto 5 al giorno (20 in una sessione di solo ascolto), e solo nei posti che le scadute lasciano liberi (`LISTENING_INTRO_PER_DAY` in `src/core/studyQueue.ts`). Una parola mai vista non comincia mai dalla voce sintetica.
   - **Omofoni** (他, 她): nella scelta non compaiono insieme e nel dettato di una parola valgono entrambi.
   - Si può spegnere: Impostazioni → «Ascolto con la voce sintetica» (`srs.listeningVoice`).

@@ -10,6 +10,7 @@ import type { Exercise, ExerciseOption } from '../../core/exercises';
 import { charPinyinMap } from '../../core/handwriting';
 import type { WritingOutcome } from '../../core/handwriting';
 import type { ProductionOutcome, ProductionVerdict } from '../../core/production';
+import { settingStorageKey } from '../../core/settingsRegistry';
 import { isTapMove, swipeRating } from '../../core/gesture';
 import { isFlipKey, isUndoKey, ratingFromKey } from '../../core/studyKeys';
 import type {
@@ -197,6 +198,14 @@ export function StudyRunner({
     message: string;
   } | null>(null);
   const [startedAt] = useState(() => Date.now());
+  /** Riproduzione automatica della parola, dalle impostazioni dell'audio. */
+  const [autoPlay, setAutoPlay] = useState('off');
+  useEffect(() => {
+    void repo
+      .getSetting<string>(settingStorageKey('autoplay'))
+      .then((v) => setAutoPlay(v ?? 'off'))
+      .catch(() => undefined);
+  }, [repo]);
   const [elapsedMs, setElapsedMs] = useState(0);
 
   const history = useRef<HistoryEntry[]>([]);
@@ -1043,6 +1052,7 @@ export function StudyRunner({
             </div>
           ) : exercise ? (
             <ExerciseCard
+              autoPlay={autoPlay}
               exercise={exercise}
               phase={phase}
               onReveal={reveal}

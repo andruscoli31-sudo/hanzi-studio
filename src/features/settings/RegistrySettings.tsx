@@ -4,7 +4,8 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSettingsValues } from '../../app/useSettingsValues';
-import { setPreferredVoice, speakSynthetic, useVoiceStatus } from '../../app/speech';
+import { setPreferredVoice, rememberMethod, useVoiceStatus } from '../../app/speech';
+import { VoiceCheck } from '../../app/VoiceCheck';
 import { VoiceHelp } from '../../app/VoiceHelp';
 import { mandarinVoices } from '../../core/voices';
 import { SETTINGS, SETTING_SECTIONS } from '../../core/settingsRegistry';
@@ -451,6 +452,8 @@ function VoiceControl({
         value={value}
         onChange={(e) => {
           setPreferredVoice(e.target.value);
+          // Una scelta nuova vale più del modo trovato prima.
+          rememberMethod(null);
           onChange(e.target.value);
         }}
         aria-label={t('settings.v.voiceLabel')}
@@ -462,14 +465,8 @@ function VoiceControl({
           </option>
         ))}
       </select>
-      <VoiceHelp />
-      <button
-        type="button"
-        className="button button--secondary"
-        onClick={() => speakSynthetic('我爱中国')}
-      >
-        ▶ {t('settings.v.tryVoice')}
-      </button>
+      <VoiceHelp withCheck={false} />
+      <VoiceCheck />
     </div>
   );
 }

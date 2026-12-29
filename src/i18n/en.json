@@ -321,7 +321,7 @@
       },
       "autoplay": {
         "l": "Automatic playback",
-        "h": "Says the word by itself when the chosen face appears. The Listening version always speaks on the front."
+        "h": "Says the word by itself when the chosen side appears. If the front would give the answer away, you hear it on the back. The Listening version always speaks on the front."
       },
       "gest_lb": {
         "l": "Gesture: drag towards bottom left",
@@ -520,7 +520,6 @@
       "recommended": "recommended: {{value}}",
       "resetSection": "Restore recommended",
       "search": "Search settings…",
-      "tryVoice": "Try the voice",
       "voiceLabel": "Device voice",
       "profiles": {
         "custom": "custom",
@@ -2235,10 +2234,10 @@
     "disclaimer": "Synthetic voice from the device: it is not a recording.",
     "slower": "Slower",
     "blocked": "The browser is waiting for a tap: press “Listen”.",
-    "failed": "The voice did not start. Check the volume and try again; if it still doesn’t, skip the card.",
+    "failed": "The voice did not start. Go to Settings, Audio, and press “Test the voice”.",
     "readyText": "The device has a Chinese voice. A few new words to listen to come in each day; due reviews always come first.",
-    "missingTitle": "The Chinese voice is missing.",
-    "missingText": "This device has no voice that reads Mandarin. Until it does, listening exercises only use audio you import. To add one:",
+    "missingTitle": "The device does not report a Chinese voice.",
+    "missingText": "Until one is found, listening exercises only use audio you imported.",
     "install": {
       "android": [
         "Open the phone Settings and search for “text-to-speech”.",
@@ -2265,7 +2264,40 @@
         "In your system settings, search for “text-to-speech” and add a Chinese (Mandarin) voice.",
         "Reopen the browser."
       ]
-    }
+    },
+    "check": {
+      "start": "Test the voice",
+      "ask": "Did you hear it?",
+      "attempt": "Try {{n}} of {{total}}",
+      "yes": "Yes, I heard it",
+      "no": "No, try another way",
+      "heard": "Great: from now on the app uses this way on this device.",
+      "none": "Nothing worked. Check these things, then try again:",
+      "again": "Try again",
+      "copy": "Copy the details",
+      "copied": "Copied",
+      "details": "Technical details",
+      "unsupported": "This browser has no synthetic voice. Open the app in Chrome (Android) or Safari (iPhone).",
+      "tips": {
+        "android": [
+          "Turn up the media volume: press the volume key during the test, then look at the bar with the music note.",
+          "Open the phone’s Settings, search for “text-to-speech” and open “Text-to-speech output”. The preferred engine must be the one where you downloaded Chinese: usually “Speech Services by Google”.",
+          "On the same page choose “Chinese (China)” and press “Play”: if you hear nothing there, the problem is in the phone, not in the app.",
+          "Close Hanzi Studio completely and open it again. Use Chrome."
+        ],
+        "ios": [
+          "Check silent mode: with it on, the voice may not be heard.",
+          "Turn up the volume during the test.",
+          "Open Settings, Accessibility, “Read & Speak” (or “Spoken Content”), Voices, Chinese: the downloaded voice must be “Chinese (China mainland)”.",
+          "Close Hanzi Studio completely and open it again."
+        ],
+        "mac": ["Check the volume and the audio output.", "Reopen the browser."],
+        "windows": ["Check the volume and the audio output.", "Reopen the browser."],
+        "other": ["Check the volume.", "Reopen the browser."]
+      }
+    },
+    "tryAnyway": "If you already downloaded it, test it anyway: some phones have the voice but do not tell the app.",
+    "installIntro": "To add it:"
   },
   "selection": {
     "addDraft": "Add to drafts",
