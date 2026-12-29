@@ -54,6 +54,10 @@ export const DYNASTY_CARDS: Record<DynastyId, DynastyCard> = {
     sources: [
       wiki('Shang dynasty', 'Shang_dynasty'),
       wiki('Oracle bone script', 'Oracle_bone_script'),
+      wiki(
+        'Xia–Shang–Zhou Chronology Project',
+        'Xia%E2%80%93Shang%E2%80%93Zhou_Chronology_Project',
+      ),
     ],
   },
   zhou: {
@@ -91,6 +95,7 @@ export const DYNASTY_CARDS: Record<DynastyId, DynastyCard> = {
     sources: [
       wiki('Zhou dynasty', 'Zhou_dynasty'),
       wiki('Mandate of Heaven', 'Mandate_of_Heaven'),
+      wiki('Battle of Muye', 'Battle_of_Muye'),
     ],
   },
   qin: {
@@ -128,6 +133,10 @@ export const DYNASTY_CARDS: Record<DynastyId, DynastyCard> = {
     sources: [
       wiki('Qin dynasty', 'Qin_dynasty'),
       wiki('Terracotta Army', 'Terracotta_Army'),
+      {
+        title: 'The Met, Qin Dynasty',
+        url: 'https://www.metmuseum.org/essays/qin-dynasty-221-206-b-c',
+      },
     ],
   },
   han: {
@@ -137,8 +146,8 @@ export const DYNASTY_CARDS: Record<DynastyId, DynastyCard> = {
       en: 'Four centuries that gave their name to the language and its characters: 汉语 (Hànyǔ) and 汉字 (Hànzì). Zhāng Qiān’s embassies to the west opened contacts along what we now call the Silk Road.\nSīmǎ Qiān wrote the Records of the Grand Historian and, in 105 CE, Cài Lún presented the court with an improved way of making paper.',
     },
     debate: {
-      it: 'Alcuni fanno partire gli Han dal 206 a.C., quando Liú Bāng divenne re di Han; nel 202 a.C. fu proclamato imperatore. Dal 9 al 23 d.C. governò Wáng Mǎng con la dinastia Xin.',
-      en: 'Some date the Han from 206 BCE, when Liú Bāng became king of Han; he was proclaimed emperor in 202 BCE. From 9 to 23 CE Wáng Mǎng ruled as the Xin dynasty.',
+      it: 'Alcuni fanno partire gli Han dal 206 a.C., quando Liú Bāng divenne re di Han; nel 202 a.C. fu proclamato imperatore. Dal 9 al 23 d.C. governò Wáng Mǎng con la dinastia Xin. Quanto alla carta, gli scavi ne hanno trovata di più antica di Cài Lún.',
+      en: 'Some date the Han from 206 BCE, when Liú Bāng became king of Han; he was proclaimed emperor in 202 BCE. From 9 to 23 CE Wáng Mǎng ruled as the Xin dynasty. As for paper, excavations have found some older than Cài Lún.',
     },
     terms: [
       {
@@ -162,7 +171,14 @@ export const DYNASTY_CARDS: Record<DynastyId, DynastyCard> = {
       it: 'Nel disegno: uno specchio di bronzo 规矩镜 (guījǔjìng) e le nuvole a volute delle lacche.',
       en: 'In the drawing: a 规矩镜 (guījǔjìng) bronze mirror and the scrolling clouds of lacquerware.',
     },
-    sources: [wiki('Han dynasty', 'Han_dynasty'), wiki('Cai Lun', 'Cai_Lun')],
+    sources: [
+      wiki('Han dynasty', 'Han_dynasty'),
+      wiki('Cai Lun', 'Cai_Lun'),
+      {
+        title: 'The Met, Han Dynasty',
+        url: 'https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d',
+      },
+    ],
   },
   sui: {
     years: { it: '581–618', en: '581–618' },
@@ -200,6 +216,10 @@ export const DYNASTY_CARDS: Record<DynastyId, DynastyCard> = {
       wiki('Sui dynasty', 'Sui_dynasty'),
       wiki('Anji Bridge', 'Anji_Bridge'),
       wiki('Imperial examination', 'Imperial_examination'),
+      {
+        title: 'The Met, China 500–1000',
+        url: 'https://www.metmuseum.org/toah/ht/06/eac',
+      },
     ],
   },
   tang: {
@@ -334,6 +354,10 @@ export const DYNASTY_CARDS: Record<DynastyId, DynastyCard> = {
       wiki('Ming dynasty', 'Ming_dynasty'),
       wiki('Forbidden City', 'Forbidden_City'),
       wiki('Ming treasure voyages', 'Ming_treasure_voyages'),
+      {
+        title: 'National Geographic, Zheng He',
+        url: 'https://www.nationalgeographic.com/history/history-magazine/article/china-zheng-he-naval-explorer-sailed-treasure-fleet-east-africa',
+      },
     ],
   },
   qing: {

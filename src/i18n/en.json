@@ -2743,7 +2743,14 @@
     "locked_one": "The history card opens when you get here: it takes {{count}} point in a day.",
     "locked_other": "The history card opens when you get here: it takes {{count}} points in a day.",
     "toNext_one": "{{count}} to {{char}} {{pinyin}}",
-    "toNext_other": "{{count}} to {{char}} {{pinyin}}"
+    "toNext_other": "{{count}} to {{char}} {{pinyin}}",
+    "intro": "Every day starts again from the Shang. Reach your goal and you get to the Tang.",
+    "collection": "Your collection",
+    "collected": "Dynasties reached",
+    "best": "Best day",
+    "reached": "Today’s new dynasty: {{char}} {{pinyin}}.",
+    "read": "Read its card",
+    "how": "How points work"
   },
   "points": {
     "chart": "Points per day",
@@ -2992,5 +2999,60 @@
     "answers_other": "My answers to the content ({{count}})",
     "note": "My note for the tutor",
     "placeholder": "How did it go? What would you like tomorrow?"
+  },
+  "challenges": {
+    "title": "This week’s challenges",
+    "until": "Until Sunday {{date}}. If you skip a week, you simply start again.",
+    "done": "Done",
+    "reading": {
+      "title_one": "Finish {{count}} text or dialogue",
+      "title_other": "Finish {{count}} texts or dialogues",
+      "hint": "Questions included."
+    },
+    "writing": {
+      "title_one": "Handwrite {{count}} word",
+      "title_other": "Handwrite {{count}} words",
+      "hint": "A wrong stroke still counts."
+    },
+    "hard": {
+      "title_one": "Win back {{count}} hard word",
+      "title_other": "Win back {{count}} hard words",
+      "hint": "Remember them with “Good” or “Easy”."
+    },
+    "goalDays": {
+      "title_one": "Reach the Tang on {{count}} day",
+      "title_other": "Reach the Tang on {{count}} days",
+      "hint": "The daily points goal."
+    },
+    "recall": {
+      "title_one": "Answer {{count}} recall card",
+      "title_other": "Answer {{count}} recall cards",
+      "hint": "From meaning to characters: every answer counts."
+    },
+    "grammar": {
+      "title_one": "Do {{count}} grammar exercise",
+      "title_other": "Do {{count}} grammar exercises",
+      "hint": "A formula prepared by the AI counts too."
+    },
+    "listening": {
+      "title_one": "Practise {{count}} word by ear",
+      "title_other": "Practise {{count}} words by ear",
+      "hint": "Multiple choice or dictation."
+    },
+    "production": {
+      "title_one": "Write {{count}} sentence",
+      "title_other": "Write {{count}} sentences",
+      "hint": "With the words you are studying."
+    }
+  },
+  "milestones": {
+    "title": "Consolidated words",
+    "now_one": "You have {{count}} now.",
+    "now_other": "You have {{count}} now.",
+    "missing_one": "{{count}} more to reach {{next}}.",
+    "missing_other": "{{count}} more to reach {{next}}.",
+    "nextLabel": "next",
+    "word": "words",
+    "hint": "A word is consolidated when its average stability is at least 7 days. The number can go down; milestones you reach stay."
   }
 }

@@ -11,6 +11,7 @@ import { TodayPage } from '../features/today';
 import { BrainPage } from '../features/brain/BrainPage';
 import { ActivityPage } from '../features/activities/ActivityPage';
 import { AddContentPage } from '../features/activities/AddContentPage';
+import { DynastiesPage } from '../features/points/DynastiesPage';
 import { PointsPage } from '../features/points/PointsPage';
 import { ContentsPage } from '../features/activities/ContentsPage';
 import { MaterialsPage } from '../features/materials/MaterialsPage';
@@ -90,6 +91,7 @@ export function App() {
                   <Route path="brain" element={<BrainPage />} />
                   <Route path="brain/importa" element={<AddContentPage />} />
                   <Route path="attivita/:id" element={<ActivityPage />} />
+                  <Route path="dinastie" element={<DynastiesPage />} />
                   <Route path="punti" element={<PointsPage />} />
                   <Route path="contenuti" element={<ContentsPage />} />
                   <Route path="contenuti/aggiungi" element={<AddContentPage />} />

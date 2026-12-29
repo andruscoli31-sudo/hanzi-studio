@@ -1,3 +1,9 @@
+## Non rilasciato — Dinastie, sfide e traguardi
+
+- Pagina `/dinastie`: ogni giorno si parte dagli Shang e si sale con i punti fino ai Tang (obiettivo) e oltre. Dieci dinastie con colori, motivo e sagoma originali e una scheda storica con fonti e datazioni discusse (`docs/dinastie.md`).
+- Collezione permanente, giorno migliore e dinastia appena raggiunta a fine sessione. I giorni di studio di prima contano.
+- Tre sfide a settimana calibrate sulle ultime quattro; traguardi sulle parole consolidate, che restano anche se il numero scende.
+
 ## Non rilasciato — Resoconto per il tutor, versione 2
 
 - Parole sbagliate, coppie confuse, risposte ai contenuti dell'AI, punti del giorno e una nota libera (`schemaVersion: 2`).

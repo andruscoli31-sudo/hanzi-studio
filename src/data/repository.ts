@@ -172,6 +172,8 @@ export interface PointsHistory extends PointsToday {
   /** Punti per giorno: ricalcolati nelle ultime settimane, salvati per i giorni più vecchi. */
   byDay: Map<string, number>;
   days: DayRecord[];
+  /** Tutte le risposte con i loro punti, nelle ultime settimane. */
+  history: Scored[];
   /** Parole consolidate adesso. */
   consolidated: number;
 }

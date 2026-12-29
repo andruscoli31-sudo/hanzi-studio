@@ -5,5 +5,5 @@ import { usePointsToday } from './usePoints';
 export function HomePoints() {
   const points = usePointsToday();
   if (!points) return null;
-  return <PointsStrip points={points.total} goal={points.goal} to="/punti" />;
+  return <PointsStrip points={points.total} goal={points.goal} to="/dinastie" />;
 }
