@@ -1,13 +1,9 @@
 // Home: serie di giorni, obiettivi del giorno (nuove parole, ripassi, scrittura) e avanzamento dell'anello.
+import { dayKey } from './day';
 import { startOfLocalDay } from './studyQueue';
 
 export const SETTING_WRITING_GOAL = 'goals.writingPerDay';
 export const WRITING_GOAL = { min: 0, max: 200, default: 10 } as const;
-
-/** Chiave del giorno locale, per contare i giorni distinti senza fusi orari di mezzo. */
-export function localDayKey(d: Date): string {
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
-}
 
 /**
  * Giorni di fila con almeno una risposta. Se oggi non c'è ancora nulla la serie non si è rotta: si conta
@@ -17,12 +13,12 @@ export function streakDays(timestamps: readonly string[], now: Date): number {
   const days = new Set<string>();
   for (const ts of timestamps) {
     const d = new Date(ts);
-    if (!Number.isNaN(d.getTime())) days.add(localDayKey(d));
+    if (!Number.isNaN(d.getTime())) days.add(dayKey(d));
   }
   const cursor = startOfLocalDay(now);
-  if (!days.has(localDayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
+  if (!days.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);
   let count = 0;
-  while (days.has(localDayKey(cursor))) {
+  while (days.has(dayKey(cursor))) {
     count++;
     cursor.setDate(cursor.getDate() - 1);
   }

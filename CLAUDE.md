@@ -119,6 +119,7 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 ## Punti e dinastie (da rispettare)
 
 - **Strumento parallelo**: i punti sono ammessi, ma non modificano mai FSRS o la padronanza, non sostituiscono le statistiche e si possono nascondere dalle impostazioni.
+- **Calcolati, non accumulati** (`docs/punti.md`): i punti vengono dalle risposte registrate (`scoreAnswers`); nella tabella `days` si salva solo ciò che dopo non si ricostruisce (scadute a inizio giornata, obiettivo, punti dei giorni chiusi).
 - **Si azzerano ogni giorno**, senza perdite, colpe o punizioni; resta la collezione delle dinastie. Valori e regole in un solo file (`src/core/points.ts`); scala in `src/core/dynasties.ts`.
 - **Disegni originali** in `src/features/points/dynastyArt.tsx`, colori fissi nei due temi in `src/styles/dinastie.css`; fatti storici con fonte in `dynastyCards.ts`.
 

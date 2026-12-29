@@ -25,6 +25,7 @@ import type { SearchParams } from '../core/search';
 import type {
   ActivityAnswer,
   ActivityProgress,
+  DayRecord,
   SelfGrade,
   ShelvedActivity,
 } from '../core/activities';
@@ -39,6 +40,7 @@ import type { GrammarOutcome, GrammarReview, GrammarState } from '../core/gramma
 import type { ExternalWord, LemmaRelation, SavedRelationKind } from '../core/model';
 import type { SeedPair } from '../core/relationSeed';
 import type { StudyData } from '../core/studyQueue';
+import type { Scored } from '../core/points';
 import type { HomeProgress } from '../core/homeProgress';
 import type { HskAutoAddSummary } from '../core/hskAuto';
 import type { DraftChange } from '../core/drafts';
@@ -147,11 +149,31 @@ export interface ReviewInput {
   audioSource?: AudioSource;
   /** Parola dell'archivio scritta al posto di quella giusta. */
   confusedWith?: string;
+  /** Codice del giro di accoppiamento. */
+  roundId?: string;
   /**
    * Ripasso infinito con «aggiorna lo stato» attivo: la risposta aggiorna lo stato come le altre e,
    * nella stessa transazione, scrive anche l'evento `review.extra` (così si conta tra le extra).
    */
   extra?: boolean;
+}
+
+export interface PointsToday {
+  shown: boolean;
+  goal: number;
+  day: string;
+  dueAtStart: number | null;
+  scored: Scored[];
+  /** Non scende sotto i punti già salvati, se lo storico è stato azzerato. */
+  total: number;
+}
+
+export interface PointsHistory extends PointsToday {
+  /** Punti per giorno: ricalcolati nelle ultime settimane, salvati per i giorni più vecchi. */
+  byDay: Map<string, number>;
+  days: DayRecord[];
+  /** Parole consolidate adesso. */
+  consolidated: number;
 }
 
 /** Una revisione extra registrata solo come evento (decisione A: lo stato SRS non cambia). */
@@ -344,6 +366,16 @@ export interface ArchiveRepository {
   setConfusion(reviewId: string, confusedWith: string | null): Promise<void>;
   /** Coppie di parole confuse, dalla più frequente. */
   confusionPairs(): Promise<ConfusionPair[]>;
+
+  // ---- punti del giorno ----
+  /** Apre la riga del giorno: scadute a inizio giornata, obiettivo, parole consolidate. Una volta sola al giorno. */
+  openDay(): Promise<DayRecord>;
+  setPointsGoal(goal: number): Promise<void>;
+  setPointsShown(shown: boolean): Promise<void>;
+  /** Punti di oggi, con ogni risposta che li ha dati. */
+  getPointsToday(): Promise<PointsToday>;
+  /** Punti degli ultimi giorni e righe salvate di tutti i giorni. */
+  loadPointsHistory(): Promise<PointsHistory>;
   /** Registra una risposta: aggiorna lo stato, scrive lo storico e l'evento nella stessa transazione. */
   recordReview(input: ReviewInput): Promise<ReviewResult>;
   /** Annulla una risposta (solo l'ultima della coppia): ripristina lo stato precedente e cancella la riga. */

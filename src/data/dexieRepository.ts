@@ -13,7 +13,7 @@ import type {
 } from '../core/activities';
 import { planActivities } from '../core/activityImport';
 import type { ActivityDraft, PlannedActivity } from '../core/activityImport';
-import { dayKey } from '../core/day';
+import { addDays, dayDate, dayKey } from '../core/day';
 import { contestedForm } from '../core/production';
 import { convertHsk2Levels } from '../core/hskModel';
 import { archiveToCsv, planCsvImport } from '../core/archiveCsv';
@@ -28,6 +28,17 @@ import { assignHsk, assignHskToLemmas, listPinyin } from '../core/hskList';
 import { SETTING_WRITING_GOAL, readWritingGoal, streakDays } from '../core/homeProgress';
 import type { DailyReportData, ExtraAnswer } from '../core/dailyReport';
 import type { HomeProgress } from '../core/homeProgress';
+import {
+  SETTING_POINTS_GOAL,
+  SETTING_POINTS_SHOW,
+  pointsByDay,
+  readPointsGoal,
+  scoreAnswers,
+  sumPoints,
+} from '../core/points';
+import type { Scored } from '../core/points';
+import { wordStateCounts } from '../core/statsBoxes';
+import type { DayRecord } from '../core/activities';
 import {
   HSK_AUTO_BATCH,
   HSK_AUTO_THRESHOLD,
@@ -146,6 +157,8 @@ import type {
   AddLemmaRelationInput,
   GrammarReviewInput,
   HskProgressItem,
+  PointsHistory,
+  PointsToday,
 } from './repository';
 import { AudioQuotaError } from './repository';
 
@@ -186,6 +199,9 @@ const DRAFT_TAG = 'da-completare';
 const SETTING_HSK_AUTO = 'hsk.autoAdd';
 const SETTING_HSK_AUTO_THRESHOLD = 'hsk.autoAddThreshold';
 const SETTING_HSK_AUTO_LAST = 'hsk.autoAdd.last';
+
+/** Settimane di risposte rilette per i punti; prima di così valgono i punti salvati. */
+const POINTS_HISTORY_DAYS = 42;
 
 export class DexieArchiveRepository implements ArchiveRepository {
   private cache: Cache | null = null;
@@ -1734,6 +1750,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
             ? { audioSource: input.audioSource }
             : {}),
           ...(input.confusedWith ? { confusedWith: input.confusedWith } : {}),
+          ...(input.roundId ? { roundId: input.roundId } : {}),
         };
         await db.srsStates.put(state);
         await db.reviews.add(review);
@@ -1909,6 +1926,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
           ...(input.listening ? { listening: input.listening } : {}),
           ...(input.audioSource ? { audioSource: input.audioSource } : {}),
           ...(input.confusedWith ? { confusedWith: input.confusedWith } : {}),
+          ...(input.roundId ? { roundId: input.roundId } : {}),
         });
         return ev.id;
       },
@@ -2005,6 +2023,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
       completedCount: 0,
       mode,
     };
+    await this.openDay();
     await this.db.sessions.add(session);
     this.notify();
     return session;
@@ -2062,6 +2081,201 @@ export class DexieArchiveRepository implements ArchiveRepository {
   /** Momenti delle risposte del ripasso infinito (eventi non annullati): contano per costanza e serie. */
   private async extraTimestamps(): Promise<string[]> {
     return (await this.extraSince('')).map((e) => e.createdAt);
+  }
+
+  // ---------- punti del giorno ----------
+
+  /** Risposte da un giorno in poi, pronte per il calcolo dei punti. */
+  private async scoredSince(from: string, days: readonly DayRecord[]): Promise<Scored[]> {
+    const db = this.db;
+    const start = startOfLocalDay(dayDate(from)).toISOString();
+    const [reviews, extra, grammarReviews, activities, cache] = await Promise.all([
+      db.reviews.where('answeredAt').aboveOrEqual(start).toArray(),
+      this.extraSince(start),
+      db.grammarReviews.toArray(),
+      this.listActivities(),
+      this.load(),
+    ]);
+    // Una parola è introdotta dalla sua prima risposta, se prima non aveva stati (per esempio importati).
+    const firsts = new Map<string, ReviewRecord>();
+    for (const r of reviews) {
+      if (r.previousState) continue;
+      const old = firsts.get(r.lemmaId);
+      if (!old || r.answeredAt < old.answeredAt) firsts.set(r.lemmaId, r);
+    }
+    const ids = [...firsts.keys()];
+    const [older, states] = await Promise.all([
+      db.reviews.where('lemmaId').anyOf(ids).toArray(),
+      db.srsStates.where('lemmaId').anyOf(ids).toArray(),
+    ]);
+    const known = new Set<string>();
+    for (const r of older)
+      if (r.answeredAt < firsts.get(r.lemmaId)!.answeredAt) known.add(r.lemmaId);
+    for (const s of states)
+      if (s.createdAt < firsts.get(s.lemmaId)!.answeredAt) known.add(s.lemmaId);
+
+    const words = new Map(cache.indexed.map((i) => [i.lemma.id, i.lemma.simplified]));
+    const dueOf = new Map(days.map((d) => [d.id, d.dueAtStart]));
+    type Extra = {
+      competency: Competency;
+      sessionId?: string | null;
+      reviewId?: string;
+      roundId?: string;
+      listening?: { kind?: string };
+    };
+    const extras = extra.map((e) => ({ e, p: e.payload as unknown as Extra }));
+    return scoreAnswers({
+      reviews,
+      extraReviewIds: new Set(extras.flatMap(({ p }) => p.reviewId ?? [])),
+      extra: extras
+        .filter(({ p }) => !p.reviewId)
+        .map(({ e, p }) => ({
+          at: e.createdAt,
+          lemmaId: e.entityId,
+          competency: p.competency,
+          sessionId: p.sessionId ?? null,
+          dictation: p.listening?.kind === 'dictation',
+          ...(p.roundId ? { roundId: p.roundId } : {}),
+        })),
+      grammarReviews: grammarReviews.filter((g) => g.answeredAt >= start),
+      activities: activities.filter((a) => (a.progress?.completedAt ?? '') >= start),
+      wordOf: (id) => words.get(id) ?? '',
+      introductions: new Set(
+        [...firsts.values()].filter((r) => !known.has(r.lemmaId)).map((r) => r.id),
+      ),
+      dueAtStart: (day) => dueOf.get(day) ?? null,
+    });
+  }
+
+  private openingDay: Promise<DayRecord> | null = null;
+
+  openDay(): Promise<DayRecord> {
+    // Le chiamate insieme (avvio e sessione) aspettano la stessa apertura.
+    this.openingDay ??= this.createDay().finally(() => {
+      this.openingDay = null;
+    });
+    return this.openingDay;
+  }
+
+  private async createDay(): Promise<DayRecord> {
+    const db = this.db;
+    const now = this.now();
+    const id = dayKey(now);
+    const found = await db.days.get(id);
+    if (found) return found;
+    await this.savePoints(id);
+    const cache = await this.load();
+    const active = new Set(
+      cache.indexed.filter((i) => !i.lemma.archived).map((i) => i.lemma.id),
+    );
+    const nowIso = now.toISOString();
+    const [states, today, goal] = await Promise.all([
+      db.srsStates.toArray(),
+      db.reviews
+        .where('answeredAt')
+        .aboveOrEqual(startOfLocalDay(now).toISOString())
+        .toArray(),
+      this.getSetting(SETTING_POINTS_GOAL),
+    ]);
+    // Se oggi si è già risposto (app appena aggiornata, altro dispositivo) quelle carte erano scadute stamattina.
+    const answered = new Set(
+      today
+        .filter((r) => r.previousState && r.previousState.due <= r.answeredAt)
+        .map((r) => `${r.lemmaId}|${r.competency}`),
+    );
+    const due = new Set(
+      states
+        .filter((s) => active.has(s.lemmaId) && s.due <= nowIso)
+        .map((s) => `${s.lemmaId}|${s.competency}`),
+    );
+    const day: DayRecord = {
+      id,
+      dueAtStart: new Set([...answered, ...due]).size,
+      goal: readPointsGoal(goal),
+      points: null,
+      consolidated: wordStateCounts(
+        cache.indexed.map((i) => i.lemma),
+        states,
+      ).known,
+      createdAt: nowIso,
+      updatedAt: nowIso,
+    };
+    await db.days.put(day);
+    this.notify();
+    return day;
+  }
+
+  /** Salva i punti dei giorni già aperti e non ancora chiusi (fino a `before` escluso), prima che lo storico possa mancare. */
+  private async savePoints(before: string): Promise<void> {
+    const days = await this.db.days.toArray();
+    const open = days.filter((d) => d.points === null && d.id < before);
+    if (!open.length) return;
+    const totals = pointsByDay(
+      await this.scoredSince(open.map((d) => d.id).sort()[0], days),
+    );
+    await this.db.days.bulkPut(
+      open.map((d) => ({ ...d, points: totals.get(d.id) ?? 0, updatedAt: this.iso() })),
+    );
+  }
+
+  async setPointsGoal(goal: number): Promise<void> {
+    const value = readPointsGoal(goal);
+    await this.setSetting(SETTING_POINTS_GOAL, value);
+    const day = await this.openDay();
+    await this.db.days.update(day.id, { goal: value, updatedAt: this.iso() });
+    this.notify();
+  }
+
+  async setPointsShown(shown: boolean): Promise<void> {
+    await this.setSetting(SETTING_POINTS_SHOW, shown);
+    this.notify();
+  }
+
+  private async pointsFrom(from: string) {
+    const day = dayKey(this.now());
+    const [days, goal, shown] = await Promise.all([
+      this.db.days.toArray(),
+      this.getSetting(SETTING_POINTS_GOAL),
+      this.getSetting(SETTING_POINTS_SHOW),
+    ]);
+    const all = await this.scoredSince(from, days);
+    const scored = all.filter((s) => s.day === day);
+    const today = days.find((d) => d.id === day);
+    return {
+      all,
+      days: days.sort((a, b) => a.id.localeCompare(b.id)),
+      today: {
+        shown: shown !== false,
+        goal: today?.goal ?? readPointsGoal(goal),
+        day,
+        dueAtStart: today?.dueAtStart ?? null,
+        scored,
+        total: Math.max(sumPoints(scored).total, today?.points ?? 0),
+      },
+    };
+  }
+
+  async getPointsToday(): Promise<PointsToday> {
+    return (await this.pointsFrom(dayKey(this.now()))).today;
+  }
+
+  async loadPointsHistory(): Promise<PointsHistory> {
+    const [{ all, days, today }, cache, states] = await Promise.all([
+      this.pointsFrom(addDays(dayKey(this.now()), 1 - POINTS_HISTORY_DAYS)),
+      this.load(),
+      this.db.srsStates.toArray(),
+    ]);
+    const byDay = pointsByDay(all);
+    for (const d of days) byDay.set(d.id, Math.max(byDay.get(d.id) ?? 0, d.points ?? 0));
+    return {
+      ...today,
+      byDay,
+      days,
+      consolidated: wordStateCounts(
+        cache.indexed.map((i) => i.lemma),
+        states,
+      ).known,
+    };
   }
 
   async loadStatsData(now: Date = this.now()): Promise<StatsData> {
@@ -2148,6 +2362,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
 
   async resetSrs(): Promise<{ states: number; reviews: number }> {
     await this.getDeviceId();
+    // I punti si calcolano dalle risposte, che qui spariscono: prima si salvano, anche quelli di oggi.
+    await this.openDay();
+    await this.savePoints(addDays(dayKey(this.now()), 1));
     const db = this.db;
     const counts = await db.transaction(
       'rw',

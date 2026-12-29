@@ -533,6 +533,7 @@ export function StudyRunner({
       committedFor.current = keyRef.current;
       const group = `${keyRef.current}|${Date.now()}`;
       const competency = matchingCompetency(item.matching!.variant);
+      const roundId = crypto.randomUUID();
       for (const o of outcomes) {
         const entry: HistoryEntry = {
           group,
@@ -550,6 +551,7 @@ export function StudyRunner({
             rating: o.rating,
             responseMs,
             sessionId: session.id,
+            roundId,
           },
         };
         history.current.push(entry);
@@ -958,6 +960,7 @@ export function StudyRunner({
           onAgain={() => void writeChain.current.then(onRestart)}
           message={message}
           reviewedLemmaIds={reviewed}
+          sessionId={session.id}
         />
       </>
     );

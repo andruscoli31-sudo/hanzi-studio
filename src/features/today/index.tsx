@@ -11,6 +11,7 @@ import {
   SETTING_WRITING_GOAL,
 } from '../../core/homeProgress';
 import { TodayContent } from '../activities/TodayContent';
+import { HomePoints } from '../points/HomePoints';
 import { HomeOverview } from './HomeOverview';
 import { BlackHole } from './BlackHole';
 import { InteractiveCard } from '../bridge/InteractiveCard';
@@ -186,6 +187,7 @@ export function TodayPage() {
         </p>
       )}
 
+      <HomePoints />
       <TodayContent />
       {home && data && (
         <HomeOverview

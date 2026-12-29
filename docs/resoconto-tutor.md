@@ -12,7 +12,7 @@ Il resoconto contiene solo conteggi, impostazioni di studio e parole di studio c
 
 ## Definizioni
 
-- **Giorno**: da mezzanotte a mezzanotte in `Europe/Rome`, qualunque sia il fuso del dispositivo.
+- **Giorno**: da mezzanotte a mezzanotte nel fuso del dispositivo, scritto nei metadati.
 - **retention** = risposte con voto ≥ 2 ÷ totale. **quality** = risposte con voto ≥ 3 ÷ totale. La distribuzione dei voti 1–4 c'è sempre.
 - Sugli ultimi 7 e 30 giorni la percentuale compare solo con almeno 20 risposte.
 - **Ripasso infinito**: solo nella sua sezione, anche quando aggiorna gli stati.

@@ -637,7 +637,6 @@
   align-items: center;
   gap: 0 var(--space-3);
   padding: var(--space-3) 0;
-  border-block: 1.5px solid var(--color-rule);
   color: inherit;
   text-decoration: none;
 }

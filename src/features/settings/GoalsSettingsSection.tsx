@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
+import { PointsSettings } from '../points/PointsSettings';
 import {
   SETTING_WRITING_GOAL,
   WRITING_GOAL,
@@ -48,6 +49,7 @@ export function GoalsSettingsSection() {
       <p className="field__hint">{t('settings.goals.writingHint')}</p>
       <p className="field__hint">{t('settings.goals.newHint')}</p>
       <p className="field__hint">{t('settings.goals.reviewHint')}</p>
+      <PointsSettings />
     </fieldset>
   );
 }

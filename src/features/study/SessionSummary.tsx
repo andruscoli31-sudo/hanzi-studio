@@ -1,8 +1,9 @@
-// Fine sessione: solo conteggi (carte viste, risposte corrette, tempo), senza punteggi né giudizi.
+// Fine sessione: conteggi (carte viste, risposte corrette, tempo) e punti del giorno, senza giudizi.
 import { Link } from 'react-router-dom';
 import { BookOpen, Undo2 } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { useTranslation } from 'react-i18next';
+import { SessionPoints } from '../points/SessionPoints';
 import { ZhNote } from '../../app/ZhNote';
 
 export interface SummaryStats {
@@ -21,6 +22,7 @@ interface Props {
   message: string;
   /** Lemmi ripassati nella sessione: servono a proporre un testo breve (fase 7a). */
   reviewedLemmaIds?: string[];
+  sessionId?: string;
 }
 
 export function SessionSummary({
@@ -30,6 +32,7 @@ export function SessionSummary({
   onAgain,
   message,
   reviewedLemmaIds = [],
+  sessionId,
 }: Props) {
   const { t, i18n } = useTranslation();
   const ids = reviewedLemmaIds.join(',');
@@ -109,6 +112,7 @@ export function SessionSummary({
         </dl>
         <p className="muted small">{t('study.summary.correctHelp')}</p>
       </div>
+      <SessionPoints sessionId={sessionId} />
       {suggestion && (
         <div className="card summary-reading" data-testid="reading-suggestion">
           <h2>
