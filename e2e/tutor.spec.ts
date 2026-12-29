@@ -24,6 +24,10 @@ const cards = (page: Page) =>
 test('copio le istruzioni, incollo la risposta e trovo il testo all’inizio della sessione', async ({
   page,
 }) => {
+  // Di mattina: dalle 17 la Home invita a preparare il giorno dopo, con un altro testo.
+  const morning = new Date();
+  morning.setHours(10, 0, 0, 0);
+  await page.clock.install({ time: morning });
   await cards(page);
   await page.goto('/');
   await page.getByRole('link', { name: /Prepara un testo con la tua AI/ }).click();
