@@ -57,9 +57,7 @@ test('senza voce cinese lo dice e spiega come installarla', async ({ page }) => 
     withStates: { count: 3, competencies: ['recognition'], dueOffsetMs: 5 * 86_400_000 },
   });
   await page.goto('/allenamento/ascolto');
-  await expect(page.getByTestId('voice-missing')).toContainText(
-    'manca o non si sente',
-  );
+  await expect(page.getByTestId('voice-missing')).toContainText('manca o non si sente');
   await expect(
     page.getByTestId('voice-missing').getByRole('listitem').first(),
   ).toBeVisible();
