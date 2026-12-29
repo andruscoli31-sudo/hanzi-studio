@@ -6,6 +6,7 @@ import {
   pinyinNormalize,
   pinyinPlain,
   pinyinToNumeric,
+  syllablesByCharacter,
 } from './pinyin';
 
 describe('pinyinNormalize', () => {
@@ -175,5 +176,21 @@ describe('divisione in sillabe', () => {
     ['yìdiǎnr', 'yi4dian3r'],
   ])('%s → %s', (input, out) => {
     expect(pinyinToNumeric(input)).toBe(out);
+  });
+});
+
+describe('syllablesByCharacter', () => {
+  it('allinea una sillaba a ogni carattere, anche con ü, erhua e punteggiatura', () => {
+    expect(syllablesByCharacter('有点儿，女儿。', "yǒudiǎnr, nǚ'ér.")).toEqual([
+      'yǒu',
+      'diǎn',
+      'r',
+      'nǚ',
+      'ér',
+    ]);
+  });
+  it('rinuncia se i conti non tornano', () => {
+    expect(syllablesByCharacter('他三岁了', 'tā sān suì')).toBeNull();
+    expect(syllablesByCharacter('abc', 'tā')).toBeNull();
   });
 });

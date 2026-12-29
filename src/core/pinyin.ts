@@ -310,3 +310,68 @@ export function pinyinMatcher(
   }
   return (_numeric, plain) => plain.includes(plainQuery);
 }
+
+/** Pezzo del testo originale: una sillaba con il suo tono, oppure un separatore. */
+export interface PinyinPiece {
+  text: string;
+  tone: number | null;
+  /** Falso per spazi, punteggiatura e apostrofi. */
+  syllable: boolean;
+}
+
+/** Lettera senza segni e in minuscolo, con ü come v (come nel pinyin numerico). */
+const plainChar = (c: string) =>
+  c
+    .normalize('NFD')
+    .toLowerCase()
+    .replace(/^u(?=.*\u0308)/, 'v')
+    .replace(/[\u0300-\u036f\d]/g, '');
+
+/**
+ * Divide il testo originale (con i segni) nelle sue sillabe, usando i token già letti dal parser.
+ * Se la corrispondenza non torna, restituisce null: il testo resta senza colori.
+ */
+function piecesOf(text: string, tokens: PinyinToken[]): PinyinPiece[] | null {
+  const out: PinyinPiece[] = [];
+  let pos = 0;
+  for (const token of tokens) {
+    if (token.kind === 'separator') {
+      const start = pos;
+      while (pos < text.length && !/[\p{L}\d]/u.test(text[pos]!)) pos += 1;
+      out.push({ text: text.slice(start, pos), tone: null, syllable: false });
+      if (pos === start && token.text.length > 0) return null;
+      continue;
+    }
+    const start = pos;
+    let plain = '';
+    while (plain.length < token.base.length) {
+      const ch = text[pos];
+      if (ch === undefined) return null;
+      pos += 1;
+      plain += plainChar(ch);
+    }
+    if (plain !== token.base) return null;
+    // Segni combinanti e cifre del tono subito dopo la sillaba.
+    while (pos < text.length && /[\u0300-\u036f\d]/.test(text[pos]!)) pos += 1;
+    out.push({ text: text.slice(start, pos), tone: token.tone, syllable: true });
+  }
+  if (pos !== text.length) return null;
+  return out;
+}
+
+/** Il testo in pinyin diviso nelle sue sillabe, con i segni di partenza; null se non si legge. */
+export function splitPinyin(text: string): PinyinPiece[] | null {
+  const parsed = parsePinyin(text);
+  return parsed.valid ? piecesOf(text, parsed.tokens) : null;
+}
+
+/**
+ * Una sillaba per ogni carattere cinese della frase, in ordine; null se i conti non tornano (frase con cifre o
+ * lettere lette in cinese, pinyin incompleto). L'erhua (diǎnr) è già divisa dal parser sui suoi due caratteri.
+ */
+export function syllablesByCharacter(zh: string, pinyin: string): string[] | null {
+  const han = zh.match(/\p{Script=Han}/gu) ?? [];
+  const pieces = splitPinyin(pinyin)?.filter((p) => p.syllable);
+  if (!pieces || !han.length) return null;
+  return pieces.length === han.length ? pieces.map((p) => p.text) : null;
+}

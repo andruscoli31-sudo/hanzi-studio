@@ -104,10 +104,16 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Privacy**: solo conteggi, impostazioni di studio e parole di studio con i loro esiti. Niente testi del lettore, materiali IA, audio, note libere, risposte scritte, identificativi di dispositivo o account.
 - **Due misure, un solo nome ciascuna** (`src/core/outcomes.ts`): `retention` = voto ≥ 2, `quality` = voto ≥ 3. Mai «accuratezza» da sola.
 
+## Punti e dinastie (da rispettare)
+
+- **Strumento parallelo**: i punti sono ammessi, ma non modificano mai FSRS o la padronanza, non sostituiscono le statistiche e si possono nascondere dalle impostazioni.
+- **Si azzerano ogni giorno**, senza perdite, colpe o punizioni; resta la collezione delle dinastie. Valori e regole in un solo file (`src/core/points.ts`); scala in `src/core/dynasties.ts`.
+- **Disegni originali** in `src/features/points/dynastyArt.tsx`, colori fissi nei due temi in `src/styles/dinastie.css`; fatti storici con fonte in `dynastyCards.ts`.
+
 ## Regole di lavoro
 
 1. Leggere `docs/specifica.md` prima di lavorare. Se una scelta la contraddice, fermarsi e chiedere conferma.
-2. Non lavorare direttamente su `main`: usare un ramo di lavoro. Il merge su `main` lo decide l'utente.
+2. Non lavorare direttamente su `main`: usare un ramo di lavoro. Il merge su `main` è autonomo: pull request piccole, squash merge appena i controlli sono verdi, poi verifica della pubblicazione (autorizzazione del titolare).
 3. Commit piccoli e frequenti, messaggi in italiano nel formato `tipo: descrizione` (es. `feat: aggiunge shell di navigazione`, `chore: configura eslint`).
 4. Dipendenze e dati: si possono usare librerie e dati di qualsiasi licenza, scelti dal titolare del progetto. Obblighi da rispettare: citare fonte e autori nell'app; per i dati con condivisione allo stesso modo (CC BY-SA) il materiale derivato resta sotto la stessa licenza; la licenza di ogni fonte va annotata in `docs/` accanto all'uso. Nessun dato dell'utente viene inviato a servizi esterni. Restano le eccezioni già in uso: Wikimedia Commons per le immagini delle parole (vedi `docs/decisioni-porting.md`), e Arphic Public License per i dati dei tratti (licenza in `licenses/ARPHICPL.TXT`).
 5. Nessuna chiave API, nessun Supabase, nessuna chiamata a modelli di intelligenza artificiale finché la specifica non lo prevede (backend e AI non esistono in fase 0).
