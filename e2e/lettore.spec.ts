@@ -16,15 +16,22 @@ async function answerAny(page: Page) {
     !(await page.getByRole('button', { name: 'Non lo so' }).count())
   ) {
     // Pad classico: «Controlla» si attiva solo con un tratto; un tratto qualsiasi basta per chiudere l'esercizio.
-    const box = await page.locator('.writing').boundingBox();
-    if (!box) throw new Error('pad di scrittura non visibile');
-    await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.3);
-    await page.mouse.down();
-    await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.7, {
-      steps: 5,
-    });
-    await page.mouse.up();
-    await page.getByRole('button', { name: 'Controlla' }).click();
+    const check = page.getByRole('button', { name: 'Controlla' });
+    // Si disegna sul foglio, portato in vista: la pagina può ancora assestarsi (font, tratti in arrivo).
+    await expect(async () => {
+      const canvas = page.locator('.writing canvas').first();
+      await canvas.scrollIntoViewIfNeeded();
+      const box = await canvas.boundingBox();
+      if (!box) throw new Error('foglio di scrittura non visibile');
+      await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.3);
+      await page.mouse.down();
+      await page.mouse.move(box.x + box.width * 0.7, box.y + box.height * 0.7, {
+        steps: 5,
+      });
+      await page.mouse.up();
+      await expect(check).toBeEnabled({ timeout: 500 });
+    }).toPass({ timeout: 10_000 });
+    await check.click();
     // «Conferma» chiude l'esercizio di scrittura; senza, il passo successivo è già la valutazione.
     const confirm = page.getByRole('button', { name: 'Conferma' });
     await expect(confirm.or(next).or(bar)).toBeVisible();
