@@ -46,7 +46,7 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
               aria-hidden="true"
               lang="zh-CN"
             />
-            {section.title}
+            <span className="shell__name">{section.title}</span>
           </Link>
         </div>
         <div className="shell__tools">

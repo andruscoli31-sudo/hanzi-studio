@@ -561,3 +561,17 @@ Da provare dal telefono:
 1. **Archivio → Importa / esporta → Resoconto per il tutor**: premi «Scarica il resoconto»; il file si chiama `hanzi-studio-report-` più la data di oggi.
 2. **Copia**: premi «Copia resoconto» e incolla in un'altra app: il testo è completo, fino al blocco JSON.
 3. **Giorno passato**: scegli ieri; tra le avvertenze c'è scritto che scadenze e istantanea sono quelle di adesso.
+4. **Nota e risposte**: scrivi la nota, togli la spunta a «Le mie risposte ai contenuti» e copia: nel testo c'è solo la nota.
+
+## 48. Contenuti dall'AI, ascolto, punti e dinastie (0.11.0)
+
+Automatici: `e2e/tutor.spec.ts`, `e2e/punti.spec.ts`, `src/core/{activityImport,points,challenges,dynasties,similarity}.test.ts`.
+
+Da provare dal telefono:
+
+1. **Giro della sera**: Home → «Prepara il testo di domani» → scrivi la nota → «Copia le istruzioni» → incolla nella tua AI → copia la risposta → «Incolla» → «Aggiungi subito».
+2. **Il giorno dopo**: la Home mostra il testo; «Comincia», tocca una parola, rispondi alle domande. Prova anche «Più tardi oggi».
+3. **Ascolto**: Allenamento → solo «Ascolto»: una parola senza audio importato si sente con la voce del telefono, dichiarata come sintetica.
+4. **Copia e incolla** su iPhone: alla prima lettura degli appunti il telefono chiede il permesso.
+5. **Dinastie**: tocca la fascia in Home, apri una scheda, chiudila con il tasto indietro.
+6. **Nascondere**: Impostazioni → «Mostra punti e dinastie» spento: spariscono da Home, fine sessione e Statistiche.

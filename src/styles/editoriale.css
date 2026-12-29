@@ -1856,11 +1856,19 @@ textarea.input {
     font-size: clamp(1rem, 4.3vw, 1.35rem);
   }
 }
+.shell__title,
 .shell__brand {
   min-width: 0;
   max-width: 100%;
+}
+.shell__tools {
+  flex: none;
+}
+.shell__name {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 /* Eliminazione definitiva: sezione tra filetti in terracotta scura, non un riquadro. */
 .settings-registry ~ .card--danger,
