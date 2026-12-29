@@ -48,6 +48,57 @@ export function pickVoice<V extends VoiceLike>(
   return usable.find((v) => v.name === preferred) ?? usable[0] ?? null;
 }
 
+/** Un modo di chiedere la voce: con una voce precisa, o solo con la lingua (sceglie il telefono). */
+export interface SpeechMethod {
+  voice: string | null;
+  lang: string;
+}
+
+const same = (a: SpeechMethod, b: SpeechMethod) =>
+  a.voice === b.voice && a.lang === b.lang;
+
+/**
+ * Modi da provare, in ordine: quello che su questo dispositivo ha già funzionato, la voce migliore, la sola
+ * lingua, poi le altre voci. Alcuni Android elencano voci che non suonano, altri suonano senza elencarne.
+ */
+export function speechMethods<V extends VoiceLike>(
+  voices: readonly V[],
+  preferred: string | null | undefined,
+  known: SpeechMethod | null = null,
+): SpeechMethod[] {
+  const usable = mandarinVoices(voices);
+  const best = pickVoice(voices, preferred);
+  const ordered = best ? [best, ...usable.filter((v) => v !== best)] : [];
+  const withVoice = ordered.map((v) => ({
+    voice: v.name,
+    lang: v.lang.replace(/_/g, '-'),
+  }));
+  const all: SpeechMethod[] = [
+    ...withVoice.slice(0, 1),
+    { voice: null, lang: 'zh-CN' },
+    ...withVoice.slice(1, 3),
+  ];
+  const first =
+    known && (known.voice === null || usable.some((v) => v.name === known.voice))
+      ? [known]
+      : [];
+  return [...first, ...all].filter(
+    (m, i, list) => list.findIndex((x) => same(x, m)) === i,
+  );
+}
+
+/** Frasi da leggere una alla volta: alcuni browser interrompono un testo lungo dopo circa 15 secondi. */
+export function speechChunks(text: string): string[] {
+  return text
+    .split('\n')
+    .flatMap(
+      (line) =>
+        line.match(/[^。！？!?；]+[。！？!?；”’」』]*|[。！？!?；”’」』]+/gu) ?? [],
+    )
+    .map((s) => s.trim())
+    .filter((s) => /[\p{L}\p{N}]/u.test(s));
+}
+
 export type VoicePlatform = 'android' | 'ios' | 'mac' | 'windows' | 'other';
 
 /** Sistema del dispositivo, solo per mostrare le istruzioni giuste su come aggiungere la voce. */

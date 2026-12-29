@@ -321,7 +321,7 @@
       },
       "autoplay": {
         "l": "Riproduzione automatica",
-        "h": "Pronuncia la parola da sola quando compare la faccia scelta. La versione Ascolto parla sempre sul fronte."
+        "h": "Pronuncia la parola da sola quando compare la faccia scelta. Se sul fronte svelerebbe la risposta, la senti sul retro. La versione Ascolto parla sempre sul fronte."
       },
       "gest_lb": {
         "l": "Gesto: trascina verso sinistra in basso",
@@ -520,7 +520,6 @@
       "recommended": "consigliato: {{value}}",
       "resetSection": "Ripristina consigliato",
       "search": "Cerca nelle impostazioni…",
-      "tryVoice": "Prova la voce",
       "voiceLabel": "Voce del dispositivo",
       "profiles": {
         "custom": "personalizzato",
@@ -2235,10 +2234,10 @@
     "disclaimer": "Voce sintetica del dispositivo: non è una registrazione.",
     "slower": "Più lento",
     "blocked": "Il browser aspetta un tocco: premi «Ascolta».",
-    "failed": "La voce non è partita. Controlla il volume e riprova; se non parte, salta la carta.",
+    "failed": "La voce non è partita. Vai in Impostazioni, Audio, e premi «Prova la voce».",
     "readyText": "La voce cinese del dispositivo c’è. Ogni giorno entrano poche parole nuove da ascoltare; le scadute vengono sempre prima.",
-    "missingTitle": "Manca la voce cinese.",
-    "missingText": "Questo dispositivo non ha una voce che legga il mandarino. Finché non c’è, gli esercizi di ascolto usano solo gli audio importati da te. Per aggiungerla:",
+    "missingTitle": "Il dispositivo non dichiara una voce cinese.",
+    "missingText": "Finché non la trovo, gli esercizi di ascolto usano solo gli audio importati da te.",
     "install": {
       "android": [
         "Apri le Impostazioni del telefono e cerca «sintesi vocale».",
@@ -2265,7 +2264,40 @@
         "Nelle impostazioni del sistema cerca «sintesi vocale» e aggiungi una voce cinese (mandarino).",
         "Riapri il browser."
       ]
-    }
+    },
+    "check": {
+      "start": "Prova la voce",
+      "ask": "L’hai sentita?",
+      "attempt": "Prova {{n}} di {{total}}",
+      "yes": "Sì, l’ho sentita",
+      "no": "No, prova un altro modo",
+      "heard": "Perfetto: d’ora in poi l’app usa questo modo su questo dispositivo.",
+      "none": "Nessun modo ha funzionato. Controlla queste cose, poi riprova:",
+      "again": "Riprova",
+      "copy": "Copia i dettagli",
+      "copied": "Copiati",
+      "details": "Dettagli tecnici",
+      "unsupported": "Questo browser non ha la voce sintetica. Apri l’app con Chrome (Android) o Safari (iPhone).",
+      "tips": {
+        "android": [
+          "Alza il volume dei contenuti multimediali: premi il tasto del volume mentre provi, poi guarda la barra con la nota musicale.",
+          "Apri Impostazioni del telefono, cerca «sintesi vocale», tocca «Output sintesi vocale». Il «Motore preferito» deve essere quello in cui hai scaricato il cinese: di solito «Servizi vocali Google».",
+          "Nella stessa pagina scegli la lingua «Cinese (Cina)» e premi «Riproduci»: se lì non si sente, il problema è nel telefono e non nell’app.",
+          "Chiudi del tutto Hanzi Studio e riaprilo. Usa Chrome."
+        ],
+        "ios": [
+          "Controlla la levetta o il tasto laterale del silenzioso: con il silenzioso acceso la voce può non sentirsi.",
+          "Alza il volume mentre provi la voce.",
+          "Apri Impostazioni, Accessibilità, «Contenuto letto ad alta voce» (o «Leggi e parla»), Voci, Cinese: la voce scaricata deve essere «Cinese (Cina continentale)».",
+          "Chiudi del tutto Hanzi Studio e riaprilo."
+        ],
+        "mac": ["Controlla il volume e l’uscita audio.", "Riapri il browser."],
+        "windows": ["Controlla il volume e l’uscita audio.", "Riapri il browser."],
+        "other": ["Controlla il volume.", "Riapri il browser."]
+      }
+    },
+    "tryAnyway": "Se l’hai già scaricata, prova lo stesso: alcuni telefoni hanno la voce ma non la dichiarano all’app.",
+    "installIntro": "Per aggiungerla:"
   },
   "selection": {
     "addDraft": "Aggiungi alle bozze",

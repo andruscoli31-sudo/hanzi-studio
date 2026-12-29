@@ -1,7 +1,8 @@
 // Voce sintetica del dispositivo (Web Speech API): dichiarata come sintetica, mai presentata come registrazione reale.
 import { useEffect, useState } from 'react';
 import type { StudySettings } from '../core/studySettings';
-import { pickVoice } from '../core/voices';
+import { pickVoice, speechChunks, speechMethods, voicePlatform } from '../core/voices';
+import type { SpeechMethod } from '../core/voices';
 
 export function canSpeak(): boolean {
   return (
@@ -14,21 +15,90 @@ export function canSpeak(): boolean {
 /** Attesa massima dell'elenco delle voci: su molti telefoni arriva qualche istante dopo l'apertura. */
 export const VOICE_WAIT_MS = 1500;
 
+/** Se il suono non parte entro questo tempo si prova un altro modo di chiederlo. */
+export const START_WAIT_MS = 3000;
+/** Pausa dopo uno «stop»: senza, alcuni Android perdono la frase che segue. */
+const AFTER_CANCEL_MS = 120;
+/** Modo confermato dall'utente su questo dispositivo: resta qui, non va nei backup. */
+const METHOD_KEY = 'hanzi-studio.voce';
+
 /** Nome della voce scelta nelle impostazioni ('' = automatica). */
 let preferred = '';
+let preferredRate = 0.9;
 /** Dopo un'attesa a vuoto non si aspetta più: se le voci arrivano dopo, `getVoices` le dà subito. */
 let gaveUp = false;
 let waiting: Promise<SpeechSynthesisVoice[]> | null = null;
 /** Vero dopo il primo suono partito: da lì il browser lascia partire da soli anche i successivi. */
 let unlocked = false;
-/** Tenuta viva finché suona: senza riferimento alcuni browser la interrompono a metà. */
-let current: SpeechSynthesisUtterance | null = null;
+/** Frasi tenute vive finché suonano: senza riferimento alcuni browser le interrompono a metà. */
+const speaking = new Set<SpeechSynthesisUtterance>();
+let lastCancel = 0;
+/** Ogni ascolto ha un numero: gli avvisi di quelli vecchi non contano più. */
+let job = 0;
+let closeJob: (() => void) | null = null;
+let method = readMethod();
+const trace: string[] = [];
+
+function readMethod(): SpeechMethod | null {
+  try {
+    const m = JSON.parse(
+      localStorage.getItem(METHOD_KEY) ?? 'null',
+    ) as SpeechMethod | null;
+    return m &&
+      typeof m.lang === 'string' &&
+      (m.voice === null || typeof m.voice === 'string')
+      ? { voice: m.voice, lang: m.lang }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Evento della finestra: l'utente ha confermato o tolto il modo che funziona. */
+const METHOD_EVENT = 'hanzi-studio-voce';
+
+/** L'utente ha sentito la voce con questo modo (o vuole ricominciare: null). */
+export function rememberMethod(m: SpeechMethod | null): void {
+  method = m;
+  try {
+    if (m) localStorage.setItem(METHOD_KEY, JSON.stringify(m));
+    else localStorage.removeItem(METHOD_KEY);
+  } catch {
+    // Senza localStorage vale finché la pagina resta aperta.
+  }
+  window.dispatchEvent(new Event(METHOD_EVENT));
+}
 
 export const setPreferredVoice = (name: string): void => {
   preferred = name;
 };
 
-export const speechUnlocked = (): boolean => unlocked;
+export const setPreferredRate = (rate: number): void => {
+  preferredRate = rate;
+};
+
+/** Vero se il browser lascia partire la voce senza un nuovo tocco. */
+export const speechUnlocked = (): boolean =>
+  unlocked ||
+  (typeof navigator !== 'undefined' && navigator.userActivation?.hasBeenActive === true);
+
+/** Safari lascia parlare da sola la pagina solo dopo una frase partita da un tocco: il primo tocco ne manda una muta. */
+export function unlockOnFirstTap(): () => void {
+  if (!canSpeak() || devicePlatform() !== 'ios') return () => undefined;
+  const unlock = () => {
+    document.removeEventListener('click', unlock, true);
+    if (unlocked || window.speechSynthesis.speaking) return;
+    const silent = new SpeechSynthesisUtterance(' ');
+    silent.volume = 0;
+    window.speechSynthesis.speak(silent);
+    unlocked = true;
+  };
+  document.addEventListener('click', unlock, true);
+  return () => document.removeEventListener('click', unlock, true);
+}
+
+export const devicePlatform = () =>
+  voicePlatform(navigator.userAgent, navigator.maxTouchPoints);
 
 /** Elenco delle voci, aspettando quelle in ritardo. Vuoto = il dispositivo non ne offre. */
 export function loadVoices(): Promise<SpeechSynthesisVoice[]> {
@@ -64,7 +134,7 @@ export async function spokenListeningReady(
 ): Promise<boolean> {
   if (!settings.listeningVoice) return false;
   if (!asked && !settings.competencies.includes('listening')) return false;
-  return (await chineseVoice()) !== null;
+  return method !== null || (await chineseVoice()) !== null;
 }
 
 export type VoiceStatus = 'loading' | 'ready' | 'missing';
@@ -76,7 +146,7 @@ export function useVoiceStatus(): VoiceStatus {
     let alive = true;
     const check = () =>
       void chineseVoice().then((v) => {
-        if (alive) setStatus(v ? 'ready' : 'missing');
+        if (alive) setStatus(v || method ? 'ready' : 'missing');
       });
     check();
     if (!canSpeak()) return () => void (alive = false);
@@ -84,8 +154,10 @@ export function useVoiceStatus(): VoiceStatus {
     synth.addEventListener?.('voiceschanged', check);
     // Di ritorno dalle impostazioni del telefono, dove si installa la voce.
     window.addEventListener('focus', check);
+    window.addEventListener(METHOD_EVENT, check);
     return () => {
       alive = false;
+      window.removeEventListener(METHOD_EVENT, check);
       synth.removeEventListener?.('voiceschanged', check);
       window.removeEventListener('focus', check);
     };
@@ -93,45 +165,146 @@ export function useVoiceStatus(): VoiceStatus {
   return status;
 }
 
+/** Ferma solo se c'è qualcosa da fermare: uno «stop» a vuoto fa perdere la frase seguente su alcuni Android. */
+function cancelBusy(): void {
+  const synth = window.speechSynthesis;
+  if (!synth.speaking && !synth.pending) return;
+  lastCancel = Date.now();
+  synth.cancel();
+}
+
 export function stopSpeaking(): void {
-  if (canSpeak()) window.speechSynthesis.cancel();
-  current = null;
+  if (!canSpeak()) return;
+  job += 1;
+  closeJob?.();
+  closeJob = null;
+  cancelBusy();
+  speaking.clear();
 }
 
 export interface SpeakOptions {
   rate?: number;
+  /** Solo questo modo, senza provarne altri (prova guidata della voce). */
+  only?: SpeechMethod;
   onStart?: () => void;
   onEnd?: () => void;
   /** Il suono non è partito: `blocked` = il browser aspetta un tocco. */
   onProblem?: (kind: 'blocked' | 'failed') => void;
 }
 
+const note = (m: SpeechMethod, result: string) => {
+  trace.push(`${m.voice ?? 'solo lingua'} (${m.lang}): ${result}`);
+  if (trace.length > 12) trace.shift();
+};
+
+/** Modi di chiedere la voce su questo dispositivo, dal più promettente. */
+export const methodsHere = (): SpeechMethod[] =>
+  canSpeak() ? speechMethods(window.speechSynthesis.getVoices(), preferred, method) : [];
+
 /**
  * Legge il testo cinese con la voce del dispositivo. Va chiamata subito dentro il tocco: dopo un'attesa
- * alcuni telefoni bloccano il suono. Falso = il dispositivo non la offre.
+ * alcuni telefoni bloccano il suono. Se la voce non parte prova da sola gli altri modi, e solo alla fine
+ * segnala il problema. Falso = il dispositivo non la offre.
  */
 export function speakSynthetic(text: string, options: SpeakOptions = {}): boolean {
-  if (!canSpeak() || !text.trim()) return false;
+  if (!canSpeak()) return false;
+  const chunks = speechChunks(text);
+  if (!chunks.length) return false;
+  stopSpeaking();
+  const mine = job;
+  closeJob = () => options.onEnd?.();
   const synth = window.speechSynthesis;
-  // `cancel` a vuoto, su alcuni Android, fa perdere la frase che segue.
-  if (synth.speaking || synth.pending) synth.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  const voice = pickVoice(synth.getVoices(), preferred);
-  if (voice) utterance.voice = voice;
-  utterance.lang = voice?.lang.replace('_', '-') ?? 'zh-CN';
-  utterance.rate = options.rate ?? 0.9;
-  utterance.onstart = () => {
-    unlocked = true;
-    options.onStart?.();
-  };
-  utterance.onend = () => options.onEnd?.();
-  utterance.onerror = (e) => {
+  // Dopo essere stata in secondo piano la voce di Chrome può restare in pausa.
+  if (synth.paused) synth.resume();
+  const methods = options.only ? [options.only] : methodsHere();
+  let started = false;
+
+  const finish = (problem?: 'blocked' | 'failed') => {
+    if (mine !== job) return;
+    closeJob = null;
+    speaking.clear();
     options.onEnd?.();
-    // Interrotta da un altro ascolto: non è un problema.
-    if (e.error === 'canceled' || e.error === 'interrupted') return;
-    options.onProblem?.(e.error === 'not-allowed' ? 'blocked' : 'failed');
+    if (problem) options.onProblem?.(problem);
   };
-  current = utterance;
-  synth.speak(current);
+
+  const say = (chunk: number, attempt: number) => {
+    if (mine !== job) return;
+    const m = methods[attempt];
+    const utterance = new SpeechSynthesisUtterance(chunks[chunk]);
+    const voice = m.voice && synth.getVoices().find((v) => v.name === m.voice);
+    if (voice) utterance.voice = voice;
+    utterance.lang = m.lang;
+    utterance.rate = options.rate ?? preferredRate;
+    let settled = false;
+    const live = () => mine === job && !settled;
+    const next = (result: string) => {
+      settled = true;
+      clearTimeout(timer);
+      note(m, result);
+      // A metà di un testo non si ricomincia da capo con un'altra voce.
+      if (started || attempt + 1 >= methods.length) return finish('failed');
+      cancelBusy();
+      setTimeout(() => say(chunk, attempt + 1), AFTER_CANCEL_MS);
+    };
+    const begin = () => {
+      clearTimeout(timer);
+      unlocked = true;
+      if (started) return;
+      started = true;
+      // Il modo che parte diventa il primo da provare finché la pagina resta aperta.
+      if (attempt > 0) method = m;
+      note(m, 'partita');
+      options.onStart?.();
+    };
+    const timer = setTimeout(() => {
+      if (!live()) return;
+      // Qualche telefono suona senza avvisare che ha cominciato.
+      if (synth.speaking) begin();
+      else next('nessun suono');
+    }, START_WAIT_MS);
+    utterance.onstart = () => {
+      if (live()) begin();
+    };
+    utterance.onend = () => {
+      if (!live()) return;
+      begin();
+      settled = true;
+      if (chunk + 1 < chunks.length) say(chunk + 1, attempt);
+      else finish();
+    };
+    utterance.onerror = (e) => {
+      if (!live()) return;
+      if (e.error === 'not-allowed') {
+        settled = true;
+        clearTimeout(timer);
+        note(m, e.error);
+        finish('blocked');
+      } else next(e.error);
+    };
+    speaking.add(utterance);
+    synth.speak(utterance);
+  };
+
+  const wait = lastCancel + AFTER_CANCEL_MS - Date.now();
+  if (wait > 0) setTimeout(() => say(0, 0), wait);
+  else say(0, 0);
   return true;
+}
+
+/** Dettagli per capire un problema: solo dati della voce, li copia l'utente se vuole. */
+export function voiceReport(): string {
+  const voices = canSpeak() ? window.speechSynthesis.getVoices() : [];
+  const chinese = voices.filter((v) => /^(zh|cmn|yue)/i.test(v.lang));
+  return [
+    `Browser: ${navigator.userAgent}`,
+    `Sintesi vocale: ${canSpeak() ? 'presente' : 'assente'}`,
+    `Voci: ${voices.length}, cinesi: ${chinese.length}`,
+    ...chinese.map(
+      (v) =>
+        `- ${v.name} | ${v.lang} | ${v.localService ? 'sul dispositivo' : 'in rete'}`,
+    ),
+    `Scelta: ${preferred || 'automatica'}; confermata: ${method ? `${method.voice ?? 'solo lingua'} (${method.lang})` : 'no'}`,
+    'Tentativi:',
+    ...(trace.length ? trace.map((x) => `- ${x}`) : ['- nessuno']),
+  ].join('\n');
 }

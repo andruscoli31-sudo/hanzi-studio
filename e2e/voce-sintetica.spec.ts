@@ -25,9 +25,7 @@ test('una parola senza audio importato si esercita con la voce del dispositivo',
   await expect(card.getByTestId('synthetic-player')).toContainText(
     'non è una registrazione',
   );
-  // Nulla suona prima del primo tocco.
-  expect(await spoken(page)).toEqual([]);
-  await card.getByRole('button', { name: 'Ascolta' }).click();
+  // Il tocco su «Inizia» basta: la prima carta suona da sola.
   await expect.poll(async () => (await spoken(page)).length).toBe(1);
   await card.getByRole('button', { name: 'Più lento' }).click();
   const heard = await spoken(page);
@@ -59,10 +57,65 @@ test('senza voce cinese lo dice e spiega come installarla', async ({ page }) => 
     withStates: { count: 3, competencies: ['recognition'], dueOffsetMs: 5 * 86_400_000 },
   });
   await page.goto('/allenamento/ascolto');
-  await expect(page.getByTestId('voice-missing')).toContainText('Manca la voce cinese');
+  await expect(page.getByTestId('voice-missing')).toContainText(
+    'non dichiara una voce cinese',
+  );
   await expect(
     page.getByTestId('voice-missing').getByRole('listitem').first(),
   ).toBeVisible();
   await page.getByRole('link', { name: "Inizia l'ascolto" }).click();
   await expect(page.locator('.exercise')).toHaveCount(0);
+});
+
+test('riproduzione automatica: sul retro, e sul fronte senza svelare la risposta', async ({
+  page,
+}) => {
+  await fakeVoice(page);
+  await seed(page, {
+    lemmas: 2,
+    withStates: { count: 2, competencies: ['recognition'] },
+    settings: { 'srs.competencies': ['recognition'], 'ui.settings.autoplay': 'back' },
+  });
+  await page
+    .getByRole('link', { name: /ripasso/i })
+    .first()
+    .click();
+  const hanzi = page.locator('.exercise__hanzi');
+  await expect(hanzi).toBeVisible();
+  const word = await hanzi.innerText();
+  await page.waitForTimeout(300);
+  expect(await spoken(page)).toEqual([]);
+  await hanzi.click();
+  await expect.poll(async () => (await spoken(page)).map((s) => s.text)).toEqual([word]);
+  // Carta successiva: di nuovo silenzio finché non si gira.
+  await page.getByRole('button', { name: /^Bene/ }).click();
+  await expect(hanzi).not.toHaveText(word);
+  const second = await hanzi.innerText();
+  await hanzi.click();
+  await expect
+    .poll(async () => (await spoken(page)).map((s) => s.text))
+    .toEqual([word, second]);
+});
+
+test('prova guidata: se non si sente passa a un altro modo e lo ricorda', async ({
+  page,
+}) => {
+  await fakeVoice(page);
+  await page.goto('/allenamento/ascolto');
+  const check = page.getByTestId('voice-check');
+  await check.getByRole('button', { name: 'Prova la voce' }).click();
+  await expect(check).toContainText('Prova 1 di 2');
+  await check.getByRole('button', { name: 'No, prova un altro modo' }).click();
+  await expect(check).toContainText('Prova 2 di 2');
+  await check.getByRole('button', { name: 'Sì, l’ho sentita' }).click();
+  await expect(check).toContainText('d’ora in poi');
+  expect(await page.evaluate(() => localStorage.getItem('hanzi-studio.voce'))).toBe(
+    '{"voice":null,"lang":"zh-CN"}',
+  );
+  // Se nessun modo funziona: che cosa controllare e i dettagli da copiare.
+  await check.getByRole('button', { name: 'Prova la voce' }).click();
+  await check.getByRole('button', { name: 'No, prova un altro modo' }).click();
+  await check.getByRole('button', { name: 'No, prova un altro modo' }).click();
+  await expect(check).toContainText('Nessun modo ha funzionato');
+  await expect(check.getByRole('button', { name: 'Copia i dettagli' })).toBeVisible();
 });

@@ -1,3 +1,10 @@
+## 0.11.1 — Voce del telefono
+
+- **Riproduzione automatica**: l'impostazione si salvava ma nessuna schermata la leggeva. Ora vale in tutte le modalità di ripasso, con audio importati e voce del dispositivo; dove il fronte svelerebbe la risposta la parola si sente sul retro.
+- **La voce non partiva**: l'app non ferma più la voce a vuoto tra una carta e l'altra (su alcuni Android faceva perdere la frase seguente); se entro 3 secondi non parte prova la sola lingua, poi le altre voci, e ricorda il modo che funziona.
+- **Prova la voce** in Impostazioni → Audio e in Allenamento → Ascolto: chiede se si è sentita, passa a un altro modo e, se niente funziona, dice che cosa controllare e dà i dettagli da copiare. Serve anche ai telefoni che hanno la voce ma non la elencano.
+- La prima carta di ascolto suona da sola se la sessione si apre con un tocco; i pulsanti 🔊 seguono la velocità scelta e avvisano se la voce non parte; i testi lunghi si leggono frase per frase.
+
 ## 0.11.0 — Tutor, ascolto, punti e dinastie
 
 Aggiornamento in sette parti. Le date di ripasso e i dati già salvati non cambiano.

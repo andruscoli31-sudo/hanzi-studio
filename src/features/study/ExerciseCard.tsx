@@ -57,6 +57,8 @@ interface Props {
   onContest?: () => void;
   onAdmitWrong?: () => void;
   busy?: boolean;
+  /** Riproduzione automatica della parola (Impostazioni, Audio): `front`, `back` o spenta. */
+  autoPlay?: string;
 }
 
 const NO_CHARS: readonly string[] = [];
@@ -114,17 +116,30 @@ function AnswerBlock({
  * Sul fronte, sotto il carattere: l'audio della parola se c'è. Altrimenti l'emoji 🔊 per la voce del
  * dispositivo, dichiarata come tale nel nome accessibile (mai presentata come registrazione).
  */
-function FrontAudio({ audio, text }: { audio: MediaAsset | null; text: string }) {
+function FrontAudio({
+  audio,
+  text,
+  autoPlay = false,
+}: {
+  audio: MediaAsset | null;
+  text: string;
+  autoPlay?: boolean;
+}) {
   if (audio) {
     return (
       <div className="exercise__speaker">
-        <AudioPlayer key={audio.id} blob={audio.blob} label={audio.name} />
+        <AudioPlayer
+          key={audio.id}
+          blob={audio.blob}
+          label={audio.name}
+          autoPlay={autoPlay}
+        />
       </div>
     );
   }
   return (
     <div className="exercise__speaker">
-      <SyntheticVoiceButton text={text} variant="icon" />
+      <SyntheticVoiceButton text={text} variant="icon" autoPlay={autoPlay} />
     </div>
   );
 }
@@ -146,11 +161,15 @@ export function ExerciseCard({
   onContest,
   onAdmitWrong,
   busy = false,
+  autoPlay = 'off',
 }: Props) {
   const { t } = useTranslation();
   const { competency, lemma, kind, options, cloze } = exercise;
   const showFront = phase.kind === 'revealed' && phase.front === true;
   const answered = phase.kind !== 'question' && !showFront;
+  // «Sul fronte» dove il fronte non può parlare senza dire la risposta: allora si sente sul retro.
+  const speakBack =
+    autoPlay === 'back' || (autoPlay === 'front' && competency !== 'recognition');
 
   return (
     <div className="exercise" data-competency={competency} data-lemma={lemma.id}>
@@ -168,7 +187,12 @@ export function ExerciseCard({
             </div>
             <EntryMeta level={lemma.hskLevel} />
           </div>
-          <FrontAudio audio={wordAudio} text={lemma.simplified} />
+          <FrontAudio
+            key={lemma.id}
+            audio={wordAudio}
+            text={lemma.simplified}
+            autoPlay={autoPlay === 'front' && phase.kind === 'question'}
+          />
         </>
       )}
       {competency === 'production' && exercise.production && (
@@ -387,9 +411,10 @@ export function ExerciseCard({
                 key={wordAudio.id}
                 blob={wordAudio.blob}
                 label={wordAudio.name}
+                autoPlay={speakBack}
               />
             ) : (
-              <FrontAudio audio={null} text={lemma.simplified} />
+              <FrontAudio audio={null} text={lemma.simplified} autoPlay={speakBack} />
             ))}
         </div>
       )}

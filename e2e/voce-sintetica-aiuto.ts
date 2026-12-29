@@ -30,7 +30,8 @@ export async function fakeVoice(page: Page) {
         addEventListener: () => undefined,
         removeEventListener: () => undefined,
         speak: (u: Utterance) => {
-          if (u.voice?.name !== 'Mandarino') throw new Error('voce sbagliata');
+          if (u.voice ? u.voice.name !== 'Mandarino' : u.lang !== 'zh-CN')
+            throw new Error('voce sbagliata');
           w.spoken.push({ text: u.text, rate: u.rate });
           setTimeout(() => {
             u.onstart?.();
