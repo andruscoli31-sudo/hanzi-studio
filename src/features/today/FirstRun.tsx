@@ -153,6 +153,8 @@ export function FirstRun() {
         <Link to="/archivio/nuovo">{t('firstRun.own')}</Link>
         {' · '}
         <Link to="/archivio/catalogo">{t('firstRun.browse')}</Link>
+        {' · '}
+        <Link to="/aiuto">{t('firstRun.help')}</Link>
       </p>
     </div>
   );

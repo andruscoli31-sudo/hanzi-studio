@@ -10,6 +10,8 @@ test('persona nuova: due scelte e risponde alla prima carta, con il limite scelt
   await page.goto('/');
   const start = page.getByTestId('first-run');
   // Le parole mostrate seguono il livello scelto.
+  // I livelli si accendono quando il catalogo è pronto (`force` non lo aspetta da solo).
+  await expect(start.getByRole('radio', { name: /HSK 2/ })).toBeEnabled();
   await start.getByRole('radio', { name: /HSK 2/ }).check({ force: true });
   await expect(start.getByRole('status').first()).toContainText('HSK 2');
   await start.getByRole('radio', { name: /HSK 1/ }).check({ force: true });

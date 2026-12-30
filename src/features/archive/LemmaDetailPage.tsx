@@ -175,6 +175,11 @@ export function LemmaDetailPage() {
       <ExamplesSection lemma={lemma} />
       <AudioSection lemmaId={lemma.id} />
       <HistorySection lemmaId={lemma.id} />
+      <p className="small">
+        <Link to={`/aiuto/problema?parola=${encodeURIComponent(lemma.simplified)}`}>
+          {t('help.reportWord')}
+        </Link>
+      </p>
     </article>
   );
 }

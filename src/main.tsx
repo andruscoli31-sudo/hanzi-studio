@@ -8,6 +8,7 @@ import './styles/dinastie.css';
 import './styles/attivita.css';
 import './i18n';
 import { App } from './app/App';
+import { CrashGuard } from './app/CrashGuard';
 import { disableZoom } from './app/noZoom';
 import { adoptCommonPrefs } from './app/commonPrefs';
 
@@ -16,6 +17,8 @@ disableZoom();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <CrashGuard>
+      <App />
+    </CrashGuard>
   </StrictMode>,
 );

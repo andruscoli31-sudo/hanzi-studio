@@ -4542,3 +4542,138 @@ main > section > form.card {
 .text-form .field__hint {
   display: block;
 }
+
+/* ── Aiuto e feedback ── */
+.help__group {
+  margin: var(--space-5) 0 var(--space-2);
+  color: var(--color-text-muted);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.help-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 4.25rem;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+}
+.help-row__icon {
+  display: grid;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tint) 16%, transparent);
+  color: var(--tint);
+}
+.help-row__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+.help-row__text small {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+.help-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.help-check {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-1) 0;
+}
+.help-check svg {
+  color: var(--sec-stats);
+}
+.help-check[data-state='warn'] svg {
+  color: var(--sec-drafts-text);
+}
+.help-check[data-state='wait'] svg {
+  color: var(--color-text-muted);
+}
+.help-check a,
+.help-check button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+.help-faq {
+  border-bottom: 1px solid var(--color-border);
+  scroll-margin-top: 6rem;
+}
+.help-faq summary {
+  padding: var(--space-3) 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+.help-faq > :not(summary):last-child {
+  margin-bottom: var(--space-4);
+}
+.help-faq li {
+  margin-bottom: var(--space-2);
+}
+.help-ask {
+  margin-top: var(--space-5);
+}
+.help-lead {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-left: 3px solid var(--tint);
+  background: color-mix(in srgb, var(--tint) 10%, transparent);
+}
+.help-lead svg {
+  flex: none;
+  color: var(--tint);
+}
+.help__send {
+  width: 100%;
+  min-height: 3.25rem;
+  margin: var(--space-2) 0 var(--space-3);
+  justify-content: center;
+}
+.help-address {
+  margin: var(--space-4) 0;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+}
+.help-address p {
+  margin: 0;
+}
+.help-address__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.help-address__line b {
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+.help-data {
+  display: contents;
+}
+.crash {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+.crash__data {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}

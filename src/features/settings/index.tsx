@@ -8,6 +8,8 @@ import { getAppInfo } from '../../app/appInfo';
 import { RELEASE_NOTES } from '../../app/releaseNotes';
 import { useOnlineStatus } from '../../app/useOnlineStatus';
 import { eseguiDiagnosticaStorage } from '../../data';
+import { LifeBuoy } from 'lucide-react';
+import { HelpRow } from '../help/HelpRow';
 import { RegistrySettings } from './RegistrySettings';
 import { LookExtras } from './SettingsExtras';
 import { StorageSection } from './StorageSection';
@@ -47,6 +49,13 @@ export function SettingsPage() {
   return (
     <section>
       <h1 className="sr-only">{t('settings.title')}</h1>
+      <HelpRow
+        to="/aiuto"
+        icon={LifeBuoy}
+        tint="var(--tea)"
+        title={t('help.title')}
+        text={t('help.short')}
+      />
 
       <RegistrySettings
         extras={{

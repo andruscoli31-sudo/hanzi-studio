@@ -116,6 +116,13 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Statistiche**: in alto quattro numeri e un grafico, il resto in gruppi chiusi (`Fold`) che si calcolano solo se aperti. Una misura nuova va in un gruppo, non nella sintesi.
 - **Interactive in Home**: un riquadro solo (`InteractiveCard`), con l'invito alle novità dentro. La prova comune `ponte` vuole consiglio e invito visibili insieme.
 
+## Aiuto e feedback (versione 0.15.0, da rispettare)
+
+- **Pagina `/aiuto`** (`src/features/help/`), da Impostazioni: controllo rapido, soluzioni, domande frequenti, quattro tipi di messaggio (problema, idea, domanda, feedback). Indirizzo e oggetto in un solo file (`src/core/support.ts`), nella stessa forma di Instant Rhythm: `[Nome app - Tipo]`.
+- **L'app non invia nulla**: apre solo l'app di posta della persona. I dati tecnici si vedono prima e si possono cancellare; mai contenuti dell'archivio, salvo la parola segnalata dalla sua scheda.
+- **Istruzioni vere**: se cambia il nome di un pulsante o di una sezione citati in `help.*`, si aggiornano anche lì, in italiano e in inglese.
+- **Errori di pagina**: `CrashGuard` (`src/app/CrashGuard.tsx`) attorno alle pagine e all'app intera; mai lo schermo bianco.
+
 ## Parole simili e confuse (da rispettare)
 
 - **Solo l'ordine** (`docs/parole-simili.md`): `spaceSimilar` distanzia le parole simili dopo che la coda è scelta; non cambia mai quali carte entrano né le date FSRS. Niente esercizi di confronto tra parole simili.

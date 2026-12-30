@@ -11,6 +11,7 @@ import { TodayPage } from '../features/today';
 import { ActivityPage } from '../features/activities/ActivityPage';
 import { DynastiesPage } from '../features/points/DynastiesPage';
 import { PointsPage } from '../features/points/PointsPage';
+import { HelpRoutes } from '../features/help';
 import { DraftsHub } from '../features/archive/DraftsHub';
 import { AiHub } from '../features/brain/AiHub';
 import { MaterialsPage } from '../features/materials/MaterialsPage';
@@ -109,6 +110,7 @@ export function App() {
                     element={<Navigate to="/statistiche" replace />}
                   />
                   <Route path="impostazioni" element={<SettingsPage />} />
+                  <Route path="aiuto/*" element={<HelpRoutes />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>
               </Routes>

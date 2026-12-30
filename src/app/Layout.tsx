@@ -1,9 +1,10 @@
 // Shell dell'app: intestazione (pinyin, impostazioni), navigazione (barra in basso o laterale) e contenuto.
-import { NavLink, Link, Outlet, useMatch } from 'react-router-dom';
+import { NavLink, Link, Outlet, useLocation, useMatch } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Settings, Languages, Moon, Sun } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import { AREAS } from './areas';
+import { CrashGuard } from './CrashGuard';
 import { useStartDay } from './useStartDay';
 import { UpdatePrompt } from './UpdatePrompt';
 import { BackupReminder } from './BackupReminder';
@@ -20,6 +21,7 @@ interface LayoutProps {
 export function Layout({ immersive: forced = false }: LayoutProps) {
   const { t } = useTranslation();
   useStartDay();
+  const { pathname } = useLocation();
   // Modalità immersiva: durante gli esercizi la barra di navigazione sparisce (meno distrazioni).
   const inSession = useMatch('/allenamento/sessione') !== null;
   const immersive = forced || inSession;
@@ -103,7 +105,9 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
       <main id="contenuto" className="shell__main" tabIndex={-1}>
         <ReturnBar />
         {!immersive && <BackupReminder />}
-        <Outlet />
+        <CrashGuard resetKey={pathname}>
+          <Outlet />
+        </CrashGuard>
       </main>
       <UpdatePrompt />
     </div>
@@ -119,6 +123,7 @@ function useSectionTitle(): { title: string; style: CSSProperties } {
   const stats = useMatch('/statistiche/*');
   const settings = useMatch('/impostazioni');
   const drafts = useMatch('/bozze');
+  const help = useMatch('/aiuto/*');
   const immersion = useMatch('/immersione/*');
   const brainDeep = useMatch('/brain/*');
   const brainHome = useMatch('/brain');
@@ -132,6 +137,7 @@ function useSectionTitle(): { title: string; style: CSSProperties } {
   if (archive) return make(t('nav.archive'), 'var(--sec-dict)');
   if (stats) return make(t('nav.stats'), 'var(--sec-stats)');
   if (settings) return make(t('nav.settings'), 'var(--sec-settings)');
+  if (help) return make(t('help.nav'), 'var(--sec-settings)');
   if (drafts) return make(t('nav.drafts'), 'var(--sec-drafts)');
   if (immersion) return make(t('nav.immersion'), 'var(--sec-dict)');
   if (brain) return make(t('ai.title'), 'var(--color-accent)');
