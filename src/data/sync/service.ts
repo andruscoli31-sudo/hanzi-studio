@@ -164,6 +164,26 @@ export class SyncService {
     }
   }
 
+  /**
+   * Prima di svuotare il dispositivo: aspetta il giro in corso, dimentica che cosa era già sincronizzato e
+   * poi esegue `then`. Senza questo, a un nuovo accesso le righe mancanti sembrerebbero eliminate apposta.
+   */
+  async disconnect(then: () => Promise<void>): Promise<void> {
+    this.stop();
+    this.signedIn = false;
+    this.again = false;
+    const work = async () => {
+      if (this.remoto) {
+        const { studio, ponte } = await this.motors();
+        await studio.scollega();
+        await ponte.scollega();
+      }
+      await then();
+    };
+    if (globalThis.navigator?.locks) await navigator.locks.request('hanzi-sincro', work);
+    else await work();
+  }
+
   /** L'archivio locale passa all'account con cui si è entrati ora: i dati restano e si fondono con quelli trovati lì. */
   async switchAccount(): Promise<void> {
     const { studio, ponte } = await this.motors();

@@ -2967,6 +2967,10 @@
         {
           "q": "Come installo l’app sul telefono?",
           "a": "Su Android, dal menu di Chrome scegli «Installa app». Su iPhone, in Safari tocca Condividi e poi «Aggiungi alla schermata Home»."
+        },
+        {
+          "q": "Come cancello tutto e riparto da zero?",
+          "a": "In fondo alle Impostazioni, «Elimina tutto…». La schermata mostra che cosa perdi e si sblocca dopo 30 secondi. Cancella solo questo dispositivo: i dati online e gli altri dispositivi non cambiano. Per ricominciare solo i ripassi usa «Reimposta il ripasso…», che lascia le parole."
         }
       ]
     },
@@ -3338,5 +3342,58 @@
       "gold": "{{name}} è un drago d’oro!",
       "close": "Continua"
     }
+  },
+  "eraseAll": {
+    "title": "Elimina tutto",
+    "entry": "Cancella da questo dispositivo parole, progressi, statistiche, mascotte, monete e copie di sicurezza. Prima vedrai che cosa perdi.",
+    "open": "Elimina tutto…",
+    "kicker": "Pericolo",
+    "h": "Fermati. Stai per distruggere tutto il tuo lavoro.",
+    "leadLocal": "Non c’è un cestino. Non c’è un «annulla». Quando l’archivio è cancellato nessuno può recuperarlo, nemmeno noi.",
+    "leadOnline": "Su questo dispositivo non c’è un cestino e non c’è un «annulla». Leggi fino in fondo prima di decidere.",
+    "lose": "Che cosa sparisce per sempre da qui",
+    "words_one": "parola, con significati, frasi, note e categorie",
+    "words_other": "parole, con significati, frasi, note e categorie",
+    "answers_one": "risposta, con tutte le date di ripasso",
+    "answers_other": "risposte, con tutte le date di ripasso",
+    "days_one": "giorno di studio, con serie, statistiche, punti e dinastie",
+    "days_other": "giorni di studio, con serie, statistiche, punti e dinastie",
+    "mascot": "{{name}} ({{form}}), le forme raggiunte e gli oggetti dello stagno",
+    "coins_one": "moneta nel borsellino",
+    "coins_other": "monete nel borsellino",
+    "texts_one": "testo o contenuto dell’AI",
+    "texts_other": "testi e contenuti dell’AI",
+    "audio_one": "audio importato da te",
+    "audio_other": "audio importati da te",
+    "copies_one": "copia di sicurezza su questo dispositivo",
+    "copies_other": "copie di sicurezza su questo dispositivo",
+    "after": "Che cosa succede dopo",
+    "afterEmpty": "L’app riparte vuota, come il primo giorno. Ogni parola che hai imparato torna sconosciuta.",
+    "afterCopies": "Spariscono anche le copie di sicurezza salvate qui: non potrai usarle per tornare indietro.",
+    "afterKeep": "Restano solo tema, lingua e aspetto, i file che hai già scaricato e i dati di Interactive Hanzi.",
+    "online": "I tuoi dati online",
+    "onlineIn": "Verrai scollegato dall’account, anche in Interactive. I backup e la copia sincronizzata online non si cancellano da qui, e gli altri dispositivi non cambiano. Se rientri con lo stesso account, i dati sincronizzati tornano.",
+    "onlineOut": "In passato questo dispositivo ha salvato dati online. Quelli non si cancellano da qui, ma ciò che non è stato salvato online è perso.",
+    "onlineNone": "Da questo dispositivo non risulta nessun salvataggio online. Se non hai un file scaricato, dopo non resterà niente.",
+    "alt": "Sei ancora in tempo",
+    "altText": "Scarica una copia completa: è l’unico modo sicuro per tornare indietro.",
+    "download": "Scarica una copia adesso",
+    "downloaded": "Copia scaricata. Controlla di trovarla tra i file prima di continuare.",
+    "downloadError": "La copia non è riuscita. Non eliminare nulla: riprova.",
+    "altReset": "Vuoi solo ricominciare i ripassi? In Impostazioni → Ripasso e obiettivi c’è «Reimposta il ripasso…», che lascia le parole.",
+    "ack": "Conferma di aver capito",
+    "ackAll": "Ho capito che perdo tutte le parole e tutti i progressi su questo dispositivo.",
+    "ackCopies": "Ho capito che spariscono anche le copie di sicurezza salvate qui.",
+    "ackUndo": "Ho capito che non si può annullare.",
+    "wait": "Leggi tutto. Potrai decidere tra {{count}} s",
+    "waitDone": "Tempo di lettura finito. La scelta è tua.",
+    "word": "ELIMINA",
+    "type": "Per confermare scrivi {{word}}",
+    "confirm": "Elimina tutto per sempre",
+    "locked": "Bloccato ancora per {{count}} s",
+    "working": "Elimino…",
+    "back": "No, torna indietro",
+    "errorAccount": "Non sono riuscito a scollegare l’account, quindi non ho cancellato niente. Controlla la rete e riprova.",
+    "error": "L’eliminazione si è fermata per un errore: {{message}}. Chiudi le altre schede dell’app e riprova."
   }
 }

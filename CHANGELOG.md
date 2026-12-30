@@ -1,9 +1,15 @@
-## Lettura in Immersione (dopo la 0.16.0)
+## Lettura in Immersione (dopo la 0.17.0)
 
 - Nei dialoghi e testi del catalogo si tocca una parola e la si salva lì, senza aprire il lettore.
 - Il pulsante pinyin in alto funziona anche in quella schermata.
 - Lente con − e + per la dimensione del testo, anche nel lettore.
 - Dal lettore si torna alla pagina da cui si è arrivati.
+
+## 0.17.0 — Elimina tutto
+
+- In fondo alle Impostazioni, «Elimina tutto…» porta a una schermata di allarme (`/impostazioni/elimina-tutto`): che cosa si perde con i numeri veri, che cosa succede dopo e ai dati online, copia completa da scaricare.
+- Si sblocca solo dopo 30 secondi con la pagina in vista, tre conferme e la parola ELIMINA.
+- Cancella archivio, eventi, mascotte, monete e copie di sicurezza di questo dispositivo, dopo l'uscita dall'account: niente viene eliminato online o sugli altri dispositivi. Dettagli in `docs/elimina-tutto.md`.
 
 ## 0.16.0 — Mascotte, monete, stagno e obiettivi del giorno
 

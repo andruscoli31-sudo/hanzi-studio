@@ -2967,6 +2967,10 @@
         {
           "q": "How do I install the app on my phone?",
           "a": "On Android, choose “Install app” from the Chrome menu. On iPhone, in Safari tap Share and then “Add to Home Screen”."
+        },
+        {
+          "q": "How do I erase everything and start over?",
+          "a": "At the bottom of Settings, “Delete everything…”. The screen shows what you lose and unlocks after 30 seconds. It only erases this device: online data and your other devices don’t change. To restart only your reviews, use “Reset the review…”, which keeps your words."
         }
       ]
     },
@@ -3338,5 +3342,58 @@
       "gold": "{{name}} is a golden dragon!",
       "close": "Continue"
     }
+  },
+  "eraseAll": {
+    "title": "Delete everything",
+    "entry": "Erase words, progress, statistics, mascot, coins and safety copies from this device. You’ll see what you lose first.",
+    "open": "Delete everything…",
+    "kicker": "Danger",
+    "h": "Stop. You are about to destroy all your work.",
+    "leadLocal": "There is no bin. There is no “undo”. Once the archive is erased nobody can recover it, not even us.",
+    "leadOnline": "On this device there is no bin and no “undo”. Read to the end before you decide.",
+    "lose": "What disappears from here forever",
+    "words_one": "word, with meanings, sentences, notes and categories",
+    "words_other": "words, with meanings, sentences, notes and categories",
+    "answers_one": "answer, with every review date",
+    "answers_other": "answers, with every review date",
+    "days_one": "day of study, with streaks, statistics, points and dynasties",
+    "days_other": "days of study, with streaks, statistics, points and dynasties",
+    "mascot": "{{name}} ({{form}}), the forms reached and the pond items",
+    "coins_one": "coin in your purse",
+    "coins_other": "coins in your purse",
+    "texts_one": "text or AI content",
+    "texts_other": "texts and AI contents",
+    "audio_one": "audio file you imported",
+    "audio_other": "audio files you imported",
+    "copies_one": "safety copy on this device",
+    "copies_other": "safety copies on this device",
+    "after": "What happens next",
+    "afterEmpty": "The app starts empty, like day one. Every word you learned becomes unknown again.",
+    "afterCopies": "The safety copies stored here disappear too: you won’t be able to use them to go back.",
+    "afterKeep": "Only theme, language and appearance remain, plus files you already downloaded and Interactive Hanzi’s data.",
+    "online": "Your data online",
+    "onlineIn": "You will be signed out, in Interactive too. Online backups and the synced copy are not erased from here, and your other devices don’t change. If you sign in again with the same account, synced data comes back.",
+    "onlineOut": "This device has saved data online in the past. That isn’t erased from here, but anything not saved online is lost.",
+    "onlineNone": "This device shows no online save. Unless you have a downloaded file, nothing will be left.",
+    "alt": "There’s still time",
+    "altText": "Download a full copy: it’s the only sure way back.",
+    "download": "Download a copy now",
+    "downloaded": "Copy downloaded. Make sure you can find the file before you go on.",
+    "downloadError": "The copy failed. Don’t delete anything: try again.",
+    "altReset": "Just want to restart your reviews? Settings → Review and goals has “Reset the review…”, which keeps your words.",
+    "ack": "Confirm you understand",
+    "ackAll": "I understand I lose every word and all progress on this device.",
+    "ackCopies": "I understand the safety copies stored here disappear too.",
+    "ackUndo": "I understand this can’t be undone.",
+    "wait": "Read everything. You can decide in {{count}} s",
+    "waitDone": "Reading time is over. The choice is yours.",
+    "word": "DELETE",
+    "type": "To confirm, type {{word}}",
+    "confirm": "Delete everything forever",
+    "locked": "Locked for {{count}} more s",
+    "working": "Deleting…",
+    "back": "No, go back",
+    "errorAccount": "I couldn’t sign you out, so nothing was erased. Check your connection and try again.",
+    "error": "Deletion stopped because of an error: {{message}}. Close the app’s other tabs and try again."
   }
 }

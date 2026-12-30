@@ -1,6 +1,7 @@
 // Test end-to-end del giro del tutor: istruzioni, risposta incollata, sessione, rinvio, ripresa, archivio, errori.
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { settingSaved } from './saved';
 import { seed } from './seed';
 import { giorno, risposta, testo } from './tutor-aiuto';
 
@@ -111,6 +112,7 @@ test('tra le carte: il testo arriva a metà e poi si continua dalla stessa carta
   await expect(page.getByTestId('import-done')).toBeVisible();
   await page.goto('/impostazioni');
   await page.getByRole('radio', { name: 'Tra le carte' }).check({ force: true });
+  await settingSaved(page, 'srs.tutorMoment', 'middle');
   await page.goto('/allenamento/sessione');
   for (let i = 0; i < 2; i++) {
     await expect(page.locator('.session__progress')).toContainText(`${i}/4`);

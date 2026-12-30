@@ -123,7 +123,7 @@ function useSectionTitle(): { title: string; style: CSSProperties } {
   const train = useMatch('/allenamento/*');
   const archive = useMatch('/archivio/*');
   const stats = useMatch('/statistiche/*');
-  const settings = useMatch('/impostazioni');
+  const settings = useMatch('/impostazioni/*');
   const drafts = useMatch('/bozze');
   const help = useMatch('/aiuto/*');
   const pond = useMatch('/stagno');

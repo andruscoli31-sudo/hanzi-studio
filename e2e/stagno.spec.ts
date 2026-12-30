@@ -58,6 +58,8 @@ test('leggenda, traguardo, cento monete e il primo oggetto', async ({ page }) =>
 test('saltando la leggenda arrivano lo stesso traguardo e regalo', async ({ page }) => {
   await seed(page, { legend: true, lemmas: 5 });
   await page.getByTestId('legend').getByRole('button', { name: 'Salta' }).click();
+  // La leggenda si chiude quando la carpa è salvata: prima non si lascia la pagina.
+  await expect(page.getByTestId('legend')).toHaveCount(0);
   await page.goto('/stagno');
   await expect(page.locator('.carp-target')).toHaveText('HSK 1');
   await expect(page.getByTestId('balance')).toContainText('100');
@@ -70,6 +72,8 @@ test('saltando la leggenda arrivano lo stesso traguardo e regalo', async ({ page
 test('da drago: i premi, un avannotto nuovo e la stirpe', async ({ page }) => {
   await seed(page, { legend: true, lemmas: 5 });
   await page.getByTestId('legend').getByRole('button', { name: 'Salta' }).click();
+  // La leggenda si chiude quando la carpa è salvata: prima non si lascia la pagina.
+  await expect(page.getByTestId('legend')).toHaveCount(0);
   await growMascot(page, { forms: ['fry', 'carp', 'whiskered', 'dragon'], name: 'Long' });
   await page.goto('/stagno?vista=negozio');
   await page.getByRole('button', { name: /Porta del Drago/ }).click();

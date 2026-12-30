@@ -28,6 +28,7 @@ import { assignHsk, assignHskToLemmas, listPinyin } from '../core/hskList';
 import { streakDays } from '../core/homeProgress';
 import type { DailyReportData, ExtraAnswer } from '../core/dailyReport';
 import type { HomeProgress } from '../core/homeProgress';
+import type { EraseSummary } from './repository';
 import {
   SETTING_POINTS_GOAL,
   SETTING_POINTS_SHOW,
@@ -2413,6 +2414,37 @@ export class DexieArchiveRepository implements ArchiveRepository {
           .sort()
           .at(-1) ?? null,
     };
+  }
+
+  async eraseSummary(): Promise<EraseSummary> {
+    const { db } = this;
+    const [words, dates, grammar, texts, activities, audio, copies, backup, sync] =
+      await Promise.all([
+        db.lemmas.count(),
+        db.reviews.orderBy('answeredAt').keys(),
+        db.grammarReviews.toArray(),
+        db.texts.count(),
+        db.activities.count(),
+        db.mediaAssets.count(),
+        this.listSafetyCopies(),
+        this.getSetting<string>('backup.lastAt'),
+        this.getSetting<string>(SETTING_LAST_SYNC),
+      ]);
+    const answered = [...dates.map(String), ...grammar.map((g) => g.answeredAt)];
+    return {
+      words,
+      answers: answered.length,
+      days: new Set(answered.map((d) => dayKey(new Date(d)))).size,
+      texts: texts + activities,
+      audio,
+      safetyCopies: copies.length,
+      everOnline: !!(backup || sync),
+    };
+  }
+
+  async eraseArchive(): Promise<void> {
+    await this.db.delete();
+    await this.safetyCopies.destroy();
   }
 
   async resetSrs(): Promise<{ states: number; reviews: number }> {

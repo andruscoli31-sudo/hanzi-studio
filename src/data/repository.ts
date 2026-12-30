@@ -242,6 +242,20 @@ export interface ArrivalDecision {
   contexts: Pick<Example, 'chinese' | 'pinyin' | 'translationIt'>[];
 }
 
+/** Quanto contiene l'archivio di questo dispositivo. */
+export interface EraseSummary {
+  words: number;
+  answers: number;
+  /** Giorni con almeno una risposta. */
+  days: number;
+  /** Testi del lettore e contenuti dell'AI. */
+  texts: number;
+  audio: number;
+  safetyCopies: number;
+  /** Su questo dispositivo è riuscito almeno un backup o una sincronizzazione online. */
+  everOnline: boolean;
+}
+
 export interface ArchiveRepository {
   /** Obiettivi del giorno, mascotte, monete e stagno (docs/mascotte.md). Non scrive mai stati di ripasso. */
   readonly pond: PondStore;
@@ -406,6 +420,10 @@ export interface ArchiveRepository {
   loadDailyReportData(): Promise<DailyReportData>;
   /** Azzera stati e storico del ripasso (non l'archivio); lascia un evento "srs.reset". */
   resetSrs(): Promise<{ states: number; reviews: number }>;
+  /** Che cosa si perderebbe eliminando tutto: numeri veri, per la schermata di avviso. Nessuna scrittura. */
+  eraseSummary(): Promise<EraseSummary>;
+  /** Elimina l'archivio intero (eventi compresi) e le copie di sicurezza. Solo da data/eraseAll.ts; poi si ricarica l'app. */
+  eraseArchive(): Promise<void>;
 
   // Lettore di testi (fase 7a)
   listTexts(): Promise<ReadingText[]>;

@@ -26,6 +26,7 @@ import { GrammarTrainPage } from '../features/grammar/GrammarTrainPage';
 import { GrammarPracticePage } from '../features/grammar/GrammarPracticePage';
 import { StatsPage } from '../features/stats';
 import { SettingsPage } from '../features/settings';
+import { EraseAllPage } from '../features/settings/EraseAllPage';
 import { createDataServices } from '../data';
 import { requestPersistentStorage } from '../data/storage';
 
@@ -112,6 +113,7 @@ export function App() {
                     element={<Navigate to="/statistiche" replace />}
                   />
                   <Route path="impostazioni" element={<SettingsPage />} />
+                  <Route path="impostazioni/elimina-tutto" element={<EraseAllPage />} />
                   <Route path="aiuto/*" element={<HelpRoutes />} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>

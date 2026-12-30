@@ -1,5 +1,6 @@
 // Test end-to-end dei punti: arrivano rispondendo, si annullano, si vedono in Home e si nascondono.
 import { expect, test } from '@playwright/test';
+import { settingSaved } from './saved';
 import { seed } from './seed';
 
 test.use({ viewport: { width: 390, height: 844 } });
@@ -39,6 +40,7 @@ test('punti: risposta, annullamento, fine sessione, obiettivo e nascondi', async
 
   await page.goto('/impostazioni');
   await page.getByLabel('Mostra punti e dinastie').uncheck({ force: true });
+  await settingSaved(page, 'srs.points.show', false);
   await page.goto('/');
   await expect(page.getByTestId('day-goals')).toBeVisible();
   await expect(page.getByTestId('home-points')).toHaveCount(0);
