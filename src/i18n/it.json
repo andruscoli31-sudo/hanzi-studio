@@ -1,4 +1,9 @@
 {
+  "zoom": {
+    "label": "Ingrandimento del testo",
+    "smaller": "Testo più piccolo",
+    "bigger": "Testo più grande"
+  },
   "_commento": "Testi in italiano (lingua predefinita dell'app).",
   "app": {
     "name": "Hanzi Studio",
@@ -1339,6 +1344,7 @@
     "listMeta": "{{count}} caratteri · {{date}} · fonte: {{source}}",
     "legacyNote": "I testi lunghi della vecchia app non sono importati: se vuoi leggerli, incollali qui a mano.",
     "backToList": "Torna ai testi",
+    "backToPage": "Torna al testo del catalogo",
     "notFound": "Testo non trovato",
     "sourceLabel": "Fonte: {{source}}",
     "importFile": "Importa da file (.txt, .md, .csv o .xlsx)",
@@ -2415,6 +2421,8 @@
     "pinyin": "Pinyin",
     "translation": "Traduzione",
     "openReader": "Apri nel lettore",
+    "tapHint": "Tocca una parola per vedere il significato e salvarla.",
+    "saveWord": "Salva parola",
     "openReaderHint": "Nel lettore tocchi ogni parola per vederne il significato. Il testo resta tra i tuoi, in Immersione.",
     "questions": "Hai capito?",
     "right": "Giusto.",

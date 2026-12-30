@@ -1,3 +1,10 @@
+## Lettura in Immersione (dopo la 0.16.0)
+
+- Nei dialoghi e testi del catalogo si tocca una parola e la si salva lì, senza aprire il lettore.
+- Il pulsante pinyin in alto funziona anche in quella schermata.
+- Lente con − e + per la dimensione del testo, anche nel lettore.
+- Dal lettore si torna alla pagina da cui si è arrivati.
+
 ## 0.16.0 — Mascotte, monete, stagno e obiettivi del giorno
 
 Una parte di intrattenimento, parallela allo studio: non tocca date di ripasso, padronanza, coda o statistiche (lo prova `src/data/pond.test.ts`). Dettagli in `docs/mascotte.md`.

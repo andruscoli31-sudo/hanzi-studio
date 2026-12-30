@@ -1,4 +1,9 @@
 {
+  "zoom": {
+    "label": "Text size",
+    "smaller": "Smaller text",
+    "bigger": "Bigger text"
+  },
   "_commento": "English texts (second supported language).",
   "app": {
     "name": "Hanzi Studio",
@@ -1339,6 +1344,7 @@
     "listMeta": "{{count}} characters · {{date}} · source: {{source}}",
     "legacyNote": "Long texts from the old app are not imported: to read them, paste them here by hand.",
     "backToList": "Back to texts",
+    "backToPage": "Back to the catalog text",
     "notFound": "Text not found",
     "sourceLabel": "Source: {{source}}",
     "importFile": "Import from file (.txt, .md, .csv or .xlsx)",
@@ -2415,6 +2421,8 @@
     "pinyin": "Pinyin",
     "translation": "Translation",
     "openReader": "Open in the reader",
+    "tapHint": "Tap a word to see its meaning and save it.",
+    "saveWord": "Save word",
     "openReaderHint": "In the reader you can tap any word to see its meaning. The text stays with yours, in Immersion.",
     "questions": "Did you get it?",
     "right": "Right.",

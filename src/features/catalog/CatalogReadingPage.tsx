@@ -1,23 +1,33 @@
 // Dialogo o testo del catalogo: battute o capoversi, pinyin e traduzione a richiesta, domande, «Apri nel lettore».
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+import type { CSSProperties } from 'react';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { BookOpen } from 'lucide-react';
 import { CatalogStatus } from '../../app/CatalogStatus';
-import { useData } from '../../app/DataContext';
+import { useData, useRepoQuery } from '../../app/DataContext';
 import { PageHeading } from '../../app/PageHeading';
 import { TonedPinyin } from '../../app/Pinyin';
 import { usePreferences } from '../../app/PreferencesProvider';
+import { TextZoom } from '../../app/TextZoom';
+import { useReadingZoom } from '../../app/useReadingZoom';
 import { useCatalogQuery } from '../../app/useCatalog';
+import { useWordSplitter } from '../../app/useWordSplitter';
 import type {
   CatalogDialogue,
+  CatalogLemma,
   CatalogLine,
   CatalogQuestion,
   CatalogText,
 } from '../../core/catalogo';
+import { CATALOG_LEVELS } from '../../core/catalogo';
+import { ArchiveWords } from '../../core/catalogoArchivio';
 import { tr } from '../../core/grammar';
+import { buildWordIndex, segmentText } from '../../core/reader';
+import { DEFAULT_SEARCH } from '../../core/search';
 import { catalogUrl, readLevel } from './catalogView';
 import { VerifyTag } from './parts';
+import { ReadingWordPanel } from './ReadingWordPanel';
 
 export function CatalogReadingPage() {
   const { t, i18n } = useTranslation();
@@ -26,22 +36,68 @@ export function CatalogReadingPage() {
   const params = useParams();
   const type = params.type === 'testi' ? 'testi' : 'dialoghi';
   const level = readLevel(params.level ?? null);
-  const { showPinyin } = usePreferences();
-  const [pinyin, setPinyin] = useState(showPinyin);
+  // Lo stesso stato del pulsante in alto: cambiarlo qui o lì ha lo stesso effetto.
+  const { showPinyin: pinyin, setShowPinyin: setPinyin } = usePreferences();
+  const { pathname, search } = useLocation();
+  const [zoom, setZoom] = useReadingZoom();
+  const [word, setWord] = useState<string | null>(null);
   const [translation, setTranslation] = useState(false);
   const items = useCatalogQuery(
     async (c): Promise<(CatalogDialogue | CatalogText)[]> => c.load(type, level),
     [type, level],
   );
+  // Parole del catalogo fino a questo livello: servono a dividere le righe e a salvarle già complete.
+  const lemmi = useCatalogQuery(
+    async (c) => {
+      const lists = await Promise.all(
+        CATALOG_LEVELS.filter((l) => l <= level).map((l) =>
+          c.load('lemmi', l).catch((): CatalogLemma[] => []),
+        ),
+      );
+      return new Map(lists.flat().map((w) => [w.simplified, w]));
+    },
+    [level],
+  );
+  const { data: archive } = useRepoQuery(
+    (r) => r.search({ ...DEFAULT_SEARCH, archived: 'all' }),
+    [],
+  );
+  const lemmas = useMemo(() => (archive ?? []).map((i) => i.lemma), [archive]);
+  const index = useMemo(() => buildWordIndex(lemmas), [lemmas]);
+  const known = useMemo(() => new ArchiveWords(lemmas), [lemmas]);
+  const splitter = useWordSplitter();
   if (!items.data) return <CatalogStatus query={items} />;
   const item = items.data.find((i) => i.id === params.id);
   if (!item) return <p role="alert">{t('catalog.notFound')}</p>;
 
   const en = i18n.language.startsWith('en');
+  const customWords = [
+    ...(lemmi.data?.keys() ?? []),
+    ...('words' in item ? item.words : []),
+  ];
+  const tappable = (zh: string) =>
+    segmentText(zh, index, { customWords }, splitter)
+      .flatMap((s) => s.tokens)
+      .map((tok) =>
+        tok.kind === 'other' ? (
+          tok.text
+        ) : (
+          <button
+            key={tok.start}
+            type="button"
+            className="tap-word"
+            data-saved={index.has(tok.text) || undefined}
+            aria-pressed={word === tok.text}
+            onClick={() => setWord(tok.text)}
+          >
+            {tok.text}
+          </button>
+        ),
+      );
   const line = (l: CatalogLine) => (
     <>
       <span className="catalog-line__zh" lang="zh-CN">
-        {l.zh}
+        {tappable(l.zh)}
       </span>
       {pinyin && (
         <span className="pinyin" lang="zh-Latn-pinyin">
@@ -54,7 +110,11 @@ export function CatalogReadingPage() {
   const speakers = 'turns' in item ? [...new Set(item.turns.map((x) => x.speaker))] : [];
 
   return (
-    <article className="catalog catalog-reading" data-level={level}>
+    <article
+      className="catalog catalog-reading"
+      data-level={level}
+      style={{ '--reading-zoom': zoom } as CSSProperties}
+    >
       <PageHeading
         title={t(`catalog.type.${type}`)}
         section="dict"
@@ -85,7 +145,9 @@ export function CatalogReadingPage() {
         >
           {t('catalog.translation')}
         </button>
+        <TextZoom zoom={zoom} onChange={setZoom} />
       </div>
+      <p className="muted small">{t('catalog.tapHint')}</p>
 
       {'turns' in item ? (
         <ol className="plain-list catalog-turns">
@@ -114,9 +176,11 @@ export function CatalogReadingPage() {
         type="button"
         className="button catalog-reading__open"
         onClick={() =>
-          void repo
-            .openCatalogText(item)
-            .then((text) => navigate(`/immersione/testo/${text.id}`))
+          void repo.openCatalogText(item).then((text) =>
+            navigate(`/immersione/testo/${text.id}`, {
+              state: { from: pathname + search },
+            }),
+          )
         }
       >
         <BookOpen aria-hidden="true" size={18} /> {t('catalog.openReader')}
@@ -130,6 +194,18 @@ export function CatalogReadingPage() {
             <Question key={q.q} question={q} />
           ))}
         </section>
+      )}
+      {word && (
+        <ReadingWordPanel
+          key={word}
+          word={word}
+          lemma={index.get(word)}
+          entry={lemmi.data?.get(word)}
+          archived={
+            !!lemmi.data?.get(word) && !!known.find(lemmi.data.get(word)!)?.archived
+          }
+          onClose={() => setWord(null)}
+        />
       )}
     </article>
   );
