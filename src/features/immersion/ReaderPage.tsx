@@ -1,6 +1,12 @@
 // Pagina di lettura di un testo salvato: titolo, fonte, lettore, modifica e archiviazione.
 import { Loading } from '../../app/Quiet';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import {
+  Link,
+  useLocation,
+  useNavigate,
+  useParams,
+  useSearchParams,
+} from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
@@ -11,6 +17,8 @@ export function ReaderPage() {
   const { id = '' } = useParams();
   const { repo } = useData();
   const navigate = useNavigate();
+  /** Pagina da cui si è premuto «Apri nel lettore»: ci si torna con un tocco. */
+  const from = (useLocation().state as { from?: string } | null)?.from;
   const { data: text } = useRepoQuery((r) => r.getText(id), [id]);
   const { data: read } = useRepoQuery(
     async (r) => (await r.pond.readTextIds()).has(id),
@@ -33,8 +41,8 @@ export function ReaderPage() {
   return (
     <article>
       <p>
-        <Link className="back-link" to="/immersione">
-          ← {t('reader.backToList')}
+        <Link className="back-link" to={from ?? '/immersione'}>
+          ← {t(from ? 'reader.backToPage' : 'reader.backToList')}
         </Link>
       </p>
       <h1>{text.title}</h1>

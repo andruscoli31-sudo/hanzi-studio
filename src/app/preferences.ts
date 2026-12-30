@@ -42,3 +42,15 @@ export function saveFontSize(size: FontSize): void {
   write(FONT_SIZE_KEY, size);
   applyFontSize(size);
 }
+
+export const READING_ZOOM_KEY = 'hanzi.readingZoom';
+export const READING_ZOOMS = [0.85, 1, 1.15, 1.3, 1.5, 1.75];
+
+export function readReadingZoom(): number {
+  const n = Number(read(READING_ZOOM_KEY));
+  return READING_ZOOMS.includes(n) ? n : 1;
+}
+
+export function saveReadingZoom(zoom: number): void {
+  write(READING_ZOOM_KEY, String(zoom));
+}

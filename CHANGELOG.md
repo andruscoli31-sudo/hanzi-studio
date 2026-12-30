@@ -1,3 +1,10 @@
+## Lettura in Immersione (dopo la 0.17.0)
+
+- Nei dialoghi e testi del catalogo si tocca una parola e la si salva lì, senza aprire il lettore.
+- Il pulsante pinyin in alto funziona anche in quella schermata.
+- Lente con − e + per la dimensione del testo, anche nel lettore.
+- Dal lettore si torna alla pagina da cui si è arrivati.
+
 ## 0.17.0 — Elimina tutto
 
 - In fondo alle Impostazioni, «Elimina tutto…» porta a una schermata di allarme (`/impostazioni/elimina-tutto`): che cosa si perde con i numeri veri, che cosa succede dopo e ai dati online, copia completa da scaricare.
