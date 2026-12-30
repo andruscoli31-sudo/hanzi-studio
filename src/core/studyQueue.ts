@@ -36,6 +36,8 @@ export interface StudyData {
   recordedLemmaIds?: ReadonlySet<string>;
   /** Tutti i lemmi, quando `lemmas` è ristretto da un filtro: serve per riconoscere le parole confuse. */
   archive?: Lemma[];
+  /** Tutti gli stati, quando `states` è ristretto da un filtro: il limite di parole nuove vale per l'intera giornata. */
+  allStates?: SrsState[];
   /** Coppie collegate da una relazione di somiglianza salvata dall'utente. */
   similarPairs?: SimilarPair[];
 }
@@ -175,14 +177,21 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
   }
 
   // Lemmi introdotti oggi: la loro prima risposta è di oggi.
-  let introducedToday = 0;
   const introducedAt = new Map<string, number>();
   for (const [lemmaId, m] of statesByLemma) {
     let first = Infinity;
     for (const s of m.values()) first = Math.min(first, new Date(s.createdAt).getTime());
     introducedAt.set(lemmaId, first);
-    if (first >= dayStart) introducedToday++;
   }
+  // Il conto del giorno guarda tutto l'archivio: cambiare filtro non fa ripartire il limite.
+  const archiveIds = new Set((data.archive ?? data.lemmas).map((l) => l.id));
+  const firstSeen = new Map<string, number>();
+  for (const s of data.allStates ?? data.states) {
+    if (!archiveIds.has(s.lemmaId)) continue;
+    const at = new Date(s.createdAt).getTime();
+    firstSeen.set(s.lemmaId, Math.min(at, firstSeen.get(s.lemmaId) ?? Infinity));
+  }
+  const introducedToday = [...firstSeen.values()].filter((at) => at >= dayStart).length;
 
   // Errori recenti non ancora corretti: l'ultima risposta della coppia (nelle ultime 24 ore) è Again.
   const latest = new Map<string, ReviewRecord>();

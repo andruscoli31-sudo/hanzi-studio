@@ -1,3 +1,11 @@
+## 0.12.1 — Limite di parole nuove e impostazioni del ripasso
+
+- **Il limite di parole nuove vale davvero ovunque**: i giri di accoppiamento pescavano parole mai viste senza guardarlo, anche con il limite a 0. Ora usano solo quelle che la sessione introduce già.
+- Cambiare filtro nella sessione non fa ripartire il conto delle parole nuove del giorno.
+- «Aggiungi parole HSK in automatico» si può spegnere: lo spegnimento si salvava ma veniva ignorato. Con 0 parole nuove al giorno l'aggiunta resta ferma.
+- **Impostazioni → Ripasso** più compatta: tre gruppi, una riga per voce, spiegazioni con «?». Le voci della vecchia app che non hanno ancora effetto stanno in un gruppo chiuso; le copie di sicurezza passano in Dati e backup.
+- Le caselle dei numeri del ripasso si possono svuotare mentre si scrive.
+
 ## 0.12.0 — Registrazioni delle parole
 
 - **Audio per tutte le parole HSK del catalogo**, senza passare dalla voce del telefono: 4.961 file con la voce di una persona (Audio-CMN, CC BY-SA 4.0) e 1.386 con una voce sintetica (Kokoro, Apache 2.0). Si scaricano al primo ascolto e poi funzionano senza rete. La fonte è sempre scritta.

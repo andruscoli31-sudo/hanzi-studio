@@ -9,6 +9,7 @@ import {
   toggleValue,
 } from './studyScope';
 import type { Lemma, SrsState } from './model';
+import { buildSessionPlan } from './studyQueue';
 import type { StudyData } from './studyQueue';
 
 const lemma = (id: string, hskLevel: number | null): Lemma =>
@@ -47,6 +48,26 @@ describe('scopeStudyData', () => {
       'b',
       'c',
     ]);
+  });
+
+  it('cambiare filtro non fa ripartire il limite di parole nuove del giorno', () => {
+    // a e b sono state introdotte oggi: con limite 2 non resta spazio nemmeno nella fascia 7–9.
+    const full = {
+      ...data,
+      lemmas: data.lemmas.map((l) => ({ ...l, simplified: '书', createdAt: '' })),
+    } as StudyData;
+    const scoped = {
+      ...scopeStudyData(full, { hsk: ['band'], state: [] }),
+      archive: full.lemmas,
+    };
+    const plan = buildSessionPlan(scoped, {
+      now: new Date(),
+      newPerDay: 2,
+      sessionMinutes: 30,
+      enabled: ['recognition'],
+    });
+    expect(plan.introducedToday).toBe(2);
+    expect(plan.newAvailable).toBe(0);
   });
 
   it('più stati insieme', () => {

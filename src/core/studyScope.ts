@@ -81,5 +81,10 @@ export function scopeStudyData(data: StudyData, scope: StudyScope): StudyData {
     return scope.state.includes(k as StateChip);
   });
   const ids = new Set(lemmas.map((l) => l.id));
-  return { ...data, lemmas, states: data.states.filter((s) => ids.has(s.lemmaId)) };
+  return {
+    ...data,
+    lemmas,
+    states: data.states.filter((s) => ids.has(s.lemmaId)),
+    allStates: data.allStates ?? data.states,
+  };
 }

@@ -78,9 +78,19 @@ describe('matchingPool', () => {
     const p = matchingPool(
       [lemma('a'), lemma('b'), lemma('c'), lemma('d')],
       [st('b', 2, 10, 0), st('c', 30, 1, 2)],
+      new Set(['a', 'd']),
     );
     expect(p.new.map((w) => w.lemmaId)).toEqual(['a', 'd']);
     expect(p.old.map((w) => w.lemmaId)).toEqual(['c', 'b']);
     expect(p.hard.map((w) => w.lemmaId)).toEqual(['c']);
+  });
+
+  it('una parola mai vista entra solo se la sessione la introduce già; una già iniziata altrove entra', () => {
+    const writing = { ...st('b', 2, 10, 0), competency: 'writing' } as SrsState;
+    const lemmas = [lemma('a'), lemma('b'), lemma('c')];
+    const ids = (introducing: string[]) =>
+      matchingPool(lemmas, [writing], new Set(introducing)).new.map((w) => w.lemmaId);
+    expect(ids([])).toEqual(['b']);
+    expect(ids(['c'])).toEqual(['b', 'c']);
   });
 });

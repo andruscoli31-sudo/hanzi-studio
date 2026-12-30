@@ -66,7 +66,6 @@
     "study": {
       "title": "Review",
       "newPerDay": "New lemmas per day",
-      "sessionMinutes": "Session length (minutes)",
       "range": "From {{min}} to {{max}}.",
       "minutesHint": "If you leave it alone: 15 minutes on a phone, 30 elsewhere.",
       "modes": "Active modes",
@@ -91,19 +90,7 @@
         "second": "Final confirmation: review states and answer history will be deleted.",
         "confirm": "Yes, reset the review",
         "done": "Review reset: {{states}} states and {{reviews}} answers cleared."
-      },
-      "extraPerDay": "Extra reviews per day (infinite review)",
-      "extraUpdatesState": "Extra reviews update card state",
-      "extraUpdatesStateHint": "Off (recommended): extra reviews don't change due dates.",
-      "matching": "Matching pairs in review (about 1 step in 7)",
-      "listeningVoice": "Listening with the device’s synthetic voice when there is no imported audio"
-    },
-    "goals": {
-      "title": "Daily goals",
-      "writing": "Writing: exercises per day",
-      "writingHint": "Default: 10. Range 0 to 200.",
-      "newHint": "New words are set in the Review section above (default: 10).",
-      "reviewHint": "Reviews come from the study plan and are not set here."
+      }
     },
     "groups": {
       "look": "Look and display",
@@ -128,8 +115,8 @@
     },
     "reg": {
       "newPerDay": {
-        "l": "New cards per day",
-        "h": "How many new cards (new words or new versions) at most each day."
+        "l": "New words per day",
+        "h": "How many never-seen words at most each day."
       },
       "revPerDay": {
         "l": "Reviews per day",
@@ -188,8 +175,8 @@
         "h": "Common filter for Statistics, review, infinite review and Writing: change it from the bar, not from here."
       },
       "hskAuto": {
-        "l": "Automatic new words from the HSK list",
-        "h": "When new words run out, the app adds the next ones from the HSK 3.0 list (all of HSK 1 first, then HSK 2…), within the daily new-card limit. Words you already have are not added again."
+        "l": "Add HSK words automatically",
+        "h": "Fills the archive with the next words of the HSK 3.0 list; how many you study a day is set by the limit above. With 0 words a day it stops."
       },
       "mixEvery": {
         "l": "One new card every how many reviews",
@@ -560,17 +547,13 @@
       }
     },
     "writingMode": {
-      "title": "Handwriting mode",
-      "tratti": "Strokes (step-by-step guide, hanzi-writer)",
-      "classica": "Classic (draw and check, stroke recognition)",
-      "hint": "You can change it at any time; the next exercise uses the chosen mode."
+      "title": "Handwriting",
+      "tratti": "Strokes",
+      "classica": "Classic",
+      "hint": "Strokes: step-by-step guide. Classic: draw, then check."
     },
     "blocks": {
       "look": "Look",
-      "study": "Review",
-      "goals": "Goals and HSK",
-      "writing": "Handwriting",
-      "reset": "Reset",
       "storage": "Storage",
       "backup": "Backup",
       "interactive": "Interactive Hanzi",
@@ -600,11 +583,31 @@
       "interactive": "Real world, sync"
     },
     "tutorMoment": {
-      "title": "AI content in the session",
+      "title": "AI content",
       "start": "At the start",
       "middle": "Between cards",
       "end": "At the end",
       "hint": "Only on days when you have content ready. You can always put it off until later."
+    },
+    "review": {
+      "new": "New words",
+      "goals": "Length and goals",
+      "session": "In the session",
+      "explain": "Explanations: {{group}}",
+      "zero": "With 0, no unseen words arrive. Words you have already started can still appear in other modes.",
+      "minutes": "Session length (min)",
+      "extra": "Extra reviews per day",
+      "extraHint": "The limit for endless review.",
+      "writing": "Writing: exercises per day",
+      "threshold": "Minimum reserve of new words",
+      "extraState": "Extra reviews change due dates",
+      "extraStateHint": "Best left off: endless review stays a separate practice.",
+      "matching": "Matching rounds",
+      "matchingHint": "About 1 step in 7. They never add words beyond the daily limit.",
+      "voice": "Listening with the synthetic voice",
+      "voiceHint": "Uses the device voice when there is no imported audio.",
+      "idle": "Options not active yet ({{count}})",
+      "idleHint": "They come from the old app: you can change them and they stay saved, but for now they do not affect reviews."
     }
   },
   "update": {
@@ -1995,9 +1998,6 @@
     },
     "outOfListHint": "This word is not in the HSK 3.0 list.",
     "autoAdd": {
-      "title": "HSK words added automatically",
-      "enabled": "Automatically add the next HSK words",
-      "threshold": "New words threshold",
       "thresholdHint": "When new words (with no review yet) drop below this number, the app adds 10 more in level and frequency order.",
       "off": "Off: the archive only grows when you add words yourself."
     },

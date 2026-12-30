@@ -9,7 +9,7 @@ import {
 } from '../../core/activities';
 import type { TutorMoment } from '../../core/activities';
 
-export function TutorMomentSetting() {
+export function TutorMomentSetting({ hints }: { hints: boolean }) {
   const { t } = useTranslation();
   const { repo } = useData();
   const { data: saved } = useRepoQuery(
@@ -21,7 +21,7 @@ export function TutorMomentSetting() {
   return (
     <fieldset className="settings-row">
       <legend className="settings-row__label">{t('settings.tutorMoment.title')}</legend>
-      <div className="segmented">
+      <div className="segmented segmented--small">
         {TUTOR_MOMENTS.map((m) => (
           <label key={m}>
             <input
@@ -37,7 +37,7 @@ export function TutorMomentSetting() {
           </label>
         ))}
       </div>
-      <small className="field__hint">{t('settings.tutorMoment.hint')}</small>
+      {hints && <small className="field__hint">{t('settings.tutorMoment.hint')}</small>}
     </fieldset>
   );
 }

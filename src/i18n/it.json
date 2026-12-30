@@ -66,7 +66,6 @@
     "study": {
       "title": "Ripasso",
       "newPerDay": "Nuovi lemmi al giorno",
-      "sessionMinutes": "Durata della sessione (minuti)",
       "range": "Da {{min}} a {{max}}.",
       "minutesHint": "Se non la cambi: 15 minuti sul telefono, 30 altrove.",
       "modes": "Modalità attive",
@@ -91,19 +90,7 @@
         "second": "Ultima conferma: stati di ripasso e storico delle risposte verranno cancellati.",
         "confirm": "Sì, reimposta il ripasso",
         "done": "Ripasso reimpostato: {{states}} stati e {{reviews}} risposte azzerati."
-      },
-      "extraPerDay": "Revisioni extra al giorno (ripasso infinito)",
-      "extraUpdatesState": "Le revisioni extra aggiornano lo stato delle carte",
-      "extraUpdatesStateHint": "Spento (consigliato): le revisioni extra non cambiano le scadenze.",
-      "matching": "Accoppiamenti nel ripasso (circa 1 passaggio su 7)",
-      "listeningVoice": "Ascolto con la voce sintetica del dispositivo quando manca un audio importato"
-    },
-    "goals": {
-      "title": "Obiettivi del giorno",
-      "writing": "Scrittura: esercizi al giorno",
-      "writingHint": "Predefinito: 10. Va da 0 a 200.",
-      "newHint": "Le nuove parole si impostano nella sezione «Ripasso» qui sopra (predefinito: 10).",
-      "reviewHint": "I ripassi vengono dal piano di studio e non si impostano."
+      }
     },
     "groups": {
       "look": "Aspetto e visualizzazione",
@@ -128,8 +115,8 @@
     },
     "reg": {
       "newPerDay": {
-        "l": "Nuove carte al giorno",
-        "h": "Quante carte nuove (parole nuove o versioni nuove) al massimo ogni giorno."
+        "l": "Parole nuove al giorno",
+        "h": "Quante parole mai viste al massimo ogni giorno."
       },
       "revPerDay": {
         "l": "Ripassi al giorno",
@@ -188,8 +175,8 @@
         "h": "Filtro comune di Statistiche, ripasso, Ripasso infinito e Scrittura: si cambia dalla barra, non da qui."
       },
       "hskAuto": {
-        "l": "Parole nuove automatiche dalla lista HSK",
-        "h": "Quando finiscono le parole nuove, l'app aggiunge le successive della lista HSK 3.0 (prima tutto HSK 1, poi HSK 2…), entro il limite di nuove carte al giorno. Le parole che hai già vengono saltate. Traduzioni in inglese."
+        "l": "Aggiungi parole HSK in automatico",
+        "h": "Riempie l’archivio con le parole successive della lista HSK 3.0; quante ne studi al giorno lo decide il limite qui sopra. Con 0 parole al giorno resta ferma."
       },
       "mixEvery": {
         "l": "Una carta nuova ogni quanti ripassi",
@@ -560,17 +547,13 @@
       }
     },
     "writingMode": {
-      "title": "Modalità di scrittura a mano",
-      "tratti": "Tratti (guida passo per passo, hanzi-writer)",
-      "classica": "Classica (disegna e controlla, riconoscimento dei tratti)",
-      "hint": "Puoi cambiarla in qualsiasi momento; l'esercizio successivo usa la modalità scelta."
+      "title": "Scrittura a mano",
+      "tratti": "Tratti",
+      "classica": "Classica",
+      "hint": "Tratti: guida passo per passo. Classica: disegni e poi controlli."
     },
     "blocks": {
       "look": "Aspetto",
-      "study": "Ripasso",
-      "goals": "Obiettivi e HSK",
-      "writing": "Scrittura a mano",
-      "reset": "Ripristino",
       "storage": "Archiviazione",
       "backup": "Backup",
       "interactive": "Interactive Hanzi",
@@ -600,11 +583,31 @@
       "interactive": "Mondo reale, sincronizzazione"
     },
     "tutorMoment": {
-      "title": "Contenuto dell’AI nella sessione",
+      "title": "Contenuto dell’AI",
       "start": "All’inizio",
       "middle": "Tra le carte",
       "end": "Alla fine",
       "hint": "Vale solo nei giorni in cui hai un contenuto pronto. Puoi sempre rimandarlo a più tardi."
+    },
+    "review": {
+      "new": "Parole nuove",
+      "goals": "Durata e obiettivi",
+      "session": "Nella sessione",
+      "explain": "Spiegazioni: {{group}}",
+      "zero": "Con 0 non arrivano parole mai viste. Quelle già iniziate possono ancora arrivare in altre modalità.",
+      "minutes": "Durata della sessione (min)",
+      "extra": "Revisioni extra al giorno",
+      "extraHint": "Il limite del ripasso infinito.",
+      "writing": "Scrittura: esercizi al giorno",
+      "threshold": "Riserva minima di parole nuove",
+      "extraState": "Le revisioni extra cambiano le scadenze",
+      "extraStateHint": "Meglio spento: il ripasso infinito resta un allenamento a parte.",
+      "matching": "Accoppiamenti",
+      "matchingHint": "Circa 1 passaggio su 7. Non aggiungono parole oltre il limite del giorno.",
+      "voice": "Ascolto con la voce sintetica",
+      "voiceHint": "Usa la voce del dispositivo quando manca un audio importato.",
+      "idle": "Voci non ancora attive ({{count}})",
+      "idleHint": "Vengono dalla vecchia app: si possono cambiare e restano salvate, ma per ora non hanno effetto sul ripasso."
     }
   },
   "update": {
@@ -1995,9 +1998,6 @@
     },
     "outOfListHint": "Parola che non è nella lista HSK 3.0.",
     "autoAdd": {
-      "title": "Parole HSK aggiunte da sole",
-      "enabled": "Aggiungi in automatico le parole HSK successive",
-      "threshold": "Soglia di parole nuove",
       "thresholdHint": "Quando le parole nuove (senza nessun ripasso) scendono sotto questo numero, l'app ne aggiunge altre 10 in ordine di livello e frequenza.",
       "off": "Spenta: l'archivio cresce solo quando aggiungi tu le parole."
     },

@@ -142,7 +142,7 @@ test('tastiera: Spazio rivela, 1-4 valutano', async ({ page }) => {
 test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
   await seed(page, { lemmas: 12 });
   await page.goto('/impostazioni');
-  const input = page.getByLabel('Nuove carte al giorno');
+  const input = page.getByLabel('Parole nuove al giorno');
   await input.fill('3');
   await input.blur();
   await page.goto('/');

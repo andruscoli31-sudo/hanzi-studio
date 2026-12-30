@@ -228,6 +228,9 @@ function SessionLoader({
         if (!plan.items.length) return { kind: 'empty', plan, tutor };
         // Accoppiamenti: circa il 15% dei passaggi, con parole nuove, vecchie e difficili.
         const similarity = similarityOf(data);
+        const introducing = new Set(
+          plan.items.filter((it) => it.bucket === 'new').map((it) => it.lemmaId),
+        );
         const queueItems = !settings.matching
           ? plan.items
           : withMatching(plan.items, similarity, (variant) =>
@@ -238,6 +241,7 @@ function SessionLoader({
                     : l.pinyin.trim() !== '',
                 ),
                 data.states,
+                introducing,
               ),
             );
         const session = await repo.startSession(mode, queueItems.length);
