@@ -53,9 +53,8 @@ test('archivio vuoto: dalla Home al livello, aggiunta di tutto il livello, piano
   page,
 }) => {
   await page.goto('/');
-  const invite = page.getByTestId('catalog-invite');
-  await expect(invite.getByRole('heading')).toHaveText('Inizia dal catalogo');
-  await invite.getByRole('link', { name: /HSK\s*1/ }).click();
+  await page.getByRole('link', { name: 'guardo il catalogo' }).click();
+  await page.getByRole('link', { name: /HSK\s*1/ }).click();
 
   const words = page.getByTestId('catalog-word');
   await expect(words).toHaveCount(10);

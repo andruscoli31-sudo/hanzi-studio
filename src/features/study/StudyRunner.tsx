@@ -50,6 +50,8 @@ import { RelationSheet } from './RelationSheet';
 interface Props {
   /** Barra dei filtri a chip, sotto la barra in alto (solo nella sessione). */
   header?: ReactNode;
+  /** Prima sessione dopo il primo avvio: una riga spiega come si usa la carta. */
+  firstTime?: boolean;
   repo: ArchiveRepository;
   data: StudyData;
   settings: StudySettings;
@@ -165,6 +167,7 @@ function SaveIssue({
 
 export function StudyRunner({
   header = null,
+  firstTime = false,
   repo,
   data,
   settings,
@@ -1008,6 +1011,11 @@ export function StudyRunner({
         <h1 id="session-title" className="sr-only">
           {t('study.title')}
         </h1>
+        {firstTime && stats.seen === 0 && (
+          <p className="session__first" data-testid="first-card-hint">
+            {t('firstRun.card')}
+          </p>
+        )}
         <div className="session__bar">
           <div className="session__top">
             <button

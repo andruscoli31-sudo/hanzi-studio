@@ -14,26 +14,16 @@ export const TILE_ZH: Record<string, string> = {
   learned7: '周内学成',
   learned30: '月内学成',
   streak: '连日',
-  skipped: '暂跳过',
 };
 
-/** Una parola per ogni titolo di sezione (chiave i18n del titolo). */
+/** Una parola per ogni titolo di sezione (chiave i18n del gruppo). */
 export const TITLE_ZH: Record<string, string> = {
-  'stats.hero.summary': '概览',
-  'stats.charts.daily.title': '每日复习',
-  'stats.charts.retention.title': '各项记忆',
-  'confusion.title': '易混词',
-  'stats.charts.hskProgress.title': '汉语水平',
-  'stats.charts.byState.title': '词汇状态',
-  'stats.charts.consolidated.title': '巩固进程',
-  'stats.summary.title': '总览',
-  'stats.review.title': '复习',
-  'stats.extra.title': '额外复习',
-  'stats.production.title': '书写',
-  'stats.consistency.title': '恒心',
-  'stats.time.title': '时间',
-  'stats.hsk.title': '水平',
-  'stats.boxes.title': '词汇',
+  'stats.folds.words.title': '词汇',
+  'stats.folds.hsk.title': '水平',
+  'stats.folds.skills.title': '各项记忆',
+  'stats.folds.habit.title': '恒心',
+  'stats.folds.points.title': '积分',
+  'stats.folds.numbers.title': '总览',
 };
 
 /** Tutti i caratteri usati: lo script dei font ne fa il sottoinsieme (scripts/font-editoriali.py). */

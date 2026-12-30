@@ -134,6 +134,6 @@ function useSectionTitle(): { title: string; style: CSSProperties } {
   if (settings) return make(t('nav.settings'), 'var(--sec-settings)');
   if (drafts) return make(t('nav.drafts'), 'var(--sec-drafts)');
   if (immersion) return make(t('nav.immersion'), 'var(--sec-dict)');
-  if (brain) return make('Brain', 'var(--color-accent)');
+  if (brain) return make(t('ai.title'), 'var(--color-accent)');
   return make(t('app.name'), 'var(--color-accent)');
 }

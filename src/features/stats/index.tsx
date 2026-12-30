@@ -1,4 +1,4 @@
-// Pagina Statistiche: indicatori di base calcolati in locale (solo numeri, barre in CSS e griglia di costanza).
+// Pagina Statistiche: indicatori di base calcolati in locale (una schermata di sintesi, il resto in gruppi che si aprono).
 import { InteractiveLink } from '../bridge/InteractiveLink';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -6,26 +6,19 @@ import { useRepoQuery } from '../../app/DataContext';
 import { computeStats } from '../../core/stats';
 import { isListable, lemmasForTile, summaryTiles } from '../../core/statsTiles';
 import { meaningText } from '../../core/lemmaText';
-import {
-  CONSOLIDATED_DAYS,
-  consolidatedByWeek,
-  hskWordRows,
-  wordStateCounts,
-} from '../../core/statsBoxes';
-import { groupStates, knowledgeOf } from '../../core/reader';
-import type { Knowledge } from '../../core/reader';
+import { consolidatedByWeek, hskWordRows, wordStateCounts } from '../../core/statsBoxes';
 import type { HskWordRow } from '../../core/statsBoxes';
 import { useState } from 'react';
+import type { ReactNode } from 'react';
 import type { HskRow, StatsSummary } from '../../core/stats';
 import type { Lemma, ReviewRecord, SrsState } from '../../core/model';
 import { COMPETENCIES } from '../../core/model';
 import { outcomesByCompetency } from '../../core/approfondimento';
 import { dailyOutcomes } from '../../core/statsCharts';
 import { PointsStats } from '../points/PointsStats';
+import { usePointsToday } from '../points/usePoints';
 import { ConfusedPairs } from './ConfusedPairs';
 import { DailyOutcomesChart, HorizontalBars } from './StatsCharts';
-import type { BarRow } from './StatsCharts';
-import type { TFunction } from 'i18next';
 import type { ArchiveRepository } from '../../data/repository';
 import { TILE_ZH, TITLE_ZH } from './statsZh';
 
@@ -155,122 +148,6 @@ function HskWords({
   );
 }
 
-type Box = 'new' | 'learning' | 'known' | 'hard';
-
-/** Tre riquadri cliccabili: parole per stato, consolidate nel tempo, più difficili. */
-function WordBoxes({
-  lemmas,
-  states,
-  lemmaById,
-  errors,
-  now,
-}: {
-  lemmas: Lemma[];
-  states: SrsState[];
-  lemmaById: Map<string, Lemma>;
-  errors: StatsSummary['errors'];
-  now: Date;
-}) {
-  const { t } = useTranslation();
-  const [box, setBox] = useState<Box | null>('hard');
-  const counts = wordStateCounts(lemmas, states);
-  const weeks = consolidatedByWeek(lemmas, states, now);
-  const maxWeek = Math.max(1, ...weeks);
-  const listed =
-    box && box !== 'hard'
-      ? lemmas
-          .filter((l) => !l.archived)
-          .map((lemma) => ({ lemma, knowledge: knowledgeOfLemma(lemma.id, states) }))
-          .filter((r) => r.knowledge === box)
-      : [];
-  const toggle = (b: Box) => setBox((cur) => (cur === b ? null : b));
-  return (
-    <>
-      <div className="word-boxes">
-        <button
-          type="button"
-          className="word-box"
-          aria-pressed={box === 'new'}
-          onClick={() => toggle('new')}
-        >
-          <span className="word-box__value">{counts.new}</span>
-          <span>{t('stats.boxes.new')}</span>
-        </button>
-        <button
-          type="button"
-          className="word-box"
-          aria-pressed={box === 'learning'}
-          onClick={() => toggle('learning')}
-        >
-          <span className="word-box__value">{counts.learning}</span>
-          <span>{t('stats.boxes.learning')}</span>
-        </button>
-        <button
-          type="button"
-          className="word-box"
-          aria-pressed={box === 'known'}
-          onClick={() => toggle('known')}
-        >
-          <span className="word-box__value">{counts.known}</span>
-          <span>{t('stats.boxes.known')}</span>
-        </button>
-        <button
-          type="button"
-          className="word-box"
-          aria-pressed={box === 'hard'}
-          onClick={() => toggle('hard')}
-        >
-          <span className="word-box__value">{errors.length}</span>
-          <span>{t('stats.boxes.hard')}</span>
-        </button>
-      </div>
-
-      {box && box !== 'hard' && (
-        <ul className="plain-list" data-testid="box-words">
-          {listed.map((r) => (
-            <li key={r.lemma.id}>
-              <Link to={`/archivio/lemma/${r.lemma.id}`}>
-                <span className="hanzi" lang="zh-Hans">
-                  {r.lemma.simplified}
-                </span>{' '}
-                <span className="pinyin" lang="zh-Latn-pinyin">
-                  {r.lemma.pinyin}
-                </span>
-              </Link>
-              <InteractiveLink zh={r.lemma.simplified} variant="icon" />
-            </li>
-          ))}
-          {listed.length === 0 && <li className="muted">{t('stats.boxes.empty')}</li>}
-        </ul>
-      )}
-
-      <h3>{t('stats.boxes.overTime')}</h3>
-      <div
-        className="week-bars"
-        role="img"
-        aria-label={t('stats.boxes.overTimeLabel', { weeks: weeks.join(', ') })}
-      >
-        {weeks.map((n, i) => (
-          <div key={i} className="week-bars__col">
-            <div
-              className="week-bars__bar"
-              style={{ height: `${Math.round((n / maxWeek) * 100)}%` }}
-            />
-            <span className="small">{n}</span>
-          </div>
-        ))}
-      </div>
-      <p className="muted small">{t('stats.boxes.overTimeHint')}</p>
-
-      {box === 'hard' && <ErrorList errors={errors} lemmaById={lemmaById} />}
-    </>
-  );
-}
-
-function knowledgeOfLemma(id: string, states: SrsState[]): Knowledge {
-  return knowledgeOf(id, groupStates(states), CONSOLIDATED_DAYS);
-}
-
 function ErrorList({
   errors,
   lemmaById,
@@ -320,46 +197,6 @@ function level(count: number): 0 | 1 | 2 | 3 {
   if (count < 5) return 1;
   if (count < 15) return 2;
   return 3;
-}
-
-/** Avanzamento HSK: livelli 1–6 e la fascia 7–9 (come nella vecchia app). */
-function hskBands(s: StatsSummary): { label: string; learned: number; total: number }[] {
-  const rows = s.hsk.levels;
-  const sum = (levels: number[]) =>
-    rows
-      .filter((r) => r.level !== null && levels.includes(r.level))
-      .reduce(
-        (acc, r) => ({ learned: acc.learned + r.learned, total: acc.total + r.total }),
-        {
-          learned: 0,
-          total: 0,
-        },
-      );
-  const out = [1, 2, 3, 4, 5, 6].map((lv) => ({ label: `HSK ${lv}`, ...sum([lv]) }));
-  return [...out, { label: 'HSK 7–9', ...sum([7, 8, 9]) }];
-}
-
-/** Parole per stato: nuova, in apprendimento, consolidata, da recuperare (con errori ricorrenti). */
-function stateRows(
-  lemmas: readonly Lemma[],
-  states: readonly SrsState[],
-  s: StatsSummary,
-  t: TFunction,
-): BarRow[] {
-  const c = wordStateCounts(lemmas, states);
-  const active = Math.max(1, c.new + c.learning + c.known);
-  const row = (label: string, value: number, color: string): BarRow => ({
-    label,
-    percent: Math.round((value * 100) / active),
-    detail: String(value),
-    color,
-  });
-  return [
-    row(t('stats.charts.byState.new'), c.new, 'var(--color-text-muted)'),
-    row(t('stats.charts.byState.learning'), c.learning, 'var(--comp-pinyin)'),
-    row(t('stats.charts.byState.known'), c.known, 'var(--sec-stats)'),
-    row(t('stats.charts.byState.toRecover'), s.toRecoverIds.length, 'var(--sec-train)'),
-  ];
 }
 
 /** Parole consolidate per settimana: quattro settimane, la più vecchia per prima. */
@@ -444,13 +281,182 @@ function StatsHero({
   );
 }
 
+/** Righe con un numero; quelle con un elenco si aprono sulle loro parole. */
+function Tiles({
+  keys,
+  data,
+  label,
+}: {
+  keys: readonly string[];
+  data: StatsView;
+  label: string;
+}) {
+  const { t } = useTranslation();
+  const [open, setOpen] = useState<string | null>(null);
+  const { summary: s, lemmas, states, now } = data;
+  const tiles = summaryTiles(s, lemmas, states, now).filter((x) => keys.includes(x.key));
+  const words =
+    open && isListable(open)
+      ? lemmasForTile(open, { lemmas, states, toRecoverIds: s.toRecoverIds, now })
+      : null;
+  return (
+    <>
+      <ul className="stat-tiles" aria-label={label}>
+        {tiles.map((tile) => {
+          const body = (
+            <>
+              <Zh text={TILE_ZH[tile.key]} />
+              <span className="stat-tile__value">{tile.value}</span>
+              <span className="stat-tile__label">{t(`stats.tiles.${tile.key}`)}</span>
+            </>
+          );
+          return (
+            <li key={tile.key} className="stat-tile" data-tile={tile.key}>
+              {isListable(tile.key) ? (
+                <button
+                  type="button"
+                  className="stat-tile__button"
+                  aria-pressed={open === tile.key}
+                  onClick={() => setOpen(open === tile.key ? null : tile.key)}
+                >
+                  {body}
+                </button>
+              ) : (
+                body
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      {words && (
+        <section className="card" data-testid="tile-words" aria-labelledby="tile-words">
+          <h3 id="tile-words">
+            {t(`stats.tiles.${open}`)} · {words.length}
+          </h3>
+          <ul className="plain-list">
+            {words.map((l) => (
+              <li key={l.id}>
+                <Link to={`/archivio/lemma/${l.id}`} className="hanzi" lang="zh-Hans">
+                  {l.simplified}
+                </Link>{' '}
+                <span className="muted small">{meaningText(l)}</span>
+                <InteractiveLink zh={l.simplified} variant="icon" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}
+
+/** Un gruppo chiuso: il contenuto si calcola e si disegna solo quando si apre. */
+function Fold({
+  id,
+  open = false,
+  children,
+}: {
+  id: string;
+  open?: boolean;
+  children: () => ReactNode;
+}) {
+  const { t } = useTranslation();
+  const [shown, setShown] = useState(open);
+  return (
+    <details
+      className="stats-fold"
+      open={shown}
+      onToggle={(e) => setShown(e.currentTarget.open)}
+    >
+      <summary>
+        <span className="stats-fold__title">{t(`stats.folds.${id}.title`)}</span>
+        <Zh text={TITLE_ZH[`stats.folds.${id}.title`]} />
+        <span className="stats-fold__hint">{t(`stats.folds.${id}.hint`)}</span>
+      </summary>
+      {shown && <div className="stats-fold__body">{children()}</div>}
+    </details>
+  );
+}
+
+/** Ricordate e qualità per ogni abilità, una accanto all'altra. */
+function Skills({ reviews }: { reviews: readonly ReviewRecord[] }) {
+  const { t } = useTranslation();
+  const rows = outcomesByCompetency(reviews);
+  const bars = (key: 'retention' | 'quality') =>
+    COMPETENCIES.map((c) => {
+      const row = rows.find((a) => a.competency === c);
+      return {
+        label: t(`study.competency.${c}`),
+        percent: row ? row[key] : null,
+        detail: row ? `${row[key]}%` : '–',
+        color: `var(--comp-${c})`,
+      };
+    });
+  return (
+    <>
+      <div className="card">
+        <h3>{t('stats.charts.retention.title')}</h3>
+        <HorizontalBars
+          title={t('stats.charts.retention.title')}
+          rows={bars('retention')}
+        />
+        <p className="muted small">{t('stats.charts.retention.hint')}</p>
+      </div>
+      <div className="card" data-testid="chart-quality">
+        <h3>{t('stats.charts.quality.title')}</h3>
+        <HorizontalBars title={t('stats.charts.quality.title')} rows={bars('quality')} />
+        <p className="muted small">{t('stats.charts.quality.hint')}</p>
+      </div>
+    </>
+  );
+}
+
+/** Le parole per livello HSK: un tocco su un livello apre le sue parole. */
+function HskLevels({ data }: { data: StatsView }) {
+  const { t } = useTranslation();
+  const [openLevel, setOpenLevel] = useState<number | 'none' | undefined>(undefined);
+  const { summary: s, lemmas, states } = data;
+  return (
+    <div className="card" aria-labelledby="stats-hsk">
+      <h3 id="stats-hsk">{t('stats.hsk.title')}</h3>
+      <p className="muted small">{t('stats.hsk.hint')}</p>
+      <ul className="plain-list stat-rows">
+        {s.hsk.levels.map((row) => (
+          <HskRowView
+            key={row.level}
+            row={row}
+            open={openLevel === row.level}
+            onToggle={() =>
+              setOpenLevel(openLevel === row.level ? undefined : (row.level ?? undefined))
+            }
+            lemmas={lemmas}
+            states={states}
+          />
+        ))}
+        {s.hsk.noLevel.total > 0 && (
+          <HskRowView
+            row={s.hsk.noLevel}
+            open={openLevel === 'none'}
+            onToggle={() => setOpenLevel(openLevel === 'none' ? undefined : 'none')}
+            lemmas={lemmas}
+            states={states}
+          />
+        )}
+      </ul>
+    </div>
+  );
+}
+
+/** I numeri di prima schermata: quanto c'è da fare e come sta andando. */
+const KEY_TILES = ['overdue', 'toRecover', 'learned7', 'srsCorrect'];
+const WORD_TILES = ['total', 'new', 'learning', 'known', 'forgotten', 'learned30'];
+
 export function StatsPage() {
   const { t, i18n } = useTranslation();
   const { data } = useRepoQuery(loadStats, []);
-  const [openLevel, setOpenLevel] = useState<number | 'none' | undefined>(undefined);
-  const [tab, setTab] = useState<'andamento' | 'hsk'>('andamento');
+  // Punti nascosti dalle Impostazioni: il gruppo non compare.
+  const points = usePointsToday();
   const [period, setPeriod] = useState<7 | 14 | 30>(30);
-  const [tileKey, setTileKey] = useState<string | null>(null);
 
   if (!data) {
     return (
@@ -467,325 +473,59 @@ export function StatsPage() {
   return (
     <section className="stats">
       <h1 className="sr-only">{t('nav.stats')}</h1>
-      <p className="muted">{t('stats.intro')}</p>
-      <p>
-        <Link to="/statistiche/approfondimento">{t('stats.deep.open')}</Link>
-      </p>
-
-      <div className="pill-tabs" role="group" aria-label={t('stats.tabs.label')}>
-        <button
-          type="button"
-          className="pill-tab"
-          aria-pressed={tab === 'andamento'}
-          onClick={() => setTab('andamento')}
-        >
-          {t('stats.tabs.progress')}
-        </button>
-        <button
-          type="button"
-          className="pill-tab"
-          aria-pressed={tab === 'hsk'}
-          onClick={() => setTab('hsk')}
-        >
-          {t('stats.tabs.hskWords')}
-        </button>
-      </div>
-
-      {tab === 'andamento' && (
-        <>
-          <StatsHero
-            total={s.lemmas.total}
-            streak={s.streak}
-            lemmas={lemmas}
-            states={states}
-          />
-          <h2 className="stats__section-title">
-            {t('stats.hero.summary')}
-            <Zh text={TITLE_ZH['stats.hero.summary']} />
-          </h2>
-          <ul className="stat-tiles" aria-label={t('stats.tiles.label')}>
-            {summaryTiles(s, lemmas, states, now).map((tile) => {
-              const body = (
-                <>
-                  <Zh text={TILE_ZH[tile.key]} />
-                  <span className="stat-tile__value">{tile.value}</span>
-                  <span className="stat-tile__label">{t(`stats.tiles.${tile.key}`)}</span>
-                </>
-              );
-              return (
-                <li key={tile.key} className="stat-tile" data-tile={tile.key}>
-                  {isListable(tile.key) ? (
-                    <button
-                      type="button"
-                      className="stat-tile__button"
-                      aria-pressed={tileKey === tile.key}
-                      onClick={() => setTileKey(tileKey === tile.key ? null : tile.key)}
-                    >
-                      {body}
-                    </button>
-                  ) : (
-                    body
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-          {tileKey && isListable(tileKey) && (
-            <section
-              className="card"
-              data-testid="tile-words"
-              aria-labelledby="tile-words-title"
+      <StatsHero
+        total={s.lemmas.total}
+        streak={s.streak}
+        lemmas={lemmas}
+        states={states}
+      />
+      <Tiles keys={KEY_TILES} data={data} label={t('stats.tiles.label')} />
+      <section className="card stats__daily" aria-labelledby="chart-daily">
+        <div className="stats__daily-head">
+          <h2 id="chart-daily">{t('stats.charts.daily.title')}</h2>
+          <label>
+            <span className="sr-only">{t('stats.period.label')}</span>
+            <select
+              className="input"
+              value={period}
+              onChange={(e) => setPeriod(Number(e.target.value) as 7 | 14 | 30)}
             >
-              <h2 id="tile-words-title">
-                {t(`stats.tiles.${tileKey}`)} ·{' '}
-                {
-                  lemmasForTile(tileKey, {
-                    lemmas,
-                    states,
-                    toRecoverIds: s.toRecoverIds,
-                    now,
-                  }).length
-                }
-              </h2>
-              <ul className="plain-list">
-                {lemmasForTile(tileKey, {
-                  lemmas,
-                  states,
-                  toRecoverIds: s.toRecoverIds,
-                  now,
-                }).map((l) => (
-                  <li key={l.id}>
-                    <Link to={`/archivio/lemma/${l.id}`} className="hanzi" lang="zh-Hans">
-                      {l.simplified}
-                    </Link>{' '}
-                    <span className="muted small">{meaningText(l)}</span>
-                    <InteractiveLink zh={l.simplified} variant="icon" />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <p className="muted small" data-testid="stats-summary-line">
-            {t('stats.tiles.summaryLine', {
-              minutes: s.minutes7,
-              answers: s.counts.last30,
-            })}
-          </p>
-          <div className="stats__charts">
-            <section className="card" aria-labelledby="chart-daily">
-              <h2 id="chart-daily">
-                {t('stats.charts.daily.title')}
-                <Zh text={TITLE_ZH['stats.charts.daily.title']} />
-              </h2>
-              <label className="field">
-                <span className="field__label">{t('stats.period.label')}</span>
-                <select
-                  className="input"
-                  value={period}
-                  onChange={(e) => setPeriod(Number(e.target.value) as 7 | 14 | 30)}
-                >
-                  <option value={7}>{t('stats.period.week')}</option>
-                  <option value={14}>{t('stats.period.twoWeeks')}</option>
-                  <option value={30}>{t('stats.period.month')}</option>
-                </select>
-              </label>
-              <DailyOutcomesChart rows={dailyOutcomes(reviews, now, period)} />
-            </section>
+              <option value={7}>{t('stats.period.week')}</option>
+              <option value={14}>{t('stats.period.twoWeeks')}</option>
+              <option value={30}>{t('stats.period.month')}</option>
+            </select>
+          </label>
+        </div>
+        <DailyOutcomesChart rows={dailyOutcomes(reviews, now, period)} />
+      </section>
 
-            <PointsStats />
-            <section className="card" aria-labelledby="chart-retention">
-              <h2 id="chart-retention">
-                {t('stats.charts.retention.title')}
-                <Zh text={TITLE_ZH['stats.charts.retention.title']} />
-              </h2>
-              <HorizontalBars
-                title={t('stats.charts.retention.title')}
-                rows={COMPETENCIES.map((c) => {
-                  const row = outcomesByCompetency(reviews).find(
-                    (a) => a.competency === c,
-                  );
-                  return {
-                    label: t(`study.competency.${c}`),
-                    percent: row ? row.retention : null,
-                    detail: row ? `${row.retention}%` : '–',
-                    color: `var(--comp-${c})`,
-                  };
-                })}
-              />
-              <p className="muted small">{t('stats.charts.retention.hint')}</p>
-            </section>
-
-            <section className="card" aria-labelledby="stats-confused">
-              <h2 id="stats-confused">
-                {t('confusion.title')}
-                <Zh text={TITLE_ZH['confusion.title']} />
-              </h2>
+      <Fold id="words">
+        {() => (
+          <>
+            <Tiles keys={WORD_TILES} data={data} label={t('stats.folds.words.title')} />
+            <div className="card">
+              <h3>{t('stats.errors.title')}</h3>
+              <ErrorList errors={s.errors} lemmaById={lemmaById} />
+            </div>
+            <div className="card">
+              <h3>{t('confusion.title')}</h3>
               <p className="muted small">{t('confusion.hint')}</p>
               <ConfusedPairs />
-            </section>
-
-            <section className="card" aria-labelledby="chart-hsk">
-              <h2 id="chart-hsk">
-                {t('stats.charts.hskProgress.title')}
-                <Zh text={TITLE_ZH['stats.charts.hskProgress.title']} />
-              </h2>
-              <HorizontalBars
-                title={t('stats.charts.hskProgress.title')}
-                rows={hskBands(s).map((b) => ({
-                  label: b.label,
-                  percent: b.total > 0 ? Math.round((b.learned * 100) / b.total) : 0,
-                  detail: `${b.learned}/${b.total}`,
-                  color: 'var(--sec-stats)',
-                }))}
-              />
-            </section>
-
-            <section className="card" aria-labelledby="chart-states">
-              <h2 id="chart-states">
-                {t('stats.charts.byState.title')}
-                <Zh text={TITLE_ZH['stats.charts.byState.title']} />
-              </h2>
-              <HorizontalBars
-                title={t('stats.charts.byState.title')}
-                rows={stateRows(lemmas, states, s, t)}
-              />
-            </section>
-
-            <section className="card" aria-labelledby="chart-consolidated">
-              <h2 id="chart-consolidated">
-                {t('stats.charts.consolidated.title')}
-                <Zh text={TITLE_ZH['stats.charts.consolidated.title']} />
-              </h2>
+            </div>
+            <div className="card">
+              <h3>{t('stats.charts.consolidated.title')}</h3>
               <WeekBars lemmas={lemmas} states={states} now={now} />
-            </section>
-          </div>
-        </>
-      )}
-
-      <div className="stats__grid">
-        {tab === 'andamento' && (
-          <div className="card" aria-labelledby="stats-summary">
-            <h2 id="stats-summary">
-              {t('stats.summary.title')}
-              <Zh text={TITLE_ZH['stats.summary.title']} />
-            </h2>
-            <dl className="info-list">
-              <dt>{t('stats.summary.total')}</dt>
-              <dd data-testid="lemmas-total">{s.lemmas.total}</dd>
-              <dt>{t('stats.summary.active')}</dt>
-              <dd data-testid="lemmas-active">{s.lemmas.active}</dd>
-              <dt>{t('stats.summary.archived')}</dt>
-              <dd data-testid="lemmas-archived">{s.lemmas.archived}</dd>
-            </dl>
-          </div>
+            </div>
+          </>
         )}
-
-        {tab === 'hsk' && (
-          <div className="card" aria-labelledby="stats-hsk">
-            <h2 id="stats-hsk">
-              {t('stats.hsk.title')}
-              <Zh text={TITLE_ZH['stats.hsk.title']} />
-            </h2>
-            <p className="muted small">{t('stats.hsk.hint')}</p>
-            <ul className="plain-list stat-rows">
-              {s.hsk.levels.map((row) => (
-                <HskRowView
-                  key={row.level}
-                  row={row}
-                  open={openLevel === row.level}
-                  onToggle={() =>
-                    setOpenLevel(
-                      openLevel === row.level ? undefined : (row.level ?? undefined),
-                    )
-                  }
-                  lemmas={lemmas}
-                  states={states}
-                />
-              ))}
-              {s.hsk.noLevel.total > 0 && (
-                <HskRowView
-                  row={s.hsk.noLevel}
-                  open={openLevel === 'none'}
-                  onToggle={() => setOpenLevel(openLevel === 'none' ? undefined : 'none')}
-                  lemmas={lemmas}
-                  states={states}
-                />
-              )}
-            </ul>
-          </div>
-        )}
-
-        {tab === 'andamento' && (
+      </Fold>
+      <Fold id="hsk">{() => <HskLevels data={data} />}</Fold>
+      <Fold id="skills">{() => <Skills reviews={reviews} />}</Fold>
+      <Fold id="habit">
+        {() => (
           <>
-            <div className="card" aria-labelledby="stats-review">
-              <h2 id="stats-review">
-                {t('stats.review.title')}
-                <Zh text={TITLE_ZH['stats.review.title']} />
-              </h2>
-              <dl className="info-list">
-                <dt>{t('stats.review.today')}</dt>
-                <dd data-testid="reviews-today">{s.counts.today}</dd>
-                <dt>{t('stats.review.last7')}</dt>
-                <dd data-testid="reviews-7">{s.counts.last7}</dd>
-                <dt>{t('stats.review.last30')}</dt>
-                <dd data-testid="reviews-30">{s.counts.last30}</dd>
-                <dt>{t('stats.review.quality')}</dt>
-                <dd data-testid="quality">
-                  {s.quality.percent === null
-                    ? t('stats.review.insufficient', { count: s.quality.trials })
-                    : t('stats.review.qualityValue', {
-                        percent: s.quality.percent,
-                        count: s.quality.trials,
-                      })}
-                </dd>
-                <dt>{t('stats.review.overdue')}</dt>
-                <dd data-testid="due-overdue">{s.due.overdue}</dd>
-                <dt>{t('stats.review.next7')}</dt>
-                <dd data-testid="due-next7">{s.due.next7}</dd>
-              </dl>
-              <p className="muted small">{t('stats.review.hint')}</p>
-            </div>
-
-            <div className="card" aria-labelledby="stats-extra">
-              <h2 id="stats-extra">
-                {t('stats.extra.title')}
-                <Zh text={TITLE_ZH['stats.extra.title']} />
-              </h2>
-              <dl className="info-list">
-                <dt>{t('stats.review.today')}</dt>
-                <dd data-testid="extra-today">{s.extra.today}</dd>
-                <dt>{t('stats.review.last7')}</dt>
-                <dd data-testid="extra-7">{s.extra.last7}</dd>
-                <dt>{t('stats.review.last30')}</dt>
-                <dd data-testid="extra-30">{s.extra.last30}</dd>
-              </dl>
-              <p className="muted small">{t('stats.extra.hint')}</p>
-            </div>
-
-            <div className="card" aria-labelledby="stats-production">
-              <h2 id="stats-production">
-                {t('stats.production.title')}
-                <Zh text={TITLE_ZH['stats.production.title']} />
-              </h2>
-              <dl className="info-list">
-                <dt>{t('stats.production.total')}</dt>
-                <dd data-testid="production-total">{s.production.total}</dd>
-                <dt>{t('stats.production.correct')}</dt>
-                <dd data-testid="production-correct">{s.production.correct}</dd>
-                <dt>{t('stats.production.wrong')}</dt>
-                <dd data-testid="production-wrong">{s.production.wrong}</dd>
-                <dt>{t('stats.production.unverified')}</dt>
-                <dd data-testid="production-unverified">{s.production.unverified}</dd>
-                <dt>{t('stats.production.contests')}</dt>
-                <dd data-testid="production-contests">{s.production.contests}</dd>
-              </dl>
-            </div>
-
             <div className="card" aria-labelledby="stats-consistency">
-              <h2 id="stats-consistency">
-                {t('stats.consistency.title')}
-                <Zh text={TITLE_ZH['stats.consistency.title']} />
-              </h2>
+              <h3 id="stats-consistency">{t('stats.consistency.title')}</h3>
               <dl className="info-list">
                 <dt>{t('stats.consistency.streak')}</dt>
                 <dd data-testid="streak">
@@ -817,12 +557,8 @@ export function StatsPage() {
               </ol>
               <p className="muted small">{t('stats.consistency.legend')}</p>
             </div>
-
             <div className="card" aria-labelledby="stats-time">
-              <h2 id="stats-time">
-                {t('stats.time.title')}
-                <Zh text={TITLE_ZH['stats.time.title']} />
-              </h2>
+              <h3 id="stats-time">{t('stats.time.title')}</h3>
               <dl className="info-list">
                 <dt>{t('stats.time.last7')}</dt>
                 <dd data-testid="minutes-7">
@@ -833,23 +569,77 @@ export function StatsPage() {
             </div>
           </>
         )}
-
-        {tab === 'hsk' && (
-          <div className="card" aria-labelledby="stats-boxes">
-            <h2 id="stats-boxes">
-              {t('stats.boxes.title')}
-              <Zh text={TITLE_ZH['stats.boxes.title']} />
-            </h2>
-            <WordBoxes
-              lemmas={lemmas}
-              states={states}
-              lemmaById={lemmaById}
-              errors={s.errors}
-              now={now}
-            />
-          </div>
+      </Fold>
+      {points && <Fold id="points">{() => <PointsStats />}</Fold>}
+      <Fold id="numbers">
+        {() => (
+          <>
+            <div className="card" aria-labelledby="stats-review">
+              <h3 id="stats-review">{t('stats.review.title')}</h3>
+              <dl className="info-list">
+                <dt>{t('stats.review.today')}</dt>
+                <dd data-testid="reviews-today">{s.counts.today}</dd>
+                <dt>{t('stats.review.last7')}</dt>
+                <dd data-testid="reviews-7">{s.counts.last7}</dd>
+                <dt>{t('stats.review.last30')}</dt>
+                <dd data-testid="reviews-30">{s.counts.last30}</dd>
+                <dt>{t('stats.review.quality')}</dt>
+                <dd data-testid="quality">
+                  {s.quality.percent === null
+                    ? t('stats.review.insufficient', { count: s.quality.trials })
+                    : t('stats.review.qualityValue', {
+                        percent: s.quality.percent,
+                        count: s.quality.trials,
+                      })}
+                </dd>
+                <dt>{t('stats.review.overdue')}</dt>
+                <dd data-testid="due-overdue">{s.due.overdue}</dd>
+                <dt>{t('stats.review.next7')}</dt>
+                <dd data-testid="due-next7">{s.due.next7}</dd>
+              </dl>
+              <p className="muted small">{t('stats.review.hint')}</p>
+            </div>
+            <div className="card" aria-labelledby="stats-summary">
+              <h3 id="stats-summary">{t('stats.summary.title')}</h3>
+              <dl className="info-list">
+                <dt>{t('stats.summary.total')}</dt>
+                <dd data-testid="lemmas-total">{s.lemmas.total}</dd>
+                <dt>{t('stats.summary.active')}</dt>
+                <dd data-testid="lemmas-active">{s.lemmas.active}</dd>
+                <dt>{t('stats.summary.archived')}</dt>
+                <dd data-testid="lemmas-archived">{s.lemmas.archived}</dd>
+              </dl>
+            </div>
+            <div className="card" aria-labelledby="stats-extra">
+              <h3 id="stats-extra">{t('stats.extra.title')}</h3>
+              <dl className="info-list">
+                <dt>{t('stats.review.today')}</dt>
+                <dd data-testid="extra-today">{s.extra.today}</dd>
+                <dt>{t('stats.review.last7')}</dt>
+                <dd data-testid="extra-7">{s.extra.last7}</dd>
+                <dt>{t('stats.review.last30')}</dt>
+                <dd data-testid="extra-30">{s.extra.last30}</dd>
+              </dl>
+              <p className="muted small">{t('stats.extra.hint')}</p>
+            </div>
+            <div className="card" aria-labelledby="stats-production">
+              <h3 id="stats-production">{t('stats.production.title')}</h3>
+              <dl className="info-list">
+                <dt>{t('stats.production.total')}</dt>
+                <dd data-testid="production-total">{s.production.total}</dd>
+                <dt>{t('stats.production.correct')}</dt>
+                <dd data-testid="production-correct">{s.production.correct}</dd>
+                <dt>{t('stats.production.wrong')}</dt>
+                <dd data-testid="production-wrong">{s.production.wrong}</dd>
+                <dt>{t('stats.production.unverified')}</dt>
+                <dd data-testid="production-unverified">{s.production.unverified}</dd>
+                <dt>{t('stats.production.contests')}</dt>
+                <dd data-testid="production-contests">{s.production.contests}</dd>
+              </dl>
+            </div>
+          </>
         )}
-      </div>
+      </Fold>
     </section>
   );
 }

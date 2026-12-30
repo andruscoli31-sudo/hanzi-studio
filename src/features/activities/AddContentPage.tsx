@@ -307,7 +307,7 @@ function Result({ done }: { done: Done }) {
       {done.otherSaved > 0 && (
         <p>
           {t('aiImport.saved', { count: done.otherSaved })}{' '}
-          <Link to="/brain">{t('aiImport.backToBrain')}</Link>
+          <Link to="/brain?vista=contenuti">{t('aiImport.backToBrain')}</Link>
         </p>
       )}
       {done.skippedWords.length > 0 && (

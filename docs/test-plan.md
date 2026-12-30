@@ -266,13 +266,7 @@ Da fare sul telefono.
 
 ## 22. Barra in basso con cinque sezioni (PR B)
 
-Da fare sul telefono.
-
-1. **Cinque voci**: in basso leggi, in ordine, Allenamento, Home, Bozze, Archivio, Statistiche. Non c'è più «Immersione» né «Oggi».
-2. **Allenamento**: tocca Allenamento. In fondo alla pagina c'è la card «Immersione»: tocca «Apri l'immersione» e leggi il lettore di testi.
-3. **Bozze**: tocca Bozze. Si apre la pagina delle parole da completare.
-4. **Home**: tocca Home. È la schermata del giorno di prima.
-5. **Percorsi vecchi**: se avevi un segnalibro su un indirizzo come `/archivio/bozze`, si apre ancora.
+Sostituita dalla sezione 49 (versione 0.14.0).
 
 ## 24. Bozze: «+», formato con punto e virgola, copia e cancellazione (PR D)
 
@@ -288,19 +282,7 @@ Dipende da PR B (la pagina Bozze è in barra in basso). Da fare sul telefono.
 
 ## 25. Archivio: Aggiungi, Leggi un testo (PR E)
 
-Dipende da PR B (barra in basso) e PR D (Bozze, a cui rimandano le parole nuove). Da fare sul telefono.
-
-1. **Aggiungi**: in Archivio tocca «Aggiungi». Incolla un testo cinese, scrivi la fonte, tocca «Salva come testo»: si apre il testo nel lettore.
-2. **File .txt**: tocca «Allega un file» e scegli un .txt. Il testo compare nella casella e il titolo prende il nome del file.
-3. **File .xlsx**: allega un foglio di calcolo. Ogni riga di ogni foglio diventa una riga di testo, con le celle separate da tab.
-4. **Formato sbagliato**: allega un .pdf. Compare «Formato non supportato» e nulla cambia.
-5. **Prompt**: tocca «Copia prompt di impaginazione». Compare «Copiato».
-6. **Leggi un testo**: in Archivio tocca «Leggi un testo». Incolla una frase, tocca «Controlla il testo».
-7. **Parole nuove**: le parole che non sono in archivio sono sottolineate. Il conteggio «Parole nuove» è sotto il testo. Tocca una parola sottolineata: si apre Bozze.
-8. **Salva testo**: scrivi la fonte e tocca «Salva testo». Il testo è in Immersione, con il titolo scelto.
-9. **Ricerca e selezione** (già presenti): in Archivio cerca una parola, poi «Seleziona», «Seleziona tutte», «Copia selezionate».
-
-Limiti dichiarati: le parole sconosciute di più caratteri compaiono come singoli caratteri (la divisione usa solo l'archivio). Non ci sono ancora stella dei preferiti, icona audio nella lista, filtro dedicato e collegamento «Vedi progressi» dal dizionario: sono nella lista di PR E da completare.
+Sostituita dalla sezione 49 (versione 0.14.0).
 
 ## 21. Colori per sezione e per competenza (PR A)
 
@@ -325,14 +307,7 @@ Da fare sul telefono.
 
 ## 27. Statistiche: riquadri, schede HSK cliccabili (PR F)
 
-Da fare sul telefono.
-
-1. Apri **Statistiche**. Il riquadro «Riquadri» mostra quattro numeri: da iniziare, in apprendimento, consolidate, più difficili.
-2. Tocca «Consolidate»: sotto compare l'elenco delle parole consolidate. Tocca di nuovo per chiudere.
-3. Tocca «Più difficili»: compare l'elenco delle parole con errori recenti.
-4. Sotto c'è una colonna per settimana: quante parole consolidate hai incontrato per la prima volta in ogni settimana. L'ultima colonna è questa settimana.
-5. Nel riquadro «Per livello HSK» tocca una scheda (per esempio HSK 1): si apre l'elenco delle sue parole con lo stato.
-6. Scrivi nel campo «Filtra» un pezzo di parola, di pinyin o di significato: l'elenco si restringe. Senza corrispondenze compare «Nessuna parola corrisponde».
+Sostituita dalla sezione 49 (versione 0.14.0).
 
 ## 28. Allenamento: scrittura dei caratteri, altri esercizi in arrivo, CSV dei testi (PR G)
 
@@ -366,15 +341,12 @@ Da fare sul telefono.
 4. In **Aspetto** cambia la dimensione dei caratteri cinesi, disattiva i colori dei toni e riduci le animazioni: l'effetto si vede subito sulla carta.
 5. In **Audio** togli «Suoni»: pulsanti e risposte non suonano più.
 
-## 31. Approfondimento, griglia di costanza, voce sintetica (PR J)
+## 31. Griglia di costanza, voce sintetica (PR J)
 
 Da fare sul telefono.
 
-1. Apri **Statistiche** e tocca «Approfondimento». Il primo grafico mostra una barra per giorno negli ultimi 30 giorni; la barra più a destra è oggi. Tocca una barra per la data e il numero.
-2. «Qualità per competenza» mostra una barra per ogni competenza: la percentuale di risposte Bene o Facile.
-3. «Perché la griglia può sembrare vuota» spiega la griglia di costanza.
-4. Un giorno in cui hai fatto solo ripasso infinito ora compare nella griglia e non interrompe la serie. Prima non compariva.
-5. Apri una parola senza audio importato: sotto c'è «Ascolta (voce sintetica)». La scritta accanto dice che è la voce del dispositivo, non una registrazione. Se il telefono non ha la voce, il pulsante non c'è.
+1. Statistiche → «Costanza e tempo»: un giorno in cui hai fatto solo ripasso infinito ora compare nella griglia e non interrompe la serie. Prima non compariva.
+2. Apri una parola senza audio importato: sotto c'è «Ascolta (voce sintetica)». La scritta accanto dice che è la voce del dispositivo, non una registrazione. Se il telefono non ha la voce, il pulsante non c'è.
 
 ## 32. Stile della vecchia app: colori, titoli, tendine (PR K)
 
@@ -449,41 +421,15 @@ Da provare dal telefono:
 
 ## 38. Statistiche: schede e riquadri del riepilogo (PR P1)
 
-Automatici: `src/core/statsTiles.test.ts` (13 riquadri nell'ordine, percentuali, «–» senza dati); `src/core/statsBoxes.test.ts` (apprese in 7 e 30 giorni); `e2e/statistiche-andamento.spec.ts` (due schede, 13 riquadri, riga di riepilogo, passaggio a Parole HSK); `e2e/statistiche.spec.ts` e `statistiche-riquadri.spec.ts` aggiornati alla scheda.
-
-Da provare dal telefono:
-
-1. Apri Statistiche: in alto ci sono due schede, Andamento (attiva) e Parole HSK.
-2. In Andamento: 13 riquadri in tre colonne, nell'ordine totali, nuove, in apprendimento, consolidate, da ripassare, da recuperare, qualità SRS, corrette esercizi, dimenticate, apprese 7 giorni, apprese 30 giorni, giorni di serie, saltate per ora.
-3. Sotto i riquadri: «Tempo di studio (ultimi 7 giorni): N min · risposte negli ultimi 30 giorni: N».
-4. In Parole HSK: livelli HSK e parole per stato.
-
-Fuori da questa PR: il menu «Mese», i grafici SVG (PR P2), i riquadri cliccabili con l'elenco filtrato (PR P3), «saltate per ora» (il dato non è registrato).
+Sostituita dalla sezione 49 (versione 0.14.0).
 
 ## 39. Statistiche: grafici (PR P2)
 
-Automatici: `src/core/statsCharts.test.ts` (ripassi per giorno, giorno locale, esiti, finestra di 14 giorni); `e2e/statistiche-andamento.spec.ts` (sei grafici con titolo, grafico SVG con testo alternativo, ritenzione per competenza come lista).
-
-Da provare dal telefono:
-
-1. Statistiche → Andamento: sotto i riquadri ci sono i grafici in quest'ordine: ripassi per giorno, ritenzione per competenza, ripasso infinito, avanzamento HSK, parole per stato, parole consolidate nel tempo.
-2. Ripassi per giorno: barre verdi (ricordate) e rosse (non ricordate) per gli ultimi 14 giorni, con le date sotto.
-3. Ritenzione: una barra per competenza con la percentuale; «–» dove non ci sono risposte.
-4. Avanzamento HSK: barre verdi per i livelli 1–6 e la fascia 7–9, con «iniziate/totale».
-
-Fuori da questa PR: il menu «Mese» (periodo), le giuste % e le parole del ripasso infinito (non ancora calcolate), i riquadri cliccabili con l'elenco filtrato (P3).
+Sostituita dalla sezione 49 (versione 0.14.0).
 
 ## 40. Statistiche: riquadri cliccabili e periodo (PR P3)
 
-Automatici: `src/core/statsTiles.test.ts` (ogni elenco ha lo stesso numero del riquadro; le archiviate restano fuori; «da recuperare» conta tutti i lemmi, senza tetto); `e2e/statistiche-filtro.spec.ts` (riquadro che apre l'elenco, chiusura, periodo di 7 giorni nel grafico).
-
-Da provare dal telefono:
-
-1. In Andamento tocca un riquadro numerico (totali, nuove, in apprendimento, consolidate, da ripassare, da recuperare, dimenticate, apprese 7 o 30 giorni): sotto compare l'elenco delle parole, con lo stesso numero del riquadro.
-2. Tocca di nuovo il riquadro per chiudere l'elenco.
-3. Sopra il grafico «Ripassi per giorno» c'è il menu «Periodo»: Mese (predefinito), ultimi 14 o 7 giorni.
-
-Fuori da questa PR: riquadri «qualità SRS %», «corrette esercizi %», «giorni di serie» e «saltate per ora» (non hanno un elenco di parole); il periodo non cambia i riquadri del riepilogo, solo il grafico dei ripassi per giorno.
+Sostituita dalla sezione 49 (versione 0.14.0).
 
 ## 41. Foglio della parola: ripasso per versione e note (PR N2)
 
@@ -544,7 +490,7 @@ Automatici: `e2e/catalogo.spec.ts`, `src/core/catalogo.test.ts`, `src/data/catal
 
 Da provare dal telefono:
 
-1. **Archivio vuoto** (profilo nuovo): la Home propone «Inizia dal catalogo»; tocca un livello colorato.
+1. **Archivio vuoto** (profilo nuovo): in Home, sotto il primo avvio, tocca «guardo il catalogo» e poi un livello colorato.
 2. **Parole**: scegline due, premi «Aggiungi» nella barra nera; ora hanno il segno «in archivio».
 3. **Tutto il livello**: la conferma dice quante parole entrano; in Home le parole nuove di oggi restano nel limite.
 4. **Dialogo**: accendi e spegni pinyin e traduzione, rispondi alla domanda, poi «Apri nel lettore». Rifallo: in Immersione il testo è uno solo.
@@ -574,3 +520,16 @@ Da provare dal telefono:
 4. **Copia e incolla** su iPhone: alla prima lettura degli appunti il telefono chiede il permesso.
 5. **Dinastie**: tocca la fascia in Home, apri una scheda, chiudila con il tasto indietro.
 6. **Nascondere**: Impostazioni → «Mostra punti e dinastie» spento: spariscono da Home, fine sessione e Statistiche.
+
+## 49. Primo avvio, pagine unite e Statistiche in una schermata (0.14.0)
+
+Automatici: `e2e/primo-avvio.spec.ts`, `e2e/navigazione.spec.ts`, `e2e/archivio-testi.spec.ts`, `e2e/tutor.spec.ts`, `e2e/statistiche*.spec.ts`, `src/core/hskAuto.test.ts`.
+
+Da provare dal telefono:
+
+1. **Primo avvio** (profilo nuovo): scegli il livello e le parole al giorno, premi «Comincia dalla prima carta». Entro due minuti, senza aiuto, hai risposto alla prima carta.
+2. **Barra**: Home, Allenamento, Immersione, Archivio, Statistiche.
+3. **Da completare**: aggiungi in Bozze una parola senza traduzione; in Archivio compare l'avviso. Completala: l'avviso cambia o sparisce.
+4. **La tua AI**: tocca il buco nero in Home; le tre schede sono «Prepara», «Contenuti», «Su misura». Dopo «Su misura» la risposta si incolla in «Prepara».
+5. **Nuovo testo**: Immersione → «Nuovo testo»; prova un file .xlsx e «Guarda le parole nuove» prima di salvare.
+6. **Statistiche**: quattro numeri e il grafico stanno in una schermata; apri ogni gruppo e tocca un numero per vedere le sue parole.

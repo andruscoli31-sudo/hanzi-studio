@@ -1,5 +1,6 @@
 // Test end-to-end delle parole confuse: scritta al posto di un'altra, indicata dopo «Di nuovo», mostrata in Statistiche e nella scheda.
 import { expect, test } from '@playwright/test';
+import { openFold } from './statistiche-aiuto';
 import { seed } from './seed';
 
 test.use({ viewport: { width: 390, height: 844 } });
@@ -24,6 +25,7 @@ test('una parola scritta al posto di un’altra resta come confusione', async ({
   await page.getByRole('button', { name: 'Avanti' }).click();
 
   await page.goto('/statistiche');
+  await openFold(page, 'Parole');
   const pairs = page.getByTestId('confused-pairs').getByRole('listitem');
   await expect(pairs).toHaveCount(1);
   await expect(pairs).toContainText('1 volta');
@@ -60,5 +62,6 @@ test('dopo «Di nuovo» si può indicare la parola confusa, senza fermare il rip
   await expect(strip).toHaveCount(0);
 
   await page.goto('/statistiche');
+  await openFold(page, 'Parole');
   await expect(page.getByTestId('confused-pairs').getByRole('listitem')).toHaveCount(1);
 });

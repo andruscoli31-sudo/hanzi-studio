@@ -23,7 +23,7 @@ export function ActivityPage() {
           <Link className="button" to="/">
             {t('activities.home')}
           </Link>
-          <Link className="button button--secondary" to="/contenuti">
+          <Link className="button button--secondary" to="/brain?vista=contenuti">
             {t('activities.all')}
           </Link>
         </ActivityClosing>

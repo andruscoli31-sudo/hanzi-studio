@@ -1,5 +1,4 @@
 // Schermata Oggi: saluto, piano del giorno (ripassi in scadenza, nuovi lemmi, tempo), motivo della selezione e avvio.
-import { CatalogInvite } from '../catalog/CatalogInvite';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,6 +6,7 @@ import { useData, useRepoQuery } from '../../app/DataContext';
 import type { HskAutoAddSummary } from '../../core/hskAuto';
 import { readWritingGoal, SETTING_WRITING_GOAL } from '../../core/homeProgress';
 import { TodayContent } from '../activities/TodayContent';
+import { FirstRun } from './FirstRun';
 import { HomePoints } from '../points/HomePoints';
 import { HomeOverview } from './HomeOverview';
 import { BlackHole } from './BlackHole';
@@ -34,7 +34,10 @@ async function loadToday(
     repo.loadStudyData(now),
     repo.getTodayStats(now),
   ]);
-  const data = { ...loaded, ...(await listeningSources(loaded.lemmas, settings)) };
+  const data = {
+    ...loaded,
+    ...(await listeningSources(loaded.lemmas, settings, false, true)),
+  };
   // La stessa coda della sessione: la Home dice quante carte si troveranno davvero.
   const today = buildSessionQueue(data, {
     now,
@@ -139,22 +142,7 @@ export function TodayPage() {
     return (
       <section>
         <h1>{greeting}</h1>
-        <CatalogInvite />
-        <div className="card">
-          <h2>{t('today.emptyArchive.title')}</h2>
-          <p>{t('today.emptyArchive.text')}</p>
-          <div className="toolbar">
-            <Link className="button button--secondary" to="/archivio/nuovo">
-              {t('today.emptyArchive.cta')}
-            </Link>
-            <Link className="button button--secondary" to="/archivio">
-              {t('nav.archive')}
-            </Link>
-          </div>
-        </div>
-        <TodayContent />
-        <NewsCard />
-        <InteractiveCard />
+        <FirstRun />
       </section>
     );
   }
@@ -199,8 +187,8 @@ export function TodayPage() {
       )}
 
       <TodayContent />
-      <NewsCard />
-      <InteractiveCard />
+      {/* Interactive: un riquadro solo. L'invito alle novità, finché non è visto, poi il consiglio del giorno. */}
+      <NewsCard fallback={<InteractiveCard />} />
 
       {autoAdded && autoAdded.count > 0 && (
         <div
@@ -228,7 +216,7 @@ export function TodayPage() {
             <Link className="button button--secondary" to="/archivio/hsk">
               {t('hsk.today.link')}
             </Link>
-            <Link className="button button--secondary" to="/archivio/bozze">
+            <Link className="button button--secondary" to="/bozze">
               {t('hsk.today.drafts')}
             </Link>
           </div>

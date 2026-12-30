@@ -1,6 +1,7 @@
 import { completeMatchingIfShown } from './matching';
 // Test end-to-end della fase 6: una sessione di ripasso infinito e una di scrittura (produzione), con i conteggi in Statistiche.
 import { expect, test } from '@playwright/test';
+import { openFold } from './statistiche-aiuto';
 import type { Page } from '@playwright/test';
 import { seed } from './seed';
 
@@ -65,6 +66,7 @@ test('ripasso infinito: revisioni extra contate a parte, senza toccare lo stato'
   expect(await countReviews(page)).toBe(0);
 
   await page.goto('/statistiche');
+  await openFold(page, 'Tutti i numeri');
   await expect(page.getByTestId('extra-today')).toHaveText('3');
   await expect(page.getByTestId('extra-7')).toHaveText('3');
 });
@@ -129,6 +131,7 @@ test('scrittura (produzione): giusta, sbagliata, da verificare e contestata', as
   await expect(page.getByTestId('summary-extra')).toHaveText('0');
 
   await page.goto('/statistiche');
+  await openFold(page, 'Tutti i numeri');
   await expect(page.getByTestId('production-total')).toHaveText('4');
   await expect(page.getByTestId('production-correct')).toHaveText('1');
   await expect(page.getByTestId('production-wrong')).toHaveText('1');

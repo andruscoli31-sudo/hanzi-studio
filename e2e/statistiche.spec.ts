@@ -1,6 +1,7 @@
 import { completeMatchingIfShown } from './matching';
 // Test end-to-end delle statistiche: import di 3 lemmi, 2 ripassi, pagina Statistiche con conteggi coerenti.
 import { expect, test } from '@playwright/test';
+import { openFold } from './statistiche-aiuto';
 import { disableHskAutoAdd, disableMatching } from './seed';
 import type { Page } from '@playwright/test';
 
@@ -55,10 +56,12 @@ test('importa 3 lemmi, fa 2 ripassi e le statistiche tornano', async ({ page }) 
   await expect(
     page.getByRole('heading', { level: 1, name: 'Statistiche' }),
   ).toBeVisible();
+  await openFold(page, 'Tutti i numeri');
   await expect(page.getByTestId('lemmas-total')).toHaveText('3');
   await expect(page.getByTestId('reviews-today')).toHaveText('0');
+  await openFold(page, 'Costanza e tempo');
   await expect(page.getByTestId('streak')).toHaveText('0 giorni');
-  await page.getByRole('button', { name: 'Parole HSK' }).click();
+  await openFold(page, 'Parole');
   await expect(page.getByTestId('errors-empty')).toBeVisible();
 
   // Due ripassi, poi si termina la sessione (il terzo lemma resta nuovo).
@@ -84,14 +87,16 @@ test('importa 3 lemmi, fa 2 ripassi e le statistiche tornano', async ({ page }) 
   ).toBeVisible();
 
   // Riepilogo.
+  await openFold(page, 'Tutti i numeri');
+  await openFold(page, 'Costanza e tempo');
+  await openFold(page, 'Livelli HSK');
+  await openFold(page, 'Parole');
   await expect(page.getByTestId('lemmas-total')).toHaveText('3');
   await expect(page.getByTestId('lemmas-active')).toHaveText('3');
   await expect(page.getByTestId('lemmas-archived')).toHaveText('0');
-  // HSK 1: 2 appresi su 3; gli altri livelli vuoti (nella scheda «Parole HSK»).
-  await page.getByRole('button', { name: 'Parole HSK' }).click();
+  // HSK 1: 2 appresi su 3; gli altri livelli vuoti (nel gruppo «Livelli HSK»).
   await expect(page.getByTestId('hsk-1')).toContainText('2 appresi su 3');
   await expect(page.getByTestId('hsk-2')).toContainText('0 appresi su 0');
-  await page.getByRole('button', { name: 'Andamento' }).click();
   // Ripasso: 2 risposte oggi, quindi anche in 7 e 30 giorni; troppo poche per una percentuale.
   await expect(page.getByTestId('reviews-today')).toHaveText('2');
   await expect(page.getByTestId('reviews-7')).toHaveText('2');
@@ -111,7 +116,6 @@ test('importa 3 lemmi, fa 2 ripassi e le statistiche tornano', async ({ page }) 
   await expect(page.getByTestId('minutes-7')).toHaveText('0 minuti');
   // Errori ricorrenti: un lemma per ogni scelta sbagliata, con cinese e pinyin.
   if (again === 0) {
-    await page.getByRole('button', { name: 'Parole HSK' }).click();
     await expect(page.getByTestId('errors-empty')).toBeVisible();
   } else {
     const items = page.getByTestId('errors-list').getByRole('listitem');

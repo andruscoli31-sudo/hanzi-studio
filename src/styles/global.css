@@ -167,7 +167,7 @@ p {
 .nav__link--archive {
   --nav-color: var(--sec-dict);
 }
-.nav__link--today {
+.nav__link--home {
   --nav-color: var(--color-accent);
 }
 .nav__link--stats {
@@ -993,17 +993,6 @@ fieldset.field {
 }
 
 /* ---- Statistiche ---- */
-.stats__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0 var(--space-4);
-}
-@media (min-width: 37.5rem) {
-  .stats__grid {
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-  }
-}
 .stat-rows {
   display: grid;
   gap: var(--space-3);
@@ -1743,54 +1732,6 @@ fieldset.field {
   display: grid;
   gap: var(--space-2);
 }
-.word-boxes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
-  gap: var(--space-2);
-  margin-bottom: var(--space-3);
-}
-.word-box {
-  display: grid;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.word-box[aria-pressed='true'] {
-  border-color: var(--color-accent);
-  box-shadow: inset 0 0 0 1px var(--color-accent);
-}
-.word-box__value {
-  font-size: var(--text-xl);
-  font-weight: 700;
-}
-.week-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-2);
-  height: 6rem;
-}
-.week-bars__col {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  gap: var(--space-1);
-}
-.week-bars__bar {
-  width: 100%;
-  min-height: 2px;
-  background: var(--sec-stats);
-  border-radius: var(--radius-sm);
-}
-
 /* Impostazioni (PR I): gruppi apribili, profili di studio. */
 .settings-group {
   margin-bottom: var(--space-4);
@@ -1828,36 +1769,7 @@ fieldset.field {
   font-weight: 700;
 }
 
-/* Approfondimento (PR J): grafici SVG, barre per competenza, voce sintetica dichiarata. */
-.chart {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-.chart__bar {
-  fill: var(--sec-stats);
-}
-.chart__label {
-  font-size: 9px;
-  fill: var(--color-text-muted, currentColor);
-}
-.chart__track {
-  fill: var(--color-surface-2);
-}
-.chart__fill {
-  fill: var(--sec-stats);
-}
-.bar-row {
-  display: grid;
-  grid-template-columns: 8rem 1fr 5rem;
-  gap: var(--space-2);
-  align-items: center;
-  margin-bottom: var(--space-2);
-}
-.bar-row__svg {
-  width: 100%;
-  height: 0.9rem;
-}
+/* Voce sintetica dichiarata. */
 .synthetic-voice {
   display: inline-flex;
   flex-wrap: wrap;
@@ -2164,11 +2076,6 @@ select.input {
 }
 
 /* PR P2: grafici di Statistiche (SVG e barre orizzontali con il valore scritto). */
-.stats__charts {
-  display: grid;
-  gap: var(--space-3);
-  margin-bottom: var(--space-3);
-}
 .stats-chart {
   margin: 0;
 }
@@ -2224,9 +2131,6 @@ select.input {
 .stat-tile:has(.stat-tile__button[aria-pressed='true']) {
   border-color: var(--sec-stats);
   box-shadow: inset 0 0 0 1px var(--sec-stats);
-}
-.stats__charts select.input {
-  width: 100%;
 }
 
 /* PR O2: scelta del livello HSK 3.0 con pulsanti 1–6 e fascia 7–9 a tutta larghezza. */

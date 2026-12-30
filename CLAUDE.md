@@ -108,6 +108,14 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Privacy**: solo conteggi, impostazioni di studio e parole di studio con i loro esiti. Sole eccezioni, ammesse dal titolare e che si possono togliere una per una prima di copiare: le risposte ai contenuti dell'AI e la nota scritta per il resoconto. Niente testi del lettore, testo dei materiali IA, audio, note delle schede, risposte scritte negli esercizi, identificativi di dispositivo o account.
 - **Due misure, un solo nome ciascuna** (`src/core/outcomes.ts`): `retention` = voto ≥ 2, `quality` = voto ≥ 3. Mai «accuratezza» da sola.
 
+## Accoglienza e pagine unite (versione 0.14.0, da rispettare)
+
+- **Barra**: Home, Allenamento, Immersione, Archivio, Statistiche. Le Bozze si raggiungono dall'avviso «Da completare» in Archivio (`ToCompleteNotice`), che compare solo se manca qualcosa.
+- **Primo avvio** (`src/features/today/FirstRun.tsx`): solo ad archivio vuoto. Livello (`srs.startLevel`, da cui parte anche l'aggiunta automatica), parole nuove al giorno, poi la sessione con `primo=1`: una riga di spiegazione, niente filtri e niente accoppiamento.
+- **Una pagina per ogni scopo**, con le viste in `?vista=` (`src/app/ViewTabs.tsx`): `/brain` (La tua AI: prepara, contenuti, su misura), `/bozze` (bozze, completa con AI, senza livello), `/immersione/nuovo` (ogni nuovo testo). Gli indirizzi di prima rimandano qui: non toglierli. `/bozze?vista=arrivi` fa parte del contratto del ponte.
+- **Statistiche**: in alto quattro numeri e un grafico, il resto in gruppi chiusi (`Fold`) che si calcolano solo se aperti. Una misura nuova va in un gruppo, non nella sintesi.
+- **Interactive in Home**: un riquadro solo alla volta.
+
 ## Parole simili e confuse (da rispettare)
 
 - **Solo l'ordine** (`docs/parole-simili.md`): `spaceSimilar` distanzia le parole simili dopo che la coda è scelta; non cambia mai quali carte entrano né le date FSRS. Niente esercizi di confronto tra parole simili.

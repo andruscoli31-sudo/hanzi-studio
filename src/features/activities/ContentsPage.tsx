@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Check, Plus } from 'lucide-react';
+import { Check, ChevronRight, Plus } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { useToday } from '../../app/useToday';
 import { isStarted } from '../../core/activities';
@@ -10,6 +10,15 @@ import type { ActivityShelf, ShelvedActivity } from '../../core/activities';
 import { dayDate } from '../../core/day';
 
 const SHELVES: ActivityShelf[] = ['today', 'missed', 'coming', 'done'];
+/** Materiale su misura ricevuto dall'AI, per tipo. */
+const MATERIALS = [
+  'texts',
+  'sentences',
+  'exercises',
+  'grammar',
+  'etymology',
+  'curiosities',
+] as const;
 /** Completati mostrati subito; gli altri si aprono con un tocco. */
 const PAGE = 20;
 
@@ -23,7 +32,7 @@ export function ContentsPage() {
     <section className="contents">
       <h1>{t('contents.title')}</h1>
       <p className="muted">{t('contents.intro')}</p>
-      <Link className="button" to="/contenuti/aggiungi">
+      <Link className="button" to="/brain">
         <Plus aria-hidden="true" size={18} /> {t('contents.add')}
       </Link>
       {rows.length === 0 && (
@@ -61,6 +70,21 @@ export function ContentsPage() {
           </section>
         );
       })}
+      <section>
+        <h2>{t('ai.materials')}</h2>
+        <nav aria-label={t('ai.materials')} className="archive-index">
+          {MATERIALS.map((sec) => (
+            <Link key={sec} to={`/materiale/${sec}`} className="archive-index__link">
+              <span>{t(`materials.section.${sec}`)}</span>
+              <ChevronRight
+                aria-hidden="true"
+                size={15}
+                className="archive-index__arrow"
+              />
+            </Link>
+          ))}
+        </nav>
+      </section>
     </section>
   );
 }

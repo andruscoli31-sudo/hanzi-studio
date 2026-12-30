@@ -35,7 +35,7 @@ export function TodayContent() {
   const missed = rows.filter((r) => r.shelf === 'missed').length;
   return (
     <p className="home-content" data-testid="home-content">
-      <Link to="/contenuti/aggiungi">
+      <Link to="/brain">
         <b>{t(evening ? 'activities.prepareTomorrow' : 'activities.prepare')}</b>
         <span>
           {tomorrow
@@ -47,7 +47,7 @@ export function TodayContent() {
         <ArrowRight aria-hidden="true" size={20} />
       </Link>
       {rows.length > 0 && (
-        <Link to="/contenuti" className="home-content__archive">
+        <Link to="/brain?vista=contenuti" className="home-content__archive">
           {missed ? t('activities.missed', { count: missed }) : t('activities.archive')}
         </Link>
       )}

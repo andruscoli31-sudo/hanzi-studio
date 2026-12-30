@@ -6,8 +6,13 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.13.0',
+  version: '0.14.0',
   it: [
+    'Primo avvio in due scelte: da dove parti e quante parole al giorno, poi subito la prima carta.',
+    'Immersione è nella barra in basso. Le Bozze sono in Archivio, con un avviso che compare solo se manca qualcosa.',
+    'Meno pagine doppie: una sola per la tua AI, una sola per le parole da completare, una sola per aggiungere un testo (.txt, .md, .csv, .xlsx).',
+    'Statistiche in una schermata: quattro numeri e un grafico. Tutto il resto si apre con un tocco.',
+    'La Home si apre più in fretta: non aspetta più la voce del telefono quando non serve.',
     'La Home comincia dallo studio e dice un solo numero: le carte che trovi davvero nella sessione.',
     'Il limite di ripassi al giorno ora funziona: raggiunto il limite, il resto aspetta domani, oppure continui lo stesso.',
     'Impostazioni senza voci finte: restano solo quelle che hanno un effetto. Ora funzionano anche grandezza dei caratteri, colori dei toni, animazioni e suoni.',
@@ -25,6 +30,11 @@ export const RELEASE_NOTES: ReleaseNotes = {
     'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
+    'First run in two choices: where you start and how many words a day, then straight to the first card.',
+    'Immersion is in the bottom bar. Drafts live in the Archive, with a notice that appears only if something is missing.',
+    'Fewer duplicate pages: one for your AI, one for words to complete, one for adding a text (.txt, .md, .csv, .xlsx).',
+    'Statistics on one screen: four numbers and one chart. Everything else opens with a tap.',
+    'Home opens faster: it no longer waits for the phone’s voice when it isn’t needed.',
     'Home starts with studying and shows one number: the cards you will really find in the session.',
     'The daily review limit now works: once reached, the rest wait for tomorrow, or you can keep going.',
     'Settings without fake entries: only those with an effect remain. Character size, tone colours, animations and sounds now work too.',

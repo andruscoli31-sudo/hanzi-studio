@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Plus } from 'lucide-react';
+import { LibraryBig, Plus } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { parseCsv, toCsv } from '../../core/csv';
 import { validateText } from '../../core/reader';
@@ -71,24 +71,10 @@ export function TextListPage() {
         <Link className="button" to="/immersione/nuovo">
           <Plus aria-hidden="true" size={18} /> {t('reader.newText')}
         </Link>{' '}
-        <button
-          type="button"
-          className="button button--secondary"
-          onClick={exportCsv}
-          disabled={!texts?.length}
-        >
-          {t('reader.csv.export')}
-        </button>
+        <Link className="button button--secondary" to="/archivio/catalogo?tipo=testi">
+          <LibraryBig aria-hidden="true" size={18} /> {t('reader.fromCatalog')}
+        </Link>
       </p>
-      <label className="field">
-        <span className="field__label">{t('reader.csv.import')}</span>
-        <input
-          type="file"
-          accept=".csv,text/csv"
-          onChange={(e) => void importCsv(e.target.files?.[0])}
-        />
-        <span className="field__hint">{t('reader.csv.hint')}</span>
-      </label>
       {message && <p role="status">{message}</p>}
       {texts === undefined ? (
         <p>{t('common.loading')}</p>
@@ -112,7 +98,27 @@ export function TextListPage() {
           ))}
         </ul>
       )}
-      <p className="muted small">{t('reader.legacyNote')}</p>
+      <details>
+        <summary>{t('reader.csv.title')}</summary>
+        <button
+          type="button"
+          className="button button--secondary"
+          onClick={exportCsv}
+          disabled={!texts?.length}
+        >
+          {t('reader.csv.export')}
+        </button>
+        <label className="field">
+          <span className="field__label">{t('reader.csv.import')}</span>
+          <input
+            type="file"
+            accept=".csv,text/csv"
+            onChange={(e) => void importCsv(e.target.files?.[0])}
+          />
+          <span className="field__hint">{t('reader.csv.hint')}</span>
+        </label>
+        <p className="muted small">{t('reader.legacyNote')}</p>
+      </details>
     </section>
   );
 }

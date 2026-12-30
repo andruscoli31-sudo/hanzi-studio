@@ -1,14 +1,12 @@
-// Nuovo testo o modifica: titolo, testo cinese, fonte obbligatoria; importazione da file .txt o .md.
+// Nuovo testo o modifica: titolo, testo cinese, fonte obbligatoria; importazione da file, controllo delle parole nuove prima di salvare.
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
-import {
-  TEXT_FILE_ACCEPT,
-  isTextFileName,
-  textFromFile,
-  validateText,
-} from '../../core/reader';
+import { copyText } from '../../app/clipboard';
+import { validateText } from '../../core/reader';
+import { IMPORT_FILE_ACCEPT, readImportedFile } from '../../core/textImport';
+import { NewWordsPreview } from './NewWordsPreview';
 import type { ReadingText, TextInput } from '../../core/reader';
 
 export function TextFormPage() {
@@ -33,13 +31,23 @@ function TextForm({ existing }: { existing: ReadingText | null }) {
   });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [checked, setChecked] = useState('');
+  const [copied, setCopied] = useState('');
 
   const onFile = async (file: File | undefined) => {
     if (!file) return;
-    if (!isTextFileName(file.name)) return setError(t('reader.errors.fileType'));
-    const read = textFromFile(file.name, await file.text());
-    setInput((prev) => ({ ...read, source: prev.source }));
-    setError('');
+    try {
+      const read = await readImportedFile(file);
+      if (!read) return setError(t('reader.errors.fileType'));
+      setInput((prev) => ({
+        title: prev.title || read.title,
+        body: read.body,
+        source: prev.source,
+      }));
+      setError('');
+    } catch {
+      setError(t('reader.errors.fileRead'));
+    }
   };
 
   const save = async () => {
@@ -66,7 +74,7 @@ function TextForm({ existing }: { existing: ReadingText | null }) {
       </p>
       <h1>{existing ? t('reader.editText') : t('reader.newText')}</h1>
       <form
-        className="card"
+        className="card text-form"
         onSubmit={(e) => {
           e.preventDefault();
           void save();
@@ -77,7 +85,7 @@ function TextForm({ existing }: { existing: ReadingText | null }) {
             <span className="field__label">{t('reader.importFile')}</span>
             <input
               type="file"
-              accept={TEXT_FILE_ACCEPT}
+              accept={IMPORT_FILE_ACCEPT}
               onChange={(e) => void onFile(e.target.files?.[0])}
             />
             <span className="field__hint">{t('reader.importHint')}</span>
@@ -110,11 +118,44 @@ function TextForm({ existing }: { existing: ReadingText | null }) {
           />
           <span className="field__hint">{t('reader.fields.sourceHint')}</span>
         </label>
-        {error && <p role="alert">{error}</p>}
-        <button type="submit" className="button" disabled={busy}>
-          {t('reader.save')}
-        </button>
+        {error && (
+          <p role="alert" className="error">
+            {error}
+          </p>
+        )}
+        <div className="toolbar">
+          <button type="submit" className="button" disabled={busy}>
+            {t('reader.save')}
+          </button>
+          <button
+            type="button"
+            className="button button--secondary"
+            disabled={!input.body.trim()}
+            onClick={() => setChecked(input.body)}
+          >
+            {t('archiveTools.read.check')}
+          </button>
+        </div>
       </form>
+      {checked && <NewWordsPreview text={checked} />}
+      {!existing && (
+        <details className="card">
+          <summary>{t('archiveTools.add.promptTitle')}</summary>
+          <p>{t('archiveTools.add.promptHint')}</p>
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() =>
+              void copyText(t('layoutPrompt.defaultText')).then((ok) =>
+                setCopied(t(ok ? 'archive.copied' : 'archive.copyFailed')),
+              )
+            }
+          >
+            {t('archiveTools.add.copyPrompt')}
+          </button>
+          <p role="status">{copied}</p>
+        </details>
+      )}
     </section>
   );
 }
