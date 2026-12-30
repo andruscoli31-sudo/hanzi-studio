@@ -4,6 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { useToday } from '../../app/useToday';
 import { useStudySettings } from '../../app/useStudySettings';
+import { COINS } from '../../core/pond/coins';
+import { Coins } from '../pond/Coins';
+import { useMascotOn } from '../pond/usePond';
 import { milestones, weekStart, weeklyChallenges } from '../../core/challenges';
 import type { Challenge } from '../../core/challenges';
 import { addDays, dayDate } from '../../core/day';
@@ -174,6 +177,7 @@ const MAX_TICKS = 10;
 
 function ChallengeRow({ challenge: c }: { challenge: Challenge }) {
   const { t } = useTranslation();
+  const mascot = useMascotOn();
   const ticks = Math.min(MAX_TICKS, c.target);
   const on = c.done ? ticks : Math.floor((c.value / c.target) * ticks);
   return (
@@ -186,6 +190,12 @@ function ChallengeRow({ challenge: c }: { challenge: Challenge }) {
         <span>
           {c.done && <small>{t('challenges.done')} </small>}
           {Math.min(c.value, c.target)}/{c.target}
+          {mascot && (
+            <>
+              {' '}
+              <Coins value={COINS.challenge} plus size={16} />
+            </>
+          )}
         </span>
       </div>
       <p>{t(`challenges.${c.id}.hint`)}</p>

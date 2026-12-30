@@ -1,4 +1,5 @@
 // Schermata Archivio: ricerca unica, filtri, ordinamento e lista dei lemmi (virtualizzata oltre 200 voci).
+import { EmptyScene } from '../../app/Quiet';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -363,7 +364,9 @@ export function ArchiveListPage() {
 
       {items && items.length === 0 && (
         <div className="card empty">
-          <p>{params.query ? t('archive.noResults') : t('archive.empty')}</p>
+          <EmptyScene>
+            <p>{params.query ? t('archive.noResults') : t('archive.empty')}</p>
+          </EmptyScene>
         </div>
       )}
 

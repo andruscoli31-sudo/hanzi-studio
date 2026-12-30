@@ -1,4 +1,5 @@
 // Pagina «Collega»: da una parola si cerca un'altra, si scelgono uno o più tipi di legame e un tag, che va su entrambe le parole.
+import { Loading } from '../../app/Quiet';
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -40,7 +41,7 @@ export function LinkPage() {
     [found, id],
   );
 
-  if (detail === undefined) return <p>{t('common.loading')}</p>;
+  if (detail === undefined) return <Loading />;
   if (detail === null) return <p>{t('lemma.notFound')}</p>;
   const { lemma } = detail;
 

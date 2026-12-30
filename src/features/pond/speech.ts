@@ -33,12 +33,13 @@ export function useSpeech(first: PhraseId | null = null, ms = TALK_MS): Speech {
   return { ...said, speak };
 }
 
-const still = () =>
+/** Movimenti spenti: dal telefono, dall'app o solo per la mascotte. */
+export const stillMascot = () =>
   reducedMotion() || document.documentElement.dataset.mascot === 'still';
 
 /** Il salto della mascotte, con un movimento solo; niente se le animazioni sono spente. */
 export function jump(el: Element | null, height = 22): void {
-  if (!el || still()) return;
+  if (!el || stillMascot()) return;
   el.animate?.(
     [
       { transform: 'translateY(0) rotate(0) scale(1)' },

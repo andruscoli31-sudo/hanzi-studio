@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Undo2 } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { useTranslation } from 'react-i18next';
+import { SessionFinish } from '../pond/SessionPond';
 import { SessionPoints } from '../points/SessionPoints';
 import { ZhNote } from '../../app/ZhNote';
 
@@ -112,6 +113,7 @@ export function SessionSummary({
         </dl>
         <p className="muted small">{t('study.summary.correctHelp')}</p>
       </div>
+      <SessionFinish />
       <SessionPoints sessionId={sessionId} />
       {suggestion && (
         <div className="card summary-reading" data-testid="reading-suggestion">

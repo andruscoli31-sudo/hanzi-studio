@@ -1,4 +1,5 @@
 // Sessione di ripasso: coda, esercizio corrente, voto con carta successiva immediata, salvataggio in sottofondo, annullamento, tastiera e swipe.
+import { Loading } from '../../app/Quiet';
 import { meaningText } from '../../core/lemmaText';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
@@ -1094,7 +1095,7 @@ export function StudyRunner({
               busy={busy}
             />
           ) : (
-            <p>{t('common.loading')}</p>
+            <Loading />
           )}
         </div>
 

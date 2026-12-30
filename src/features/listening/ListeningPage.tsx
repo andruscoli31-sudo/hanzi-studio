@@ -1,4 +1,5 @@
 // Area Ascolto (fase 7b): importazione di file audio con fonte e licenza, abbinamento a lemmi o frasi, spazio, lemmi senza audio.
+import { Loading } from '../../app/Quiet';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -90,7 +91,7 @@ export function ListeningPage() {
     return (lib?.lemmas ?? []).filter((l) => !has.has(l.id));
   }, [audio, lib]);
 
-  if (!lib || !audio || !usage) return <p>{t('common.loading')}</p>;
+  if (!lib || !audio || !usage) return <Loading />;
 
   const onFiles = (files: FileList | null) => {
     setReport('');

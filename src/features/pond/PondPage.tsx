@@ -1,4 +1,5 @@
 // Lo stagno (`/stagno`): la carpa che nuota e quattro viste — carpa, negozio, borsellino, stirpe — con «La leggenda» sempre in testata.
+import { Loading } from '../../app/Quiet';
 import { useState } from 'react';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -9,6 +10,7 @@ import { currentForm } from '../../core/pond/mascot';
 import type { Look } from '../../core/pond/shop';
 import type { PondState } from '../../data/pond';
 import { CarpView } from './CarpView';
+import { CeremonyGate } from './CeremonyGate';
 import { Balance } from './Balance';
 import { Legend } from './Legend';
 import { LineView } from './LineView';
@@ -69,7 +71,8 @@ export function PondPage() {
           </button>
         }
       />
-      {pond ? <Views pond={pond} view={view} /> : <p>{t('common.loading')}</p>}
+      {pond ? <Views pond={pond} view={view} /> : <Loading />}
+      {pond && !reading && <CeremonyGate pond={pond} />}
       {reading && pond && <Legend replay onClose={() => legend(false)} />}
     </section>
   );

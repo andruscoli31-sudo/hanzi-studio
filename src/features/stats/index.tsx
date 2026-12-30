@@ -1,4 +1,5 @@
 // Pagina Statistiche: indicatori di base calcolati in locale (una schermata di sintesi, il resto in gruppi che si aprono).
+import { Loading } from '../../app/Quiet';
 import { InteractiveLink } from '../bridge/InteractiveLink';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -462,7 +463,7 @@ export function StatsPage() {
     return (
       <section>
         <h1 className="sr-only">{t('nav.stats')}</h1>
-        <p>{t('common.loading')}</p>
+        <Loading />
       </section>
     );
   }

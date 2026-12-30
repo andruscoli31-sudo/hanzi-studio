@@ -1,4 +1,5 @@
 // Griglia HSK 3.0: una casella per ogni parola della lista, per livello; le grigie si aggiungono con «Studia».
+import { Loading } from '../../app/Quiet';
 import { PageHeading } from '../../app/PageHeading';
 import { useMemo, useState } from 'react';
 import { InteractiveLink } from '../bridge/InteractiveLink';
@@ -206,7 +207,7 @@ export function HskGridPage() {
           back="/archivio"
           backLabel={t('common.back')}
         />
-        <p>{t('common.loading')}</p>
+        <Loading />
       </section>
     );
   }

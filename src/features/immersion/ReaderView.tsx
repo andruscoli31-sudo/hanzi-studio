@@ -1,3 +1,4 @@
+import { Loading } from '../../app/Quiet';
 import { useWordSplitter } from '../../app/useWordSplitter';
 // Lettore: testo diviso in parole colorate per conoscenza, pinyin per frase, scheda laterale e aggiunta con pressione prolungata.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -111,7 +112,7 @@ export function ReaderView({
     [index, t],
   );
 
-  if (!data || !saved) return <p>{t('common.loading')}</p>;
+  if (!data || !saved) return <Loading />;
 
   const selectedLemma = selected?.token.lemmaId
     ? lemmaById.get(selected.token.lemmaId)

@@ -1,4 +1,5 @@
 // Pagina di lettura di un testo salvato: titolo, fonte, lettore, modifica e archiviazione.
+import { Loading } from '../../app/Quiet';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
@@ -19,7 +20,7 @@ export function ReaderPage() {
   /** Aperto da un obiettivo del giorno: finita la lettura si torna in Home. */
   const fromGoal = useSearchParams()[0].get('obiettivo') === '1';
 
-  if (text === undefined) return <p>{t('common.loading')}</p>;
+  if (text === undefined) return <Loading />;
   if (text === null || text.archived) {
     return (
       <section>

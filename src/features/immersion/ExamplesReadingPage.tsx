@@ -1,4 +1,5 @@
 // Lettura proposta dopo il ripasso quando non c'è un testo adatto: le frasi d'esempio dei lemmi ripassati.
+import { Loading } from '../../app/Quiet';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
@@ -26,7 +27,7 @@ export function ExamplesReadingPage() {
       <h1>{t('reader.examplesTitle')}</h1>
       <p className="muted small">{t('reader.examplesHint')}</p>
       {body === undefined ? (
-        <p>{t('common.loading')}</p>
+        <Loading />
       ) : body ? (
         <ReaderView body={body} />
       ) : (

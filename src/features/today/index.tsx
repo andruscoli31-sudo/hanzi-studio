@@ -1,4 +1,5 @@
 // Schermata Oggi: saluto, piano del giorno (ripassi in scadenza, nuovi lemmi, tempo), motivo della selezione e avvio.
+import { Loading } from '../../app/Quiet';
 import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -7,7 +8,8 @@ import type { HskAutoAddSummary } from '../../core/hskAuto';
 import { readWritingGoal, SETTING_WRITING_GOAL } from '../../core/homeProgress';
 import { TodayContent } from '../activities/TodayContent';
 import { pondReady } from '../../core/pond/switch';
-import { LegendGate } from '../pond/LegendGate';
+import { HomePond } from '../pond/HomePond';
+import { useMascotOn } from '../pond/usePond';
 import { DayGoals } from '../pond/DayGoals';
 import { FirstRun } from './FirstRun';
 import { HomePoints } from '../points/HomePoints';
@@ -91,6 +93,7 @@ export function TodayPage() {
   // Tornando da Brain il buco nero «sputa» l'energia verso Oggi.
   const spit = Boolean((useLocation().state as { spit?: boolean } | null)?.spit);
   const { t, i18n } = useTranslation();
+  const mascot = useMascotOn();
   const { settings } = useStudySettings();
   const { repo } = useData();
   // Aggiunta automatica delle parole HSK: a ogni apertura, se le parole nuove sono sotto la soglia.
@@ -133,7 +136,7 @@ export function TodayPage() {
     return (
       <section>
         <h1>{greeting}</h1>
-        <p>{t('common.loading')}</p>
+        <Loading />
       </section>
     );
   }
@@ -162,6 +165,7 @@ export function TodayPage() {
 
   return (
     <section>
+      <HomePond />
       <GreetingHead title={greeting} language={i18n.language} />
       {greetingSetting && (
         <p className="greeting-line" data-testid="greeting-line">
@@ -185,13 +189,12 @@ export function TodayPage() {
           reasonLine={reason}
           writingTarget={home.writingTarget}
           points={<HomePoints />}
-          goals={pondReady() ? <DayGoals coins /> : undefined}
+          goals={pondReady() ? <DayGoals coins={!!mascot} /> : undefined}
           blackHole={<BlackHole spit={spit} />}
         />
       )}
 
       <TodayContent />
-      <LegendGate />
       <InteractiveCard />
 
       {autoAdded && autoAdded.count > 0 && (

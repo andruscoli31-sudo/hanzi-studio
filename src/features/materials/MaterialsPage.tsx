@@ -1,4 +1,5 @@
 // Materiale creato dall'IA, una pagina per sezione: testi, frasi, esercizi, grammatica, etimologia, curiosità.
+import { EmptyScene } from '../../app/Quiet';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRepoQuery } from '../../app/DataContext';
@@ -23,7 +24,11 @@ export function MaterialsPage() {
   return (
     <section>
       <h1>{t(`materials.section.${section}`)}</h1>
-      {items && items.length === 0 && <p className="muted">{t('materials.empty')}</p>}
+      {items && items.length === 0 && (
+        <EmptyScene>
+          <p className="muted">{t('materials.empty')}</p>
+        </EmptyScene>
+      )}
       <div className="materials-list">
         {(items ?? []).map((item) => (
           <MaterialCard key={item.id} item={item} />
