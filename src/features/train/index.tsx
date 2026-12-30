@@ -188,17 +188,6 @@ export function TrainPage() {
 
         <div className="card">
           <h2>
-            {t('train.immersion.title')}
-            <Zh text="读" />
-          </h2>
-          <p>{t('train.immersion.text')}</p>
-          <Link className="button button--secondary" to="/immersione">
-            {t('train.immersion.open')}
-          </Link>
-        </div>
-
-        <div className="card">
-          <h2>
             {t('train.production.title')}
             <Zh text="文" />
           </h2>

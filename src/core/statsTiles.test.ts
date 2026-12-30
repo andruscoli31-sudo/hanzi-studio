@@ -1,4 +1,4 @@
-// Test dei 13 riquadri di Statistiche: valori dai numeri già calcolati, «–» dove il dato manca.
+// Test dei riquadri di Statistiche: valori dai numeri già calcolati, «–» dove il dato manca.
 import { describe, expect, it } from 'vitest';
 import { summaryTiles } from './statsTiles';
 import type { StatsSummary } from './stats';
@@ -31,7 +31,7 @@ function value(key: string, tiles: ReturnType<typeof summaryTiles>) {
 }
 
 describe('summaryTiles', () => {
-  it('dà 13 riquadri nell’ordine della vecchia app', () => {
+  it('dà i riquadri nell’ordine della vecchia app', () => {
     const tiles = summaryTiles(summary, [lemma('a')], [], NOW);
     expect(tiles.map((t) => t.key)).toEqual([
       'total',
@@ -46,11 +46,10 @@ describe('summaryTiles', () => {
       'learned7',
       'learned30',
       'streak',
-      'skipped',
     ]);
   });
 
-  it('calcola percentuali, serie e dimenticate; «–» per ciò che non è ancora calcolato', () => {
+  it('calcola percentuali, serie e dimenticate', () => {
     const lemmas = [lemma('a'), lemma('b')];
     const states = [state('a', 2, 3), state('b', 0, 20)];
     const tiles = summaryTiles(summary, lemmas, states, NOW);
@@ -61,7 +60,6 @@ describe('summaryTiles', () => {
     expect(value('learned7', tiles)).toBe('1');
     expect(value('learned30', tiles)).toBe('2');
     expect(value('streak', tiles)).toBe('5');
-    expect(value('skipped', tiles)).toBe('–');
   });
 
   it('senza risposte le percentuali sono «–»', () => {

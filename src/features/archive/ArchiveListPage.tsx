@@ -8,13 +8,8 @@ import {
   ArrowDownUp,
   BookOpen,
   Grid3x3,
-  ClipboardList,
   ChevronRight,
   LibraryBig,
-  ListPlus,
-  FileText,
-  Sparkles,
-  ListFilter,
 } from 'lucide-react';
 import { useRepoQuery } from '../../app/DataContext';
 import { DEFAULT_SEARCH } from '../../core/search';
@@ -23,6 +18,7 @@ import { HSK_LEVELS } from '../../core/model';
 import { copyText } from '../../app/clipboard';
 import { averageHskLevel, fillPrompt, selectionText } from '../../core/drafts';
 import type { HskLevel } from '../../core/model';
+import { ToCompleteNotice } from './ToCompleteNotice';
 import { LemmaGrid } from './LemmaGrid';
 import { masteryOf } from '../../core/mastery';
 import type { Mastery } from '../../core/mastery';
@@ -147,13 +143,8 @@ export function ArchiveListPage() {
         <nav className="archive-index" aria-label={t('archive.toolsLabel')}>
           {[
             { to: '/archivio/catalogo', icon: LibraryBig, label: t('catalog.title') },
-            { to: '/archivio/aggiungi', icon: ListPlus, label: t('archive.linkAdd') },
-            { to: '/archivio/leggi', icon: FileText, label: t('archive.linkRead') },
-            { to: '/archivio/completa', icon: Sparkles, label: t('complete.title') },
-            { to: '/archivio/bozze', icon: ClipboardList, label: t('archive.drafts') },
             { to: '/archivio/hsk', icon: Grid3x3, label: t('archive.hskGrid') },
             { to: '/archivio/grammatica', icon: BookOpen, label: t('grammar.title') },
-            { to: '/archivio/senza-livello', icon: ListFilter, label: t('noLevel.link') },
             { to: '/archivio/gestione', icon: FolderTree, label: t('archive.manage') },
             {
               to: '/archivio/import-export',
@@ -172,6 +163,7 @@ export function ArchiveListPage() {
             </Link>
           ))}
         </nav>
+        <ToCompleteNotice />
       </div>
 
       <div className="card search-panel" role="search">

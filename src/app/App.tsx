@@ -8,12 +8,11 @@ import { DataProvider } from './DataContext';
 import { SettingsValuesProvider } from './SettingsValuesProvider';
 import { Layout } from './Layout';
 import { TodayPage } from '../features/today';
-import { BrainPage } from '../features/brain/BrainPage';
 import { ActivityPage } from '../features/activities/ActivityPage';
-import { AddContentPage } from '../features/activities/AddContentPage';
 import { DynastiesPage } from '../features/points/DynastiesPage';
 import { PointsPage } from '../features/points/PointsPage';
-import { ContentsPage } from '../features/activities/ContentsPage';
+import { DraftsHub } from '../features/archive/DraftsHub';
+import { AiHub } from '../features/brain/AiHub';
 import { MaterialsPage } from '../features/materials/MaterialsPage';
 import { WritingTrainPage } from '../features/train/WritingTrainPage';
 import { TrainPage } from '../features/train';
@@ -21,10 +20,8 @@ import { StudySessionPage } from '../features/study/StudySessionPage';
 import { ListeningPage } from '../features/listening/ListeningPage';
 import { ImmersionPage } from '../features/immersion';
 import { ArchiveRoutes } from '../features/archive';
-import { DraftsPage } from '../features/archive/DraftsPage';
 import { GrammarTrainPage } from '../features/grammar/GrammarTrainPage';
 import { GrammarPracticePage } from '../features/grammar/GrammarPracticePage';
-import { ApprofondimentoPage } from '../features/stats/ApprofondimentoPage';
 import { StatsPage } from '../features/stats';
 import { SettingsPage } from '../features/settings';
 import { createDataServices } from '../data';
@@ -87,20 +84,29 @@ export function App() {
                     element={<GrammarPracticePage />}
                   />
                   <Route path="immersione/*" element={<ImmersionPage />} />
-                  <Route path="bozze" element={<DraftsPage />} />
-                  <Route path="brain" element={<BrainPage />} />
-                  <Route path="brain/importa" element={<AddContentPage />} />
+                  <Route path="bozze" element={<DraftsHub />} />
+                  <Route path="brain" element={<AiHub />} />
+                  <Route
+                    path="brain/importa"
+                    element={<Navigate to="/brain" replace />}
+                  />
                   <Route path="attivita/:id" element={<ActivityPage />} />
                   <Route path="dinastie" element={<DynastiesPage />} />
                   <Route path="punti" element={<PointsPage />} />
-                  <Route path="contenuti" element={<ContentsPage />} />
-                  <Route path="contenuti/aggiungi" element={<AddContentPage />} />
+                  <Route
+                    path="contenuti"
+                    element={<Navigate to="/brain?vista=contenuti" replace />}
+                  />
+                  <Route
+                    path="contenuti/aggiungi"
+                    element={<Navigate to="/brain" replace />}
+                  />
                   <Route path="materiale/:section" element={<MaterialsPage />} />
                   <Route path="archivio/*" element={<ArchiveRoutes />} />
                   <Route path="statistiche" element={<StatsPage />} />
                   <Route
                     path="statistiche/approfondimento"
-                    element={<ApprofondimentoPage />}
+                    element={<Navigate to="/statistiche" replace />}
                   />
                   <Route path="impostazioni" element={<SettingsPage />} />
                   <Route path="*" element={<Navigate to="/" replace />} />

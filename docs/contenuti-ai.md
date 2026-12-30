@@ -2,7 +2,7 @@
 
 # Contenuti preparati dall'AI
 
-L'app non chiama nessuna AI. Le istruzioni si copiano in un'AI qualsiasi; la risposta si incolla o si apre da file in `/contenuti/aggiungi`.
+L'app non chiama nessuna AI. Le istruzioni si copiano in un'AI qualsiasi; la risposta si incolla o si apre da file in `/brain`.
 
 ## Formato `hanzi-studio/import@2`
 
@@ -35,7 +35,7 @@ Schema Dexie 13: `activities` (contenuto), `activityProgress` (passo, risposte, 
 
 ## Nella sessione
 
-`srs.tutorMoment`: inizio (predefinito), tra le carte, fine. Solo nella sessione di oggi senza filtri. Un'attività già iniziata si riprende subito. «Più tardi oggi» la lascia in Home; il giorno dopo passa in «Da riprendere» in `/contenuti`.
+`srs.tutorMoment`: inizio (predefinito), tra le carte, fine. Solo nella sessione di oggi senza filtri. Un'attività già iniziata si riprende subito. «Più tardi oggi» la lascia in Home; il giorno dopo passa in «Da riprendere» in `/brain?vista=contenuti`.
 
 ## Sicurezza
 

@@ -224,7 +224,7 @@ export function HskGridPage() {
           <Link to="/archivio" className="button button--secondary">
             {t('nav.archive')}
           </Link>
-          <Link to="/archivio/bozze" className="button button--secondary">
+          <Link to="/bozze" className="button button--secondary">
             {t('archive.drafts')}
           </Link>
         </div>

@@ -1,6 +1,7 @@
 // Test end-to-end dell'import da Hanzi SRS: fixture sintetica, anteprima, conferma, Archivio, Statistiche, secondo import.
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { openFold } from './statistiche-aiuto';
 import { disableHskAutoAdd } from './seed';
 import type { Page } from '@playwright/test';
 
@@ -105,7 +106,9 @@ test('importa la fixture: anteprima, conferma, Archivio, Statistiche e nessun du
 
   // Statistiche della fase 3: lemmi e stati importati.
   await page.goto('/statistiche');
+  await openFold(page, 'Tutti i numeri');
   await expect(page.getByTestId('lemmas-total')).toHaveText('16');
+  await openFold(page, 'Livelli HSK');
   // Le parole senza livello nel backup lo ricevono dalla lista HSK 3.0 (R2): nessuna resta senza livello.
   await expect(page.getByTestId('hsk-none')).toHaveCount(0);
   const overdue = Number(await page.getByTestId('due-overdue').innerText());
@@ -122,5 +125,6 @@ test('importa la fixture: anteprima, conferma, Archivio, Statistiche e nessun du
     page.getByRole('heading', { name: 'Import da Hanzi SRS completato' }),
   ).toBeVisible();
   await page.goto('/statistiche');
+  await openFold(page, 'Tutti i numeri');
   await expect(page.getByTestId('lemmas-total')).toHaveText('16');
 });

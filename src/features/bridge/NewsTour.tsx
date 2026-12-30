@@ -17,6 +17,7 @@ const STEPS = [
   { key: 'sync', zh: '同', to: '/impostazioni?apri=interactive' },
 ] as const;
 
+/** Invito alle novità, in coda al riquadro di Interactive finché non è visto. */
 export function NewsCard() {
   const { t } = useTranslation();
   const { repo } = useData();
@@ -45,7 +46,7 @@ export function NewsCard() {
         >
           <MoonGate size={40} />
           <div>
-            <strong>{t('bridge.news.title')}</strong>
+            <h3>{t('bridge.news.title')}</h3>
             <p>{t('bridge.news.text')}</p>
             <div className="toolbar">
               <button type="button" className="button" onClick={() => setOpen(true)}>

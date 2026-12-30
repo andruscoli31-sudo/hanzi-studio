@@ -240,25 +240,6 @@ export function textMetadata(
   };
 }
 
-/** Testo letto come file: titolo dal nome del file, corpo normalizzato (a capo Unix, niente BOM). */
-export function textFromFile(name: string, content: string): TextInput {
-  const title = name.replace(/\.(txt|md)$/i, '').trim() || name;
-  return {
-    title,
-    body: content
-      .replace(/^\uFEFF/, '')
-      .replace(/\r\n?/g, '\n')
-      .trim(),
-    source: '',
-  };
-}
-
-export const TEXT_FILE_ACCEPT = '.txt,.md,text/plain,text/markdown';
-
-export function isTextFileName(name: string): boolean {
-  return /\.(txt|md)$/i.test(name);
-}
-
 /** Valida i dati di un testo: restituisce la chiave di traduzione dell'errore o null. */
 export function validateText(input: TextInput): string | null {
   if (!input.title.trim()) return 'reader.errors.title';

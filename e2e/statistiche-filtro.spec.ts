@@ -1,5 +1,6 @@
 // Test end-to-end dei riquadri cliccabili e del periodo (PR P3): il riquadro apre l'elenco delle sue parole; il periodo cambia i giorni del grafico.
 import { expect, test } from '@playwright/test';
+import { openFold } from './statistiche-aiuto';
 import { seed } from './seed';
 
 test('riquadro cliccabile apre l’elenco delle parole; il periodo cambia i giorni del grafico', async ({
@@ -7,6 +8,7 @@ test('riquadro cliccabile apre l’elenco delle parole; il periodo cambia i gior
 }) => {
   await seed(page, { lemmas: 3 });
   await page.goto('/statistiche');
+  await openFold(page, 'Parole');
   const total = page.locator('li[data-tile="total"] button');
   await total.click();
   await expect(total).toHaveAttribute('aria-pressed', 'true');

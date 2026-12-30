@@ -361,10 +361,7 @@
     "pickFirst": "Seleziona almeno una parola.",
     "filterList": "Lista HSK 3.0",
     "hskGrid": "Griglia HSK",
-    "drafts": "Bozze",
     "outOfList": "fuori lista",
-    "linkAdd": "Aggiungi",
-    "linkRead": "Leggi un testo",
     "hasAudio": "Ha un audio",
     "favorite": "Aggiungi ai preferiti",
     "unfavorite": "Togli dai preferiti",
@@ -926,12 +923,7 @@
       "weak": "esercizi da rinforzare",
       "new": "parole nuove"
     },
-    "start": "Inizia ripasso",
-    "emptyArchive": {
-      "title": "L'archivio è vuoto",
-      "text": "Per ripassare serve almeno un lemma: inserisci il primo.",
-      "cta": "Inserisci il primo lemma"
-    }
+    "start": "Inizia ripasso"
   },
   "train": {
     "title": "Allenamento",
@@ -964,11 +956,6 @@
       "title": "Grammatica",
       "text": "Esercizi in sequenza su una struttura alla volta: riconoscimento, riordino, traduzione, produzione libera.",
       "open": "Apri la grammatica"
-    },
-    "immersion": {
-      "title": "Immersione",
-      "text": "Leggi un testo cinese e tocca le parole che non conosci. Le parole nuove si mandano alle Bozze.",
-      "open": "Apri l'immersione"
     },
     "backToTrain": "Torna ad Allenamento",
     "writing": {
@@ -1006,7 +993,6 @@
     "modesCount": "{{count}} di {{total}}"
   },
   "stats": {
-    "intro": "Numeri calcolati sul tuo dispositivo, senza giudizi: servono a capire dove sei, non a fare punteggio.",
     "summary": {
       "title": "Riepilogo",
       "total": "Lemmi totali",
@@ -1071,41 +1057,12 @@
       "contests": "Contestazioni"
     },
     "boxes": {
-      "title": "Riquadri",
       "new": "Da iniziare",
       "learning": "In apprendimento",
-      "known": "Consolidate",
-      "hard": "Più difficili",
-      "empty": "Nessuna parola in questo riquadro.",
-      "overTime": "Consolidate per settimana del primo incontro",
-      "overTimeLabel": "Consolidate per settimana, dalla più vecchia: {{weeks}}",
-      "overTimeHint": "Ogni colonna conta le parole consolidate oggi, raggruppate per la settimana in cui le hai incontrate per la prima volta. Ultima colonna: questa settimana."
-    },
-    "backToStats": "Torna alle statistiche",
-    "deep": {
-      "open": "Approfondimento: grafici e esiti per competenza",
-      "title": "Approfondimento",
-      "intro": "Grafici disegnati direttamente nella pagina, senza librerie esterne.",
-      "perDay": "Risposte per giorno (ultimi 30 giorni)",
-      "perDayLabel": "Risposte per giorno negli ultimi 30 giorni: {{total}} in totale",
-      "perDayHint": "Ogni barra è un giorno. Passa il dito o il mouse su una barra per vedere data e numero.",
-      "today": "oggi",
-      "quality": "Qualità per competenza (ultimi 30 giorni)",
-      "none": "Nessuna risposta negli ultimi 30 giorni.",
-      "barLabel": "Qualità {{percent}}% su {{total}} risposte",
-      "barValue": "{{percent}}% ({{total}})",
-      "qualityHint": "Qualità = risposte Bene o Facile. La ritenzione, in Statistiche, conta anche Difficile.",
-      "gridTitle": "Perché la griglia può sembrare vuota",
-      "gridText": "La griglia di costanza conta i giorni in cui hai risposto, sia nel ripasso normale sia nel ripasso infinito. Un giorno con solo ripasso infinito compare, e non interrompe la serie."
-    },
-    "tabs": {
-      "label": "Vista delle statistiche",
-      "progress": "Andamento",
-      "hskWords": "Parole HSK"
+      "known": "Consolidate"
     },
     "tiles": {
       "label": "Riepilogo in riquadri",
-      "summaryLine": "Tempo di studio (ultimi 7 giorni): {{minutes}} min · risposte negli ultimi 30 giorni: {{answers}}",
       "total": "totali",
       "new": "nuove",
       "learning": "in apprendimento",
@@ -1117,8 +1074,7 @@
       "forgotten": "dimenticate",
       "learned7": "apprese 7 giorni",
       "learned30": "apprese 30 giorni",
-      "streak": "giorni di serie",
-      "skipped": "saltate per ora"
+      "streak": "giorni di serie"
     },
     "charts": {
       "daily": {
@@ -1129,19 +1085,13 @@
         "title": "Ritenzione per competenza",
         "hint": "Risposte ricordate, anche con difficoltà: Difficile, Bene o Facile."
       },
-      "hskProgress": {
-        "title": "Avanzamento HSK"
-      },
-      "byState": {
-        "title": "Parole per stato",
-        "new": "Nuova",
-        "learning": "In apprendimento",
-        "known": "Consolidata",
-        "toRecover": "Da recuperare"
-      },
       "consolidated": {
         "title": "Parole consolidate nel tempo",
         "week": "{{count}} sett. fa"
+      },
+      "quality": {
+        "title": "Qualità per competenza",
+        "hint": "Risposte sicure: solo Bene o Facile."
       }
     },
     "period": {
@@ -1153,8 +1103,33 @@
     "hero": {
       "total": "lemmi totali",
       "streak_one": "{{count}} giorno di serie",
-      "streak_other": "{{count}} giorni di serie",
-      "summary": "Riepilogo"
+      "streak_other": "{{count}} giorni di serie"
+    },
+    "folds": {
+      "words": {
+        "title": "Parole",
+        "hint": "stati, errori, parole confuse"
+      },
+      "hsk": {
+        "title": "Livelli HSK",
+        "hint": "quante ne hai apprese per livello"
+      },
+      "skills": {
+        "title": "Abilità",
+        "hint": "come va in lettura, ascolto, pinyin…"
+      },
+      "habit": {
+        "title": "Costanza e tempo",
+        "hint": "giorni di studio e minuti"
+      },
+      "points": {
+        "title": "Punti",
+        "hint": "giorno per giorno"
+      },
+      "numbers": {
+        "title": "Tutti i numeri",
+        "hint": "risposte, scadenze, revisioni extra, scrittura"
+      }
     }
   },
   "legacy": {
@@ -1351,13 +1326,13 @@
     "intro": "Leggi testi scritti o importati da te. Tocca una parola per la scheda, tienila premuta per aggiungerla all'archivio.",
     "newText": "Nuovo testo",
     "editText": "Modifica il testo",
-    "empty": "Nessun testo. Scrivine uno o importa un file .txt o .md.",
+    "empty": "Nessun testo ancora. Aprine uno pronto oppure incolla il tuo.",
     "listMeta": "{{count}} caratteri · {{date}} · fonte: {{source}}",
     "legacyNote": "I testi lunghi della vecchia app non sono importati: se vuoi leggerli, incollali qui a mano.",
     "backToList": "Torna ai testi",
     "notFound": "Testo non trovato",
     "sourceLabel": "Fonte: {{source}}",
-    "importFile": "Importa da file (.txt o .md)",
+    "importFile": "Importa da file (.txt, .md, .csv o .xlsx)",
     "importHint": "Il file resta sul dispositivo. Titolo dal nome del file.",
     "fields": {
       "title": "Titolo",
@@ -1372,7 +1347,8 @@
       "title": "Serve un titolo.",
       "noChinese": "Il testo non contiene caratteri cinesi.",
       "source": "Indica la fonte del testo.",
-      "fileType": "Sono ammessi solo file .txt o .md."
+      "fileType": "Formato non supportato: usa .txt, .md, .csv o .xlsx.",
+      "fileRead": "Non sono riuscito a leggere il file."
     },
     "meta": {
       "title": "Dati del testo",
@@ -1432,8 +1408,10 @@
       "import": "Importa CSV",
       "hint": "Colonne: title, source, body, createdAt (createdAt non serve). Le righe incomplete vengono saltate e numerate.",
       "badHeader": "Il file non ha le colonne title, source e body.",
-      "result": "Aggiunti {{added}} testi. Saltati {{skipped}} (righe {{lines}})."
-    }
+      "result": "Aggiunti {{added}} testi. Saltati {{skipped}} (righe {{lines}}).",
+      "title": "Esporta o importa tutti i testi"
+    },
+    "fromCatalog": "Testi pronti"
   },
   "listening": {
     "title": "Ascolto",
@@ -1852,26 +1830,14 @@
   },
   "archiveTools": {
     "add": {
-      "title": "Aggiungi un testo",
-      "intro": "Incolla un testo cinese oppure allega un file .txt, .md, .csv o .xlsx. Il testo resta sul dispositivo.",
-      "titleField": "Titolo (facoltativo, altrimenti dal file)",
-      "paste": "Testo cinese",
-      "attach": "Allega un file",
-      "attachHint": "Formati: .txt, .md, .csv, .xlsx. Per un foglio di calcolo si legge ogni riga di ogni foglio.",
-      "fileKind": "Formato non supportato: usa .txt, .md, .csv o .xlsx.",
-      "fileLoaded": "File letto: {{name}}",
-      "fileError": "Non sono riuscito a leggere il file.",
-      "copyPrompt": "Copia prompt di impaginazione",
-      "save": "Salva come testo"
+      "promptTitle": "Il testo è disordinato? Fallo sistemare a un’AI",
+      "promptHint": "Copia il prompt, incollalo in un’AI con il tuo testo e riporta qui la risposta.",
+      "copyPrompt": "Copia prompt di impaginazione"
     },
     "read": {
-      "title": "Leggi un testo",
-      "check": "Controlla il testo",
-      "preview": "Anteprima",
-      "newWordHint": "Parola non ancora in archivio: apri Bozze per aggiungerla",
+      "check": "Guarda le parole nuove",
       "newCount": "Parole nuove: {{count}}",
-      "limit": "Le parole nuove sono i caratteri senza corrispondenza nell'archivio: una parola sconosciuta di più caratteri compare come singoli caratteri; aggiungila da Bozze.",
-      "save": "Salva testo"
+      "limit": "Le parole nuove sono i caratteri senza corrispondenza nell'archivio: una parola sconosciuta di più caratteri compare come singoli caratteri; aggiungila da Bozze."
     }
   },
   "voice": {
@@ -2009,7 +1975,7 @@
     "noReviews": "nessuna risposta",
     "readPrompt": "Leggi il prompt",
     "export": "Esporta il file per l'IA",
-    "exportHint": "Il file contiene il prompt e i dati. Mandalo all'IA, poi incolla la risposta in «Importa la risposta dell'IA», qui sopra.",
+    "exportHint": "Il file contiene il prompt e i dati. Mandalo all'IA, poi incolla la risposta in:",
     "intensity": "Intensità",
     "intensityLevel": {
       "light": "Leggera",
@@ -2031,7 +1997,6 @@
     "preparing": "Preparo il documento…",
     "ready": "Tutto pronto.",
     "backHome": "Torna alla home",
-    "import": "Importa la risposta dell'IA",
     "remembered": "{{percent}}% ricordate"
   },
   "aiImport": {
@@ -2425,8 +2390,6 @@
     "questions": "Hai capito?",
     "right": "Giusto.",
     "wrong": "No.",
-    "inviteTitle": "Inizia dal catalogo",
-    "inviteText": "Parole, frasi e grammatica già pronte. Scegli il tuo livello: decidi tu che cosa aggiungere.",
     "itemCount_one": "{{count}} voce",
     "itemCount_other": "{{count}} voci"
   },
@@ -2759,5 +2722,53 @@
     "nextLabel": "prossimo",
     "word": "parole",
     "hint": "Una parola è consolidata quando la sua stabilità media è di almeno 7 giorni. Il numero può scendere, i traguardi raggiunti restano."
+  },
+  "firstRun": {
+    "lead": "Due scelte e cominci. Potrai cambiarle quando vuoi.",
+    "level": "Da dove parti?",
+    "sample": "Le prime parole",
+    "pace": "Quante parole al giorno?",
+    "paces": {
+      "5": "con calma",
+      "10": "normale",
+      "20": "intenso"
+    },
+    "paceHint": "Oltre a queste, ogni giorno ripassi quelle già viste.",
+    "go": "Comincia dalla prima carta",
+    "preparing": "Preparo le parole…",
+    "other": "Oppure:",
+    "restore": "ho già un archivio",
+    "own": "scrivo io la prima parola",
+    "browse": "guardo il catalogo",
+    "about": {
+      "1": "HSK 1: parto da zero.",
+      "2": "HSK 2: so salutare e dire poche frasi.",
+      "3": "HSK 3: me la cavo con le cose di ogni giorno.",
+      "4": "HSK 4: seguo una conversazione semplice.",
+      "5": "HSK 5: leggo testi facili e articoli brevi.",
+      "6": "HSK 6: capisco quasi tutto, mi mancano le parole.",
+      "7": "HSK 7–9: livello avanzato."
+    },
+    "card": "La prima volta è normale non saperla: tocca la carta, leggi la risposta e di’ com’è andata. L’app decide quando rivederla."
+  },
+  "toComplete": {
+    "title": "Da completare",
+    "views": "Parole da completare",
+    "drafts_one": "{{count}} bozza",
+    "drafts_other": "{{count}} bozze",
+    "arrivals_one": "{{count}} in arrivo da Interactive",
+    "arrivals_other": "{{count}} in arrivo da Interactive",
+    "noLevel_one": "{{count}} senza livello HSK",
+    "noLevel_other": "{{count}} senza livello HSK",
+    "incomplete_one": "{{count}} parola senza frase o altri dettagli",
+    "incomplete_other": "{{count}} parole senza frase o altri dettagli"
+  },
+  "ai": {
+    "title": "La tua AI",
+    "views": "Sezioni della pagina AI",
+    "prepare": "Prepara",
+    "contents": "Contenuti",
+    "custom": "Su misura",
+    "materials": "Altro materiale ricevuto"
   }
 }

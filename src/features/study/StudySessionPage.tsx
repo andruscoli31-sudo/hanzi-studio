@@ -200,7 +200,8 @@ function SessionLoader({
           newPerDay: settings.newCardsPerDay,
           // Il tetto vale per la sessione di oggi; in Allenamento sceglie lo studente.
           reviewsPerDay: mode === 'today' && !beyond ? settings.reviewsPerDay : 0,
-          matching: settings.matching,
+          // Al primo avvio una parola alla volta: l'accoppiamento chiede parole mai viste tutte insieme.
+          matching: settings.matching && params.get('primo') !== '1',
           sessionMinutes: settings.sessionMinutes,
           enabled: enabled.length ? enabled : settings.competencies,
           includeNew,
@@ -325,7 +326,8 @@ function SessionLoader({
   return (
     <StudyRunner
       key={boot.session.id}
-      header={filterBar}
+      header={params.get('primo') === '1' ? null : filterBar}
+      firstTime={params.get('primo') === '1'}
       repo={repo}
       data={boot.data}
       settings={boot.settings}

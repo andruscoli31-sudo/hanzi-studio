@@ -46,7 +46,7 @@ export function ActivityCard({
       </div>
       {more > 0 && (
         <p className="home-activity__more">
-          <Link to="/contenuti">{t('activities.more', { count: more })}</Link>
+          <Link to="/brain?vista=contenuti">{t('activities.more', { count: more })}</Link>
         </p>
       )}
     </section>

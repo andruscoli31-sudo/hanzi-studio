@@ -361,10 +361,7 @@
     "pickFirst": "Select at least one word.",
     "filterList": "HSK 3.0 list",
     "hskGrid": "HSK grid",
-    "drafts": "Drafts",
     "outOfList": "out of list",
-    "linkAdd": "Add",
-    "linkRead": "Read a text",
     "hasAudio": "Has audio",
     "favorite": "Add to favourites",
     "unfavorite": "Remove from favourites",
@@ -926,12 +923,7 @@
       "weak": "exercises to strengthen",
       "new": "new words"
     },
-    "start": "Start review",
-    "emptyArchive": {
-      "title": "The archive is empty",
-      "text": "You need at least one lemma to review: add the first one.",
-      "cta": "Add the first lemma"
-    }
+    "start": "Start review"
   },
   "train": {
     "title": "Training",
@@ -964,11 +956,6 @@
       "title": "Grammar",
       "text": "Exercises in sequence on one structure at a time: recognition, reordering, translation, free production.",
       "open": "Open grammar"
-    },
-    "immersion": {
-      "title": "Immersion",
-      "text": "Read a Chinese text and tap the words you do not know. New words go to Drafts.",
-      "open": "Open immersion"
     },
     "backToTrain": "Back to Training",
     "writing": {
@@ -1006,7 +993,6 @@
     "modesCount": "{{count}} of {{total}}"
   },
   "stats": {
-    "intro": "Numbers computed on your device, without judgement: they show where you are, not a score to chase.",
     "summary": {
       "title": "Summary",
       "total": "Total lemmas",
@@ -1071,41 +1057,12 @@
       "contests": "Contests"
     },
     "boxes": {
-      "title": "Boxes",
       "new": "To start",
       "learning": "Learning",
-      "known": "Consolidated",
-      "hard": "Hardest",
-      "empty": "No words in this box.",
-      "overTime": "Consolidated, by week of first encounter",
-      "overTimeLabel": "Consolidated per week, oldest first: {{weeks}}",
-      "overTimeHint": "Each column counts today's consolidated words, grouped by the week you first met them. Last column: this week."
-    },
-    "backToStats": "Back to statistics",
-    "deep": {
-      "open": "Deep dive: charts and quality by competency",
-      "title": "Deep dive",
-      "intro": "Charts drawn directly on the page, without external libraries.",
-      "perDay": "Answers per day (last 30 days)",
-      "perDayLabel": "Answers per day over the last 30 days: {{total}} in total",
-      "perDayHint": "Each bar is a day. Hover or tap a bar to see the date and the number.",
-      "today": "today",
-      "quality": "Quality by competency (last 30 days)",
-      "none": "No answers in the last 30 days.",
-      "barLabel": "Quality {{percent}}% of {{total}} answers",
-      "barValue": "{{percent}}% ({{total}})",
-      "qualityHint": "Quality = Good or Easy answers. Retention, in Statistics, also counts Hard.",
-      "gridTitle": "Why the grid can look empty",
-      "gridText": "The consistency grid counts the days you answered, both in normal review and in extra review. A day with only extra review shows up and does not break the streak."
-    },
-    "tabs": {
-      "label": "Statistics view",
-      "progress": "Progress",
-      "hskWords": "HSK words"
+      "known": "Consolidated"
     },
     "tiles": {
       "label": "Summary tiles",
-      "summaryLine": "Study time (last 7 days): {{minutes}} min · answers in the last 30 days: {{answers}}",
       "total": "total",
       "new": "new",
       "learning": "learning",
@@ -1117,8 +1074,7 @@
       "forgotten": "forgotten",
       "learned7": "learned 7 days",
       "learned30": "learned 30 days",
-      "streak": "day streak",
-      "skipped": "skipped for now"
+      "streak": "day streak"
     },
     "charts": {
       "daily": {
@@ -1129,19 +1085,13 @@
         "title": "Retention by competency",
         "hint": "Remembered answers, even with difficulty: Hard, Good or Easy."
       },
-      "hskProgress": {
-        "title": "HSK progress"
-      },
-      "byState": {
-        "title": "Words by state",
-        "new": "New",
-        "learning": "Learning",
-        "known": "Consolidated",
-        "toRecover": "To recover"
-      },
       "consolidated": {
         "title": "Words consolidated over time",
         "week": "{{count}} wk ago"
+      },
+      "quality": {
+        "title": "Quality per skill",
+        "hint": "Confident answers: only Good or Easy."
       }
     },
     "period": {
@@ -1153,8 +1103,33 @@
     "hero": {
       "total": "total words",
       "streak_one": "{{count}}-day streak",
-      "streak_other": "{{count}}-day streak",
-      "summary": "Summary"
+      "streak_other": "{{count}}-day streak"
+    },
+    "folds": {
+      "words": {
+        "title": "Words",
+        "hint": "states, mistakes, mixed-up words"
+      },
+      "hsk": {
+        "title": "HSK levels",
+        "hint": "how many you’ve learned per level"
+      },
+      "skills": {
+        "title": "Skills",
+        "hint": "reading, listening, pinyin…"
+      },
+      "habit": {
+        "title": "Consistency and time",
+        "hint": "study days and minutes"
+      },
+      "points": {
+        "title": "Points",
+        "hint": "day by day"
+      },
+      "numbers": {
+        "title": "All the numbers",
+        "hint": "answers, due dates, extra reviews, writing"
+      }
     }
   },
   "legacy": {
@@ -1351,13 +1326,13 @@
     "intro": "Read texts you wrote or imported. Tap a word for its card, press and hold to add it to the archive.",
     "newText": "New text",
     "editText": "Edit text",
-    "empty": "No texts. Write one or import a .txt or .md file.",
+    "empty": "No texts yet. Open a ready-made one or paste your own.",
     "listMeta": "{{count}} characters · {{date}} · source: {{source}}",
     "legacyNote": "Long texts from the old app are not imported: to read them, paste them here by hand.",
     "backToList": "Back to texts",
     "notFound": "Text not found",
     "sourceLabel": "Source: {{source}}",
-    "importFile": "Import from file (.txt or .md)",
+    "importFile": "Import from file (.txt, .md, .csv or .xlsx)",
     "importHint": "The file stays on the device. Title from the file name.",
     "fields": {
       "title": "Title",
@@ -1372,7 +1347,8 @@
       "title": "A title is needed.",
       "noChinese": "The text contains no Chinese characters.",
       "source": "Give the source of the text.",
-      "fileType": "Only .txt or .md files are allowed."
+      "fileType": "Unsupported format: use .txt, .md, .csv or .xlsx.",
+      "fileRead": "I couldn’t read the file."
     },
     "meta": {
       "title": "Text data",
@@ -1432,8 +1408,10 @@
       "import": "Import CSV",
       "hint": "Columns: title, source, body, createdAt (createdAt is not needed). Incomplete rows are skipped and numbered.",
       "badHeader": "The file has no title, source and body columns.",
-      "result": "Added {{added}} texts. Skipped {{skipped}} (rows {{lines}})."
-    }
+      "result": "Added {{added}} texts. Skipped {{skipped}} (rows {{lines}}).",
+      "title": "Export or import all texts"
+    },
+    "fromCatalog": "Ready-made texts"
   },
   "listening": {
     "title": "Listening",
@@ -1852,26 +1830,14 @@
   },
   "archiveTools": {
     "add": {
-      "title": "Add a text",
-      "intro": "Paste a Chinese text or attach a .txt, .md, .csv or .xlsx file. The text stays on this device.",
-      "titleField": "Title (optional, otherwise from the file)",
-      "paste": "Chinese text",
-      "attach": "Attach a file",
-      "attachHint": "Formats: .txt, .md, .csv, .xlsx. For a spreadsheet every row of every sheet is read.",
-      "fileKind": "Unsupported format: use .txt, .md, .csv or .xlsx.",
-      "fileLoaded": "File read: {{name}}",
-      "fileError": "Could not read the file.",
-      "copyPrompt": "Copy layout prompt",
-      "save": "Save as text"
+      "promptTitle": "Messy text? Have an AI tidy it up",
+      "promptHint": "Copy the prompt, paste it into an AI with your text and bring the answer back here.",
+      "copyPrompt": "Copy layout prompt"
     },
     "read": {
-      "title": "Read a text",
-      "check": "Check the text",
-      "preview": "Preview",
-      "newWordHint": "Word not yet in the archive: open Drafts to add it",
+      "check": "See the new words",
       "newCount": "New words: {{count}}",
-      "limit": "New words are characters with no match in the archive: an unknown word of several characters appears as single characters; add it from Drafts.",
-      "save": "Save text"
+      "limit": "New words are characters with no match in the archive: an unknown word of several characters appears as single characters; add it from Drafts."
     }
   },
   "voice": {
@@ -2009,7 +1975,7 @@
     "noReviews": "no answers",
     "readPrompt": "Read the prompt",
     "export": "Export the file for the AI",
-    "exportHint": "The file contains the prompt and the data. Send it to the AI, then paste its answer in “Import the AI’s answer”, above.",
+    "exportHint": "The file contains the prompt and the data. Send it to the AI, then paste its answer in:",
     "intensity": "Intensity",
     "intensityLevel": {
       "light": "Light",
@@ -2031,7 +1997,6 @@
     "preparing": "Preparing the document…",
     "ready": "All set.",
     "backHome": "Back to home",
-    "import": "Import the AI answer",
     "remembered": "{{percent}}% remembered"
   },
   "aiImport": {
@@ -2425,8 +2390,6 @@
     "questions": "Did you get it?",
     "right": "Right.",
     "wrong": "No.",
-    "inviteTitle": "Start from the catalogue",
-    "inviteText": "Words, sentences and grammar, ready to use. Pick your level: you decide what to add.",
     "itemCount_one": "{{count}} item",
     "itemCount_other": "{{count}} items"
   },
@@ -2759,5 +2722,53 @@
     "nextLabel": "next",
     "word": "words",
     "hint": "A word is consolidated when its average stability is at least 7 days. The number can go down; milestones you reach stay."
+  },
+  "firstRun": {
+    "lead": "Two choices and you’re off. You can change them any time.",
+    "level": "Where do you start?",
+    "sample": "The first words",
+    "pace": "How many words a day?",
+    "paces": {
+      "5": "relaxed",
+      "10": "normal",
+      "20": "intense"
+    },
+    "paceHint": "On top of these, each day you review the ones you’ve seen.",
+    "go": "Start with the first card",
+    "preparing": "Preparing the words…",
+    "other": "Or:",
+    "restore": "I already have an archive",
+    "own": "I’ll write the first word",
+    "browse": "browse the catalogue",
+    "about": {
+      "1": "HSK 1: I’m starting from zero.",
+      "2": "HSK 2: I can greet people and say a few sentences.",
+      "3": "HSK 3: I manage everyday things.",
+      "4": "HSK 4: I can follow a simple conversation.",
+      "5": "HSK 5: I read easy texts and short articles.",
+      "6": "HSK 6: I understand almost everything but lack words.",
+      "7": "HSK 7–9: advanced."
+    },
+    "card": "Not knowing it the first time is normal: tap the card, read the answer and say how it went. The app decides when to show it again."
+  },
+  "toComplete": {
+    "title": "To complete",
+    "views": "Words to complete",
+    "drafts_one": "{{count}} draft",
+    "drafts_other": "{{count}} drafts",
+    "arrivals_one": "{{count}} arriving from Interactive",
+    "arrivals_other": "{{count}} arriving from Interactive",
+    "noLevel_one": "{{count}} without HSK level",
+    "noLevel_other": "{{count}} without HSK level",
+    "incomplete_one": "{{count}} word missing a sentence or other details",
+    "incomplete_other": "{{count}} words missing a sentence or other details"
+  },
+  "ai": {
+    "title": "Your AI",
+    "views": "Sections of the AI page",
+    "prepare": "Prepare",
+    "contents": "Contents",
+    "custom": "Made to measure",
+    "materials": "Other material received"
   }
 }

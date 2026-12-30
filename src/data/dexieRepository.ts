@@ -44,6 +44,7 @@ import {
   HSK_AUTO_THRESHOLD,
   countNewLemmas,
   planAutoAdd,
+  SETTING_START_LEVEL,
   summarizeAutoAdd,
 } from '../core/hskAuto';
 import type { HskEntry } from '../core/hskList';
@@ -2562,6 +2563,7 @@ export class DexieArchiveRepository implements ArchiveRepository {
       countNewLemmas(lemmas, states),
       threshold,
       HSK_AUTO_BATCH,
+      (await this.getSetting<number>(SETTING_START_LEVEL)) ?? 1,
     );
     if (!picked.length) return null;
     await this.getDeviceId();

@@ -4,7 +4,7 @@ import { CONSOLIDATED_DAYS, learnedWithin, wordStateCounts } from './statsBoxes'
 import { groupStates, knowledgeOf } from './reader';
 import type { Lemma, SrsState } from './model';
 
-/** Riquadri del riepilogo (13, nell'ordine della vecchia app). «–» dove il dato non è ancora calcolato. */
+/** Riquadri del riepilogo (nell'ordine della vecchia app). «–» dove il dato non è ancora calcolato. */
 export function summaryTiles(
   s: StatsSummary,
   lemmas: readonly Lemma[],
@@ -32,7 +32,6 @@ export function summaryTiles(
     { key: 'learned7', value: String(learnedWithin(lemmas, states, now, 7)) },
     { key: 'learned30', value: String(learnedWithin(lemmas, states, now, 30)) },
     { key: 'streak', value: String(s.streak) },
-    { key: 'skipped', value: '–' },
   ];
 }
 

@@ -67,18 +67,20 @@ export async function listeningSources(
   lemmas: readonly Lemma[],
   settings: Pick<StudySettings, 'competencies' | 'listeningVoice'>,
   asked = false,
+  /** Serve solo a scegliere le carte: se ogni parola ha una registrazione non si aspetta la voce del dispositivo. */
+  countOnly = false,
 ): Promise<{ syntheticVoice: boolean; recordedLemmaIds: ReadonlySet<string> }> {
   if (!asked && !settings.competencies.includes('listening'))
     return { syntheticVoice: false, recordedLemmaIds: new Set() };
-  const [syntheticVoice, known] = await Promise.all([
-    spokenListeningReady(settings, asked),
-    loadRecordings(),
-  ]);
+  const voice = spokenListeningReady(settings, asked);
+  const known = await loadRecordings();
   // Con la voce sintetica spenta restano le registrazioni di una persona.
   const usable = lemmas.filter((l) => {
     const r = findRecording(known, l.simplified, l.pinyin);
     return r && (r.source === 'person' || settings.listeningVoice);
   });
+  const syntheticVoice =
+    countOnly && usable.length === lemmas.length ? false : await voice;
   return { syntheticVoice, recordedLemmaIds: new Set(usable.map((l) => l.id)) };
 }
 

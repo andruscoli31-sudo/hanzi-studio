@@ -79,12 +79,9 @@ export function BrainPage() {
   };
 
   return (
-    <section className={`brain${closing ? ' brain--close' : ' brain--open'}`}>
+    <section className={`brain${closing ? ' brain--close' : ''}`}>
       <h1 className="sr-only">{t('brain.title')}</h1>
       <p className="muted">{t('brain.intro')}</p>
-      <p>
-        <Link to="/brain/importa">{t('brain.import')}</Link>
-      </p>
 
       <div className="card">
         <h2>{t('brain.areas')}</h2>
@@ -230,23 +227,9 @@ export function BrainPage() {
             {t('brain.backHome')}
           </button>
         </div>
-        <p className="muted small">{t('brain.exportHint')}</p>
-        <ul className="plain-list">
-          {(
-            [
-              'texts',
-              'sentences',
-              'exercises',
-              'grammar',
-              'etymology',
-              'curiosities',
-            ] as const
-          ).map((sec) => (
-            <li key={sec}>
-              <Link to={`/materiale/${sec}`}>{t(`materials.section.${sec}`)}</Link>
-            </li>
-          ))}
-        </ul>
+        <p className="muted small">
+          {t('brain.exportHint')} <Link to="/brain">{t('ai.prepare')}</Link>
+        </p>
       </div>
     </section>
   );

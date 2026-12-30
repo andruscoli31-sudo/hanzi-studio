@@ -7,7 +7,6 @@ import {
   knowledgeOf,
   segmentText,
   suggestReading,
-  textFromFile,
   textMetadata,
   validateText,
 } from './reader';
@@ -134,14 +133,6 @@ describe('knowledgeOf e metadati', () => {
 });
 
 describe('file e validazione', () => {
-  it('titolo dal nome, a capo uniformi, niente BOM', () => {
-    expect(textFromFile('Storia.txt', '\uFEFF我\r\n你\r')).toEqual({
-      title: 'Storia',
-      body: '我\n你',
-      source: '',
-    });
-  });
-
   it('servono titolo, caratteri cinesi e fonte', () => {
     expect(validateText({ title: '', body: '我', source: 's' })).toBe(
       'reader.errors.title',

@@ -1,4 +1,4 @@
-// Home: il contenuto consigliato oggi da Interactive e quante parole aspettano una risposta.
+// Home: un solo riquadro per Interactive, con il contenuto consigliato oggi, l'invito alle novità e quante parole aspettano una risposta.
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
@@ -8,6 +8,7 @@ import { COMUNI_PREDEFINITE, leggiComuni } from '../../ponte/comuni';
 import { linkContenuto, PERCORSO_INTERACTIVE } from '../../ponte/contratto';
 import { hereUrl } from './here';
 import { MoonGate } from './InteractiveLink';
+import { NewsCard } from './NewsTour';
 
 export function InteractiveCard() {
   const { t } = useTranslation();
@@ -83,6 +84,7 @@ export function InteractiveCard() {
           <b>{data.count}</b> {t('bridge.home.arrivals', { count: data.count })}
         </Link>
       )}
+      <NewsCard />
     </section>
   );
 }
