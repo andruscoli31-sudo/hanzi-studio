@@ -24,6 +24,8 @@ interface Props {
   writingTarget: number;
   /** Fascia dei punti, sotto il pulsante di studio. */
   points: ReactNode;
+  /** Obiettivi del giorno, al posto delle tre righe fisse. */
+  goals?: ReactNode;
 }
 
 const RING_RADIUS = 24;
@@ -40,6 +42,7 @@ export function HomeOverview({
   blackHole,
   writingTarget,
   points,
+  goals,
 }: Props) {
   const { t } = useTranslation();
   const [categoryId, setCategoryId] = useState('');
@@ -148,6 +151,7 @@ export function HomeOverview({
         </div>
       </div>
 
+      {goals}
       {points}
 
       <div className="home-numbers">
@@ -194,83 +198,85 @@ export function HomeOverview({
         </div>
       </div>
 
-      <div className="home-plan" aria-labelledby="plan-title">
-        <div className="home-plan__head">
-          <h2 id="plan-title">{t('home.plan.title')}</h2>
-          <Link to="/allenamento" className="muted small">
-            {t('home.plan.detail')}
-          </Link>
+      {!goals && (
+        <div className="home-plan" aria-labelledby="plan-title">
+          <div className="home-plan__head">
+            <h2 id="plan-title">{t('home.plan.title')}</h2>
+            <Link to="/allenamento" className="muted small">
+              {t('home.plan.detail')}
+            </Link>
+          </div>
+          <ul className="home-plan__list" data-testid="home-goals">
+            <li className="home-plan__row">
+              <span className="char-box" aria-hidden="true" lang="zh-CN">
+                复
+              </span>
+              <span className="home-plan__text">
+                <strong>{t('home.plan.session')}</strong>
+                <span className="muted small" data-testid="due-total">
+                  {todo === 0
+                    ? t('today.plan.dueNone')
+                    : queueBreakdown(queue)
+                        .map(
+                          ({ key, count }) =>
+                            `${t(key === 'matching' ? 'settings.review.matching' : `study.competency.${key}`)}: ${count}`,
+                        )
+                        .join(' · ')}
+                </span>
+              </span>
+            </li>
+            <li className="home-plan__row">
+              <span className="char-box" aria-hidden="true" lang="zh-CN">
+                新
+              </span>
+              <span className="home-plan__text">
+                <strong>{t('home.plan.newWords')}</strong>
+                <span className="muted small" data-testid="new-available">
+                  {t('home.plan.newLeft', { count: plan.newAvailable })}
+                </span>
+              </span>
+              <span className="home-plan__progress">
+                <span className="muted small">
+                  {newDone} / {newLimit}
+                </span>
+                <span className="home-plan__bar" aria-hidden="true">
+                  <span
+                    style={{
+                      width: `${newLimit ? Math.min(100, (newDone / newLimit) * 100) : 0}%`,
+                    }}
+                  />
+                </span>
+              </span>
+            </li>
+            <li className="home-plan__row">
+              <span className="char-box" aria-hidden="true" lang="zh-CN">
+                写
+              </span>
+              <span className="home-plan__text">
+                <strong>{t('home.plan.writing')}</strong>
+              </span>
+              <span className="home-plan__progress">
+                <span className="muted small" data-testid="writing-goal">
+                  {progress.writingToday} / {writingTarget}
+                </span>
+                <span className="home-plan__bar" aria-hidden="true">
+                  <span
+                    style={{
+                      width: `${writingTarget ? Math.min(100, (progress.writingToday / writingTarget) * 100) : 0}%`,
+                    }}
+                  />
+                </span>
+              </span>
+            </li>
+          </ul>
+          {done > 0 && (
+            <p className="home-today__notes">
+              {t('home.progress.learned', { count: progress.learnedToday })} ·{' '}
+              {t('home.progress.consolidated', { count: progress.consolidatedToday })}
+            </p>
+          )}
         </div>
-        <ul className="home-plan__list" data-testid="home-goals">
-          <li className="home-plan__row">
-            <span className="char-box" aria-hidden="true" lang="zh-CN">
-              复
-            </span>
-            <span className="home-plan__text">
-              <strong>{t('home.plan.session')}</strong>
-              <span className="muted small" data-testid="due-total">
-                {todo === 0
-                  ? t('today.plan.dueNone')
-                  : queueBreakdown(queue)
-                      .map(
-                        ({ key, count }) =>
-                          `${t(key === 'matching' ? 'settings.review.matching' : `study.competency.${key}`)}: ${count}`,
-                      )
-                      .join(' · ')}
-              </span>
-            </span>
-          </li>
-          <li className="home-plan__row">
-            <span className="char-box" aria-hidden="true" lang="zh-CN">
-              新
-            </span>
-            <span className="home-plan__text">
-              <strong>{t('home.plan.newWords')}</strong>
-              <span className="muted small" data-testid="new-available">
-                {t('home.plan.newLeft', { count: plan.newAvailable })}
-              </span>
-            </span>
-            <span className="home-plan__progress">
-              <span className="muted small">
-                {newDone} / {newLimit}
-              </span>
-              <span className="home-plan__bar" aria-hidden="true">
-                <span
-                  style={{
-                    width: `${newLimit ? Math.min(100, (newDone / newLimit) * 100) : 0}%`,
-                  }}
-                />
-              </span>
-            </span>
-          </li>
-          <li className="home-plan__row">
-            <span className="char-box" aria-hidden="true" lang="zh-CN">
-              写
-            </span>
-            <span className="home-plan__text">
-              <strong>{t('home.plan.writing')}</strong>
-            </span>
-            <span className="home-plan__progress">
-              <span className="muted small" data-testid="writing-goal">
-                {progress.writingToday} / {writingTarget}
-              </span>
-              <span className="home-plan__bar" aria-hidden="true">
-                <span
-                  style={{
-                    width: `${writingTarget ? Math.min(100, (progress.writingToday / writingTarget) * 100) : 0}%`,
-                  }}
-                />
-              </span>
-            </span>
-          </li>
-        </ul>
-        {done > 0 && (
-          <p className="home-today__notes">
-            {t('home.progress.learned', { count: progress.learnedToday })} ·{' '}
-            {t('home.progress.consolidated', { count: progress.consolidatedToday })}
-          </p>
-        )}
-      </div>
+      )}
     </section>
   );
 }

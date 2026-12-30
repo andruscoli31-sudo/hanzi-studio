@@ -6,6 +6,8 @@ import { useData, useRepoQuery } from '../../app/DataContext';
 import type { HskAutoAddSummary } from '../../core/hskAuto';
 import { readWritingGoal, SETTING_WRITING_GOAL } from '../../core/homeProgress';
 import { TodayContent } from '../activities/TodayContent';
+import { pondReady } from '../../core/pond/switch';
+import { DayGoals } from '../pond/DayGoals';
 import { FirstRun } from './FirstRun';
 import { HomePoints } from '../points/HomePoints';
 import { HomeOverview } from './HomeOverview';
@@ -182,6 +184,7 @@ export function TodayPage() {
           reasonLine={reason}
           writingTarget={home.writingTarget}
           points={<HomePoints />}
+          goals={pondReady() ? <DayGoals coins /> : undefined}
           blackHole={<BlackHole spit={spit} />}
         />
       )}

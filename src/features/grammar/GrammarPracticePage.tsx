@@ -1,6 +1,6 @@
 // Esercizi di una struttura in sequenza: riconoscimento, riordino, traduzione, produzione libera, poi il voto.
 import { useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { Pinyin } from '../../app/Pinyin';
@@ -46,6 +46,8 @@ function Practice({ card, cards }: { card: GrammarCard; cards: CatalogGrammar[] 
   const lang = i18n.language;
   const { repo } = useData();
   const navigate = useNavigate();
+  /** Aperta da un obiettivo del giorno: alla fine si torna in Home. */
+  const fromGoal = useSearchParams()[0].get('obiettivo') === '1';
   const { data: states = [] } = useRepoQuery((r) => r.listGrammarStates(), []);
   const { data: choices = {} } = useRepoQuery((r) => r.grammarChoices(), []);
   const reps = states.find((s) => s.structureId === card.id)?.reps ?? 0;
@@ -173,9 +175,20 @@ function Practice({ card, cards }: { card: GrammarCard; cards: CatalogGrammar[] 
               <p role="status">
                 {t('grammar.saved', { rating: t(`study.rating.${saved}`) })}
               </p>
-              <button type="button" className="button" onClick={goNext}>
-                {t('grammar.nextStructure')}
-              </button>
+              <div className="toolbar">
+                {fromGoal && (
+                  <Link className="button" to="/">
+                    {t('goals.home')}
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  className={fromGoal ? 'button button--secondary' : 'button'}
+                  onClick={goNext}
+                >
+                  {t('grammar.nextStructure')}
+                </button>
+              </div>
             </>
           )}
           {error && <p role="alert">{error}</p>}

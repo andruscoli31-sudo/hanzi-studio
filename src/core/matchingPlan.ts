@@ -98,6 +98,31 @@ function mixWords(
   return picked;
 }
 
+/** Una coda di soli giri, senza carte singole: parole già incontrate, prima significato e poi pinyin. */
+export function matchingRounds(
+  count: number,
+  poolFor: (variant: MatchingVariant) => ReturnType<typeof matchingPool>,
+  similar: (a: string, b: string) => boolean = (a, b) => a === b,
+): MatchingItem[] {
+  const used = { meaning: new Set<string>(), pinyin: new Set<string>() };
+  const rounds: MatchingItem[] = [];
+  for (let r = 0; r < count; r++) {
+    const variant: MatchingVariant = r % 2 === 0 ? 'meaning' : 'pinyin';
+    // La stessa parola può tornare nell'altra variante: con poche parole i giri si possono fare lo stesso.
+    let ids = mixWords(poolFor(variant), used[variant], similar);
+    if (ids.length < 2) ids = mixWords(poolFor(variant), new Set(), similar);
+    if (ids.length < 2) break;
+    ids.forEach((id) => used[variant].add(id));
+    rounds.push({
+      lemmaId: ids[0],
+      competency: matchingCompetency(variant),
+      bucket: 'due',
+      matching: { variant, lemmaIds: ids },
+    });
+  }
+  return rounds;
+}
+
 /**
  * Inserisce i giri nella coda: circa il 15% dei passaggi (almeno uno se ci sono parole sufficienti),
  * alternando riconoscimento e pinyin, mai due giri di fila. Le parole di un giro tolgono le loro carte

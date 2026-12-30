@@ -6,6 +6,7 @@ import './styles/editoriale.css';
 import './styles/ponte.css';
 import './styles/dinastie.css';
 import './styles/attivita.css';
+import './styles/stagno.css';
 import './i18n';
 import { App } from './app/App';
 import { CrashGuard } from './app/CrashGuard';

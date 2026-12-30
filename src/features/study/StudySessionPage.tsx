@@ -1,5 +1,5 @@
 // Pagina della sessione di ripasso: legge i dati, costruisce la coda, crea la sessione e avvia l'esercizio.
-import { buildSessionQueue } from '../../core/sessionQueue';
+import { buildMatchingQueue, buildSessionQueue } from '../../core/sessionQueue';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -91,13 +91,19 @@ function measure(name: string, start: number): number {
   return ms;
 }
 
+/** Numero positivo nell'indirizzo, altrimenti 0. */
+const countParam = (value: string | null): number => {
+  const n = Number(value);
+  return Number.isInteger(n) && n > 0 && n <= 500 ? n : 0;
+};
+
 export function StudySessionPage() {
   const [run, setRun] = useState(0);
   // La sezione aperta dei filtri sta qui, fuori dalla sessione: cambiare filtro la ricostruisce ma la riga resta aperta.
   const [openScope, setOpenScope] = useState<ScopeSection | null>(null);
   const [params] = useSearchParams();
   // Ogni cambio di filtro ricostruisce la sessione: la coda dipende dai filtri.
-  const filterKey = ['modo', 'hsk', 'estato', 'c', 'cat', 'nuovi', 'oltre']
+  const filterKey = ['modo', 'hsk', 'estato', 'c', 'cat', 'nuovi', 'oltre', 'max', 'giri']
     .map((k) => `${k}=${params.get(k) ?? ''}`)
     .join('&');
   return (
@@ -135,6 +141,9 @@ function SessionLoader({
   const includeNew = params.get('nuovi') !== '0';
   /** «Continua lo stesso»: per questa sessione il tetto dei ripassi non vale. */
   const beyond = params.get('oltre') === '1';
+  /** Dagli obiettivi del giorno: solo le carte che mancano, oppure soli giri di accoppiamento. */
+  const maxCards = countParam(params.get('max'));
+  const onlyRounds = countParam(params.get('giri'));
   const scope = {
     hsk: parseHskList(params.get('hsk')),
     state: parseStateList(params.get('estato')),
@@ -194,20 +203,27 @@ function SessionLoader({
           const session = await repo.startSession('extra', extraPlan.items.length);
           return { kind: 'ready', session, queue: extraPlan.items, data, settings };
         }
+        if (onlyRounds) {
+          const rounds = buildMatchingQueue(data, onlyRounds);
+          if (!rounds.length) return { kind: 'empty', plan: null };
+          const session = await repo.startSession('train', rounds.length);
+          return { kind: 'ready', session, queue: rounds, data, settings };
+        }
         const t1 = performance.now();
-        const { plan, queue } = buildSessionQueue(data, {
+        const { plan, queue: full } = buildSessionQueue(data, {
           now: new Date(),
           newPerDay: settings.newCardsPerDay,
           // Il tetto vale per la sessione di oggi; in Allenamento sceglie lo studente.
           reviewsPerDay: mode === 'today' && !beyond ? settings.reviewsPerDay : 0,
           // Al primo avvio una parola alla volta: l'accoppiamento chiede parole mai viste tutte insieme.
-          matching: settings.matching && params.get('primo') !== '1',
+          matching: settings.matching && params.get('primo') !== '1' && !maxCards,
           sessionMinutes: settings.sessionMinutes,
           enabled: enabled.length ? enabled : settings.competencies,
           includeNew,
           categoryId,
         });
         measure('hanzi:queue-build', t1);
+        const queue = maxCards ? full.slice(0, maxCards) : full;
         // Il contenuto del giorno entra solo nella sessione di oggi senza filtri.
         const plain =
           mode === 'today' &&
@@ -232,7 +248,7 @@ function SessionLoader({
     };
     // I filtri cambiano la sessione: la ricostruzione avviene con una nuova chiave (vedi StudySessionPage).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [repo, mode, categoryId, includeNew, beyond]);
+  }, [repo, mode, categoryId, includeNew, beyond, maxCards, onlyRounds]);
 
   /** Imposta la lista di una sezione nell'URL (vuota = tolto). */
   const setList = (key: 'hsk' | 'estato' | 'c', values: readonly (string | number)[]) => {

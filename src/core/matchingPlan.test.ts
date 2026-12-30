@@ -1,6 +1,6 @@
 // Test dei giri di accoppiamento: circa il 15% dei passaggi, mix di nuove, vecchie e difficili.
 import { describe, expect, it } from 'vitest';
-import { matchingPool, planMatchingRounds } from './matchingPlan';
+import { matchingPool, planMatchingRounds, matchingRounds } from './matchingPlan';
 import type { PoolWord } from './matchingPlan';
 import type { QueueItem } from './studyQueue';
 import type { Lemma, SrsState } from './model';
@@ -92,5 +92,28 @@ describe('matchingPool', () => {
       matchingPool(lemmas, [writing], new Set(introducing)).new.map((w) => w.lemmaId);
     expect(ids([])).toEqual(['b']);
     expect(ids(['c'])).toEqual(['b', 'c']);
+  });
+});
+
+describe('coda di soli giri', () => {
+  const words = (n: number, kind: 'new' | 'old' | 'hard' = 'old') =>
+    Array.from({ length: n }, (_, i) => ({ lemmaId: `w${i}`, kind }));
+  const pool = (n: number) => () => ({ new: [], old: words(n), hard: [] });
+
+  it('due giri, significato e poi pinyin, anche con poche parole', () => {
+    const rounds = matchingRounds(2, pool(4));
+    expect(rounds.map((r) => r.matching.variant)).toEqual(['meaning', 'pinyin']);
+    expect(rounds.map((r) => r.matching.lemmaIds.length)).toEqual([4, 4]);
+  });
+
+  it('nella stessa variante le parole non si ripetono finché ce ne sono altre', () => {
+    const [first, , third] = matchingRounds(3, pool(12));
+    expect(
+      first.matching.lemmaIds.filter((id) => third.matching.lemmaIds.includes(id)),
+    ).toEqual([]);
+  });
+
+  it('con una parola sola non c’è nessun giro', () => {
+    expect(matchingRounds(2, pool(1))).toEqual([]);
   });
 });
