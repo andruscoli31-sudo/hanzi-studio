@@ -114,7 +114,7 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Primo avvio** (`src/features/today/FirstRun.tsx`): solo ad archivio vuoto. Livello (`srs.startLevel`, da cui parte anche l'aggiunta automatica), parole nuove al giorno, poi la sessione con `primo=1`: una riga di spiegazione, niente filtri e niente accoppiamento.
 - **Una pagina per ogni scopo**, con le viste in `?vista=` (`src/app/ViewTabs.tsx`): `/brain` (La tua AI: prepara, contenuti, su misura), `/bozze` (bozze, completa con AI, senza livello), `/immersione/nuovo` (ogni nuovo testo). Gli indirizzi di prima rimandano qui: non toglierli. `/bozze?vista=arrivi` fa parte del contratto del ponte.
 - **Statistiche**: in alto quattro numeri e un grafico, il resto in gruppi chiusi (`Fold`) che si calcolano solo se aperti. Una misura nuova va in un gruppo, non nella sintesi.
-- **Interactive in Home**: un riquadro solo alla volta.
+- **Interactive in Home**: un riquadro solo (`InteractiveCard`), con l'invito alle novità dentro. La prova comune `ponte` vuole consiglio e invito visibili insieme.
 
 ## Parole simili e confuse (da rispettare)
 

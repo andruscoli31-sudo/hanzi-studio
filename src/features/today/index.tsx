@@ -11,7 +11,6 @@ import { HomePoints } from '../points/HomePoints';
 import { HomeOverview } from './HomeOverview';
 import { BlackHole } from './BlackHole';
 import { InteractiveCard } from '../bridge/InteractiveCard';
-import { NewsCard } from '../bridge/NewsTour';
 import { listeningSources } from '../../app/wordRecordings';
 import { useStudySettings } from '../../app/useStudySettings';
 import { buildSessionQueue } from '../../core/sessionQueue';
@@ -143,6 +142,7 @@ export function TodayPage() {
       <section>
         <h1>{greeting}</h1>
         <FirstRun />
+        <InteractiveCard />
       </section>
     );
   }
@@ -187,8 +187,7 @@ export function TodayPage() {
       )}
 
       <TodayContent />
-      {/* Interactive: un riquadro solo. L'invito alle novità, finché non è visto, poi il consiglio del giorno. */}
-      <NewsCard fallback={<InteractiveCard />} />
+      <InteractiveCard />
 
       {autoAdded && autoAdded.count > 0 && (
         <div

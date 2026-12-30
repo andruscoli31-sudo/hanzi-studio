@@ -337,7 +337,7 @@
 .news-card {
   display: flex;
   gap: var(--space-4);
-  margin: var(--space-5) 0;
+  margin: var(--space-3) 0 0;
   padding: var(--space-4);
   background: var(--tea-soft);
   color: var(--color-text);
@@ -345,7 +345,7 @@
 .news-card > .moon-gate {
   color: var(--tea);
 }
-.news-card strong {
+.news-card h3 {
   font-family: var(--font-display);
   font-size: var(--text-lg);
   line-height: 1.25;

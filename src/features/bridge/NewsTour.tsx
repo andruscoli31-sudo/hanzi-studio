@@ -1,6 +1,5 @@
 // Le novità del ponte con Interactive: un invito nella Home e un giro in cinque passi, che si può saltare e rifare dalle Impostazioni.
 import { useEffect, useRef, useState } from 'react';
-import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
@@ -18,11 +17,11 @@ const STEPS = [
   { key: 'sync', zh: '同', to: '/impostazioni?apri=interactive' },
 ] as const;
 
-export function NewsCard({ fallback }: { fallback?: ReactNode }) {
+/** Invito alle novità, in coda al riquadro di Interactive finché non è visto. */
+export function NewsCard() {
   const { t } = useTranslation();
   const { repo } = useData();
-  /** null finché non si sa se le novità sono già state viste. */
-  const [show, setShow] = useState<boolean | null>(null);
+  const [show, setShow] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
     let alive = true;
@@ -39,7 +38,6 @@ export function NewsCard({ fallback }: { fallback?: ReactNode }) {
   };
   return (
     <>
-      {show === false && fallback}
       {show && (
         <aside
           className="news-card"
@@ -48,7 +46,7 @@ export function NewsCard({ fallback }: { fallback?: ReactNode }) {
         >
           <MoonGate size={40} />
           <div>
-            <strong>{t('bridge.news.title')}</strong>
+            <h3>{t('bridge.news.title')}</h3>
             <p>{t('bridge.news.text')}</p>
             <div className="toolbar">
               <button type="button" className="button" onClick={() => setOpen(true)}>
