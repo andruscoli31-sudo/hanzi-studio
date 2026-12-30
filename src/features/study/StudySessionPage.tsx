@@ -22,6 +22,8 @@ import type { TutorMoment } from '../../core/activities';
 import { dayKey } from '../../core/day';
 import type { ArchiveRepository } from '../../data/repository';
 import { SessionActivity } from '../activities/SessionActivity';
+import { SessionDive } from '../pond/SessionPond';
+import { EmptyScene } from '../../app/Quiet';
 import { StudyRunner } from './StudyRunner';
 import { takeSessionPoint } from './resumeSession';
 import type { SessionPoint } from './resumeSession';
@@ -107,12 +109,15 @@ export function StudySessionPage() {
     .map((k) => `${k}=${params.get(k) ?? ''}`)
     .join('&');
   return (
-    <SessionLoader
-      key={`${run}|${filterKey}`}
-      onRestart={() => setRun((r) => r + 1)}
-      openScope={openScope}
-      onOpenScope={setOpenScope}
-    />
+    <>
+      <SessionDive />
+      <SessionLoader
+        key={`${run}|${filterKey}`}
+        onRestart={() => setRun((r) => r + 1)}
+        openScope={openScope}
+        onOpenScope={setOpenScope}
+      />
+    </>
   );
 }
 
@@ -312,15 +317,17 @@ function SessionLoader({
           )}
         </h1>
         <div className="card">
-          <p>
-            {mode !== 'extra'
-              ? held
-                ? t('study.limit.text')
-                : t('study.empty.text')
-              : boot.extraLimitReached
-                ? t('extra.empty.limit')
-                : t('extra.empty.text')}
-          </p>
+          <EmptyScene>
+            <p>
+              {mode !== 'extra'
+                ? held
+                  ? t('study.limit.text')
+                  : t('study.empty.text')
+                : boot.extraLimitReached
+                  ? t('extra.empty.limit')
+                  : t('extra.empty.text')}
+            </p>
+          </EmptyScene>
           <div className="toolbar">
             <Link className="button" to="/">
               {t('study.summary.back')}

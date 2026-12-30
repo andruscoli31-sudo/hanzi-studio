@@ -1,4 +1,5 @@
 // Archivio dei contenuti preparati dall'AI: oggi, da riprendere, in arrivo, completati.
+import { Loading } from '../../app/Quiet';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -27,7 +28,7 @@ export function ContentsPage() {
   const today = useToday();
   const { data: rows } = useRepoQuery((r) => r.listActivities(), [today]);
   const [limit, setLimit] = useState(PAGE);
-  if (!rows) return <p>{t('common.loading')}</p>;
+  if (!rows) return <Loading />;
   return (
     <section className="contents">
       <h1>{t('contents.title')}</h1>

@@ -1,4 +1,5 @@
 // Form di creazione e modifica di un lemma, con validazione accanto ai campi e avviso di duplicato.
+import { Loading } from '../../app/Quiet';
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -146,7 +147,7 @@ export function LemmaFormPage() {
       [errors[field] ? `${field}-error` : '', hint ?? ''].join(' ').trim() || undefined,
   });
 
-  if (!loaded) return <p>{t('common.loading')}</p>;
+  if (!loaded) return <Loading />;
 
   return (
     <section>

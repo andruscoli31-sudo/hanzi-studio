@@ -1,4 +1,5 @@
 // Allenamento: scelta delle modalità, dei nuovi lemmi e della categoria di partenza, poi avvio della sessione.
+import { Loading } from '../../app/Quiet';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -36,7 +37,7 @@ export function TrainPage() {
   const [includeNew, setIncludeNew] = useState(true);
   const [categoryId, setCategoryId] = useState('');
 
-  if (!settings) return <p>{t('common.loading')}</p>;
+  if (!settings) return <Loading />;
   const selected = picked ?? settings.competencies;
   const toggle = (c: Competency) =>
     setPicked(selected.includes(c) ? selected.filter((x) => x !== c) : [...selected, c]);

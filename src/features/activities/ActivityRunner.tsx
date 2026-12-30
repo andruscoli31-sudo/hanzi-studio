@@ -1,4 +1,5 @@
 // Un'attività con i suoi salvataggi: passo, risposte, punto esatto, parole e voce. Si usa nella pagina e nella sessione.
+import { Loading } from '../../app/Quiet';
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -40,7 +41,7 @@ export function ActivityRunner({
   const [place] = useState(() => readPlace(id));
   useEffect(() => stopSpeaking, []);
 
-  if (row === undefined || !words.ready) return <p>{t('common.loading')}</p>;
+  if (row === undefined || !words.ready) return <Loading />;
   if (row === null) return <p role="alert">{t('activities.notFound')}</p>;
   const { activity } = row;
   const progress = own ?? row.progress ?? emptyProgress(id, activity.importedAt);

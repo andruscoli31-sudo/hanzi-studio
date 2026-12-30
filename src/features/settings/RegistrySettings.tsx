@@ -149,6 +149,7 @@ function SettingRow({
           <label className="settings-check">
             <input
               type="checkbox"
+              aria-label={label}
               checked={!!value}
               onChange={(e) => onChange(e.target.checked)}
             />

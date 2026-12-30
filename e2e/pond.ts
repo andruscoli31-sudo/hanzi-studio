@@ -35,7 +35,8 @@ export async function growMascot(page: Page, fake: FakeMascot): Promise<void> {
         ...g,
         level: f.level ?? g.level,
         name: f.name ?? g.name,
-        best: 100_000,
+        // Nel traguardo HSK 1: 460 parole bastano per il drago, 0 lasciano la forma scritta qui.
+        best: f.forms.includes('dragon') ? 460 : g.best,
         reached: Object.fromEntries(f.forms.map((x) => [x, { at, source: 'study' }])),
         celebrated: f.celebrated ?? f.forms,
       });

@@ -1,4 +1,5 @@
 // Nuovo testo o modifica: titolo, testo cinese, fonte obbligatoria; importazione da file, controllo delle parole nuove prima di salvare.
+import { Loading } from '../../app/Quiet';
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -15,8 +16,7 @@ export function TextFormPage() {
     async (r) => (id ? await r.getText(id) : null),
     [id],
   );
-  const { t } = useTranslation();
-  if (id && existing === undefined) return <p>{t('common.loading')}</p>;
+  if (id && existing === undefined) return <Loading />;
   return <TextForm key={existing?.id ?? 'new'} existing={existing ?? null} />;
 }
 

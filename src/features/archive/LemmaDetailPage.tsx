@@ -1,4 +1,5 @@
 // Scheda lemma: tutti i campi, rete di parole, ascolto, frasi d'esempio, audio personali e cronologia degli eventi.
+import { Loading } from '../../app/Quiet';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Pencil, Archive, ArchiveRestore, Network } from 'lucide-react';
@@ -22,7 +23,7 @@ export function LemmaDetailPage() {
   const { data: details } = useRepoQuery((r) => r.getLemma(id), [id]);
   const { data: categories = [] } = useRepoQuery((r) => r.listCategories(), []);
 
-  if (details === undefined) return <p>{t('common.loading')}</p>;
+  if (details === undefined) return <Loading />;
   if (details === null) {
     return (
       <section>

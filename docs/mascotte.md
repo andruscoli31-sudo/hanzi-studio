@@ -96,3 +96,13 @@ Nessuna interfaccia e nessun codice li scrive.
 - **Stagno** (`PondPage.tsx`): quattro viste in `?vista=`; `?leggenda=1` riapre la leggenda senza regalo.
 - **Negozio**: toccare un oggetto lo prova nello stagno, anche senza comprarlo; la «telecamera» scende sulla carpa o sale sulle decorazioni. L'acquisto chiede sempre conferma, e l'oggetto comprato si indossa subito.
 - **Frasi** (`phrases.ts`, testi in `pond.say`): 24, mai la stessa due volte di fila.
+
+## La mascotte nell'app (fase 5)
+
+- **Home**: `HomePond.tsx`, fascia alta 8,6rem con la scena comprata; tutta la fascia apre lo stagno, il saldo apre il borsellino. Numero e pulsante del ripasso restano visibili senza scorrere a 390×844 (lo prova `e2e/mascotte.spec.ts`).
+- **Saluto**: una volta al giorno per dispositivo (`localStorage`, non nell'archivio).
+- **Festa degli obiettivi**: `settling.ts` tiene da parte ciò che è successo mentre nessuna schermata poteva festeggiarlo (per esempio durante la grammatica) e lo consegna alla prossima.
+- **Fine sessione**: `SessionFinish` accredita subito; con la mascotte spenta lo fa in silenzio.
+- **Tuffo**: 580 ms dentro l'intestazione, senza prendere tocchi; la carta si carica intanto.
+- **Forma nuova**: `CeremonyGate` in Home, a fine sessione e nello stagno; dopo «Continua» non si ripete da sola.
+- **Attese e schermate vuote**: `src/app/Quiet.tsx`.

@@ -6,17 +6,12 @@ import { useTranslation } from 'react-i18next';
 import { Pencil, X } from 'lucide-react';
 import { useData } from '../../app/DataContext';
 import { Pinyin } from '../../app/Pinyin';
-import {
-  FORM_INFO,
-  MASCOT_NAME,
-  PEARLS,
-  canRetarget,
-  cleanName,
-} from '../../core/pond/mascot';
-import type { MascotForm, TargetLevel } from '../../core/pond/mascot';
+import { FORM_INFO, MASCOT_NAME, canRetarget, cleanName } from '../../core/pond/mascot';
+import type { TargetLevel } from '../../core/pond/mascot';
 import { ITEMS, isWorn, toggleItem } from '../../core/pond/shop';
 import type { PondState } from '../../data/pond';
 import { accessoryArt } from './art';
+import { PearlBar } from './PearlBar';
 import { LevelPicker } from './LevelPicker';
 import { Art } from './Mascot';
 import type { Occasion } from './phrases';
@@ -144,20 +139,6 @@ export function CarpView({ pond, onSpeak }: Props) {
         <Link to="/stagno?vista=negozio">{t('pond.carp.toShop')}</Link>
       </section>
     </div>
-  );
-}
-
-const MARKS: MascotForm[] = ['carp', 'whiskered', 'dragon'];
-
-/** Le venti perle, con un segno dove cambia la forma. */
-export function PearlBar({ pearls }: { pearls: number }) {
-  const marks = new Set(MARKS.map((f) => Math.round(FORM_INFO[f].share * PEARLS)));
-  return (
-    <span className="pearls" aria-hidden="true">
-      {Array.from({ length: PEARLS }, (_, i) => (
-        <span key={i} data-on={i < pearls} data-mark={marks.has(i + 1)} />
-      ))}
-    </span>
   );
 }
 

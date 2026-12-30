@@ -1,4 +1,5 @@
 // Elenco dei testi del lettore, con lunghezza e data; da qui si crea o importa un testo, e si esportano/importano in CSV.
+import { EmptyScene, Loading } from '../../app/Quiet';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -77,9 +78,11 @@ export function TextListPage() {
       </p>
       {message && <p role="status">{message}</p>}
       {texts === undefined ? (
-        <p>{t('common.loading')}</p>
+        <Loading />
       ) : texts.length === 0 ? (
-        <p className="card">{t('reader.empty')}</p>
+        <EmptyScene>
+          <p className="card">{t('reader.empty')}</p>
+        </EmptyScene>
       ) : (
         <ul className="plain-list text-list">
           {texts.map((text) => (

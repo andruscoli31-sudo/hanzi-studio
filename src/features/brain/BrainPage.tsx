@@ -1,4 +1,5 @@
 // Brain: scelte (aree, periodo, categorie, interessi, intensità, materiali), preparazione del documento e ritorno a Oggi.
+import { Loading } from '../../app/Quiet';
 import { reducedMotion } from '../../app/look';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -72,7 +73,7 @@ export function BrainPage() {
     );
   };
 
-  if (!analysis) return <p>{t('common.loading')}</p>;
+  if (!analysis) return <Loading />;
 
   const exportFile = () => {
     downloadText(`brain-${fileStamp()}.md`, `${prompt}\n`, 'text/markdown');

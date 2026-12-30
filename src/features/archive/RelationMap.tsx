@@ -1,4 +1,5 @@
 // Mappa libera della rete: parola di riferimento grande al centro, le altre piccole intorno; zoom e spostamento, opacità per distanza, filtri per famiglia, ordine scelto, parole esterne salvabili nelle bozze.
+import { Loading } from '../../app/Quiet';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { Link } from 'react-router-dom';
@@ -162,7 +163,7 @@ export function RelationMap({
   };
 
   if (items === undefined || savedRelations === undefined || externals === undefined)
-    return <p>{t('common.loading')}</p>;
+    return <Loading />;
   if (model === null || model === undefined) return <p>{t('lemma.notFound')}</p>;
 
   const { root, nodes, relationsByKey } = model;

@@ -5,10 +5,29 @@ import { goalInput } from './planGoals';
 
 type Listener = (s: Settled) => void;
 const listeners = new Set<Listener>();
+/** Successo mentre nessuna schermata poteva festeggiarlo: aspetta la prossima. */
+let waiting: Settled | null = null;
 
-/** Chi vuole festeggiare (la carpa che salta, le monete) si mette in ascolto qui. */
+export const isEmptySettled = (s: Settled): boolean =>
+  !s.goals.length && !s.moves.length && !s.forms.length;
+
+export const addSettled = (a: Settled | null, b: Settled): Settled =>
+  a
+    ? {
+        goals: [...a.goals, ...b.goals],
+        moves: [...a.moves, ...b.moves],
+        forms: [...a.forms, ...b.forms],
+      }
+    : b;
+
+/** Chi vuole festeggiare (la carpa che salta, le monete) si mette in ascolto qui e riceve anche ciò che lo aspettava. */
 export function onSettled(listener: Listener): () => void {
   listeners.add(listener);
+  if (waiting) {
+    const held = waiting;
+    waiting = null;
+    listener(held);
+  }
   return () => listeners.delete(listener);
 }
 
@@ -24,7 +43,9 @@ export async function openDailyGoals(
 
 export async function settlePond({ repo }: Pick<DataServices, 'repo'>): Promise<Settled> {
   const settled = await repo.pond.settle();
-  if (settled.goals.length || settled.moves.length || settled.forms.length)
-    listeners.forEach((l) => l(settled));
+  if (!isEmptySettled(settled)) {
+    if (listeners.size) listeners.forEach((l) => l(settled));
+    else waiting = addSettled(waiting, settled);
+  }
   return settled;
 }

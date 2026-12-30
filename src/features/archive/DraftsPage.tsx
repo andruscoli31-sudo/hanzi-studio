@@ -1,4 +1,5 @@
 // Bozze, come nella vecchia app: aggiunta di parole, copia per l'AI con scelta dei contenuti, elenco con selezione e segno «inviata», lettura della risposta con anteprima.
+import { EmptyScene } from '../../app/Quiet';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -254,7 +255,9 @@ export function DraftsPage() {
         {items === undefined ? (
           <p>{t('drafts.loading')}</p>
         ) : drafts.length === 0 ? (
-          <p className="muted">{t('drafts.v.empty')}</p>
+          <EmptyScene>
+            <p className="muted">{t('drafts.v.empty')}</p>
+          </EmptyScene>
         ) : (
           drafts.map(({ lemma, reasons }) => (
             <div key={lemma.id} className="item" data-testid="draft-item">
