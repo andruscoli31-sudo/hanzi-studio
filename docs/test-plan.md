@@ -533,3 +533,14 @@ Da provare dal telefono:
 4. **La tua AI**: tocca il buco nero in Home; le tre schede sono «Prepara», «Contenuti», «Su misura». Dopo «Su misura» la risposta si incolla in «Prepara».
 5. **Nuovo testo**: Immersione → «Nuovo testo»; prova un file .xlsx e «Guarda le parole nuove» prima di salvare.
 6. **Statistiche**: quattro numeri e il grafico stanno in una schermata; apri ogni gruppo e tocca un numero per vedere le sue parole.
+
+## 50. Aiuto e feedback (0.15.0)
+
+Automatici: `e2e/aiuto.spec.ts`, `src/core/support.test.ts`.
+
+Da provare dal telefono:
+
+1. **Email**: Impostazioni → «Aiuto e feedback» → «Segnala un problema» → «Scrivi l'email»: si apre l'app di posta con destinatario, oggetto e dati tecnici in fondo, cancellabili.
+2. **Senza app di posta**: dopo due secondi compare come scriverci; «Copia» copia l'indirizzo.
+3. **Controllo rapido**: segnala la copia mancante e la voce cinese mancante; «Cerca aggiornamenti» risponde.
+4. **Parola sbagliata**: apri una parola in Archivio, in fondo tocca «Segnalalo»: la parola è nei dati dell'email.

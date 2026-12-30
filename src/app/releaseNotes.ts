@@ -6,8 +6,11 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.14.0',
+  version: '0.15.0',
   it: [
+    'Aiuto e feedback, in Impostazioni: controllo rapido, soluzioni ai problemi più comuni, domande frequenti e quattro modi di scriverci.',
+    'Se trovi un errore in una parola, puoi segnalarlo dalla sua scheda.',
+    'Se una pagina va in errore, al posto dello schermo bianco trovi che cosa fare.',
     'Primo avvio in due scelte: da dove parti e quante parole al giorno, poi subito la prima carta.',
     'Immersione è nella barra in basso. Le Bozze sono in Archivio, con un avviso che compare solo se manca qualcosa.',
     'Meno pagine doppie: una sola per la tua AI, una sola per le parole da completare, una sola per aggiungere un testo (.txt, .md, .csv, .xlsx).',
@@ -30,6 +33,9 @@ export const RELEASE_NOTES: ReleaseNotes = {
     'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
+    'Help and feedback, in Settings: a quick check, fixes for common problems, FAQs and four ways to write to us.',
+    'If you find a mistake in a word, you can report it from its page.',
+    'If a page breaks, you now see what to do instead of a blank screen.',
     'First run in two choices: where you start and how many words a day, then straight to the first card.',
     'Immersion is in the bottom bar. Drafts live in the Archive, with a notice that appears only if something is missing.',
     'Fewer duplicate pages: one for your AI, one for words to complete, one for adding a text (.txt, .md, .csv, .xlsx).',

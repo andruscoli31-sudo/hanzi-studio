@@ -2749,7 +2749,8 @@
       "6": "HSK 6: I understand almost everything but lack words.",
       "7": "HSK 7–9: advanced."
     },
-    "card": "Not knowing it the first time is normal: tap the card, read the answer and say how it went. The app decides when to show it again."
+    "card": "Not knowing it the first time is normal: tap the card, read the answer and say how it went. The app decides when to show it again.",
+    "help": "help"
   },
   "toComplete": {
     "title": "To complete",
@@ -2770,5 +2771,210 @@
     "contents": "Contents",
     "custom": "Made to measure",
     "materials": "Other material received"
+  },
+  "help": {
+    "title": "Help and feedback",
+    "short": "Fix a problem, ask a question, write to us",
+    "answers": "Find an answer",
+    "write": "Write to us",
+    "notFound": "Didn’t find the answer?",
+    "export": "Save a copy",
+    "reportWord": "Is something wrong with this word? Report it",
+    "check": {
+      "title": "Quick check",
+      "how": "What to do",
+      "memory": {
+        "wait": "Testing the memory…",
+        "ok": "The app saves your data correctly.",
+        "warn": "The app can’t save on this device."
+      },
+      "copy": {
+        "wait": "Looking for the latest copy…",
+        "ok": "You have a recent copy of your archive.",
+        "warn": "No copy of your archive in the last 14 days.",
+        "action": "Save one"
+      },
+      "kept": {
+        "wait": "Checking data protection…",
+        "ok": "The browser won’t delete your data on its own.",
+        "warn": "If space runs out, the browser may delete your data.",
+        "action": "Ask to protect it",
+        "denied": "The browser said no. It usually agrees once the app is installed on the Home screen."
+      },
+      "voice": {
+        "wait": "Looking for the Chinese voice…",
+        "ok": "The device’s Chinese voice is there.",
+        "warn": "The device’s Chinese voice is missing. Words with a recording still play."
+      },
+      "online": {
+        "ok": "You’re online.",
+        "warn": "You’re offline: you can still study."
+      },
+      "version": "Version {{version}}.",
+      "update": {
+        "action": "Check for updates",
+        "wait": "Checking…",
+        "none": "It’s the latest.",
+        "found": "There’s a new one: tap “Reload” in the notice.",
+        "failed": "I can’t check: try again when you’re online."
+      }
+    },
+    "solutions": {
+      "title": "Fix a problem",
+      "short": "Voice, data, too many cards, devices",
+      "intro": "Choose what’s wrong: the steps go from the simplest up.",
+      "voce": {
+        "q": "I can’t hear the voice",
+        "steps": [
+          "Turn up the media volume while the app is playing, not the ringtone volume.",
+          "On iPhone, check that silent mode is off.",
+          "Run the test below: it finds the cause and tells you what to do on your phone."
+        ]
+      },
+      "troppe": {
+        "q": "I have too many cards or new words",
+        "steps": [
+          "Open Settings → Review.",
+          "Lower “New words per day”: with 0, no more arrive.",
+          "Lower “Reviews per day”: the rest wait and are not lost."
+        ]
+      },
+      "sparite": {
+        "q": "I can’t find my words any more",
+        "steps": [
+          "Check you’re in the same browser, or the same installed app, as before: each has its own archive.",
+          "In Archive, clear the filters and look among archived words too.",
+          "If you saved a copy, bring it back from Import / export."
+        ]
+      },
+      "dispositivi": {
+        "q": "My phone and computer have different data",
+        "steps": [
+          "Each device has its own archive until you turn on sync.",
+          "Open Settings → Interactive and devices and see what’s missing. Sign-in is under “Data and backup”: use the same email everywhere.",
+          "Tap “Sync now” on one, then on the other."
+        ]
+      },
+      "lenta": {
+        "q": "The app is slow, stuck or looks outdated",
+        "steps": [
+          "Close the app completely and reopen it.",
+          "In “Help and feedback”, under “Quick check”, tap “Check for updates”.",
+          "Don’t clear the browser data to fix it: that would delete your archive too."
+        ]
+      },
+      "memoria": {
+        "q": "The app doesn’t save my data",
+        "steps": [
+          "Leave private browsing: data there is lost when you close it.",
+          "Free up some space on the device.",
+          "As soon as it works again, save a copy of your archive."
+        ]
+      },
+      "sbagliata": {
+        "q": "A word has the wrong pinyin, translation or sentence",
+        "steps": [
+          "Open the word in Archive and tap “Edit”: the correction applies to you at once.",
+          "At the bottom of the word’s page tap “Report it”: that way we fix it for everyone."
+        ]
+      }
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "short": "How the app works, in plain words",
+      "items": [
+        {
+          "q": "How does the app decide when I see a word again?",
+          "a": "From your rating. With “Again” it comes back soon, with “Easy” much later. Each skill has its own schedule: you may recognise a word well and still need to hear it."
+        },
+        {
+          "q": "Which rating should I give?",
+          "a": "Again: I didn’t know it. Hard: I barely remembered. Good: I remembered. Easy: at once, without thinking. If in doubt, choose Good."
+        },
+        {
+          "q": "Do I lose anything if I skip a few days?",
+          "a": "No. Reviews wait, and the daily limit stops them all arriving at once. Points restart every day; the dynasty collection stays."
+        },
+        {
+          "q": "Where is my data?",
+          "a": "On this device, inside the browser. It leaves only if you turn on remote backup or sync, or download a copy."
+        },
+        {
+          "q": "Does the app work without internet?",
+          "a": "Yes, after you first open it online. Offline, audio and strokes you haven’t opened yet may be missing."
+        },
+        {
+          "q": "Who wrote the words and sentences in the catalogue?",
+          "a": "They were prepared with the help of artificial intelligence and haven’t been checked by a teacher yet: that’s why you see “to be verified”. If you find a mistake, report it."
+        },
+        {
+          "q": "Is the voice a real person?",
+          "a": "It depends on the word: the app always says whether it’s a person’s recording, a computer-made voice or your device’s."
+        },
+        {
+          "q": "Does the app send my things to an AI?",
+          "a": "No. When you want a text, you copy the instructions into your own AI and paste the answer."
+        },
+        {
+          "q": "How do I install the app on my phone?",
+          "a": "On Android, choose “Install app” from the Chrome menu. On iPhone, in Safari tap Share and then “Add to Home Screen”."
+        }
+      ]
+    },
+    "contact": {
+      "first": "The answer may already be here:",
+      "write": "Write the email",
+      "attach": "You can attach screenshots or a video from your mail app before sending.",
+      "copy": "Copy",
+      "copied": "Address copied.",
+      "other": "Or write to us from wherever you like:",
+      "noMail": "No mail app opened? Copy the address and write to us from wherever you like. Use {{subject}} as the subject.",
+      "problema": {
+        "label": "Problem",
+        "title": "Report a problem",
+        "short": "Something isn’t working as it should",
+        "text": "Tell us what you were doing, what happened and what you expected. A screenshot helps a lot."
+      },
+      "idea": {
+        "label": "Idea",
+        "title": "Suggest an idea",
+        "short": "A feature or exercise you’d like",
+        "text": "Tell us what you’d like to do with the app and when in your studies you’d need it."
+      },
+      "domanda": {
+        "label": "Question",
+        "title": "Ask a question",
+        "short": "A doubt about how it works",
+        "text": "Go ahead and ask, even if it seems simple."
+      },
+      "feedback": {
+        "label": "Feedback",
+        "title": "Send feedback",
+        "short": "What you like and what you don’t",
+        "text": "Tell us how it’s going: what’s useful, what annoys you and what you’d change."
+      }
+    },
+    "data": {
+      "title": "Data added to the email",
+      "hint": "It helps us understand. You’ll see it at the end of the message and can delete it. The app never sends anything on its own.",
+      "word": "Word",
+      "version": "App version",
+      "system": "System",
+      "model": "Model",
+      "browser": "Browser",
+      "installed": "App installed",
+      "yes": "yes",
+      "no": "no",
+      "language": "Language",
+      "error": "Error",
+      "page": "Page"
+    },
+    "crash": {
+      "title": "Something broke",
+      "text": "The words and reviews you’ve already saved are still in place. Reload the page; if it happens again, write to us.",
+      "reload": "Reload",
+      "home": "Back to Home"
+    },
+    "nav": "Help"
   }
 }

@@ -2749,7 +2749,8 @@
       "6": "HSK 6: capisco quasi tutto, mi mancano le parole.",
       "7": "HSK 7–9: livello avanzato."
     },
-    "card": "La prima volta è normale non saperla: tocca la carta, leggi la risposta e di’ com’è andata. L’app decide quando rivederla."
+    "card": "La prima volta è normale non saperla: tocca la carta, leggi la risposta e di’ com’è andata. L’app decide quando rivederla.",
+    "help": "aiuto"
   },
   "toComplete": {
     "title": "Da completare",
@@ -2770,5 +2771,210 @@
     "contents": "Contenuti",
     "custom": "Su misura",
     "materials": "Altro materiale ricevuto"
+  },
+  "help": {
+    "title": "Aiuto e feedback",
+    "short": "Risolvi un problema, fai una domanda, scrivici",
+    "answers": "Trova una risposta",
+    "write": "Scrivici",
+    "notFound": "Non hai trovato la risposta?",
+    "export": "Salva una copia",
+    "reportWord": "C’è un errore in questa parola? Segnalalo",
+    "check": {
+      "title": "Controllo rapido",
+      "how": "Che cosa fare",
+      "memory": {
+        "wait": "Provo la memoria…",
+        "ok": "L’app salva i dati correttamente.",
+        "warn": "L’app non riesce a salvare su questo dispositivo."
+      },
+      "copy": {
+        "wait": "Cerco l’ultima copia…",
+        "ok": "Hai una copia recente dell’archivio.",
+        "warn": "Nessuna copia dell’archivio negli ultimi 14 giorni.",
+        "action": "Salvane una"
+      },
+      "kept": {
+        "wait": "Controllo la protezione dei dati…",
+        "ok": "Il browser non cancellerà i dati da solo.",
+        "warn": "Se lo spazio finisce, il browser può cancellare i dati.",
+        "action": "Chiedi di proteggerli",
+        "denied": "Il browser ha detto di no. Di solito accetta dopo aver installato l’app nella schermata Home."
+      },
+      "voice": {
+        "wait": "Cerco la voce cinese…",
+        "ok": "La voce cinese del dispositivo c’è.",
+        "warn": "Manca la voce cinese del dispositivo. Le parole con registrazione si sentono lo stesso."
+      },
+      "online": {
+        "ok": "Sei in rete.",
+        "warn": "Sei senza rete: puoi studiare lo stesso."
+      },
+      "version": "Versione {{version}}.",
+      "update": {
+        "action": "Cerca aggiornamenti",
+        "wait": "Controllo…",
+        "none": "È la più recente.",
+        "found": "Ce n’è una nuova: tocca «Ricarica» nell’avviso.",
+        "failed": "Non riesco a controllare: riprova quando sei in rete."
+      }
+    },
+    "solutions": {
+      "title": "Risolvi un problema",
+      "short": "Voce, dati, troppe carte, dispositivi",
+      "intro": "Scegli che cosa non va: i passi sono in ordine, dal più semplice.",
+      "voce": {
+        "q": "Non sento la voce",
+        "steps": [
+          "Alza il volume dei contenuti multimediali mentre l’app suona, non quello della suoneria.",
+          "Su iPhone controlla che la modalità silenziosa sia spenta.",
+          "Fai la prova qui sotto: trova la causa e dice che cosa fare sul tuo telefono."
+        ]
+      },
+      "troppe": {
+        "q": "Ho troppe carte o troppe parole nuove",
+        "steps": [
+          "Apri Impostazioni → Ripasso.",
+          "Abbassa «Parole nuove al giorno»: con 0 non ne arrivano più.",
+          "Abbassa «Ripassi al giorno»: il resto aspetta, senza perdersi."
+        ]
+      },
+      "sparite": {
+        "q": "Non trovo più le mie parole",
+        "steps": [
+          "Controlla di essere nello stesso browser, o nella stessa app installata, di prima: ognuno ha il suo archivio.",
+          "In Archivio togli i filtri e guarda anche tra gli archiviati.",
+          "Se avevi salvato una copia, riportala da Importa / esporta."
+        ]
+      },
+      "dispositivi": {
+        "q": "Telefono e computer non hanno gli stessi dati",
+        "steps": [
+          "Ogni dispositivo ha il suo archivio finché non accendi la sincronizzazione.",
+          "Apri Impostazioni → Interactive e dispositivi e guarda che cosa manca. L’accesso è in «Dati e backup»: usa la stessa email su tutti.",
+          "Tocca «Sincronizza ora» prima su uno, poi sull’altro."
+        ]
+      },
+      "lenta": {
+        "q": "L’app è lenta, bloccata o sembra vecchia",
+        "steps": [
+          "Chiudi l’app del tutto e riaprila.",
+          "In «Aiuto e feedback», sotto «Controllo rapido», tocca «Cerca aggiornamenti».",
+          "Non cancellare i dati del browser per risolvere: cancelleresti anche l’archivio."
+        ]
+      },
+      "memoria": {
+        "q": "L’app non salva i dati",
+        "steps": [
+          "Esci dalla navigazione in incognito: lì i dati si perdono alla chiusura.",
+          "Libera un po’ di spazio sul dispositivo.",
+          "Appena torna a funzionare, salva una copia dell’archivio."
+        ]
+      },
+      "sbagliata": {
+        "q": "Una parola ha pinyin, traduzione o frase sbagliati",
+        "steps": [
+          "Apri la parola in Archivio e tocca «Modifica»: la correzione vale subito per te.",
+          "In fondo alla scheda tocca «Segnalalo»: così la correggiamo per tutti."
+        ]
+      }
+    },
+    "faq": {
+      "title": "Domande frequenti",
+      "short": "Come funziona l’app, in parole semplici",
+      "items": [
+        {
+          "q": "Come decide l’app quando rivedo una parola?",
+          "a": "Dal tuo voto. Con «Di nuovo» torna presto, con «Facile» molto più tardi. Ogni abilità ha il suo calendario: puoi riconoscere bene una parola e avere ancora bisogno di ascoltarla."
+        },
+        {
+          "q": "Quale voto devo dare?",
+          "a": "Di nuovo: non la sapevo. Difficile: l’ho ricordata a fatica. Bene: l’ho ricordata. Facile: subito, senza pensarci. Nel dubbio scegli Bene."
+        },
+        {
+          "q": "Se salto qualche giorno perdo qualcosa?",
+          "a": "No. I ripassi aspettano e il limite al giorno evita che arrivino tutti insieme. I punti ripartono ogni giorno, la collezione delle dinastie resta."
+        },
+        {
+          "q": "Dove sono i miei dati?",
+          "a": "Su questo dispositivo, dentro il browser. Escono solo se accendi il backup remoto o la sincronizzazione, oppure se scarichi una copia."
+        },
+        {
+          "q": "L’app funziona senza internet?",
+          "a": "Sì, dopo la prima apertura in rete. Senza rete possono mancare gli audio e i tratti che non hai ancora aperto."
+        },
+        {
+          "q": "Chi ha scritto parole e frasi del catalogo?",
+          "a": "Sono state preparate con l’aiuto di un’intelligenza artificiale e non sono ancora state controllate da un insegnante: per questo leggi «da verificare». Se trovi un errore, segnalalo."
+        },
+        {
+          "q": "La voce è di una persona?",
+          "a": "Dipende dalla parola: l’app dice sempre se è una registrazione di una persona, una voce creata al computer o quella del tuo dispositivo."
+        },
+        {
+          "q": "L’app manda le mie cose a un’intelligenza artificiale?",
+          "a": "No. Quando chiedi un testo, sei tu a copiare le istruzioni nella tua AI e a incollare la risposta."
+        },
+        {
+          "q": "Come installo l’app sul telefono?",
+          "a": "Su Android, dal menu di Chrome scegli «Installa app». Su iPhone, in Safari tocca Condividi e poi «Aggiungi alla schermata Home»."
+        }
+      ]
+    },
+    "contact": {
+      "first": "Forse la risposta c’è già:",
+      "write": "Scrivi l’email",
+      "attach": "Puoi allegare schermate o un video dall’app di posta, prima di inviare.",
+      "copy": "Copia",
+      "copied": "Indirizzo copiato.",
+      "other": "Oppure scrivici da dove preferisci:",
+      "noMail": "Non si è aperta nessuna app di posta? Copia l’indirizzo e scrivici da dove preferisci. Nell’oggetto metti {{subject}}.",
+      "problema": {
+        "label": "Problema",
+        "title": "Segnala un problema",
+        "short": "Qualcosa non funziona come dovrebbe",
+        "text": "Scrivi che cosa stavi facendo, che cosa è successo e che cosa ti aspettavi. Una schermata aiuta molto."
+      },
+      "idea": {
+        "label": "Idea",
+        "title": "Suggerisci un’idea",
+        "short": "Una funzione o un esercizio che vorresti",
+        "text": "Racconta che cosa vorresti fare con l’app e in quale momento dello studio ti servirebbe."
+      },
+      "domanda": {
+        "label": "Domanda",
+        "title": "Fai una domanda",
+        "short": "Un dubbio su come funziona",
+        "text": "Scrivi pure la tua domanda, anche se ti sembra semplice."
+      },
+      "feedback": {
+        "label": "Feedback",
+        "title": "Invia feedback",
+        "short": "Che cosa ti piace e che cosa no",
+        "text": "Dicci come ti trovi: che cosa ti è utile, che cosa ti dà fastidio e che cosa cambieresti."
+      }
+    },
+    "data": {
+      "title": "Dati aggiunti all’email",
+      "hint": "Ci aiutano a capire. Li vedi in fondo al messaggio e puoi cancellarli. L’app non invia nulla da sola.",
+      "word": "Parola",
+      "version": "Versione dell’app",
+      "system": "Sistema",
+      "model": "Modello",
+      "browser": "Browser",
+      "installed": "App installata",
+      "yes": "sì",
+      "no": "no",
+      "language": "Lingua",
+      "error": "Errore",
+      "page": "Pagina"
+    },
+    "crash": {
+      "title": "Qualcosa si è rotto",
+      "text": "Le tue parole e i tuoi ripassi già salvati restano al loro posto. Ricarica la pagina; se succede ancora, scrivici.",
+      "reload": "Ricarica",
+      "home": "Torna alla Home"
+    },
+    "nav": "Aiuto"
   }
 }
