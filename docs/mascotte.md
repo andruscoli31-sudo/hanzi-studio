@@ -82,13 +82,16 @@ ieri, questa settimana e la scorsa.
 `reached` ricorda se una forma viene dallo studio o da un `test`, e il registro ammette movimenti `test`.
 Nessuna interfaccia e nessun codice li scrive.
 
-## Arte (fase 3)
+## Arte (fase 3, rivista nella 0.18.0)
 
-- **Origine**: i disegni approvati dal titolare, generati una volta e ottimizzati (sfumature uguali unite, coordinate arrotondate). Il generatore non è nell'app: in `src/features/pond/arte/` ci sono solo gli SVG finali, circa 150 KB compressi in tutto, tenuti offline dal service worker.
+- **Stile**: paesaggio a china in verde giada (cime nella nebbia, lago, bambù, scogliera con sentiero di pietre). Le quattro scene, gli arredi e il loto sono i disegni approvati dal titolare. Mascotte e accessori sono quelli di prima, portati allo stesso stile: contorni più fini nel verde inchiostro `#1a2b23` e colori un poco meno saturi.
+- **Solo SVG finali** in `src/features/pond/arte/`, ripassati con SVGO (una cifra decimale): circa 170 KB compressi, sotto il limite di 200 KB di `art.test.ts`, tenuti offline dal service worker.
 - **Un file per ogni parte che si muove** (coda, pinna, occhi, baffi, testa del drago, perla, nuvola) e un disegno unico `_piccola` per le misure piccole. Ogni SVG è un'immagine a parte: gli id di sfumature e ritagli non possono confondersi tra loro.
-- **Movimento**: solo `transform` in CSS (`src/styles/stagno.css`), quindi niente ridisegno a ogni fotogramma. Fermo con le animazioni ridotte (del telefono o dell'app) e con «Animazioni della mascotte» spenta (`data-mascot="still"`).
+- **Acqua, nebbia e bambù**: livelli sopra la scena, sotto la mascotte (`riflessi.svg`, `fronda_sx.svg`, `fronda_dx.svg` e un banco di nebbia in CSS, del colore di ogni scena). Le scene restano intere: nel negozio e nelle anteprime si vedono anche senza i livelli.
+- **Movimento**: solo `transform` e opacità in CSS (`src/styles/stagno.css`). Fermo con le animazioni ridotte (del telefono o dell'app) e con «Animazioni della mascotte» spenta (`data-mascot="still"`).
+- **Tema scuro**: il paesaggio si abbassa di luminosità (`--pond-dim`); mascotte, fumetto e saldo restano pieni.
+- **Fascia e pagina**: un doppio filo, inchiostro e giada, come la montatura di un rotolo. Da 48rem la fascia è alta 15rem e inquadra dalla cima del padiglione all'acqua; lanterne (in cima alla scena) e, sugli schermi larghi, il loto (in basso) si vedono solo nello stagno.
 - **Ancoraggi**: tre corporature (avannotto, carpa, drago). Un accessorio ha un disegno per corporatura (`occhiali_oro_drago`), altrimenti vale quello della carpa. `art.test.ts` prova ogni forma con ogni oggetto.
-- **Disegni nuovi, nello stesso stile**: fiore di pesco, moneta portafortuna, ventaglio, loto, lanterne, ponte, padiglione, Porta del Drago, tre scene più quella di giorno, due livree.
 
 ## Leggenda, stagno e negozio (fase 4)
 
@@ -99,7 +102,7 @@ Nessuna interfaccia e nessun codice li scrive.
 
 ## La mascotte nell'app (fase 5)
 
-- **Home**: `HomePond.tsx`, fascia alta 8,6rem con la scena comprata; tutta la fascia apre lo stagno, il saldo apre il borsellino. Numero e pulsante del ripasso restano visibili senza scorrere a 390×844 (lo prova `e2e/mascotte.spec.ts`).
+- **Home**: `HomePond.tsx`, fascia alta 8,6rem (15rem sugli schermi larghi) con la scena comprata; tutta la fascia apre lo stagno, il saldo apre il borsellino. Numero e pulsante del ripasso restano visibili senza scorrere a 390×844 (lo prova `e2e/mascotte.spec.ts`).
 - **Saluto**: una volta al giorno per dispositivo (`localStorage`, non nell'archivio).
 - **Festa degli obiettivi**: `settling.ts` tiene da parte ciò che è successo mentre nessuna schermata poteva festeggiarlo (per esempio durante la grammatica) e lo consegna alla prossima.
 - **Fine sessione**: `SessionFinish` accredita subito; con la mascotte spenta lo fa in silenzio.

@@ -16,7 +16,7 @@ export function CoinIcon({ size = 18 }: { size?: number }) {
         cy="12"
         r="10.4"
         fill="#f5b32f"
-        stroke="#2a1712"
+        stroke="#1a2b23"
         strokeWidth="1.6"
       />
       <circle cx="12" cy="12" r="7.6" fill="none" stroke="#b9741a" strokeWidth="1.1" />
@@ -34,7 +34,7 @@ export function CoinIcon({ size = 18 }: { size?: number }) {
         height="6"
         rx="0.8"
         fill="#7a3f12"
-        stroke="#2a1712"
+        stroke="#1a2b23"
         strokeWidth="1.3"
       />
     </svg>

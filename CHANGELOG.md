@@ -1,3 +1,11 @@
+## 0.18.0 — Lo stagno a china
+
+- Nuovo paesaggio in verde giada per le quattro scene e gli arredi: cime nella nebbia, lago, bambù, scogliera con sentiero di pietre.
+- Mascotte e accessori nello stesso stile: contorni fini in verde inchiostro, colori più morbidi.
+- Nebbia, riflessi sull'acqua e fronde di bambù si muovono piano; restano fermi con le animazioni ridotte.
+- Fascia in Home: doppio filo verso la pagina, mascotte intera, più alta e ben inquadrata sugli schermi larghi; nel tema scuro il paesaggio abbaglia meno.
+- Sistemati: draghi antenati al largo invece che sugli scogli, avannotto con gli accessori non più tagliato, lanterne leggibili nel negozio.
+
 ## 0.17.0 — Elimina tutto
 
 - In fondo alle Impostazioni, «Elimina tutto…» porta a una schermata di allarme (`/impostazioni/elimina-tutto`): che cosa si perde con i numeri veri, che cosa succede dopo e ai dati online, copia completa da scaricare.
