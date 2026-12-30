@@ -25,7 +25,7 @@ describe('importKind', () => {
 });
 
 describe('spreadsheetToText', () => {
-  it('legge tutte le righe di tutti i fogli, con celle separate da tab', () => {
+  it('legge tutte le righe di tutti i fogli, con celle separate da tab', async () => {
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(
       wb,
@@ -37,16 +37,16 @@ describe('spreadsheetToText', () => {
     );
     XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([['好']]), 'Due');
     const bytes = XLSX.write(wb, { type: 'array', bookType: 'xlsx' }) as ArrayBuffer;
-    expect(spreadsheetToText(bytes)).toBe('我\twǒ\n你\tnǐ\n好');
+    expect(await spreadsheetToText(bytes)).toBe('我\twǒ\n你\tnǐ\n好');
   });
 });
 
 describe('file di esempio', () => {
-  it('src/test/fixtures/testi-sintetico.xlsx dà il testo di riferimento, carattere per carattere', () => {
+  it('src/test/fixtures/testi-sintetico.xlsx dà il testo di riferimento, carattere per carattere', async () => {
     // Riferimento ricavato con xlsx 0.18.5: un cambio di versione o di libreria non deve cambiarlo.
     const file = readFileSync('src/test/fixtures/testi-sintetico.xlsx');
     const bytes = new Uint8Array(file).buffer;
-    expect(spreadsheetToText(bytes).split('\n')).toEqual([
+    expect((await spreadsheetToText(bytes)).split('\n')).toEqual([
       '我\twǒ\tio\t1\t1.5\tTRUE\t25%',
       '学习\txuéxí\tstudiare, imparare\t-3\t0.333333333\tFALSE\t-2',
       '"他说：""你好"""\ttā shuō\t"a capo',

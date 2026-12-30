@@ -7,6 +7,7 @@ import type { HskAutoAddSummary } from '../../core/hskAuto';
 import { readWritingGoal, SETTING_WRITING_GOAL } from '../../core/homeProgress';
 import { TodayContent } from '../activities/TodayContent';
 import { pondReady } from '../../core/pond/switch';
+import { LegendGate } from '../pond/LegendGate';
 import { DayGoals } from '../pond/DayGoals';
 import { FirstRun } from './FirstRun';
 import { HomePoints } from '../points/HomePoints';
@@ -190,6 +191,7 @@ export function TodayPage() {
       )}
 
       <TodayContent />
+      <LegendGate />
       <InteractiveCard />
 
       {autoAdded && autoAdded.count > 0 && (

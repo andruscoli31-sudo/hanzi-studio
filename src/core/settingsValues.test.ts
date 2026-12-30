@@ -27,6 +27,7 @@ describe('registro', () => {
     expect(SETTINGS.map((e) => e.k).sort()).toEqual(
       [
         ...['newPerDay', 'revPerDay', 'hskAuto', 'theme', 'zhSize', 'tones', 'motion'],
+        ...['mascot', 'mascotMotion'],
         ...['voice', 'rate', 'autoplay', 'sounds', 'swipe', 'prompt'],
         ...['gest.lb', 'gest.lt', 'gest.rb', 'gest.rt'],
       ].sort(),

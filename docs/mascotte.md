@@ -89,3 +89,10 @@ Nessuna interfaccia e nessun codice li scrive.
 - **Movimento**: solo `transform` in CSS (`src/styles/stagno.css`), quindi niente ridisegno a ogni fotogramma. Fermo con le animazioni ridotte (del telefono o dell'app) e con «Animazioni della mascotte» spenta (`data-mascot="still"`).
 - **Ancoraggi**: tre corporature (avannotto, carpa, drago). Un accessorio ha un disegno per corporatura (`occhiali_oro_drago`), altrimenti vale quello della carpa. `art.test.ts` prova ogni forma con ogni oggetto.
 - **Disegni nuovi, nello stesso stile**: fiore di pesco, moneta portafortuna, ventaglio, loto, lanterne, ponte, padiglione, Porta del Drago, tre scene più quella di giorno, due livree.
+
+## Leggenda, stagno e negozio (fase 4)
+
+- **Leggenda** (`Legend.tsx`, `LegendGate.tsx`): si apre da sola solo in Home, con parole in archivio, mascotte accesa, carpa non ancora nata e nessun altro foglio aperto. Chi è nuovo la vede quindi al ritorno dalla prima sessione. «È già vista» non è un'impostazione: vale se la carpa esiste, così un secondo dispositivo non la ripete. Saltare, premere Indietro o Esc valgono come «Salta».
+- **Stagno** (`PondPage.tsx`): quattro viste in `?vista=`; `?leggenda=1` riapre la leggenda senza regalo.
+- **Negozio**: toccare un oggetto lo prova nello stagno, anche senza comprarlo; la «telecamera» scende sulla carpa o sale sulle decorazioni. L'acquisto chiede sempre conferma, e l'oggetto comprato si indossa subito.
+- **Frasi** (`phrases.ts`, testi in `pond.say`): 24, mai la stessa due volte di fila.

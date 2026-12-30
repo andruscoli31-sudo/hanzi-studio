@@ -1,5 +1,4 @@
 // Lettura di testi da file (.txt, .md, .csv, .xlsx) e parole nuove da evidenziare: funzioni pure, senza Dexie.
-import * as XLSX from 'xlsx';
 import type { Sentence } from './reader';
 
 export const IMPORT_FILE_ACCEPT =
@@ -13,7 +12,9 @@ export function importKind(name: string): 'text' | 'spreadsheet' | null {
 }
 
 /** Testo da un foglio: ogni riga di ogni foglio diventa una riga di testo (celle separate da tab). */
-export function spreadsheetToText(data: ArrayBuffer): string {
+export async function spreadsheetToText(data: ArrayBuffer): Promise<string> {
+  // La libreria dei fogli di calcolo è grande: si carica solo quando se ne apre uno.
+  const XLSX = await import('xlsx');
   const workbook = XLSX.read(data, { type: 'array' });
   return workbook.SheetNames.map((name) => {
     const sheet = workbook.Sheets[name];
@@ -31,7 +32,7 @@ export async function readImportedFile(
   if (!kind) return null;
   const title = file.name.replace(/\.(txt|md|csv|xlsx)$/i, '').trim() || file.name;
   if (kind === 'spreadsheet') {
-    return { title, body: spreadsheetToText(await file.arrayBuffer()) };
+    return { title, body: await spreadsheetToText(await file.arrayBuffer()) };
   }
   const text = await file.text();
   return {

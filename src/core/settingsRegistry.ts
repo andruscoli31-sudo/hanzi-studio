@@ -46,6 +46,8 @@ export const SETTINGS: readonly SettingEntry[] = [
   },
   { k: 'tones', s: 'asp', t: 'sel', def: 'std', o: ['std', 'off'] },
   { k: 'motion', s: 'asp', t: 'sel', def: 'auto', o: ['auto', 'ridotte'] },
+  { k: 'mascot', s: 'asp', t: 'bool', def: 1 },
+  { k: 'mascotMotion', s: 'asp', t: 'bool', def: 1 },
   { k: 'voice', s: 'aud', t: 'voice', def: '' },
   { k: 'rate', s: 'aud', t: 'range', def: 1, min: 0.5, max: 1.2, step: 0.1, f: 'speed' },
   { k: 'autoplay', s: 'aud', t: 'sel', def: 'off', o: ['off', 'front', 'back'] },
