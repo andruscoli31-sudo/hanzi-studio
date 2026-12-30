@@ -24,12 +24,16 @@ const MEANING_OR_PINYIN = (s: SrsState) =>
 /**
  * Parole candidate, in tre gruppi: nuove (mai ripassate in riconoscimento o pinyin), vecchie (ripassate
  * da più tempo) e difficili (con errori o stabilità bassa). Ogni gruppo è ordinato dal più «urgente».
+ * Una parola mai vista in nessuna modalità entra solo se è tra quelle che la sessione introduce già
+ * (`introducing`): un giro non supera mai il limite giornaliero di parole nuove.
  */
 export function matchingPool(
   lemmas: readonly Lemma[],
   states: readonly SrsState[],
+  introducing: ReadonlySet<string>,
 ): { new: PoolWord[]; old: PoolWord[]; hard: PoolWord[] } {
   const byLemma = new Map<string, SrsState[]>();
+  const met = new Set(states.map((s) => s.lemmaId));
   for (const s of states) {
     if (!MEANING_OR_PINYIN(s)) continue;
     byLemma.set(s.lemmaId, [...(byLemma.get(s.lemmaId) ?? []), s]);
@@ -41,7 +45,8 @@ export function matchingPool(
     if (l.archived) continue;
     const own = byLemma.get(l.id);
     if (!own?.length) {
-      fresh.push({ lemmaId: l.id, kind: 'new' });
+      if (met.has(l.id) || introducing.has(l.id))
+        fresh.push({ lemmaId: l.id, kind: 'new' });
       continue;
     }
     const last = Math.max(

@@ -6,8 +6,10 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.12.0',
+  version: '0.12.1',
   it: [
+    'Il limite di parole nuove ora vale anche per gli accoppiamenti: con 0 non arriva nessuna parola mai vista.',
+    'Impostazioni → Ripasso più compatta, con le spiegazioni che si aprono con «?».',
     'Audio per 6.347 parole HSK, anche se la voce del telefono è muta: 4.961 file con la voce di una persona, 1.386 con una voce sintetica.',
     '«Prova la voce» ora trova la causa quando non si sente niente: volume, motore vocale del telefono o voce cinese mancante.',
     'Voce del telefono più affidabile: se un modo non suona, l’app ne prova altri. In Impostazioni → Audio c’è «Prova la voce».',
@@ -19,6 +21,8 @@ export const RELEASE_NOTES: ReleaseNotes = {
     'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
+    'The new-word limit now covers matching rounds too: with 0, no unseen words arrive.',
+    'Settings → Review is more compact, with explanations that open with “?”.',
     'Audio for 6,347 HSK words, even if the phone’s voice is silent: 4,961 files with a person’s voice, 1,386 with a synthetic one.',
     '“Test the voice” now finds the cause when nothing is heard: volume, the phone’s speech engine or a missing Chinese voice.',
     'More reliable phone voice: if one way is silent, the app tries others. Settings → Audio now has “Test the voice”.',

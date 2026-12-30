@@ -9,15 +9,13 @@ import { RELEASE_NOTES } from '../../app/releaseNotes';
 import { useOnlineStatus } from '../../app/useOnlineStatus';
 import { eseguiDiagnosticaStorage } from '../../data';
 import { RegistrySettings } from './RegistrySettings';
-import { LookExtras, StudyExtras, SwipeExtra, SrsReset } from './SettingsExtras';
+import { LookExtras } from './SettingsExtras';
 import { StorageSection } from './StorageSection';
 import { BackupSection } from './BackupSection';
 import { InteractiveSection, SyncSection } from './InteractiveSection';
 import { DangerZone } from './DangerZone';
-import { HskSettingsSection } from './HskSettingsSection';
-import { WritingModeSection } from './WritingModeSection';
+import { SafetyCopiesSection } from './SafetyCopiesSection';
 import { LicensesSection } from './LicensesSection';
-import { GoalsSettingsSection } from './GoalsSettingsSection';
 
 /** Blocco con titolo dentro una sezione: separa i gruppi di impostazioni che stavano tutti insieme. */
 function Block({ title, children }: { title: string; children: ReactNode }) {
@@ -56,24 +54,6 @@ export function SettingsPage() {
             <Block title={t('settings.blocks.look')}>
               <LookExtras />
             </Block>
-          ),
-          rip: (
-            <>
-              <Block title={t('settings.blocks.study')}>
-                <StudyExtras />
-                <SwipeExtra />
-              </Block>
-              <Block title={t('settings.blocks.goals')}>
-                <GoalsSettingsSection />
-                <HskSettingsSection />
-              </Block>
-              <Block title={t('settings.blocks.writing')}>
-                <WritingModeSection />
-              </Block>
-              <Block title={t('settings.blocks.reset')}>
-                <SrsReset />
-              </Block>
-            </>
           ),
         }}
       />
@@ -114,6 +94,7 @@ export function SettingsPage() {
           </Block>
           <Block title={t('settings.blocks.backup')}>
             <BackupSection />
+            <SafetyCopiesSection />
           </Block>
         </div>
       </details>

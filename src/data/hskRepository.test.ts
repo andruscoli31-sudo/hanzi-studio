@@ -137,7 +137,14 @@ describe('aggiunta automatica', () => {
     await addNew(9);
     await repo.setSetting('hsk.autoAdd', false);
     expect(await repo.autoAddHskWords()).toBeNull();
-    await repo.setSetting('hsk.autoAdd', true);
+    // Le Impostazioni salvano l'interruttore spento come 0.
+    await repo.setSetting('hsk.autoAdd', 0);
+    expect(await repo.autoAddHskWords()).toBeNull();
+    await repo.setSetting('hsk.autoAdd', 1);
+    // Con zero parole nuove al giorno l'archivio non cresce da solo.
+    await repo.setSetting('srs.newCardsPerDay', 0);
+    expect(await repo.autoAddHskWords()).toBeNull();
+    await repo.setSetting('srs.newCardsPerDay', 10);
     await repo.setSetting('hsk.autoAddThreshold', 5);
     expect(await repo.autoAddHskWords()).toBeNull();
   });

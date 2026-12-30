@@ -1,5 +1,6 @@
 // Impostazioni come nella vecchia app: ricerca, profili, sezioni a tendina con «Ripristina consigliato», una riga per voce con il suo controllo e il consigliato.
 import { SectionNote, SectionSummary } from './SectionSummary';
+import { ReviewSettings } from './ReviewSettings';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,6 +15,7 @@ import type { SettingEntry, SettingSection } from '../../core/settingsRegistry';
 import {
   FACE_FIELDS,
   FRONT_OK,
+  REVIEW_PANEL_KEYS,
   SKILLS,
   isDefault,
   searchEntries,
@@ -96,9 +98,34 @@ export function RegistrySettings({
       </div>
 
       {SETTING_SECTIONS.map((s) => {
-        const entries = SETTINGS.filter((e) => e.s === s && visible.has(e.k));
+        // Il ripasso ha un pannello suo; le altre voci della vecchia app stanno in un gruppo chiuso.
+        const review = s === 'rip';
+        const entries = SETTINGS.filter(
+          (e) =>
+            e.s === s && visible.has(e.k) && !(review && REVIEW_PANEL_KEYS.includes(e.k)),
+        );
         const extra = extras[s];
-        if (entries.length === 0 && !extra) return null;
+        const rows = entries.map((e) => (
+          <SettingRow
+            key={e.k}
+            entry={e}
+            value={values[e.k]}
+            label={label(e)}
+            help={help(e)}
+            consigliato={formatValue(
+              e,
+              e.def,
+              optionLabel(e),
+              t('settings.v.yes'),
+              t('settings.v.no'),
+            )}
+            changed={!isDefault(e, values[e.k])}
+            onChange={(v) => void set(e.k, v)}
+            optionLabel={optionLabel(e)}
+            shown={shown(e)}
+          />
+        ));
+        if (entries.length === 0 && !extra && !review) return null;
         return (
           <details
             key={s}
@@ -124,26 +151,16 @@ export function RegistrySettings({
                   </button>
                 </div>
               )}
-              {entries.map((e) => (
-                <SettingRow
-                  key={e.k}
-                  entry={e}
-                  value={values[e.k]}
-                  label={label(e)}
-                  help={help(e)}
-                  consigliato={formatValue(
-                    e,
-                    e.def,
-                    optionLabel(e),
-                    t('settings.v.yes'),
-                    t('settings.v.no'),
-                  )}
-                  changed={!isDefault(e, values[e.k])}
-                  onChange={(v) => void set(e.k, v)}
-                  optionLabel={optionLabel(e)}
-                  shown={shown(e)}
-                />
-              ))}
+              {review && <ReviewSettings />}
+              {review && rows.length > 0 ? (
+                <details className="set-idle" open={searching}>
+                  <summary>{t('settings.review.idle', { count: rows.length })}</summary>
+                  <p className="field__hint">{t('settings.review.idleHint')}</p>
+                  {rows}
+                </details>
+              ) : (
+                rows
+              )}
               {extra}
             </div>
           </details>

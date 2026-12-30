@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { GoalStepper } from './GoalStepper';
 
-export function PointsSettings() {
+export function PointsSettings({ hints }: { hints: boolean }) {
   const { t } = useTranslation();
   const { repo } = useData();
   const { data } = useRepoQuery((r) => r.getPointsToday(), []);
@@ -13,7 +13,7 @@ export function PointsSettings() {
   const shown = choice ?? data.shown;
   return (
     <>
-      <label className="field field--check">
+      <label className="settings-check">
         <input
           type="checkbox"
           checked={shown}
@@ -21,11 +21,11 @@ export function PointsSettings() {
             setChoice(e.target.checked);
             void repo.setPointsShown(e.target.checked);
           }}
-        />{' '}
+        />
         {t('points.settings')}
       </label>
-      <p className="field__hint">{t('points.settingsHint')}</p>
-      {shown && <GoalStepper goal={data.goal} />}
+      {hints && <small className="field__hint">{t('points.settingsHint')}</small>}
+      {shown && <GoalStepper goal={data.goal} hint={hints} />}
     </>
   );
 }

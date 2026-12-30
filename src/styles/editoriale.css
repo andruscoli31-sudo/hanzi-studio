@@ -4202,3 +4202,162 @@ main > section > form.card {
 .catalog-question__options button[data-result='wrong']::after {
   content: ' ✗' / '';
 }
+
+/* ── Ripasso: pannello compatto. Una riga per voce, spiegazioni a richiesta, due colonne se c'è spazio. ── */
+.set-panel {
+  display: grid;
+  gap: var(--space-4);
+}
+.set-group {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-2);
+}
+.set-group:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+.set-group__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.set-group__help {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-muted);
+  font-weight: 800;
+  cursor: pointer;
+}
+/* Area di tocco di 44 px attorno al tondo. */
+.set-group__help::after {
+  content: '';
+  position: absolute;
+  inset: -0.5rem;
+}
+.set-group__help[aria-expanded='true'] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+.set-group__body {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  align-items: start;
+  gap: 0 var(--space-6);
+}
+.set-group__body .field__hint {
+  display: block;
+  margin: 0 0 var(--space-2);
+}
+.set-num {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.75rem;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: 3rem;
+}
+.set-num .input {
+  min-height: 2.5rem;
+  width: 100%;
+  padding: 0 var(--space-2);
+  text-align: center;
+  font-weight: 700;
+}
+.set-num .field__hint {
+  grid-column: 1 / -1;
+}
+.set-group__body .goal-step {
+  grid-template-columns: minmax(0, 1fr) auto 3rem auto;
+  margin: 0;
+  min-height: 3rem;
+}
+.set-group__body .goal-step__label {
+  font-weight: inherit;
+}
+.set-group__body .goal-step__button {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+.set-group__body .goal-step__value {
+  font-size: 1.25rem;
+}
+.set-modes {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  border: 0;
+}
+.set-modes legend {
+  padding: 0 0 var(--space-1);
+}
+.set-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 var(--space-3);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+.set-chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.set-chip:has(input:checked) {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+  color: var(--color-accent-soft-text);
+  font-weight: 700;
+}
+.set-chip:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.set-group__body fieldset.settings-row {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-2) 0;
+  border: 0;
+}
+.set-group__body fieldset.settings-row legend {
+  padding: 0 0 var(--space-1);
+  font-weight: inherit;
+}
+.set-idle > summary {
+  min-height: 2.75rem;
+  align-content: center;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.set-group__body .settings-check {
+  padding-left: 0;
+  margin-left: 0;
+}
+.set-group__body .segmented {
+  width: fit-content;
+  max-width: 100%;
+}
+.set-panel > .settings-row {
+  padding-block: var(--space-3) 0;
+  border-top: 1px solid var(--color-border);
+}
+.set-panel > .settings-row .button {
+  min-height: 2.5rem;
+  font-size: var(--text-sm);
+}

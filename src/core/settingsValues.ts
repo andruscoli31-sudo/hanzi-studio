@@ -83,6 +83,9 @@ export const PROFILES: Record<
   },
 };
 
+/** Voci del ripasso con effetto, mostrate nel pannello compatto: le altre della sezione non sono ancora collegate. */
+export const REVIEW_PANEL_KEYS: readonly string[] = ['newPerDay', 'hskAuto'];
+
 /** Valore consigliato di una voce (copia: le modifiche non toccano il registro). */
 export function defaultOf(entry: SettingEntry): unknown {
   return clone(entry.def);
@@ -237,6 +240,7 @@ export function resetSection(
 
 /** Il valore è quello consigliato? Serve per la riga «Consigliato» e per nascondere il ripristino. */
 export function isDefault(entry: SettingEntry, value: unknown): boolean {
+  if (entry.t === 'bool') return Boolean(value) === Boolean(entry.def);
   return JSON.stringify(value) === JSON.stringify(entry.def);
 }
 

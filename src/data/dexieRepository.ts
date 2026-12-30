@@ -70,7 +70,7 @@ import {
   planCompletion,
 } from '../core/catalogoArchivio';
 import type { CatalogCompletion } from '../core/catalogoArchivio';
-import { SETTING_GRAMMAR_ACTIVE } from '../core/studySettings';
+import { SETTING_GRAMMAR_ACTIVE, SETTING_NEW_PER_DAY } from '../core/studySettings';
 import type { GrammarChoices } from '../core/grammar';
 import { normalizeTagName, SAVED_RELATION_KINDS } from '../core/model';
 import { COMPETENCIES } from '../core/model';
@@ -2532,8 +2532,10 @@ export class DexieArchiveRepository implements ArchiveRepository {
   /** Aggiunta automatica delle parole HSK: accesa salvo scelta contraria, con la soglia nei limiti. */
   private async hskAutoSettings(): Promise<{ enabled: boolean; threshold: number }> {
     const stored = await this.getSetting<number>(SETTING_HSK_AUTO_THRESHOLD);
+    // Le Impostazioni salvano gli interruttori come 1 o 0: anche 0 vuol dire spenta.
+    const on = await this.getSetting<boolean | number>(SETTING_HSK_AUTO);
     return {
-      enabled: (await this.getSetting<boolean>(SETTING_HSK_AUTO)) !== false,
+      enabled: on === undefined || on === null || Boolean(on),
       threshold:
         typeof stored === 'number' && stored >= HSK_AUTO_THRESHOLD.min
           ? Math.min(stored, HSK_AUTO_THRESHOLD.max)
@@ -2544,6 +2546,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
   private async runAutoAdd(): Promise<HskAutoAddSummary | null> {
     const { enabled, threshold } = await this.hskAutoSettings();
     if (!enabled) return null;
+    // Con zero parole nuove al giorno non serve far crescere la riserva.
+    if ((await this.getSetting<number>(SETTING_NEW_PER_DAY)) === 0) return null;
     const [lemmas, states] = await Promise.all([
       this.db.lemmas.toArray(),
       this.db.srsStates.toArray(),

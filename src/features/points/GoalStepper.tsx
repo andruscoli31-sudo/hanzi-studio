@@ -4,7 +4,7 @@ import { Minus, Plus } from 'lucide-react';
 import { useData } from '../../app/DataContext';
 import { MINUTES_PER_POINT, POINTS_GOAL } from '../../core/points';
 
-export function GoalStepper({ goal }: { goal: number }) {
+export function GoalStepper({ goal, hint = true }: { goal: number; hint?: boolean }) {
   const { t } = useTranslation();
   const { repo } = useData();
   const change = (by: number) => void repo.setPointsGoal(goal + by);
@@ -32,12 +32,14 @@ export function GoalStepper({ goal }: { goal: number }) {
       >
         <Plus aria-hidden="true" />
       </button>
-      <small className="field__hint">
-        {t('points.goalHint', {
-          goal,
-          minutes: Math.max(5, Math.round((goal * MINUTES_PER_POINT) / 5) * 5),
-        })}
-      </small>
+      {hint && (
+        <small className="field__hint">
+          {t('points.goalHint', {
+            goal,
+            minutes: Math.max(5, Math.round((goal * MINUTES_PER_POINT) / 5) * 5),
+          })}
+        </small>
+      )}
     </div>
   );
 }

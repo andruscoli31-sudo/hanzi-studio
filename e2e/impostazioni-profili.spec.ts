@@ -14,6 +14,6 @@ test('applicare un profilo lo rende attivo; cambiare un valore lo rende personal
     'true',
   );
 
-  await page.getByLabel('Nuove carte al giorno').fill('7');
+  await page.getByLabel('Parole nuove al giorno').fill('7');
   await expect(page.getByTestId('profile-current')).toContainText('Personalizzato');
 });

@@ -1,15 +1,11 @@
-// Voci delle Impostazioni che la vecchia app non ha e che la nuova app già usa: durata della sessione, ripasso infinito, obiettivi, modalità attive, reset SRS, lingua, dimensione e pinyin.
+// Voci delle Impostazioni fuori dal registro: lingua, dimensione del testo, pinyin e ripristino del ripasso.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useData } from '../../app/DataContext';
-import { useStudySettings } from '../../app/useStudySettings';
 import { usePreferences } from '../../app/PreferencesProvider';
 import { FONT_SIZES } from '../../app/preferences';
 import { LANGUAGES, setLanguage } from '../../i18n';
 import type { Language } from '../../i18n';
-import { TutorMomentSetting } from './TutorMomentSetting';
-import { COMPETENCIES } from '../../core/model';
-import { EXTRA_PER_DAY, SESSION_MINUTES } from '../../core/studySettings';
 
 /** Lingua, dimensione del testo e pinyin: sono preferenze dell'app, non del registro. */
 export function LookExtras() {
@@ -79,128 +75,6 @@ export function LookExtras() {
   );
 }
 
-/** Durata della sessione, ripasso infinito e modalità attive: voci della nuova app, senza doppioni nel registro. */
-export function StudyExtras() {
-  const { t } = useTranslation();
-  const { settings, update } = useStudySettings();
-  if (!settings) return null;
-  const toggleMode = (c: (typeof COMPETENCIES)[number]) => {
-    const on = settings.competencies.includes(c);
-    const next = on
-      ? settings.competencies.filter((x) => x !== c)
-      : COMPETENCIES.filter((x) => x === c || settings.competencies.includes(x));
-    if (next.length) void update({ competencies: next });
-  };
-  return (
-    <>
-      <TutorMomentSetting />
-      <label className="settings-row">
-        <span className="settings-row__label">{t('settings.study.sessionMinutes')}</span>
-        <input
-          className="input"
-          type="number"
-          inputMode="numeric"
-          min={SESSION_MINUTES.min}
-          max={SESSION_MINUTES.max}
-          value={settings.sessionMinutes}
-          onChange={(e) => {
-            const n = Number(e.target.value);
-            if (Number.isFinite(n) && e.target.value !== '')
-              void update({
-                sessionMinutes: Math.min(
-                  SESSION_MINUTES.max,
-                  Math.max(SESSION_MINUTES.min, Math.round(n)),
-                ),
-              });
-          }}
-        />
-        <small className="field__hint">{t('settings.study.minutesHint')}</small>
-      </label>
-      <label className="settings-row">
-        <span className="settings-row__label">{t('settings.study.extraPerDay')}</span>
-        <input
-          className="input"
-          type="number"
-          inputMode="numeric"
-          min={EXTRA_PER_DAY.min}
-          max={EXTRA_PER_DAY.max}
-          value={settings.extraPerDay}
-          onChange={(e) => {
-            const n = Number(e.target.value);
-            if (Number.isFinite(n) && e.target.value !== '')
-              void update({
-                extraPerDay: Math.min(
-                  EXTRA_PER_DAY.max,
-                  Math.max(EXTRA_PER_DAY.min, Math.round(n)),
-                ),
-              });
-          }}
-        />
-        <small className="field__hint">{t('settings.study.extraUpdatesStateHint')}</small>
-      </label>
-      <label className="settings-check">
-        <input
-          type="checkbox"
-          checked={settings.extraUpdatesState}
-          onChange={(e) => void update({ extraUpdatesState: e.target.checked })}
-        />
-        {t('settings.study.extraUpdatesState')}
-      </label>
-      <label className="settings-check">
-        <input
-          type="checkbox"
-          checked={settings.matching}
-          onChange={(e) => void update({ matching: e.target.checked })}
-        />
-        {t('settings.study.matching')}
-      </label>
-      <label className="settings-check">
-        <input
-          type="checkbox"
-          checked={settings.listeningVoice}
-          onChange={(e) => void update({ listeningVoice: e.target.checked })}
-        />
-        {t('settings.study.listeningVoice')}
-      </label>
-      <fieldset className="settings-row">
-        <legend className="settings-row__label">{t('settings.study.modes')}</legend>
-        <div className="settings-checks">
-          {COMPETENCIES.map((c) => (
-            <label key={c} className="settings-check">
-              <input
-                type="checkbox"
-                checked={settings.competencies.includes(c)}
-                onChange={() => toggleMode(c)}
-              />
-              {t(`study.competency.${c}`)}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-    </>
-  );
-}
-
-/** Swipe sulla scheda: acceso o spento (le direzioni e la soglia sono nel registro). */
-export function SwipeExtra() {
-  const { t } = useTranslation();
-  const { settings, update } = useStudySettings();
-  if (!settings) return null;
-  return (
-    <div className="settings-row">
-      <label className="settings-check">
-        <input
-          type="checkbox"
-          checked={settings.enableSwipe}
-          onChange={(e) => void update({ enableSwipe: e.target.checked })}
-        />
-        {t('settings.study.swipe')}
-      </label>
-      <small className="field__hint">{t('settings.study.swipeHint')}</small>
-    </div>
-  );
-}
-
 /** Ripristino dei progressi di ripasso: due conferme, come nella vecchia app. L'archivio resta intatto. */
 export function SrsReset() {
   const { t } = useTranslation();
@@ -215,7 +89,6 @@ export function SrsReset() {
   return (
     <div className="settings-row">
       <b className="settings-row__label">{t('settings.study.reset.title')}</b>
-      <p className="field__hint">{t('settings.study.reset.description')}</p>
       {step === 0 && (
         <button
           type="button"
@@ -228,6 +101,7 @@ export function SrsReset() {
       {step === 1 && (
         <div>
           <p>{t('settings.study.reset.first')}</p>
+          <p className="field__hint">{t('settings.study.reset.description')}</p>
           <button
             type="button"
             className="button button--danger"
