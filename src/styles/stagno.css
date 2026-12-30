@@ -288,7 +288,7 @@
   position: relative;
   overflow: hidden;
   aspect-ratio: 400 / 440;
-  background: #4fa9ad;
+  background: #5f8f80;
   isolation: isolate;
 }
 .pond-scene__back {
@@ -304,19 +304,78 @@
 .pond-scene__decor[data-decor='lanterne'] {
   transform-origin: 50% 0;
 }
+/* Gli antenati nuotano al largo, piccoli e velati: lontani dalle rocce e dalla mascotte. */
 .pond-scene__elder {
   position: absolute;
-  width: 27%;
-  opacity: 0.92;
+  width: 18%;
+  opacity: 0.85;
 }
 .pond-scene__elder[data-place='0'] {
-  left: 4%;
-  bottom: 6%;
+  right: 2%;
+  top: 80%;
 }
 .pond-scene__elder[data-place='1'] {
-  right: 3%;
-  top: 46%;
-  width: 21%;
+  left: 40%;
+  top: 44%;
+  width: 13%;
+  opacity: 0.7;
+}
+.pond-scene__back,
+.pond-scene__decor,
+.pond-scene__ripples,
+.pond-scene__frond,
+.pond-scene__mist {
+  filter: var(--pond-dim);
+}
+/* Banco di nebbia ai piedi delle cime, del colore di ogni scena. */
+.pond-scene__mist {
+  --mist: 228 236 200;
+  position: absolute;
+  inset: 33.5% -20% auto;
+  height: 10%;
+  background:
+    radial-gradient(40% 50% at 30% 55%, rgb(var(--mist) / 75%), transparent),
+    radial-gradient(30% 40% at 68% 45%, rgb(var(--mist) / 65%), transparent),
+    radial-gradient(22% 35% at 50% 70%, rgb(var(--mist) / 55%), transparent);
+  pointer-events: none;
+}
+.pond-scene[data-scene='notte_luna'] .pond-scene__mist {
+  --mist: 122 160 156;
+}
+.pond-scene[data-scene='neve'] .pond-scene__mist {
+  --mist: 240 244 242;
+}
+.pond-scene[data-scene='festa_primavera'] .pond-scene__mist {
+  --mist: 232 160 132;
+}
+.pond-scene__ripples,
+.pond-scene__frond {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+.pond-scene__ripples {
+  opacity: 0.45;
+}
+.pond-scene[data-scene='notte_luna'] .pond-scene__ripples,
+.pond-scene[data-scene='festa_primavera'] .pond-scene__ripples {
+  opacity: 0.25;
+}
+.pond-scene__frond[data-frond='fronda_sx'] {
+  transform-origin: 0 36%;
+}
+.pond-scene__frond[data-frond='fronda_dx'] {
+  transform-origin: 100% 34%;
+}
+/* Le fronde prendono la luce della scena. */
+.pond-scene[data-scene='notte_luna'] .pond-scene__frond {
+  filter: brightness(0.55) saturate(0.7) var(--pond-dim,);
+}
+.pond-scene[data-scene='neve'] .pond-scene__frond {
+  filter: saturate(0.35) brightness(1.15) var(--pond-dim,);
+}
+.pond-scene[data-scene='festa_primavera'] .pond-scene__frond {
+  filter: brightness(0.5) sepia(0.6) hue-rotate(-60deg) var(--pond-dim,);
 }
 .pond-scene__bubbles span {
   position: absolute;
@@ -363,8 +422,52 @@
     background-position: 1.5rem 12.5rem;
   }
 }
+@keyframes pond-mist {
+  from {
+    transform: translateX(-7%);
+  }
+  to {
+    transform: translateX(7%);
+  }
+}
+@keyframes pond-ripple {
+  0%,
+  100% {
+    transform: translateX(-2.5%);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateX(2.5%);
+    opacity: 0.6;
+  }
+}
+@keyframes pond-frond {
+  0%,
+  100% {
+    transform: rotate(-2.2deg);
+  }
+  45% {
+    transform: rotate(2.6deg);
+  }
+  70% {
+    transform: rotate(0.4deg);
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   :root:not([data-mascot='still']):not([data-motion='ridotte']) .pond-scene {
+    .pond-scene__mist {
+      animation: pond-mist 19s ease-in-out infinite alternate;
+    }
+    .pond-scene__ripples {
+      animation: pond-ripple 6.5s ease-in-out infinite;
+    }
+    .pond-scene__frond {
+      animation: pond-frond 7s ease-in-out infinite;
+    }
+    .pond-scene__frond[data-frond='fronda_dx'] {
+      animation-duration: 8.6s;
+      animation-delay: -3s;
+    }
     .pond-scene__bubbles span {
       animation: pond-bubble 7s linear infinite;
     }
@@ -389,10 +492,10 @@
   max-width: 15rem;
   margin: 0;
   padding: 0.5rem 0.85rem 0.6rem;
-  border: 2px solid #2a1712;
+  border: 1.5px solid var(--pond-ink);
   border-radius: 1.1rem;
   background: #fffaf0;
-  color: #2a1712;
+  color: var(--pond-ink);
   line-height: 1.25;
   text-align: center;
 }
@@ -402,8 +505,8 @@
   left: 50%;
   width: 0.85rem;
   height: 0.85rem;
-  border: solid #2a1712;
-  border-width: 0 2px 2px 0;
+  border: solid var(--pond-ink);
+  border-width: 0 1.5px 1.5px 0;
   background: inherit;
   content: '';
   transform: translateX(-50%) rotate(45deg);
@@ -438,14 +541,20 @@
 /* ---- Pagina dello stagno ---- */
 :root {
   --jade: #2f7f72;
+  /* Inchiostro del paesaggio: contorni di stagno, fumetto e saldo, uguali nei due temi. */
+  --pond-ink: #1a2b23;
+  /* Nel tema scuro il paesaggio si abbassa un poco, per non abbagliare. */
+  --pond-dim: none;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     --jade: #4fae9d;
+    --pond-dim: brightness(0.84) saturate(0.92);
   }
 }
 :root[data-theme='dark'] {
   --jade: #4fae9d;
+  --pond-dim: brightness(0.84) saturate(0.92);
 }
 .pond .page-head {
   flex-wrap: nowrap;
@@ -498,9 +607,9 @@
   max-width: 34rem;
   margin: 0 auto;
   overflow: hidden;
-  border: 2px solid #2a1712;
+  border: 1.5px solid var(--pond-ink);
   border-radius: var(--radius-lg);
-  background: #1b5a70;
+  background: #3f7268;
 }
 .pond__stage[data-compact='true'] {
   position: sticky;
@@ -522,10 +631,10 @@
   align-items: center;
   min-height: 2.5rem;
   padding: 0 0.85rem;
-  border: 2px solid #2a1712;
+  border: 1.5px solid var(--pond-ink);
   border-radius: var(--radius-full);
   background: #fffaf0;
-  color: #2a1712;
+  color: var(--pond-ink);
   text-decoration: none;
 }
 .pond__stage > .balance {
@@ -540,9 +649,9 @@
   width: 62%;
 }
 .live-mascot:has([data-form='fry']) {
-  top: 41%;
-  left: 11%;
-  width: 76%;
+  top: 39%;
+  left: 15%;
+  width: 70%;
 }
 .live-mascot__touch {
   display: block;
@@ -736,7 +845,7 @@
   min-height: 4.6rem;
   margin: 0 auto;
   padding: 0.6rem 0.8rem;
-  border: 2px solid #2a1712;
+  border: 1.5px solid var(--pond-ink);
   border-top: 0;
   background: var(--color-surface);
 }
@@ -813,12 +922,18 @@
   width: 100%;
   height: 6.6rem;
   margin-bottom: var(--space-2);
-  background: linear-gradient(#bfe0da, #8cc4bf);
+  background: linear-gradient(#dfe9b9, #a9c7a0);
 }
 .shop__art img {
   width: 80%;
   height: 5.4rem;
   object-fit: contain;
+}
+/* Il filo di lanterne è lunghissimo: se ne mostrano un paio, da vicino. */
+.shop__art img[src*='lanterne'] {
+  width: 100%;
+  object-fit: cover;
+  object-position: 27% 50%;
 }
 .shop__item[data-slot='scene'] .shop__art img {
   width: 100%;
@@ -909,11 +1024,11 @@
   height: 8.5rem;
   padding: 0.6rem;
   border: 0;
-  background: linear-gradient(#bfe0da, #6fb0ae);
+  background: linear-gradient(#dfe9b9, #8db59a);
   cursor: pointer;
 }
 .line-view__shadow {
-  background: linear-gradient(#a9c0bb, #7f9d99);
+  background: linear-gradient(#b9c4bb, #8a9b92);
   cursor: default;
 }
 .line-view li img {
@@ -966,7 +1081,7 @@
   position: relative;
   height: min(44dvh, 23rem);
   overflow: hidden;
-  border-bottom: 3px solid #2a1712;
+  border-bottom: 1.5px solid var(--pond-ink);
 }
 .legend__scene {
   width: 100%;
@@ -977,10 +1092,10 @@
   right: 0.6rem;
   min-height: 2.75rem;
   padding: 0 1rem;
-  border: 2px solid #2a1712;
+  border: 1.5px solid var(--pond-ink);
   border-radius: var(--radius-full);
   background: #fffaf0;
-  color: #2a1712;
+  color: var(--pond-ink);
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -999,8 +1114,8 @@
   transform: rotate(34deg);
 }
 .legend__splash {
-  top: 38.5%;
-  left: 61%;
+  top: 46%;
+  left: 62%;
   width: 40%;
 }
 .legend__cast--carp .mascot {
@@ -1108,7 +1223,7 @@
   border: 2px solid #d0851a;
   border-radius: var(--radius-lg);
   background: #fff3cf;
-  color: #2a1712;
+  color: var(--pond-ink);
   font-weight: 600;
 }
 .legend__gift .coins {
@@ -1148,7 +1263,7 @@
   padding: 0;
   overflow: hidden;
   border: 0;
-  background: radial-gradient(circle at 50% 38%, #7fd0c6, #1f6f7c 55%, #0d2f45);
+  background: radial-gradient(circle at 50% 38%, #9cc7ab, #2f6257 55%, #10291f);
   color: #fffaf0;
 }
 .ceremony[open] {
@@ -1271,7 +1386,10 @@
   height: 8.6rem;
   margin: calc(-1 * var(--space-5)) calc(-1 * var(--space-4)) var(--space-4);
   overflow: hidden;
-  border-bottom: 2px solid #2a1712;
+  border-bottom: 1.5px solid var(--pond-ink);
+  box-shadow:
+    0 3px 0 var(--color-bg),
+    0 4.5px 0 var(--jade);
 }
 .home-pond__scene {
   position: absolute;
@@ -1282,7 +1400,7 @@
 }
 .home-pond__mascot {
   position: absolute;
-  bottom: -0.5rem;
+  bottom: 0.1rem;
   left: 50%;
   width: 8.4rem;
   transform: translateX(-14%);
@@ -1318,7 +1436,7 @@
   right: -0.5rem;
   bottom: auto;
   left: auto;
-  border-width: 2px 2px 0 0;
+  border-width: 1.5px 1.5px 0 0;
   transform: translateY(-50%) rotate(45deg);
 }
 .home-pond__says .bubble__zh {
@@ -1329,23 +1447,24 @@
   right: 0.75rem;
   bottom: 0.6rem;
   padding: 0.15rem 0.6rem;
-  border: 2px solid #2a1712;
+  border: 1.5px solid var(--pond-ink);
   border-radius: var(--radius-full);
   background: #ffe08a;
-  color: #2a1712;
+  color: var(--pond-ink);
 }
 @media (width >= 48rem) {
   .home-pond {
-    height: 12rem;
+    height: 15rem;
     margin-inline: 0;
-    border: 2px solid #2a1712;
+    border: 1.5px solid var(--pond-ink);
     border-radius: var(--radius-lg);
   }
+  /* Dalla cima del padiglione all'acqua: qui la scena è molto più grande della fascia. */
   .home-pond__scene {
-    transform: translateY(-38%);
+    transform: translateY(-24.5%);
   }
   .home-pond__mascot {
-    width: 12rem;
+    width: 12.5rem;
   }
 }
 
@@ -1374,7 +1493,7 @@
   left: 16%;
   width: 2.6rem;
   height: 1rem;
-  border: 3px solid #4fa9ad;
+  border: 3px solid #8db59a;
   border-radius: 50%;
   animation: session-splash 0.58s ease-out both;
 }
@@ -1407,7 +1526,7 @@
 .session-pond {
   margin: var(--space-4) 0;
   overflow: hidden;
-  border: 2px solid #2a1712;
+  border: 1.5px solid var(--pond-ink);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
@@ -1418,8 +1537,8 @@
   justify-content: center;
   gap: 0.9rem;
   padding: 0.6rem 0.8rem;
-  border-bottom: 2px solid #2a1712;
-  background: linear-gradient(#9fdcd6, #4fa9ad 55%, #2b7484);
+  border-bottom: 1.5px solid var(--pond-ink);
+  background: linear-gradient(#cfe0bb, #8db59a 55%, #4d8074);
 }
 .session-pond__mascot {
   flex: 0 0 9rem;
@@ -1471,7 +1590,7 @@
   width: 11rem;
   height: 7rem;
   border-radius: 50%;
-  background: radial-gradient(ellipse, #8fd0c9, #4fa9ad 70%);
+  background: radial-gradient(ellipse, #cfe0bb, #8db59a 70%);
 }
 .quiet__pool .mascot-icon {
   width: 6.6rem;

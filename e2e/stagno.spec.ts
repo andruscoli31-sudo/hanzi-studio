@@ -107,3 +107,27 @@ test('con «Mascotte e monete» spenta lo stagno non c’è', async ({ page }) =
   await page.waitForTimeout(1500);
   await expect(page.getByTestId('legend')).toHaveCount(0);
 });
+
+test('nebbia, riflessi e bambù si muovono solo se le animazioni sono accese', async ({
+  page,
+}) => {
+  await seed(page, { lemmas: 1 });
+  const moving = () =>
+    page
+      .locator('.pond-scene')
+      .first()
+      .evaluate((el) =>
+        el
+          .getAnimations({ subtree: true })
+          .map((a) => (a as CSSAnimation).animationName)
+          .filter((n) => ['pond-mist', 'pond-ripple', 'pond-frond'].includes(n))
+          .sort(),
+      );
+  await page.goto('/stagno');
+  await expect(page.locator('.pond-scene__frond')).toHaveCount(2);
+  expect(await moving()).toEqual([]);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect
+    .poll(moving)
+    .toEqual(['pond-frond', 'pond-frond', 'pond-mist', 'pond-ripple']);
+});

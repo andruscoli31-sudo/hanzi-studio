@@ -14,6 +14,8 @@ const BUBBLES = [
   [91, 5, 2.4],
 ] as const;
 
+const FRONDS = ['fronda_sx', 'fronda_dx'] as const;
+
 export function PondScene({
   look,
   elders = [],
@@ -34,6 +36,15 @@ export function PondScene({
         alt=""
         draggable={false}
       />
+      {/* Nebbia e riflessi: livelli leggeri sopra il paesaggio, sotto arredi e mascotte. */}
+      <div className="pond-scene__mist" aria-hidden="true" />
+      <img
+        className="pond-scene__ripples"
+        src={artUrl('riflessi')}
+        alt=""
+        draggable={false}
+        style={placeOn('riflessi', SCENE_CANVAS)}
+      />
       {DECOR_ORDER.filter((id) => look.decor.includes(id)).map((id) => (
         <img
           key={id}
@@ -43,6 +54,17 @@ export function PondScene({
           alt=""
           draggable={false}
           style={placeOn(id, SCENE_CANVAS)}
+        />
+      ))}
+      {FRONDS.map((name) => (
+        <img
+          key={name}
+          className="pond-scene__frond"
+          data-frond={name}
+          src={artUrl(name)}
+          alt=""
+          draggable={false}
+          style={placeOn(name, SCENE_CANVAS)}
         />
       ))}
       {elders.slice(0, 2).map((form, i) => (

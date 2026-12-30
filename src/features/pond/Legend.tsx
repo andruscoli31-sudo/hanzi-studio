@@ -38,7 +38,7 @@ function Picture({ step }: { step: Step }) {
           <>
             <Mascot form="whiskered" />
             <svg className="legend__splash" viewBox="0 0 160 70">
-              <g fill="#eafaf6" stroke="#2a1712" strokeWidth="3" strokeLinejoin="round">
+              <g fill="#eafaf6" stroke="#1a2b23" strokeWidth="2" strokeLinejoin="round">
                 <path d="M6 64C20 60 24 40 20 22c14 10 20 22 22 34 6-14 8-30 4-46 16 12 24 30 26 46 6-12 14-22 28-28-6 12-6 22-4 32 8-12 20-18 34-20-10 10-12 18-8 26Z" />
                 <circle cx="8" cy="20" r="5" />
                 <circle cx="66" cy="6" r="4" />
