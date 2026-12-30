@@ -5,11 +5,6 @@ import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { useSettingsValues } from '../../app/useSettingsValues';
 import { useStudySettings } from '../../app/useStudySettings';
-import {
-  SETTING_WRITING_GOAL,
-  WRITING_GOAL,
-  readWritingGoal,
-} from '../../core/homeProgress';
 import { HSK_AUTO_THRESHOLD } from '../../core/hskAuto';
 import { COMPETENCIES } from '../../core/model';
 import type { Competency } from '../../core/model';
@@ -136,14 +131,13 @@ export function ReviewSettings() {
   const { settings, update } = useStudySettings();
   const { data: saved } = useRepoQuery(
     async (r) => ({
-      writing: readWritingGoal(await r.getSetting<number>(SETTING_WRITING_GOAL)),
       threshold:
         (await r.getSetting<number>(SETTING_HSK_THRESHOLD)) ?? HSK_AUTO_THRESHOLD.default,
     }),
     [],
   );
   // La scelta appena fatta vale subito sullo schermo, senza aspettare la rilettura.
-  const [local, setLocal] = useState<{ writing?: number; threshold?: number }>({});
+  const [local, setLocal] = useState<{ threshold?: number }>({});
   if (!values || !settings || !saved) return null;
 
   const newPerDay = Number(values.newPerDay);
@@ -224,17 +218,6 @@ export function ReviewSettings() {
               min={EXTRA_PER_DAY.min}
               max={EXTRA_PER_DAY.max}
               onChange={(extraPerDay) => void update({ extraPerDay })}
-            />
-            <NumberRow
-              label={t('settings.review.writing')}
-              hint={false}
-              value={local.writing ?? saved.writing}
-              min={WRITING_GOAL.min}
-              max={WRITING_GOAL.max}
-              onChange={(writing) => {
-                setLocal((l) => ({ ...l, writing }));
-                void repo.setSetting(SETTING_WRITING_GOAL, writing);
-              }}
             />
             <PointsSettings hints={hints} />
           </>

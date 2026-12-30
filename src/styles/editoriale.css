@@ -578,8 +578,6 @@ textarea.input {
   transition: stroke-dasharray 0.9s var(--ease-out);
 }
 
-/* Piano di oggi */
-.home-plan,
 .home-today {
   margin-top: var(--space-6);
   padding: 0;
@@ -587,67 +585,9 @@ textarea.input {
   background: none;
   box-shadow: none;
 }
-.home-plan__head {
-  align-items: baseline;
-  margin-bottom: var(--space-3);
-}
-.home-plan__head h2,
 .home-today h2 {
   margin: 0;
   font-size: 1.65rem;
-}
-.home-plan__head a {
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  text-decoration: none;
-}
-.home-plan__head a::after {
-  content: ' →' / '';
-}
-.home-plan__list {
-  display: grid;
-  gap: var(--space-2);
-}
-.home-plan__list > .home-plan__row,
-.home-plan__list > .home-plan__row:first-child {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-.home-plan__text {
-  min-width: 0;
-}
-.home-plan__text strong {
-  font-size: 0.98rem;
-}
-.home-plan__badge {
-  padding: 0.2rem 0.55rem;
-  border-radius: var(--radius-sm);
-  background: var(--vermilion);
-  color: #fff8ec;
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-.home-plan__progress {
-  min-width: 5.5rem;
-}
-.home-plan__bar {
-  width: 5.5rem;
-  height: 0.4rem;
-  border-radius: 1px;
-  background: var(--color-border);
-}
-.home-plan__bar > span {
-  background: var(--color-text);
-  border-radius: 1px;
-  transition: width 0.8s var(--ease-out);
 }
 
 /* Oggi finora */
@@ -687,8 +627,7 @@ textarea.input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-ring__value,
-  .home-plan__bar > span {
+  .home-ring__value {
     transition: none;
   }
 }

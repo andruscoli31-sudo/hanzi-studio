@@ -1,9 +1,9 @@
-// Aiuto per i test dello stagno: accende le novità e cambia la carpa salvata, per provare forme che chiedono mesi di studio.
+// Aiuto per i test dello stagno: cambia la carpa salvata, per provare forme che chiedono mesi di studio.
 import type { Page } from '@playwright/test';
 
+/** Animazioni ferme: i test guardano il risultato, non il movimento. */
 export async function pondOn(page: Page): Promise<void> {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript(() => localStorage.setItem('hanzi.prova.stagno', '1'));
 }
 
 export interface FakeMascot {

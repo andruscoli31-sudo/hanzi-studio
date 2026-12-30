@@ -18,6 +18,8 @@ export interface SeedOptions {
   hskAutoAdd?: boolean;
   /** Accoppiamenti nel ripasso: spenti di norma nei test, così le sequenze di carte restano prevedibili. */
   matching?: boolean;
+  /** Lascia la mascotte da attivare, così compare la leggenda. Di norma è già attiva, da avannotto e senza monete. */
+  legend?: boolean;
   /** Altre impostazioni dell'archivio (chiave → valore). */
   settings?: Record<string, unknown>;
 }
@@ -53,7 +55,7 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
     for (let i = 0; i < 60 && (await days()) === 0; i++)
       await new Promise((r) => setTimeout(r, 50));
     const tx = db.transaction(
-      ['lemmas', 'srsStates', 'examples', 'settings', 'days', 'dailyPlans'],
+      ['lemmas', 'srsStates', 'examples', 'settings', 'days', 'dailyPlans', 'mascots'],
       'readwrite',
     );
     tx.objectStore('days').clear();
@@ -64,6 +66,24 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
     for (const [key, value] of Object.entries(o.settings ?? {}))
       tx.objectStore('settings').put({ key, value });
     const now = Date.now();
+    if (!o.legend)
+      tx.objectStore('mascots').put({
+        id: '1',
+        generation: 1,
+        name: 'Xiǎolǐ',
+        nameAt: new Date(now).toISOString(),
+        level: 1,
+        levelAt: new Date(now).toISOString(),
+        activatedAt: new Date(now).toISOString(),
+        // Le parole inserite qui erano già note: non fanno crescere la carpa.
+        baseline: Array.from({ length: o.lemmas }, (_, i) =>
+          String.fromCodePoint(0x4e00 + i),
+        ).sort(),
+        best: 0,
+        words: 0,
+        reached: { fry: { at: new Date(now).toISOString(), source: 'study' } },
+        celebrated: ['fry'],
+      });
     const iso = (ms: number) => new Date(ms).toISOString();
     const pin = ['shū', 'rén', 'dà', 'xiǎo', 'shuǐ', 'huǒ', 'shān', 'mù', 'kǒu', 'rì'];
     for (let i = 0; i < o.lemmas; i++) {

@@ -47,9 +47,7 @@ test('Oggi mostra il piano e una sessione completa aggiorna le carte viste', asy
     examples: 8,
   });
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/Buon/);
-  await expect(page.getByTestId('due-total')).toContainText('Riconoscimento: ');
   await expect(page.getByTestId('reason')).toContainText('ripassi in scadenza');
-  await expect(page.getByTestId('new-available')).toContainText('4 da introdurre');
   await expect(page.getByTestId('cards-seen')).toHaveText('0');
 
   const promised = await page.locator('.home-hero__count').innerText();
@@ -148,7 +146,7 @@ test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
   await input.fill('3');
   await input.blur();
   await page.goto('/');
-  await expect(page.getByTestId('new-available')).toContainText('3 da introdurre');
+  await expect(page.locator('.home-hero__count')).toHaveText('3');
 
   await page.getByRole('link', { name: 'Continua ripasso' }).click();
   for (let i = 0; i < 3; i++) {
@@ -159,7 +157,6 @@ test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
     page.getByRole('heading', { level: 1, name: 'Sessione terminata' }),
   ).toBeVisible();
   await page.getByRole('link', { name: 'Torna a Oggi' }).click();
-  await expect(page.getByTestId('new-available')).toContainText('nessuna da introdurre');
   await expect(page.getByText('Oggi non c’è altro in scadenza')).toBeVisible();
 });
 
@@ -233,7 +230,7 @@ test('impostazioni del ripasso: swipe acceso di default e modificabile; il reset
   // Una sola conferma non basta: lo stato è ancora lì.
   await page.getByRole('button', { name: 'Annulla' }).last().click();
   await page.goto('/');
-  await expect(page.getByTestId('due-total')).toContainText('Riconoscimento: 5');
+  await expect(page.locator('.home-hero__count')).toHaveText('25');
 
   await page.goto('/impostazioni');
   await page.getByRole('button', { name: 'Reimposta il ripasso…' }).click();

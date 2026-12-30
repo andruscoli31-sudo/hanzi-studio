@@ -470,9 +470,9 @@ describe('file finale', () => {
   const report = buildDailyReport(data, options);
   const md = reportMarkdown(report);
 
-  it('il JSON è valido, ha schemaVersion 2 e i numeri del Markdown', () => {
+  it('il JSON è valido, ha schemaVersion 3 e i numeri del Markdown', () => {
     const json = jsonOf(md);
-    expect(json.schemaVersion).toBe(2);
+    expect(json.schemaVersion).toBe(3);
     expect(json).toEqual(report);
     const o = json.today.outcomes;
     expect(o.answers).toBeGreaterThan(REPORT_MIN_SAMPLE);

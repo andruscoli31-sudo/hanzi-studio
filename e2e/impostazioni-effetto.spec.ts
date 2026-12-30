@@ -22,7 +22,7 @@ test('caratteri sulla carta, colori dei toni, animazioni e suoni hanno effetto e
   await page.locator('details[data-sec="asp"] > summary').click();
   await page.getByLabel('Dimensione dei caratteri cinesi sulla carta').fill('1.5');
   await page.getByLabel('Colori dei toni nel pinyin').selectOption('off');
-  await page.getByLabel('Animazioni').selectOption('ridotte');
+  await page.getByLabel('Animazioni', { exact: true }).selectOption('ridotte');
   await page.locator('details[data-sec="aud"] > summary').click();
   await page
     .locator('.settings-row', { hasText: 'Suoni' })

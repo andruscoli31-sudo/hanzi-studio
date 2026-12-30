@@ -9,6 +9,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 /** Due carte in scadenza e un piano del giorno breve, per finirlo in pochi tocchi. */
 async function shortPlan(page: Page): Promise<void> {
   await seed(page, {
+    legend: true,
     lemmas: 3,
     withStates: { count: 2, competencies: ['recognition'] },
     settings: { 'srs.competencies': ['recognition'], 'srs.newCardsPerDay': 0 },
@@ -93,7 +94,7 @@ test('spenta: niente mascotte e monete, ma si accumulano', async ({ page }) => {
 
 test('una forma nuova si festeggia una volta', async ({ page }) => {
   await pondOn(page);
-  await seed(page, { lemmas: 3 });
+  await seed(page, { legend: true, lemmas: 3 });
   await page.getByTestId('legend').getByRole('button', { name: 'Salta' }).click();
   await growMascot(page, { forms: ['fry', 'carp'], celebrated: ['fry'] });
   const party = page.getByTestId('ceremony');
@@ -108,7 +109,6 @@ test('una forma nuova si festeggia una volta', async ({ page }) => {
 });
 
 test('il tuffo non copre la carta e finisce da solo', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('hanzi.prova.stagno', '1'));
   await shortPlan(page);
   await page.locator('.home-hero__cta').click();
   const dive = page.locator('.session-dive');

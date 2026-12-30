@@ -544,3 +544,17 @@ Da provare dal telefono:
 2. **Senza app di posta**: dopo due secondi compare come scriverci; «Copia» copia l'indirizzo.
 3. **Controllo rapido**: segnala la copia mancante e la voce cinese mancante; «Cerca aggiornamenti» risponde.
 4. **Parola sbagliata**: apri una parola in Archivio, in fondo tocca «Segnalalo»: la parola è nei dati dell'email.
+
+## 51. Mascotte, monete, stagno e obiettivi del giorno (0.16.0)
+
+Automatici: `e2e/{obiettivi,stagno,mascotte}.spec.ts`, `src/core/pond/*.test.ts`, `src/data/pond*.test.ts`, `src/features/pond/**/*.test.ts`.
+
+Da provare dal telefono:
+
+1. **La leggenda**: aggiorna l'app; in Home compare una volta sola. Scegli nome e traguardo: arrivano 100 monete.
+2. **Primo acquisto**: tocca la carpa, apri il Negozio, prova il Fior di loto e compralo; resta nello stagno e in Home.
+3. **Obiettivi**: tocca un obiettivo; a fine esercizio torni in Home, la riga è barrata e la carpa salta. Con tutti e tre le monete sono 45.
+4. **Due dispositivi**: con la sincronizzazione attiva, gli stessi obiettivi e lo stesso saldo compaiono sull'altro.
+5. **Fluidità**: lo stagno con Lanterne, Ponte e Neve scorre senza scatti.
+6. **Meno movimento**: spegni «Animazioni della mascotte»: tutto resta fermo.
+7. **Spegnere tutto**: «Mascotte e monete» spenta toglie carpa, monete e stagno; gli obiettivi restano.

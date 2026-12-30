@@ -26,7 +26,7 @@ test('resoconto per il tutor: scarica, copia e giorno passato', async ({
   expect(download.suggestedFilename()).toBe(`hanzi-studio-report-${today}.md`);
   const file = readFileSync((await download.path())!, 'utf-8');
   const report = jsonOf(file);
-  expect(report.schemaVersion).toBe(2);
+  expect(report.schemaVersion).toBe(3);
   expect(report.metadata).toMatchObject({
     date: today,
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,

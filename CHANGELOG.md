@@ -1,3 +1,36 @@
+## 0.16.0 — Mascotte, monete, stagno e obiettivi del giorno
+
+Una parte di intrattenimento, parallela allo studio: non tocca date di ripasso, padronanza, coda o statistiche (lo prova `src/data/pond.test.ts`). Dettagli in `docs/mascotte.md`.
+
+- **小鲤 Xiǎolǐ**, una carpa che cresce con le parole consolidate da quando nasce: avannotto, carpa, carpa dai lunghi baffi, drago e drago d'oro. Non regredisce mai. Da drago può nascere un avannotto con un traguardo più alto.
+- **Tre obiettivi del giorno** al posto delle tre righe della Home: ripasso, punto debole, uno vario. Fissi fino a mezzanotte, contano da qualunque strada e da ogni dispositivo.
+- **Monete** in un registro a sola aggiunta con id deterministici: due dispositivi non accreditano e non comprano due volte.
+- **Lo stagno** (`/stagno`): carpa, negozio con 17 oggetti, borsellino e stirpe. **La leggenda** spiega tutto in quattro schermate, saltabili.
+- La mascotte in Home, a inizio e a fine sessione, nelle attese e nelle schermate vuote. Voci «Mascotte e monete» e «Animazioni della mascotte» in Impostazioni.
+- Tolta l'impostazione «Scrittura: esercizi al giorno», senza più effetto; resoconto per il tutor alla versione 3.
+- Schema dati v14 (`dailyPlans`, `mascots`, `coinMoves`) con migrazione; le tabelle entrano in backup e sincronizzazione.
+- Il file iniziale dell'app è più leggero: le librerie per Excel e per il buco nero si caricano solo quando servono.
+
+## 0.15.0 — Aiuto e feedback
+
+- Pagina `/aiuto`, da Impostazioni: controllo rapido, soluzioni, domande frequenti e quattro modi di scrivere (problema, idea, domanda, feedback). L'app apre solo la posta: non invia nulla da sola.
+- Segnalazione di un errore dalla scheda della parola.
+- Se una pagina va in errore, al posto dello schermo bianco c'è che cosa fare.
+
+## 0.14.0 — Primo avvio, pagine unite, Statistiche
+
+- Primo avvio in due scelte, livello e parole al giorno, poi subito la prima carta.
+- Immersione nella barra in basso; le Bozze in Archivio, con un avviso solo se manca qualcosa.
+- Una pagina per ogni scopo: la tua AI, le parole da completare, un nuovo testo.
+- Statistiche in una schermata: quattro numeri e un grafico, il resto in gruppi chiusi.
+
+## 0.13.0 — Home con un solo numero
+
+- La Home dice un solo numero: le carte che si trovano davvero nella sessione.
+- Il limite dei ripassi al giorno funziona; raggiunto il limite si può continuare lo stesso.
+- Impostazioni solo con voci che hanno un effetto; grandezza dei caratteri, colori dei toni, animazioni e suoni ora funzionano.
+- Ricerca e filtri dell'Archivio di nuovo leggibili.
+
 ## 0.12.1 — Limite di parole nuove e impostazioni del ripasso
 
 - **Il limite di parole nuove vale davvero ovunque**: i giri di accoppiamento pescavano parole mai viste senza guardarlo, anche con il limite a 0. Ora usano solo quelle che la sessione introduce già.

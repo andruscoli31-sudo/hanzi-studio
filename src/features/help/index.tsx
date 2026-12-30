@@ -1,8 +1,9 @@
 // Aiuto e feedback: controllo rapido, soluzioni, domande frequenti e quattro modi di scriverci.
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { BookOpenCheck, Wrench } from 'lucide-react';
+import { BookOpenCheck, Fish, Wrench } from 'lucide-react';
 import { CONTACT_KINDS } from '../../core/support';
+import { useMascotOn } from '../pond/usePond';
 import { ContactPage } from './ContactPage';
 import { CONTACT_LOOK } from './contacts';
 import { FaqPage } from './FaqPage';
@@ -25,6 +26,7 @@ export function HelpRoutes() {
 
 function HelpPage() {
   const { t } = useTranslation();
+  const mascot = useMascotOn();
   return (
     <section className="help">
       <HelpHead title={t('help.title')} back="/impostazioni" />
@@ -43,6 +45,15 @@ function HelpPage() {
         title={t('help.faq.title')}
         text={t('help.faq.short')}
       />
+      {mascot && (
+        <HelpRow
+          to="/stagno?leggenda=1"
+          icon={Fish}
+          tint="var(--jade)"
+          title={t('help.legend.title')}
+          text={t('help.legend.short')}
+        />
+      )}
       <h2 className="help__group">{t('help.write')}</h2>
       {CONTACT_KINDS.map((k) => (
         <HelpRow

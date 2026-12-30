@@ -4,7 +4,6 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
-import { pondReady } from '../../core/pond/switch';
 import { ReaderView } from './ReaderView';
 
 export function ReaderPage() {
@@ -46,25 +45,24 @@ export function ReaderPage() {
         splitWords={text.splitWords}
         onSegmentation={(next) => void repo.updateText(text.id, next)}
       />
-      {pondReady() && (
-        <div className="reader-end">
-          {read && !fromGoal ? (
-            <p className="reader-end__done" role="status">
-              <Check aria-hidden="true" size={18} /> {t('goals.read')}
-            </p>
-          ) : (
-            <button
-              type="button"
-              className="button"
-              onClick={() =>
-                void repo.pond.markTextRead(text.id).then(() => fromGoal && navigate('/'))
-              }
-            >
-              <Check aria-hidden="true" size={18} /> {t('goals.markRead')}
-            </button>
-          )}
-        </div>
-      )}
+
+      <div className="reader-end">
+        {read && !fromGoal ? (
+          <p className="reader-end__done" role="status">
+            <Check aria-hidden="true" size={18} /> {t('goals.read')}
+          </p>
+        ) : (
+          <button
+            type="button"
+            className="button"
+            onClick={() =>
+              void repo.pond.markTextRead(text.id).then(() => fromGoal && navigate('/'))
+            }
+          >
+            <Check aria-hidden="true" size={18} /> {t('goals.markRead')}
+          </button>
+        )}
+      </div>
       <div className="toolbar">
         <Link
           className="button button--secondary"

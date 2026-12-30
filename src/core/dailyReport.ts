@@ -17,8 +17,8 @@ import { MIN_TRIALS_FOR_PERCENT, MONTH_DAYS, WEEK_DAYS } from './stats';
 import { DAY_MS, isEligible } from './studyQueue';
 import type { StudySettings } from './studySettings';
 
-/** 2: aggiunge parole sbagliate, coppie confuse, risposte ai contenuti dell'AI, punti e nota. */
-export const REPORT_SCHEMA_VERSION = 2;
+/** 2: aggiunge parole sbagliate, coppie confuse, risposte ai contenuti dell'AI, punti e nota. 3: toglie l'obiettivo di scrittura, sostituito dagli obiettivi del giorno. */
+export const REPORT_SCHEMA_VERSION = 3;
 /** Sotto questo numero di risposte le percentuali delle finestre non si mostrano. */
 export const REPORT_MIN_SAMPLE = MIN_TRIALS_FOR_PERCENT;
 export const WEAK_WORDS_LIMIT = 20;
@@ -120,7 +120,6 @@ export interface DailyReportData {
   syntheticVoice?: boolean;
   recordedLemmaIds?: ReadonlySet<string>;
   hskAuto: { enabled: boolean; threshold: number };
-  writingGoalPerDay: number;
   lastSyncAt: string | null;
   /** Contenuti dell'AI con le risposte dello studente. */
   activities: ShelvedActivity[];
@@ -388,7 +387,6 @@ export interface DailyReport {
     matching: boolean;
     extraPerDay: number;
     extraUpdatesState: boolean;
-    writingGoalPerDay: number;
     hskAuto: {
       enabled: boolean;
       threshold: number;
@@ -953,7 +951,6 @@ export function buildDailyReport(
       matching: settings.matching,
       extraPerDay: settings.extraPerDay,
       extraUpdatesState: settings.extraUpdatesState,
-      writingGoalPerDay: data.writingGoalPerDay,
       hskAuto: {
         ...data.hskAuto,
         batch: HSK_AUTO_BATCH,

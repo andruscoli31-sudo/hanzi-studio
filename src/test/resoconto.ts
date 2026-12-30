@@ -119,7 +119,6 @@ export function fakeData(over: Partial<DailyReportData> = {}): DailyReportData {
     clozeLemmaIds: new Set(),
     audioLemmaIds: new Set(['qualcuno']),
     hskAuto: { enabled: true, threshold: 10 },
-    writingGoalPerDay: 10,
     lastSyncAt: null,
     activities: [],
     points: { scored: [], days: [] },
