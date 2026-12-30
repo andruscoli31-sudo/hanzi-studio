@@ -1,6 +1,6 @@
 // Coda della sessione così come la si studia: piano del giorno più giri di accoppiamento. La usano sia la sessione sia la Home, che quindi dicono lo stesso numero.
 import { meaningText } from './lemmaText';
-import { matchingPool, planMatchingRounds } from './matchingPlan';
+import { matchingPool, matchingRounds, planMatchingRounds } from './matchingPlan';
 import { COMPETENCIES } from './model';
 import type { Competency } from './model';
 import { buildSessionPlan, similarityOf, spaceSimilar } from './studyQueue';
@@ -10,6 +10,23 @@ export interface SessionQueue {
   plan: SessionPlan;
   /** I passaggi della sessione: un giro di accoppiamento conta uno. */
   queue: QueueItem[];
+}
+
+/** Parole per i giri: solo quelle con il testo che la variante chiede. */
+const poolOf =
+  (data: StudyData, introducing: ReadonlySet<string>) =>
+  (variant: 'meaning' | 'pinyin') =>
+    matchingPool(
+      data.lemmas.filter((l) =>
+        variant === 'meaning' ? meaningText(l).trim() !== '' : l.pinyin.trim() !== '',
+      ),
+      data.states,
+      introducing,
+    );
+
+/** Solo giri di accoppiamento, con parole già incontrate: non introduce mai parole nuove. */
+export function buildMatchingQueue(data: StudyData, rounds: number): QueueItem[] {
+  return matchingRounds(rounds, poolOf(data, new Set()), similarityOf(data).similar);
 }
 
 export function buildSessionQueue(
@@ -26,14 +43,7 @@ export function buildSessionQueue(
   // avvicinare parole simili: si ridistanziano.
   const rounds = planMatchingRounds(
     plan.items,
-    (variant) =>
-      matchingPool(
-        data.lemmas.filter((l) =>
-          variant === 'meaning' ? meaningText(l).trim() !== '' : l.pinyin.trim() !== '',
-        ),
-        data.states,
-        introducing,
-      ),
+    poolOf(data, introducing),
     similarity.similar,
   );
   return { plan, queue: spaceSimilar(rounds, similarity) };

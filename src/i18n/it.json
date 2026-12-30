@@ -1777,6 +1777,34 @@
   "layoutPrompt": {
     "defaultText": "Prepara una scheda di studio con queste parole cinesi per uno studente italiano (livello HSK circa {{level}}). Usa i caratteri semplificati e scrivi sempre il pinyin con i toni.\nRispondi con queste sezioni, una sotto l'altra:\nTITOLO: un titolo breve\nTESTO: un breve testo in cinese che usa le parole\nPINYIN: il pinyin del testo\nTRADUZIONE: la traduzione in italiano\nPAROLE DA ESERCITARE: l'elenco delle parole con una frase d'esempio per ciascuna\n\nParole:\n{{words}}"
   },
+  "goals": {
+    "title": "Obiettivi di oggi",
+    "all": "Tutti e tre",
+    "allDone": "Fatti tutti e tre",
+    "done": "completato",
+    "home": "Torna alla Home",
+    "markRead": "Ho finito di leggere",
+    "read": "Testo già letto",
+    "do": {
+      "review_one": "Ripassa {{count}} carta",
+      "review_other": "Ripassa {{count}} carte",
+      "newWords_one": "Impara {{count}} parola nuova",
+      "newWords_other": "Impara {{count}} parole nuove",
+      "matching_one": "Fai {{count}} giro di accoppiamento",
+      "matching_other": "Fai {{count}} giri di accoppiamento",
+      "grammar": "Allena una struttura di grammatica",
+      "reading": "Leggi un testo o un dialogo",
+      "listening": "Ascolta: {{count}} risposte",
+      "recall": "Ricorda la parola: {{count}} risposte",
+      "pinyin": "Pinyin: {{count}} risposte",
+      "writing": "Scrivi a mano {{count}} parole",
+      "cloze": "Completa {{count}} frasi"
+    }
+  },
+  "coins": {
+    "count_one": "{{count}} moneta",
+    "count_other": "{{count}} monete"
+  },
   "home": {
     "overview": {
       "title": "Avanzamento di oggi"

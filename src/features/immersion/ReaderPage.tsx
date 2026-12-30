@@ -1,7 +1,9 @@
 // Pagina di lettura di un testo salvato: titolo, fonte, lettore, modifica e archiviazione.
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { Check } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
+import { pondReady } from '../../core/pond/switch';
 import { ReaderView } from './ReaderView';
 
 export function ReaderPage() {
@@ -10,6 +12,12 @@ export function ReaderPage() {
   const { repo } = useData();
   const navigate = useNavigate();
   const { data: text } = useRepoQuery((r) => r.getText(id), [id]);
+  const { data: read } = useRepoQuery(
+    async (r) => (await r.pond.readTextIds()).has(id),
+    [id],
+  );
+  /** Aperto da un obiettivo del giorno: finita la lettura si torna in Home. */
+  const fromGoal = useSearchParams()[0].get('obiettivo') === '1';
 
   if (text === undefined) return <p>{t('common.loading')}</p>;
   if (text === null || text.archived) {
@@ -37,6 +45,25 @@ export function ReaderPage() {
         splitWords={text.splitWords}
         onSegmentation={(next) => void repo.updateText(text.id, next)}
       />
+      {pondReady() && (
+        <div className="reader-end">
+          {read && !fromGoal ? (
+            <p className="reader-end__done" role="status">
+              <Check aria-hidden="true" size={18} /> {t('goals.read')}
+            </p>
+          ) : (
+            <button
+              type="button"
+              className="button"
+              onClick={() =>
+                void repo.pond.markTextRead(text.id).then(() => fromGoal && navigate('/'))
+              }
+            >
+              <Check aria-hidden="true" size={18} /> {t('goals.markRead')}
+            </button>
+          )}
+        </div>
+      )}
       <div className="toolbar">
         <Link
           className="button button--secondary"

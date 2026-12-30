@@ -53,10 +53,12 @@ export async function seed(page: Page, options: SeedOptions): Promise<void> {
     for (let i = 0; i < 60 && (await days()) === 0; i++)
       await new Promise((r) => setTimeout(r, 50));
     const tx = db.transaction(
-      ['lemmas', 'srsStates', 'examples', 'settings', 'days'],
+      ['lemmas', 'srsStates', 'examples', 'settings', 'days', 'dailyPlans'],
       'readwrite',
     );
     tx.objectStore('days').clear();
+    // Anche gli obiettivi del giorno rinascono da ciò che si inserisce qui.
+    tx.objectStore('dailyPlans').clear();
     tx.objectStore('settings').put({ key: 'hsk.autoAdd', value: o.hskAutoAdd === true });
     tx.objectStore('settings').put({ key: 'srs.matching', value: o.matching === true });
     for (const [key, value] of Object.entries(o.settings ?? {}))

@@ -11,6 +11,7 @@ import { BackupReminder } from './BackupReminder';
 import { useTheme } from './ThemeProvider';
 import { usePreferences } from './PreferencesProvider';
 import { SelectionDraft } from './SelectionDraft';
+import { PondKeeper } from '../features/pond/PondKeeper';
 import { ReturnBar } from '../features/bridge/ReturnBar';
 
 interface LayoutProps {
@@ -36,6 +37,7 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
   return (
     <div className={`shell${immersive ? ' shell--immersive' : ''}`}>
       <SelectionDraft />
+      <PondKeeper />
       <a className="skip-link" href="#contenuto">
         {t('app.skipToContent')}
       </a>
