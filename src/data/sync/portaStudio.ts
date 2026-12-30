@@ -14,6 +14,8 @@ import type {
   SrsState,
   Tag,
 } from '../../core/model';
+import { mergePlans } from '../../core/pond/goals';
+import { mergeGenerations } from '../../core/pond/mascot';
 import { mergeReviewHistory } from '../../core/reviewMerge';
 import { isBackupSetting } from '../../core/settingsClassification';
 import { scheduleReview } from '../../core/srs';
@@ -37,9 +39,24 @@ const PLAIN = {
   activities: 'updatedAt',
   activityProgress: 'updatedAt',
   days: 'updatedAt',
+  coinMoves: 'at',
+  // Senza data: ciò che arriva si unisce sempre a ciò che c'è (vedi MERGED), poi il risultato riparte.
+  dailyPlans: undefined,
+  mascots: undefined,
 } as const satisfies Record<string, string | undefined>;
 type PlainTable = keyof typeof PLAIN;
 const PLAIN_NAMES = Object.keys(PLAIN) as PlainTable[];
+
+/** Righe che non si sostituiscono: la versione arrivata e quella locale diventano una sola. */
+const MERGED: Partial<Record<PlainTable, (a: Row, b: Row) => Row>> = {
+  dailyPlans: (a, b) => mergePlans(a as never, b as never) as unknown as Row,
+  mascots: (a, b) => mergeGenerations(a as never, b as never) as unknown as Row,
+};
+/**
+ * Tabelle da cui niente si elimina. Un dispositivo con una versione dell'app che non le conosce le segnala
+ * come sparite: qui restano, e al giro dopo tornano sul server.
+ */
+const KEPT = new Set<string>(['coinMoves', 'dailyPlans', 'mascots']);
 
 /** Eventi che riguardano solo questo dispositivo: non viaggiano. */
 const LOCAL_EVENTS = new Set(['backup', 'export']);
@@ -243,8 +260,13 @@ export function portaStudio(db: HanziDb, options: StudioPortOptions = {}): Porta
       // Il log degli eventi è in sola aggiunta: un evento arrivato non cambia e non sparisce.
       if (tabella === 'events') {
         if (!eliminato && !(await table.get(id))) await table.add(row.dati as Row);
-      } else if (eliminato) await table.delete(id);
-      else await table.put(row.dati as Row);
+      } else if (eliminato) {
+        if (!KEPT.has(tabella)) await table.delete(id);
+      } else {
+        const merge = MERGED[tabella as PlainTable];
+        const mine = merge && (await table.get(id));
+        await table.put(mine ? merge(mine, row.dati as Row) : (row.dati as Row));
+      }
       return;
     }
     switch (tabella) {

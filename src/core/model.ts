@@ -1,6 +1,9 @@
 // Tipi del modello dati: lemma, frase d'esempio, categoria, tag, audio, ripasso SRS, evento, istantanea dell'archivio.
 import type { ActivityProgress, DayRecord, TutorActivity } from './activities';
 import type { AiItemRecord } from './aiImport';
+import type { CoinMove } from './pond/coins';
+import type { DailyPlan } from './pond/goals';
+import type { MascotGeneration } from './pond/mascot';
 import type { WritingOutcome } from './handwriting';
 import type { ProductionOutcome } from './production';
 import type { ReadingText } from './reader';
@@ -161,6 +164,16 @@ export type EventType =
   | 'activity.imported'
   | 'activity.answered'
   | 'activity.completed'
+  /** Lettura finita, dichiarata dallo studente in fondo al testo. */
+  | 'text.read'
+  /** Obiettivi del giorno, mascotte e monete: mai uno stato SRS. */
+  | 'goals.planned'
+  | 'goal.completed'
+  | 'mascot.born'
+  | 'mascot.target'
+  | 'mascot.renamed'
+  | 'mascot.form'
+  | 'coins.moved'
   /** Relazioni salvate (sinonimi, contrari, derivati, confusi): creazione e archiviazione logica. */
   | 'relation.create'
   | 'relation.archive'
@@ -184,6 +197,10 @@ export type EntityType =
   | 'grammar'
   /** Contenuti preparati dall'AI. */
   | 'activity'
+  /** Obiettivi del giorno, mascotte e monete. */
+  | 'day'
+  | 'mascot'
+  | 'coins'
   /** Relazioni salvate tra lemmi. */
   | 'relation'
   /** Parole esterne (fase 8). */
@@ -363,6 +380,9 @@ export const ARCHIVE_TABLES = [
   'activities',
   'activityProgress',
   'days',
+  'dailyPlans',
+  'mascots',
+  'coinMoves',
   'settings',
 ] as const;
 export type ArchiveTable = (typeof ARCHIVE_TABLES)[number];
@@ -407,6 +427,10 @@ export interface ArchiveSnapshot {
     activities?: TutorActivity[];
     activityProgress?: ActivityProgress[];
     days?: DayRecord[];
+    /** Obiettivi del giorno, mascotte e registro delle monete (schema 14). */
+    dailyPlans?: DailyPlan[];
+    mascots?: MascotGeneration[];
+    coinMoves?: CoinMove[];
     /** Solo le chiavi classificate come preferenze (formato 2, core/settingsClassification.ts). */
     settings?: SettingEntry[];
   };

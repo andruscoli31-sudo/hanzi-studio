@@ -35,6 +35,7 @@ import type { AudioSource, ListeningOutcome } from '../core/listening';
 import type { DailyReportData } from '../core/dailyReport';
 import type { AudioMeta } from '../core/audio';
 import type { RestorePreview } from '../core/archiveBackup';
+import type { PondStore } from './pond';
 import type { SafetyCopyInfo, SafetyCopyReason } from './safetyCopies';
 import type { GrammarOutcome, GrammarReview, GrammarState } from '../core/grammar';
 import type { ExternalWord, LemmaRelation, SavedRelationKind } from '../core/model';
@@ -242,6 +243,8 @@ export interface ArrivalDecision {
 }
 
 export interface ArchiveRepository {
+  /** Obiettivi del giorno, mascotte, monete e stagno (docs/mascotte.md). Non scrive mai stati di ripasso. */
+  readonly pond: PondStore;
   /** Avvisa quando i dati dell'archivio cambiano (non le impostazioni). Restituisce la disiscrizione. */
   subscribe(listener: () => void): () => void;
   /** Prepara identificativo del dispositivo e data di primo uso. */

@@ -659,7 +659,10 @@
       "settings": "Preferences",
       "activities": "AI content",
       "activityProgress": "Answers to content",
-      "days": "Days"
+      "days": "Days",
+      "dailyPlans": "Daily goals",
+      "mascots": "Mascot",
+      "coinMoves": "Coins"
     },
     "error": {
       "notJson": "The file is not readable JSON: it may be truncated or of another type.",

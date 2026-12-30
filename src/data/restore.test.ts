@@ -111,6 +111,13 @@ async function fill(repo: DexieArchiveRepository) {
     createdAt: '2026-01-01T00:00:00.000Z',
     updatedAt: '2026-01-01T00:00:00.000Z',
   });
+  await repo.pond.activate({ level: 1 });
+  await repo.db.dailyPlans.put({
+    id: '2026-01-01',
+    createdAt: '2026-01-01T00:00:00.000Z',
+    goals: [{ kind: 'review', target: 5 }],
+    done: [null],
+  });
   await repo.setSetting('srs.newCardsPerDay', 7);
   await repo.setSetting('ui.settings.revPerDay', 'custom');
   await repo.setSetting('backup.lastAt', '2026-01-01T00:00:00.000Z');
@@ -315,6 +322,9 @@ describe('formato 1', () => {
       'activities',
       'activityProgress',
       'days',
+      'dailyPlans',
+      'mascots',
+      'coinMoves',
       'settings',
     ]);
     await repo.restoreSnapshot(snapshot, 'file');

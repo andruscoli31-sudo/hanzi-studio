@@ -11,6 +11,7 @@ import {
   SCHEMA_V6,
   SCHEMA_V7,
   SCHEMA_V13,
+  SCHEMA_V14,
   SCHEMA_VERSION,
 } from './db';
 import { DexieArchiveRepository } from './dexieRepository';
@@ -80,9 +81,9 @@ describe('migrazioni dello schema', () => {
   it('lo schema attuale ha ripasso, legacyId, testi (v6), audio delle frasi (v7), grammatica (v8) e lista HSK (v9)', async () => {
     const db = new HanziDb('test-migr-v4-now');
     await db.open();
-    expect(SCHEMA_VERSION).toBe(13);
+    expect(SCHEMA_VERSION).toBe(14);
     expect(db.verno).toBe(SCHEMA_VERSION);
-    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V13).sort());
+    expect(db.tables.map((t) => t.name).sort()).toEqual(Object.keys(SCHEMA_V14).sort());
     for (const table of ['lemmas', 'examples', 'srsStates', 'reviews']) {
       expect(db.table(table).schema.idxByName.legacyId).toBeDefined();
     }
@@ -470,5 +471,38 @@ describe('migrazioni dello schema', () => {
       outcome: { steps: [], errors: [] },
     });
     expect(await repo.listGrammarStates()).toHaveLength(1);
+  });
+
+  it('v13 → v14: dati intatti; obiettivi, mascotte e monete nuovi, vuoti e utilizzabili', async () => {
+    const name = 'test-migr-v13-v14';
+    const v13 = new Dexie(name);
+    v13.version(13).stores(SCHEMA_V13);
+    await v13.table('lemmas').add(lemma('l1', '鱼', 2));
+    const day = {
+      id: '2026-12-29',
+      dueAtStart: 3,
+      goal: 100,
+      points: 42,
+      createdAt: '2026-12-29T08:00:00.000Z',
+      updatedAt: '2026-12-29T08:00:00.000Z',
+    };
+    await v13.table('days').add(day);
+    await v13.table('settings').put({ key: 'deviceId', value: 'dev' });
+    v13.close();
+
+    const db = new HanziDb(name);
+    await db.open();
+    expect(db.verno).toBe(SCHEMA_VERSION);
+    expect((await db.lemmas.get('l1'))?.simplified).toBe('鱼');
+    expect(await db.days.get(day.id)).toEqual(day);
+    expect(await db.dailyPlans.count()).toBe(0);
+    expect(await db.mascots.count()).toBe(0);
+    expect(await db.coinMoves.count()).toBe(0);
+    db.close();
+
+    const repo = new DexieArchiveRepository(new HanziDb(name), '0.16.0');
+    await repo.init();
+    await repo.pond.activate({ level: 1 });
+    expect((await repo.pond.state())?.balance).toBe(100);
   });
 });

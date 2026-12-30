@@ -2,6 +2,7 @@
 import { SETTING_TUTOR_MOMENT } from './activities';
 import { SETTING_START_LEVEL } from './hskAuto';
 import { SETTING_POINTS_GOAL, SETTING_POINTS_SHOW } from './points';
+import { SETTING_LOOK } from './pond/shop';
 import { SETTINGS, settingStorageKey } from './settingsRegistry';
 import { storageKeyOf } from './settingsStorage';
 import {
@@ -30,6 +31,7 @@ const SRS_PREFERENCES = [
   SETTING_TUTOR_MOMENT,
   SETTING_POINTS_GOAL,
   SETTING_POINTS_SHOW,
+  SETTING_LOOK,
   SETTING_NEW_PER_DAY,
   SETTING_START_LEVEL,
   SETTING_SESSION_MINUTES,

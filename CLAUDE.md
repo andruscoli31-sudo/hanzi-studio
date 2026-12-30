@@ -143,6 +143,14 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **La collezione non diminuisce mai** (`docs/dinastie.md`): conta punti e obiettivo salvati di ogni giorno. Sfide e traguardi in `src/core/challenges.ts`; nessuna sfida chiede parole nuove; i traguardi contano le parole consolidate, non i ripassi.
 - **Disegni originali** in `src/features/points/dynastyArt.tsx`, colori fissi nei due temi in `src/styles/dinastie.css`; fatti storici con fonte in `dynastyCards.ts`.
 
+## Mascotte, monete e obiettivi (versione 0.16.0, da rispettare)
+
+- **Richiesta del titolare** (`docs/mascotte.md`): prevale su `docs/specifica.md`, che il titolare considera da rifare; la specifica non va comunque modificata.
+- **Parallela allo studio**: niente di `src/core/pond/`, `src/data/pond.ts` e `src/features/pond/` scrive in FSRS, risposte, padronanza o coda (lo prova `src/data/pond.test.ts`). La mascotte non è mai triste, non rimprovera, non notifica.
+- **Registro delle monete** (`coinMoves`): a sola aggiunta, id deterministici (`COIN_IDS`), saldo = somma. Si scrive solo da `repo.pond`.
+- **Schema Dexie v14**: `dailyPlans`, `mascots`, `coinMoves`. Due dispositivi si fondono (`mergePlans`, `mergeGenerations`) e la sincronizzazione ignora le eliminazioni di queste tabelle.
+- **Obiettivi del giorno** (`src/core/pond/goals.ts`): fissi da quando si creano a mezzanotte, si calcolano dalle risposte registrate; il ripasso infinito non conta. Danno monete, mai punti.
+
 ## Regole di lavoro
 
 1. Leggere `docs/specifica.md` prima di lavorare. Se una scelta la contraddice, fermarsi e chiedere conferma.
