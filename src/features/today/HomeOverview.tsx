@@ -1,60 +1,59 @@
-// Home editoriale: scheda del ripasso con grande carattere e sigillo, numeri a filetti, piano con caratteri in riquadro, progressi di oggi.
+// Home editoriale: scheda del ripasso con il numero di carte della sessione, punti, numeri a filetti e piano di oggi.
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, ChevronDown, Clock, Flame, Pencil, Sparkles } from 'lucide-react';
-import type { Goal, HomeProgress } from '../../core/homeProgress';
-import { ringFraction } from '../../core/homeProgress';
-import type { SessionPlan } from '../../core/studyQueue';
+import type { HomeProgress } from '../../core/homeProgress';
+import { queueBreakdown } from '../../core/sessionQueue';
+import type { SessionQueue } from '../../core/sessionQueue';
 import type { CategoryWithCount, TodayStats } from '../../data/repository';
 import { categoryLabel, categoryTree } from '../archive/labels';
-import { COMPETENCIES } from '../../core/model';
-import { useStudySettings } from '../../app/useStudySettings';
 
 interface Props {
-  canStart: boolean;
-  goals: Goal[];
   progress: HomeProgress;
   streak: number;
   categories: CategoryWithCount[];
-  plan: SessionPlan;
+  /** La sessione che parte dal pulsante: il suo numero di carte è l'unico della Home. */
+  today: SessionQueue;
   stats: TodayStats;
   newLimit: number;
   reasonLine: string;
   /** Il buco nero, mostrato in alto a destra nella hero. */
   blackHole: ReactNode;
   writingTarget: number;
+  /** Fascia dei punti, sotto il pulsante di studio. */
+  points: ReactNode;
 }
 
 const RING_RADIUS = 24;
 const RING_LENGTH = 2 * Math.PI * RING_RADIUS;
 
 export function HomeOverview({
-  canStart,
-  goals,
   progress,
   streak,
   categories,
-  plan,
+  today,
   stats,
   newLimit,
   reasonLine,
   blackHole,
+  writingTarget,
+  points,
 }: Props) {
   const { t } = useTranslation();
-  const { settings } = useStudySettings();
   const [categoryId, setCategoryId] = useState('');
-  const fraction = ringFraction(goals);
-  const done = goals.reduce((sum, g) => sum + Math.min(g.done, g.target), 0);
-  const total = goals.reduce((sum, g) => sum + g.target, 0);
-  const newGoal = goals.find((g) => g.key === 'new') ?? { done: 0, target: newLimit };
+  const { plan, queue } = today;
+  const todo = queue.length;
+  const done = stats.cardsSeen;
+  const fraction = done + todo > 0 ? done / (done + todo) : 0;
+  const held = plan.heldBack > 0 && todo === 0;
   const todayQuery = new URLSearchParams({ modo: 'oggi' });
   if (categoryId) todayQuery.set('cat', categoryId);
   const cats = categories.map((c) => c.category);
-  const due = plan.dueTotal;
-  const writingDue = plan.dueByCompetency.writing ?? 0;
-  const writingGoal = goals.find((g) => g.key === 'writing') ?? { done: 0, target: 0 };
+  const rest = new URLSearchParams(todayQuery);
+  rest.set('oltre', '1');
+  const newDone = progress.learnedToday;
 
   return (
     <section className="home" aria-labelledby="home-overview-title">
@@ -78,12 +77,12 @@ export function HomeOverview({
             </p>
             <p
               className="home-hero__meta"
-              aria-label={t('home.hero.due', { count: due })}
+              aria-label={t('home.hero.todo', { count: todo })}
             >
               <strong className="home-hero__count" aria-hidden="true">
-                {due}
+                {todo}
               </strong>
-              <span aria-hidden="true">{t('home.hero.dueLabel', { count: due })}</span>
+              <span aria-hidden="true">{t('home.hero.todoLabel', { count: todo })}</span>
             </p>
             {plan.estimatedMinutes > 0 && (
               <p className="home-hero__time">
@@ -94,7 +93,7 @@ export function HomeOverview({
           </div>
           <div className="home-hero__bh">{blackHole}</div>
         </div>
-        {canStart ? (
+        {todo > 0 ? (
           <Link
             className="home-hero__cta"
             to={`/allenamento/sessione?${todayQuery.toString()}`}
@@ -104,6 +103,13 @@ export function HomeOverview({
               <span lang="zh-CN">开始</span> <ArrowRight size={18} />
             </span>
           </Link>
+        ) : held ? (
+          <div className="home-hero__none" data-testid="limit-reached">
+            <p>{t('home.limit.text')}</p>
+            <Link to={`/allenamento/sessione?${rest.toString()}`}>
+              {t('study.limit.go')}
+            </Link>
+          </div>
         ) : (
           <p className="home-hero__none">{t('home.actions.nothing')}</p>
         )}
@@ -134,14 +140,15 @@ export function HomeOverview({
             className="home-chip"
             to="/allenamento/sessione?modo=allenamento&c=writing&nuovi=0"
           >
-            <Pencil aria-hidden="true" size={14} /> {t('home.actions.writing')} (
-            {writingDue})
+            <Pencil aria-hidden="true" size={14} /> {t('home.actions.writing')}
           </Link>
           <Link className="home-chip" to="/allenamento/sessione?modo=extra">
             <Sparkles aria-hidden="true" size={14} /> {t('home.actions.infinite')}
           </Link>
         </div>
       </div>
+
+      {points}
 
       <div className="home-numbers">
         <div className="home-numbers__cell" data-testid="home-streak">
@@ -179,16 +186,11 @@ export function HomeOverview({
             </svg>
             <b>{Math.round(fraction * 100)}%</b>
           </span>
-          <span className="home-numbers__label">
-            {t('home.ring.done', { done, total })}
-          </span>
+          <span className="home-numbers__label">{t('home.ring.done')}</span>
         </div>
         <div className="home-numbers__cell">
-          <strong>
-            {newGoal.done}
-            <i>/{newGoal.target}</i>
-          </strong>
-          <span className="home-numbers__label">{t('home.newWords')}</span>
+          <strong data-testid="cards-seen">{done}</strong>
+          <span className="home-numbers__label">{t('home.today.cards')}</span>
         </div>
       </div>
 
@@ -205,26 +207,18 @@ export function HomeOverview({
               复
             </span>
             <span className="home-plan__text">
-              <strong>{t('home.plan.due')}</strong>
+              <strong>{t('home.plan.session')}</strong>
               <span className="muted small" data-testid="due-total">
-                {plan.dueTotal === 0
+                {todo === 0
                   ? t('today.plan.dueNone')
-                  : COMPETENCIES.filter(
-                      (c) =>
-                        settings?.competencies.includes(c) && plan.dueByCompetency[c] > 0,
-                    )
+                  : queueBreakdown(queue)
                       .map(
-                        (c) =>
-                          `${t(`study.competency.${c}`)}: ${plan.dueByCompetency[c]}`,
+                        ({ key, count }) =>
+                          `${t(key === 'matching' ? 'settings.review.matching' : `study.competency.${key}`)}: ${count}`,
                       )
                       .join(' · ')}
               </span>
             </span>
-            {plan.errorLemmas > 0 && (
-              <span className="home-plan__badge">
-                {t('home.plan.critical', { count: plan.errorLemmas })}
-              </span>
-            )}
           </li>
           <li className="home-plan__row">
             <span className="char-box" aria-hidden="true" lang="zh-CN">
@@ -233,17 +227,17 @@ export function HomeOverview({
             <span className="home-plan__text">
               <strong>{t('home.plan.newWords')}</strong>
               <span className="muted small" data-testid="new-available">
-                {t('today.plan.newValue', { count: plan.newAvailable, limit: newLimit })}
+                {t('home.plan.newLeft', { count: plan.newAvailable })}
               </span>
             </span>
             <span className="home-plan__progress">
               <span className="muted small">
-                {newGoal.done} / {newGoal.target}
+                {newDone} / {newLimit}
               </span>
               <span className="home-plan__bar" aria-hidden="true">
                 <span
                   style={{
-                    width: `${newGoal.target ? Math.min(100, (newGoal.done / newGoal.target) * 100) : 0}%`,
+                    width: `${newLimit ? Math.min(100, (newDone / newLimit) * 100) : 0}%`,
                   }}
                 />
               </span>
@@ -255,43 +249,27 @@ export function HomeOverview({
             </span>
             <span className="home-plan__text">
               <strong>{t('home.plan.writing')}</strong>
-              <span className="muted small">
-                {t('home.plan.writingPending', { count: writingDue })}
-              </span>
             </span>
             <span className="home-plan__progress">
               <span className="muted small" data-testid="writing-goal">
-                {writingGoal.done} / {writingGoal.target}
+                {progress.writingToday} / {writingTarget}
               </span>
               <span className="home-plan__bar" aria-hidden="true">
                 <span
                   style={{
-                    width: `${writingGoal.target ? Math.min(100, (writingGoal.done / writingGoal.target) * 100) : 0}%`,
+                    width: `${writingTarget ? Math.min(100, (progress.writingToday / writingTarget) * 100) : 0}%`,
                   }}
                 />
               </span>
             </span>
           </li>
         </ul>
-        {!canStart && <p className="muted small">{t('today.nothing')}</p>}
-      </div>
-
-      <div className="home-today" aria-labelledby="home-progress-title">
-        <h2 id="home-progress-title">{t('home.today.title')}</h2>
-        <div className="home-today__stats">
-          <p>
-            <strong data-testid="cards-seen">{stats.cardsSeen}</strong>
-            <span>{t('home.today.cards')}</span>
+        {done > 0 && (
+          <p className="home-today__notes">
+            {t('home.progress.learned', { count: progress.learnedToday })} ·{' '}
+            {t('home.progress.consolidated', { count: progress.consolidatedToday })}
           </p>
-          <p>
-            <strong data-testid="sessions-done">{stats.sessionsCompleted}</strong>
-            <span>{t('home.today.sessions')}</span>
-          </p>
-        </div>
-        <p className="home-today__notes">
-          {t('home.progress.learned', { count: progress.learnedToday })} ·{' '}
-          {t('home.progress.consolidated', { count: progress.consolidatedToday })}
-        </p>
+        )}
       </div>
     </section>
   );

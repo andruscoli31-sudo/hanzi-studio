@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test('le parole di prova si sentono dal loro file', async ({ page }) => {
   await page.goto('/impostazioni');
-  await page.getByText('Voce, velocità, riproduzione').click();
+  await page.getByText('Voce, velocità, suoni').click();
   const trial = page.getByTestId('recording-trial');
   await expect(trial.getByRole('button')).toHaveCount(20);
   await expect(trial).toContainText('Yue Tan');

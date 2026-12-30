@@ -778,7 +778,7 @@ textarea.input {
 .session__card .exercise__hanzi {
   margin-left: -0.05em;
   font-weight: 700;
-  font-size: clamp(5.5rem, 30vw, 9rem);
+  font-size: calc(clamp(5.5rem, 30vw, 9rem) * var(--zh-scale, 1));
   line-height: 1;
   letter-spacing: 0.02em;
   overflow-wrap: anywhere;
@@ -820,7 +820,7 @@ textarea.input {
   justify-items: start;
 }
 .session__card .exercise__back .exercise__hanzi {
-  font-size: clamp(4rem, 22vw, 6.5rem);
+  font-size: calc(clamp(4rem, 22vw, 6.5rem) * var(--zh-scale, 1));
 }
 .session__card .exercise__hint {
   justify-self: start;
@@ -1254,17 +1254,12 @@ textarea.input {
   color: var(--color-text-muted);
 }
 
-/* Ricerca: barra piena d'inchiostro, i filtri restano sotto. */
+/* Ricerca: campo a filetto sulla carta, i filtri restano sotto. I colori sono quelli del tema, così si leggono sempre. */
 .search-panel.card {
-  background: var(--ink);
-  color: var(--paper);
-  border: 0;
-  border-radius: var(--radius-md);
-  box-shadow: none;
-  padding: var(--space-3);
+  padding: var(--space-3) 0;
 }
 .search-panel .field__label {
-  color: #c9c0ae;
+  color: var(--color-text-muted);
   font-size: var(--text-xs);
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -1272,30 +1267,22 @@ textarea.input {
 }
 .search-panel .input[type='search'] {
   background: transparent;
-  color: var(--paper);
+  color: var(--color-text);
   border: 0;
-  border-bottom: 1.5px solid #5e594f;
+  border-bottom: 1.5px solid var(--color-rule);
   border-radius: 0;
   padding-left: 0;
 }
 .search-panel .input[type='search']::placeholder {
-  color: #8f877a;
+  color: var(--color-text-muted);
 }
 .search-panel .input[type='search']:focus-visible {
-  border-bottom-color: var(--vermilion);
+  border-bottom-color: var(--color-accent);
   outline: none;
   box-shadow: none;
 }
 .search-panel .filters-box summary {
-  color: var(--paper);
-}
-.search-panel .filters label {
-  color: #c9c0ae;
-}
-.search-panel .filters .input {
-  background: #211e19;
-  color: var(--paper);
-  border-color: #5e594f;
+  color: var(--color-text);
 }
 
 /* Schede dei lemmi come schede d'archivio: carta, filetto d'inchiostro in alto, linguetta HSK. */
@@ -1657,46 +1644,6 @@ textarea.input {
   background: var(--color-bg);
   padding-left: 0;
 }
-.settings-profiles.box {
-  padding: var(--space-3) 0 var(--space-4);
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-}
-.settings-profiles > b {
-  font-size: var(--text-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  font-weight: 800;
-}
-.settings-profiles__buttons {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 100%;
-  border: 1.5px solid var(--color-text);
-  border-radius: var(--radius-sm);
-}
-.settings-profiles__buttons .button,
-.settings-profiles__buttons .button--secondary {
-  min-height: 2.75rem;
-  padding: 0.4rem 0.25rem;
-  background: transparent;
-  color: var(--color-text);
-  box-shadow: none;
-  font-size: var(--text-sm);
-  font-weight: 700;
-  line-height: 1.15;
-}
-.settings-profiles__buttons .button + .button {
-  border-left: 1.5px solid var(--color-text);
-}
-.settings-profiles__buttons .button[aria-pressed='true'],
-.settings-profiles__buttons .button:not(.button--secondary) {
-  background: var(--color-text);
-  color: var(--color-bg);
-}
 
 /* Sezioni: niente riquadri, solo filetti; quella aperta diventa una barra d'inchiostro a tutta larghezza. */
 .settings-section,
@@ -1709,8 +1656,7 @@ textarea.input {
   box-shadow: none;
   overflow: visible;
 }
-.settings-registry > .settings-section:first-of-type,
-.settings-profiles + .settings-section {
+.settings-registry > .settings-section:first-of-type {
   border-top: 2.5px solid var(--color-rule);
 }
 .settings-section__summary {
@@ -1845,10 +1791,6 @@ textarea.input {
   .shell:not(.shell--immersive) {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   }
-}
-.settings-profiles__buttons .button {
-  justify-content: center;
-  text-align: center;
 }
 @media (max-width: 30rem) {
   .shell__brand {
@@ -4338,12 +4280,6 @@ main > section > form.card {
 .set-group__body fieldset.settings-row legend {
   padding: 0 0 var(--space-1);
   font-weight: inherit;
-}
-.set-idle > summary {
-  min-height: 2.75rem;
-  align-content: center;
-  color: var(--color-text-muted);
-  cursor: pointer;
 }
 .set-group__body .settings-check {
   padding-left: 0;

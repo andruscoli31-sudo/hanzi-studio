@@ -20,7 +20,7 @@ describe('classificazione delle impostazioni', () => {
     expect(PREFERENCE_SETTINGS.length).toBeGreaterThan(10);
     for (const k of PREFERENCE_SETTINGS) expect(k).toMatch(/^(srs|ui\.settings)\./);
     expect(PREFERENCE_SETTINGS).toContain('srs.newCardsPerDay');
-    expect(PREFERENCE_SETTINGS).toContain('ui.settings.profile');
+    expect(PREFERENCE_SETTINGS).toContain('ui.settings.revPerDay');
   });
 
   it('i dati tecnici del dispositivo non escono mai', () => {

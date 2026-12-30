@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import itJson from '../../i18n/it.json';
 import enJson from '../../i18n/en.json';
 import { SETTINGS } from '../../core/settingsRegistry';
-import { FACE_FIELDS, SKILLS } from '../../core/settingsValues';
 import { formatValue } from '../../core/settingsFormat';
 
 const SAFE = (k: string) => k.replace(/\./g, '_');
@@ -22,26 +21,14 @@ function flatKeys(obj: Record<string, unknown>, prefisso = ''): Set<string> {
   return out;
 }
 
-/** Tutte le chiavi che il pannello chiede con t(): etichette, aiuti, opzioni, versioni, facce, profili. */
+/** Tutte le chiavi che il pannello chiede con t(): etichette, aiuti, opzioni. */
 function chiaviUsate(): string[] {
   const keys: string[] = [];
   for (const e of SETTINGS) {
     keys.push(`settings.reg.${SAFE(e.k)}.l`, `settings.reg.${SAFE(e.k)}.h`);
     if (e.t === 'sel')
       for (const o of e.o ?? []) keys.push(`settings.opt.${SAFE(e.k)}.${o}`);
-    if (e.t === 'order' || e.t === 'skills')
-      for (const sk of SKILLS) keys.push(`settings.opt.${SAFE(e.k)}.${sk}`);
   }
-  for (const sk of SKILLS) {
-    keys.push(
-      `settings.v.skill.${sk}`,
-      `settings.v.skillDesc.${sk}`,
-      `settings.v.main.${sk}`,
-    );
-  }
-  for (const f of FACE_FIELDS) keys.push(`settings.v.face.${f}`);
-  for (const p of ['consigliato', 'intensivo', 'rilassato', 'ripasso'])
-    keys.push(`settings.v.profiles.hint.${p}`);
   return [...new Set(keys)];
 }
 

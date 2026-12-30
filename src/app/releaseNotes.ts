@@ -6,8 +6,12 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.12.1',
+  version: '0.13.0',
   it: [
+    'La Home comincia dallo studio e dice un solo numero: le carte che trovi davvero nella sessione.',
+    'Il limite di ripassi al giorno ora funziona: raggiunto il limite, il resto aspetta domani, oppure continui lo stesso.',
+    'Impostazioni senza voci finte: restano solo quelle che hanno un effetto. Ora funzionano anche grandezza dei caratteri, colori dei toni, animazioni e suoni.',
+    'Archivio: la ricerca e i filtri si leggono di nuovo.',
     'Il limite di parole nuove ora vale anche per gli accoppiamenti: con 0 non arriva nessuna parola mai vista.',
     'Impostazioni → Ripasso più compatta, con le spiegazioni che si aprono con «?».',
     'Audio per 6.347 parole HSK, anche se la voce del telefono è muta: 4.961 file con la voce di una persona, 1.386 con una voce sintetica.',
@@ -21,6 +25,10 @@ export const RELEASE_NOTES: ReleaseNotes = {
     'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
+    'Home starts with studying and shows one number: the cards you will really find in the session.',
+    'The daily review limit now works: once reached, the rest wait for tomorrow, or you can keep going.',
+    'Settings without fake entries: only those with an effect remain. Character size, tone colours, animations and sounds now work too.',
+    'Archive: search and filters are readable again.',
     'The new-word limit now covers matching rounds too: with 0, no unseen words arrive.',
     'Settings → Review is more compact, with explanations that open with “?”.',
     'Audio for 6,347 HSK words, even if the phone’s voice is silent: 4,961 files with a person’s voice, 1,386 with a synthetic one.',

@@ -47,13 +47,16 @@ test('Oggi mostra il piano e una sessione completa aggiorna le carte viste', asy
     examples: 8,
   });
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/Buon/);
-  await expect(page.getByTestId('due-total')).toContainText('Riconoscimento: 8');
-  await expect(page.getByTestId('reason')).toContainText('8 ripassi in scadenza');
+  await expect(page.getByTestId('due-total')).toContainText('Riconoscimento: ');
+  await expect(page.getByTestId('reason')).toContainText('ripassi in scadenza');
   await expect(page.getByTestId('new-available')).toContainText('4 da introdurre');
   await expect(page.getByTestId('cards-seen')).toHaveText('0');
 
+  const promised = await page.locator('.home-hero__count').innerText();
   await page.getByRole('link', { name: 'Continua ripasso' }).click();
   await expect(page).toHaveURL(/\/allenamento\/sessione/);
+  // Il numero della Home è quello della sessione.
+  await expect(progress(page)).toContainText(`0/${promised}`);
   // Modalità immersiva: niente barra di navigazione durante gli esercizi.
   await expect(
     page.getByRole('navigation', { name: 'Navigazione principale' }),
@@ -70,7 +73,6 @@ test('Oggi mostra il piano e una sessione completa aggiorna le carte viste', asy
   await page.getByRole('button', { name: 'Termina' }).click();
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId('cards-seen')).toHaveText('6');
-  await expect(page.getByTestId('sessions-done')).toHaveText('1');
 });
 
 test('annulla l’ultima risposta con il pulsante e con Ctrl+Z', async ({ page }) => {
@@ -146,9 +148,7 @@ test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
   await input.fill('3');
   await input.blur();
   await page.goto('/');
-  await expect(page.getByTestId('new-available')).toContainText(
-    '3 da introdurre (limite giornaliero: 3)',
-  );
+  await expect(page.getByTestId('new-available')).toContainText('3 da introdurre');
 
   await page.getByRole('link', { name: 'Continua ripasso' }).click();
   for (let i = 0; i < 3; i++) {
@@ -159,8 +159,36 @@ test('il limite di nuovi lemmi al giorno è rispettato', async ({ page }) => {
     page.getByRole('heading', { level: 1, name: 'Sessione terminata' }),
   ).toBeVisible();
   await page.getByRole('link', { name: 'Torna a Oggi' }).click();
-  await expect(page.getByTestId('new-available')).toContainText('0 da introdurre');
-  await expect(page.getByText("Per ora non c'è niente da ripassare.")).toBeVisible();
+  await expect(page.getByTestId('new-available')).toContainText('nessuna da introdurre');
+  await expect(page.getByText('Oggi non c’è altro in scadenza')).toBeVisible();
+});
+
+test('il limite dei ripassi al giorno ferma la sessione, e si può continuare lo stesso', async ({
+  page,
+}) => {
+  await seed(page, {
+    lemmas: 6,
+    withStates: { count: 6, competencies: ['recognition'] },
+    settings: { 'srs.competencies': ['recognition'], 'srs.newCardsPerDay': 0 },
+  });
+  await page.goto('/impostazioni');
+  await page.getByLabel('Ripassi al giorno').fill('2');
+  await page.getByLabel('Ripassi al giorno').blur();
+  await page.goto('/');
+  await expect(page.locator('.home-hero__count')).toHaveText('2');
+  await page.getByRole('link', { name: 'Continua ripasso' }).click();
+  for (let i = 0; i < 2; i++) {
+    await expect(progress(page)).toContainText(`${i}/2`);
+    await answerCurrent(page, 'Bene');
+  }
+  await page.getByRole('link', { name: 'Torna a Oggi' }).click();
+  await expect(page.getByTestId('limit-reached')).toContainText('limite di ripassi');
+  await page.goto('/allenamento/sessione?modo=oggi');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'Limite di oggi raggiunto',
+  );
+  await page.getByRole('link', { name: 'Continua lo stesso' }).click();
+  await expect(progress(page)).toContainText('0/4');
 });
 
 test('impostazioni del ripasso: swipe acceso di default e modificabile; il reset chiede due conferme e lascia l’archivio', async ({
@@ -216,7 +244,8 @@ test('impostazioni del ripasso: swipe acceso di default e modificabile; il reset
   ).toBeVisible();
 
   await page.goto('/');
-  await expect(page.getByTestId('due-total')).toContainText('Nessuno');
+  // Nessun ripasso resta in programma: le parole tornano nuove.
+  await expect(page.getByTestId('reason')).toHaveText('Include parole nuove.');
   await page.goto('/archivio');
   await expect(
     page.getByRole('list', { name: "Lemmi dell'archivio" }).getByRole('link'),

@@ -377,6 +377,16 @@ p {
   }
 }
 
+/* La stessa riduzione scelta in Impostazioni → Aspetto → Animazioni. */
+:root[data-motion='ridotte'] *,
+:root[data-motion='ridotte'] *::before,
+:root[data-motion='ridotte'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
 fieldset.card {
   min-inline-size: 0;
 }
@@ -2037,6 +2047,10 @@ select.input {
 .tone-5 {
   color: var(--tone-5);
 }
+/* Impostazioni → Aspetto → Colori dei toni: disattivati. */
+:root[data-tones='off'] [class^='tone-'] {
+  color: inherit;
+}
 
 /* PR N: foglio della parola (pressione prolungata in sessione), dal basso, come la vecchia app. */
 .sheet-backdrop {
@@ -2996,38 +3010,6 @@ select.input {
   min-height: 2.75rem;
   width: 100%;
 }
-.settings-profiles {
-  display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-.settings-profiles__buttons {
-  display: inline-flex;
-  flex-wrap: wrap;
-  width: fit-content;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-}
-.settings-profiles__buttons .button {
-  min-height: 2.75rem;
-  border: 0;
-  border-radius: 0;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-weight: 500;
-}
-.settings-profiles__buttons .button + .button {
-  border-left: 1px solid var(--color-border);
-}
-.settings-profiles__buttons .button[aria-pressed='true'] {
-  background: var(--color-accent-soft);
-  color: var(--color-accent-soft-text);
-  font-weight: 600;
-}
 
 .settings-row {
   display: grid;
@@ -3092,33 +3074,6 @@ select.input {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
-}
-.settings-faces {
-  display: grid;
-  gap: var(--space-4);
-}
-.settings-order {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.settings-order li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-  min-height: 2.75rem;
-  padding-inline: var(--space-3);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-}
-.settings-order .button {
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  justify-content: center;
 }
 
 /* Telefono: etichetta, aiuto e controllo uno sotto l'altro */

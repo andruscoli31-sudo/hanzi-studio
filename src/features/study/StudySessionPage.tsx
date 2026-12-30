@@ -1,6 +1,5 @@
 // Pagina della sessione di ripasso: legge i dati, costruisce la coda, crea la sessione e avvia l'esercizio.
-import { matchingPool, planMatchingRounds } from '../../core/matchingPlan';
-import { meaningText } from '../../core/lemmaText';
+import { buildSessionQueue } from '../../core/sessionQueue';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -10,12 +9,7 @@ import { listeningSources } from '../../app/wordRecordings';
 import { loadStudySettings } from '../../app/useStudySettings';
 import { COMPETENCIES } from '../../core/model';
 import type { Competency, SessionMode, StudySession } from '../../core/model';
-import {
-  buildExtraQueue,
-  buildSessionPlan,
-  similarityOf,
-  spaceSimilar,
-} from '../../core/studyQueue';
+import { buildExtraQueue } from '../../core/studyQueue';
 import type { QueueItem, SessionPlan, StudyData } from '../../core/studyQueue';
 import type { StudySettings } from '../../core/studySettings';
 import {
@@ -86,15 +80,6 @@ async function tutorForSession(repo: ArchiveRepository): Promise<SessionTutor | 
   };
 }
 
-/** Inserisce i giri di accoppiamento e ridistanzia le parole simili, che i giri possono aver avvicinato. */
-function withMatching(
-  items: QueueItem[],
-  similarity: ReturnType<typeof similarityOf>,
-  poolFor: Parameters<typeof planMatchingRounds>[1],
-): QueueItem[] {
-  return spaceSimilar(planMatchingRounds(items, poolFor, similarity.similar), similarity);
-}
-
 /** Segna una misura nel pannello prestazioni del browser (non cambia nulla per l'utente). */
 function measure(name: string, start: number): number {
   const ms = performance.now() - start;
@@ -112,7 +97,7 @@ export function StudySessionPage() {
   const [openScope, setOpenScope] = useState<ScopeSection | null>(null);
   const [params] = useSearchParams();
   // Ogni cambio di filtro ricostruisce la sessione: la coda dipende dai filtri.
-  const filterKey = ['modo', 'hsk', 'estato', 'c', 'cat', 'nuovi']
+  const filterKey = ['modo', 'hsk', 'estato', 'c', 'cat', 'nuovi', 'oltre']
     .map((k) => `${k}=${params.get(k) ?? ''}`)
     .join('&');
   return (
@@ -148,6 +133,8 @@ function SessionLoader({
     modeParam === 'allenamento' ? 'train' : modeParam === 'extra' ? 'extra' : 'today';
   const categoryId = params.get('cat');
   const includeNew = params.get('nuovi') !== '0';
+  /** «Continua lo stesso»: per questa sessione il tetto dei ripassi non vale. */
+  const beyond = params.get('oltre') === '1';
   const scope = {
     hsk: parseHskList(params.get('hsk')),
     state: parseStateList(params.get('estato')),
@@ -208,9 +195,12 @@ function SessionLoader({
           return { kind: 'ready', session, queue: extraPlan.items, data, settings };
         }
         const t1 = performance.now();
-        const plan = buildSessionPlan(data, {
+        const { plan, queue } = buildSessionQueue(data, {
           now: new Date(),
           newPerDay: settings.newCardsPerDay,
+          // Il tetto vale per la sessione di oggi; in Allenamento sceglie lo studente.
+          reviewsPerDay: mode === 'today' && !beyond ? settings.reviewsPerDay : 0,
+          matching: settings.matching,
           sessionMinutes: settings.sessionMinutes,
           enabled: enabled.length ? enabled : settings.competencies,
           includeNew,
@@ -226,26 +216,8 @@ function SessionLoader({
           !scope.mode.length;
         const tutor = plain ? await tutorForSession(repo) : null;
         if (!plan.items.length) return { kind: 'empty', plan, tutor };
-        // Accoppiamenti: circa il 15% dei passaggi, con parole nuove, vecchie e difficili.
-        const similarity = similarityOf(data);
-        const introducing = new Set(
-          plan.items.filter((it) => it.bucket === 'new').map((it) => it.lemmaId),
-        );
-        const queueItems = !settings.matching
-          ? plan.items
-          : withMatching(plan.items, similarity, (variant) =>
-              matchingPool(
-                data.lemmas.filter((l) =>
-                  variant === 'meaning'
-                    ? meaningText(l).trim() !== ''
-                    : l.pinyin.trim() !== '',
-                ),
-                data.states,
-                introducing,
-              ),
-            );
-        const session = await repo.startSession(mode, queueItems.length);
-        return { kind: 'ready', session, queue: queueItems, data, settings, tutor };
+        const session = await repo.startSession(mode, queue.length);
+        return { kind: 'ready', session, queue, data, settings, tutor };
       } catch (e) {
         return { kind: 'error', message: e instanceof Error ? e.message : String(e) };
       }
@@ -259,7 +231,7 @@ function SessionLoader({
     };
     // I filtri cambiano la sessione: la ricostruzione avviene con una nuova chiave (vedi StudySessionPage).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [repo, mode, categoryId, includeNew]);
+  }, [repo, mode, categoryId, includeNew, beyond]);
 
   /** Imposta la lista di una sezione nell'URL (vuota = tolto). */
   const setList = (key: 'hsk' | 'estato' | 'c', values: readonly (string | number)[]) => {
@@ -306,14 +278,28 @@ function SessionLoader({
   if (tutor && (boot.kind === 'empty' || tutor.moment === 'start'))
     return activity(boot.kind === 'ready', () => setTutorDone(true));
   if (boot.kind === 'empty') {
+    // La sessione è vuota solo perché il tetto del giorno è raggiunto: si può andare oltre.
+    const held = (boot.plan?.heldBack ?? 0) > 0;
+    const onward = new URLSearchParams(params);
+    onward.set('oltre', '1');
     return (
       <section>
         {filterBar}
-        <h1>{t(mode === 'extra' ? 'extra.empty.title' : 'study.empty.title')}</h1>
+        <h1>
+          {t(
+            mode === 'extra'
+              ? 'extra.empty.title'
+              : held
+                ? 'study.limit.title'
+                : 'study.empty.title',
+          )}
+        </h1>
         <div className="card">
           <p>
             {mode !== 'extra'
-              ? t('study.empty.text')
+              ? held
+                ? t('study.limit.text')
+                : t('study.empty.text')
               : boot.extraLimitReached
                 ? t('extra.empty.limit')
                 : t('extra.empty.text')}
@@ -322,9 +308,15 @@ function SessionLoader({
             <Link className="button" to="/">
               {t('study.summary.back')}
             </Link>
-            <Link className="button button--secondary" to="/archivio">
-              {t('study.empty.archive')}
-            </Link>
+            {held ? (
+              <Link className="button button--secondary" to={`?${onward.toString()}`}>
+                {t('study.limit.go')}
+              </Link>
+            ) : (
+              <Link className="button button--secondary" to="/archivio">
+                {t('study.empty.archive')}
+              </Link>
+            )}
           </div>
         </div>
       </section>

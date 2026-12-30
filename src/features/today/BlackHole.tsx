@@ -1,4 +1,5 @@
 // Buco nero su Oggi: al tocco tutto viene risucchiato verso il centro; al ritorno da Brain l'energia esce al contrario.
+import { reducedMotion } from '../../app/look';
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -28,8 +29,7 @@ export function BlackHole({ spit = false }: { spit?: boolean }) {
 
   useEffect(() => () => experience.current?.destroy(), []);
 
-  const reduceMotion = () =>
-    window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  const reduceMotion = () => reducedMotion();
 
   const enter = () => {
     if (entering) return;

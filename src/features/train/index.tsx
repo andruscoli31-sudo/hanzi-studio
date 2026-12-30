@@ -210,20 +210,6 @@ export function TrainPage() {
             {t('train.production.start')}
           </Link>
         </div>
-        <div className="card" data-testid="train-soon">
-          <h2>
-            {t('train.soon.title')}
-            <Zh text="待" />
-          </h2>
-          <ul className="plain-list">
-            {['match', 'quiz', 'translation', 'sentences'].map((k) => (
-              <li key={k}>
-                {t(`train.soon.${k}`)}{' '}
-                <span className="muted">— {t('train.soon.inArrival')}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
       </div>
     </section>
   );
