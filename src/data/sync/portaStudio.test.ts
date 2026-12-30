@@ -2,6 +2,7 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it } from 'vitest';
 import type { LemmaInput, Rating } from '../../core/model';
+import { dayKey } from '../../core/day';
 import { readTutorImport } from '../../core/activityImport';
 import { TUTOR_EXAMPLE } from '../../core/tutorPrompt';
 import { scheduleReview } from '../../core/srs';
@@ -9,6 +10,7 @@ import { MotoreSincro } from '../../ponte/sincro';
 import type { Remoto, RigaRemota } from '../../ponte/sincro';
 import { HanziDb } from '../db';
 import { DexieArchiveRepository } from '../dexieRepository';
+import type { GoalFacts } from '../pond';
 import { portaStudio } from './portaStudio';
 
 let n = 0;
@@ -362,4 +364,117 @@ describe('sincronizzazione di Studio', () => {
     },
     30_000,
   );
+
+  describe('mascotte, monete e obiettivi', () => {
+    const plan = (kind: 'grammar' | 'reading') => async (f: GoalFacts) => ({
+      day: f.day,
+      due: 0,
+      reviewed: 0,
+      reviewLimit: 0,
+      newWaiting: 0,
+      introduced: 0,
+      newLimit: 0,
+      metWords: 0,
+      matching: false,
+      competencies: [],
+      available: { listening: 0, recall: 0, pinyin: 0, writing: 0, cloze: 0 },
+      quality: f.quality,
+      previous: f.previous,
+      grammarReady: kind === 'grammar',
+      readingReady: kind === 'reading',
+    });
+    const pondOf = async (d: Device) =>
+      JSON.stringify([
+        sortKeys(await d.db.mascots.toArray()),
+        sortKeys(await d.db.coinMoves.toArray()),
+        sortKeys(await d.db.dailyPlans.toArray()),
+      ]);
+
+    it('attivati tutti e due senza rete: una nascita, un regalo, un piano, 25 monete per gli obiettivi', async () => {
+      const { remoto, rows } = server();
+      const a = await device(remoto, 'A');
+      const b = await device(remoto, 'B');
+      await a.repo.pond.activate({ level: 1, name: 'Prima' });
+      await a.repo.pond.openGoals(plan('grammar'));
+      tick(5);
+      await b.repo.pond.activate({ level: 3, name: 'Seconda' });
+      await b.repo.pond.openGoals(plan('reading'));
+      tick(5);
+      await a.repo.recordGrammarReview({
+        structureId: 'ba',
+        rating: 3,
+        responseMs: 1,
+        outcome: { steps: [], errors: [] },
+      });
+      await b.repo.pond.markTextRead('t');
+      await a.repo.pond.settle();
+      await b.repo.pond.settle();
+      await a.repo.pond.buy('cappello_bambu');
+      await b.repo.pond.buy('cappello_bambu');
+      // Prima arriva la più giovane: la più vecchia vince lo stesso.
+      await b.sync();
+      await a.sync();
+      await b.sync();
+      await a.sync();
+      await a.repo.pond.settle();
+      await b.repo.pond.settle();
+      expect(await pondOf(a)).toBe(await pondOf(b));
+      const s = (await a.repo.pond.state())!;
+      const today = dayKey(now());
+      expect(s.current).toMatchObject({ name: 'Prima', level: 1 });
+      expect((await a.repo.pond.goals())!.goals.map((g) => g.goal.kind)).toEqual([
+        'grammar',
+      ]);
+      expect(s.moves.map((m) => m.id).sort()).toEqual([
+        'acquisto:cappello_bambu',
+        'benvenuto',
+        `obiettivi:${today}`,
+        `obiettivo:${today}:1`,
+      ]);
+      expect(s.balance).toBe(45);
+      expect([...rows.values()].filter((r) => r.eliminato)).toEqual([]);
+    });
+
+    it('acquisti diversi senza rete oltre il saldo: gli oggetti restano, il saldo è zero', async () => {
+      const { remoto } = server();
+      const a = await device(remoto, 'A');
+      const b = await device(remoto, 'B');
+      await a.repo.pond.activate({ level: 1 });
+      await a.sync();
+      await b.sync();
+      await a.repo.pond.buy('cappello_bambu');
+      await b.repo.pond.buy('fiore_pesco');
+      await a.sync();
+      await b.sync();
+      await a.sync();
+      const s = (await a.repo.pond.state())!;
+      expect([...s.owned].sort()).toEqual(['cappello_bambu', 'fiore_pesco']);
+      expect(s.balance).toBe(0);
+      expect(await pondOf(a)).toBe(await pondOf(b));
+    });
+
+    it('un dispositivo con la versione di prima non le conosce: le segnala sparite, ma qui restano', async () => {
+      const { remoto, rows } = server();
+      const a = await device(remoto, 'A');
+      await a.repo.pond.activate({ level: 1 });
+      await a.repo.pond.openGoals(plan('grammar'));
+      await a.sync();
+      tick();
+      const known = [...rows.values()].filter((r) =>
+        ['mascots', 'coinMoves', 'dailyPlans'].includes(r.tabella),
+      );
+      expect(known).toHaveLength(3);
+      const aggiornato = now().toISOString();
+      await remoto.invia(
+        known.map((r) => ({ ...r, eliminato: true, dati: null, aggiornato })),
+      );
+      await a.sync();
+      expect((await a.repo.pond.state())?.balance).toBe(100);
+      // Il giro dopo rimette tutto sul server, e un dispositivo aggiornato lo riceve.
+      await a.sync();
+      const b = await device(remoto, 'B');
+      await b.sync();
+      expect(await pondOf(b)).toBe(await pondOf(a));
+    });
+  });
 });

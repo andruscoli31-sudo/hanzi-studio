@@ -162,6 +162,7 @@ import type {
   PointsToday,
 } from './repository';
 import { AudioQuotaError } from './repository';
+import { PondStore } from './pond';
 
 export const SETTING_DEVICE_ID = 'deviceId';
 export const SETTING_FIRST_USE = 'firstUseAt';
@@ -209,6 +210,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
   private listeners = new Set<() => void>();
   private deviceId: string | null = null;
   private readonly safetyCopies: SafetyCopyStore;
+  /** Obiettivi del giorno, mascotte e monete: tabelle proprie, mai gli stati di ripasso. */
+  readonly pond: PondStore;
 
   constructor(
     readonly db: HanziDb = new HanziDb(),
@@ -217,6 +220,20 @@ export class DexieArchiveRepository implements ArchiveRepository {
     private readonly catalog: CatalogSource = catalogSource,
   ) {
     this.safetyCopies = new SafetyCopyStore(db.name);
+    this.pond = new PondStore({
+      db,
+      now,
+      ready: () => this.getDeviceId(),
+      log: (...event) => this.log(...event),
+      notify: () => this.notify(),
+      scoredSince: async (from) => this.scoredSince(from, await db.days.toArray()),
+      extraReviewIds: async (from) =>
+        new Set(
+          (await this.extraSince(from)).flatMap(
+            (e) => (e.payload as { reviewId?: string }).reviewId ?? [],
+          ),
+        ),
+    });
   }
 
   // ---------- infrastruttura ----------
@@ -1306,6 +1323,9 @@ export class DexieArchiveRepository implements ArchiveRepository {
         activities: await db.activities.toArray(),
         activityProgress: await db.activityProgress.toArray(),
         days: await db.days.toArray(),
+        dailyPlans: await db.dailyPlans.toArray(),
+        mascots: await db.mascots.toArray(),
+        coinMoves: await db.coinMoves.toArray(),
         settings: (await db.settings.toArray()).filter((e) => isBackupSetting(e.key)),
       }),
     );
@@ -2403,6 +2423,8 @@ export class DexieArchiveRepository implements ArchiveRepository {
     // I punti si calcolano dalle risposte, che qui spariscono: prima si salvano, anche quelli di oggi.
     await this.openDay();
     await this.savePoints(addDays(dayKey(this.now()), 1));
+    // Lo stesso vale per obiettivi completati e monete maturate: poi restano, qualunque cosa succeda alle risposte.
+    await this.pond.settle();
     const db = this.db;
     const counts = await db.transaction(
       'rw',

@@ -659,7 +659,10 @@
       "settings": "Preferenze",
       "activities": "Contenuti dell'IA",
       "activityProgress": "Risposte ai contenuti",
-      "days": "Giorni"
+      "days": "Giorni",
+      "dailyPlans": "Obiettivi del giorno",
+      "mascots": "Mascotte",
+      "coinMoves": "Monete"
     },
     "error": {
       "notJson": "Il file non è un JSON leggibile: può essere troncato o di un altro tipo.",

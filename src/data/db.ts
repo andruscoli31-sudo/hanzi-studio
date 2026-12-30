@@ -1,6 +1,9 @@
 // Database locale IndexedDB gestito con Dexie: tabelle, indici e versione dello schema.
 import type { ActivityProgress, DayRecord, TutorActivity } from '../core/activities';
 import type { AiItemRecord } from '../core/aiImport';
+import type { CoinMove } from '../core/pond/coins';
+import type { DailyPlan } from '../core/pond/goals';
+import type { MascotGeneration } from '../core/pond/mascot';
 import Dexie from 'dexie';
 import type { PromiseExtended, Table } from 'dexie';
 import { loadHskIndex } from './hskList';
@@ -34,7 +37,7 @@ import type {
 export const DB_NAME = 'hanzi-studio';
 
 /** Versione attuale dello schema. Ogni modifica futura aggiunge una versione in migrations.ts. */
-export const SCHEMA_VERSION = 13;
+export const SCHEMA_VERSION = 14;
 
 /**
  * Schema versione 1. Il primo campo è la chiave primaria; gli altri sono indici.
@@ -141,6 +144,14 @@ export const SCHEMA_V13 = {
   days: 'id',
 } as const;
 
+/** Schema versione 14: obiettivi del giorno, generazioni della mascotte e registro delle monete. Tabelle nuove. */
+export const SCHEMA_V14 = {
+  ...SCHEMA_V13,
+  dailyPlans: 'id',
+  mascots: 'id',
+  coinMoves: 'id, at',
+} as const;
+
 export class HanziDb extends Dexie {
   lemmas!: Table<Lemma, string>;
   examples!: Table<Example, string>;
@@ -160,6 +171,9 @@ export class HanziDb extends Dexie {
   activities!: Table<TutorActivity, string>;
   activityProgress!: Table<ActivityProgress, string>;
   days!: Table<DayRecord, string>;
+  dailyPlans!: Table<DailyPlan, string>;
+  mascots!: Table<MascotGeneration, string>;
+  coinMoves!: Table<CoinMove, string>;
   lemmaRelations!: Table<LemmaRelation, string>;
   externalWords!: Table<ExternalWord, string>;
 
@@ -178,6 +192,7 @@ export class HanziDb extends Dexie {
     this.version(11).stores(SCHEMA_V11);
     this.version(12).stores(SCHEMA_V12);
     this.version(13).stores(SCHEMA_V13);
+    this.version(14).stores(SCHEMA_V14);
   }
 
   private prepared: Promise<void> | null = null;
