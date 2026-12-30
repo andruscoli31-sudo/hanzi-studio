@@ -7,6 +7,8 @@ import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import { usePreferences } from '../../app/PreferencesProvider';
+import { TextZoom } from '../../app/TextZoom';
+import { useReadingZoom } from '../../app/useReadingZoom';
 import { isValidHanzi } from '../../core/hanzi';
 import type { Lemma } from '../../core/model';
 import { parsePinyin } from '../../core/pinyin';
@@ -63,6 +65,13 @@ export function ReaderView({
   // Pinyin per frase: parte dalla preferenza globale; ogni frase si può attivare o disattivare.
   const [pinyinToggled, setPinyinToggled] = useState<Set<number>>(new Set());
   const [selected, setSelected] = useState<Selected | null>(null);
+  const [zoom, setZoom] = useReadingZoom();
+  // Il pulsante pinyin in alto vale per tutte le frasi: le scelte fatte frase per frase si azzerano.
+  const [globalPinyin, setGlobalPinyin] = useState(showPinyin);
+  if (globalPinyin !== showPinyin) {
+    setGlobalPinyin(showPinyin);
+    setPinyinToggled(new Set());
+  }
   const [adding, setAdding] = useState<string | null>(null);
   const [message, setMessage] = useState('');
 
@@ -186,7 +195,13 @@ export function ReaderView({
         {message}
       </p>
 
-      <div className="reader__text hanzi" lang="zh-Hans">
+      <TextZoom zoom={zoom} onChange={setZoom} />
+
+      <div
+        className="reader__text hanzi"
+        lang="zh-Hans"
+        style={{ fontSize: `${1.5 * zoom}rem` }}
+      >
         {sentences.map((s) => {
           const withPinyin = sentenceHasPinyin(s.index);
           return (
@@ -426,7 +441,7 @@ function WordPanel({
 }
 
 /** Aggiunta rapida: caratteri già inseriti, pinyin e significato facoltativi (altrimenti tag «da-completare»). */
-function AddWordPanel({
+export function AddWordPanel({
   word,
   onClose,
   onAdded,

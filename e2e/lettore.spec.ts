@@ -98,6 +98,7 @@ test('lettore: testo, metadati, scheda, pinyin per frase, aggiunta e proposta do
   await expect(rt(0).first()).toBeVisible();
 
   // Pressione prolungata: aggiunge 上 come «non ancora studiata».
+  await word('上').evaluate((el) => el.scrollIntoView({ block: 'center' }));
   const box = await word('上').boundingBox();
   if (!box) throw new Error('parola non visibile');
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);

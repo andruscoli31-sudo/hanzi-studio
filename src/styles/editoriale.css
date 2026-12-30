@@ -3768,7 +3768,7 @@ main > section > form.card {
 }
 .catalog-line__zh {
   font-family: var(--font-hanzi);
-  font-size: 1.3rem;
+  font-size: calc(1.3rem * var(--reading-zoom, 1));
   line-height: 1.45;
 }
 .catalog-line__tr {
@@ -4615,4 +4615,62 @@ main > section > form.card {
 .crash__data {
   overflow-wrap: anywhere;
   white-space: pre-wrap;
+}
+
+/* Lettura: pinyin e traduzione seguono la lente; le parole si toccano per salvarle. */
+.catalog-reading .catalog-line .pinyin,
+.catalog-reading .catalog-line__tr {
+  font-size: calc(1em * var(--reading-zoom, 1));
+}
+.tap-word {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px dotted var(--color-border-strong);
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.tap-word + .tap-word {
+  margin-left: 0.22em;
+}
+.tap-word[data-saved] {
+  border-bottom: 2px solid var(--color-ok);
+}
+.tap-word[aria-pressed='true'] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-text);
+}
+.catalog-toggles {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.text-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+.text-zoom output {
+  min-width: 3.2rem;
+  font-size: var(--text-sm);
+  text-align: center;
+}
+.text-zoom button,
+.catalog-toggles .text-zoom button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+}
+.text-zoom button:disabled {
+  opacity: 0.4;
+  cursor: default;
 }

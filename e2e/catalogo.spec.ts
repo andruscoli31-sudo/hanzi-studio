@@ -18,6 +18,42 @@ test('griglia HSK: una parola del catalogo entra già completa, con la sua frase
   await expect(page.getByTestId('draft-item')).toHaveCount(0);
 });
 
+test('lettura: parola salvata sul posto, pinyin dal pulsante in alto, lente e ritorno', async ({
+  page,
+}) => {
+  await seed(page, { lemmas: 1 });
+  await page.goto('/archivio/catalogo?livello=1&tipo=dialoghi');
+  await page.getByRole('link', { name: /去喝茶/ }).click();
+  const article = page.locator('.catalog-reading');
+
+  const header = page.locator('.shell__header .pinyin-toggle');
+  await expect(article.locator('.catalog-reading__head')).toBeVisible();
+  const shown = await article.locator('.pinyin').count();
+  await header.click();
+  await expect
+    .poll(async () => (await article.locator('.pinyin').count()) === 0)
+    .toBe(shown > 0);
+  await header.click();
+
+  await article.locator('.tap-word:not([data-saved])').first().click();
+  const panel = page.getByTestId('reading-word');
+  await panel.getByRole('button', { name: 'Salva parola' }).click();
+  const save = page
+    .getByTestId('add-panel')
+    .getByRole('button', { name: /Salva|Aggiungi/ });
+  if (await save.isVisible()) await save.click();
+  await expect(panel).toContainText('in archivio');
+  await panel.getByRole('button', { name: 'Chiudi' }).click();
+
+  await page.getByRole('button', { name: 'Testo più grande' }).click();
+  await expect(page.locator('.text-zoom output')).toHaveText('115%');
+
+  await page.getByRole('button', { name: 'Apri nel lettore' }).click();
+  await expect(page.locator('.text-zoom output')).toHaveText('115%');
+  await page.getByRole('link', { name: /Torna al testo del catalogo/ }).click();
+  await expect(article).toBeVisible();
+});
+
 test('Bozze: «Completa dal catalogo» mostra l’anteprima e poi riempie la parola', async ({
   page,
 }) => {
