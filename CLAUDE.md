@@ -49,6 +49,9 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Il limite vale per ogni strada** (0.12.1): anche i giri di accoppiamento usano parole mai viste solo se la sessione le introduce già (`introducing` in `matchingPool`); il conto del giorno guarda tutto l'archivio, non solo i filtri.
 - **Valutazione**: Again=1, Hard=2, Good=3, Easy=4. Una scelta sbagliata nelle modalità a scelta vale Again e si registra subito; da corretta si sceglie il voto.
 - **Pinyin negli esercizi**: nascosto nella domanda, visibile dopo la risposta e solo se il pulsante globale lo permette (la sola eccezione sono le opzioni della modalità Pinyin, che sono la risposta). Lo stato del pulsante è la preferenza di visualizzazione in localStorage (non c'è una seconda impostazione «pinyin di default» nella tabella `settings`).
+- **Limite dei ripassi** (0.13.0): `ui.settings.revPerDay` (100, 0 = nessun limite) vale per la sessione di oggi e conta le risposte del giorno su parole già incontrate, in tutto l'archivio; non tocca le parole nuove né le date FSRS. Raggiunto il limite, «Continua lo stesso» (`oltre=1`) lo toglie per quella sessione.
+- **Un solo numero in Home** (0.13.0): Home e sessione usano la stessa `buildSessionQueue` (`src/core/sessionQueue.ts`), così il numero grande è la lunghezza vera della sessione. Niente altri totali di carte in Home.
+- **Registro delle Impostazioni** (`src/core/settingsRegistry.ts`): contiene solo voci che hanno un effetto; una voce nuova si aggiunge insieme al codice che la usa. Aspetto e suoni si applicano in `src/app/look.ts`.
 - **Impostazioni del ripasso** nella tabella `settings`: `srs.newCardsPerDay`, `srs.sessionMinutes`, `srs.enableSwipe`, `srs.competencies`.
 - **Nessun contenuto generato dall'AI** tocca gli stati SRS: solo risposte osservate dello studente.
 

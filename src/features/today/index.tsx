@@ -5,11 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import type { HskAutoAddSummary } from '../../core/hskAuto';
-import {
-  dailyGoals,
-  readWritingGoal,
-  SETTING_WRITING_GOAL,
-} from '../../core/homeProgress';
+import { readWritingGoal, SETTING_WRITING_GOAL } from '../../core/homeProgress';
 import { TodayContent } from '../activities/TodayContent';
 import { HomePoints } from '../points/HomePoints';
 import { HomeOverview } from './HomeOverview';
@@ -18,13 +14,13 @@ import { InteractiveCard } from '../bridge/InteractiveCard';
 import { NewsCard } from '../bridge/NewsTour';
 import { listeningSources } from '../../app/wordRecordings';
 import { useStudySettings } from '../../app/useStudySettings';
-import { buildSessionPlan } from '../../core/studyQueue';
-import type { SessionPlan } from '../../core/studyQueue';
+import { buildSessionQueue } from '../../core/sessionQueue';
+import type { SessionQueue } from '../../core/sessionQueue';
 import type { StudySettings } from '../../core/studySettings';
 import type { ArchiveRepository, TodayStats } from '../../data/repository';
 
 interface TodayData {
-  plan: SessionPlan;
+  today: SessionQueue;
   stats: TodayStats;
   lemmaCount: number;
 }
@@ -39,13 +35,16 @@ async function loadToday(
     repo.getTodayStats(now),
   ]);
   const data = { ...loaded, ...(await listeningSources(loaded.lemmas, settings)) };
-  const plan = buildSessionPlan(data, {
+  // La stessa coda della sessione: la Home dice quante carte si troveranno davvero.
+  const today = buildSessionQueue(data, {
     now,
     newPerDay: settings.newCardsPerDay,
+    reviewsPerDay: settings.reviewsPerDay,
     sessionMinutes: settings.sessionMinutes,
+    matching: settings.matching,
     enabled: settings.competencies,
   });
-  return { plan, stats, lemmaCount: data.lemmas.length };
+  return { today, stats, lemmaCount: data.lemmas.length };
 }
 
 /** Saluto in cinese per la colonna verticale accanto al titolo (elemento editoriale, non tradotto). */
@@ -134,12 +133,12 @@ export function TodayPage() {
     );
   }
 
-  const { plan, stats, lemmaCount } = data;
+  const { today, stats, lemmaCount } = data;
+  const { plan } = today;
   if (lemmaCount === 0) {
     return (
       <section>
         <h1>{greeting}</h1>
-        <TodayContent />
         <CatalogInvite />
         <div className="card">
           <h2>{t('today.emptyArchive.title')}</h2>
@@ -153,21 +152,19 @@ export function TodayPage() {
             </Link>
           </div>
         </div>
+        <TodayContent />
         <NewsCard />
         <InteractiveCard />
       </section>
     );
   }
 
-  // Motivo della selezione, in una riga: solo i gruppi presenti nella sessione.
+  // Motivo della selezione, in una riga e senza altri numeri: solo i gruppi presenti nella sessione.
   const parts: string[] = [];
-  if (plan.plannedByBucket.due)
-    parts.push(t('today.reason.due', { count: plan.plannedByBucket.due }));
-  if (plan.errorLemmas) parts.push(t('today.reason.errors', { count: plan.errorLemmas }));
-  if (plan.plannedByBucket.weak)
-    parts.push(t('today.reason.weak', { count: plan.plannedByBucket.weak }));
-  if (plan.plannedByBucket.new)
-    parts.push(t('today.reason.new', { count: plan.plannedByBucket.new }));
+  if (plan.plannedByBucket.due) parts.push(t('today.reason.due'));
+  if (plan.errorLemmas) parts.push(t('today.reason.errors'));
+  if (plan.plannedByBucket.weak) parts.push(t('today.reason.weak'));
+  if (plan.plannedByBucket.new) parts.push(t('today.reason.new'));
   const reason = parts.length
     ? t('today.reason.include', { list: parts.join(', ') })
     : '';
@@ -186,34 +183,22 @@ export function TodayPage() {
         </p>
       )}
 
-      <HomePoints />
-      <TodayContent />
-      {home && data && (
+      {home && (
         <HomeOverview
-          canStart={data.plan.items.length > 0}
           categories={home.categories}
           progress={home.progress}
           streak={home.streak}
-          plan={plan}
+          today={today}
           stats={stats}
           newLimit={settings.newCardsPerDay}
           reasonLine={reason}
           writingTarget={home.writingTarget}
-          goals={dailyGoals(
-            {
-              newTarget: settings.newCardsPerDay,
-              reviewTarget:
-                data.plan.plannedByBucket.due +
-                data.plan.plannedByBucket.error +
-                data.plan.plannedByBucket.weak,
-              writingTarget: home.writingTarget,
-            },
-            home.progress,
-          )}
+          points={<HomePoints />}
           blackHole={<BlackHole spit={spit} />}
         />
       )}
 
+      <TodayContent />
       <NewsCard />
       <InteractiveCard />
 

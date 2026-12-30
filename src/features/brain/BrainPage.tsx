@@ -1,4 +1,5 @@
 // Brain: scelte (aree, periodo, categorie, interessi, intensità, materiali), preparazione del documento e ritorno a Oggi.
+import { reducedMotion } from '../../app/look';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -63,7 +64,7 @@ export function BrainPage() {
 
   const backHome = () => {
     if (closing) return;
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const reduce = reducedMotion();
     setClosing(true);
     window.setTimeout(
       () => navigate('/', { state: { spit: true } }),

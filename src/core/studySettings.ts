@@ -5,6 +5,8 @@ import { SWIPE_THRESHOLD, cleanSwipeMap } from './gesture';
 import type { SwipeMap } from './gesture';
 
 export const SETTING_NEW_PER_DAY = 'srs.newCardsPerDay';
+/** Tetto dei ripassi al giorno (la chiave è quella del registro delle Impostazioni): 0 = nessun limite. */
+export const SETTING_REVIEWS_PER_DAY = 'ui.settings.revPerDay';
 export const SETTING_SESSION_MINUTES = 'srs.sessionMinutes';
 export const SETTING_SWIPE = 'srs.enableSwipe';
 /** Swipe (R1): soglia in pixel e voto di ciascuna delle quattro direzioni diagonali. */
@@ -22,11 +24,14 @@ export const SETTING_LISTENING_VOICE = 'srs.listeningVoice';
 export const SETTING_GRAMMAR_ACTIVE = 'srs.grammarActive';
 
 export const NEW_PER_DAY = { min: 0, max: 500, default: 10 } as const;
+export const REVIEWS_PER_DAY = { min: 0, max: 5000, default: 100 } as const;
 export const SESSION_MINUTES = { min: 5, max: 60 } as const;
 export const EXTRA_PER_DAY = { min: 0, max: 500, default: 50 } as const;
 
 export interface StudySettings {
   newCardsPerDay: number;
+  /** Ripassi al giorno nella sessione di oggi: 0 = nessun limite. */
+  reviewsPerDay: number;
   sessionMinutes: number;
   /** Swipe sulla scheda: acceso di default (spento solo se l'utente lo ha spento). */
   enableSwipe: boolean;
@@ -79,6 +84,12 @@ export function readStudySettings(
       NEW_PER_DAY.min,
       NEW_PER_DAY.max,
       NEW_PER_DAY.default,
+    ),
+    reviewsPerDay: clampInt(
+      get(SETTING_REVIEWS_PER_DAY),
+      REVIEWS_PER_DAY.min,
+      REVIEWS_PER_DAY.max,
+      REVIEWS_PER_DAY.default,
     ),
     sessionMinutes: clampInt(
       get(SETTING_SESSION_MINUTES),

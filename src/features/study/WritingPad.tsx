@@ -1,4 +1,5 @@
 // Area di scrittura a mano: hanzi-writer verifica ogni tratto e l'ordine; candidati e feedback a fine esercizio.
+import { reducedMotion } from '../../app/look';
 import HanziWriter from 'hanzi-writer';
 import type { StrokeData } from 'hanzi-writer';
 import { Eraser, Expand, Minimize2, Play, Undo2 } from 'lucide-react';
@@ -40,11 +41,6 @@ interface Props {
 
 /** Numero massimo di caratteri dell'archivio confrontati per i candidati. */
 export const POOL_LIMIT = 400;
-
-const reducedMotion = () =>
-  typeof window !== 'undefined' &&
-  typeof window.matchMedia === 'function' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function WritingPad({
   word,

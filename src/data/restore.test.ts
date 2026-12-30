@@ -112,7 +112,7 @@ async function fill(repo: DexieArchiveRepository) {
     updatedAt: '2026-01-01T00:00:00.000Z',
   });
   await repo.setSetting('srs.newCardsPerDay', 7);
-  await repo.setSetting('ui.settings.profile', 'custom');
+  await repo.setSetting('ui.settings.revPerDay', 'custom');
   await repo.setSetting('backup.lastAt', '2026-01-01T00:00:00.000Z');
   await repo.setSetting('reader.mode', 'x');
   return { book, cat };
@@ -142,7 +142,7 @@ describe('ciclo completo', () => {
     expect(after.settings).toEqual(
       expect.arrayContaining([
         { key: 'srs.newCardsPerDay', value: 7 },
-        { key: 'ui.settings.profile', value: 'custom' },
+        { key: 'ui.settings.revPerDay', value: 'custom' },
       ]),
     );
     expect(await empty.getSetting('backup.lastAt')).toBeUndefined();
@@ -170,7 +170,7 @@ describe('ciclo completo', () => {
     expect('deviceId' in s).toBe(false);
     expect(s.data.settings?.map((e) => e.key).sort()).toEqual([
       'srs.newCardsPerDay',
-      'ui.settings.profile',
+      'ui.settings.revPerDay',
     ]);
     expect(s.data.mediaAssets[0].dataBase64).toBeUndefined();
     expect(s.counts).toMatchObject({ lemmas: 2, reviews: 2, aiItems: 1, mediaAssets: 1 });

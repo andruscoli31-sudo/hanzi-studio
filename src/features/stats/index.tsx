@@ -624,34 +624,6 @@ export function StatsPage() {
               <ConfusedPairs />
             </section>
 
-            <section className="card" aria-labelledby="chart-infinite">
-              <h2 id="chart-infinite">
-                {t('stats.charts.infinite.title')}
-                <Zh text={TITLE_ZH['stats.charts.infinite.title']} />
-              </h2>
-              <ul className="stat-tiles">
-                <li className="stat-tile">
-                  <span className="stat-tile__value">{s.extra.last30}</span>
-                  <span className="stat-tile__label">
-                    {t('stats.charts.infinite.answers')}
-                  </span>
-                </li>
-                <li className="stat-tile">
-                  <span className="stat-tile__value">–</span>
-                  <span className="stat-tile__label">
-                    {t('stats.charts.infinite.correct')}
-                  </span>
-                </li>
-                <li className="stat-tile">
-                  <span className="stat-tile__value">–</span>
-                  <span className="stat-tile__label">
-                    {t('stats.charts.infinite.words')}
-                  </span>
-                </li>
-              </ul>
-              <p className="muted small">{t('stats.charts.infinite.hint')}</p>
-            </section>
-
             <section className="card" aria-labelledby="chart-hsk">
               <h2 id="chart-hsk">
                 {t('stats.charts.hskProgress.title')}

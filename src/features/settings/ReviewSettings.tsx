@@ -13,7 +13,12 @@ import {
 import { HSK_AUTO_THRESHOLD } from '../../core/hskAuto';
 import { COMPETENCIES } from '../../core/model';
 import type { Competency } from '../../core/model';
-import { EXTRA_PER_DAY, NEW_PER_DAY, SESSION_MINUTES } from '../../core/studySettings';
+import {
+  EXTRA_PER_DAY,
+  NEW_PER_DAY,
+  REVIEWS_PER_DAY,
+  SESSION_MINUTES,
+} from '../../core/studySettings';
 import { PointsSettings } from '../points/PointsSettings';
 import { SrsReset } from './SettingsExtras';
 import { TutorMomentSetting } from './TutorMomentSetting';
@@ -199,6 +204,18 @@ export function ReviewSettings() {
               min={SESSION_MINUTES.min}
               max={SESSION_MINUTES.max}
               onChange={(sessionMinutes) => void update({ sessionMinutes })}
+            />
+            <NumberRow
+              label={t('settings.reg.revPerDay.l')}
+              hint={
+                Number(values.revPerDay) === 0
+                  ? t('settings.review.noCap')
+                  : hints && t('settings.reg.revPerDay.h')
+              }
+              value={Number(values.revPerDay)}
+              min={REVIEWS_PER_DAY.min}
+              max={REVIEWS_PER_DAY.max}
+              onChange={(n) => void set('revPerDay', n)}
             />
             <NumberRow
               label={t('settings.review.extra')}

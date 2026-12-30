@@ -215,6 +215,63 @@ describe('errori recenti', () => {
   });
 });
 
+describe('limite dei ripassi al giorno', () => {
+  const lemmas = Array.from({ length: 8 }, (_, i) => lemma(i));
+  const states = lemmas.slice(0, 6).map((l) => state(l.id, 'recognition'));
+  const only = { competencies: ['recognition'] as Competency[] };
+
+  it('senza limite, o con 0, entrano tutti i ripassi scaduti', () => {
+    const d = data({ lemmas, states });
+    for (const over of [{}, { reviewsPerDay: 0 }]) {
+      const p = buildSessionPlan(d, opts({ ...only, ...over }));
+      expect(p.plannedByBucket.due).toBe(6);
+      expect(p.heldBack).toBe(0);
+    }
+  });
+
+  it('il limite toglie ripassi, non parole nuove, e dice quanti restano', () => {
+    const p = buildSessionPlan(
+      data({ lemmas, states }),
+      opts({ ...only, reviewsPerDay: 2 }),
+    );
+    expect(p.plannedByBucket).toMatchObject({ due: 2, new: 2 });
+    expect(p.heldBack).toBe(4);
+  });
+
+  it('scalano le risposte di oggi su parole già note, non quelle sulle parole nuove di oggi', () => {
+    const p = buildSessionPlan(
+      data({
+        lemmas,
+        // l7 è stata introdotta un'ora fa: la sua risposta conta nel limite delle parole nuove.
+        states: [
+          ...states,
+          state('l7', 'recognition', { createdAt: iso(-H), due: iso(D) }),
+        ],
+        reviews: [
+          review('l0', 'recognition', 3, -5 * D),
+          review('l0', 'recognition', 3, -H),
+          review('l7', 'recognition', 3, -H),
+        ],
+      }),
+      opts({ ...only, reviewsPerDay: 2, includeNew: false }),
+    );
+    expect(p.plannedByBucket.due).toBe(1);
+  });
+
+  it('a limite raggiunto la sessione è vuota ma dice che restano ripassi', () => {
+    const p = buildSessionPlan(
+      data({
+        lemmas,
+        states,
+        reviews: [review('l0', 'recall', 3, -5 * D), review('l0', 'recall', 3, -H)],
+      }),
+      opts({ ...only, reviewsPerDay: 1, includeNew: false }),
+    );
+    expect(p.items).toHaveLength(0);
+    expect(p.heldBack).toBe(6);
+  });
+});
+
 describe('nuovi lemmi', () => {
   const pool = Array.from({ length: 30 }, (_, i) => lemma(i));
 

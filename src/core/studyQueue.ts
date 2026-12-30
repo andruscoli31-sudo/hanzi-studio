@@ -45,6 +45,8 @@ export interface StudyData {
 export interface QueueOptions {
   now: Date;
   newPerDay: number;
+  /** Tetto dei ripassi del giorno; assente o 0 = nessun limite. Le parole nuove hanno il loro limite. */
+  reviewsPerDay?: number;
   sessionMinutes: number;
   /** Modalità attive. */
   enabled: readonly Competency[];
@@ -78,6 +80,8 @@ export interface SessionPlan {
   /** Lemmi nuovi che si potrebbero introdurre oggi (limite giornaliero residuo, nei limiti dell'archivio). */
   newAvailable: number;
   introducedToday: number;
+  /** Ripassi scaduti lasciati ai prossimi giorni dal limite giornaliero. */
+  heldBack: number;
   /** Quanti elementi della sessione provengono da ogni gruppo. */
   plannedByBucket: Record<Bucket, number>;
   /** Lemmi distinti della sessione con un errore recente non ancora corretto. */
@@ -145,6 +149,19 @@ interface Candidate extends QueueItem {
   /** Chiave di ordinamento dentro il gruppo (più piccola = prima). */
   sort: number;
   sort2: number;
+}
+
+/** Risposte del giorno su parole già incontrate prima: le prime volte contano nel limite delle parole nuove. */
+function reviewedOn(
+  data: StudyData,
+  firstSeen: ReadonlyMap<string, number>,
+  dayStart: number,
+): number {
+  return data.reviews.filter(
+    (r) =>
+      new Date(r.answeredAt).getTime() >= dayStart &&
+      (firstSeen.get(r.lemmaId) ?? 0) < dayStart,
+  ).length;
 }
 
 /** Quanti elementi entrano al massimo se nessuna modalità supera `share` della sessione. */
@@ -323,7 +340,16 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
 
   const order = (a: Candidate, b: Candidate) =>
     a.sort - b.sort || a.sort2 - b.sort2 || a.lemmaId.localeCompare(b.lemmaId);
-  const ordered: Candidate[] = BUCKET_ORDER.flatMap((b) => buckets[b].sort(order));
+  // Tetto del giorno: vale per i ripassi (scaduti, errori, fragili), nello stesso ordine di priorità.
+  const reviewCards = BUCKET_ORDER.filter((b) => b !== 'new').flatMap((b) =>
+    buckets[b].sort(order),
+  );
+  const reviewsLeft = opts.reviewsPerDay
+    ? Math.max(0, opts.reviewsPerDay - reviewedOn(data, firstSeen, dayStart))
+    : Infinity;
+  const allowed = reviewCards.slice(0, reviewsLeft);
+  const heldBack = buckets.due.length - allowed.filter((c) => c.bucket === 'due').length;
+  const ordered: Candidate[] = [...allowed, ...buckets.new.sort(order)];
 
   const { items, appliedShare } = arrange(ordered, maxItems, similarityOf(data));
 
@@ -340,6 +366,7 @@ export function buildSessionPlan(data: StudyData, opts: QueueOptions): SessionPl
     dueTotal: buckets.due.length,
     newAvailable,
     introducedToday,
+    heldBack,
     plannedByBucket,
     errorLemmas: errorLemmaIds.size,
     estimatedMinutes: items.length

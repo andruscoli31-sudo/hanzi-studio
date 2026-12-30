@@ -40,12 +40,11 @@ test('Statistiche: schede Andamento e Parole HSK; 13 riquadri in ordine; riga di
     'Tempo di studio (ultimi 7 giorni): 0 min',
   );
 
-  // Grafici: ripassi per giorno, ritenzione, ripasso infinito, avanzamento HSK, stati, consolidate.
+  // Grafici: ripassi per giorno, ritenzione, avanzamento HSK, stati, consolidate.
   await page.getByRole('button', { name: 'Andamento', exact: true }).click();
   for (const title of [
     'Ripassi per giorno',
     'Ritenzione per competenza',
-    'Ripasso infinito',
     'Avanzamento HSK',
     'Parole per stato',
     'Parole consolidate nel tempo',

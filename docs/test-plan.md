@@ -345,8 +345,7 @@ Da fare sul telefono.
 5. Con una risposta giusta compaiono le frasi. Tocca «Salva in archivio» (il testo va in Immersione, con la fonte «Generato con AI: da verificare») oppure «Inizia esercizio», oppure «Non salvare».
 6. Nell'esercizio la parola è sostituita da ＿＿. Scrivi la parola nel riquadro. Dopo la scrittura compare il pinyin della frase.
 7. Alla fine c'è il confronto: quante corrette, quali sbagliate. Questo esercizio non cambia i ripassi.
-8. In fondo ad Allenamento: «Altri esercizi» (accoppia veloce, quiz con scelta del pinyin, traduzione, frasi) sono «in arrivo».
-9. In Immersione → **Esporta CSV** scarica i testi; **Importa CSV** li riporta. Le righe senza titolo, fonte o testo vengono saltate e numerate.
+8. In Immersione → **Esporta CSV** scarica i testi; **Importa CSV** li riporta. Le righe senza titolo, fonte o testo vengono saltate e numerate.
 
 ## 29. Risposte a sezioni numerate: accoppiamento per numero (PR H)
 
@@ -357,15 +356,15 @@ Da fare sul telefono.
 3. Se una riga non ha il numero, compare «la riga … non ha il numero».
 4. Con i numeri giusti l'esercizio parte e ogni pinyin è quello della sua frase, anche se nella risposta arriva in un altro ordine.
 
-## 30. Impostazioni: gruppi apribili e profili di studio (PR I)
+## 30. Impostazioni: solo voci che funzionano (versione 0.13.0)
 
 Da fare sul telefono.
 
-1. Apri **Impostazioni**. Le sezioni sono gruppi che si aprono e chiudono: «Aspetto e visualizzazione», «Ripasso e obiettivi», «Dati e backup».
-2. In «Ripasso e obiettivi» ci sono i **Profili di studio**: Consigliato, Intensivo, Rilassato, Solo ripasso. Tocca un profilo: diventa quello attivo e cambiano i nuovi lemmi al giorno e i ripassi extra.
-3. Rilassato imposta anche la pausa ogni 20 minuti.
-4. Cambia a mano un numero (per esempio i nuovi lemmi al giorno): il profilo diventa «Personalizzato».
-5. La ritenzione obiettivo (90, 92, 85%) è indicata ma non ancora applicata.
+1. Apri **Impostazioni**. Le sezioni si aprono e si chiudono: Ripasso, Aspetto, Audio, Gesti, Bozze e AI, poi Interactive, dati e informazioni.
+2. In **Ripasso** metti «Ripassi al giorno» a 2 e «Parole nuove al giorno» a 0. In Home il numero grande è 2 (se hai almeno due ripassi in scadenza) e la sessione ha 2 carte.
+3. Finita la sessione, la Home dice che hai raggiunto il limite di oggi. «Continua lo stesso» apre i ripassi rimasti. Rimetti i valori di prima.
+4. In **Aspetto** cambia la dimensione dei caratteri cinesi, disattiva i colori dei toni e riduci le animazioni: l'effetto si vede subito sulla carta.
+5. In **Audio** togli «Suoni»: pulsanti e risposte non suonano più.
 
 ## 31. Approfondimento, griglia di costanza, voce sintetica (PR J)
 

@@ -79,13 +79,11 @@ export const UNDECIDED_SETTINGS = [
 const DEVICE = new Set<string>(DEVICE_SETTINGS);
 const UNDECIDED = new Set<string>(UNDECIDED_SETTINGS);
 
-/** Elenco esplicito delle preferenze: `srs.*` note, voci del registro `ui.settings.*` e profilo. */
+/** Elenco esplicito delle preferenze: `srs.*` note e voci del registro `ui.settings.*`. */
 export const PREFERENCE_SETTINGS: readonly string[] = [
   ...new Set([
     ...SRS_PREFERENCES,
     ...SETTINGS.map((e) => storageKeyOf(e.k)).filter((k) => k.startsWith('ui.settings.')),
-    'ui.settings.profile',
-    'ui.settings.customProfile',
   ]),
 ].filter((k) => !UNDECIDED.has(k) && !DEVICE.has(k));
 
