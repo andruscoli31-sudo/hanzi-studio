@@ -6,6 +6,7 @@ export function applyLook(values: Record<string, unknown>): void {
   root.style.setProperty('--zh-scale', String(values.zhSize ?? 1));
   root.dataset.tones = values.tones === 'off' ? 'off' : 'std';
   root.dataset.motion = values.motion === 'ridotte' ? 'ridotte' : 'auto';
+  root.dataset.mascot = values.mascotMotion ? 'live' : 'still';
   saveUiSoundsEnabled(Boolean(values.sounds));
 }
 

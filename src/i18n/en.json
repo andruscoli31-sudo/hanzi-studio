@@ -166,6 +166,14 @@
       "prompt": {
         "l": "Prompt text for the AI",
         "h": "The text before the list of drafts when you press «Copy everything for the AI». The recommended one produces the format the app can read."
+      },
+      "mascot": {
+        "l": "Mascot and coins",
+        "h": "The carp, the coins and the pond. Turn it off and they disappear from the app; the goals stay and coins keep adding up."
+      },
+      "mascotMotion": {
+        "l": "Mascot animations",
+        "h": "Turn them off and the carp and the pond stay still."
       }
     },
     "opt": {
@@ -3007,5 +3015,314 @@
       "home": "Back to Home"
     },
     "nav": "Help"
+  },
+  "pond": {
+    "title": "The pond",
+    "back": "Back to Home",
+    "open": "Open {{name}}’s pond",
+    "greet": "Say hi to {{name}}",
+    "level": "HSK {{level}}",
+    "levelTop": "HSK 7–9",
+    "form": {
+      "fry": "Fry",
+      "carp": "Carp",
+      "whiskered": "Long-whiskered carp",
+      "dragon": "Dragon",
+      "gold": "Golden dragon"
+    },
+    "views": {
+      "label": "Pond views",
+      "carp": "Carp",
+      "shop": "Shop",
+      "purse": "Purse",
+      "line": "Lineage"
+    },
+    "carp": {
+      "rename": "Rename",
+      "name": "Name",
+      "nameHint": "1 to 12 characters.",
+      "save": "Save",
+      "cancel": "Cancel",
+      "progress": "Progress",
+      "share": "{{best}} of {{size}} words consolidated",
+      "pearls": "{{count}} of 20 pearls lit",
+      "missing_one": "{{count}} more word to become “{{form}}”.",
+      "missing_other": "{{count}} more words to become “{{form}}”.",
+      "goldWait": "The golden dragon comes with 90% of all HSK words consolidated.",
+      "arrived": "It leapt over the Dragon Gate!",
+      "arrivedGold": "It’s a golden dragon: there is nothing higher.",
+      "what": "What counts are the words you still remember days later (average stability of at least 7 days), since the carp was born.",
+      "target": "Target",
+      "change": "Change target",
+      "targetUp": "You can raise it any time. A form you reached is never lost.",
+      "targetFry": "While it’s a fry you can raise or lower it.",
+      "noHigher": "This is already the highest target.",
+      "worn": "Wearing",
+      "nothing": "Nothing on yet.",
+      "toShop": "Go to the shop",
+      "remove": "Take off {{item}}"
+    },
+    "levels": {
+      "label": "Choose a level",
+      "words_one": "{{count}} word",
+      "words_other": "{{count}} words",
+      "few": "almost all consolidated already",
+      "now": "current"
+    },
+    "hatch": {
+      "title": "A fry for a higher gate",
+      "text": "{{name}} stays in the pond. A new fry is born and starts from here, with a higher target. You can also do it later.",
+      "start": "Choose the new gate",
+      "confirm": "Hatch the fry",
+      "name": "The fry’s name",
+      "born": "{{name}} is born!"
+    },
+    "shop": {
+      "title": "Shop",
+      "hint": "Tap an item to try it on.",
+      "wear": "Wear",
+      "place": "Place in the pond",
+      "takeOff": "Remove",
+      "buy": "Buy",
+      "for": "{{item}} for",
+      "confirm": "Buy “{{item}}”?",
+      "yes": "Yes, buy",
+      "no": "Cancel",
+      "missing_one": "You need {{count}} more coin.",
+      "missing_other": "You need {{count}} more coins.",
+      "owned": "Yours",
+      "on": "In use",
+      "prize": "With the first dragon",
+      "prizeText": "This is a prize: it comes when the carp becomes a dragon.",
+      "bought": "Bought: {{item}}.",
+      "fishOnly": "Liveries show on the fish forms.",
+      "failed": "The purchase didn’t go through. Try again.",
+      "slot": {
+        "head": "Head",
+        "face": "Face",
+        "neck": "Neck",
+        "ornament": "Ornament",
+        "livery": "Liveries",
+        "decor": "Pond",
+        "scene": "Scenes"
+      }
+    },
+    "item": {
+      "cappello_bambu": "Bamboo hat",
+      "fiore_pesco": "Peach blossom",
+      "occhiali_oro": "Golden glasses",
+      "sciarpa_giada": "Jade scarf",
+      "moneta_fortuna": "Lucky coin",
+      "ventaglio": "Fan",
+      "fior_loto": "Lotus",
+      "lanterne": "Lanterns",
+      "ponte": "Arched bridge",
+      "padiglione": "Pavilion",
+      "notte_luna": "Moonlit night",
+      "neve": "Snow",
+      "festa_primavera": "Spring Festival",
+      "cresta_rossa": "Red crown",
+      "carpa_inchiostro": "Ink carp",
+      "cappello_primo": "Top scholar’s hat",
+      "porta_drago": "Dragon Gate"
+    },
+    "purse": {
+      "balance": "Your coins",
+      "open": "Open the purse",
+      "how": "How to earn",
+      "history": "History",
+      "more": "Show more",
+      "empty": "Nothing yet.",
+      "note": "No coins for a single answer, and skipping a day takes nothing away.",
+      "rule": {
+        "welcome": "Welcome gift",
+        "goal": "One daily goal",
+        "allGoals": "All three goals",
+        "challenge": "A weekly challenge",
+        "words": "Every 25 consolidated words",
+        "form": "A new form"
+      },
+      "move": {
+        "welcome": "Welcome gift",
+        "goal": "Daily goal {{n}}",
+        "allGoals": "All three goals",
+        "challenge": "Weekly challenge",
+        "words": "{{n}} words consolidated",
+        "form": "New form: {{form}}",
+        "purchase": "Purchase: {{item}}",
+        "test": "Level test",
+        "topup": "Coins added"
+      }
+    },
+    "line": {
+      "now": "Today’s carp",
+      "unknown": "Form to discover",
+      "again": "Watch again: {{form}}",
+      "since": "since {{date}}",
+      "elders": "The dragons of the pond",
+      "noElders": "When the carp becomes a dragon it can leave a fry. The dragons stay here.",
+      "generation": "Generation {{n}}"
+    },
+    "legend": {
+      "title": "The legend",
+      "step": "{{n}} of {{total}}",
+      "skip": "Skip",
+      "next": "Next",
+      "prev": "Back",
+      "close": "Close",
+      "finish": "Take the coins",
+      "done": "Done",
+      "gate": {
+        "title": "The Dragon Gate",
+        "text": "The story goes that carp swim up the Yellow River against the current. The one that manages to leap over the Dragon Gate becomes a dragon. In China it stands for those who pass a great trial, as the imperial exams once were."
+      },
+      "carp": {
+        "title": "Your carp",
+        "text": "This is {{name}}. It grows with the words you really learn: the ones you still remember days later.",
+        "name": "What’s its name?"
+      },
+      "target": {
+        "title": "Your Gate",
+        "text": "Choose the level you want to reach. There your carp will become a dragon.",
+        "after": "A dragon can leave a fry, which will aim for a higher gate.",
+        "chosen": "Your target: {{level}}."
+      },
+      "coins": {
+        "title": "Coins and the pond",
+        "text": "Complete the daily goals and the challenges to earn coins. Spend them in the pond. Your study doesn’t change: this part is for fun.",
+        "gift": "Welcome gift"
+      },
+      "error": "Something went wrong. Try again."
+    },
+    "say": {
+      "hello": {
+        "zh": "你好！",
+        "py": "Nǐ hǎo!",
+        "tr": "Hello!"
+      },
+      "morning": {
+        "zh": "早上好！",
+        "py": "Zǎoshang hǎo!",
+        "tr": "Good morning!"
+      },
+      "afternoon": {
+        "zh": "下午好！",
+        "py": "Xiàwǔ hǎo!",
+        "tr": "Good afternoon!"
+      },
+      "evening": {
+        "zh": "晚上好！",
+        "py": "Wǎnshang hǎo!",
+        "tr": "Good evening!"
+      },
+      "seeYou": {
+        "zh": "见到你真高兴！",
+        "py": "Jiàn dào nǐ zhēn gāoxìng!",
+        "tr": "So glad to see you!"
+      },
+      "welcomeBack": {
+        "zh": "欢迎回来！",
+        "py": "Huānyíng huílai!",
+        "tr": "Welcome back!"
+      },
+      "goodDay": {
+        "zh": "今天真好！",
+        "py": "Jīntiān zhēn hǎo!",
+        "tr": "What a lovely day!"
+      },
+      "swim": {
+        "zh": "一起游吧！",
+        "py": "Yìqǐ yóu ba!",
+        "tr": "Let’s swim together!"
+      },
+      "water": {
+        "zh": "水很舒服！",
+        "py": "Shuǐ hěn shūfu!",
+        "tr": "The water feels great!"
+      },
+      "tickle": {
+        "zh": "哈哈，好痒！",
+        "py": "Hāhā, hǎo yǎng!",
+        "tr": "Haha, that tickles!"
+      },
+      "friends": {
+        "zh": "我们是好朋友！",
+        "py": "Wǒmen shì hǎo péngyou!",
+        "tr": "We are good friends!"
+      },
+      "happy": {
+        "zh": "我很开心！",
+        "py": "Wǒ hěn kāixīn!",
+        "tr": "I’m so happy!"
+      },
+      "tea": {
+        "zh": "喝杯茶吧！",
+        "py": "Hē bēi chá ba!",
+        "tr": "Let’s have some tea!"
+      },
+      "go": {
+        "zh": "加油！",
+        "py": "Jiāyóu!",
+        "tr": "Go for it!"
+      },
+      "great": {
+        "zh": "做得好！",
+        "py": "Zuò de hǎo!",
+        "tr": "Well done!"
+      },
+      "awesome": {
+        "zh": "太棒了！",
+        "py": "Tài bàng le!",
+        "tr": "Awesome!"
+      },
+      "strong": {
+        "zh": "真厉害！",
+        "py": "Zhēn lìhai!",
+        "tr": "Impressive!"
+      },
+      "step": {
+        "zh": "一步一步来！",
+        "py": "Yí bù yí bù lái!",
+        "tr": "One step at a time!"
+      },
+      "grow": {
+        "zh": "我又长大了一点！",
+        "py": "Wǒ yòu zhǎng dà le yìdiǎn!",
+        "tr": "I’m a little bigger now!"
+      },
+      "tomorrow": {
+        "zh": "明天见！",
+        "py": "Míngtiān jiàn!",
+        "tr": "See you tomorrow!"
+      },
+      "rest": {
+        "zh": "休息一下吧！",
+        "py": "Xiūxi yíxià ba!",
+        "tr": "Time for a little rest!"
+      },
+      "thanks": {
+        "zh": "谢谢你！",
+        "py": "Xièxie nǐ!",
+        "tr": "Thank you!"
+      },
+      "pretty": {
+        "zh": "好漂亮！",
+        "py": "Hǎo piàoliang!",
+        "tr": "So pretty!"
+      },
+      "like": {
+        "zh": "我很喜欢！",
+        "py": "Wǒ hěn xǐhuan!",
+        "tr": "I love it!"
+      }
+    },
+    "ceremony": {
+      "fry": "{{name}} is a fry",
+      "carp": "{{name}} has become a carp!",
+      "whiskered": "{{name}} has grown long whiskers!",
+      "dragon": "{{name}} leapt over the Dragon Gate!",
+      "gold": "{{name}} is a golden dragon!",
+      "close": "Continue"
+    }
   }
 }

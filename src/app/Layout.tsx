@@ -126,6 +126,7 @@ function useSectionTitle(): { title: string; style: CSSProperties } {
   const settings = useMatch('/impostazioni');
   const drafts = useMatch('/bozze');
   const help = useMatch('/aiuto/*');
+  const pond = useMatch('/stagno');
   const immersion = useMatch('/immersione/*');
   const brainDeep = useMatch('/brain/*');
   const brainHome = useMatch('/brain');
@@ -139,6 +140,7 @@ function useSectionTitle(): { title: string; style: CSSProperties } {
   if (archive) return make(t('nav.archive'), 'var(--sec-dict)');
   if (stats) return make(t('nav.stats'), 'var(--sec-stats)');
   if (settings) return make(t('nav.settings'), 'var(--sec-settings)');
+  if (pond) return make(t('pond.title'), 'var(--jade)');
   if (help) return make(t('help.nav'), 'var(--sec-settings)');
   if (drafts) return make(t('nav.drafts'), 'var(--sec-drafts)');
   if (immersion) return make(t('nav.immersion'), 'var(--sec-dict)');

@@ -10,6 +10,7 @@ import { RecordingTrial } from '../../app/RecordingTrial';
 import { VoiceCheck } from '../../app/VoiceCheck';
 import { VoiceHelp } from '../../app/VoiceHelp';
 import { mandarinVoices } from '../../core/voices';
+import { pondReady } from '../../core/pond/switch';
 import { SETTINGS, SETTING_SECTIONS } from '../../core/settingsRegistry';
 import type { SettingEntry, SettingSection } from '../../core/settingsRegistry';
 import { isDefault, searchEntries } from '../../core/settingsValues';
@@ -53,7 +54,10 @@ export function RegistrySettings({
       {SETTING_SECTIONS.map((s) => {
         // Il ripasso ha un pannello suo, sempre intero; le altre sezioni hanno una riga per voce.
         const review = s === 'rip';
-        const found = SETTINGS.filter((e) => e.s === s && visible.has(e.k));
+        const found = SETTINGS.filter(
+          (e) =>
+            e.s === s && visible.has(e.k) && (pondReady() || !e.k.startsWith('mascot')),
+        );
         const entries = review ? [] : found;
         const extra = extras[s];
         const rows = entries.map((e) => (

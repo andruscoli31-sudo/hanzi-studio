@@ -166,6 +166,14 @@
       "prompt": {
         "l": "Testo del prompt per l'AI",
         "h": "Il testo che precede l'elenco delle bozze quando premi «Copia tutto per l'AI». Quello consigliato produce il formato che l'app sa leggere."
+      },
+      "mascot": {
+        "l": "Mascotte e monete",
+        "h": "La carpa, le monete e lo stagno. Se la spegni spariscono dall’app; gli obiettivi restano e le monete continuano ad accumularsi."
+      },
+      "mascotMotion": {
+        "l": "Animazioni della mascotte",
+        "h": "Se le spegni, la carpa e lo stagno restano fermi."
       }
     },
     "opt": {
@@ -3007,5 +3015,314 @@
       "home": "Torna alla Home"
     },
     "nav": "Aiuto"
+  },
+  "pond": {
+    "title": "Lo stagno",
+    "back": "Torna alla Home",
+    "open": "Apri lo stagno di {{name}}",
+    "greet": "Saluta {{name}}",
+    "level": "HSK {{level}}",
+    "levelTop": "HSK 7–9",
+    "form": {
+      "fry": "Avannotto",
+      "carp": "Carpa",
+      "whiskered": "Carpa dai lunghi baffi",
+      "dragon": "Drago",
+      "gold": "Drago d’oro"
+    },
+    "views": {
+      "label": "Viste dello stagno",
+      "carp": "Carpa",
+      "shop": "Negozio",
+      "purse": "Borsellino",
+      "line": "Stirpe"
+    },
+    "carp": {
+      "rename": "Cambia nome",
+      "name": "Nome",
+      "nameHint": "Da 1 a 12 caratteri.",
+      "save": "Salva",
+      "cancel": "Annulla",
+      "progress": "Avanzamento",
+      "share": "{{best}} parole consolidate su {{size}}",
+      "pearls": "{{count}} perle accese su 20",
+      "missing_one": "Manca {{count}} parola per diventare «{{form}}».",
+      "missing_other": "Mancano {{count}} parole per diventare «{{form}}».",
+      "goldWait": "Il drago d’oro arriva con il 90% di tutte le parole HSK consolidate.",
+      "arrived": "Ha saltato la Porta del Drago!",
+      "arrivedGold": "È un drago d’oro: più in alto non si può.",
+      "what": "Contano le parole che ricordi anche dopo giorni (stabilità media di almeno 7 giorni), da quando la carpa è nata.",
+      "target": "Traguardo",
+      "change": "Cambia traguardo",
+      "targetUp": "Puoi alzarlo quando vuoi. La forma raggiunta non si perde mai.",
+      "targetFry": "Finché è un avannotto puoi alzarlo o abbassarlo.",
+      "noHigher": "È già il traguardo più alto.",
+      "worn": "Indossa",
+      "nothing": "Ancora niente addosso.",
+      "toShop": "Vai al negozio",
+      "remove": "Togli {{item}}"
+    },
+    "levels": {
+      "label": "Scegli il livello",
+      "words_one": "{{count}} parola",
+      "words_other": "{{count}} parole",
+      "few": "quasi tutte già consolidate",
+      "now": "adesso"
+    },
+    "hatch": {
+      "title": "Un avannotto per una porta più alta",
+      "text": "{{name}} resta nello stagno. Nasce un avannotto che riparte da qui, con un traguardo più alto. Puoi farlo anche più avanti.",
+      "start": "Scegli la nuova porta",
+      "confirm": "Fai nascere l’avannotto",
+      "name": "Nome dell’avannotto",
+      "born": "È nato {{name}}!"
+    },
+    "shop": {
+      "title": "Negozio",
+      "hint": "Tocca un oggetto per provarlo.",
+      "wear": "Indossa",
+      "place": "Metti nello stagno",
+      "takeOff": "Togli",
+      "buy": "Compra",
+      "for": "{{item}} per",
+      "confirm": "Comprare «{{item}}»?",
+      "yes": "Sì, compra",
+      "no": "Annulla",
+      "missing_one": "Ti manca {{count}} moneta.",
+      "missing_other": "Ti mancano {{count}} monete.",
+      "owned": "Tuo",
+      "on": "In uso",
+      "prize": "Con il primo drago",
+      "prizeText": "È un premio: arriva quando la carpa diventa drago.",
+      "bought": "Comprato: {{item}}.",
+      "fishOnly": "Le livree si vedono sulle forme di pesce.",
+      "failed": "Acquisto non riuscito. Riprova.",
+      "slot": {
+        "head": "Testa",
+        "face": "Viso",
+        "neck": "Collo",
+        "ornament": "Ornamento",
+        "livery": "Livree",
+        "decor": "Stagno",
+        "scene": "Scene"
+      }
+    },
+    "item": {
+      "cappello_bambu": "Cappello di bambù",
+      "fiore_pesco": "Fiore di pesco",
+      "occhiali_oro": "Occhiali d’oro",
+      "sciarpa_giada": "Sciarpa di giada",
+      "moneta_fortuna": "Moneta portafortuna",
+      "ventaglio": "Ventaglio",
+      "fior_loto": "Fior di loto",
+      "lanterne": "Lanterne",
+      "ponte": "Ponte ad arco",
+      "padiglione": "Padiglione",
+      "notte_luna": "Notte di luna",
+      "neve": "Neve",
+      "festa_primavera": "Festa di primavera",
+      "cresta_rossa": "Cresta rossa",
+      "carpa_inchiostro": "Carpa d’inchiostro",
+      "cappello_primo": "Cappello del primo",
+      "porta_drago": "Porta del Drago"
+    },
+    "purse": {
+      "balance": "Le tue monete",
+      "open": "Apri il borsellino",
+      "how": "Come si guadagna",
+      "history": "Movimenti",
+      "more": "Mostra altri",
+      "empty": "Nessun movimento.",
+      "note": "Nessuna moneta per la singola risposta, e saltare un giorno non toglie nulla.",
+      "rule": {
+        "welcome": "Regalo di benvenuto",
+        "goal": "Un obiettivo del giorno",
+        "allGoals": "Tutti e tre gli obiettivi",
+        "challenge": "Una sfida della settimana",
+        "words": "Ogni 25 parole consolidate",
+        "form": "Una nuova forma"
+      },
+      "move": {
+        "welcome": "Regalo di benvenuto",
+        "goal": "Obiettivo del giorno {{n}}",
+        "allGoals": "Tutti e tre gli obiettivi",
+        "challenge": "Sfida della settimana",
+        "words": "{{n}} parole consolidate",
+        "form": "Nuova forma: {{form}}",
+        "purchase": "Acquisto: {{item}}",
+        "test": "Test di livello",
+        "topup": "Monete aggiunte"
+      }
+    },
+    "line": {
+      "now": "La carpa di adesso",
+      "unknown": "Forma da scoprire",
+      "again": "Rivedi: {{form}}",
+      "since": "dal {{date}}",
+      "elders": "I draghi dello stagno",
+      "noElders": "Quando la carpa diventa drago può lasciare un avannotto. I draghi restano qui.",
+      "generation": "Generazione {{n}}"
+    },
+    "legend": {
+      "title": "La leggenda",
+      "step": "{{n}} di {{total}}",
+      "skip": "Salta",
+      "next": "Avanti",
+      "prev": "Indietro",
+      "close": "Chiudi",
+      "finish": "Prendi le monete",
+      "done": "Fine",
+      "gate": {
+        "title": "La Porta del Drago",
+        "text": "Si racconta che le carpe risalgano il Fiume Giallo controcorrente. Quella che riesce a saltare la Porta del Drago diventa un drago. In Cina è un’immagine di chi supera una grande prova, come un tempo gli esami imperiali."
+      },
+      "carp": {
+        "title": "La tua carpa",
+        "text": "Questa è {{name}}. Cresce con le parole che impari davvero: quelle che ricordi anche dopo giorni.",
+        "name": "Come si chiama?"
+      },
+      "target": {
+        "title": "La tua Porta",
+        "text": "Scegli il livello che vuoi raggiungere. Lì la tua carpa diventerà drago.",
+        "after": "Un drago può lasciare un avannotto, che punterà a una porta più alta.",
+        "chosen": "Il tuo traguardo: {{level}}."
+      },
+      "coins": {
+        "title": "Monete e stagno",
+        "text": "Completa gli obiettivi del giorno e le sfide per guadagnare monete. Spendile nello stagno. Lo studio non cambia: qui ci si diverte.",
+        "gift": "Regalo di benvenuto"
+      },
+      "error": "Qualcosa non ha funzionato. Riprova."
+    },
+    "say": {
+      "hello": {
+        "zh": "你好！",
+        "py": "Nǐ hǎo!",
+        "tr": "Ciao!"
+      },
+      "morning": {
+        "zh": "早上好！",
+        "py": "Zǎoshang hǎo!",
+        "tr": "Buongiorno!"
+      },
+      "afternoon": {
+        "zh": "下午好！",
+        "py": "Xiàwǔ hǎo!",
+        "tr": "Buon pomeriggio!"
+      },
+      "evening": {
+        "zh": "晚上好！",
+        "py": "Wǎnshang hǎo!",
+        "tr": "Buonasera!"
+      },
+      "seeYou": {
+        "zh": "见到你真高兴！",
+        "py": "Jiàn dào nǐ zhēn gāoxìng!",
+        "tr": "Che bello vederti!"
+      },
+      "welcomeBack": {
+        "zh": "欢迎回来！",
+        "py": "Huānyíng huílai!",
+        "tr": "Rieccoti!"
+      },
+      "goodDay": {
+        "zh": "今天真好！",
+        "py": "Jīntiān zhēn hǎo!",
+        "tr": "Che bella giornata!"
+      },
+      "swim": {
+        "zh": "一起游吧！",
+        "py": "Yìqǐ yóu ba!",
+        "tr": "Nuotiamo insieme!"
+      },
+      "water": {
+        "zh": "水很舒服！",
+        "py": "Shuǐ hěn shūfu!",
+        "tr": "L’acqua è una meraviglia!"
+      },
+      "tickle": {
+        "zh": "哈哈，好痒！",
+        "py": "Hāhā, hǎo yǎng!",
+        "tr": "Ahah, che solletico!"
+      },
+      "friends": {
+        "zh": "我们是好朋友！",
+        "py": "Wǒmen shì hǎo péngyou!",
+        "tr": "Siamo buoni amici!"
+      },
+      "happy": {
+        "zh": "我很开心！",
+        "py": "Wǒ hěn kāixīn!",
+        "tr": "Sono felice!"
+      },
+      "tea": {
+        "zh": "喝杯茶吧！",
+        "py": "Hē bēi chá ba!",
+        "tr": "Beviamoci un tè!"
+      },
+      "go": {
+        "zh": "加油！",
+        "py": "Jiāyóu!",
+        "tr": "Forza!"
+      },
+      "great": {
+        "zh": "做得好！",
+        "py": "Zuò de hǎo!",
+        "tr": "Ben fatto!"
+      },
+      "awesome": {
+        "zh": "太棒了！",
+        "py": "Tài bàng le!",
+        "tr": "Fantastico!"
+      },
+      "strong": {
+        "zh": "真厉害！",
+        "py": "Zhēn lìhai!",
+        "tr": "Che bravura!"
+      },
+      "step": {
+        "zh": "一步一步来！",
+        "py": "Yí bù yí bù lái!",
+        "tr": "Un passo alla volta!"
+      },
+      "grow": {
+        "zh": "我又长大了一点！",
+        "py": "Wǒ yòu zhǎng dà le yìdiǎn!",
+        "tr": "Sono un po’ più grande!"
+      },
+      "tomorrow": {
+        "zh": "明天见！",
+        "py": "Míngtiān jiàn!",
+        "tr": "A domani!"
+      },
+      "rest": {
+        "zh": "休息一下吧！",
+        "py": "Xiūxi yíxià ba!",
+        "tr": "Ora un po’ di riposo!"
+      },
+      "thanks": {
+        "zh": "谢谢你！",
+        "py": "Xièxie nǐ!",
+        "tr": "Grazie!"
+      },
+      "pretty": {
+        "zh": "好漂亮！",
+        "py": "Hǎo piàoliang!",
+        "tr": "Che bello!"
+      },
+      "like": {
+        "zh": "我很喜欢！",
+        "py": "Wǒ hěn xǐhuan!",
+        "tr": "Mi piace tanto!"
+      }
+    },
+    "ceremony": {
+      "fry": "{{name}} è un avannotto",
+      "carp": "{{name}} è diventata una carpa!",
+      "whiskered": "A {{name}} sono cresciuti i baffi!",
+      "dragon": "{{name}} ha saltato la Porta del Drago!",
+      "gold": "{{name}} è un drago d’oro!",
+      "close": "Continua"
+    }
   }
 }

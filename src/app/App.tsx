@@ -11,6 +11,7 @@ import { TodayPage } from '../features/today';
 import { ActivityPage } from '../features/activities/ActivityPage';
 import { DynastiesPage } from '../features/points/DynastiesPage';
 import { PointsPage } from '../features/points/PointsPage';
+import { PondPage } from '../features/pond/PondPage';
 import { HelpRoutes } from '../features/help';
 import { DraftsHub } from '../features/archive/DraftsHub';
 import { AiHub } from '../features/brain/AiHub';
@@ -93,6 +94,7 @@ export function App() {
                   />
                   <Route path="attivita/:id" element={<ActivityPage />} />
                   <Route path="dinastie" element={<DynastiesPage />} />
+                  <Route path="stagno" element={<PondPage />} />
                   <Route path="punti" element={<PointsPage />} />
                   <Route
                     path="contenuti"

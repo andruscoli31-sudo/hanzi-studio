@@ -1,5 +1,4 @@
 // Animazione del buco nero su Oggi: lo schermo si frammenta e viene risucchiato in un disco di accrescimento (canvas, senza server).
-import html2canvas from 'html2canvas';
 
 export interface BlackHoleOptions {
   /** Elemento da fotografare e frammentare (la pagina dell'app). */
@@ -359,12 +358,15 @@ export function createBlackHoleExperience({
       navigator.vibrate?.(patterns[i++ % patterns.length]);
     }, 350);
 
-    void html2canvas(root, {
-      scale: Math.min(window.devicePixelRatio || 1, 2),
-      useCORS: true,
-      backgroundColor: '#080617',
-      logging: false,
-    })
+    void import('html2canvas')
+      .then(({ default: html2canvas }) =>
+        html2canvas(root, {
+          scale: Math.min(window.devicePixelRatio || 1, 2),
+          useCORS: true,
+          backgroundColor: '#080617',
+          logging: false,
+        }),
+      )
       .then((shot) => {
         screenshot = shot;
         createFragments();
