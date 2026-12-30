@@ -81,3 +81,11 @@ ieri, questa settimana e la scorsa.
 
 `reached` ricorda se una forma viene dallo studio o da un `test`, e il registro ammette movimenti `test`.
 Nessuna interfaccia e nessun codice li scrive.
+
+## Arte (fase 3)
+
+- **Origine**: i disegni approvati dal titolare, generati una volta e ottimizzati (sfumature uguali unite, coordinate arrotondate). Il generatore non è nell'app: in `src/features/pond/arte/` ci sono solo gli SVG finali, circa 150 KB compressi in tutto, tenuti offline dal service worker.
+- **Un file per ogni parte che si muove** (coda, pinna, occhi, baffi, testa del drago, perla, nuvola) e un disegno unico `_piccola` per le misure piccole. Ogni SVG è un'immagine a parte: gli id di sfumature e ritagli non possono confondersi tra loro.
+- **Movimento**: solo `transform` in CSS (`src/styles/stagno.css`), quindi niente ridisegno a ogni fotogramma. Fermo con le animazioni ridotte (del telefono o dell'app) e con «Animazioni della mascotte» spenta (`data-mascot="still"`).
+- **Ancoraggi**: tre corporature (avannotto, carpa, drago). Un accessorio ha un disegno per corporatura (`occhiali_oro_drago`), altrimenti vale quello della carpa. `art.test.ts` prova ogni forma con ogni oggetto.
+- **Disegni nuovi, nello stesso stile**: fiore di pesco, moneta portafortuna, ventaglio, loto, lanterne, ponte, padiglione, Porta del Drago, tre scene più quella di giorno, due livree.
