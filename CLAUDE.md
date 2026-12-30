@@ -152,6 +152,12 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Accrediti e feste**: si passa sempre da `settlePond` (`src/features/pond/settling.ts`); nei test end-to-end `seed` crea la mascotte già nata, con `legend: true` si vede la leggenda.
 - **Obiettivi del giorno** (`src/core/pond/goals.ts`): fissi da quando si creano a mezzanotte, si calcolano dalle risposte registrate; il ripasso infinito non conta. Danno monete, mai punti.
 
+## Elimina tutto (versione 0.17.0, da rispettare)
+
+- **Unica eccezione agli eventi immutabili**, richiesta dal titolare (`docs/elimina-tutto.md`): `eraseEverything` cancella archivio, eventi e copie di questo dispositivo.
+- **Prima si esce dall'account e si dimenticano le impronte, poi si cancella**: la cancellazione non deve mai propagarsi al server o agli altri dispositivi. Un nuovo database locale va aggiunto anche lì.
+- **Schermata**: 30 secondi di lettura, conferme e parola non si accorciano; i numeri sono veri e i testi dicono che cosa resta online.
+
 ## Regole di lavoro
 
 1. Leggere `docs/specifica.md` prima di lavorare. Se una scelta la contraddice, fermarsi e chiedere conferma.

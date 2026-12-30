@@ -91,6 +91,16 @@ export class BridgeService {
     this.ponte.avvisa();
   }
 
+  /** Toglie dal ponte ciò che ha scritto Studio. Gli arrivi di Interactive non si toccano. */
+  async forgetStudio(): Promise<void> {
+    const { db } = this.ponte;
+    await db.transaction('rw', db.stati, db.giornate, async () => {
+      await db.stati.clear();
+      await db.giornate.filter((g) => g.app === 'studio').delete();
+    });
+    this.ponte.avvisa();
+  }
+
   // ---------- letture ----------
 
   async pending(): Promise<PendingArrival[]> {

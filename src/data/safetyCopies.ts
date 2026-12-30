@@ -62,6 +62,11 @@ export class SafetyCopyStore {
     return this.use(async (db) => (await db.content.get(id))?.text ?? null);
   }
 
+  /** Elimina tutte le copie, database compreso. */
+  async destroy(): Promise<void> {
+    await Dexie.delete(this.name);
+  }
+
   remove(id: string): Promise<void> {
     return this.use((db) =>
       db.transaction('rw', db.info, db.content, async () => {
