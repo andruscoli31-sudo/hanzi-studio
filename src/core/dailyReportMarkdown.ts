@@ -421,7 +421,6 @@ export function reportMarkdown(r: DailyReport): string {
       `Competenze attive: ${s.competencies.map((c) => COMPETENCY[c]).join(', ')}`,
       `Accoppiamenti nel ripasso: ${yesNo(s.matching)}`,
       `Ripasso infinito: fino a ${s.extraPerDay} al giorno; aggiorna gli stati: ${yesNo(s.extraUpdatesState)}`,
-      `Obiettivo di scrittura: ${s.writingGoalPerDay} al giorno`,
       `Introduzione automatica HSK: ${s.hskAuto.enabled ? 'attiva' : 'spenta'}; aggiunge ${s.hskAuto.batch} parole quando le nuove in attesa sono meno di ${s.hskAuto.threshold}`,
       `Livello obiettivo: non esiste nell’app, che segue l’ordine della lista; prossime parole da aggiungere: ${s.hskAuto.nextWordsLevel === null ? 'nessuna' : levelName(s.hskAuto.nextWordsLevel)}`,
       `Parole in archivio mai studiate: ${s.newWordsWaiting}`,

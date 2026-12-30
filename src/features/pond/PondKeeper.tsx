@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { useMatch } from 'react-router-dom';
 import { useData } from '../../app/DataContext';
 import { useToday } from '../../app/useToday';
-import { pondReady } from '../../core/pond/switch';
 import { openDailyGoals, settlePond } from './settling';
 
 /** Attesa dopo un cambiamento: più scritture vicine fanno un solo controllo. */
@@ -15,7 +14,6 @@ export function PondKeeper() {
   const inSession = useMatch('/allenamento/sessione') !== null;
 
   useEffect(() => {
-    if (!pondReady()) return;
     let timer = 0;
     let planned = false;
     const run = async () => {

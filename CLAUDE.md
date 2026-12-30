@@ -104,7 +104,7 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 
 ## Resoconto per il tutor (da rispettare)
 
-- **Contratto** (`docs/resoconto-tutor.md`): un solo file Markdown con blocco JSON finale, `schemaVersion: 2`; se cambia il significato o il nome di un campo, la versione sale. Calcoli in `src/core/dailyReport.ts`, testo in `src/core/dailyReportMarkdown.ts`, dati da `loadDailyReportData()`.
+- **Contratto** (`docs/resoconto-tutor.md`): un solo file Markdown con blocco JSON finale, `schemaVersion: 3`; se cambia il significato o il nome di un campo, la versione sale. Calcoli in `src/core/dailyReport.ts`, testo in `src/core/dailyReportMarkdown.ts`, dati da `loadDailyReportData()`.
 - **Privacy**: solo conteggi, impostazioni di studio e parole di studio con i loro esiti. Sole eccezioni, ammesse dal titolare e che si possono togliere una per una prima di copiare: le risposte ai contenuti dell'AI e la nota scritta per il resoconto. Niente testi del lettore, testo dei materiali IA, audio, note delle schede, risposte scritte negli esercizi, identificativi di dispositivo o account.
 - **Due misure, un solo nome ciascuna** (`src/core/outcomes.ts`): `retention` = voto ≥ 2, `quality` = voto ≥ 3. Mai «accuratezza» da sola.
 
@@ -149,6 +149,7 @@ Aggiunte in fase 5: hanzi-writer (MIT) per la scrittura a mano e hanzi-writer-da
 - **Parallela allo studio**: niente di `src/core/pond/`, `src/data/pond.ts` e `src/features/pond/` scrive in FSRS, risposte, padronanza o coda (lo prova `src/data/pond.test.ts`). La mascotte non è mai triste, non rimprovera, non notifica.
 - **Registro delle monete** (`coinMoves`): a sola aggiunta, id deterministici (`COIN_IDS`), saldo = somma. Si scrive solo da `repo.pond`.
 - **Schema Dexie v14**: `dailyPlans`, `mascots`, `coinMoves`. Due dispositivi si fondono (`mergePlans`, `mergeGenerations`) e la sincronizzazione ignora le eliminazioni di queste tabelle.
+- **Accrediti e feste**: si passa sempre da `settlePond` (`src/features/pond/settling.ts`); nei test end-to-end `seed` crea la mascotte già nata, con `legend: true` si vede la leggenda.
 - **Obiettivi del giorno** (`src/core/pond/goals.ts`): fissi da quando si creano a mezzanotte, si calcolano dalle risposte registrate; il ripasso infinito non conta. Danno monete, mai punti.
 
 ## Regole di lavoro

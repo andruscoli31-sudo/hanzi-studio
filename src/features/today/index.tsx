@@ -5,9 +5,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
 import type { HskAutoAddSummary } from '../../core/hskAuto';
-import { readWritingGoal, SETTING_WRITING_GOAL } from '../../core/homeProgress';
 import { TodayContent } from '../activities/TodayContent';
-import { pondReady } from '../../core/pond/switch';
 import { HomePond } from '../pond/HomePond';
 import { useMascotOn } from '../pond/usePond';
 import { DayGoals } from '../pond/DayGoals';
@@ -117,16 +115,14 @@ export function TodayPage() {
     [settings],
   );
   const { data: home } = useRepoQuery(async (repo) => {
-    const [progress, streak, writing, categories] = await Promise.all([
+    const [progress, streak, categories] = await Promise.all([
       repo.getHomeProgress(),
       repo.getStreakDays(),
-      repo.getSetting<number>(SETTING_WRITING_GOAL),
       repo.listCategories(),
     ]);
     return {
       progress,
       streak,
-      writingTarget: readWritingGoal(writing),
       categories,
     };
   }, []);
@@ -185,11 +181,9 @@ export function TodayPage() {
           streak={home.streak}
           today={today}
           stats={stats}
-          newLimit={settings.newCardsPerDay}
           reasonLine={reason}
-          writingTarget={home.writingTarget}
           points={<HomePoints />}
-          goals={pondReady() ? <DayGoals coins={!!mascot} /> : undefined}
+          goals={<DayGoals coins={!!mascot} />}
           blackHole={<BlackHole spit={spit} />}
         />
       )}

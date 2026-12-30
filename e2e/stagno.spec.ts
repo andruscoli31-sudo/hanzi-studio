@@ -7,7 +7,7 @@ test.use({ viewport: { width: 390, height: 844 } });
 test.beforeEach(({ page }) => pondOn(page));
 
 test('leggenda, traguardo, cento monete e il primo oggetto', async ({ page }) => {
-  await seed(page, { lemmas: 5 });
+  await seed(page, { legend: true, lemmas: 5 });
   const legend = page.getByTestId('legend');
   await expect(legend.getByRole('heading', { name: 'La Porta del Drago' })).toBeVisible();
   await legend.getByRole('button', { name: 'Avanti' }).click();
@@ -56,7 +56,7 @@ test('leggenda, traguardo, cento monete e il primo oggetto', async ({ page }) =>
 });
 
 test('saltando la leggenda arrivano lo stesso traguardo e regalo', async ({ page }) => {
-  await seed(page, { lemmas: 5 });
+  await seed(page, { legend: true, lemmas: 5 });
   await page.getByTestId('legend').getByRole('button', { name: 'Salta' }).click();
   await page.goto('/stagno');
   await expect(page.locator('.carp-target')).toHaveText('HSK 1');
@@ -68,7 +68,7 @@ test('saltando la leggenda arrivano lo stesso traguardo e regalo', async ({ page
 });
 
 test('da drago: i premi, un avannotto nuovo e la stirpe', async ({ page }) => {
-  await seed(page, { lemmas: 5 });
+  await seed(page, { legend: true, lemmas: 5 });
   await page.getByTestId('legend').getByRole('button', { name: 'Salta' }).click();
   await growMascot(page, { forms: ['fry', 'carp', 'whiskered', 'dragon'], name: 'Long' });
   await page.goto('/stagno?vista=negozio');
@@ -92,7 +92,11 @@ test('da drago: i premi, un avannotto nuovo e la stirpe', async ({ page }) => {
 });
 
 test('con «Mascotte e monete» spenta lo stagno non c’è', async ({ page }) => {
-  await seed(page, { lemmas: 5, settings: { 'ui.settings.mascot': false } });
+  await seed(page, {
+    legend: true,
+    lemmas: 5,
+    settings: { 'ui.settings.mascot': false },
+  });
   await page.goto('/stagno');
   await expect(page).toHaveURL(/\/$/);
   await expect(page.getByTestId('day-goals')).toBeVisible();

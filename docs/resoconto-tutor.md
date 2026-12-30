@@ -4,7 +4,7 @@
 
 In **Archivio → Importa / esporta → Resoconto per il tutor**: si sceglie il giorno (di default oggi) e si scarica `hanzi-studio-report-AAAA-MM-GG.md`, oppure si copia lo stesso testo negli appunti. Esempio con dati finti: [resoconto-tutor-esempio.md](resoconto-tutor-esempio.md), rigenerato con `npx vitest run src/core/dailyReport.test.ts -u`.
 
-Il testo è sempre in italiano. In fondo c'è un blocco JSON con gli stessi numeri (`schemaVersion: 2`).
+Il testo è sempre in italiano. In fondo c'è un blocco JSON con gli stessi numeri (`schemaVersion: 3`).
 
 Lo stesso resoconto si allega alle istruzioni per l'AI da **Home → Prepara un testo con la tua AI** (`docs/contenuti-ai.md`).
 

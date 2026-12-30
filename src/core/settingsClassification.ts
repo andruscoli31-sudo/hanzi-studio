@@ -65,7 +65,6 @@ export const DEVICE_SETTINGS = [
 
 /** Da decidere (titolare): non entrano nel backup finché non c'è una scelta. */
 export const UNDECIDED_SETTINGS = [
-  'goals.writingPerDay',
   'reader.mode',
   'reader.knownThresholdDays',
   'audio.rate',

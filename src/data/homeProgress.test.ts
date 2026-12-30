@@ -42,7 +42,7 @@ async function answer(lemmaId: string, competency: string, when: string, id: str
 }
 
 describe('progressi di oggi', () => {
-  it('distingue le parole introdotte oggi da quelle già conosciute, e conta scrittura e ripassi', async () => {
+  it('distingue le parole introdotte oggi da quelle già conosciute', async () => {
     const known = await repo.createLemma(input('你好'));
     const fresh = await repo.createLemma(input('谢谢'));
     await answer(known.id, 'recognition', at(15), 'r1'); // conosciuta da prima
@@ -53,8 +53,6 @@ describe('progressi di oggi', () => {
     expect(p).toEqual({
       learnedToday: 1,
       consolidatedToday: 1,
-      reviewsToday: 1, // solo il ripasso di 你好: le risposte alle parole introdotte oggi non sono ripassi
-      writingToday: 1,
     });
   });
 
@@ -64,8 +62,6 @@ describe('progressi di oggi', () => {
     expect(await repo.getHomeProgress(NOW)).toEqual({
       learnedToday: 0,
       consolidatedToday: 0,
-      reviewsToday: 0,
-      writingToday: 0,
     });
   });
 });

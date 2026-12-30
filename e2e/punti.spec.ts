@@ -40,7 +40,7 @@ test('punti: risposta, annullamento, fine sessione, obiettivo e nascondi', async
   await page.goto('/impostazioni');
   await page.getByLabel('Mostra punti e dinastie').uncheck({ force: true });
   await page.goto('/');
-  await expect(page.getByTestId('due-total')).toBeVisible();
+  await expect(page.getByTestId('day-goals')).toBeVisible();
   await expect(page.getByTestId('home-points')).toHaveCount(0);
 });
 

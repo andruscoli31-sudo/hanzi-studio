@@ -6,8 +6,12 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.15.0',
+  version: '0.16.0',
   it: [
+    'Una carpa cresce con te: impara parole che ricordi anche dopo giorni e un giorno salterà la Porta del Drago.',
+    'Tre obiettivi al giorno in Home, scelti per te: il ripasso, il tuo punto debole e uno sempre diverso.',
+    'Monete per gli obiettivi, le sfide e le forme nuove, da spendere nello stagno: cappelli, lanterne, notti di luna. Lo studio non cambia.',
+    'Se preferisci solo studiare, spegni «Mascotte e monete» nelle Impostazioni.',
     'Aiuto e feedback, in Impostazioni: controllo rapido, soluzioni ai problemi più comuni, domande frequenti e quattro modi di scriverci.',
     'Se trovi un errore in una parola, puoi segnalarlo dalla sua scheda.',
     'Se una pagina va in errore, al posto dello schermo bianco trovi che cosa fare.',
@@ -33,6 +37,10 @@ export const RELEASE_NOTES: ReleaseNotes = {
     'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
+    'A carp grows with you: learn words you still remember days later and one day it will leap the Dragon Gate.',
+    'Three daily goals on Home, picked for you: your review, your weak spot and one that keeps changing.',
+    'Coins for goals, challenges and new forms, to spend at the pond: hats, lanterns, moonlit nights. Your studying stays the same.',
+    'If you’d rather just study, turn off “Mascot and coins” in Settings.',
     'Help and feedback, in Settings: a quick check, fixes for common problems, FAQs and four ways to write to us.',
     'If you find a mistake in a word, you can report it from its page.',
     'If a page breaks, you now see what to do instead of a blank screen.',

@@ -4,10 +4,6 @@ import { seed } from './seed';
 
 test.use({ viewport: { width: 390, height: 844 } });
 
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('hanzi.prova.stagno', '1'));
-});
-
 test('tre obiettivi: il ripasso si apre, si completa e si barra', async ({ page }) => {
   await seed(page, {
     lemmas: 12,

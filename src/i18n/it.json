@@ -289,7 +289,6 @@
       "minutes": "Durata della sessione (min)",
       "extra": "Revisioni extra al giorno",
       "extraHint": "Il limite del ripasso infinito.",
-      "writing": "Scrittura: esercizi al giorno",
       "threshold": "Riserva minima di parole nuove",
       "extraState": "Le revisioni extra cambiano le scadenze",
       "extraStateHint": "Meglio spento: il ripasso infinito resta un allenamento a parte.",
@@ -923,7 +922,6 @@
       "evening": "Buonasera"
     },
     "plan": {
-      "dueNone": "Nessuno",
       "minutes_one": "circa {{count}} minuto",
       "minutes_other": "circa {{count}} minuti"
     },
@@ -1834,7 +1832,6 @@
       "hint": "Le parole nuove della categoria scelta vengono prima; i ripassi restano quelli in scadenza."
     },
     "progress": {
-      "title": "Progressi di oggi",
       "learned_one": "Oggi hai imparato {{count}} parola",
       "learned_other": "Oggi hai imparato {{count}} parole",
       "consolidated_one": "Oggi hai consolidato {{count}} parola",
@@ -1849,14 +1846,7 @@
     "streakValue": "{{count}} giorni",
     "streakLabel": "Streak",
     "plan": {
-      "title": "Piano di oggi",
-      "detail": "Dettaglio",
-      "newWords": "Nuovi lemmi",
-      "writing": "Esercizi di scrittura",
-      "session": "Nella sessione",
-      "newLeft_zero": "nessuna da introdurre oggi",
-      "newLeft_one": "{{count}} da introdurre oggi",
-      "newLeft_other": "{{count}} da introdurre oggi"
+      "title": "Piano di oggi"
     },
     "today": {
       "cards": "Carte viste"
@@ -2935,6 +2925,18 @@
           "a": "No. I ripassi aspettano e il limite al giorno evita che arrivino tutti insieme. I punti ripartono ogni giorno, la collezione delle dinastie resta."
         },
         {
+          "q": "A che cosa servono la carpa e le monete?",
+          "a": "A divertirsi. La carpa cresce con le parole che ricordi anche dopo una settimana; le monete arrivano dagli obiettivi del giorno, dalle sfide e dalle forme nuove, e si spendono nello stagno. Non cambiano i ripassi né le statistiche. Se non ti interessano, spegni «Mascotte e monete» in Impostazioni → Aspetto."
+        },
+        {
+          "q": "Perché la mia carpa parte piccola se conosco già tante parole?",
+          "a": "Contano le parole che impari da quando è nata, così cresce insieme a te. Quelle che sapevi già restano nelle Statistiche e non si perdono."
+        },
+        {
+          "q": "Come nascono i tre obiettivi del giorno?",
+          "a": "Il primo è il ripasso, il secondo l’esercizio in cui ultimamente sbagli di più, il terzo cambia ogni giorno. Restano gli stessi fino a mezzanotte e contano le risposte date da qualunque parte dell’app, tranne il ripasso infinito."
+        },
+        {
           "q": "Dove sono i miei dati?",
           "a": "Su questo dispositivo, dentro il browser. Escono solo se accendi il backup remoto o la sincronizzazione, oppure se scarichi una copia."
         },
@@ -3014,7 +3016,11 @@
       "reload": "Ricarica",
       "home": "Torna alla Home"
     },
-    "nav": "Aiuto"
+    "nav": "Aiuto",
+    "legend": {
+      "title": "La leggenda",
+      "short": "La carpa, la Porta del Drago e le monete"
+    }
   },
   "pond": {
     "title": "Lo stagno",

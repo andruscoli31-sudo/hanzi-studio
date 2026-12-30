@@ -289,7 +289,6 @@
       "minutes": "Session length (min)",
       "extra": "Extra reviews per day",
       "extraHint": "The limit for endless review.",
-      "writing": "Writing: exercises per day",
       "threshold": "Minimum reserve of new words",
       "extraState": "Extra reviews change due dates",
       "extraStateHint": "Best left off: endless review stays a separate practice.",
@@ -923,7 +922,6 @@
       "evening": "Good evening"
     },
     "plan": {
-      "dueNone": "None",
       "minutes_one": "about {{count}} minute",
       "minutes_other": "about {{count}} minutes"
     },
@@ -1834,7 +1832,6 @@
       "hint": "New words from the chosen category come first; reviews are still the ones due."
     },
     "progress": {
-      "title": "Today's progress",
       "learned_one": "Today you learned {{count}} word",
       "learned_other": "Today you learned {{count}} words",
       "consolidated_one": "Today you consolidated {{count}} word",
@@ -1849,14 +1846,7 @@
     "streakValue": "{{count}} days",
     "streakLabel": "Streak",
     "plan": {
-      "title": "Today's plan",
-      "detail": "Details",
-      "newWords": "New words",
-      "writing": "Writing exercises",
-      "session": "In the session",
-      "newLeft_zero": "none to introduce today",
-      "newLeft_one": "{{count}} to introduce today",
-      "newLeft_other": "{{count}} to introduce today"
+      "title": "Today's plan"
     },
     "today": {
       "cards": "Cards seen"
@@ -2935,6 +2925,18 @@
           "a": "No. Reviews wait, and the daily limit stops them all arriving at once. Points restart every day; the dynasty collection stays."
         },
         {
+          "q": "What are the carp and the coins for?",
+          "a": "For fun. The carp grows with the words you still remember after a week; coins come from daily goals, challenges and new forms, and you spend them at the pond. They don’t change your reviews or statistics. If you don’t care for them, turn off “Mascot and coins” in Settings → Appearance."
+        },
+        {
+          "q": "Why does my carp start small if I already know many words?",
+          "a": "It counts the words you learn from the day it was born, so you grow together. The ones you already knew stay in Statistics and are never lost."
+        },
+        {
+          "q": "Where do the three daily goals come from?",
+          "a": "The first is your review, the second is the exercise you’ve been getting wrong most, the third changes every day. They stay the same until midnight and count answers given anywhere in the app, except endless review."
+        },
+        {
           "q": "Where is my data?",
           "a": "On this device, inside the browser. It leaves only if you turn on remote backup or sync, or download a copy."
         },
@@ -3014,7 +3016,11 @@
       "reload": "Reload",
       "home": "Back to Home"
     },
-    "nav": "Help"
+    "nav": "Help",
+    "legend": {
+      "title": "The legend",
+      "short": "The carp, the Dragon Gate and the coins"
+    }
   },
   "pond": {
     "title": "The pond",

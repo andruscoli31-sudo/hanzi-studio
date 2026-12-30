@@ -25,7 +25,7 @@ import { scheduleGrammar } from '../core/grammar';
 import type { GrammarReview, GrammarState } from '../core/grammar';
 import { cleanLemmaInput } from '../core/lemmaValidation';
 import { assignHsk, assignHskToLemmas, listPinyin } from '../core/hskList';
-import { SETTING_WRITING_GOAL, readWritingGoal, streakDays } from '../core/homeProgress';
+import { streakDays } from '../core/homeProgress';
 import type { DailyReportData, ExtraAnswer } from '../core/dailyReport';
 import type { HomeProgress } from '../core/homeProgress';
 import {
@@ -2089,8 +2089,6 @@ export class DexieArchiveRepository implements ArchiveRepository {
     return {
       learnedToday,
       consolidatedToday,
-      reviewsToday: today.filter((r) => !introduced.has(r.lemmaId)).length,
-      writingToday: today.filter((r) => r.competency === 'writing').length,
     };
   }
 
@@ -2406,7 +2404,6 @@ export class DexieArchiveRepository implements ArchiveRepository {
       clozeLemmaIds: study.clozeLemmaIds,
       audioLemmaIds: study.audioLemmaIds,
       hskAuto: await this.hskAutoSettings(),
-      writingGoalPerDay: readWritingGoal(await this.getSetting(SETTING_WRITING_GOAL)),
       lastSyncAt: (await this.getSetting<string>(SETTING_LAST_SYNC)) ?? null,
       activities: await this.listActivities(),
       points: await this.reportPoints(),

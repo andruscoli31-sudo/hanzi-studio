@@ -5,13 +5,11 @@ import { useRepoQuery } from '../../app/DataContext';
 import { SettingsContext } from '../../app/settingsContext';
 import type { MascotForm, TargetLevel } from '../../core/pond/mascot';
 import type { Look } from '../../core/pond/shop';
-import { pondReady } from '../../core/pond/switch';
 import type { PondState } from '../../data/pond';
 
 /** «Mascotte e monete» nelle Impostazioni. Finché le preferenze si caricano vale `undefined`. */
 export function useMascotOn(): boolean | undefined {
   const values = useContext(SettingsContext)?.values;
-  if (!pondReady()) return false;
   return values ? Boolean(values.mascot) : undefined;
 }
 
