@@ -558,3 +558,14 @@ Da provare dal telefono:
 5. **Fluidità**: lo stagno con Lanterne, Ponte e Neve scorre senza scatti.
 6. **Meno movimento**: spegni «Animazioni della mascotte»: tutto resta fermo.
 7. **Spegnere tutto**: «Mascotte e monete» spenta toglie carpa, monete e stagno; gli obiettivi restano.
+
+## 52. Elimina tutto (0.17.0)
+
+Automatici: `src/data/eraseAll.test.ts`, `e2e/elimina-tutto.spec.ts`.
+
+Da provare dal telefono, **solo dopo aver scaricato una copia**:
+
+1. **Attesa**: Impostazioni, in fondo, «Elimina tutto…». Il conto si ferma se passi a un'altra app.
+2. **Tornare indietro**: «No, torna indietro» non cambia nulla.
+3. **Eliminare**: con account collegato, alla fine l'app è vuota e scollegata; l'altro dispositivo ha ancora tutto.
+4. **Rientrare**: con lo stesso account le parole tornano.

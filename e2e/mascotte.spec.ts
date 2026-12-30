@@ -15,6 +15,8 @@ async function shortPlan(page: Page): Promise<void> {
     settings: { 'srs.competencies': ['recognition'], 'srs.newCardsPerDay': 0 },
   });
   await page.getByTestId('legend').getByRole('button', { name: 'Salta' }).click();
+  // La leggenda si chiude quando la carpa è salvata: prima non si lascia la pagina.
+  await expect(page.getByTestId('legend')).toHaveCount(0);
   await expect(page.getByTestId('day-goals')).toBeVisible();
   await page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((resolve) => {
@@ -96,6 +98,8 @@ test('una forma nuova si festeggia una volta', async ({ page }) => {
   await pondOn(page);
   await seed(page, { legend: true, lemmas: 3 });
   await page.getByTestId('legend').getByRole('button', { name: 'Salta' }).click();
+  // La leggenda si chiude quando la carpa è salvata: prima non si lascia la pagina.
+  await expect(page.getByTestId('legend')).toHaveCount(0);
   await growMascot(page, { forms: ['fry', 'carp'], celebrated: ['fry'] });
   const party = page.getByTestId('ceremony');
   await expect(party).toContainText('è diventata una carpa');

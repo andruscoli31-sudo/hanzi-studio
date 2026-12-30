@@ -500,7 +500,7 @@ describe('migrazioni dello schema', () => {
     expect(await db.coinMoves.count()).toBe(0);
     db.close();
 
-    const repo = new DexieArchiveRepository(new HanziDb(name), '0.16.0');
+    const repo = new DexieArchiveRepository(new HanziDb(name), '0.17.0');
     await repo.init();
     await repo.pond.activate({ level: 1 });
     expect((await repo.pond.state())?.balance).toBe(100);

@@ -15,6 +15,7 @@ import { LookExtras } from './SettingsExtras';
 import { StorageSection } from './StorageSection';
 import { BackupSection } from './BackupSection';
 import { InteractiveSection, SyncSection } from './InteractiveSection';
+import { EraseAllEntry } from './EraseAllEntry';
 import { DangerZone } from './DangerZone';
 import { SafetyCopiesSection } from './SafetyCopiesSection';
 import { LicensesSection } from './LicensesSection';
@@ -171,6 +172,7 @@ export function SettingsPage() {
       <LicensesSection />
 
       <DangerZone />
+      <EraseAllEntry />
     </section>
   );
 }
