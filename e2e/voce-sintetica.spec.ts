@@ -9,34 +9,41 @@ test.use({ viewport: { width: 390, height: 844 } });
 const spoken = (page: Page) =>
   page.evaluate(() => (window as unknown as { spoken: { text: string }[] }).spoken);
 
-test('una parola senza audio importato si esercita con la voce del dispositivo', async ({
+test('nell’ascolto entrano solo le parole con una registrazione, mai la voce del dispositivo', async ({
   page,
 }) => {
   await fakeVoice(page);
+  // Delle 8 parole inserite solo 4 hanno una registrazione: un file vero servito al posto loro.
+  const recorded = Array.from({ length: 4 }, (_, i) => String.fromCodePoint(0x4e00 + i));
+  await page.route('**/voci/indice.json', (route) =>
+    route.fulfill({ json: { persona: recorded, generate: [], letture: {} } }),
+  );
+  const played: string[] = [];
+  await page.route('**/voci/*.mp3', (route) => {
+    played.push(decodeURIComponent(route.request().url().split('/').pop()!.slice(0, -4)));
+    return route.fulfill({ path: 'public/voci/朋友.mp3', contentType: 'audio/mpeg' });
+  });
   await seed(page, {
     lemmas: 8,
     withStates: { count: 8, competencies: ['recognition'], dueOffsetMs: 5 * 86_400_000 },
   });
   await page.goto('/allenamento/ascolto');
-  await expect(page.getByTestId('voice-ready')).toBeVisible();
   await page.getByRole('link', { name: "Inizia l'ascolto" }).click();
 
   const card = page.locator('.exercise[data-competency="listening"]');
   await expect(card.getByTestId('synthetic-player')).toContainText(
-    'non è una registrazione',
+    'Voce di una persona (registrazione)',
   );
-  // Il tocco su «Inizia» basta: la prima carta suona da sola.
-  await expect.poll(async () => (await spoken(page)).length).toBe(1);
-  await card.getByRole('button', { name: 'Più lento' }).click();
-  const heard = await spoken(page);
-  expect(heard[1].text).toBe(heard[0].text);
+  await expect.poll(() => played.length).toBeGreaterThan(0);
+  expect(recorded).toContain(played[0]);
 
-  // Risposta sbagliata: registrata subito, con la fonte «voce sintetica».
-  const right = heard[0].text;
-  await card.locator('.exercise__option').filter({ hasNotText: right }).first().click();
+  // Risposta sbagliata: registrata subito, con la fonte «registrazione».
+  await card
+    .locator('.exercise__option')
+    .filter({ hasNotText: played[0] })
+    .first()
+    .click();
   await page.getByRole('button', { name: 'Avanti' }).click();
-  // Dopo il primo tocco la carta successiva suona da sola.
-  await expect.poll(async () => (await spoken(page)).length).toBe(3);
   const review = await page.evaluate(
     () =>
       new Promise<{ audioSource?: string; competency: string }[]>((resolve) => {
@@ -48,7 +55,8 @@ test('una parola senza audio importato si esercita con la voce del dispositivo',
       }),
   );
   expect(review).toHaveLength(1);
-  expect(review[0]).toMatchObject({ competency: 'listening', audioSource: 'tts' });
+  expect(review[0]).toMatchObject({ competency: 'listening', audioSource: 'recorded' });
+  expect(await spoken(page)).toEqual([]);
 });
 
 test('senza voce cinese lo dice e spiega come installarla', async ({ page }) => {

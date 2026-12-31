@@ -300,7 +300,7 @@
       "matching": "Accoppiamenti",
       "matchingHint": "Circa 1 passaggio su 7. Non aggiungono parole oltre il limite del giorno.",
       "voice": "Ascolto con la voce sintetica",
-      "voiceHint": "Usa la voce del dispositivo quando manca un audio importato.",
+      "voiceHint": "Usa anche le registrazioni create con una voce sintetica, quando manca quella di una persona.",
       "noCap": "Con 0 non c’è limite: entrano tutti i ripassi in scadenza."
     }
   },
@@ -1450,7 +1450,7 @@
     "listEmpty": "Nessun audio importato.",
     "sentenceAudio": "frase",
     "withoutAudio": "Lemmi senza audio: {{count}}",
-    "withoutAudioHint": "Con queste parole l’ascolto usa la voce sintetica del dispositivo, se c’è. Un audio importato ha sempre la precedenza.",
+    "withoutAudioHint": "Con queste parole l’ascolto usa la registrazione dell’app. Quelle senza registrazione e senza un audio importato non entrano nelle carte di ascolto.",
     "more": "…e altri {{count}}",
     "noAudio": "Questo lemma non ha audio importato.",
     "importLink": "Importa un audio",
@@ -1881,9 +1881,9 @@
     "slower": "Più lento",
     "blocked": "Il browser aspetta un tocco: premi «Ascolta».",
     "failed": "La voce non è partita. Vai in Impostazioni, Audio, e premi «Prova la voce».",
-    "readyText": "La voce cinese del dispositivo c’è. Ogni giorno entrano poche parole nuove da ascoltare; le scadute vengono sempre prima.",
+    "readyText": "La voce cinese del dispositivo c’è: serve per frasi e testi. Le carte di ascolto usano solo registrazioni e audio importati.",
     "missingTitle": "La voce cinese del dispositivo manca o non si sente.",
-    "missingText": "Finché non la trovo, l’ascolto usa le registrazioni dell’app e gli audio importati da te.",
+    "missingText": "Le carte di ascolto funzionano lo stesso: usano le registrazioni dell’app e gli audio importati da te. Frasi e testi invece restano muti.",
     "install": {
       "android": [
         "Apri le Impostazioni del telefono e cerca «sintesi vocale».",

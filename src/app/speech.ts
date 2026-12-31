@@ -1,6 +1,5 @@
 // Voce sintetica del dispositivo (Web Speech API): dichiarata come sintetica, mai presentata come registrazione reale.
 import { useEffect, useState } from 'react';
-import type { StudySettings } from '../core/studySettings';
 import {
   minSpeechMs,
   pickVoice,
@@ -155,16 +154,6 @@ export function loadVoices(): Promise<SpeechSynthesisVoice[]> {
 /** Voce cinese pronta all'uso, o null se il dispositivo non ne ha. */
 export async function chineseVoice(): Promise<SpeechSynthesisVoice | null> {
   return pickVoice(await loadVoices(), preferred);
-}
-
-/** Vero se l'ascolto può usare la voce sintetica: accesa nelle impostazioni e presente sul dispositivo. */
-export async function spokenListeningReady(
-  settings: Pick<StudySettings, 'competencies' | 'listeningVoice'>,
-  asked = false,
-): Promise<boolean> {
-  if (!settings.listeningVoice || mute) return false;
-  if (!asked && !settings.competencies.includes('listening')) return false;
-  return method !== null || (await chineseVoice()) !== null;
 }
 
 export type VoiceStatus = 'loading' | 'ready' | 'missing';
