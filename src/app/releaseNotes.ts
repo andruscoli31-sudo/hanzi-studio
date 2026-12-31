@@ -6,8 +6,9 @@ export interface ReleaseNotes {
 }
 
 export const RELEASE_NOTES: ReleaseNotes = {
-  version: '0.18.1',
+  version: '0.19.0',
   it: [
+    'Nelle frasi ogni parola si tocca: vedi il significato e la traduzione, apri la sua scheda o la aggiungi alle Bozze.',
     'Ascolto: nelle carte entrano solo parole con una registrazione o un audio importato, così si sentono sempre anche se la voce del telefono è muta.',
     '«Elimina tutto», in fondo alle Impostazioni: mostra che cosa perdi, ti fa aspettare 30 secondi e solo dopo cancella questo dispositivo.',
     'Una carpa cresce con te: impara parole che ricordi anche dopo giorni e un giorno salterà la Porta del Drago.',
@@ -39,6 +40,7 @@ export const RELEASE_NOTES: ReleaseNotes = {
     'Resoconto per il tutor: ora ci sono errori, parole confuse, risposte ai testi, punti e una tua nota.',
   ],
   en: [
+    'Tap any word in a sentence to see its meaning and the translation, open its card or add it to Drafts.',
     'Listening: cards only include words with a recording or imported audio, so you can hear them even if the phone voice is silent.',
     '“Delete everything”, at the bottom of Settings: it shows what you lose, makes you wait 30 seconds and only then erases this device.',
     'A carp grows with you: learn words you still remember days later and one day it will leap the Dragon Gate.',

@@ -1,4 +1,5 @@
 // Materiale creato dall'IA, una pagina per sezione: testi, frasi, esercizi, grammatica, etimologia, curiosità.
+import { TappableZh } from '../../app/TappableZh';
 import { EmptyScene } from '../../app/Quiet';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -47,12 +48,12 @@ function MaterialCard({ item }: { item: AiItemRecord }) {
       {title && <h3>{title}</h3>}
       {text(d.zh) && (
         <p className="hanzi" lang="zh-CN">
-          {text(d.zh)}
+          <TappableZh text={text(d.zh)} translation={text(d.it)} />
         </p>
       )}
       {text(body.zh) && (
         <p className="hanzi" lang="zh-CN">
-          {text(body.zh)}
+          <TappableZh text={text(body.zh)} translation={text(body.it)} />
         </p>
       )}
       {(text(d.pinyin) || text(body.pinyin)) && (

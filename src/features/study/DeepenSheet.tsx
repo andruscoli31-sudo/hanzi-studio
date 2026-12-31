@@ -1,4 +1,5 @@
 // Approfondimento di una parola: tendina dal basso, trascinando in alto diventa schermo intero; cerca un'altra parola, frasi e testi con la parola evidenziata, etimologia.
+import { TappableZh } from '../../app/TappableZh';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -168,9 +169,11 @@ export function DeepenSheet({ lemma: initial, onClose, beforeLeave }: Props) {
         <ul className="deepen__list">
           {sentences.map((e) => (
             <li key={e.id} className="hanzi" lang="zh-CN">
-              {highlightParts(e.chinese, current.simplified).map((p, i) =>
-                p.hit ? <mark key={i}>{p.text}</mark> : <span key={i}>{p.text}</span>,
-              )}
+              <TappableZh
+                text={e.chinese}
+                translation={e.translationIt}
+                highlight={current.simplified}
+              />
               <div className="deepen__tr">{e.translationIt}</div>
             </li>
           ))}

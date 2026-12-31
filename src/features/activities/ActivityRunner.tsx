@@ -1,6 +1,7 @@
 // Un'attività con i suoi salvataggi: passo, risposte, punto esatto, parole e voce. Si usa nella pagina e nella sessione.
+import { LiveWordSheet } from './LiveWordSheet';
 import { Loading } from '../../app/Quiet';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useData, useRepoQuery } from '../../app/DataContext';
@@ -12,9 +13,6 @@ import type { ActivityProgress } from '../../core/activities';
 import { errorMessage } from '../../core/errorMessage';
 import { PLAYBACK_RATE } from '../../core/listening';
 import { ActivityPlayer } from './ActivityPlayer';
-import type { OpenWord } from './ActivityPlayer';
-import { WordSheet } from './WordSheet';
-import type { WordInfo } from './WordSheet';
 import { useActivityWords } from './useActivityWords';
 import { readPlace, savePlace } from './place';
 
@@ -105,47 +103,5 @@ export function ActivityRunner({
         )}
       />
     </>
-  );
-}
-
-/** Scheda che si completa con il catalogo se né l'archivio né il testo danno un significato. */
-function LiveWordSheet({
-  word,
-  words,
-  onSpeak,
-  onClose,
-}: {
-  word: OpenWord;
-  words: ReturnType<typeof useActivityWords>;
-  onSpeak?: () => void;
-  onClose: () => void;
-}) {
-  const [found, setFound] = useState<Partial<WordInfo> | null>(null);
-  const base = words.info(word);
-  const asked = useRef(false);
-  const { lookUp } = words;
-  const missing = !base.meaning;
-  useEffect(() => {
-    if (!missing || asked.current) return;
-    asked.current = true;
-    void lookUp(word.token.text).then((l) => {
-      if (l?.meaningsIt?.length)
-        setFound({
-          meaning: l.meaningsIt.join('; '),
-          origin: 'catalog',
-          hskLevel: l.level,
-          ...(base.pinyin ? {} : { pinyin: l.pinyin }),
-        });
-    });
-  }, [missing, lookUp, word.token.text, base.pinyin]);
-  const info: WordInfo = { ...base, ...(missing ? found : {}) };
-  return (
-    <WordSheet
-      word={info}
-      sentence={word.line.it}
-      onAdd={() => words.addDraft(info)}
-      onSpeak={onSpeak}
-      onClose={onClose}
-    />
   );
 }

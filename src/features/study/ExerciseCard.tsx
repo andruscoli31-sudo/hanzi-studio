@@ -8,6 +8,7 @@ import type { ListeningOutcome } from '../../core/listening';
 import type { MediaAsset } from '../../core/model';
 import { useTranslation } from 'react-i18next';
 import { Pinyin } from '../../app/Pinyin';
+import { TappableZh } from '../../app/TappableZh';
 import { SyntheticPlayer } from '../../app/SyntheticPlayer';
 import { SyntheticVoiceButton } from '../../app/SyntheticVoiceButton';
 import type { Exercise, ExerciseOption } from '../../core/exercises';
@@ -97,7 +98,11 @@ function AnswerBlock({
         <Pinyin text={lemma.pinyin} className="exercise__pinyin" />
         {example && (
           <p className="exercise__example hanzi" lang="zh-Hans">
-            {example.chinese}
+            <TappableZh
+              text={example.chinese}
+              translation={example.translationIt}
+              highlight={lemma.simplified}
+            />
             <span className="exercise__example-tr">{example.translationIt}</span>
           </p>
         )}
@@ -272,10 +277,15 @@ export function ExerciseCard({
         <div className="exercise__sentence hanzi" lang="zh-Hans">
           {cloze.segments.map((part, i) => (
             <span key={i}>
-              {part}
+              <TappableZh text={part} translation={cloze.example.translationIt} />
               {i < cloze.segments.length - 1 &&
                 (answered ? (
-                  <mark className="exercise__filled">{lemma.simplified}</mark>
+                  <mark className="exercise__filled">
+                    <TappableZh
+                      text={lemma.simplified}
+                      translation={cloze.example.translationIt}
+                    />
+                  </mark>
                 ) : (
                   <span className="exercise__blank" aria-label={t('study.blank')}>
                     ＿＿＿

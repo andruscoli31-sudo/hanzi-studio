@@ -11,6 +11,7 @@ import { BackupReminder } from './BackupReminder';
 import { useTheme } from './ThemeProvider';
 import { usePreferences } from './PreferencesProvider';
 import { SelectionDraft } from './SelectionDraft';
+import { WordTapProvider } from './WordTapProvider';
 import { PondKeeper } from '../features/pond/PondKeeper';
 import { ReturnBar } from '../features/bridge/ReturnBar';
 
@@ -35,84 +36,86 @@ export function Layout({ immersive: forced = false }: LayoutProps) {
   const dark = preference === 'dark' || (preference === 'system' && systemDark);
   const section = useSectionTitle();
   return (
-    <div className={`shell${immersive ? ' shell--immersive' : ''}`}>
-      <SelectionDraft />
-      <PondKeeper />
-      <a className="skip-link" href="#contenuto">
-        {t('app.skipToContent')}
-      </a>
-      <header className="shell__header">
-        <div className="shell__title" style={section.style}>
-          <Link to="/" className="shell__brand">
-            <span
-              className="seal seal--2x2 shell__seal"
-              data-seal="汉字"
-              aria-hidden="true"
-              lang="zh-CN"
-            />
-            <span className="shell__name">{section.title}</span>
-          </Link>
-        </div>
-        <div className="shell__tools">
-          <button
-            type="button"
-            className="icon-button pinyin-toggle"
-            aria-pressed={showPinyin}
-            onClick={() => setShowPinyin(!showPinyin)}
-            title={showPinyin ? t('pinyin.hide') : t('pinyin.show')}
-          >
-            <Languages aria-hidden="true" />
-            <span className="pinyin-toggle__label">{t('pinyin.label')}</span>
-          </button>
-          <button
-            type="button"
-            className="icon-button theme-toggle"
-            aria-pressed={dark}
-            onClick={() => setPreference(dark ? 'light' : 'dark')}
-            aria-label={dark ? t('shellTheme.toLight') : t('shellTheme.toDark')}
-            title={dark ? t('shellTheme.toLight') : t('shellTheme.toDark')}
-          >
-            {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
-          </button>
-          <Link
-            to="/impostazioni"
-            className="icon-button"
-            aria-label={t('nav.settings')}
-            title={t('nav.settings')}
-          >
-            <Settings aria-hidden="true" />
-          </Link>
-        </div>
-      </header>
-      {!immersive && (
-        <nav className="nav" aria-label={t('nav.label')}>
-          <ul className="nav__list">
-            {AREAS.map(({ path, key, icon: Icon }) => (
-              <li key={path}>
-                <NavLink
-                  to={path}
-                  end={path === '/'}
-                  className={`nav__link nav__link--${key}`}
-                >
-                  <span className="nav__icon">
-                    <Icon aria-hidden="true" />
-                  </span>
-                  <span className="nav__label">{t(`nav.${key}`)}</span>
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-      <main id="contenuto" className="shell__main" tabIndex={-1}>
-        <ReturnBar />
-        {!immersive && <BackupReminder />}
-        <CrashGuard resetKey={pathname}>
-          <Outlet />
-        </CrashGuard>
-      </main>
-      <UpdatePrompt />
-    </div>
+    <WordTapProvider>
+      <div className={`shell${immersive ? ' shell--immersive' : ''}`}>
+        <SelectionDraft />
+        <PondKeeper />
+        <a className="skip-link" href="#contenuto">
+          {t('app.skipToContent')}
+        </a>
+        <header className="shell__header">
+          <div className="shell__title" style={section.style}>
+            <Link to="/" className="shell__brand">
+              <span
+                className="seal seal--2x2 shell__seal"
+                data-seal="汉字"
+                aria-hidden="true"
+                lang="zh-CN"
+              />
+              <span className="shell__name">{section.title}</span>
+            </Link>
+          </div>
+          <div className="shell__tools">
+            <button
+              type="button"
+              className="icon-button pinyin-toggle"
+              aria-pressed={showPinyin}
+              onClick={() => setShowPinyin(!showPinyin)}
+              title={showPinyin ? t('pinyin.hide') : t('pinyin.show')}
+            >
+              <Languages aria-hidden="true" />
+              <span className="pinyin-toggle__label">{t('pinyin.label')}</span>
+            </button>
+            <button
+              type="button"
+              className="icon-button theme-toggle"
+              aria-pressed={dark}
+              onClick={() => setPreference(dark ? 'light' : 'dark')}
+              aria-label={dark ? t('shellTheme.toLight') : t('shellTheme.toDark')}
+              title={dark ? t('shellTheme.toLight') : t('shellTheme.toDark')}
+            >
+              {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+            </button>
+            <Link
+              to="/impostazioni"
+              className="icon-button"
+              aria-label={t('nav.settings')}
+              title={t('nav.settings')}
+            >
+              <Settings aria-hidden="true" />
+            </Link>
+          </div>
+        </header>
+        {!immersive && (
+          <nav className="nav" aria-label={t('nav.label')}>
+            <ul className="nav__list">
+              {AREAS.map(({ path, key, icon: Icon }) => (
+                <li key={path}>
+                  <NavLink
+                    to={path}
+                    end={path === '/'}
+                    className={`nav__link nav__link--${key}`}
+                  >
+                    <span className="nav__icon">
+                      <Icon aria-hidden="true" />
+                    </span>
+                    <span className="nav__label">{t(`nav.${key}`)}</span>
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <main id="contenuto" className="shell__main" tabIndex={-1}>
+          <ReturnBar />
+          {!immersive && <BackupReminder />}
+          <CrashGuard resetKey={pathname}>
+            <Outlet />
+          </CrashGuard>
+        </main>
+        <UpdatePrompt />
+      </div>
+    </WordTapProvider>
   );
 }
 

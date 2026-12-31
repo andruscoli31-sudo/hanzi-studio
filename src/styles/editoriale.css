@@ -4674,3 +4674,16 @@ main > section > form.card {
   opacity: 0.4;
   cursor: default;
 }
+
+/* Frasi toccabili: la scheda sta sopra anche ai fogli aperti. */
+.word-tap {
+  position: relative;
+  z-index: 60;
+}
+.tap-word {
+  touch-action: manipulation;
+}
+.tap-word[data-mark] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-soft-text);
+}

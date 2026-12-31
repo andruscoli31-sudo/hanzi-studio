@@ -1,4 +1,5 @@
 // Dettato (fase 7b): si ascolta una parola o una frase e si scrive il pinyin o i caratteri, con verifica e tipo di errore.
+import { TappableZh } from '../../app/TappableZh';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { checkDictation } from '../../core/listening';
@@ -89,7 +90,14 @@ export function DictationCard({ exercise, playback, onDone }: Props) {
             </p>
           )}
           <p className="hanzi" lang="zh-Hans">
-            {exercise.target.chinese}
+            {exercise.sentence ? (
+              <TappableZh
+                text={exercise.target.chinese}
+                translation={exercise.example?.translationIt}
+              />
+            ) : (
+              exercise.target.chinese
+            )}
           </p>
           <p className="pinyin">{exercise.target.pinyin}</p>
         </div>

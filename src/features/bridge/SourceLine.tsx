@@ -1,23 +1,11 @@
 // Un incontro nel mondo reale: frase con la parola in evidenza, traduzione, fonte, momento e pulsante per riascoltare quel punto.
+import { TappableZh } from '../../app/TappableZh';
 import { useTranslation } from 'react-i18next';
 import { Headphones, BookOpen } from 'lucide-react';
 import { Pinyin } from '../../app/Pinyin';
 import { linkContenuto } from '../../ponte/contratto';
 import type { Arrivo } from '../../ponte/contratto';
 import { clock, hereUrl } from './here';
-
-function Marked({ text, word }: { text: string; word: string }) {
-  return (
-    <>
-      {text.split(word).map((part, i) => (
-        <span key={i}>
-          {i > 0 && <mark>{word}</mark>}
-          {part}
-        </span>
-      ))}
-    </>
-  );
-}
 
 export function SourceLine({
   arrival,
@@ -45,7 +33,7 @@ export function SourceLine({
       {sentence && sentence !== word && (
         <>
           <p className="encounter__zh hanzi" lang="zh-CN">
-            <Marked text={sentence} word={word} />
+            <TappableZh text={sentence} translation={translation} highlight={word} />
           </p>
           {pinyin && <Pinyin text={pinyin} className="encounter__pinyin" />}
           {translation && <p className="encounter__it">{translation}</p>}
