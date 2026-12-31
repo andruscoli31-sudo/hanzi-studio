@@ -23,6 +23,7 @@ export function WordSheet({
   onAdd,
   onSpeak,
   onClose,
+  onOpenLemma,
 }: {
   word: WordInfo;
   /** Traduzione della frase in cui sta la parola. */
@@ -30,6 +31,8 @@ export function WordSheet({
   onAdd: () => Promise<void>;
   onSpeak?: () => void;
   onClose: () => void;
+  /** Apre la scheda qui sopra, senza lasciare la pagina (frasi toccabili). */
+  onOpenLemma?: (lemmaId: string) => void;
 }) {
   const { t } = useTranslation();
   const [showSentence, setShowSentence] = useState(false);
@@ -71,7 +74,15 @@ export function WordSheet({
           .join(', ')}
       </p>
       <div className="toolbar">
-        {word.lemmaId ? (
+        {word.lemmaId && onOpenLemma ? (
+          <button
+            type="button"
+            className="button button--secondary"
+            onClick={() => onOpenLemma(word.lemmaId!)}
+          >
+            {t('reader.panel.open')}
+          </button>
+        ) : word.lemmaId ? (
           <Link
             className="button button--secondary"
             to={`/archivio/lemma/${word.lemmaId}`}

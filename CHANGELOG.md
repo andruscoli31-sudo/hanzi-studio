@@ -1,3 +1,7 @@
+## 0.19.0 — Parole da toccare in tutte le frasi
+
+- Nelle frasi (carte di studio, scheda della parola, approfondimento, grammatica, frasi del catalogo, incontri e materiali) ogni parola si tocca: significato, traduzione della frase, scheda e «Bozze», senza lasciare la pagina.
+
 ## 0.18.1 — Ascolto sempre udibile
 
 - Nelle carte di ascolto entrano solo parole con una registrazione dell'app o con un audio importato: la voce del dispositivo, muta su alcuni telefoni (Android 17), non viene più usata qui.

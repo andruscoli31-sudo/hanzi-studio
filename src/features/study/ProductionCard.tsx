@@ -2,6 +2,7 @@
 import { meaningText } from '../../core/lemmaText';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { TappableZh } from '../../app/TappableZh';
 import { Pinyin } from '../../app/Pinyin';
 import { evaluateProduction } from '../../core/production';
 import type {
@@ -87,7 +88,11 @@ export function ProductionCard({
     kind === 'translate' && example ? (
       <div className="production__expected">
         <p className="hanzi production__sentence" lang="zh-Hans">
-          {example.chinese}
+          <TappableZh
+            text={example.chinese}
+            translation={example.translationIt}
+            highlight={lemma.simplified}
+          />
         </p>
         <Pinyin text={example.pinyin} className="exercise__pinyin" />
         <p className="muted small">
@@ -107,7 +112,11 @@ export function ProductionCard({
         {example && kind === 'complete' && (
           <>
             <p className="hanzi" lang="zh-Hans">
-              {example.chinese}
+              <TappableZh
+                text={example.chinese}
+                translation={example.translationIt}
+                highlight={lemma.simplified}
+              />
             </p>
             <Pinyin text={example.pinyin} />
           </>
@@ -133,7 +142,7 @@ export function ProductionCard({
           <div className="exercise__sentence hanzi" lang="zh-Hans">
             {segments.map((part, i) => (
               <span key={i}>
-                {part}
+                <TappableZh text={part} translation={example.translationIt} />
                 {i < segments.length - 1 && (
                   <span className="exercise__blank" aria-label={t('study.blank')}>
                     ＿＿＿

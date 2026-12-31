@@ -1,4 +1,5 @@
 // Catalogo → Frasi: si aggiungono come esempi alle parole già in archivio.
+import { TappableZh } from '../../app/TappableZh';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CatalogStatus } from '../../app/CatalogStatus';
@@ -68,7 +69,10 @@ export function CatalogPhrases({ level, query }: { level: CatalogLevel; query: s
               />
               <span className="catalog-line">
                 <span className="catalog-line__zh" lang="zh-CN">
-                  {p.zh}
+                  <TappableZh
+                    text={p.zh}
+                    translation={(i18n.language.startsWith('en') && p.en) || p.it}
+                  />
                 </span>
                 <Pinyin text={p.pinyin} />
                 <span className="catalog-line__tr">

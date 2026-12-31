@@ -1,4 +1,5 @@
 // Esercizi di una struttura in sequenza: riconoscimento, riordino, traduzione, produzione libera, poi il voto.
+import { TappableZh } from '../../app/TappableZh';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -517,7 +518,10 @@ function Production({ card, pending, onAnswer }: StepProps) {
           <ul className="plain-list">
             {card.examples.map((e) => (
               <li key={e.zh}>
-                <span lang="zh">{e.zh}</span> <Pinyin text={e.pinyin} />
+                <span lang="zh">
+                  <TappableZh text={e.zh} translation={tr(e.tr, i18n.language)} />
+                </span>{' '}
+                <Pinyin text={e.pinyin} />
               </li>
             ))}
           </ul>

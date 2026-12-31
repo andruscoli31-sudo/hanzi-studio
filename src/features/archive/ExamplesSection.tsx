@@ -1,4 +1,5 @@
 // Frasi d'esempio del lemma: elenco, aggiunta (anche collegata ad altri lemmi presenti nella frase) e rimozione.
+import { TappableZh } from '../../app/TappableZh';
 import { ZhNote } from '../../app/ZhNote';
 import { useState } from 'react';
 import type { FormEvent } from 'react';
@@ -61,7 +62,11 @@ export function ExamplesSection({ lemma }: { lemma: Lemma }) {
           <li key={ex.id} className="example">
             <div>
               <p className="example__zh hanzi" lang="zh-CN">
-                {highlight(ex.chinese, lemma.simplified)}
+                <TappableZh
+                  text={ex.chinese}
+                  translation={ex.translationIt}
+                  highlight={lemma.simplified}
+                />
               </p>
               <Pinyin text={ex.pinyin} />
               {ex.translationIt && <p className="example__it">{ex.translationIt}</p>}
@@ -156,21 +161,5 @@ export function ExamplesSection({ lemma }: { lemma: Lemma }) {
         </button>
       </form>
     </section>
-  );
-}
-
-/** Evidenzia la parola del lemma dentro la frase (solo presentazione: il testo resta identico). */
-function highlight(sentence: string, word: string) {
-  if (!word || !sentence.includes(word)) return sentence;
-  const parts = sentence.split(word);
-  return parts.flatMap((part, i) =>
-    i === 0
-      ? [part]
-      : [
-          <mark key={i} className="example__mark">
-            {word}
-          </mark>,
-          part,
-        ],
   );
 }

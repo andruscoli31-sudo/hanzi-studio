@@ -166,7 +166,11 @@ export function GrammarCardPage() {
           {card.examples.map((e) => (
             <li key={e.zh} className="grammar-example">
               <span lang="zh" className="grammar-example__zh">
-                <Marked segments={markWords(e.zh, card.words)} className="grammar-mark" />
+                <Marked
+                  segments={markWords(e.zh, card.words)}
+                  className="grammar-mark"
+                  translation={tr(e.tr, lang)}
+                />
               </span>
               <span className="pinyin grammar-example__py" lang="zh-Latn-pinyin">
                 {e.pinyin}
