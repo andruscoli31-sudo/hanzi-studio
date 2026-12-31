@@ -22,6 +22,7 @@ Riferimento: specifica, sezione «Ascolto e fonologia». Versione 0.7.2.
 
 ## Decisioni
 
+- **0.18.1, richiesta del titolare**: le carte di ascolto non usano più la voce del dispositivo (muta su Android 17). Entrano solo parole con audio importato o registrazione; le note qui sotto sulla voce del dispositivo valgono ancora per frasi, testi e schede.
 - **Voce sintetica dove manca un audio** (decisione del titolare, sostituisce le due righe qui sotto): se una parola non ha un audio importato valido, l'esercizio di ascolto usa la voce del dispositivo, sempre dichiarata come sintetica. Gli audio importati hanno la precedenza.
   - **Fonte salvata** in ogni risposta (`audioSource`: `imported`, `recorded` o `tts`): il resoconto le conta separate.
   - **Scelta della voce** (`src/core/voices.ts`, `src/app/speech.ts`): solo mandarino, mai cantonese; prima la Cina continentale e le voci offline; la voce scelta in Impostazioni vale se c'è ancora. L'elenco si aspetta fino a 1,5 secondi perché su molti telefoni arriva in ritardo.

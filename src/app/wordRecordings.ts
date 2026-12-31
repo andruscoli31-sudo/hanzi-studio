@@ -4,13 +4,7 @@ import type { StudySettings } from '../core/studySettings';
 import type { Lemma } from '../core/model';
 import { NO_RECORDINGS, findRecording, parseRecordingIndex } from '../core/recordings';
 import type { Recording, RecordingIndex } from '../core/recordings';
-import {
-  canSpeak,
-  preferredSpeechRate,
-  speakSynthetic,
-  spokenListeningReady,
-  stopSpeaking,
-} from './speech';
+import { canSpeak, preferredSpeechRate, speakSynthetic, stopSpeaking } from './speech';
 import type { SpeakOptions } from './speech';
 
 const folder = `${import.meta.env.BASE_URL}voci/`;
@@ -62,26 +56,25 @@ export function useRecording(
 export const sourceKey = (r: Recording | null | undefined) =>
   r?.source === 'person' ? 'voice.recorded' : r ? 'voice.generated' : 'voice.disclaimer';
 
-/** Con che cosa si può proporre l'ascolto delle parole senza un audio importato. */
+/**
+ * Con che cosa si può proporre l'ascolto delle parole senza un audio importato: solo le registrazioni
+ * distribuite con l'app. La voce del dispositivo non basta: su alcuni telefoni risulta presente ma resta
+ * muta, e la carta sarebbe impossibile da fare.
+ */
 export async function listeningSources(
   lemmas: readonly Lemma[],
   settings: Pick<StudySettings, 'competencies' | 'listeningVoice'>,
   asked = false,
-  /** Serve solo a scegliere le carte: se ogni parola ha una registrazione non si aspetta la voce del dispositivo. */
-  countOnly = false,
-): Promise<{ syntheticVoice: boolean; recordedLemmaIds: ReadonlySet<string> }> {
+): Promise<{ recordedLemmaIds: ReadonlySet<string> }> {
   if (!asked && !settings.competencies.includes('listening'))
-    return { syntheticVoice: false, recordedLemmaIds: new Set() };
-  const voice = spokenListeningReady(settings, asked);
+    return { recordedLemmaIds: new Set() };
   const known = await loadRecordings();
   // Con la voce sintetica spenta restano le registrazioni di una persona.
   const usable = lemmas.filter((l) => {
     const r = findRecording(known, l.simplified, l.pinyin);
     return r && (r.source === 'person' || settings.listeningVoice);
   });
-  const syntheticVoice =
-    countOnly && usable.length === lemmas.length ? false : await voice;
-  return { syntheticVoice, recordedLemmaIds: new Set(usable.map((l) => l.id)) };
+  return { recordedLemmaIds: new Set(usable.map((l) => l.id)) };
 }
 
 export function stopWord(): void {

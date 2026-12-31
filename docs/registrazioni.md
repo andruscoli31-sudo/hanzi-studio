@@ -8,7 +8,7 @@ Su Android 17 la voce del dispositivo può restare muta nel browser (il motore v
 - **File**: `public/voci/<parola>.mp3`; elenco `public/voci/indice.json`, letto da `src/core/recordings.ts`. Il telefono scarica una parola al primo ascolto e poi la tiene (cache `hanzi-voci`). La cache non si rilegge: **un file corretto deve cambiare nome** (con `letture`) o cache.
 - **Precedenza**: audio importato, registrazione, voce del dispositivo (`src/app/wordRecordings.ts`). La fonte è sempre scritta: persona, voce sintetica creata al computer, voce del dispositivo.
 - **Caratteri con più letture** (`letture`): il file suona solo se il pinyin della scheda è quello; altrimenti si passa alla voce del dispositivo. Mai una pronuncia sbagliata.
-- **Ascolto**: le parole con una registrazione si esercitano anche senza la voce del dispositivo, con gli stessi limiti giornalieri. In `audioSource`: `recorded` per la persona, `tts` per la voce generata. Se «Ascolto con la voce sintetica» è spento restano solo le registrazioni di una persona.
+- **Ascolto**: nelle carte entrano solo parole con un audio importato o una registrazione (0.18.1): la voce del dispositivo può risultare presente e restare muta. Gli stessi limiti giornalieri. In `audioSource`: `recorded` per la persona, `tts` per la voce generata. Se «Ascolto con la voce sintetica» è spento restano solo le registrazioni di una persona.
 - **Telefono muto**: se «Prova la voce» stabilisce che la voce del dispositivo non si sente, l'app non la propone più per l'ascolto (`hanzi-studio.voce-muta`, solo su quel dispositivo), finché una prova riesce.
 
 ## Fonti e licenze

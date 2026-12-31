@@ -38,7 +38,7 @@ async function loadToday(
   ]);
   const data = {
     ...loaded,
-    ...(await listeningSources(loaded.lemmas, settings, false, true)),
+    ...(await listeningSources(loaded.lemmas, settings)),
   };
   // La stessa coda della sessione: la Home dice quante carte si troveranno davvero.
   const today = buildSessionQueue(data, {

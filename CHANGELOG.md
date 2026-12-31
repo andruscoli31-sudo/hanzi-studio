@@ -1,3 +1,7 @@
+## 0.18.1 — Ascolto sempre udibile
+
+- Nelle carte di ascolto entrano solo parole con una registrazione dell'app o con un audio importato: la voce del dispositivo, muta su alcuni telefoni (Android 17), non viene più usata qui.
+
 ## 0.18.0 — Lo stagno a china
 
 - Nuovo paesaggio in verde giada per le quattro scene e gli arredi: cime nella nebbia, lago, bambù, scogliera con sentiero di pietre.

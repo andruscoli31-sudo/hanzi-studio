@@ -92,22 +92,6 @@ describe('voce del dispositivo', () => {
     expect(spoken).toHaveLength(3);
   });
 
-  it('telefono che non elenca voci: si può provare, confermare e poi usare l’ascolto', async () => {
-    voices = [];
-    const s = await load();
-    const settings = { competencies: ['listening' as const], listeningVoice: true };
-    const before = s.spokenListeningReady(settings);
-    await vi.advanceTimersByTimeAsync(2000);
-    expect(await before).toBe(false);
-    s.speakSynthetic('书');
-    await vi.advanceTimersByTimeAsync(500);
-    expect(spoken).toHaveLength(1);
-    s.rememberMethod({ voice: null, lang: 'zh-CN' });
-    expect(await s.spokenListeningReady(settings)).toBe(true);
-    // Resta valido alla prossima apertura.
-    expect(await (await load()).spokenListeningReady(settings)).toBe(true);
-  });
-
   it('nessuno stop a vuoto; dopo uno stop vero la frase aspetta un attimo', async () => {
     const s = await load();
     s.stopSpeaking();

@@ -300,7 +300,7 @@
       "matching": "Matching rounds",
       "matchingHint": "About 1 step in 7. They never add words beyond the daily limit.",
       "voice": "Listening with the synthetic voice",
-      "voiceHint": "Uses the device voice when there is no imported audio.",
+      "voiceHint": "Also uses recordings made with a synthetic voice, when there is none from a person.",
       "noCap": "With 0 there is no limit: all due reviews are included."
     }
   },
@@ -1450,7 +1450,7 @@
     "listEmpty": "No imported audio.",
     "sentenceAudio": "sentence",
     "withoutAudio": "Lemmas without audio: {{count}}",
-    "withoutAudioHint": "For these words, listening uses the device’s synthetic voice, if there is one. Imported audio always comes first.",
+    "withoutAudioHint": "For these words, listening uses the app’s recording. Words with no recording and no imported audio do not appear in listening cards.",
     "more": "…and {{count}} more",
     "noAudio": "This word has no imported audio.",
     "importLink": "Import an audio file",
@@ -1881,9 +1881,9 @@
     "slower": "Slower",
     "blocked": "The browser is waiting for a tap: press “Listen”.",
     "failed": "The voice did not start. Go to Settings, Audio, and press “Test the voice”.",
-    "readyText": "The device has a Chinese voice. A few new words to listen to come in each day; due reviews always come first.",
+    "readyText": "The device’s Chinese voice is there: it reads sentences and texts. Listening cards only use recordings and imported audio.",
     "missingTitle": "The device’s Chinese voice is missing or silent.",
-    "missingText": "Until I find one, listening uses the app’s recordings and the audio you imported.",
+    "missingText": "Listening cards still work: they use the app’s recordings and the audio you imported. Sentences and texts stay silent.",
     "install": {
       "android": [
         "Open the phone Settings and search for “text-to-speech”.",
